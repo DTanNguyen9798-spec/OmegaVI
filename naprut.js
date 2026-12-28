@@ -4,7 +4,7 @@
 // Hang rao so gia: moi so tai khoan va ma the phai co tien to GIA-; nguoi choi khong go so tai khoan nao, may chu tu sinh.
 // Chip chi doi o hai cho: congChip (nap da duyet, nhan lai chip rut) va lenh rut (giu chip). Ket qua cuoi cua moi giao dich hay lenh rut
 // la MOT dong trong nr_xl, nr_rut_xl (khoa chinh), ghi cung giao dich SQLite voi vi: cong, duyet, tu choi, huy loai tru nhau.
-const crypto = require('node:crypto'), { TRAN, CHAN, DONG_CU, NGUONG_CHIP, daXoa: tenXoa } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js'), DK = require('./dkcuoc.js'), KN = require('./khuyennap.js'), { nhoMayXoa } = require('./xacminhkm.js');
+const crypto = require('node:crypto'), { TRAN, CHAN, DONG_CU, XU_TRAN, NGUONG_CHIP, daXoa: tenXoa } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js'), DK = require('./dkcuoc.js'), KN = require('./khuyennap.js'), { nhoMayXoa } = require('./xacminhkm.js');
 const dauTk = t => bamCau([t.ten, t.so, !!t.bat]);
 const bamCau = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 24); // dau cua cau hinh trang dang hien: luu tu trang cu thi bao, khong de len
 Object.assign(NGUON, { napgia: 'Nạp giả lập', rutgia: 'Rút giả lập' }); // ten trong bao cao; dat o day de tep cua LIVE khong nhac toi
@@ -15,8 +15,9 @@ const TU = { uuTien: 1, ban: 2, nv: 3 }; // quyen loi co tu hang thu may: ho tro
 const CAU = { tuDong: true, dongNap: 1000, dongRut: 1000, toiThieu: 10000, toiDa: 10000000, muc: [50000, 100000, 200000, 500000, 1000000, 2000000, 5000000], rutMin: 100, rutNgay: 20000, vip: { dong: 1000000, bac: 5000000, vang: 15000000, kimcuong: 40000000 } };
 // Gioi han dong cho 1 chip. Duoi TI_GIA.min thi tran ngay (20 trieu dong) thanh hon 20.000 chip, cham nguong 25.000 chip nguoi thu hai (cuahang.js, NGUONG_CHIP)
 const TI_GIA = { min: 1000, max: 1000000 };
-// Gia tri dong cua mot dong ghi nhan nap (nr_xl): dong moi thi tien, dong cu (xu) thi quy chip theo DONG_CU
-const GIA_DONG = `CASE WHEN dv = 'dong' THEN tien ELSE chip * ${DONG_CU} END`;
+// Gia tri dong cua mot dong ghi nhan nap (nr_xl) de xet hang VIP: dong moi thi tien. Dong cu (xu) theo XU_VIP,
+// ti le giua nguong VIP cu va moi (1.000 xu = 1 trieu dong), nen khong ai doi hang vi doi don vi
+const XU_VIP = 1000, GIA_DONG = `CASE WHEN dv = 'dong' THEN tien ELSE tien * ${XU_VIP} END`;
 // 4 ngan hang gia, moi ngan 3 tai khoan. Chi them so chua co trong bang (ke ca so da xoa): so da co thi giu nguyen, khong ghi de thu quan tri da sua
 const NGAN = [['Ngân hàng Sao Biển (giả lập)', 'GIA-000001', 'GIA-000002', 'GIA-000003'], ['Ngân hàng Trăng Vịnh (giả lập)', 'GIA-000004', 'GIA-000005', 'GIA-000006'],
   ['Ngân hàng Mây Xanh (giả lập)', 'GIA-000007', 'GIA-000008', 'GIA-000009'], ['Ngân hàng Núi Ngọc (giả lập)', 'GIA-000010', 'GIA-000011', 'GIA-000012']];
@@ -26,7 +27,7 @@ const TTR = { cho: 'Chờ duyệt, đang giữ chip', duyet: 'Đã duyệt (gi�
 const VI = {
   thieu: 'Thiếu nội dung chuyển khoản.', ten: 'Không có tài khoản nào khớp nội dung.', nhieu: 'Nội dung khớp nhiều tài khoản.', tkTat: 'Tài khoản nhận đang tắt.', muc: 'Số tiền ngoài mức cho phép một lần.',
   khoa: 'Tài khoản người chơi đang bị khóa.', xoa: 'Tài khoản này đã bị xóa.', ...CHAN, vi: 'Ví đã quá lớn.', lon: 'Số chip nạp trong ngày đã lớn, cần người xem tay.',
-  lenhDaCong: 'Lệnh nạp này đã được cộng rồi, không cộng lần hai.', lenhHuy: 'Lệnh nạp đã bị hủy.', lenhHet: 'Lệnh nạp đã hết hạn.', nguoiKhac: 'Lệnh nạp này thuộc người chơi khác.',
+  lenhDaCong: 'Lệnh nạp này đã được cộng rồi, khoản chuyển thêm chờ nhân viên xem.', lenhHuy: 'Lệnh nạp đã bị hủy.', lenhHet: 'Lệnh nạp đã hết hạn.', nguoiKhac: 'Lệnh nạp này thuộc người chơi khác.',
   saiTk: 'Chuyển vào tài khoản khác với tài khoản của lệnh nạp.', saiTien: 'Số tiền khác với số tiền của lệnh nạp.', chiTen: 'Chỉ có tên người nhận, không có mã lệnh nạp.',
 };
 // Ten ngan hang, vi, nha mang, thuong hieu the co that: khong cho dat, ke ca khi co chu "gia lap"
@@ -123,10 +124,18 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
 
   // Goi cho nhieu chip hon muc rut: mua roi rut la loi. r: dong nhan lai cho 1 chip khi rut
   const goiHon = (goi, r) => goi.find(g => g.chip * r > g.gia);
-  // Cau hinh chi hop le khi co dau donvi = 'dong'. Cau hinh cu (tinh bang xu) chi giu cong tac tuDong (khong phu thuoc don vi), con lai dung mac dinh moi
+  // Cau hinh chi hop le khi co dau donvi = 'dong'. Cau hinh cu (tinh bang xu) giu tuDong, nguong VIP (quy theo XU_VIP) va muc rut (chip, chi so
+  // quan tri da doi khac mac dinh cu; rutNgay khong noi qua mac dinh moi). Ti gia, muc nap dung mac dinh moi
+  const tuCu = v => {
+    const g = {}; if (typeof v?.tuDong === 'boolean') g.tuDong = v.tuDong;
+    if (HANG.every(h => Number.isSafeInteger(v?.vip?.[h.ma]))) g.vip = Object.fromEntries(HANG.map(h => [h.ma, v.vip[h.ma] * XU_VIP]));
+    if (Number.isSafeInteger(v?.rutNgay) && v.rutNgay !== 500000) g.rutNgay = Math.min(v.rutNgay, CAU.rutNgay);
+    if (Number.isSafeInteger(v?.rutMin) && v.rutMin !== 10000) g.rutMin = Math.min(v.rutMin, g.rutNgay ?? CAU.rutNgay);
+    return g;
+  };
   const cau = () => {
     const r = q('SELECT json FROM nr_cau').get(), v = r && JSON.parse(r.json);
-    const giu = v?.donvi === 'dong' ? v : typeof v?.tuDong === 'boolean' ? { tuDong: v.tuDong } : {};
+    const giu = v?.donvi === 'dong' ? v : tuCu(v);
     return { ...structuredClone(CAU), ...giu };
   };
   // The tao truoc khi co cot chip: chot theo so da nap, chua nap thi theo ti gia dang dung
@@ -172,17 +181,23 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     return { ver: putW(p, w), chip: w.chip };
   }
   // Noi duy nhat cong chip nap. Khoa chinh nr_xl giu moi giao dich chi cong mot lan
-  function congGd(g, p, ai, lydo) {
+  // them: nhan vien xac nhan day la khoan chuyen THEM cua mot ma da cong (bu cho du, chuyen hai lan): moi giao dich van chi cong mot lan (nr_xl)
+  function congGd(g, p, ai, lydo, them = false) {
     const chip = Math.floor(g.chip); // giao dich cu tu the le (truoc 751c97f) con phan le: vi va so chi nhan so nguyen
     const lenh = lenhCuaMa(g); // ma lenh (phai co trong nr_lenh): chot 1 lan theo ma, ke ca cong cho nguoi khac
-    if (lenh) { if (q('SELECT 1 FROM nr_macong WHERE ma = ?').get(lenh.ma)) loi(409, VI.lenhDaCong); q('INSERT INTO nr_macong(ma, gd) VALUES(?, ?)').run(lenh.ma, g.id); }
+    if (lenh) { if (!q('SELECT 1 FROM nr_macong WHERE ma = ?').get(lenh.ma)) q('INSERT INTO nr_macong(ma, gd) VALUES(?, ?)').run(lenh.ma, g.id); else if (!them) loi(409, VI.lenhDaCong); }
     q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo, dv) VALUES(?, ?, ?, 'cong', ?, ?, ?, ?, ?)").run(g.id, Date.now(), ai, p.id, g.tien, chip, lydo, g.dv);
     km.daNap(p.id, chip); return congChip(p, chip, 'napgia');
   }
   // Tu cong dem chung voi mua giao ngay (cuaHang.quaLon): toi nguong lenh lon thi vao hang xem tay. The cao da qua luat nay luc tao
   cuaHang.tinhTuCong((pid, dau) => q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE (?1 IS NULL OR x.pid = ?1) AND x.at >= ?2 AND x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get(pid, dau).n);
+  cuaHang.tinhHe?.(dau => ({
+    tay: q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.at >= ? AND x.kq = 'cong' AND x.ai <> '(tự động)' AND g.nguon <> 'the'").get(dau).n + q('SELECT TOTAL(chip) n FROM nr_the WHERE at >= ?').get(dau).n,
+    rut: q("SELECT TOTAL(r.chip) n FROM nr_rut r JOIN nr_rut_xl x ON x.rut = r.id WHERE x.at >= ? AND x.kq = 'duyet'").get(dau).n,
+  }));
+  const HE = { he: () => cuaHang.heNap(), heNguong: cuaHang.nguongHe }; // lenh tren duong nap: ca he thong cham muc thi can nguoi thu hai (phongthu.js)
   const mucSai = (k, tien) => tien < k.toiThieu || tien > k.toiDa;
-  const dongCua = g => g.dv === 'dong' ? g.tien : g.chip * DONG_CU; // so dong de tinh han muc: dong cu quy theo chip
+  const dongCua = g => g.dv === 'dong' ? g.tien : g.chip * DONG_CU; // so dong de tinh han muc khi cong: giao dich cu con cho thi theo so chip se cap
   function khop(nd) {
     const s = chuan(nd); if (!s) return { vi: 'thieu' };
     const tat = q("SELECT id, name FROM players WHERE loai = 'nguoi'").all(), ds0 = tat.filter(p => chuan(p.name) === s);
@@ -219,8 +234,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     if (sau) return sau.kq === 'tuchoi' ? 'tuchoi' : sau.kq === 'cong' ? congDung(l, sau.gd) : 'xem'; // chuyen dung ma nhung sai: cho nhan vien xem
     return l.han <= now ? 'het' : 'cho';
   };
-  // Chip thuc nhan cua lenh: tong giao dich cong cho chinh nguoi lenh (nr_macong, bo qua the cao). Nguoi khac duoc cong thi bang 0
-  const nhanLenh = l => q(`SELECT TOTAL(x.chip) n FROM nr_macong m JOIN nr_gd g ON g.id = m.gd AND g.nguon <> 'the' JOIN nr_xl x ON x.gd = m.gd AND x.kq = 'cong' AND x.pid = ? WHERE m.ma = ?`).get(l.pid, l.ma).n;
+  // Chip thuc nhan cua lenh: tong moi giao dich mang ma do da cong cho chinh nguoi lenh (ke ca chuyen them, bo qua the cao). Nguoi khac duoc cong thi bang 0
+  const nhanLenh = l => q(`SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd AND g.nguon <> 'the' WHERE x.pid = ? AND x.kq = 'cong' AND ${MA_SQL('g.nd')} = ?`).get(l.pid, l.ma).n;
   // Ly do tu choi cua lenh: ghi o lenh, hoac o giao dich da tu choi (lenh cu)
   const lenhLyDo = l => q('SELECT lydo FROM nr_lenh_xl WHERE lenh = ?').get(l.id)?.lydo ?? q(`SELECT x.lydo FROM nr_gd g JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND g.nguon <> 'the' AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma)?.lydo ?? null;
   const lenhMot = id => { const l = q('SELECT * FROM nr_lenh WHERE id = ?').get(id), t = q('SELECT ten, so FROM nr_tk WHERE id = ?').get(l.tk), tt = lenhTT(l); return { id: l.id, at: l.at, ma: l.ma, tien: l.tien, chip: l.chip, nhan: nhanLenh(l), han: l.han, tk: { id: l.tk, ten: t?.ten ?? '', so: t?.so ?? '' }, tt, ttTen: TTL[tt], lydo: tt === 'tuchoi' ? lenhLyDo(l) : null }; };
@@ -402,7 +417,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       return {
         quyen: { cs, ql, chu, dk: c.admin.co('POST nr/dkc') }, thayKm: c.admin.co('GET nr/km'), dk: dk.cau(), cuDk: bamCau(dk.cau()), dkLoai: DK.LOAI, cau: cau(), cuCau: bamCau(cau()), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
         dem: { lenh: q(`SELECT COUNT(*) n FROM nr_lenh l WHERE ${LENH_MO}`).get(Date.now()).n, cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
-        gd: loc(tat, f('tt')).filter(g => !f('nguon') || g.nguon === f('nguon')).slice(0, 200).map(them), rut: loc(rut, f('ttRut')).slice(0, 200).map(them),
+        lenhCho: q(`SELECT l.id, l.at, l.ma, l.tien, l.chip, l.han, l.pid, p.name nguoi, t.ten || ' ' || t.so den FROM nr_lenh l LEFT JOIN players p ON p.id = l.pid LEFT JOIN nr_tk t ON t.id = l.tk WHERE ${LENH_MO} ORDER BY l.id DESC LIMIT 200`).all(Date.now()).filter(x => !s || [x.nguoi ?? '', x.ma, x.den].some(v => boDau(v).includes(s))),
+        gd: loc(tat, f('tt')).filter(g => !f('nguon') || g.nguon === f('nguon')).slice(0, 200).map(them).map(g => g.tt !== 'cong' && g.tt !== 'tuchoi' && daCongMa(g) ? { ...g, daCong: true } : g), rut: loc(rut, f('ttRut')).slice(0, 200).map(them),
         tk: q('SELECT id, ten, so, bat FROM nr_tk WHERE xoa = 0 ORDER BY id').all().map(t => ({ ...t, dau: dauTk(t) })),
         doiSoat: { nap: cong, soNap: soNguon('napgia'), rut: giu, soRut: -soNguon('rutgia') || 0, lech: cong - soNguon('napgia') + giu + soNguon('rutgia') },
         // Ma the chua dung la thu nap duoc: chi Chu thay
@@ -429,13 +445,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (g.tt === 'cong' || g.tt === 'tuchoi') loi(409, 'Giao dịch này đã xử lý rồi.');
       if (!g.pid) loi(400, 'Gán người chơi trước rồi mới cộng.');
       if (c.body.pid !== g.pid) loi(409, 'Giao dịch vừa được gán cho người khác. Xem lại rồi bấm cộng.');
-      // Lenh cung ma da cong (tu cong hoac cong tay truoc): giao dich nay khong cong them lan nua, du so tien khac
-      if (daCongMa(g)) loi(409, VI.lenhDaCong); // theo ma, khong theo trang thai lenh: lenh huy hay tu choi van chi cong mot lan
+      // Ma da cong (tu cong hoac cong tay truoc): khong cong tiep neu nhan vien chua xac nhan them (them = true). Tu cong thi khong bao gio cong lan hai
+      if (c.body.them !== true && daCongMa(g)) loi(409, VI.lenhDaCong); // theo ma, khong theo trang thai lenh: ma da cong thi phai xac nhan la khoan chuyen them
       const p = getPlayer(g.pid), v = vuong(p, g); if (v) loi(400, `Không cộng được. ${VI[v]}`);
-      congGd(g, p, c.admin.name, r); lenhKhop(g, c.admin.name, r);
+      congGd(g, p, c.admin.name, r, c.body.them === true); lenhKhop(g, c.admin.name, r);
       audit(c.admin.name, 'Cộng nạp bằng tay (giả lập)', `${g.ma}: ${p.name} (#${p.id}) +${so(g.chip)} chip, ${dong(g.tien, g.dv)}. Lý do: ${r}`);
       return { chip: g.chip };
-    }, { dem: (c, r) => r.chip, lenh: { so: (c, r) => r.chip, nguong: NGUONG_CHIP, nhan: c => `p:${motGd(c.body.gd).pid}`, mota: c => { const g = motGd(c.body.gd); return `Cộng nạp giả lập ${g.ma} cho ${g.nguoi}`; } } }),
+    }, { dem: (c, r) => r.chip, lenh: { ...HE, so: (c, r) => r.chip, nguong: NGUONG_CHIP, nhan: c => `p:${motGd(c.body.gd).pid}`, mota: c => { const g = motGd(c.body.gd); return `Cộng nạp giả lập ${g.ma} cho ${g.nguoi}${c.body.them === true && daCongMa(g) ? ' (khoản chuyển thêm của mã lệnh đã cộng)' : ''}`; } } }),
     'POST /api/admin/nr/tuchoi': viec(CS, c => {
       const g = motGd(c.body.gd), r = reason(c);
       if (g.tt === 'cong' || g.tt === 'tuchoi') loi(409, 'Giao dịch này đã xử lý rồi.');
@@ -451,7 +467,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       xongRut(l, c.body.duyet ? 'duyet' : 'tuchoi', c.admin.name, r);
       audit(c.admin.name, c.body.duyet ? 'Duyệt rút (giả lập)' : 'Từ chối rút (giả lập)', `${l.ma} của ${l.nguoi ?? '#' + l.pid}: ${so(l.chip)} chip${c.body.duyet ? '' : ', đã trả chip'}. Lý do: ${r}`);
       return {};
-    }, { lenh: { so: c => c.body.duyet ? motRut(c.body.id).chip : 0, nguong: NGUONG_CHIP, nhan: c => `r:${motRut(c.body.id).pid}`, mota: c => { const l = motRut(c.body.id); return `Duyệt rút giả lập ${l.ma} của ${l.nguoi}`; } } }),
+    }, { lenh: { ...HE, so: c => c.body.duyet ? motRut(c.body.id).chip : 0, nguong: NGUONG_CHIP, nhan: c => `r:${motRut(c.body.id).pid}`, mota: c => { const l = motRut(c.body.id); return `Duyệt rút giả lập ${l.ma} của ${l.nguoi}`; } } }),
     // Them, sua, tat, xoa tai khoan nhan gia. Xoa la an di: giao dich cu van giu ten va so luc chuyen
     'POST /api/admin/nr/tk': viec(QL, c => {
       const { id, xoa, bat } = c.body, cu = id === undefined ? null : motTk(id);
@@ -523,9 +539,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       for (const ma of ds) q("INSERT INTO nr_the(ma, tien, chip, at, ai, dv) VALUES(?, ?, ?, ?, ?, 'dong')").run(ma, tien, chip, Date.now(), c.admin.name);
       audit(c.admin.name, 'Tạo thẻ cào giả lập', `${n} thẻ, mỗi thẻ ${dong(tien, 'dong')}, ${so(chip)} chip`); // khong ghi ma the vao nhat ky
       return { ds };
-    }, { lenh: { so: c => c.body.n * doiChip(cau(), c.body.tien), nguong: NGUONG_CHIP, nhan: () => 'the', tenNhan: 'mọi thẻ cào giả lập', mota: c => `Tạo ${c.body.n} thẻ cào giả lập, mỗi thẻ ${so(c.body.tien)} đ` } }), // tao the la tao chip: khong tinh thi Chu lach duoc nguoi thu hai
+    }, { lenh: { ...HE, so: c => c.body.n * doiChip(cau(), c.body.tien), nguong: NGUONG_CHIP, nhan: () => 'the', tenNhan: 'mọi thẻ cào giả lập', mota: c => `Tạo ${c.body.n} thẻ cào giả lập, mỗi thẻ ${so(c.body.tien)} đ` } }), // tao the la tao chip: khong tinh thi Chu lach duoc nguoi thu hai
   };
-  cuaHang.tinhThem((pid, tu) => q(`SELECT at, ${GIA_DONG} giaDong FROM nr_xl WHERE pid = ? AND at > ? AND kq = 'cong'`).all(pid, tu));
+  cuaHang.tinhThem((pid, tu) => q(`SELECT at, CASE WHEN dv = 'dong' THEN tien WHEN at < ${cuaHang.moc} THEN tien * ${XU_TRAN} ELSE chip * ${DONG_CU} END giaDong FROM nr_xl WHERE pid = ? AND at > ? AND kq = 'cong'`).all(pid, tu));
   cuaHang.khiDoiGoi(goi => kiemRut(cau().dongRut, cau().dongNap, goi));
   cuaHang.khiHoan(pid => { if (rutCho(q, pid)) loi(400, 'Người chơi còn lệnh rút giả lập đang chờ. Duyệt hoặc từ chối lệnh rút đó trước rồi mới hoàn đơn.'); });
   Object.assign(qt.tenTro, TEN_BAN);

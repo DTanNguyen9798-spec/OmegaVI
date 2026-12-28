@@ -2,13 +2,14 @@
 // KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la dong gia lap (1 chip = 1.000 dong), luu bang dong (dv = 'dong').
 // Don cu luu bang xu (dv = 'xu'): khong doc thanh dong; khi tinh han muc thi quy chip cu theo DONG_CU.
 const { dangKhoa } = require('./dev/gioihan.js'), { dangGiu } = require('./quantri.js');
-const NGAY = 864e5;
+const NGAY = 864e5, TRAN_NGAY_DONG = 20000000;
 const DONG_CU = 1000; // dong cho 1 chip khi tinh gia tri don hay nap cu (dv = 'xu') de dem han muc va VIP
+const XU_TRAN = TRAN_NGAY_DONG / 2000; // dong cho 1 xu khi dem lich su cu vao han muc: tran ngay cu 2.000 xu = tran ngay moi
 const NGUONG_CHIP = 25000; // chip tu cong trong 24 gio tu nap, mua ma vuot muc nay thi can nguoi thu hai (xem gan(), quaLon)
 // Goi: 1 chip = 1.000 dong, gia dung ti le. Goi theo ke hoach muc 3.2, da doi sang chip nho hon
 const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 50000, chip: 50 }, { id: 'vua', ten: 'Gói Vừa', gia: 100000, chip: 100 }, { id: 'lon', ten: 'Gói Lớn', gia: 200000, chip: 200 },
   { id: 'ratlon', ten: 'Gói Rất lớn', gia: 500000, chip: 500 }, { id: 'lonnhat', ten: 'Gói Lớn nhất', gia: 1000000, chip: 1000 }].map(g => ({ ...g, bat: true }));
-const TRAN = { ngay: 20000000, thang: 100000000 }; // tran chung moi tai khoan, dong: 20 trieu mot ngay, 100 trieu mot thang, muc 3.6
+const TRAN = { ngay: TRAN_NGAY_DONG, thang: 100000000 }; // tran chung moi tai khoan, dong: 20 trieu mot ngay, 100 trieu mot thang, muc 3.6
 const KHOA = { '24h': NGAY, '7d': 7 * NGAY, '30d': 30 * NGAY, mai: 1000 * 365 * NGAY };
 // Vi sao khong mua, nap duoc (chanMua). naprut.js dung lai cac cau nay
 const CHAN = {
@@ -42,18 +43,31 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     q(`UPDATE ch_nguoi SET ngay = MIN(${TRAN.ngay}, ngay * ${doi}), thang = MIN(${TRAN.thang}, thang * ${doi}), cho_ngay = MIN(${TRAN.ngay}, cho_ngay * ${doi}), cho_thang = MIN(${TRAN.thang}, cho_thang * ${doi})`).run();
   });
 
+  // moc-dong: luc DB len don vi dong. Don, nap dv 'xu' TRUOC moc dem vao han muc theo ti le tran cu va moi (nhuTran), khong theo gia chip
+  db.exec('CREATE TABLE IF NOT EXISTS ch_co(ma TEXT PRIMARY KEY, at INTEGER NOT NULL)');
+  q("INSERT OR IGNORE INTO ch_co VALUES('moc-dong', ?)").run(Date.now());
+  const moc = q("SELECT at FROM ch_co WHERE ma = 'moc-dong'").get().at;
+  // DB nang cap giu mac dinh cot cu (2000, 10000 xu): dong tao sau quy doi ma dua vao mac dinh thanh 2.000 dong mot ngay. Sua MOT LAN cac dong do
+  // (dung ca hai so mac dinh cu; han muc nguoi choi tu chon khac di thi giu). Dang cho nang thi lay muc ho da xin
+  if (!q("SELECT 1 FROM ch_co WHERE ma = 'han-macdinh'").get()) store.tx(() => {
+    if (q("SELECT dflt_value d FROM pragma_table_info('ch_nguoi') WHERE name = 'ngay'").get().d === '2000')
+      q(`UPDATE ch_nguoi SET ngay = COALESCE(cho_ngay, ${TRAN.ngay}), thang = COALESCE(cho_thang, ${TRAN.thang}), cho_ngay = NULL, cho_thang = NULL, cho_luc = NULL WHERE ngay = 2000 AND thang = 10000`).run();
+    q("INSERT INTO ch_co VALUES('han-macdinh', ?)").run(Date.now());
+  });
+
   // Goi ban dau la mac dinh. Goi luu trong ch_cau: chi nhan khi co dau donvi = 'dong'; goi cu bang xu bi bo, dung mac dinh
-  // Goi cu (mang, bat bang xu): chi giu cong tac bat/tat theo ma goi, gia va chip lay mac dinh moi. Goi da tat thi van tat
+  // Goi cu (mang, bat bang xu): chi giu cong tac bat/tat va ten theo ma goi, gia va chip lay mac dinh moi. Goi da tat thi van tat
   const goiDs = () => {
     const r = q('SELECT json FROM ch_cau').get(), v = r && JSON.parse(r.json);
     if (v?.donvi === 'dong') return v.goi;
     const cu = Array.isArray(v) ? v : [];
-    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, bat: c.bat === true } : g; });
+    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, ten: typeof c.ten === 'string' && c.ten.trim() && c.ten.length <= 30 ? c.ten : g.ten, bat: c.bat === true } : g; });
   };
-  const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid) VALUES(?)').run(pid), q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));
+  const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid, ngay, thang) VALUES(?, ?, ?)').run(pid, TRAN.ngay, TRAN.thang), // ghi ro: DB cu con mac dinh cot cu
+     q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));
   // Trang thai hien tai cua don: hoan > ket qua xu ly don cho > ket qua luc mua
   const donDs = (dk = '', ...a) => q(`SELECT d.*, p.name nguoi, x.kq, h.at hoanLuc, h.ly, h.lydo, h.thu, h.thieu FROM ch_don d LEFT JOIN players p ON p.id = d.pid LEFT JOIN ch_xl x ON x.don = d.id LEFT JOIN ch_hoan h ON h.don = d.id ${dk} ORDER BY d.id DESC`).all(...a)
-    .map(({ key, kq, ...d }) => ({ ...d, tt: d.hoanLuc ? 'hoan' : d.dau === 'cho' && kq ? kq : d.dau, giaDong: d.dv === 'dong' ? d.gia : d.chip * DONG_CU })); // giaDong: gia tri dong de dem han muc; gia la so luu (xu voi don cu)
+    .map(({ key, kq, ...d }) => ({ ...d, tt: d.hoanLuc ? 'hoan' : d.dau === 'cho' && kq ? kq : d.dau, giaDong: d.dv === 'dong' ? d.gia : d.at < moc ? d.gia * XU_TRAN : d.chip * DONG_CU })); // giaDong: gia tri dong de dem han muc; gia la so luu (xu voi don cu)
   const giao = d => d.tt === 'ok' || d.tt === 'hoan';
   // Da tieu trong ngay va thang (xu): don da giao va don dang cho deu tinh. Don da hoan chi tra lai phan ung voi chip thu duoc: chip khong thu duoc van tinh vao tran
   function daMua(pid) {
@@ -72,7 +86,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   let tuThem = () => 0;
   const tuVao = pid => { const dau = Date.now() - NGAY; return q("SELECT TOTAL(chip) n FROM ch_don WHERE (?1 IS NULL OR pid = ?1) AND at >= ?2 AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); }; // pid null: moi nguoi
   // Nguong rieng cho duong nap, mua (chi siet, khong noi): 25.000 chip = 25 trieu dong o ti gia mac dinh. LIM.canDuyet dung chung voi cac muc khac nen khong doi
-  const nguongChip = Math.min(canDuyet, NGUONG_CHIP), chamHe = khiTuVao(tuVao, () => tuVao(null)), quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= nguongChip || !!chamHe?.(chip); // chamHe: nguong ca he thong trong 24 gio
+  const nguongChip = Math.min(canDuyet, NGUONG_CHIP), chamHe = khiTuVao(tuVao, () => tuVao(null)), quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= nguongChip || heNap(chip) >= nguongHe || !!chamHe?.(chip); // chamHe: nguong ca he thong trong 24 gio
+  // Ca he thong tren duong nap, mua, rut trong 24 gio: 5 lan muc mot nguoi (ti le cu), rieng voi nguong chung cua phongthu.js (van theo muc 10 trieu chip).
+  // Gom don da giao, nap da cong, the da tao (napHe, naprut.js dang ky); nap roi rut la cung so chip nen lay ben lon hon giua tu vao vi va rut
+  const nguongHe = nguongChip * 5; let napHe = () => ({ tay: 0, rut: 0 });
+  const heNap = (them = 0) => { const dau = Date.now() - NGAY, x = napHe(dau); return x.tay + q("SELECT TOTAL(d.chip) n FROM ch_don d JOIN ch_xl x ON x.don = d.id WHERE x.at >= ? AND x.kq = 'ok'").get(dau).n + Math.max(x.rut, tuVao(null) + them); };
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
   function congChip(p, so) {
@@ -215,6 +233,6 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       return { goi: moi };
     }),
   };
-  return { routes, chanMua, daMua, nguoi, goiDs, quaLon, tinhThem: fn => { nguonThem = fn; }, tinhTuCong: fn => { tuThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
+  return { routes, chanMua, daMua, nguoi, goiDs, quaLon, moc, heNap, nguongHe, tinhHe: fn => { napHe = fn; }, tinhThem: fn => { nguonThem = fn; }, tinhTuCong: fn => { tuThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
 }
-module.exports = { gan, GOI, TRAN, CHAN, DONG_CU, daXoa, NGUONG_CHIP };
+module.exports = { gan, GOI, TRAN, CHAN, DONG_CU, XU_TRAN, daXoa, NGUONG_CHIP };

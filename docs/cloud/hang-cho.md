@@ -31,6 +31,19 @@ Chờ bạn (không tự làm):
 8. Dữ liệu nr_macong của thẻ đã ghi từ trước 47d45ee chưa được dọn: cần đợt sửa dữ liệu riêng nếu có DB thật.
 9. Cần review độc lập cho 715fbbb, fd9feb0, b46e6b9, 5ef8e06 trước khi gộp main.
 
+## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
+Đã sửa, mỗi mục có test trong `test/nap-sua.test.js`: DB nâng cấp không còn cho người mới hạn mức 2.000 đ (dòng đã tạo sai được sửa một lần); chuyển thiếu rồi bù hay chuyển hai lần cùng mã thì nhân viên cộng được khoản thêm sau khi xác nhận; nâng cấp từ xu giữ nguyên hạng VIP, nạp cũ không lấp đầy hạn mức, giữ ngưỡng VIP, mức rút, tên gói đã đặt; đường nạp có ngưỡng cả hệ thống 125.000 chip/24 giờ; trang quản trị có danh sách lệnh chờ. Lỗi tăng đồng khi rút (lệnh cũ giữ chip) đã được sửa từ trước, không đổi thêm. `node --test` 1767/1767.
+
+Đã tự chọn:
+- Ngưỡng 125.000 chip (5 × 25.000) chỉ cho đường nạp, mua, duyệt rút, tạo thẻ. Ngưỡng chung của quản trị giữ 50 triệu chip (5 × 10 triệu): hạ chung xuống thì mọi sự kiện, khuyến mãi lớn đều chờ người thứ hai.
+- Hạng VIP cũ quy 1 xu = 1.000 đ (cùng tỉ lệ ngưỡng cũ và mới). Lịch sử nạp, mua cũ tính vào hạn mức 1 xu = 10.000 đ (cùng tỉ lệ trần cũ và mới). Giao dịch cũ còn chờ vẫn theo số chip sẽ cấp.
+- Mức rút cũ chỉ giữ khi quản trị đã đổi khác mặc định; rút tối đa mỗi ngày không nới quá 20.000 chip.
+- Đổi câu "đã được cộng rồi, không cộng lần hai" thành "khoản chuyển thêm chờ nhân viên xem" (18 tệp ngôn ngữ, bản máy dịch).
+
+Chờ bạn: hạn mức tự đặt cũ đang quy 1 xu = 100.000 đ rồi kẹp trần (ca trước chọn), nên người tự giới hạn 500 xu thành 20 triệu đ/ngày, lỏng hơn ý họ. Đổi sang 1 xu = 10.000 đ không?
+
+Cần review độc lập (agent khác) trước khi gộp main, cùng bốn commit của `ca-2812-0415`.
+
 ## Đang chạy (28/12, phiên `dem-2712`)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
 - Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.

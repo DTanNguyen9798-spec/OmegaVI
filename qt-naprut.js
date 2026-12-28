@@ -13,7 +13,7 @@ function bangNap() {
   const cs = D.quyen.cs;
   return bang(['Mã', 'Lúc', 'Người chơi', 'Tiền', 'Chip', 'Nội dung', 'Trạng thái', 'Việc'], D.gd.map(g => [esc(g.ma), gio(g.at), nguoi(g), tienDong(g.tien, g.dv), fmt(g.chip), `${esc(g.nd || '(trống)')}<p class="mo">${esc(g.den)}<br>Phiên gửi: ${esc(g.nguoiGui ?? '-')}</p>`,
     `<span class="tt ${g.tt}">${esc(D.ttTen[g.tt])}</span>${g.vi ? `<p class="mo">${esc(D.viTen[g.vi])}</p>` : ''}${g.gan && !g.xlLuc ? `<p class="mo">Gán bởi ${esc(g.gan)}</p>` : ''}${xl(g)}`,
-    cs && !g.xlLuc ? `<div class="viec">${g.nguon === 'the' ? '' : `<button data-gan="${g.id}">Gán người chơi</button>`}${g.pid ? `<button data-cong="${g.id}" data-pid="${g.pid}">Cộng tay</button>` : ''}<button data-tuchoi="${g.id}">Từ chối</button></div>` : '']), 'Không có giao dịch nào.');
+    cs && !g.xlLuc ? `<div class="viec">${g.nguon === 'the' ? '' : `<button data-gan="${g.id}">Gán người chơi</button>`}${g.pid ? `<button data-cong="${g.id}" data-pid="${g.pid}"${g.daCong ? ' data-them="1"' : ''}>${g.daCong ? 'Cộng khoản chuyển thêm' : 'Cộng tay'}</button>` : ''}<button data-tuchoi="${g.id}">Từ chối</button></div>` : '']), 'Không có giao dịch nào.');
 }
 const bangRut = () => bang(['Lệnh', 'Lúc', 'Người chơi', 'Chip', 'Tiền', 'Tài khoản nhận giả', 'Trạng thái', 'Việc'], D.rut.map(r => [esc(r.ma), gio(r.at), nguoi(r), fmt(r.chip), tienDong(r.tien, r.dv), esc(r.den), `<span class="tt ${r.tt}">${esc(D.ttRut[r.tt])}</span>${xl(r)}`,
   D.quyen.cs && r.tt === 'cho' ? `<div class="viec"><button data-duyet="${r.id}">Duyệt</button><button data-tra="${r.id}">Từ chối, trả chip</button></div>` : '']), 'Không có lệnh rút nào.');
@@ -82,11 +82,12 @@ function noiKm() {
 }
 // Tra cuu mot nguoi choi: lenh dang cho va da xong, giao dich, lenh rut
 const traXem = r => `<div class="card"><h2>${esc(r.ten)} #${r.pid}</h2><p>Tổng nạp: ${fmt(r.tong)} đ${r.vip ? ` · ${esc(r.vip.ten)}` : ''}</p><h2>Lệnh nạp</h2>${bang(['Mã', 'Lúc', 'Tiền', 'Chip', 'Tài khoản nhận', 'Trạng thái'], r.lenh.map(l => [esc(l.ma), gio(l.at), fmt(l.tien) + ' đ', fmt(l.tt === 'cong' || l.tt === 'congKhac' ? l.nhan : l.chip), esc(l.tk.ten + ' ' + l.tk.so), `<span class="tt ${l.tt}">${esc(l.ttTen)}</span>`]), 'Chưa có lệnh nạp nào.')}<h2>Giao dịch</h2>${bang(['Mã', 'Lúc', 'Tiền', 'Nội dung', 'Trạng thái'], r.gd.map(g => [esc(g.ma), gio(g.at), tienDong(g.tien, g.dv), esc(g.nd || ''), `<span class="tt ${g.tt}">${esc(D.ttTen[g.tt])}</span>`]), 'Chưa có giao dịch nào.')}<h2>Lệnh rút</h2>${bang(['Lệnh', 'Lúc', 'Chip', 'Tiền', 'Trạng thái'], r.rut.map(x => [esc(x.ma), gio(x.at), fmt(x.chip), tienDong(x.tien, x.dv), `<span class="tt ${x.tt}">${esc(D.ttRut[x.tt])}</span>`]), 'Chưa có lệnh rút nào.')}</div>`;
-const ds = () => tab === 'nap' ? bangNap() : bangRut();
+const lenhCho = () => `<h2>Lệnh nạp chờ chuyển tiền (${fmt(D.dem.lenh)})</h2>${bang(['Mã', 'Lúc', 'Người chơi', 'Tiền', 'Chip', 'Tài khoản nhận', 'Hết hạn'], (D.lenhCho ?? []).map(l => [esc(l.ma), gio(l.at), nguoi(l), tienDong(l.tien, 'dong'), fmt(l.chip), esc(l.den ?? ''), gio(l.han)]), 'Không có lệnh nào đang chờ.')}`;
+const ds = () => tab === 'nap' ? `${lenhCho()}<h2>Giao dịch</h2>${bangNap()}` : bangRut();
 function noi() {
   const nut = (ten, fn) => document.querySelectorAll(`[data-${ten}]`).forEach(b => { b.onclick = () => fn(+b.dataset[ten], b); }), hoi = (viec, fn) => { const reason = lyDo(viec); if (reason !== null) fn(reason); };
   nut('gan', gd => { const ten = prompt('Tên tài khoản người chơi:'); if (ten) hoi(`Gán giao dịch cho ${ten}.`, reason => lam(() => api2('/gan', { gd, ten, reason }), 'Đã gán. Kiểm lại rồi bấm Cộng tay.')); });
-  nut('cong', (gd, b) => hoi('Cộng chip cho giao dịch này.', reason => lam(() => api2('/cong', { gd, pid: +b.dataset.pid, reason }), r => `Đã cộng ${fmt(r.chip)} chip.`)));
+  nut('cong', (gd, b) => hoi(b.dataset.them ? 'Mã lệnh này đã được cộng một lần. Chỉ cộng nếu đây là khoản tiền chuyển thêm.' : 'Cộng chip cho giao dịch này.', reason => lam(() => api2('/cong', { gd, pid: +b.dataset.pid, reason, ...(b.dataset.them ? { them: true } : {}) }), r => `Đã cộng ${fmt(r.chip)} chip.`)));
   nut('tuchoi', gd => hoi('Từ chối giao dịch này.', reason => lam(() => api2('/tuchoi', { gd, reason }), 'Đã từ chối.')));
   nut('duyet', id => hoi('Duyệt lệnh rút giả lập này.', reason => lam(() => api2('/rut', { id, duyet: true, reason }), 'Đã duyệt (giả lập).')));
   nut('tra', id => hoi('Từ chối lệnh rút và trả chip.', reason => lam(() => api2('/rut', { id, duyet: false, reason }), 'Đã từ chối, chip đã trả về ví.')));

@@ -2871,7 +2871,7 @@ Lệnh nạp|Deposit orders
 Tổng nạp: #|Total deposits: #
 Chưa có lệnh nạp nào.|No deposit orders yet.
 Trở về|Back
-Lệnh nạp này đã được cộng rồi, không cộng lần hai.|This deposit order was already credited, not credited twice.
+Lệnh nạp này đã được cộng rồi, khoản chuyển thêm chờ nhân viên xem.|इस जमा ऑर्डर के चिप पहले ही जुड़ चुके हैं। अतिरिक्त ट्रांसफ़र कर्मचारी की जाँच की प्रतीक्षा में है।
 Lệnh nạp đã bị hủy.|This deposit order was cancelled.
 Lệnh nạp đã hết hạn.|This deposit order has expired.
 Lệnh nạp này thuộc người chơi khác.|This deposit order belongs to another player.

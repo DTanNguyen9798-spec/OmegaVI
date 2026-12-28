@@ -822,8 +822,8 @@ test('quy đổi cũ thống nhất (1 chip cũ = 1.000 đ): hạn mức cũ đ�
   const han = id => qq('SELECT ngay, thang FROM ch_nguoi WHERE pid = ?').get(id);
   assert.deepEqual([han(pm.id).ngay, han(pm.id).thang], [10000000, 100000000], '100 xu = 10 triệu đ ngày; 2.000 xu tháng = 200 triệu đ, kẹp về trần 100 triệu đ');
   assert.equal(han(pg.id).ngay, 20000000, '2.000 xu là 200 triệu đ, kẹp về trần 20 triệu đ ngày');
-  // (b) VIP cũ: 4 USD cũ = 40.000 chip = 40 triệu đ, bằng đúng mức Kim cương
-  m.app.q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo) VALUES(900001, ?, '(cũ)', 'cong', ?, 400, 40000, 'cũ')").run(Date.now(), pv.id);
+  // (b) VIP cũ giữ nguyên hạng: 400 USD cũ (40.000 xu) đúng mức Kim cương cũ thì vẫn Kim cương (1.000 xu = 1 triệu đ, cùng tỉ lệ với ngưỡng)
+  m.app.q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo) VALUES(900001, ?, '(cũ)', 'cong', ?, 40000, 4000000, 'cũ')").run(Date.now(), pv.id);
   const vip = (await pv.get('nr')).j.vip; assert.equal(vip.ma, 'kimcuong'); assert.equal(vip.tong, 40000000);
   // (c) Giao dịch cũ chờ 30.000 chip (30 triệu đ) vượt hạn mức ngày 20 triệu: chặn; 20.000 chip đúng bằng hạn mức: cộng được
   m.app.q("INSERT INTO nr_gd(at, ma, nguon, gui, tk, den, tien, chip, nd, pid, dau) VALUES(?, 'GL-CUQUA1', 'nganhang', ?, 1, 'x', 300, 30000, 'ten', ?, 'cho')").run(Date.now(), pg.id, pg.id);
