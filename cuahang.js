@@ -73,7 +73,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     const r = q('SELECT json FROM ch_cau').get(), v = r && JSON.parse(r.json);
     if (v?.donvi === 'dong') return v.goi;
     const cu = Array.isArray(v) ? v : [];
-    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, ten: typeof c.ten === 'string' && c.ten.trim() && c.ten.length <= 30 ? c.ten : g.ten, bat: c.bat === true } : cu.length ? { ...g, bat: false } : g; });
+    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, ten: typeof c.ten === 'string' && c.ten.trim() && c.ten.length <= 30 ? c.ten : g.ten, bat: c.bat === true } : cu.some(x => GOI.some(y => y.id === x?.id)) ? { ...g, bat: false } : g; }); // bang cu chi co ma rieng thi dung mac dinh, khong de cua hang trong
   };
   const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid, ngay, thang) VALUES(?, ?, ?)').run(pid, TRAN.ngay, TRAN.thang), // ghi ro: DB cu con mac dinh cot cu
      q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));

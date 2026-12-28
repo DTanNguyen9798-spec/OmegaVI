@@ -238,3 +238,13 @@ test('N: trang nạp, trang chờ, app ngân hàng: mọi đoạn chữ đều d
   for (const m of ['en', 'zhcn', 'zhtw', 'ja', 'ko', 'th', 'ru', 'km', 'lo']) { const c = nap(m); assert.deepEqual(chu.filter(s => /[đơưăạ-ỹ]/i.test(c.enDich(s))).map(s => [s, c.enDich(s)]), [], m); }
   const en = nap('en').enDich; assert.equal(en('Lệnh nạp'), 'Deposit order'); assert.equal(en('Nhận 1.500 chip khi tiền về đúng số tiền, đúng mã và đúng tài khoản.'), 'You get 1,500 chips once the money arrives with the right amount, code and account.');
 });
+
+test('rút đơn vị cũ quy 1/25 vào trần tuần, tháng: rút lớn trước nâng cấp không chặn hết kỳ', async t => {
+  const m = await mo(t), p = await m.nguoi('rut_cu'), dk = async () => (await p.get('nr')).j.dk;
+  await dk();
+  const cot = m.app.q("SELECT name, type, \"notnull\" nn, dflt_value d, pk FROM pragma_table_info('nr_rut')").all();
+  const gia = { pid: m.app.q("SELECT id FROM players WHERE name = 'rut_cu'").get().id, at: Date.now(), chip: 400000, dv: 'xu' };
+  const can = cot.filter(c => !c.pk && (c.name in gia || (c.nn && c.d === null)));
+  m.app.q(`INSERT INTO nr_rut(${can.map(c => c.name)}) VALUES(${can.map(() => '?')})`).run(...can.map(c => gia[c.name] ?? (c.type === 'TEXT' ? 'x' : 1)));
+  assert.equal((await dk()).daThang, 16000);
+});

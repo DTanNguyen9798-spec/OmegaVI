@@ -332,7 +332,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       truong(c, ['uid', 'key', 'ngan', 'tien']); dung(c);
       const key = khoaGui(c.body.key), { ngan, tien } = c.body, pid = c.player.id, k = cau();
       const cu = q('SELECT l.id, l.tien, t.ten FROM nr_lenh l LEFT JOIN nr_tk t ON t.id = l.tk WHERE l.pid = ? AND l.key = ?').get(pid, key);
-      if (cu && (cu.tien !== tien || cu.ten !== ngan)) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.');
+      // Ten khong con trong danh sach (quan tri vua doi ten): van la gui lai lenh cu
+      if (cu && (cu.tien !== tien || cu.ten !== ngan && nganDs().includes(ngan))) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.');
       if (cu) return { trung: true, lenh: lenhMot(cu.id) }; // gui lai cung khoa: tra lenh cu, khong tao them
       if (typeof ngan !== 'string' || !nganDs().includes(ngan)) loi(400, 'Chọn ngân hàng giả lập đang nhận.');
       if (!nguyen(tien, k.toiThieu, k.toiDa)) loi(400, `Mỗi lần nạp từ ${so(k.toiThieu)} đ đến ${so(k.toiDa)} đ.`);

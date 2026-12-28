@@ -70,8 +70,9 @@ function gan({ db, q, tx }) {
   // Lenh rut tu ngay dau tuan, dau thang toi nay (dang cho hoac da duyet)
   function daRut(pid, nay = Date.now()) {
     const ngay = t => new Date(t).toLocaleDateString('sv'), ky = dauKy(ngay(nay)), ra = { tuan: 0, thang: 0 };
-    for (const r of q("SELECT r.at, r.chip FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at > ? AND COALESCE(x.kq, 'duyet') = 'duyet'").all(pid, nay - 40 * 864e5)) {
-      const d = ngay(r.at); if (d >= ky.tuan) ra.tuan += r.chip; if (d >= ky.thang) ra.thang += r.chip;
+    for (const r of q("SELECT r.* FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at > ? AND COALESCE(x.kq, 'duyet') = 'duyet'").all(pid, nay - 40 * 864e5)) {
+      // Lenh don vi cu (xu) quy 1/25, cung ti le da ha tran: khong thi rut lon truoc nang cap chan het ky
+      const d = ngay(r.at), n = r.dv === 'xu' ? Math.ceil(r.chip / 25) : r.chip; if (d >= ky.tuan) ra.tuan += n; if (d >= ky.thang) ra.thang += n;
     }
     return ra;
   }
