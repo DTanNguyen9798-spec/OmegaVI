@@ -14,7 +14,7 @@ async function tai(het) {
       // Mat mang roi bam lai cung noi dung: cung khoa nen khong thanh hai giao dich
       const nd = JSON.stringify(b); if (khoaGui?.nd !== nd) khoaGui = { nd, key: crypto.randomUUID() };
       nut.disabled = true;
-      try { await api('nr/chuyen', { ...b, key: khoaGui.key }); khoaGui = null; f.tien.value = ''; bao('Đã chuyển (giả lập).'); await tai(); } catch (x) { if (x.status && x.status < 500) khoaGui = null; bao(x.message, true); }
+      try { await api('nr/chuyen', { ...b, key: khoaGui.key }); khoaGui = null; f.tien.value = ''; bao('Đã chuyển (giả lập).'); await tai(); } catch (x) { if (x.status && x.status < 500 && x.status !== 429) khoaGui = null; bao(x.message, true); }
       nut.disabled = false;
     };
   } catch (e) { if (het || e.status === 401) loiTrang(e); }
