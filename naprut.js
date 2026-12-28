@@ -94,8 +94,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     ${['nr_lenh', 'nr_lenh_xl'].map(chiThem).join('\n')}`);
   // Don vi tien: cot dv cua cac bang tien. Dong cu co dv = 'xu' (mac dinh cua ALTER), dong moi luon ghi dv = 'dong' tuong minh
   for (const b of ['nr_gd', 'nr_xl', 'nr_rut', 'nr_the']) if (!q(`SELECT 1 FROM pragma_table_info('${b}') WHERE name = 'dv'`).get()) db.exec(`ALTER TABLE ${b} ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'`);
-  // Tai khoan nhan gia: them dan cac so con thieu, khong sua dong nao da co
-  for (const [ten, ...sos] of NGAN) for (const sx of sos) if (!q('SELECT 1 FROM nr_tk WHERE so = ?').get(sx)) q('INSERT INTO nr_tk(ten, so) VALUES(?, ?)').run(ten, sx);
+  // Tai khoan nhan gia: them cac so con thieu MOT LAN (co nr_co). Da co so nao trong NGAN thi DB da seed roi: khong them lai so quan tri da doi hay xoa
+  db.exec('CREATE TABLE IF NOT EXISTS nr_co(ma TEXT PRIMARY KEY)');
+  if (!q("SELECT 1 FROM nr_co WHERE ma = 'tk-seed'").get()) {
+    const sos = NGAN.flatMap(([, ...s]) => s), da = q(`SELECT 1 FROM nr_tk WHERE so IN (${sos.map(() => '?').join(',')})`).get(...sos);
+    if (!da) for (const [ten, ...s] of NGAN) for (const sx of s) q('INSERT INTO nr_tk(ten, so) VALUES(?, ?)').run(ten, sx);
+    q("INSERT INTO nr_co VALUES('tk-seed')").run();
+  }
   const dk = DK.gan(store); // dieu kien cuoc cho chip thuong, tran rut tuan va thang
 
   // Goi cho nhieu chip hon muc rut: mua roi rut la loi. r: dong nhan lai cho 1 chip khi rut

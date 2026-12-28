@@ -643,3 +643,18 @@ test('coLichSu: thiếu bảng thì trả không, không văng lỗi (kiểm b�
   db.exec('CREATE TABLE nr_gd(id INTEGER, gui INTEGER, pid INTEGER); CREATE TABLE nr_gan(pid INTEGER); CREATE TABLE nr_xl(pid INTEGER); CREATE TABLE nr_lenh(pid INTEGER); CREATE TABLE nr_rut(pid INTEGER)');
   db.exec('INSERT INTO nr_rut(pid) VALUES(7)'); assert.ok(NR.coLichSu(q, 7), 'có lịch sử thì báo có'); assert.ok(!NR.coLichSu(q, 8));
 });
+
+test('tài khoản nhận giả tự thêm một lần: quản trị đổi GIA-000001 thì khởi động lại không mọc lại số cũ', async t => {
+  const m = await mo(t), q = await m.quan(), id = m.app.q("SELECT id FROM nr_tk WHERE so = 'GIA-000001'").get().id;
+  assert.equal((await q.lam('tk', { id, ten: 'Ngân hàng Sao Biển (giả lập)', so: 'GIA-000099', bat: true })).status, 200);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-seed-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')), qq = s => db.prepare(s); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const chay = () => NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
+  const so = () => qq('SELECT so FROM nr_tk ORDER BY id').all().map(x => x.so);
+  const truoc = so(); chay(); chay();
+  assert.deepEqual(so(), truoc, 'khởi động lại không thêm lại GIA-000001, không thêm số lạ');
+  assert.equal(qq("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000001'").get().n, 0); assert.equal(qq("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000099'").get().n, 1);
+  // DB cu chi co tai khoan goc: lan dau them du cac so con thieu, khong xoa so goc
+  db.exec("DELETE FROM nr_tk; DELETE FROM nr_co; INSERT INTO nr_tk(ten, so) VALUES('Goc (giả lập)', 'GIA-777777')"); chay();
+  assert.equal(so().length, 13); assert.ok(so().includes('GIA-777777')); assert.ok(so().includes('GIA-000012'));
+});
