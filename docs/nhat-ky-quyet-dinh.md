@@ -49,3 +49,4 @@
 | 24/12 | Gộp nhánh làm việc vào `main` | Chủ dự án giao làm phần chờ và tự quyết; `node --test` 584/584 | Được: revert commit gộp |
 | 26/12 | DEV: chip thưởng phải cược đủ 5 lần mới rút (quản trị cộng chip mặc định không tính); mỗi ván tính phần thắng thua thật, bắn cá tính tiền đạn; chưa đủ thì chặn cả lệnh rút | Chặn nhận quà rồi rút, chặn đặt hai cửa để quay vòng; Anh cho tối đa 10 lần | Được: tắt ở trang Nạp, rút quản trị |
 | 26/12 | DEV: trần rút 2 triệu chip mỗi tuần, 5 triệu mỗi tháng (thêm vào trần ngày) | Giữ trần ngày 500 nghìn không bị cộng dồn không giới hạn | Được: đặt 0 để bỏ |
+| 28/12 | DEV: trần rút còn 80.000 chip mỗi tuần, 200.000 mỗi tháng (thay dòng 26/12) | Đổi đơn vị 1 chip = 1.000 đ, trần cũ không còn chặn được gì; hạ cùng tỉ lệ 1/25 với trần ngày | Được: chỉnh ở trang quản trị |
