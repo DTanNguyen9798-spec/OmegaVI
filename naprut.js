@@ -278,13 +278,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     ...km.routes,
     // ---------- Nguoi choi ----------
     'GET /api/nr': player(0, c => {
-      const p = c.player, k = cau(), n = cuaHang.nguoi(p.id), s = chuan(p.name);
+      const p = c.player, k = cau(), n = cuaHang.nguoi(p.id), s = chuan(p.name), maCua = new Set(q('SELECT ma FROM nr_lenh WHERE pid = ?').all(p.id).map(x => x.ma));
       return {
         ten: p.name, uid: p.id, ver: p.ver, chip: JSON.parse(p.w).chip, tuoi: !!n.tuoi, tuKhoa: n.khoa_den > Date.now() ? n.khoa_den : 0, khoaCuoc: dangKhoa(q, p.id), khoaQt: !!n.khoa_qt, han: { ngay: n.ngay, thang: n.thang }, daMua: cuaHang.daMua(p.id),
         ngan: nganDs(), lenh: lenhDs(p.id), tk: q('SELECT id, ten, so FROM nr_tk WHERE bat = 1 AND xoa = 0 ORDER BY id').all(), trungTen: q("SELECT name FROM players WHERE loai = 'nguoi'").all().filter(x => chuan(x.name) === s).length > 1,
         muc: { dongNap: k.dongNap, dongRut: k.dongRut, toiThieu: k.toiThieu, toiDa: k.toiDa, ds: k.muc, rutMin: k.rutMin, rutNgay: k.rutNgay, rutDa: rutHomNay(p.id) }, dk: dk.cua(p.id), km: km.cuaNguoi(p, c.req), nhan: nhanCua(p.id),
         // Giao dich chua ro cua ai thi chi nguoi da bam chuyen thay
-        gd: gdDs('WHERE COALESCE(x.pid, y.pid, g.pid) = ?1 OR (g.gui = ?1 AND COALESCE(x.pid, y.pid, g.pid) IS NULL)', p.id).slice(0, 50).map(g => ({ id: g.id, at: g.at, ma: g.ma, nguon: g.nguon, tien: g.tien, dv: g.dv, chip: g.chip, tt: g.tt, ttTen: TT[g.tt], den: g.den, nd: g.gui === p.id ? g.nd : null, vi: g.vi && VI[g.vi], lydo: g.tt === 'tuchoi' ? g.lydo : null })), // nd (noi dung) chi tra cho nguoi gui: nguoi nhan khong thay ghi chu cua nguoi khac
+        gd: gdDs('WHERE COALESCE(x.pid, y.pid, g.pid) = ?1 OR (g.gui = ?1 AND COALESCE(x.pid, y.pid, g.pid) IS NULL)', p.id).slice(0, 50).map(g => ({ id: g.id, at: g.at, ma: g.ma, nguon: g.nguon, tien: g.tien, dv: g.dv, chip: g.chip, tt: g.tt, ttTen: TT[g.tt], den: g.den, nd: g.gui === p.id ? g.nd : null, lenh: g.gui === p.id && maCua.has(CHUAN_MA(g.nd)) ? CHUAN_MA(g.nd) : null, vi: g.vi && VI[g.vi], lydo: g.tt === 'tuchoi' ? g.lydo : null })), // nd (noi dung) chi tra cho nguoi gui: nguoi nhan khong thay ghi chu cua nguoi khac. lenh: ma lenh cua chinh giao dich nay (cung quy tac ma voi may chu), de app gom dung lenh
         rut: rutDs('WHERE r.pid = ?', p.id).slice(0, 50).map(r => ({ id: r.id, at: r.at, chip: r.chip, tien: r.tien, dv: r.dv, den: r.den, tt: r.tt, ttTen: TTR[r.tt], lydo: r.tt === 'tuchoi' ? r.lydo : null })),
         tong: tongNap(p.id), vip: vipCong(vip(p.id)), hang: HANG.map((h, i) => ({ ma: h.ma, ten: h.ten, tu: k.vip[h.ma], quyen: quyenLoi(i) })),
       };

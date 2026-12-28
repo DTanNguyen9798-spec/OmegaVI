@@ -931,3 +931,26 @@ test('DB cũ chưa có bảng mã đã cộng: khởi động lại thì điền
   assert.deepEqual(b.q('SELECT ma FROM nr_macong').all().map(x => x.ma), [L.ma], 'mã đã cộng được điền lại');
   assert.equal(b.q("SELECT 1 FROM nr_co WHERE ma = 'macong1'").get() ? 1 : 0, 1);
 });
+
+test('lịch sử nạp: chi tiết lệnh liệt kê mọi giao dịch cùng mã (đã hủy rồi cộng tay, sai tiền được cộng, chuyển thêm đang xem tay) với số tiền, chip, trạng thái thật', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_lich_su_6'), q = await m.quan();
+  const lenh = async () => (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const gui = async (L, chip, nd = L.ma) => { const r = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(chip), nd }); assert.equal(r.status, 200, r.chu); return (await q.xem()).gd.find(g => g.ma === r.j.ma); };
+  // (a) lenh da huy, chuyen dung tien roi cong tay
+  const A = await lenh(); assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: A.id })).status, 200);
+  const gA = await gui(A, 100); assert.equal((await q.lam('cong', { gd: gA.id, pid: p.id })).status, 200);
+  // (b) gui sai tien 50 duoc cong tay, lenh van cho
+  const B = await lenh(); const gB = await gui(B, 50); assert.equal((await q.lam('cong', { gd: gB.id, pid: p.id })).status, 200);
+  // (c) chuyen them lan nua cung ma, sai tien, dang xem tay
+  const gC = await gui(B, 30);
+  const h = hopTrang('naprut-web.js', (await p.get('nr')).j); await h.cho();
+  const ds = h.o.ds.innerHTML;
+  const chu = ds.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(chu, /Lệnh nạp 100\.000 đ 100 chip Đã hủy/, 'lệnh đã hủy hiện trạng thái thật');
+  assert.match(chu, /100\.000 đ 100 chip Đã cộng chip/, 'giao dịch cộng tay của lệnh đã hủy hiện trong chi tiết');
+  assert.match(chu, /Lệnh nạp 100\.000 đ 50 chip Đã cộng chip/, 'gửi sai tiền được cộng 50: lệnh hiện 50 chip đã nhận, không hiện 100');
+  assert.match(chu, /50\.000 đ 50 chip Đã cộng chip/, 'dòng giao dịch 50 đ đã cộng');
+  assert.match(chu, /30\.000 đ 30 chip Cần xem tay/, 'chuyển thêm cùng mã đang xem tay có dòng riêng');
+  assert.match(chu, /Lý do cần xem tay : Lệnh nạp này đã được cộng rồi/, 'ghi rõ lý do');
+  assert.equal(h.o.ds.innerHTML.split('Chuyển lúc').length - 1, 3, 'ba giao dịch, mỗi giao dịch một dòng');
+});
