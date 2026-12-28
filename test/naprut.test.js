@@ -669,3 +669,17 @@ test('chip hứa chốt lúc tạo lệnh: đổi đồng cho 1 chip trước kh
   assert.equal(m.app.q('SELECT chip FROM nr_gd WHERE ma = ?').get(r.j.ma).chip, 100);
   await m.khop(q);
 });
+
+test('cộng hai lần: chuyển sai số tiền rồi đúng số tiền thì cộng tay giao dịch sai không cộng thêm được', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_cong_hai'), q = await m.quan(), ten = 'nguoi_cong_hai';
+  const l = (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const sai = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: l.tk.id, tien: DL(90), nd: l.ma }); assert.equal(sai.status, 200);
+  const gdSai = (await q.xem()).gd.find(g => g.ma === sai.j.ma); assert.equal(gdSai.tt, 'xem');
+  assert.equal((await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: l.tk.id, tien: DL(100), nd: l.ma })).status, 200);
+  assert.equal(p.chip(), 100, 'đúng 100 chip, tự cộng một lần');
+  await q.lam('gan', { gd: gdSai.id, ten }); assert.equal((await q.xem()).gd.find(g => g.id === gdSai.id).tt, 'cho', 'đã gán, chờ cộng tay');
+  const r = await q.lam('cong', { gd: gdSai.id, pid: p.id });
+  assert.equal(r.status, 409); assert.match(r.chu, /đã được cộng rồi/); assert.equal(p.chip(), 100, 'không cộng thêm 90 chip');
+  assert.equal((await p.toi()).lenh[0].tt, 'cong');
+  await m.khop(q);
+});
