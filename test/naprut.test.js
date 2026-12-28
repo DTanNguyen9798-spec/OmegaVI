@@ -918,7 +918,7 @@ test('giao dịch sai tiền của A gán cho B rồi cộng: chuyển đúng c�
   const gDung = (await q.xem()).gd.find(g => g.ma === dung.j.ma);
   assert.equal(gDung.vi, 'lenhDaCong', 'mã đã cộng cho B: chuyển đúng không tự cộng cho A'); assert.equal(a.chip(), 0, 'A không được cộng 100 chip');
   assert.equal((await q.lam('cong', { gd: gDung.id, pid: a.id })).status, 409, 'cộng tay cũng không cộng lần hai');
-  assert.equal((await a.toi()).lenh.find(l => l.id === L.id).tt, 'cong', 'lệnh đã có kết quả cộng');
+  assert.equal((await a.toi()).lenh.find(l => l.id === L.id).tt, 'congKhac', 'lệnh đã có kết quả nhưng cộng cho người khác: trạng thái riêng, không ghi là đã cộng cho A');
   assert.equal(b.chip(), 50); await m.khop(q);
 });
 
@@ -975,4 +975,39 @@ test('mã lệnh: SQL và JS cho cùng kết quả với mọi ký tự khoảng
   const sql = NR.MA_SQL('?1'), st = d.prepare(`SELECT ${sql} v`);
   for (const x of mau) assert.equal(st.get(x).v, NR.CHUAN_MA(x), JSON.stringify(x));
   assert.equal(NR.CHUAN_MA('nap\tabc\u2028d'), 'NAPABCD');
+});
+
+test('lệnh gửi sai tiền rồi cộng cho chính chủ: người nhận thấy đúng chip thực nhận (50, không phải 100), kể cả khi giao dịch đã bị cắt khỏi 50 dòng đầu', async t => {
+  const m = await mo(t), a = await m.nguoi('nguoi_nhan_sai'), b = await m.nguoi('nguoi_gui_sai'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const r = await b.post('nr/chuyen', { uid: b.id, key: khoa(), tk: L.tk.id, tien: DL(50), nd: L.ma }); assert.equal(r.status, 200, r.chu);
+  const gB = (await q.xem()).gd.find(g => g.ma === r.j.ma); assert.equal(gB.vi, 'nguoiKhac', 'gửi lệnh của người khác thì vào xem tay');
+  assert.equal((await q.lam('cong', { gd: gB.id, pid: a.id })).status, 200); assert.equal(a.chip(), 50, 'ví +50');
+  for (let i = 0; i < 50; i++) assert.equal((await a.chuyenTho('ghi chu ' + i, 1)).status, 200); // 50 dòng mới của chính A đẩy giao dịch cũ khỏi danh sách
+  const toi = (await a.toi()).lenh.find(x => x.id === L.id);
+  assert.equal((await a.toi()).gd.some(g => g.ma === r.j.ma), false, 'giao dịch đã bị cắt khỏi danh sách');
+  assert.deepEqual([toi.tt, toi.chip, toi.nhan], ['cong', 100, 50], 'máy chủ trả chip thực nhận 50, không phải chip chốt 100');
+  const h = hopTrang('naprut-web.js', await a.toi()); await h.cho();
+  assert.match(h.o.ds.innerHTML.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Lệnh nạp 100\.000 đ 50 chip Đã cộng chip/, 'giao diện hiện 50 chip');
+  await m.khop(q);
+});
+
+test('lệnh được cộng cho người khác: người có lệnh thấy trạng thái riêng, 0 chip, không thấy tên người nhận; người nhận thấy đúng số chip của mình', async t => {
+  const m = await mo(t), a = await m.nguoi('nguoi_co_lenh_2'), b = await m.nguoi('nguoi_gui_2'), c = await m.nguoi('nguoi_duoc_cong'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const r = await b.post('nr/chuyen', { uid: b.id, key: khoa(), tk: L.tk.id, tien: DL(50), nd: L.ma }); assert.equal(r.status, 200, r.chu);
+  const gB = (await q.xem()).gd.find(g => g.ma === r.j.ma);
+  assert.equal((await q.lam('gan', { gd: gB.id, ten: c.ten })).status, 200);
+  assert.equal((await q.lam('cong', { gd: gB.id, pid: c.id })).status, 200); assert.equal(c.chip(), 50, 'người được cộng nhận 50');
+  const toi = (await a.toi()).lenh.find(x => x.id === L.id);
+  assert.deepEqual([toi.tt, toi.ttTen, toi.nhan], ['congKhac', 'Đã cộng cho người khác', 0], 'không ghi là đã cộng chip cho mình');
+  assert.ok(!JSON.stringify(toi).includes(c.ten), 'không lộ tên người được cộng');
+  assert.equal(a.chip(), 0);
+  const h = hopTrang('naprut-web.js', await a.toi()); await h.cho();
+  const chu = h.o.ds.innerHTML.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(chu, /Lệnh nạp 100\.000 đ 0 chip Đã cộng cho người khác/); assert.ok(!chu.includes(c.ten), 'giao diện không lộ tên');
+  const hc = hopTrang('naprut-web.js', await c.toi()); await hc.cho();
+  assert.equal((await c.toi()).lenh.length, 0, 'người được cộng không có lệnh nào');
+  assert.doesNotMatch(doc('qt-naprut.js'), /fmt\(l\.chip\), esc\(l\.tk/, 'trang quản trị không in chip chốt cho lệnh đã cộng');
+  await m.khop(q);
 });
