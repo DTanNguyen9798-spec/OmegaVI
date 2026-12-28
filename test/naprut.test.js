@@ -658,3 +658,14 @@ test('tài khoản nhận giả tự thêm một lần: quản trị đổi GIA-
   db.exec("DELETE FROM nr_tk; DELETE FROM nr_co; INSERT INTO nr_tk(ten, so) VALUES('Goc (giả lập)', 'GIA-777777')"); chay();
   assert.equal(so().length, 13); assert.ok(so().includes('GIA-777777')); assert.ok(so().includes('GIA-000012'));
 });
+
+test('chip hứa chốt lúc tạo lệnh: đổi đồng cho 1 chip trước khi chuyển vẫn cộng đúng số chip đã hứa', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_ti_gia'), q = await m.quan();
+  const l = (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  assert.equal(l.chip, 100, 'lệnh ghi 100 chip theo 1.000 đ');
+  assert.equal((await q.cau({ dongNap: 2000 })).status, 200, 'chủ đổi đồng cho 1 chip khi nạp');
+  const r = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: l.tk.id, tien: DL(100), nd: l.ma });
+  assert.equal(r.status, 200, r.chu); assert.equal(p.chip(), 100, 'cộng đúng 100 chip đã hứa, không còn 50');
+  assert.equal(m.app.q('SELECT chip FROM nr_gd WHERE ma = ?').get(r.j.ma).chip, 100);
+  await m.khop(q);
+});
