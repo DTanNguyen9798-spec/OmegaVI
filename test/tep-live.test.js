@@ -1,6 +1,6 @@
 // LIVE theo DANH SACH CHO PHEP: thua mot tep, mot duong API hay mot tep trong goi la bao loi
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net'), vm = require('node:vm'), crypto = require('node:crypto');
-const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi, CAM } = require('../dong-goi.js');
+const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU, NGU_DEV } = require('../tep-live.js'), { dongGoi, CAM } = require('../dong-goi.js');
 // Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
 const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
 const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => donTam(d)); return d; };
@@ -44,7 +44,7 @@ test('mọi tệp mà CSS, JS của LIVE gọi tiếp đều mở được trên
   const thieu = []; for (const [u, f] of goi) if ((await lay(u))[0] !== 200) thieu.push(`${f} gọi ${u}`);
   assert.deepEqual(thieu, [], 'thiếu trong tep-live.js hoặc không có tệp');
   // Ban dich nap theo ma ngon ngu: tep nao co trong g/ cung phai khai
-  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^ngu[a-z]+\.js$/.test(f) && !G.includes(f)), []);
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^ngu[a-z]+\.js$/.test(f) && !G.includes(f) && !NGU_DEV.includes(f)), []);
 });
 test('tệp thử của bài trên luôn được dọn, kể cả khi lỗi hay thoát giữa chừng', async t => {
   const con = () => fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^thutep/.test(f)); assert.deepEqual(con(), [], 'tệp rác trong g/');
