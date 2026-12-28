@@ -499,6 +499,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const routes = {
     'GET /api/state': pub(0, c => {
       const p = playerOf(c), out = { moiTruong: MOI, ban: BAN, ...(khoaVi && { khoaVi }), cfg: publicCfg(), user: null };
+      const kmDiem = p && dev?.kmDiem ? dev.kmDiem(store, p.id) : 0; // khuyen mai nap tang ti le thua (chi ban DEV co dev.kmDiem; LIVE thi dev la null, truong nay khong bao gio co): chi nguoi dang nhan moi co
+      if (kmDiem) out.cfg = { ...out.cfg, kmDiem };
       if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
     }),

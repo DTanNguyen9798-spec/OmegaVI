@@ -206,7 +206,15 @@ const TILE = (() => {
     x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && !LU_VUNG[id] ? ' mỗi bước' : ''}${hu[id] ? ' (chưa tính hũ)' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
     e.after(x);
   }
-  // Dong luat cua hu
+/*{DEV*/  // Khuyen mai nap tang ti le thua: nguoi dang nhan khuyen mai thay muc giam cua minh ngay duoi tỉ lệ chung. CFG.kmDiem chi co o tai khoan do (server.js)
+  function vietKm(id) {
+    const d = typeof CFG !== 'undefined' ? CFG.kmDiem : 0; if (!d || laCa(id)) return;
+    const body = $('body'); if (!body?.querySelectorAll || body.querySelector('.km-chu')) return;
+    const p = mucCua(id), a = vi(Math.abs(d)), x = document.createElement('p'); x.className = 'rule km-chu';
+    x.textContent = `Riêng bạn đang nhận khuyến mãi nạp: mỗi lần đặt cược, ${d > 0 ? `phần thua thêm là ${a}% tiền cược, nên tỉ lệ trả của bạn giảm ${a} điểm` : `phần thua ít đi ${a}% tiền cược, nên tỉ lệ trả của bạn tăng ${a} điểm`}${p === undefined ? '.' : `, còn khoảng ${vi(p - d)}%.`}`;
+    const e = [...body.querySelectorAll('.rule')].at(-1); if (e) e.after(x); else body.append(x);
+  }
+/*LIVE:}*/  // Dong luat cua hu
   function vietHu(id) {
     const h = hu[id], body = $('body');
     if (!h || !body?.querySelectorAll || body.querySelector('.hu-chu')) return;
@@ -216,7 +224,7 @@ const TILE = (() => {
     const e = [...body.querySelectorAll('.rule')].at(-1);
     if (e) e.after(x); else body.append(x);
   }
-  for (const id of moiTro()) if (PLAY[id]) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); if (TRO[id]) vietLuat(id); vietHu(id); return r; }; }
+  for (const id of moiTro()) if (PLAY[id]) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); if (TRO[id]) vietLuat(id); vietHu(id);/*{DEV*/ vietKm(id);/*LIVE:}*/ return r; }; }
   // Tro nap sau tep nay (Than Tai, Kho Ngoc, Bai Cao) van phai ghi dong hu khi hu dang bat
   const daGhi = new Set(moiTro().filter(id => PLAY[id]));
   if (typeof addEventListener === 'function') addEventListener('DOMContentLoaded', () => {

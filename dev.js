@@ -162,7 +162,7 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
   '/toi': 'dev/toi.html', '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'congbang-tinh.js', '/congbang-tinh.js': 'congbang-tinh.js', '/dev/tinhlai-tho.js': 'dev/tinhlai-tho.js',
   '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js', '/dev/maynghi-quantri.js': 'dev/maynghi-quantri.js' };
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
-const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './vanban-qt.js', './vungtuoi.js', './dev/caudao.js', './lehoi.js', './dev/mucban.js'];
+const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './vanban-qt.js', './vungtuoi.js', './dev/caudao.js', './lehoi.js', './dev/mucban.js', './dev/kmtile.js'];
 function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so chip lech
   let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {};
   const soNghi = taoSoNghi(); // do thoi gian cho cua may nghi
@@ -178,6 +178,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
     them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => dk?.dong(),
+    kmDiem: (store, pid) => require('./dev/kmtile.js').diemTuDb(store, pid), // server.js gui kem tai khoan dang nhan khuyen mai tang ti le thua
     choThan: 120000, // tep quang cao lon (lehoi.js) can lau hon 15 giay; DEV chi nghe tren may nay
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
@@ -205,6 +206,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
       const nghiDev = nghi && { ...nghi, cap: () => ({ ghe: store.q('SELECT tro, ghe FROM dev_maycap').all(), hoc: store.q('SELECT tro, cap, th FROM dev_mayhoc WHERE th IS NOT NULL').all() }),
         can: (tro, g) => nghi.can(tro, g) || (tro === 'phom' && !g?.cap && (g?.capMay ?? capPhom()).some(c => c >= 4)) };
       const choi = taoChoi({ nghi: nghiDev, cb, ghiNghi, chan: (...a) => chanDat(...a), traVe: (...a) => traDat(...a), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
+        kmDiem: pid => require('./dev/kmtile.js').diemTuDb(store, pid), // khuyen mai nap tang ti le thua (dev/kmtile.js)
         onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         cuDev: { // cong cu ep bai, chi co o DEV
           tay: ban, epSo: (pid, so) => nguon(pid, 'epbai', 'chip', so),
