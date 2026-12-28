@@ -5,6 +5,7 @@
 // Ti le tra hien cho nguoi do = ti le chung - diem. Muc chung trong g/tile.js khong doi.
 const KM_TOI_DA = 10, KM_BUOC = 0.5;
 
+const { phiKm } = require('../choi.js');
 // Gia tri ve dung khoang -10..+10. Khong phai so hoac gia tri la thi thanh 0 (khong tinh gi)
 const kmDiem = v => (typeof v === 'number' && Number.isFinite(v) ? Math.max(-KM_TOI_DA, Math.min(KM_TOI_DA, v)) : 0);
 // Cau hinh doc tu cfg, luon tra ve dang hop le
@@ -18,7 +19,7 @@ function diemNguoi(store, cfg, pid) {
 // Doc cau hinh tu bang config roi tinh diem cho mot nguoi (dev.js goi moi lan dat cuoc va khi tai trang)
 const diemTuDb = (store, pid) => diemNguoi(store, JSON.parse(store.q('SELECT json FROM config').get().json), pid);
 // Phi tru them cho mot lan dat cuoc (chip nguyen). Diem am thi phi am: nha cai tra lai, chi dung khi quan tri chu dong dat
-const phiCuoc = (cuoc, diem) => (diem && cuoc > 0 ? Math.round(cuoc * diem / 100) : 0);
+const phiCuoc = phiKm; // cong thuc chung trong choi.js (trang /toi tinh lai cung cong thuc)
 
 // Duong quan tri (DEV, dev.js gan qua THEM): doc va bat tat. Ghi thang bang config nhu quantri.js setCfg; ghi nhat ky quan tri
 function gan({ store, Err, admin, reason }) {

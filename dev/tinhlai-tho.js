@@ -34,13 +34,14 @@
   const giong = (a, b) => JSON.stringify(xep(a)) === JSON.stringify(xep(b));
   const mucDung = ({ tile, hu }) => (tile === null || TILE.hop(tile)) && (hu === null || (Number.isSafeInteger(hu.n) && hu.n > 0 && Number.isSafeInteger(hu.x) && hu.x > 0));
 
-  function motBuoc(b, ap, r) {
+  // km: diem khuyen mai nap cua nguoi choi luc mo van (ap.km trong cam ket). Phi = cuoc x km / 100, tru them ngoai cuoc (choi.js phiKm)
+  function motBuoc(b, ap, r, km) {
     const luat = C.LUAT[b.tro], [{ cuoc }] = b.buoc, tile = ap.tile ?? undefined;
     if (b.buoc.length !== 1) throw new Lech('lenh');
     const dat = luat.kiem(cuoc); if (!dat) throw new Lech('lenh');
     const [kq, tra] = C.voiNguon(r, () => { const kq = luat.rut(r, undefined, cuoc, tile); return [kq, luat.tra(cuoc, kq, tile)]; }, true);
     const song = luat.song?.(cuoc, kq, tra); if (song) kq.live = song;
-    return { kq, dat, tra, hu: C.rutHu(b.tro, ap.hu, dat, tra, r) };
+    return { kq, dat, tra, hu: C.rutHu(b.tro, ap.hu, dat, tra, r), phi: C.phiKm(dat, km) };
   }
   // Dieu: gio thu day la gio may chu ghi. Van an thi dat dong ho dung luc he so cham muc bien lai noi, van dut thi dung gio cua lenh cuoi
   function gioDieu(b) {
@@ -49,14 +50,14 @@
     while (a < z) { const m = (a + z) >> 1; if (dvMul(m) >= out) z = m; else a = m + 1; }
     return t0 + a;
   }
-  function nhieuBuoc(b, ap, r) {
-    const luat = C.NHIEU[b.tro], tile = ap.tile ?? undefined, gio = Date.now, dieu = b.tro === 'dieu'; let g, back, dat = 0;
+  function nhieuBuoc(b, ap, r, km) {
+    const luat = C.NHIEU[b.tro], tile = ap.tile ?? undefined, gio = Date.now, dieu = b.tro === 'dieu'; let g, back, dat = 0, phi = 0;
     try {
       b.buoc.forEach(({ cuoc }, i) => {
         const viec = cuoc.viec, cuoi = i === b.buoc.length - 1;
         if (back !== undefined || (viec === 'mo') !== !i || (i && !Object.hasOwn(luat.viec, viec))) throw new Lech('lenh');
         const them = i ? luat.them?.[viec]?.(cuoc) : luat.mo.dat(cuoc); if (them === 0) throw new Lech('lenh');
-        dat += them ?? 0;
+        dat += them ?? 0; phi += C.phiKm(them ?? 0, km); // moi buoc lam tron rieng, nhu chotBuoc
         if (dieu) { const luc = !i ? b.kq.live.t0 : gioDieu(b); Date.now = () => luc; }
         if (dieu && i && !cuoi) { if (viec !== 'xem') throw new Lech('lenh'); g.buoc++; return; } // hoi khi day chua dut
         C.voiNguon(r, () => C.theoTile(b.tro, tile, () => {
@@ -69,7 +70,7 @@
       g.done = true; g.back = back;
       const tong = C.tongDat(luat, g), hu = C.rutHu(b.tro, ap.hu, tong, back, r), kq = { nhieu: 1, live: C.xemVan(luat, g), tong };
       if (dieu) kq.live.ms = b.kq.live.ms; // so mili giay da bay chi de hien
-      return { kq, dat, tra: back, hu, ...(dieu && { kieu: 'dieu' }) };
+      return { kq, dat, tra: back, hu, phi, ...(dieu && { kieu: 'dieu' }) };
     } finally { Date.now = gio; }
   }
   // Casino Live: chip le lam tron bang so rieng cua may chu, khong nam trong day so, nen tien tra chi biet trong khoang [tra, traMax]
@@ -99,12 +100,13 @@
       chung.bang = C.theoTile(b.tro, ap.tile ?? undefined, () => TILE.TRO[b.tro]?.cua() ?? []);
       // Muc tra man choi da gui kem luc dat
       if (('tile' in cuoc && cuoc.tile !== ap.tile) || ('hu' in cuoc && !giong(cuoc.hu, ap.hu))) lech.push({ k: 'muc' });
-      const m = (b.live ? live : Object.hasOwn(C.LUAT, b.tro) ? motBuoc : nhieuBuoc)(b, ap, r);
+      const km = b.live ? 0 : ap.km ?? 0; // diem khuyen mai luc mo van, chi van thuong co phi (Casino Live xu ly rieng)
+      const m = (b.live ? live : Object.hasOwn(C.LUAT, b.tro) ? motBuoc : nhieuBuoc)(b, ap, r, km);
       if (r.i !== rut.length) lech.push({ k: 'day' });
       m.kq = chep(m.kq);
       if (!giong(m.kq, b.kq)) lech.push({ k: 'kq', may: m.kq });
       if (m.dat !== b.dat) lech.push({ k: 'dat', may: m.dat, bl: b.dat });
-      const tra = b.tra - b.hu; if (!(tra >= m.tra && tra <= (m.traMax ?? m.tra))) lech.push({ k: 'tra', may: m.tra, bl: tra });
+      const tra = b.tra - b.hu + (m.phi ?? 0); if (!(tra >= m.tra && tra <= (m.traMax ?? m.tra))) lech.push({ k: 'tra', may: m.tra, bl: tra - (m.phi ?? 0) }); // bien lai luu tien sau phi: cong phi lai de so voi tien tra cua luat
       if (m.hu !== b.hu) lech.push({ k: 'hu', may: m.hu, bl: b.hu });
       return { ...chung, tt: lech.length ? 'lech' : 'khop', lech, dat: m.dat, tra: m.tra, traMax: m.traMax, hu: m.hu, kieu: m.kieu };
     } catch (e) { return { ...chung, tt: 'lech', lech: [...lech, { k: e instanceof Lech ? e.k : 'lenh' }] }; } // lenh hay ket qua trong bien lai khong chay duoc theo luat
