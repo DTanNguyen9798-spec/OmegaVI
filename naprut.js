@@ -57,7 +57,8 @@ function dangCho(q, pid) {
   return q("SELECT 1 FROM sqlite_master WHERE name = 'nr_lenh'").get() && q(`SELECT 1 FROM nr_lenh l WHERE l.pid = ? AND ${LENH_MO}`).get(pid, Date.now()) ? 'Tài khoản còn lệnh nạp giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.' : null;
 }
 const coBang = (q, ten) => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(ten); // kiem bang truoc khi doc, nhu coBangNr
-const coLichSu = (q, pid) => ['nr_gd', 'nr_gan', 'nr_xl', 'nr_lenh', 'nr_rut'].every(t => coBang(q, t)) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_lenh WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
+// DB cu co the thieu bang (vd. chua co nr_lenh): chi xet cac bang co mat, khong doi du bo. Khong co bang nao thi khong co lich su
+const coLichSu = (q, pid) => { const co = [['nr_gd', 'gui = ?1 OR pid = ?1'], ['nr_gan', 'pid = ?1'], ['nr_xl', 'pid = ?1'], ['nr_lenh', 'pid = ?1'], ['nr_rut', 'pid = ?1']].filter(([t]) => coBang(q, t)); return co.length > 0 && !!q(co.map(([t, dk]) => `SELECT 1 FROM ${t} WHERE ${dk}`).join(' UNION ALL ')).get(pid); };
 // Ten tai khoan da xoa: chi giu bam cua ten da chuan hoa, khoa nam o tep rieng ngoai co so du lieu (phongthu.js), de che noi dung chua gan ma ai do da go ten nay
 const bamTen = (khoa, chuanTen) => crypto.createHmac('sha256', khoa).update('nr_ten:' + chuanTen).digest('hex');
 const BANG_AN = 'CREATE TABLE IF NOT EXISTS nr_an(bam TEXT PRIMARY KEY, luc INTEGER NOT NULL) WITHOUT ROWID';

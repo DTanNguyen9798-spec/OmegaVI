@@ -705,6 +705,13 @@ test('cấu hình xu cũ: tự cộng tắt vẫn tắt; gói cửa hàng đã t
   assert.equal((await q.get('admin/ch')).j.goi.find(g => g.id === 'nho').bat, false, 'quản trị vẫn thấy gói tắt là tắt');
 });
 
+test('coLichSu: DB cũ có nr_gd, nr_xl nhưng chưa có nr_lenh, nr_rut vẫn thấy lịch sử nạp (không đòi đủ bộ bảng)', () => {
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(':memory:'), q = s => db.prepare(s);
+  db.exec('CREATE TABLE nr_gd(id INTEGER, gui INTEGER, pid INTEGER); CREATE TABLE nr_xl(gd INTEGER, pid INTEGER); CREATE TABLE nr_gan(pid INTEGER)');
+  db.exec('INSERT INTO nr_xl(gd, pid) VALUES(1, 7)'); assert.equal(NR.coLichSu(q, 7), true, 'có kết quả nạp ở bảng cũ thì báo có lịch sử');
+  db.exec('DELETE FROM nr_xl'); db.exec('INSERT INTO nr_gd(id, gui, pid) VALUES(2, 9, NULL)'); assert.equal(NR.coLichSu(q, 9), true, 'người gửi ở nr_gd thì báo có'); assert.equal(NR.coLichSu(q, 8), false);
+});
+
 test('coLichSu: thiếu bảng thì trả không, không văng lỗi (kiểm bảng như coBangNr)', () => {
   const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(':memory:'), q = s => db.prepare(s);
   assert.equal(NR.coLichSu(q, 1), false, 'chưa có bảng nào');
