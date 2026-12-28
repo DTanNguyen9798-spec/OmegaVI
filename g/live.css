@@ -312,6 +312,19 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr .lvb-bac{grid-template-columns:repeat(6,1fr);grid-template-rows:calc(var(--u)*22) calc(var(--u)*13) calc(var(--u)*13);grid-template-areas:'con con hoa hoa cai cai' 'tai tai mot mot xiu xiu' 'cd cd hh hh bd bd'}
 }
 @media(max-aspect-ratio:1/1) and (max-height:700px){.lv-ghe{display:none}}
+/* Dien thoai doc: o Roulette cao 40px de cham. Nhuong cho bang cach an ghe (nut nguoi xem van con); man thap hon 780px an ca hang
+   nguoi chia, lich su xuong dai cau nho. Thap hon 660px khong du cho nen giu bo cuc cu */
+@media(max-aspect-ratio:1/1) and (max-width:480px) and (min-height:660px){
+  .lvr.lv-roulette .lvb-ro{grid-auto-rows:40px;gap:2px}
+  .lvr.lv-roulette .lv-ghe,.lvr.lv-roulette .lv-dau{display:none}
+  .lvr.lv-roulette .lv-dai{display:flex}
+  .lvr.lv-roulette .lv-ma{left:auto;right:10px} /* san thap: dong ho ben trai che mat so van */
+  .lvr.lv-roulette .lv-gio{width:min(100cqh,clamp(46px,calc(var(--u)*15),120px))}
+}
+@media(max-aspect-ratio:1/1) and (max-width:480px) and (min-height:780px){
+  .lvr.lv-roulette .lv-dau{display:grid;height:min(calc(var(--u)*34),calc(100dvh - 650px))}
+  .lvr.lv-roulette .lv-dai{display:none}
+}
 /* Man ngang (dien thoai xoay ngang, may tinh): mot hang tren, ghe hai ben */
 @media(min-aspect-ratio:1/1){
   .lvr{--u:min(1dvh,.55vw)}
