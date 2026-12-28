@@ -723,3 +723,25 @@ test('lịch sử nạp: chuyển khoản cũ, chuyển chỉ ghi tên (cần xe
   assert.match(ds, /Từ chối/); assert.match(ds, /Lý do từ chối<\/span>: <span data-goc>thử nghiệm/, 'lý do từ chối hiện cho lệnh và giao dịch');
   assert.match(ds, /ten_khong_ton_tai/); assert.match(ds, /1,00 USD giả lập \(đơn vị cũ\)/);
 });
+
+test('quy đổi cũ thống nhất (1 chip cũ = 1.000 đ): hạn mức cũ được quy đổi cùng cách, VIP cũ giữ nguyên, giao dịch cũ trên 20.000 chip bị chặn đúng hạn mức', async t => {
+  const m = await mo(t), q = await m.quan(), pm = await m.nguoi('nguoi_han_cu'), pv = await m.nguoi('nguoi_vip_cu'), pg = await m.nguoi('nguoi_gd_cu');
+  // (a) Hạn mức cá nhân cũ (xu) khi lên đồng: 100 xu = 10 triệu đ, 2.000 xu bị kẹp về trần 20 triệu đ
+  m.app.q('UPDATE ch_nguoi SET ngay = 100, thang = 2000, cho_ngay = NULL WHERE pid = ?').run(pm.id);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ch-cu-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')), qq = s => db.prepare(s); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  db.exec('ALTER TABLE ch_nguoi DROP COLUMN don'); // ban truoc khi quy doi: chua co cot don, se quy doi mot lan
+  require('../cuahang.js').gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, Err: Error, mine() {}, putW() {}, player() {}, admin() {}, getPlayer() {}, reason() {}, qt: { nguon() {} } });
+  const han = id => qq('SELECT ngay, thang FROM ch_nguoi WHERE pid = ?').get(id);
+  assert.deepEqual([han(pm.id).ngay, han(pm.id).thang], [10000000, 100000000], '100 xu = 10 triệu đ ngày; 2.000 xu tháng = 200 triệu đ, kẹp về trần 100 triệu đ');
+  assert.equal(han(pg.id).ngay, 20000000, '2.000 xu là 200 triệu đ, kẹp về trần 20 triệu đ ngày');
+  // (b) VIP cũ: 4 USD cũ = 40.000 chip = 40 triệu đ, bằng đúng mức Kim cương
+  m.app.q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo) VALUES(900001, ?, '(cũ)', 'cong', ?, 400, 40000, 'cũ')").run(Date.now(), pv.id);
+  const vip = (await pv.get('nr')).j.vip; assert.equal(vip.ma, 'kimcuong'); assert.equal(vip.tong, 40000000);
+  // (c) Giao dịch cũ chờ 30.000 chip (30 triệu đ) vượt hạn mức ngày 20 triệu: chặn; 20.000 chip đúng bằng hạn mức: cộng được
+  m.app.q("INSERT INTO nr_gd(at, ma, nguon, gui, tk, den, tien, chip, nd, pid, dau) VALUES(?, 'GL-CUQUA1', 'nganhang', ?, 1, 'x', 300, 30000, 'ten', ?, 'cho')").run(Date.now(), pg.id, pg.id);
+  m.app.q("INSERT INTO nr_gd(at, ma, nguon, gui, tk, den, tien, chip, nd, pid, dau) VALUES(?, 'GL-CUVUA1', 'nganhang', ?, 1, 'x', 200, 20000, 'ten', ?, 'cho')").run(Date.now(), pg.id, pg.id);
+  const idGd = ma => m.app.q('SELECT id FROM nr_gd WHERE ma = ?').get(ma).id;
+  const lon = await q.lam('cong', { gd: idGd('GL-CUQUA1'), pid: pg.id }); assert.equal(lon.status, 400); assert.match(lon.chu, /Vượt hạn mức trong ngày/); assert.equal(pg.chip(), 0);
+  assert.equal((await q.lam('cong', { gd: idGd('GL-CUVUA1'), pid: pg.id })).status, 200); assert.equal(pg.chip(), 20000, 'đúng 20.000 chip được cộng');
+});

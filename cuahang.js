@@ -35,9 +35,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     ${['ch_don', 'ch_xl', 'ch_hoan'].map(chiThem).join('\n')}`);
   // Don vi: don cu (xu) co dv = 'xu'. Han muc cu cua moi nguoi (xu) doi sang dong theo cung ti le tran: 2.000 xu thanh 20 trieu dong, 10.000 xu thanh 100 trieu dong
   if (!q("SELECT 1 FROM pragma_table_info('ch_don') WHERE name = 'dv'").get()) db.exec("ALTER TABLE ch_don ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'");
+  // Quy doi han muc cu (xu) sang dong theo DONG_CU, cung cach dem don cu va VIP: 1 USD = 100 xu = 10.000 chip = 10 trieu dong, 1 xu = 100.000 dong. Kep ve tran moi
   if (!q("SELECT 1 FROM pragma_table_info('ch_nguoi') WHERE name = 'don'").get()) store.tx(() => { // cot don = 1: da doi sang dong, khong doi lan nua
     db.exec('ALTER TABLE ch_nguoi ADD COLUMN don INTEGER NOT NULL DEFAULT 1');
-    q(`UPDATE ch_nguoi SET ngay = ngay * ${TRAN.ngay / 2000}, thang = thang * ${TRAN.thang / 10000}, cho_ngay = cho_ngay * ${TRAN.ngay / 2000}, cho_thang = cho_thang * ${TRAN.thang / 10000}`).run();
+    const doi = 100 * DONG_CU;
+    q(`UPDATE ch_nguoi SET ngay = MIN(${TRAN.ngay}, ngay * ${doi}), thang = MIN(${TRAN.thang}, thang * ${doi}), cho_ngay = MIN(${TRAN.ngay}, cho_ngay * ${doi}), cho_thang = MIN(${TRAN.thang}, cho_thang * ${doi})`).run();
   });
 
   // Goi ban dau la mac dinh. Goi luu trong ch_cau: chi nhan khi co dau donvi = 'dong'; goi cu bang xu bi bo, dung mac dinh
