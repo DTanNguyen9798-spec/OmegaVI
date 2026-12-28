@@ -6,6 +6,20 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 
 ## ƯU TIÊN: nạp giả lập mới (chủ dự án giao 28/12/2026)
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
+- Đã nhận (28/12, phiên điều phối `dem-2712`): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
+
+## Đang chạy (28/12, phiên `dem-2712`)
+- Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
+- Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.
+- Gỡ ngôn ngữ khỏi DEV, chỉ giữ 9: Anh, Trung, Nhật, Hàn, Việt, Campuchia, Lào, Thái, Nga (`g/ngu*.js`, bộ nạp; LIVE giữ nguyên).
+- Đã xong: nút dưới 40px (Keno, Mậu Binh) commit `f9f1e35`. Phỏm và Leo Tháp đã đủ 40px ở 375px trở lên. Mậu Binh ở 320px: cột nhà cái rất mỏng, chờ chủ dự án chọn.
+- Đã làm: đo máy nghĩ Liêng (`test/lieng-do.js`): mức mặc định `333` cho người giỏi thu 93,78%; mọi tổ hợp 35 cấp đều dưới 100%. Chưa ghi vào `docs/do-tai-may-nghi.md`, chờ chủ dự án chốt.
+
+## Chờ chủ dự án chốt (không tự làm)
+- Mậu Binh ở 320px: đánh đổi cột nhà cái mỏng (`f9f1e35`). Giữ, hay đổi bố cục khác?
+- Mức Liêng: giữ cấp mặc định `333` hay chỉnh?
+- Tăng tỉ lệ thua: bật ở DEV khi nào?
+- Giấy tờ luật sư CGA (trả lời câu hỏi chủ dự án ngày 28/12, đầy đủ ở `docs/ban-chip-curacao.md` mục 5): (1) văn bản luật sư Curaçao có chữ ký; (2) văn bản xác nhận của CGA nếu xin được; (3) công ty ở Curaçao, trụ sở, người quản lý cư trú; (4) giấy phép kinh doanh; (5) xác minh tuổi (18+); (6) luật liên quan ngoài LOK; (7) thuế; (8) bảo vệ dữ liệu; (9) mã giới thiệu; (10) rủi ro với Việt Nam; (11) quảng cáo. Không có cái nào trong số này trong kho.
 
 ## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
 Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).
