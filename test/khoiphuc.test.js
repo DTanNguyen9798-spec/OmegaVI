@@ -142,12 +142,13 @@ test('người khác chuyển khoản, quản trị cộng trừ, giao đơn, ho
   const phieu = async () => { q('DELETE FROM kp_yc').run(); const y = (await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'quên mật khẩu' })).json.phieu, id = q('SELECT MAX(id) id FROM kp_yc').get().id; await ok(qt.post('admin/kp/xu', { id, duyet: true, ...ly })); q('UPDATE kp_yc SET tu = ? WHERE id = ?').run(Date.now() - 1000, id); await new Promise(r => setTimeout(r, 5)); return y; };
   const dat = p => khach().post('kp/dat-phieu', { name: 'nan_nhan', phieu: p, moi: MOI }), cu = q('SELECT salt, hash FROM players WHERE id = ?').get(a.id);
   const y = await phieu(), luc = seen(a.id), dauVer = ver(a.id);
-  const ngoai = [() => b.k.post('nr/chuyen', { uid: b.id, key: key(), tk: 1, tien: 100, nd: 'nan_nhan' }), () => qt.post('admin/player/adjust', { id: a.id, field: 'chip', amount: 5, ...ly }), () => qt.post('admin/qt/chinh', { id: a.id, viec: 'cong', dv: 'chip', so: 5, key: key(), ...ly }), () => qt.post('admin/qt/chuyen', { tu: a.id, den: b.id, dv: 'chip', so: 5, key: key(), ...ly }),
+  const ngoai = [() => b.k.post('nr/chuyen', { uid: b.id, key: key(), tk: 1, tien: 1000, nd: 'nan_nhan' }), () => qt.post('admin/player/adjust', { id: a.id, field: 'chip', amount: 5, ...ly }), () => qt.post('admin/qt/chinh', { id: a.id, viec: 'cong', dv: 'chip', so: 5, key: key(), ...ly }), () => qt.post('admin/qt/chuyen', { tu: a.id, den: b.id, dv: 'chip', so: 5, key: key(), ...ly }),
     () => qt.post('admin/ch/cho', { don: cho, duyet: true, ...ly }), () => qt.post('admin/nr/rut', { id: l, duyet: false, ...ly }), () => qt.post('admin/nr/rut', { id: l2, duyet: false, ...ly }), () => qt.post('admin/ch/hoan', { don: da, ly: 'nham', ...ly })];
   for (const f of ngoai) { await ok(f()); assert.equal(seen(a.id), luc, String(f)); }
-  assert.equal(ver(a.id), dauVer + ngoai.length, 'ver vẫn tăng để trình duyệt đồng bộ'); await ok(dat(y));
+  assert.equal(ver(a.id), dauVer + ngoai.length - 1, 'ver vẫn tăng để trình duyệt đồng bộ (chuyển theo tên không đổi ví nên không tăng)'); await ok(dat(y));
   // Chinh chu: chuyen khoan cho minh, huy lenh rut. Mat khau tra ve cu, phien moi
-  const chinhChu = [() => a.k.post('nr/chuyen', { uid: a.id, key: key(), tk: 1, tien: 100, nd: 'nan_nhan' }), async () => { const id = q('SELECT MAX(id) id FROM nr_rut').get().id; return a.k.post('nr/rut/huy', { uid: a.id, id }); }];
+  // Chu tu huy lenh rut: huy doi vi nen phieu cu phai bi vo hieu
+  const chinhChu = [async () => { const id = q('SELECT MAX(id) id FROM nr_rut').get().id; return a.k.post('nr/rut/huy', { uid: a.id, id }); }];
   q('UPDATE players SET salt = ?, hash = ? WHERE id = ?').run(cu.salt, cu.hash, a.id); await ok(a.k.post('login', { name: 'nan_nhan', pass: PASS })); await rut();
   for (const f of chinhChu) { const p = await phieu(), n = seen(a.id); await ok(f()); assert.ok(seen(a.id) > n, String(f)); assert.equal((await dat(p)).status, 400, String(f)); }
 });

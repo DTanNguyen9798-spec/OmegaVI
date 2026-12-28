@@ -69,6 +69,7 @@ test('sự kiện: tính theo sức chứa lúc đặt, người chơi nhận qu
 test('chip tự vào ví cũng vào tổng hệ thống; chạm ngưỡng thì đơn mua vào hàng chờ; nạp rồi rút không đếm hai lần', async t => {
   const m = await mo(t, { canDuyet: 60000, tongHe: 40000 }), a = await m.quan('sep'), ds = [await m.nguoi('khach_a'), await m.nguoi('khach_b'), await m.nguoi('khach_c'), await m.nguoi('khach_d')];
   const mua = async p => { await p('POST', 'ch/tuoi', { du18: true }); return qua(p('POST', 'ch/mua', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, goi: 'nho', key: khoa() })); };
+  const { GOI } = require('../cuahang.js'); await qua(a('POST', 'admin/ch/goi', { goi: GOI.map((g, i) => i ? g : { ...g, chip: 10000, gia: 10000000 }), reason: 'thử ngưỡng' })); // đơn vị đồng: gói 10.000 chip = 10 triệu đ, giữ đúng thang ngưỡng của bài test
   for (let i = 0; i < 3; i++) assert.equal((await mua(ds[i])).tt, 'ok'); let x = await m.xem(a); assert.deepEqual([x.dung.tu, x.dung.tong], [30000, 30000]);
   const don = await mua(ds[3]); assert.equal(don.tt, 'cho'); assert.equal(don.lon, true); assert.equal(m.w(ds[3]).chip, blank().chip);
   m.app.q("INSERT INTO pt_tu(luc, ai, nhan, so, dong, phan, quy) VALUES(?, 'sep', 'r:1', 20000, 0, '[[20000]]', 20000)").run(Date.now()); assert.equal((await m.xem(a)).dung.tong, 30000);
