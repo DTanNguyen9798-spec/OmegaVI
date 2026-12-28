@@ -267,10 +267,11 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   }
   // Don vi cu: khuyen mai tao truoc moc giu muc toi thieu va tran thuong theo gia tri tien cu. Lam MOT LAN; so nao quan tri da sua sau moc (nhat ky) thi da la don vi moi, giu nguyen.
   // phat (so chip da duyet phat) ha theo, de nang tran lai van phai dem nhu phat them. Khoan da nhan (nr_km) giu nguyen
-  if (doiCu?.moc && !q("SELECT 1 FROM nr_co WHERE ma = 'km-dong'").get()) store.tx(() => {
-    for (const x of q('SELECT * FROM nr_km_ct WHERE at < ?').all(doiCu.moc)) {
-      const sua = q("SELECT detail FROM audit WHERE action = 'Sửa khuyến mãi nạp' AND at >= ? AND detail LIKE ?").all(doiCu.moc, `#${x.id} %`).map(y => y.detail + ';');
-      const doi = c => sua.some(y => y.includes(` ${c}: `) && y.includes(` → ${x[c]};`)) ? x[c] : Math.max(1, Math.round(x[c] * doiCu.he)), tran = doi('tran');
+  if (doiCu && !q("SELECT 1 FROM nr_co WHERE ma = 'km-dong'").get()) store.tx(() => {
+    const cu = doiCu();
+    if (cu) for (const x of q('SELECT * FROM nr_km_ct WHERE at < ?').all(cu.moc)) {
+      const sua = q("SELECT detail FROM audit WHERE action = 'Sửa khuyến mãi nạp' AND at >= ? AND detail LIKE ?").all(cu.moc, `#${x.id} %`).map(y => y.detail + ';');
+      const doi = c => sua.some(y => y.includes(` ${c}: `) && y.includes(` → ${x[c]};`)) ? x[c] : Math.max(1, Math.round(x[c] * cu.he)), tran = doi('tran');
       q('UPDATE nr_km_ct SET min = ?, tran = ?, phat = ? WHERE id = ?').run(doi('min'), tran, tran === x.tran ? x.phat : Math.min(x.phat, q('SELECT TOTAL(thuong) n FROM nr_km WHERE km = ?').get(x.id).n + Math.max(0, x.suat - daNhan(x.id)) * tran), x.id);
     }
     q("INSERT INTO nr_co VALUES('km-dong')").run();

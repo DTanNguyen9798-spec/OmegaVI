@@ -61,10 +61,34 @@ test('nâng cấp từ xu: mức nạp tối thiểu quản trị đã đổi đ
   dat({}); assert.deepEqual(await xem(), [NR.CAU.toiThieu, NR.CAU.toiDa, NR.CAU.muc]);
 });
 
+// DB nang cap: mac dinh cot han muc con la so xu cu (cuahang.js). Bo co km-dong de lan mo sau doi khuyen mai
+const nhuCu = (m, moc) => m.app.db.exec(`DROP TABLE ch_nguoi; CREATE TABLE ch_nguoi(pid INTEGER PRIMARY KEY, tuoi INTEGER, ngay INTEGER NOT NULL DEFAULT 2000, thang INTEGER NOT NULL DEFAULT 10000, cho_ngay INTEGER, cho_thang INTEGER, cho_luc INTEGER, khoa_den INTEGER NOT NULL DEFAULT 0, khoa_qt INTEGER NOT NULL DEFAULT 0, don INTEGER NOT NULL DEFAULT 1);
+  DELETE FROM nr_co WHERE ma = 'km-dong'; UPDATE ch_co SET at = ${moc} WHERE ma = 'moc-dong'`);
+const themKm = (m, at, tran = 100000, min = 50000) => Number(m.app.q("INSERT INTO nr_km_ct(ten, pt, tran, min, tu, den, tile, tinh, don, lan, suat, bat, phat, at) VALUES('khuyến mãi', 100, ?, ?, '', '', 1, 'ca', 0, 1, 10, 1, ?, ?)").run(tran, min, tran * 10, at).lastInsertRowid);
+const soKm = (m, id) => { const x = m.app.q('SELECT min, tran FROM nr_km_ct WHERE id = ?').get(id); return [x.min, x.tran]; };
+
+test('đổi khuyến mãi cũ: DB tạo mới bằng đồng không đổi gì dù mốc ghi muộn; DB nâng cấp ghi mốc muộn lấy dấu vết đồng sớm nhất; đã có cờ thì không đổi lại', async t => {
+  const m = await mo(t), id = themKm(m, 5), co = () => !!m.app.q("SELECT 1 FROM nr_co WHERE ma = 'km-dong'").get();
+  m.app.q("DELETE FROM nr_co WHERE ma = 'km-dong'").run(); await m.lai(); assert.deepEqual([soKm(m, id), co()], [[50000, 100000], true], 'DB tạo mới bằng đồng');
+  const dauVet = { the: at => m.app.q("INSERT INTO nr_the(ma, tien, chip, at, ai, dv) VALUES('GIA-X', 50000, 50, ?, 'x', 'dong')").run(at), lenh: at => m.app.q("INSERT INTO nr_lenh(at, pid, key, tk, tien, chip, ma, han) VALUES(?, 1, 'k', 1, 50000, 50, 'NAPABCDEF', 1)").run(at), cau: at => m.app.q("INSERT INTO audit(at, admin, action, detail) VALUES(?, 'x', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'dongNap: 1000 → 1200')").run(at), donvi: at => m.app.q("INSERT INTO audit(at, admin, action, detail) VALUES(?, 'x', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'donvi: undefined → \"dong\"; rutMin: 100 → 200')").run(at) };
+  for (const [i, [ten, f]] of Object.entries(dauVet).entries()) {
+    const at = 3000 - i * 1000, a = themKm(m, at - 10), b = themKm(m, at + 10); nhuCu(m, 1e6); f(at); m.app.q('UPDATE nr_km_ct SET at = 1e9 WHERE id NOT IN (?, ?)').run(a, b);
+    await m.lai(); assert.deepEqual([soKm(m, a), soKm(m, b)], [[5000, 10000], [50000, 100000]], ten);
+  }
+  const c = themKm(m, 1); await m.lai(); assert.deepEqual(soKm(m, c), [50000, 100000], 'cờ đã ghi thì không đổi nữa');
+});
+
+test('đổi khuyến mãi cũ khi cấu hình đã lưu bằng đồng: lấy tỉ giá cũ sau cùng trong nhật ký trước mốc, không có thì 10.000', async t => {
+  const m = await mo(t), nk = (at, detail) => m.app.q("INSERT INTO audit(at, admin, action, detail) VALUES(?, 'x', 'Đổi cấu hình nạp, rút, VIP (giả lập)', ?)").run(at, detail), a = themKm(m, 5);
+  m.app.q(LUU).run(JSON.stringify({ ...NR.CAU, donvi: 'dong' })); nhuCu(m, 1000); nk(10, 'tiGiaRut: 12500 → 300000'); await m.lai(); assert.deepEqual(soKm(m, a), [5000, 10000], 'chỉ có tiGiaRut: 10.000');
+  const b = themKm(m, 5, 1000000, 500000); m.app.q('UPDATE nr_km_ct SET at = 1e9 WHERE id = ?').run(a);
+  nhuCu(m, 1000); nk(20, 'tuDong: true → false; tiGia: 10000 → 50000'); nk(30, 'tiGia: 50000 → 100000; tiGiaRut: 300000 → 400000'); nk(40, 'rutMin: 1 → 2'); await m.lai(); assert.deepEqual(soKm(m, b), [5000, 10000]);
+});
+
 test('nâng cấp từ xu: khuyến mãi nạp cũ đổi mức tối thiểu, trần thưởng, số đã duyệt phát theo tỉ lệ nạp mới, một lần; cái tạo sau và số đã sửa sau nâng cấp giữ nguyên', async t => {
   const m = await mo(t), q = await m.quan(), moc = m.app.q("SELECT at FROM ch_co WHERE ma = 'moc-dong'").get().at;
   const them = (ten, at) => Number(m.app.q("INSERT INTO nr_km_ct(ten, pt, tran, min, tu, den, tile, tinh, don, lan, suat, bat, phat, at) VALUES(?, 100, 100000, 50000, '', '', 1, 'ca', 0, 1, 10, 1, 1000000, ?)").run(ten, at).lastInsertRowid);
-  const a = them('khuyến mãi cũ', 5), b = them('moi', moc + 1), c = them('da sua', 5); m.app.q("DELETE FROM nr_co WHERE ma = 'km-dong'").run();
+  const a = them('khuyến mãi cũ', 5), b = them('moi', moc + 1), c = them('da sua', 5); nhuCu(m, moc);
   m.app.q("INSERT INTO audit(at, admin, action, detail) VALUES(?, 'x', 'Sửa khuyến mãi nạp', ?)").run(moc + 1, `#${c} da sua: tran: 700 → 100000`);
   m.app.q(LUU).run(cauCu());
   const so = id => { const x = m.app.q('SELECT min, tran, phat FROM nr_km_ct WHERE id = ?').get(id); return [x.min, x.tran, x.phat]; };

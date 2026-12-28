@@ -291,8 +291,15 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // ===== Quyen: Chu lam moi viec; vai khac chi lam viec co ten vai o day (phongthu.js: khong khai thi khoa) =====
   // dem: so chip tinh vao han muc cua nhan vien. lenh: { so, nhan, mota } cua lenh phai co nguoi thu hai duyet khi lon (phongthu.js)
   const viec = (vai, fn, { dem, lenh } = {}) => ({ ...admin(fn), vai, dem, lenh }), XEM = ['hotro', 'ketoan', 'quanly'], CS = ['hotro', 'quanly'], QL = ['quanly'], CHU = [];
-  // Khuyen mai tao truoc moc-dong tinh theo chip cu (100 xu = tiGia chip). he: so chip moi cho 1 chip cu, cung ti le XU_TRAN voi han muc va muc nap
-  const cauLuu = JSON.parse(q('SELECT json FROM nr_cau').get()?.json ?? '{}'), doiCu = { moc: cuaHang.moc, he: 100 * XU_TRAN / CAU.dongNap / (cauLuu.donvi !== 'dong' && cauLuu.tiGia > 0 ? cauLuu.tiGia : 10000) };
+  // Khuyen mai tao truoc luc len dong tinh theo chip cu (100 xu = tiGia chip). he: so chip moi cho 1 chip cu, cung ti le XU_TRAN voi han muc va muc nap. null: DB tao moi bang dong, khong co gi de doi
+  // moc-dong co the ghi muon hon luc len dong (ban bf016cc chua ghi moc), nen lay dau vet dong som nhat. tiGia mat khi luu cau hinh dong thi doc lai tu nhat ky
+  const doiCu = () => {
+    if (!cuaHang.moc || q("SELECT dflt_value d FROM pragma_table_info('ch_nguoi') WHERE name = 'ngay'").get()?.d !== '2000') return null;
+    const CAU_NK = "action = 'Đổi cấu hình nạp, rút, VIP (giả lập)'", dau = [...['nr_gd', 'nr_xl', 'nr_rut', 'nr_the', 'ch_don'].map(b => `SELECT at FROM ${b} WHERE dv = 'dong'`), 'SELECT at FROM nr_lenh', `SELECT at FROM audit WHERE ${CAU_NK} AND (detail LIKE '%dongNap: %' OR detail LIKE '%donvi: %')`];
+    const moc = Math.min(cuaHang.moc, q(`SELECT MIN(at) n FROM (${dau.join(' UNION ALL ')})`).get().n ?? Infinity), k = JSON.parse(q('SELECT json FROM nr_cau').get()?.json ?? '{}');
+    const nk = () => q(`SELECT detail FROM audit WHERE ${CAU_NK} AND at < ? ORDER BY id DESC`).all(moc).map(x => /(?:^|; )tiGia: \d+ → (\d+)/.exec(x.detail)?.[1]).find(Boolean);
+    return { moc, he: 100 * XU_TRAN / CAU.dongNap / (Number(k.donvi === 'dong' ? nk() : k.tiGia) || 10000) };
+  };
   const km = KN.gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung, congChip, viec, dk, doiCu }); // khuyen mai nap va chong bao khuyen mai
   const tkOk = c => {
     const ten = typeof c.body.ten === 'string' ? c.body.ten.normalize('NFKC').replace(/\s+/g, ' ').trim() : '', { so: s } = c.body;
