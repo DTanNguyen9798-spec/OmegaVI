@@ -1896,6 +1896,9 @@ Rút|ถอน
 Hạng VIP|ระดับ VIP
 Ngân hàng giả lập|ธนาคารจำลอง
 Thẻ cào giả lập|บัตรขูดจำลอง
+Chuyển khoản giả lập|โอนเงินจำลอง
+Lý do từ chối|เหตุผลที่ปฏิเสธ
+Lý do cần xem tay|เหตุผลที่ต้องตรวจสอบด้วยมือ
 Chưa có hạng|ยังไม่มีระดับ
 Kim cương|เพชร
 Ngân hàng|ธนาคาร

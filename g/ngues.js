@@ -1923,6 +1923,9 @@ Rút|Retirar
 Hạng VIP|Nivel VIP
 Ngân hàng giả lập|Banco simulado
 Thẻ cào giả lập|Tarjeta rasca simulada
+Chuyển khoản giả lập|Transferencia simulada
+Lý do từ chối|Motivo del rechazo
+Lý do cần xem tay|Motivo para revisión manual
 Chưa có hạng|Sin nivel aún
 Kim cương|Diamante
 Ngân hàng|Banco

@@ -1923,6 +1923,9 @@ Rút|Auszahlen
 Hạng VIP|VIP-Stufe
 Ngân hàng giả lập|Simulierte Bank
 Thẻ cào giả lập|Simulierte Rubbelkarte
+Chuyển khoản giả lập|Simulierte Überweisung
+Lý do từ chối|Grund der Ablehnung
+Lý do cần xem tay|Grund für manuelle Prüfung
 Chưa có hạng|Noch keine Stufe
 Kim cương|Diamant
 Ngân hàng|Bank

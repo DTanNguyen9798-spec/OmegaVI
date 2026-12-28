@@ -1923,6 +1923,9 @@ Rút|出金
 Hạng VIP|VIPランク
 Ngân hàng giả lập|模擬銀行
 Thẻ cào giả lập|模擬スクラッチカード
+Chuyển khoản giả lập|模擬振込
+Lý do từ chối|拒否の理由
+Lý do cần xem tay|手動確認が必要な理由
 Chưa có hạng|ランクなし
 Kim cương|ダイヤモンド
 Ngân hàng|銀行

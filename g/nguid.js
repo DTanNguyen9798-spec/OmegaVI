@@ -1923,6 +1923,9 @@ Rút|Tarik
 Hạng VIP|Tingkat VIP
 Ngân hàng giả lập|Bank simulasi
 Thẻ cào giả lập|Kartu gosok simulasi
+Chuyển khoản giả lập|Transfer simulasi
+Lý do từ chối|Alasan penolakan
+Lý do cần xem tay|Alasan perlu tinjauan manual
 Chưa có hạng|Belum ada tingkat
 Kim cương|Berlian
 Ngân hàng|Bank

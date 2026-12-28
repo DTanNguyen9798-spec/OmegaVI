@@ -1923,6 +1923,9 @@ Rút|سحب
 Hạng VIP|مستوى VIP
 Ngân hàng giả lập|مصرف وهمي
 Thẻ cào giả lập|بطاقة كشط وهمية
+Chuyển khoản giả lập|تحويل وهمي
+Lý do từ chối|سبب الرفض
+Lý do cần xem tay|سبب الحاجة إلى مراجعة يدوية
 Chưa có hạng|لا مستوى بعد
 Kim cương|ماسي
 Ngân hàng|المصرف

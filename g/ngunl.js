@@ -1923,6 +1923,9 @@ Rút|Opnemen
 Hạng VIP|VIP-niveau
 Ngân hàng giả lập|Gesimuleerde bank
 Thẻ cào giả lập|Gesimuleerde kraskaart
+Chuyển khoản giả lập|Gesimuleerde overboeking
+Lý do từ chối|Reden van afwijzing
+Lý do cần xem tay|Reden voor handmatige controle
 Chưa có hạng|Nog geen niveau
 Kim cương|Diamant
 Ngân hàng|Bank

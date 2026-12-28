@@ -1895,6 +1895,9 @@ Rút|निकासी
 Hạng VIP|VIP स्तर
 Ngân hàng giả lập|सिमुलेटेड बैंक
 Thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड
+Chuyển khoản giả lập|ट्रांसफ़र (सिमुलेटेड)
+Lý do từ chối|अस्वीकार का कारण
+Lý do cần xem tay|मैनुअल जाँच का कारण
 Chưa có hạng|अभी कोई स्तर नहीं
 Kim cương|हीरा
 Ngân hàng|बैंक

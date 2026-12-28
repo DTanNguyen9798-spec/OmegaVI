@@ -1923,6 +1923,9 @@ Rút|출금
 Hạng VIP|VIP 등급
 Ngân hàng giả lập|모의 은행
 Thẻ cào giả lập|모의 스크래치 카드
+Chuyển khoản giả lập|모의 송금
+Lý do từ chối|거절 사유
+Lý do cần xem tay|수동 확인 필요 사유
 Chưa có hạng|등급 없음
 Kim cương|다이아몬드
 Ngân hàng|은행

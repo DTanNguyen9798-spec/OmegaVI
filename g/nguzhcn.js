@@ -1923,6 +1923,9 @@ Rút|提现
 Hạng VIP|VIP等级
 Ngân hàng giả lập|模拟银行
 Thẻ cào giả lập|模拟充值卡
+Chuyển khoản giả lập|模拟转账
+Lý do từ chối|拒绝原因
+Lý do cần xem tay|需人工审核的原因
 Chưa có hạng|暂无等级
 Kim cương|钻石
 Ngân hàng|银行

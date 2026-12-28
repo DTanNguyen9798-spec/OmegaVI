@@ -1923,6 +1923,9 @@ Rút|Retirá
 Hạng VIP|Nivel VIP
 Ngân hàng giả lập|Banko simulá
 Thẻ cào giả lập|Karchi di krap simulá
+Chuyển khoản giả lập|Transferensia simulá
+Lý do từ chối|Motibu di rechazo
+Lý do cần xem tay|Motibu pa revisashon manual
 Chưa có hạng|Ainda sin nivel
 Kim cương|Diamante
 Ngân hàng|Banko
