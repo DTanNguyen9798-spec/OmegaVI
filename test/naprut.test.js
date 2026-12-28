@@ -878,7 +878,7 @@ test('lệnh đã hủy hay hết hạn: chuyển đúng tiền không dùng chi
   // Lenh da huy: doi dong khi nap len 2.000, chuyen dung tien thi vao xem tay voi 500 chip (1.000.000 đ / 2.000), khong phải 1.000 chip cũ
   const A = await lenh(); assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: A.id })).status, 200);
   assert.equal((await q.cau({ dongNap: 2000, dongRut: 2000 })).status, 200, 'lệnh đã hủy không chặn nâng đồng rút');
-  const gA = await gui(A); assert.equal(gA.tt, 'xem'); assert.equal(gA.vi, 'Đã hủy'.length ? gA.vi : '', 'có lý do'); assert.equal(gA.chip, 500, 'chip theo tỉ giá hiện tại');
+  const gA = await gui(A); assert.equal(gA.tt, 'xem'); assert.equal(gA.vi, 'lenhHuy', 'lý do: lệnh đã bị hủy'); assert.equal(gA.chip, 500, 'chip theo tỉ giá hiện tại');
   assert.equal((await q.lam('cong', { gd: gA.id, pid: p.id })).status, 200); assert.equal(p.chip(), 500, 'cộng tay đúng 500 chip');
   // Lenh het han: cung ket qua
   await q.cau({ dongNap: 1000, dongRut: 1000 }); const B = await lenh(); m.app.q('DROP TRIGGER nr_lenh_upd').run(); m.app.q('UPDATE nr_lenh SET han = 0 WHERE id = ?').run(B.id); m.app.q("CREATE TRIGGER nr_lenh_upd BEFORE UPDATE ON nr_lenh BEGIN SELECT RAISE(ABORT, 'so chi them'); END").run();
@@ -953,6 +953,21 @@ test('lịch sử nạp: chi tiết lệnh liệt kê mọi giao dịch cùng m�
   assert.match(chu, /30\.000 đ 30 chip Cần xem tay/, 'chuyển thêm cùng mã đang xem tay có dòng riêng');
   assert.match(chu, /Lý do cần xem tay : Lệnh nạp này đã được cộng rồi/, 'ghi rõ lý do');
   assert.equal(h.o.ds.innerHTML.split('Chuyển lúc').length - 1, 3, 'ba giao dịch, mỗi giao dịch một dòng');
+});
+
+test('DB chỉ có số gốc đã đổi, còn nhật ký: khởi động thêm đúng 11 số còn thiếu, không mọc lại GIA-000001 đã đổi đi', async t => {
+  const m = await mo(t), q = await m.quan(), id = m.app.q("SELECT id FROM nr_tk WHERE so = 'GIA-000001'").get().id;
+  assert.equal((await q.lam('tk', { id, ten: 'Ngân hàng Sao Biển (giả lập)', so: 'GIA-777777', bat: true })).status, 200);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-11-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')), qq = s => db.prepare(s); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  db.exec("DELETE FROM nr_tk WHERE so <> 'GIA-777777'; DELETE FROM nr_co"); // chi con so goc da doi, nhat ky sua van con
+  assert.equal(qq('SELECT COUNT(*) n FROM nr_tk').get().n, 1); assert.ok(qq("SELECT 1 FROM audit WHERE detail LIKE '%GIA-000001%'").get(), 'nhật ký còn ghi GIA-000001');
+  NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
+  const so = qq('SELECT so FROM nr_tk ORDER BY id').all().map(x => x.so);
+  assert.equal(so.length - 1, 11, 'thêm đúng 11 số');
+  const thieu = Array.from({ length: 11 }, (_, i) => 'GIA-' + String(i + 2).padStart(6, '0'));
+  assert.deepEqual(so.filter(x => x !== 'GIA-777777').sort(), thieu, 'đúng GIA-000002 đến GIA-000012');
+  assert.equal(so.includes('GIA-000001'), false, 'GIA-000001 đã đổi đi không mọc lại');
 });
 
 test('DB chạy bản trước (chưa có cờ tk-seed2): quản trị đã đổi GIA-000005 hoặc xóa GIA-000006 thì khởi động lại không thêm lại số đó', async t => {
