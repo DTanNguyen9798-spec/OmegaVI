@@ -2266,6 +2266,9 @@ Rút|ຖອນ
 Hạng VIP|ລະດັບ VIP
 Ngân hàng giả lập|ທະນາຄານຈຳລອງ
 Thẻ cào giả lập|ບັດຂູດຈຳລອງ
+Chuyển khoản giả lập|ການໂອນເງິນຈຳລອງ
+Lý do từ chối|ເຫດຜົນທີ່ປະຕິເສດ
+Lý do cần xem tay|ເຫດຜົນທີ່ຕ້ອງໃຫ້ຄົນກວດເບິ່ງ
 Chưa có hạng|ຍັງບໍ່ມີລະດັບ
 Kim cương|ເພັດ
 Ngân hàng|ທະນາຄານ
