@@ -17,7 +17,7 @@ test('trang Trò chơi: trò tự ngừng ghi "Tự ngừng", không ghi "Đang 
 });
 
 test('DEV: trò tự ngừng có trong cấu hình quản trị, tài khoản máy không chơi trò đó; vai chỉ duyệt không khóa được mua', async t => {
-  const app = taoDev({ dir: tam(t), limits: { register: 1000 } }); t.after(() => app.close()); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const app = taoDev({ dir: tam(t), limits: { register: 1000, canDuyet: 1e7 } }); t.after(() => app.close()); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`, { q } = app;
   const khach = () => { let ck = ''; return async (p, b) => { const r = await fetch(`${o}/api/${p}`, { method: b ? 'POST' : 'GET', headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, ...(b && { body: JSON.stringify(b) }) }), s = r.headers.getSetCookie(); if (s.length) ck = s.at(-1).split(';')[0]; return { st: r.status, j: await r.json() }; }; };
   await require('../server.js').setAdmin(app, 'sep', MK); const a = khach(); assert.equal((await a('admin/login', { name: 'sep', pass: MK })).st, 200);

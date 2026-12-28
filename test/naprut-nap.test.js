@@ -102,7 +102,7 @@ test('quản trị: xem tài khoản người chơi có lệnh đang chờ, lệ
   assert.equal((await q.get('admin/nr?pid=999999')).status, 404);
 });
 
-test('dữ liệu DEV cũ tính bằng xu (cent): mở lại máy chủ thì chip giữ nguyên, tiền đổi thành chip x 1.000 đ, cấu hình cũ bỏ', async t => {
+test('dữ liệu DEV cũ tính bằng xu (cent): mở lại máy chủ thì chip giữ nguyên, lịch sử đổi 1 xu = 10.000 đ, cấu hình cũ đổi sang đồng', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-cu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const opts = { dir, limits: { register: 1e5 }, live: { mucBan: {} } };
   let a1 = taoDev(opts);
@@ -114,9 +114,9 @@ test('dữ liệu DEV cũ tính bằng xu (cent): mở lại máy chủ thì chi
   const a2 = taoDev(opts); t.after(() => a2.close());
   assert.equal(a2.q('SELECT dv FROM nr_dv').get().dv, 'dong');
   assert.equal(a2.q("SELECT chip FROM nr_gd WHERE ma = 'GL-CU'").get().chip, 10000, 'chip giu nguyen');
-  assert.equal(a2.q("SELECT tien FROM nr_gd WHERE ma = 'GL-CU'").get().tien, 10000000, 'tien = chip x 1.000 dong');
-  assert.equal(a2.q('SELECT tien FROM nr_xl WHERE gd = 1').get().tien, 10000000);
-  assert.equal(a2.q('SELECT COUNT(*) n FROM nr_cau').get().n, 0, 'cau cu (xu) bo, dung mac dinh dong');
+  assert.equal(a2.q("SELECT tien FROM nr_gd WHERE ma = 'GL-CU'").get().tien, 1000000, '1 xu = 10.000 dong');
+  assert.equal(a2.q('SELECT tien FROM nr_xl WHERE gd = 1').get().tien, 1000000);
+  assert.equal(JSON.parse(a2.q('SELECT json FROM nr_cau').get().json).dongNap, 1000, 'cau cu (xu) doi sang dong, khong xoa');
   assert.equal(a2.q("SELECT COUNT(*) n FROM nr_tk_gieo").get().n, 12, 'da gieo du 12 tai khoan');
 });
 

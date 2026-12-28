@@ -181,7 +181,7 @@ Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và htt
 Hai trang quản trị này **chỉ Chủ** mở và sửa được. Chỉ là chip chơi, không nối với nạp, rút hay tiền thật.
 - **Đầu tư mô phỏng:** mỗi gói chỉnh được giá, lãi (-50% đến 100% giá gói), số kỳ, số suất; tắt hoặc xóa gói. Đổi gói chỉ áp cho hợp đồng mua sau, hợp đồng đang chạy giữ điều kiện lúc mua. Đầu trang ghi tổng chip các gói còn có thể sinh ra: chip lời do máy chủ tự tạo, **số suất** là mức chặn.
 - **Giới thiệu:** chỉnh tỉ lệ từng tầng F1 đến F5, cấp bậc, mốc thưởng, trần. Bản mới áp cho cả ngày hôm nay (kể cả phần đã cược từ sáng) và các ngày sau; ngày đã qua giữ mức của ngày đó. Riêng mốc thưởng doanh số tính theo cả tháng.
-- **Trước khi lưu:** bấm **Xem trước chi phí**. Lệnh làm sinh thêm nhiều chip phải có người thứ hai duyệt, cộng chung mức 10 triệu trong 24 giờ với sự kiện và mã khuyến mãi. Gói tính suất còn lại × chip lời; mỗi lần nâng hoa hồng tính trần hệ thống × 30 ngày.
+- **Trước khi lưu:** bấm **Xem trước chi phí**. Lệnh làm sinh thêm nhiều chip phải có người thứ hai duyệt, cộng chung mức 25.000 chip (bản DEV) trong 24 giờ với sự kiện và mã khuyến mãi. Gói tính suất còn lại × chip lời; mỗi lần nâng hoa hồng tính trần hệ thống × 30 ngày.
 - **Báo "Tải lại trang":** có người vừa sửa trước bạn, hoặc trang đang mở là bản cũ. Tải lại rồi sửa lại.
 - **Nâng cấp từ bản trước:** gói đang bán được đặt 1.000 suất, gói đang tắt không còn suất nên muốn bán lại phải tăng số suất. Gói có thể sinh quá nhiều chip thì tự tắt và báo ở mục Bảo vệ.
 
@@ -199,7 +199,7 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 - Người chơi mất mã khôi phục thì bấm **Quên mật khẩu?** ở sảnh để gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
 - **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng.
-- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt. 1 điểm tính là 10 chip, nên 1 triệu điểm là chạm mức.
+- Cộng dồn trong 24 giờ gần nhất từ 25.000 chip (bản DEV, 25 triệu đ; đổi ở `LIM.canDuyet` trong `server.js`) thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt. 1 điểm tính là 10 chip, nên 1 triệu điểm là chạm mức.
 - Cả hệ thống cộng lại từ 50 triệu chip trong 24 giờ thì mọi lệnh cộng kế tiếp cũng cần người thứ hai. Xem đang dùng bao nhiêu, đổi hệ số điểm và ngưỡng này ở mục **Bảo vệ** (chỉ Chủ). Siết thì áp ngay; nới thì cần **một Chủ khác** duyệt, nên đừng siết quá tay khi chỉ có một Chủ.
 
 ### Mục quản trị thêm ngày 26/12 (chỉ DEV)
@@ -222,7 +222,7 @@ Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Chạy 
 
 Nạp giả lập tính chung vào trần mua của cửa hàng (20 triệu đ một ngày, 100 triệu đ một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được, trừ phần chip còn điều kiện cược. Test: `node --test test/naprut.test.js`.
 
-Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
+Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 25.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
 
 ## Đưa lên máy chủ thật
 Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và khóa ví trên LIVE (mã đã có sau cờ `MAY_CHU_GIU_CHIP`, đang tắt; chưa bật thì ai cũng tự sửa được chip; xem mục "Máy chủ giữ chip ở bản thật").

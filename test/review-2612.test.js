@@ -4,7 +4,7 @@ const { setAdmin } = require('../server.js'), { taoDev } = require('../dev.js');
 const MK = 'mat-khau-thu-1', NAY = new Date().toLocaleDateString('sv');
 
 async function mo(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-')), app = taoDev({ dir, canSoi: true, limits: { register: 1e5, code: 1e5, codeIp: 1e5 } });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-')), app = taoDev({ dir, canSoi: true, limits: { register: 1e5, code: 1e5, codeIp: 1e5, canDuyet: 1e7 } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   const u = `http://127.0.0.1:${app.server.address().port}`;

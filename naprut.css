@@ -9,7 +9,7 @@
 .chep small{display:block;color:#c9b8f0;font-size:14px}
 .chep button{flex:none}
 .tt{border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700;background:#4a3a7a;white-space:nowrap}
-.tt.huy{background:#4a3a7a;color:#fff}.tt.cong,.tt.duyet{background:#0c6b4a}.tt.xem{background:#8a5a00}.tt.tuchoi{background:#8a1f38}
+.tt.huy{background:#4a3a7a;color:#fff}.tt.cong,.tt.duyet{background:#0c6b4a}.tt.xem,.tt.nhan{background:#8a5a00}.tt.tuchoi{background:#8a1f38}
 .huy{border-radius:99px;padding:2px 10px;font-size:14px;font-weight:800;color:#1a1036;background:linear-gradient(var(--v1,#ffe9a8),var(--v2,#ffc62e));white-space:nowrap}
 [data-vip=dong]{--v1:#f2c9a0;--v2:#c07a40}[data-vip=bac]{--v1:#fff;--v2:#a9b8cc}[data-vip=vang]{--v1:#fff0b0;--v2:#ffb400}[data-vip=kimcuong]{--v1:#e2fbff;--v2:#59c8f5}
 .khung{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#2a1658;font-size:24px;border:3px solid var(--v2,#6d52b8);box-shadow:0 0 14px var(--v2,transparent)}

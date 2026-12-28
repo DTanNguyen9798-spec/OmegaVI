@@ -134,7 +134,7 @@ test('phiếu đã duyệt hết hiệu lực khi chủ tài khoản đổi mậ
 });
 
 test('người khác chuyển khoản, quản trị cộng trừ, giao đơn, hoàn đơn, từ chối rút không làm hỏng phiếu; chính chủ thao tác thì vẫn hỏng', async t => {
-  const { app, khach, tk, chu } = await mo(t), a = await tk(), b = await tk('nguoi_khac'), qt = await chu(), { q } = app, ver = id => q('SELECT ver FROM players WHERE id = ?').get(id).ver, seen = id => q('SELECT seen FROM players WHERE id = ?').get(id).seen; let so = 0; const key = () => `khoa-phieu-${++so}`;
+  const { app, khach, tk, chu } = await mo(t, taoDev, { limits: { canDuyet: 1e7 } }), a = await tk(), b = await tk('nguoi_khac'), qt = await chu(), { q } = app, ver = id => q('SELECT ver FROM players WHERE id = ?').get(id).ver, seen = id => q('SELECT seen FROM players WHERE id = ?').get(id).seen; let so = 0; const key = () => `khoa-phieu-${++so}`;
   const ok = async p => { const r = await p; assert.equal(r.status, 200, JSON.stringify(r.json)); return r.json; }, ly = { reason: 'thử nghiệm' };
   for (const x of [a, b]) await ok(x.k.post('ch/tuoi', { du18: true }));
   const mua = kichban => ok(a.k.post('ch/mua', { uid: a.id, ver: ver(a.id), goi: 'nho', key: key(), kichban, lan2: true })), rut = () => ok(a.k.post('nr/rut', { uid: a.id, ver: ver(a.id), key: key(), chip: 10000, nh: 0 }));

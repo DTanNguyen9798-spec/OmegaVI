@@ -29,8 +29,10 @@ Mỗi lệnh chỉ cộng **tối đa một lần** (ràng buộc duy nhất tr�
 - Lệnh đã có tiền về rồi (`lenhDung`): tiền thứ hai không gắn vào lệnh.
 - Người chơi đang bị khóa, vượt hạn mức mua trong ngày hoặc tháng, hoặc tài khoản nhận đang tắt: giao dịch vào hàng xem tay với lý do tương ứng.
 
+Giao dịch không khớp đủ (mã, người, tài khoản, số tiền, còn hạn) thì số chip = số tiền THỰC đã về chia `dongNap` lúc tiền về (làm tròn xuống), không phải số chip của lệnh; hạn mức và VIP cũng tính theo số tiền thực.
+
 Quản trị xem tay, gán người chơi, cộng tay hoặc từ chối. Giao dịch đã từ chối không được cộng lại.
 
 ## Đơn vị
 - 1 chip = `dongNap` đồng khi nạp (mặc định 1.000 đ). Đồng khi rút (`dongRut`) không cao hơn đồng khi nạp.
-- Dữ liệu DEV cũ tính bằng xu (cent USD) được đổi một lần khi máy chủ mở lại: chip giữ nguyên, tiền = chip × 1.000 đ. Cờ đã đổi là bảng `nr_dv`.
+- Dữ liệu DEV cũ tính bằng xu (cent USD) được đổi một lần khi máy chủ mở lại: chip giữ nguyên. Lịch sử đã xử lý, ngưỡng VIP và mức nạp Chủ đã chỉnh đổi cùng hệ số 1 xu = 10.000 đ (không ai đổi hạng); khoản chưa xử lý và giá gói cửa hàng = chip × 1.000 đ. Cờ đã đổi là DÒNG trong bảng `nr_dv`, ghi cùng giao dịch.

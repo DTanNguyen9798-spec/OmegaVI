@@ -5,7 +5,7 @@ const { create, setAdmin, blank } = require('../server.js'), { taoDev } = requir
 const MK = 'mat-khau-thu-1', HOM_NAY = new Date().toLocaleDateString('sv');
 
 async function mo(t, dev = true, limits = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-'))) {
-  const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5, ...limits } });
+  const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5, canDuyet: 1e7, ...limits } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   let tat; const dong = () => tat ??= app.close(); // test tu dong de mo lai cung kho

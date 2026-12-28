@@ -577,7 +577,7 @@ test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không l
 });
 
 test('trang quản trị: tạo thẻ gửi tỉ giá đang hiện trên màn hình, không phải tỉ giá vừa tự cập nhật ngầm, nên máy chủ từ chối khi tỉ giá đã đổi', async () => {
-  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
+  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], lenh: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
   const o = {}, el = id => o[id] ??= { elements: {} }, gui = [], nut = { dataset: { tab: 'cai' } }; let hen; const cho = () => new Promise(r => setTimeout(r, 5));
   const c = vm.createContext({ Date, URLSearchParams, location: { pathname: '/qt-naprut.html' }, addEventListener() {}, setInterval: f => { hen = f; }, document: { hidden: false, getElementById: id => ['loc', 'ds', 'tuDong'].includes(id) ? null : el(id), querySelectorAll: s => s === '[data-tab]' ? [nut] : [] },
     fetch: async (u, b) => { if (b.body) gui.push([u, JSON.parse(b.body)]); return { ok: true, status: 200, json: async () => b.body ? { ds: [] } : structuredClone(D) }; } });
@@ -606,7 +606,7 @@ const hopTrang = (tep, D, nutDau = []) => {
   return { o, nut, gui, nhip: () => hen(), tha: loi => tha(loi), cho: () => new Promise(r => setTimeout(r, 5)) };
 };
 test('trang quản trị: bấm Tạo thẻ hai lần liền chỉ gửi một lệnh, xong thì tạo tiếp được', async () => {
-  const h = hopTrang('qt-naprut.js', { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI });
+  const h = hopTrang('qt-naprut.js', { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], lenh: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI });
   await h.cho(); h.o.tab[0].onclick(); await h.cho(); const bam = () => h.o.the.onsubmit({ preventDefault() {}, target: { elements: { tien: { value: '5000' }, n: { value: '2' } } } });
   bam(); bam(); await h.cho(); assert.equal(h.gui.length, 1); h.tha(); await h.cho(); bam(); await h.cho(); assert.equal(h.gui.length, 2); h.tha();
 });

@@ -25,7 +25,7 @@ function noiLichSu() {
 // Trang cho: ngan hang, so tai khoan gia, so tien, ma noi dung. Tu thoat khi tien ve (tai)
 function khungCho() {
   const l = D.lenh.find(x => x.id === lenhDang); if (!l) { lenhDang = null; return khungNap(); }
-  const ghi = { cho: 'Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.', xem: 'Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.', cong: 'Đã cộng chip vào ví.', huy: 'Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.', het: 'Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.', tuchoi: 'Giao dịch này bị từ chối.' };
+  const ghi = { cho: 'Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.', nhan: 'Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.', xem: 'Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.', cong: 'Đã cộng chip vào ví.', huy: 'Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.', het: 'Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.', tuchoi: 'Giao dịch này bị từ chối.' };
   return `<div class="card" id="cho"><h2>Lệnh nạp ${fmt(l.chip)} chip</h2>
     ${chep('Ngân hàng giả lập', l.nhTen)}${chep('Số tài khoản giả lập', l.nhSo)}${chep('Số tiền (đ)', String(l.tien))}${chep('Nội dung chuyển khoản (mã lệnh)', l.ma)}
     <p class="canh">Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.</p>

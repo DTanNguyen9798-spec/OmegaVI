@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { quaTran } = require('../phat-dev.js'), { docPhat, mocSoCai } = require('../phat-so.js');
 
 async function may(t, tao) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phat-')), app = tao({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phat-')), app = tao({ dir, limits: { register: 1e5, canDuyet: 1e7 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   const o = `http://127.0.0.1:${app.server.address().port}`, khach = () => { let ck = ''; return async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; };
   const a = khach(); await setAdmin(app, 'quan_ly', 'mat-khau-thu-1'); await a('POST', 'api/admin/login', { name: 'quan_ly', pass: 'mat-khau-thu-1' });

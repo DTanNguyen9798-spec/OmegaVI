@@ -6,7 +6,7 @@ const NH = 'Ngân hàng Hoa Gió (giả lập)', MK = 'mat-khau-thu-1', khoa = (
 const toiKhi = async (xet, ten) => { for (const het = Date.now() + 20000; !xet();) { assert.ok(Date.now() < het, 'chờ quá lâu: ' + ten); await cho(); } };
 
 async function mo(t, tuy = {}) {
-  const dir = tuy.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'dk-')), app = (tuy.tao ?? taoDev)({ dir, limits: { register: 1e5 }, live: { mucBan: {}, nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } });
+  const dir = tuy.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'dk-')), app = (tuy.tao ?? taoDev)({ dir, limits: { register: 1e5, canDuyet: 1e7 }, live: { mucBan: {}, nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } };

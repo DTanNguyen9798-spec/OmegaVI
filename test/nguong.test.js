@@ -28,7 +28,7 @@ test('phần chip và điểm của một lệnh: lấy bên lớn hơn sau khi 
 });
 
 test('mặc định: 1 điểm tính 10 chip, chip và điểm cộng chung một mức, mọi đường cộng điểm đều nhân', async t => {
-  const m = await mo(t), p = await m.nguoi('khach_a'), o = await m.nguoi('khach_b'), a = await m.quan('sep'), b = await m.quan('pho'), sach = () => m.app.q('DELETE FROM pt_tu').run();
+  const m = await mo(t, { canDuyet: 1e7 }), p = await m.nguoi('khach_a'), o = await m.nguoi('khach_b'), a = await m.quan('sep'), b = await m.quan('pho'), sach = () => m.app.q('DELETE FROM pt_tu').run();
   const x = await m.xem(a); assert.deepEqual([x.heSo, x.tong, x.dung.tong, x.sua], [10, 5e7, 0, true]);
   const id = await ma(m.cong(a, p, 1e6, 'diem')); await qua(m.cong(a, p, 999999, 'diem')); assert.equal((await m.xem(a)).toi, 9999990);
   assert.match((await a('GET', 'admin/pt')).j.cho.find(x => x.id === id).mota, /1\.000\.000 điểm cho khach_a\. Tính là 10\.000\.000 chip \(1 điểm = 10 chip\)/);

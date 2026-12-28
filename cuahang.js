@@ -185,7 +185,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       const ds = c.body.goi, nguyen = (v, max) => Number.isSafeInteger(v) && v >= 1 && v <= max;
       if (!Array.isArray(ds) || !ds.length || ds.length > 10) loi(400, 'Cần từ 1 đến 10 gói.');
       const moi = ds.map(g => {
-        if (typeof g?.id !== 'string' || !/^[a-z0-9]{1,12}$/.test(g.id) || typeof g.ten !== 'string' || !g.ten.trim() || g.ten.length > 30 || typeof g.bat !== 'boolean' || !nguyen(g.gia, TRAN.ngay) || !nguyen(g.chip, 1e7)) loi(400, 'Gói không hợp lệ: giá tối đa 20.000.000 đ, chip tối đa 10.000.000.');
+        if (typeof g?.id !== 'string' || !/^[a-z0-9]{1,12}$/.test(g.id) || typeof g.ten !== 'string' || !g.ten.trim() || g.ten.length > 30 || typeof g.bat !== 'boolean' || !nguyen(g.gia, g.bat ? TRAN.ngay : 1e12) || !nguyen(g.chip, 1e7)) loi(400, 'Gói không hợp lệ: giá tối đa 20.000.000 đ, chip tối đa 10.000.000.');
         return { id: g.id, ten: g.ten.trim(), gia: g.gia, chip: g.chip, bat: g.bat };
       });
       if (new Set(moi.map(g => g.id)).size !== moi.length) loi(400, 'Mã gói bị trùng.');
