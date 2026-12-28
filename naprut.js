@@ -316,7 +316,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
           if (!g.vi && k.tuDong && cuaHang.quaLon(x.p.id, g.chip)) g.vi = 'lon';
         }
       } else {
-        g.vi = mm ? 'maLa' : 'ten'; // ma sai, hoac chi co ten: cho nguoi xem tay
+        g.vi = mm ? 'maLa' : (x.vi ?? 'ten'); // ma sai, hoac chi co ten: cho nguoi xem tay; nhieu/thieu giu nguyen ly do cua khop()
       }
       const da = themGd(g);
       if (!g.vi && k.tuDong) congGd(da, x.p.id === c.player.id ? c.player : x.p, '(tự động)', 'Khớp đúng mã lệnh, số tiền và tài khoản');
