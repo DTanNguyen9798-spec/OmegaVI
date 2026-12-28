@@ -33,7 +33,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     CREATE TABLE IF NOT EXISTS ch_nguoi(pid INTEGER PRIMARY KEY, tuoi INTEGER, ngay INTEGER NOT NULL DEFAULT ${TRAN.ngay}, thang INTEGER NOT NULL DEFAULT ${TRAN.thang}, cho_ngay INTEGER, cho_thang INTEGER, cho_luc INTEGER, khoa_den INTEGER NOT NULL DEFAULT 0, khoa_qt INTEGER NOT NULL DEFAULT 0, don INTEGER NOT NULL DEFAULT 1);
     CREATE TABLE IF NOT EXISTS ch_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
     ${['ch_don', 'ch_xl', 'ch_hoan'].map(chiThem).join('\n')}`);
-  // Don vi: don cu (xu) co dv = 'xu'. Han muc cu cua moi nguoi (xu) doi sang dong theo cung ti le tran: 2.000 xu thanh 20 trieu dong, 10.000 xu thanh 100 trieu dong
+  // Don vi: don cu (xu) co dv = 'xu'. Han muc cu cua moi nguoi (xu) doi sang dong: 1 xu = 100.000 dong (100 xu = 10 trieu dong), roi kep ve tran moi (2.000 xu bi kep ve 20 trieu dong)
   if (!q("SELECT 1 FROM pragma_table_info('ch_don') WHERE name = 'dv'").get()) db.exec("ALTER TABLE ch_don ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'");
   // Quy doi han muc cu (xu) sang dong theo DONG_CU, cung cach dem don cu va VIP: 1 USD = 100 xu = 10.000 chip = 10 trieu dong, 1 xu = 100.000 dong. Kep ve tran moi
   if (!q("SELECT 1 FROM pragma_table_info('ch_nguoi') WHERE name = 'don'").get()) store.tx(() => { // cot don = 1: da doi sang dong, khong doi lan nua
