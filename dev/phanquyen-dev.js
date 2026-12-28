@@ -16,6 +16,8 @@ const MUC = [
   // Khong vai nao co san: mac dinh chi Chu, Chu giao them o trang Phan quyen
   m('mucban', 'Bản DEV', 'Mức cược Casino Live', { xem: ['Mức cược từng bàn Casino Live.', 'GET mucban'] }, { chu: 'Đổi mức cược từng bàn' }),
   m('kmtile', 'Bản DEV', 'Khuyến mãi tỉ lệ thua (giả lập)', { xem: ['Bật tắt và điểm khuyến mãi tỉ lệ thua cho người đang nhận khuyến mãi nạp.', 'GET qt/kmtile'] }, { chu: 'Đổi khuyến mãi tỉ lệ thua' }),
+  // Mac dinh chi Chu
+  m('quansat', 'Bản DEV', 'Người chơi đang ở đâu, xem phòng', { xem: ['Người chơi có online không, đang mở trò nào; vào xem công khai phòng Casino Live họ đang ngồi.', 'GET quansat', 'GET quansat/nghe'] }, { can: ['nguoi.xem'] }),
   m('vanban', 'Bản DEV', 'Điều khoản và Riêng tư', { xem: ['Nội dung, lịch sử phiên bản, thông tin đơn vị vận hành.', 'GET vanban'], sua: ['Sửa, đặt ngày hiệu lực, đưa về mặc định.', 'POST vanban', 'POST vanban/macdinh'] }),
   m('vungtuoi', 'Bản DEV', 'Chặn nước, hỏi ngày sinh', { xem: ['Nước đang chặn và có hỏi ngày sinh hay không.', 'GET vungtuoi'], sua: ['Đổi danh sách nước chặn, bật tắt hỏi ngày sinh.', 'POST vungtuoi'] }),
 ];
@@ -43,7 +45,7 @@ const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói 
   'Tạm tắt bộ mã khuyến mãi', 'Sửa bộ mã khuyến mãi', 'Tạo bộ mã khuyến mãi', 'Tạo mã khuyến mãi', 'Khóa mã khuyến mãi', 'Mở mã khuyến mãi', 'Đổi quyền đại lý',
   'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
   'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)', 'Đổi cấp nghĩ của máy (DEV)',
-  'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
+  'Quan sát phòng (DEV)', 'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
   'Tạo khuyến mãi nạp', 'Sửa khuyến mãi nạp', 'Đổi luật khuyến mãi nạp', 'Nghi bào khuyến mãi', 'Xác nhận bào khuyến mãi', 'Bỏ nghi bào khuyến mãi',
   'Nghi lạm dụng khuyến mãi', 'Cảnh cáo lạm dụng khuyến mãi', 'Tự khóa tài khoản', 'Gỡ cảnh cáo khuyến mãi'];
 const MAC_DINH = {

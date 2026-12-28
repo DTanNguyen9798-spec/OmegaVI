@@ -100,7 +100,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     res.write(s); if (res.writableLength > 262144) res.destroy();
   }
   // Mot goi cho ca ban; rieng(pid) neu co thi noi them phan cua tung nguoi
-  function phat(b, s, rieng) { for (const [pid, g] of b.ngoi) { const r = s + (rieng?.(pid) ?? ''); for (const k of g.noi) ghi(k.res, r); } }
+  function phat(b, s, rieng) { for (const [pid, g] of b.ngoi) { const r = s + (rieng?.(pid) ?? ''); for (const k of g.noi) ghi(k.res, r); } /*{DEV*/for (const nhan of b.xem ?? []) nhan(s); /*LIVE:}*/}
   const gui1 = (b, pid) => { const g = b.ngoi.get(pid); if (g) { const s = goi('toi', toi(b, pid)); for (const k of g.noi) ghi(k.res, s); } };
   function doi(b, pid) { // gom thay doi cuoc va cho ngoi, moi 0,4 giay phat mot lan
     b.doi.add(pid);
@@ -199,8 +199,18 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     k.nhip = setInterval(() => ghi(res, goi('nhip', 1)), 15000);
     // Noi lai lech nhau de 300 may khong do vao cung luc
     ghi(res, `retry:${1000 + Math.floor(Math.random() * 2000)}\n${goi('chup', chup(b))}${goi('toi', { ...toi(b, p.id), uid: p.id, ten: p.name })}`);
-    if (b.pha === 'nghi') hen(b, 0, moVan);
+/*{DEV*/    if (b.xem) ghi(res, goi('quansat', { n: b.xem.size }));
+/*LIVE:}*/    if (b.pha === 'nghi') hen(b, 0, moVan);
   }
+/*{DEV*/
+  // Quan tri quan sat (dev/quansat.js): chi nhan dung goi chung cua ca ban (khong co 'toi'), khong ngoi ghe, khong lam ban chay. Tra ve ham roi ban
+  function xem(id, nhan) {
+    const b = layBan(id), ds = b.xem ??= new Set(); ds.add(nhan);
+    phat(b, goi('quansat', { n: ds.size }));
+    nhan(goi('chup', chup(b)));
+    return () => { if (ds.delete(nhan) && !dung) phat(b, goi('quansat', { n: ds.size })); };
+  }
+/*LIVE:}*/
 
   // ---- Lenh cua nguoi choi. server.js chay moi lenh trong mot giao dich va da kiem phien ----
   const dungNguoi = c => { if (c.body.uid !== c.player.id) loi(409, 'Bạn vừa đổi tài khoản ở tab khác.', { other: true }); };
@@ -266,7 +276,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
       'GET /api/live': pub(0, sanh), 'GET /api/live/nghe': player(0, nghe),
       'POST /api/live/dat': player(4096, dat), 'POST /api/live/xoa': player(1024, xoa), 'POST /api/live/nap': player(1024, nap), 'POST /api/live/rut': player(1024, rut),
     }),
-    ban, daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan, nha, traVe }),
+    ban, /*{DEV*/xem, /*LIVE:}*/daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan, nha, traVe }),
     // Doi chieu so sach: tra ve danh sach sai lech, rong la khop
     kiem: () => [
       ...q('SELECT pid, chip, nap - rut - dat + tra AS phai FROM lv_vi WHERE chip <> nap - rut - dat + tra').all(),

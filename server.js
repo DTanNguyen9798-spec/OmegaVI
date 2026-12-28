@@ -697,7 +697,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Goi truoc khi noi ten con hay het. Tra ve ham nha cho khi dang ky khong thanh. LIVE dem ngay luc nay nen gui song song khong lot
   const hoiMa = c => { if (dev) return dev.kiemDangKy(c); const a = capLive.kiem(c), b = canhDk.giu(c); return () => { a(); b(); }; };
   if (capLive) { Object.assign(routes, capLive.routes); them.push(require('./makhoiphuc.js').gan({ store, Err, player, pub, lim, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM })); }
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao, casino, GAMES })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---

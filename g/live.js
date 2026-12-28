@@ -275,7 +275,8 @@
       if (es.readyState === 2) s.noiLai = setTimeout(mo, Math.min(15000, 1000 * 2 ** s.lan++) * (.6 + Math.random() * .8));
     };
     nghe('nhip', () => {});
-    nghe('chup', g => {
+/*{DEV*/    nghe('quansat', g => window.hdQuanSat?.(g.n)); nghe('chup', () => window.hdQuanSat?.(0)); // dev/quansat.js: nhan "quan tri dang xem"
+/*LIVE:}*/    nghe('chup', g => {
       s.hen.forEach(clearTimeout); s.hen = []; s.dien = false; dangDien(false); s.toiCho = null; if (!s.bay || g.van !== s.van) s.cho = {}; // da sang van khac thi bo ca cuoc dang cho gui, khong dat nham vao van moi
       if ((g.van !== s.van || g.pha !== 'dat') && s.toi.dat) s.truoc = { ...s.toi.cua }; // rot mang qua luc mo van moi: khong co goi 'van'
       Object.assign(s, { n: g.n, cau: g.cau, ra: g.ra, ds: new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])) });
