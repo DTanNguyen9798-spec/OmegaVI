@@ -36,8 +36,10 @@ const THAT_NGAN = new Set('vcb ctg tcb mb acb vib shb msb ocb scb ncb vtb uob mc
 // Bo dau, hoa thuong; ten tai khoan khong bao gio co khoang trang nen moi khoang trang trong noi dung la thua
 const boDau = s => String(s).normalize('NFKD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase();
 const chuan = s => boDau(s).replace(/[\s\u200b-\u200d\u2060\ufeff]+/g, '');
-// Ma lenh nap: mot quy tac cho ca JS va SQL (ham ma_lenh dang ky trong gan()). Bo moi khoang trang, viet hoa
-const MA_RE = /^NAP[A-Z]{6}$/, CHUAN_MA = s => String(s ?? '').replace(/\s+/gu, '').toUpperCase();
+// Ma lenh nap: mot quy tac cho ca JS va SQL. Bo moi ky tu khoang trang (bo JS \s, lay tu engine), viet hoa chu ASCII.
+// SQL (MA_SQL) lay cung danh sach khoang trang va cach viet hoa nen khong can ham dang ky tren ket noi: moi ket noi deu dung duoc
+const MA_RE = /^NAP[A-Z]{6}$/, KHOANG = Array.from({ length: 0x10000 }, (_, i) => i).filter(i => /\s/u.test(String.fromCharCode(i))),
+  CHUAN_MA = s => String(s ?? '').replace(/\s+/gu, '').replace(/[a-z]+/g, x => x.toUpperCase()), MA_SQL = col => KHOANG.reduce((e, cp) => `REPLACE(${e}, char(${cp}), '')`, `UPPER(${col})`);
 const tenThat = s => { const t = boDau(s), lien = t.replace(/[^a-z0-9]/g, ''); return THAT_DAI.some(x => lien.includes(x)) || t.split(/[^a-z0-9]+/).some(x => THAT_NGAN.has(x)); };
 // Day tu 8 chu so (ke ca chen dau cach, cham, gach) trong noi dung: giong so tai khoan, so dien thoai, so the that
 const coDaySo = s => /\p{Nd}(?:[\s.,_/()-]*\p{Nd}){7}/u.test(s.replace(/\p{Cf}/gu, ''));
@@ -48,7 +50,7 @@ const daXoa = (id, ten) => id != null && tenXoa(ten), DA_AN = '(đã ẩn)';
 // Lenh con cong duoc (chua co ket qua, chua het han): chuyen dung ma van tu cong duoc, nen chot chip theo lenh nay van phai duoc giu
 const LENH_CON = 'l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)';
 // Lenh con mo de chiem suat (dang cho chuyen tien): con cong duoc va chua co giao dich nao gui dung ma. Lenh bi tu choi, dang xem tay, da huy hay het han thi khong chiem suat
-const LENH_MO = `${LENH_CON} AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND ma_lenh(g.nd) = l.ma)`;
+const LENH_MO = `${LENH_CON} AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND ${MA_SQL('g.nd')} = l.ma)`;
 const coBangNr = q => !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_rut_xl'").get();
 const rutCho = (q, pid) => !!q('SELECT 1 FROM nr_rut r WHERE r.pid = ? AND NOT EXISTS (SELECT 1 FROM nr_rut_xl x WHERE x.rut = r.id)').get(pid);
 const CHO_RUT = 'Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.';
@@ -77,7 +79,6 @@ const NGAYCUA = t => new Date(t).toLocaleDateString('sv');
 
 function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang, bao }) {
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, so = n => n.toLocaleString('vi-VN');
-  db.function('ma_lenh', { deterministic: true }, CHUAN_MA);
   // So tien hien thi: dong, hoac so xu cu kem nhan ro la don vi cu
   const dong = (v, dv) => dv === 'xu' ? `${(v / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2 })} USD giả lập (đơn vị cũ)` : `${so(v)} đ`;
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
@@ -114,7 +115,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     q("INSERT INTO nr_co VALUES('tk-seed2')").run();
   }
   if (!q("SELECT 1 FROM nr_co WHERE ma = 'macong1'").get()) {
-    db.exec(`INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT ma_lenh(g.nd), x.gd FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND ma_lenh(g.nd) IN (SELECT ma FROM nr_lenh);
+    db.exec(`INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT ${MA_SQL('g.nd')}, x.gd FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND ${MA_SQL('g.nd')} IN (SELECT ma FROM nr_lenh);
       INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT l.ma, x.gd FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND x.gd IS NOT NULL;`);
     q("INSERT INTO nr_co VALUES('macong1')").run();
   }
@@ -212,12 +213,12 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const LENH_HAN = 864e5, MA_LENH = 'ABCDEFGHJKLMNPQRSTUVWXYZ', TTL = { cho: 'Chờ chuyển tiền', cong: 'Đã cộng chip', xem: 'Cần xem tay', tuchoi: 'Từ chối', huy: 'Đã hủy', het: 'Hết hạn' };
   const lenhTT = (l, now = Date.now()) => {
     const xl = q('SELECT kq, gd FROM nr_lenh_xl WHERE lenh = ?').get(l.id); if (xl) return xl.kq === 'cong' ? 'cong' : xl.gd != null ? 'tuchoi' : 'huy'; // gd: nhan vien tu choi giao dich cua lenh nay; gd rong: nguoi choi tu huy
-    const sau = q("SELECT x.kq FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND ma_lenh(g.nd) = ? ORDER BY g.id DESC LIMIT 1").get(l.pid, l.ma);
+    const sau = q(`SELECT x.kq FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma);
     if (sau) return sau.kq === 'tuchoi' ? 'tuchoi' : sau.kq === 'cong' ? 'cong' : 'xem'; // chuyen dung ma nhung sai: cho nhan vien xem
     return l.han <= now ? 'het' : 'cho';
   };
   // Ly do tu choi cua lenh: ghi o lenh, hoac o giao dich da tu choi (lenh cu)
-  const lenhLyDo = l => q('SELECT lydo FROM nr_lenh_xl WHERE lenh = ?').get(l.id)?.lydo ?? q("SELECT x.lydo FROM nr_gd g JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND ma_lenh(g.nd) = ? ORDER BY g.id DESC LIMIT 1").get(l.pid, l.ma)?.lydo ?? null;
+  const lenhLyDo = l => q('SELECT lydo FROM nr_lenh_xl WHERE lenh = ?').get(l.id)?.lydo ?? q(`SELECT x.lydo FROM nr_gd g JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma)?.lydo ?? null;
   const lenhMot = id => { const l = q('SELECT * FROM nr_lenh WHERE id = ?').get(id), t = q('SELECT ten, so FROM nr_tk WHERE id = ?').get(l.tk), tt = lenhTT(l); return { id: l.id, at: l.at, ma: l.ma, tien: l.tien, chip: l.chip, han: l.han, tk: { id: l.tk, ten: t?.ten ?? '', so: t?.so ?? '' }, tt, ttTen: TTL[tt], lydo: tt === 'tuchoi' ? lenhLyDo(l) : null }; };
   const lenhDs = pid => q('SELECT id FROM nr_lenh WHERE pid = ? ORDER BY id DESC LIMIT 50').all(pid).map(x => lenhMot(x.id));
   const lenhCua = (pid, id) => (Number.isSafeInteger(id) && q('SELECT * FROM nr_lenh WHERE id = ? AND pid = ?').get(id, pid)) || loi(404, 'Không có lệnh nạp này.');
@@ -523,4 +524,4 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   Object.assign(qt.tenTro, TEN_BAN);
   return { routes, dong: km.dong, km, vip, chanXoa: pid => { if (rutCho(q, pid)) loi(400, CHO_RUT); nhoTenXoa(store, getPlayer(pid).name, pid); }, vaoBan: (id, pid) => Object.hasOwn(BAN, id) && !!vip(pid)?.ban };
 }
-module.exports = { gan, dangCho, coLichSu, nhoTenXoa, BAN, CAU, HANG, TU, VI, TT, TTR, chuan, tenThat };
+module.exports = { gan, dangCho, coLichSu, nhoTenXoa, BAN, CAU, HANG, TU, VI, TT, TTR, chuan, tenThat, CHUAN_MA, MA_SQL };

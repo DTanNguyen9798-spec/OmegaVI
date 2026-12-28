@@ -968,3 +968,11 @@ test('DB chạy bản trước (chưa có cờ tk-seed2): quản trị đã đ�
   assert.equal(b.q("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000006'").get().n, 1, 'GIA-000006 đã xóa không thêm lại');
   assert.equal(b.q("SELECT 1 FROM nr_co WHERE ma = 'tk-seed2'").get() ? 1 : 0, 1);
 });
+
+test('mã lệnh: SQL và JS cho cùng kết quả với mọi ký tự khoảng trắng và chữ thường, nối mã ở giữa', () => {
+  const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(':memory:');
+  const mau = [...Array.from({ length: 0x10000 }, (_, i) => String.fromCharCode(i)).filter(c => /\s/u.test(c)), 'nap\tabcdef', 'NAP\u2028ABCDEF', 'nap\u3000 abc\vdef', 'nap gia lap', 'NapĐ\u00a0ABCDEF', 'nap\u200babcdef'];
+  const sql = NR.MA_SQL('?1'), st = d.prepare(`SELECT ${sql} v`);
+  for (const x of mau) assert.equal(st.get(x).v, NR.CHUAN_MA(x), JSON.stringify(x));
+  assert.equal(NR.CHUAN_MA('nap\tabc\u2028d'), 'NAPABCD');
+});
