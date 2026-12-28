@@ -22,7 +22,7 @@ const mua = async p => { await p.post('ch/tuoi', { du18: true }); const r = awai
 const hoan = (qt, don, ly = 'nham') => qt.post('admin/ch/hoan', { don, ly, reason: 'khách yêu cầu' });
 
 test('hoàn đơn: chip đang nằm trong ván dở thì chưa hoàn được, xong ván hoàn đủ', async t => {
-  const m = await mo(t), p = await m.nguoi('van_do'), don = await mua(p);
+  const m = await mo(t), p = await m.nguoi('van_do'), don = await mua(p); await p.cong(9950); // gói nho 50 chip + 9.950 = 10.000 chip, đủ đặt một ván
   const g = (await p.choi('khobau', { viec: 'mo', muc: 10000, n: 1 })).j.kq.live; assert.equal(p.chip(), 0);
   const r = await hoan(m.qt, don); assert.equal(r.st, 400, JSON.stringify(r.j)); assert.match(r.j.error, /ván/);
   assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_hoan').get().n, 0);
@@ -30,7 +30,7 @@ test('hoàn đơn: chip đang nằm trong ván dở thì chưa hoàn được, x
 });
 
 test('hoàn đơn: chip đã mua gói đầu tư chưa trả hết thì chưa hoàn được', async t => {
-  const m = await mo(t), p = await m.nguoi('dau_tu'), don = await mua(p);
+  const m = await mo(t), p = await m.nguoi('dau_tu'), don = await mua(p); await p.cong(9980); // 50 + 9.980 = 10.030: hai gói đầu tư 5.000 chip rút ví còn 30, không đủ thu lại 50 chip của đơn
   const goi = (await p.get('dt')).j.goi.find(x => x.id === 'choi');
   for (let i = 0; i < 2; i++) assert.equal((await p.g('dt/mua', { goi: goi.id, dau: goi.dau, key: crypto.randomUUID() })).st, 200);
   assert.ok(p.chip() < 10000);
@@ -124,10 +124,10 @@ test('chuyển cha: doanh số chưa chốt vẫn về cha cũ; gỡ rồi gắn
 
 test('hoàn đơn: tài khoản đã bị khóa hay đã xóa thì không chặn vì ván dở, gói đầu tư', async t => {
   const m = await mo(t), dt = async p => { const goi = (await p.get('dt')).j.goi.find(x => x.id === 'choi'); assert.equal((await p.g('dt/mua', { goi: goi.id, dau: goi.dau, key: crypto.randomUUID() })).st, 200); };
-  const p = await m.nguoi('bi_khoa'), don = await mua(p); await dt(p);
+  const p = await m.nguoi('bi_khoa'), don = await mua(p); await p.cong(10000); await dt(p); // cộng chip để đủ mua gói đầu tư
   assert.equal((await m.qt.post('admin/player/lock', { id: p.id, locked: true, reason: 'thử khóa' })).st, 200);
   const r = await hoan(m.qt, don); assert.equal(r.st, 200, JSON.stringify(r.j));
-  const x = await m.nguoi('tu_xoa'), d2 = await mua(x); await dt(x);
+  const x = await m.nguoi('tu_xoa'), d2 = await mua(x); await x.cong(10000); await dt(x);
   assert.equal((await x.post('xoataikhoan', { uid: x.id, pass: MK })).st, 200);
   const r2 = await hoan(m.qt, d2); assert.equal(r2.st, 200, JSON.stringify(r2.j));
 });

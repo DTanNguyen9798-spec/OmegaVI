@@ -1,6 +1,48 @@
 // Tieng Anh cho trang ho tro va cua hang mo phong (chi DEV). Cung dinh dang va co che voi g/en.js: "tieng Viet|English", so viet la #.
 // Nap sau g/en.js. Tep ngon ngu khac (g/ngu<ma>.js) nap sau se de len; khoa chua co thi hien tieng Anh.
 const VH_TU = `
+Nội dung chỉ có tên, không có mã lệnh nạp.|The transfer note has only a name and no deposit order code.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|The order code is wrong or no longer valid. Needs manual review.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|The note has an order code plus other text. Needs manual review.
+Lệnh nạp này đã hủy.|This deposit order was cancelled.
+Lệnh nạp này đã hết hạn.|This deposit order has expired.
+Lệnh nạp này đã có tiền về rồi.|Money for this deposit order has already arrived.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|Wrong amount, or wrong receiving account for this order.
+Người chuyển không phải người lập lệnh.|The sender is not the person who placed the order.
+Chờ chuyển tiền|Awaiting transfer
+Hết hạn|Expired
+Khi rút, # đ cho # chip.|When withdrawing, # VND per # chip.
+Mỗi lần từ # đ đến # đ giả lập|Each deposit from # VND to # VND (simulated)
+# đ · # chip|# VND · # chips
+Từ # đ giả lập|From # VND (simulated)
+Tổng nạp giả lập: # đ|Total deposits (simulated): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|No money has arrived yet. Transfer the exact amount to the exact account and write the code below.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Money arrived but does not fully match. Admin will review it manually.
+Đã cộng chip vào ví.|Chips were added to your wallet.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|This order was cancelled. If you already transferred, contact support.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|This order has expired. If you already transferred, contact support.
+Giao dịch này bị từ chối.|This transaction was rejected.
+Số tài khoản giả lập|Simulated account number
+Số tiền (đ)|Amount (VND)
+Nội dung chuyển khoản (mã lệnh)|Transfer note (order code)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|The order is still waiting. Reopen it under Deposits.
+Đã hủy lệnh nạp.|Deposit order cancelled.
+Lệnh này đã lập từ trước.|This order was already placed.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|Deposit order placed. Transfer with the exact code to receive chips.
+Chuyển khoản không có mã lệnh|Transfer without an order code
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|Write the code exactly, with no extra text. A wrong amount or account sends the order to admin review.
+Trở về|Back
+Hủy lệnh nạp|Cancel deposit order
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|Without accents your name matches another name. The server sets the transfer note, so you do not need to type your name.
+Chưa có ngân hàng nào đang bật.|No bank is currently open.
+Số tiền (đ giả lập)|Amount (VND, simulated)
+Không có lệnh nạp này.|No such deposit order.
+Số tiền từ # đ đến # đ giả lập.|Amount from # VND to # VND (simulated).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|The note contains a long digit string like an account or phone number. Remove it and write only the order code or the account name.
+Số tiền không hợp lệ.|Invalid amount.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|This bank is temporarily closed. Choose another bank.
+Lệnh này không còn chờ chuyển tiền.|This order is no longer awaiting transfer.
 Cửa hàng chip (mô phỏng)|Chip shop (simulation)
 Cửa hàng chip|Chip shop
 Trợ giúp|Help

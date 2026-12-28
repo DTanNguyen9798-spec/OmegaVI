@@ -114,7 +114,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const CHUA_DUNG = "NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.ma = 'THE-' || nr_the.seri)";
   if (!q("SELECT 1 FROM pragma_table_info('nr_the') WHERE name = 'chip'").get()) suaThe(() => {
     db.exec('ALTER TABLE nr_the ADD COLUMN chip INTEGER');
-    q("UPDATE nr_the SET chip = COALESCE((SELECT g.chip FROM nr_gd g WHERE g.ma = 'THE-' || nr_the.seri), MAX(1, tien * 100))"); // xu -> chip luc con o ti gia 10.000 chip cho 1 USD (xem doiDonViCu)
+    // The cu chua co chip: da la dong thi chot theo ti gia dang dung (dong cho 1 chip). Con thoi xu (chua co nr_dv): xu x 100 = chip luc o 10.000 chip cho 1 USD
+    const r = q('SELECT json FROM nr_cau').get(), dongNap = r ? JSON.parse(r.json).dongNap : DONG_MAC_DINH, quyDoi = dvCu ? 'tien * 100' : `tien * 1.0 / ${dongNap}`;
+    q(`UPDATE nr_the SET chip = COALESCE((SELECT g.chip FROM nr_gd g WHERE g.ma = 'THE-' || nr_the.seri), MAX(1, CAST(${quyDoi} AS INTEGER)))`).run();
   });
   // Ban truoc da chot chip le cho the cu: the chua dung thi bo phan le
   const LE = `typeof(chip) = 'real' AND ${CHUA_DUNG}`;

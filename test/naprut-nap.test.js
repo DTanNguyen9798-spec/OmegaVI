@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), NR = require('../naprut.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID();
-const BANK = 'Ngân hàng Sao Biển (giả lập)';
+const BANK = 'Ngân hàng Hoa Gió (giả lập)';
 async function mo(t, dev = true, them = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, live: { mucBan: {} }, ...them });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));

@@ -210,6 +210,7 @@ test('review: thêm ván vài chip ở bàn khác không che được hai ngư�
 
 test('review: thua hết rồi nạp lại và nhận khuyến mãi mới thì tiền nạp mới vẫn bị giữ', async t => {
   const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('nap_lai'), con = n => m.q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(n, p.id);
+  m.q("UPDATE nr_cau SET json = json_set(json, '$.rutNgay', 1000000000)").run(); if (!m.q('SELECT 1 FROM nr_cau').get()) m.q('INSERT INTO nr_cau VALUES(1, ?)').run(JSON.stringify({ rutNgay: 1e9 })); // tran ngay len cao de thu chan khuyen mai, khong phai tran ngay
   await a.nap(p, 50000); assert.equal((await p.nhan(await a.nap(p, 100000), [id])).status, 200); assert.equal((await p.km()).duoc, 50000); con(0);
   const gd = await a.nap(p, 100000); assert.equal((await p.nhan(gd, [id])).status, 200); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(50000)).j.error, /nhiều nhất 0 chip/);
 });
@@ -222,6 +223,7 @@ test('review: nạp hai lần, thua mất một lần thì chỉ nhận khuyến
 
 test('review: chip nhận giữa lúc dở khuyến mãi bị giữ tới khi xong, kể cả sau khi đã thua sạch', async t => {
   const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('thua_sach'), cong = so => a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so, reason: 'thử nghiệm', key: khoa() });
+  m.q("UPDATE nr_cau SET json = json_set(json, '$.rutNgay', 1000000000)").run(); if (!m.q('SELECT 1 FROM nr_cau').get()) m.q('INSERT INTO nr_cau VALUES(1, ?)').run(JSON.stringify({ rutNgay: 1e9 })); // tran ngay len cao de thu chan khuyen mai, khong phai tran ngay
   await a.nap(p, 50000); await p.nhan(await a.nap(p, 100000), [id]); assert.equal((await cong(20000)).status, 200); assert.equal((await p.km()).duoc, 50000, 'còn đủ chip: phần của mình không đổi');
   assert.equal((await a.post('admin/qt/chinh', { id: p.id, viec: 'dat', dv: 'chip', so: 0, reason: 'thử nghiệm', key: khoa() })).status, 200); assert.equal((await cong(50000)).status, 200); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(50000)).j.error, /nhiều nhất 0 chip/);
   await a.nap(p, 30000); assert.equal((await p.km()).duoc, 30000, 'nạp thêm không nhận khuyến mãi vẫn rút được');
