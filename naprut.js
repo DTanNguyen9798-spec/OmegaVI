@@ -54,7 +54,8 @@ function dangCho(q, pid) {
   if (nap) return 'Tài khoản còn giao dịch nạp giả lập đang chờ. Cộng hoặc từ chối giao dịch đó rồi xóa.';
   return q("SELECT 1 FROM sqlite_master WHERE name = 'nr_lenh'").get() && q('SELECT 1 FROM nr_lenh l WHERE l.pid = ? AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(pid, Date.now()) ? 'Tài khoản còn lệnh nạp giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.' : null;
 }
-const coLichSu = (q, pid) => coBangNr(q) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_lenh WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
+const coBang = (q, ten) => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(ten); // kiem bang truoc khi doc, nhu coBangNr
+const coLichSu = (q, pid) => ['nr_gd', 'nr_gan', 'nr_xl', 'nr_lenh', 'nr_rut'].every(t => coBang(q, t)) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_lenh WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
 // Ten tai khoan da xoa: chi giu bam cua ten da chuan hoa, khoa nam o tep rieng ngoai co so du lieu (phongthu.js), de che noi dung chua gan ma ai do da go ten nay
 const bamTen = (khoa, chuanTen) => crypto.createHmac('sha256', khoa).update('nr_ten:' + chuanTen).digest('hex');
 const BANG_AN = 'CREATE TABLE IF NOT EXISTS nr_an(bam TEXT PRIMARY KEY, luc INTEGER NOT NULL) WITHOUT ROWID';

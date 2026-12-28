@@ -634,3 +634,12 @@ test('cấu hình xu cũ: tự cộng tắt vẫn tắt; gói cửa hàng đã t
   const goi = (await p.get('ch')).j.goi.map(g => g.id); assert.deepEqual(goi, ['vua', 'lon', 'ratlon', 'lonnhat'], 'gói đã tắt không hiện cho người chơi');
   assert.equal((await q.get('admin/ch')).j.goi.find(g => g.id === 'nho').bat, false, 'quản trị vẫn thấy gói tắt là tắt');
 });
+
+test('coLichSu: thiếu bảng thì trả không, không văng lỗi (kiểm bảng như coBangNr)', () => {
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(':memory:'), q = s => db.prepare(s);
+  assert.equal(NR.coLichSu(q, 1), false, 'chưa có bảng nào');
+  db.exec('CREATE TABLE nr_rut_xl(rut INTEGER)'); // có một bảng nhưng thiếu phần còn lại
+  assert.doesNotThrow(() => NR.coLichSu(q, 1)); assert.ok(!NR.coLichSu(q, 1));
+  db.exec('CREATE TABLE nr_gd(id INTEGER, gui INTEGER, pid INTEGER); CREATE TABLE nr_gan(pid INTEGER); CREATE TABLE nr_xl(pid INTEGER); CREATE TABLE nr_lenh(pid INTEGER); CREATE TABLE nr_rut(pid INTEGER)');
+  db.exec('INSERT INTO nr_rut(pid) VALUES(7)'); assert.ok(NR.coLichSu(q, 7), 'có lịch sử thì báo có'); assert.ok(!NR.coLichSu(q, 8));
+});
