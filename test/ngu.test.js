@@ -10,11 +10,13 @@ const goc = nap('vi');
 // Trang ho tro, cua hang mo phong (vanhanh-dich.js, chi DEV) cung can du 16 ngon ngu
 const khoa = [...new Set((goc.enTu.trim() + '\n' + /VH_TU = `([^`]*)`/.exec(doc('vanhanh-dich.js'))[1].trim()).split('\n').map(l => l.slice(0, l.indexOf('|'))))];
 const ma = goc.ds.map(x => x[0]).filter(x => x !== 'vi' && x !== 'en');
+// km, lo chi co trong ban DEV (ban may dich, chua co nguoi ban ngu soat): co tep nhung khong nam trong ban LIVE
+const maDev = ['km', 'lo'];
 const dem = (s, k) => s.split(k).length;
 
 test('bộ chọn có đủ ngôn ngữ, mỗi ngôn ngữ một tệp', () => {
   assert.deepEqual([...ma].sort(), 'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').sort());
-  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'g')).filter(f => /^ngu.+\.js$/.test(f)).sort(), ma.map(m => `ngu${m}.js`).sort());
+  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'g')).filter(f => /^ngu.+\.js$/.test(f)).sort(), [...ma, ...maDev].map(m => `ngu${m}.js`).sort());
 });
 // Moi khoa cua g/en.js thi 16 tep kia phai co (bai duoi), nen chi can so voi tieng Anh
 test('câu báo của ván do máy chủ giữ (choi.js, g/choi.js, BN_LECH) đều có bản dịch', () => {
@@ -22,7 +24,7 @@ test('câu báo của ván do máy chủ giữ (choi.js, g/choi.js, BN_LECH) đ�
   const ds = [...cau('choi.js'), ...cau('g/choi.js'), /BN_LECH = '([^']+)'/.exec(doc('g/ban.js'))[1]]; assert.ok(ds.length > 15, String(ds.length));
   assert.deepEqual([...new Set(ds)].filter(s => /[ăâđêôơưạ-ỹ]/i.test(goc.enDich(s))), [], 'thêm vào g/en.js và mọi tệp g/ngu*.js');
 });
-for (const m of ma) test(`g/ngu${m}.js: đủ khóa, đúng số ô # và @`, () => {
+for (const m of [...ma, ...maDev]) test(`g/ngu${m}.js: đủ khóa, đúng số ô # và @`, () => {
   let bang;
   vm.runInNewContext(doc(`g/ngu${m}.js`), { nguNap: s => { bang = s; } });
   const thay = new Map();
