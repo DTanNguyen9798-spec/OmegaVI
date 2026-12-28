@@ -321,7 +321,7 @@ const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1,
 const rutHu = (tro, h, dat, tra, r) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
 
 // Phan tren ham taoChoi la luat: tinhlai.js gui nguyen van cho trang /toi tinh lai van. Dung de bi mat hay viec cua may chu o tren do
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, /*{DEV*/cuDev = null, /*LIVE:}*/chot = () => {}, onHu = () => {}, lim = null, cb = null, chan = () => {}, traVe = () => {}, ghiNghi = () => {}, nghi = null, rnd = n => crypto.randomInt(n) }) { // nghi: maynghi.js, may nghi nuoc o luong phu; khong truyen thi may nghi ngay trong giao dich. cb: congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, /*{DEV*/cuDev = null, kmDiem = null, /*LIVE:}*/chot = () => {}, onHu = () => {}, lim = null, cb = null, chan = () => {}, traVe = () => {}, ghiNghi = () => {}, nghi = null, rnd = n => crypto.randomInt(n) }) { // nghi: maynghi.js, may nghi nuoc o luong phu; khong truyen thi may nghi ngay trong giao dich. cb: congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
 /*{DEV*/  // cuDev { sap, tay, epSo, xong }: cong cu ep bai, chi dev.js va dev/may-gia.js truyen. Khong truyen thi khong co duong nao ep duoc ket qua: van nao cung rut ngau nhien, kb luon null
   //   epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
   //   tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
@@ -480,7 +480,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const tile = viec === 'mo' ? cfg.tile?.[tro] : g.tile;
     const muc = viec === 'mo' ? mucHu(tro, cfg, tile) : g.hu;
     if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
-    if (!treo && w.chip < them) loi(400, 'Không đủ chip.', { thieu: true }); // treo: chip thang luon nhieu hon cuoc them
+    if (!treo && w.chip < them + phi(p, them)) loi(400, 'Không đủ chip.', { thieu: true }); // treo: chip thang luon nhieu hon cuoc them
     const khongMo = viec === 'mo' && luat.mo.loi?.(cuoc, w.chip); if (khongMo) loi(400, khongMo);
     // Gioi han phai con cho cho buoc sau. Chi xet roi tra lai: so da cuoc trong ngay chi ghi phan that su dat. Xet truoc khi ghi muc dat that de cau bao ghi dung so da cuoc
     const itNhat = viec === 'mo' ? luat.mo.itNhat?.(cuoc) ?? 0 : 0;
@@ -546,18 +546,20 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (xong) { g.done = true; g.back = back; }
     const tra = back ?? 0, hu = treo ? treo.hu : /*{DEV*/xong && !s ? rutHu/*LIVE:xong ? rutHu}*/(tro, g.hu, tong, tra, goc) : 0;
     /*{DEV*/const ep = !!s || canThiep, cbv/*LIVE:const ep = false, cbv}*/ = st && (xong ? cb.mo(p.id, tro, g.cb, ep) : cb.dong(st, ep));
-    w.chip += tra + hu - them;
-    kiemVi(w, sau?.({ g, back, hu, them, di }), laChot);
+    const pi = phi(p, them); // phi khuyen mai nap tang ti le thua (dev/kmtile.js), LIVE luon 0
+    w.chip += tra + hu - them - pi;
+    /*{DEV*/if (pi) g.phi = (g.phi || 0) + pi;
+    /*LIVE:}*/kiemVi(w, sau?.({ g, back, hu, them, di }), laChot);
     const live = xemVan(luat, g);
     w.live = { ...w.live, [tro]: live };
 /*{DEV*/    if (s) w.devBu = (w.devBu || 0) + tra - them; // van sap san: khong vao lich su, so van, nhiem vu
 /*LIVE:}*/    if (xong) {
-      /*{DEV*/if (!s) { w.played++/*LIVE:{ w.played++}*/; w.log = [[tro, tra + hu - tong], ...w.log].slice(0, 20); skTien(w.prog, cfg.promos, tro); countPlays(truoc, w); }
-/*{DEV*/      if (s) epSo(p.id, tra - tong); else {/*LIVE:      {}*/ const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + tra + hu, so[2] + 1] }; }
+      /*{DEV*/if (!s) { w.played++/*LIVE:{ w.played++}*/; w.log = [[tro, tra + hu - tong - (g.phi || 0)], ...w.log].slice(0, 20); skTien(w.prog, cfg.promos, tro); countPlays(truoc, w); }
+/*{DEV*/      if (s) epSo(p.id, tra - tong); else {/*LIVE:      {}*/ const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + tra + hu - (g.phi || 0), so[2] + 1] }; }
       if (luat.nho || nghiVer) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ nho: luat.nho?.(g) ?? null, /* null: tro rut lai nguoi di truoc */ ...(nghiVer && { nghiVer }) })); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro);
     } else q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(nghiVer ? { ...g, nghiVer } : g));
     chot(p, vi0, w);
-    const kq = (nghiVer ? ghiThem : ghiVan)(p, ma, tro, cuoc, them, tra, w, { nhieu: 1, /*{DEV*/live, tong }, s?.kb ?? null/*LIVE:live, tong }, null}*/, hu, { cbv, van: g.van });
+    const kq = (nghiVer ? ghiThem : ghiVan)(p, ma, tro, cuoc, them, tra - pi, w, { nhieu: 1, /*{DEV*/live, tong }, s?.kb ?? null/*LIVE:live, tong }, null}*/, hu, { cbv, van: g.van });
     if (di?.length) kq.kq.di = di; // gui lap thi khong co: trinh duyet ve thang ban cuoi
 /*{DEV*/    if (xong && s) xong_(s, tong, tra);
 /*LIVE:}*/    return kq;
@@ -646,6 +648,8 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
 /*LIVE:}*/    return ra1;
   }
 
+  // Phi khuyen mai nap tang ti le thua (dev/kmtile.js): moi lan dat cuoc bi tru them cuoc x diem / 100. Tro ve 0 khi khong co kmDiem (ban LIVE)
+  /*{DEV*/const phi = (p, cuoc) => { const d = kmDiem ? kmDiem(p.id) : 0; return d && cuoc > 0 ? Math.round(cuoc * d / 100) : 0; }; /*LIVE:const phi = () => 0;}*/
   function choi(c) {
     const { ma, tro, cuoc } = c.body, p = c.player;
     if (c.body.uid !== p.id) mine(c); // bao loi doi tai khoan
@@ -669,26 +673,27 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     kiemMuc(p.id, tro, cuoc, cfg);
     const muc = mucHu(tro, cfg, tile);
     if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
-    if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
+    const pi = phi(p, dat); // phi khuyen mai nap, chi DEV
+    if (w.chip < dat + pi) loi(400, 'Không đủ chip.', { thieu: true });
     chan(p.id, dat);
     const /*{DEV*/s = sap(tro, p.id, cuoc), st/*LIVE:st}*/ = cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc }), goc = soCua(st);
     const [kq, tra] = voiNguon(goc, () => { const kq = luat.rut(bocSo(/*{DEV*/s ? [...s.q] : [], goc), s?.bai, cuoc/*LIVE:[], goc), undefined, cuoc}*/, tile); return [kq, luat.tra(cuoc, kq, tile)]; }, true);
     /*{DEV*/const hu = s ? 0 : /*LIVE:const hu = }*/rutHu(tro, muc, dat, tra, goc);
-    w.chip += tra + hu - dat;
+    w.chip += tra + hu - dat - pi;
     kiemVi(w, boHat(p.id, tro, st));
 /*{DEV*/    if (s) w.devBu = (w.devBu || 0) + tra - dat; // van sap san: khong vao lich su, so van, nhiem vu
     else {
 /*LIVE:    {
-}*/      w.played++; w.log = [[tro, tra + hu - dat], ...w.log].slice(0, 20);
+}*/      w.played++; w.log = [[tro, tra + hu - dat - pi], ...w.log].slice(0, 20);
       skTien(w.prog, cfg.promos, tro);
       countPlays(truoc, w);
     }
-/*{DEV*/    if (s) epSo(p.id, tra - dat); else {/*LIVE:    {}*/ const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + dat, so[1] + tra + hu, so[2] + 1] }; }
+/*{DEV*/    if (s) epSo(p.id, tra - dat); else {/*LIVE:    {}*/ const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + dat, so[1] + tra + hu - pi, so[2] + 1] }; }
 /*{DEV*/    tay?.sau(p.id, tro, kq, s?.kb === 'epbai');
 /*LIVE:}*/    const song = luat.song?.(cuoc, kq, tra);
     if (song) { w.live = { ...w.live, [tro]: song }; kq.live = song; }
     chot(p, vi0, w); // so chip theo tro (quantri.js)
-    const kqGhi = ghiVan(p, ma, tro, cuoc, dat, tra, w, kq, /*{DEV*/s?.kb ?? null, hu, { cbv: st && cb.mo(p.id, tro, st, !!s)/*LIVE:null, hu, { cbv: st && cb.mo(p.id, tro, st)}*/, van: ma });
+    const kqGhi = ghiVan(p, ma, tro, cuoc, dat, tra - pi, w, kq, /*{DEV*/s?.kb ?? null, hu, { cbv: st && cb.mo(p.id, tro, st, !!s)/*LIVE:null, hu, { cbv: st && cb.mo(p.id, tro, st)}*/, van: ma });
 /*{DEV*/    if (s) xong_(s, dat, tra);
 /*LIVE:}*/    return kqGhi;
   }
