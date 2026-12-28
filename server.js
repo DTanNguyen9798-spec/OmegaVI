@@ -499,9 +499,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const routes = {
     'GET /api/state': pub(0, c => {
       const p = playerOf(c), out = { moiTruong: MOI, ban: BAN, ...(khoaVi && { khoaVi }), cfg: publicCfg(), user: null };
-      const kmDiem = p && dev?.kmDiem ? dev.kmDiem(store, p.id) : 0; // khuyen mai nap tang ti le thua (chi ban DEV co dev.kmDiem; LIVE thi dev la null, truong nay khong bao gio co): chi nguoi dang nhan moi co
-      if (kmDiem) out.cfg = { ...out.cfg, kmDiem };
-      if (!p) return out;
+/*{DEV*/      const kmTile = p && dev?.kmCho ? dev.kmCho(store, p.id) : null; // ti le rieng va khuyen mai giam ti le tra (chi ban DEV): chi tro khac muc chung
+      if (kmTile) out.cfg = { ...out.cfg, kmTile };
+/*LIVE:}*/      if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
     }),
     // Cho dich vu theo doi goi thu: chi noi on hay hong, khong noi gi ve ban, cau hinh hay loi
@@ -677,7 +677,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, kmDiem: dev && (pid => dev.kmDiem(store, pid)), ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro });
   Object.assign(routes, qt.routes);
@@ -686,7 +686,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   store.cheDo.khiLech = () => pt.bao('che_do', true, 'Có máy chủ khác đã đổi chế độ giữ chip trên cùng dữ liệu. Máy chủ cũ còn chạy đang từ chối mọi lệnh: hãy tắt nó, chỉ để một máy chủ.');
   Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino, nghi })); qt.noiDev(); }
-  // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cuDev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
+  // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cu-Dev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
   if (giuChip) {
     const V = require('./vi.js'), chung = { store, Err, player, mine, putW, chot: qt.luu, ghiNghi }; khoaVi = { cai: V.CAI, ve: V.VE };
     Object.assign(routes, V.gan({ ...chung, admin, getPlayer, day, phat: qt.phat, tuChoi: full }).routes,

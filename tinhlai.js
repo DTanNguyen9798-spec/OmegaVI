@@ -12,7 +12,7 @@ function tepLuat() { // [ten, ma] cua moi tep nap() dua vao hop luat, tru cach c
 // Phan dau tep, tu dau toi truoc moc: chi co luat, khong co viec cua may chu
 function phanDau(f, moc) { const s = doc(f), i = s.indexOf(moc); if (i < 0) throw new Error(`${f}: không thấy mốc ${JSON.stringify(moc)}`); return s.slice(0, i); }
 const CJS = {
-  choi: `${phanDau('choi.js', '\nfunction taoChoi(')}\nmodule.exports = { LUAT, NHIEU, MAY_BAI, voiNguon, theoTile, tongDat, xemVan, rutHu, phiKm };`,
+  choi: `${phanDau('choi.js', '\nfunction taoChoi(')}\nmodule.exports = { LUAT, NHIEU, MAY_BAI, voiNguon, theoTile, tongDat, xemVan, rutHu };`,
   live: `${phanDau('live.js', '\nconst BANG = `')}\nmodule.exports = { LUAT, xepLaiShoe };`,
 };
 // choi.js, live.js doc luat bang L('bieu thuc'). Trang cam eval (CSP) nen moi bieu thuc viet san thanh mot ham
