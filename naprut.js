@@ -43,6 +43,8 @@ const coDaySo = s => /\p{Nd}(?:[\s.,_/()-]*\p{Nd}){7}/u.test(s.replace(/\p{Cf}/g
 const daXoa = (id, ten) => id != null && tenXoa(ten), DA_AN = '(đã ẩn)';
 
 // Goi duoc ca khi chua co bang (lenh dev.js go tay). dangCho: cau bao vi sao chua xoa duoc, null la xoa duoc
+// Lenh con mo (dang cho chuyen tien): chua co ket qua va chua co giao dich nao gui dung ma. Lenh bi tu choi, dang xem tay, da huy hay het han thi khong chiem suat
+const LENH_MO = "l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id) AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND UPPER(REPLACE(g.nd, ' ', '')) = l.ma)";
 const coBangNr = q => !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_rut_xl'").get();
 const rutCho = (q, pid) => !!q('SELECT 1 FROM nr_rut r WHERE r.pid = ? AND NOT EXISTS (SELECT 1 FROM nr_rut_xl x WHERE x.rut = r.id)').get(pid);
 const CHO_RUT = 'Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.';
@@ -52,7 +54,7 @@ function dangCho(q, pid) {
   const nap = q(`SELECT 1 FROM nr_gd g LEFT JOIN nr_gan y ON y.id = (SELECT MAX(id) FROM nr_gan WHERE gd = g.id)
     WHERE COALESCE(y.pid, g.pid, g.gui) = ? AND NOT EXISTS (SELECT 1 FROM nr_xl x WHERE x.gd = g.id)`).get(pid);
   if (nap) return 'Tài khoản còn giao dịch nạp giả lập đang chờ. Cộng hoặc từ chối giao dịch đó rồi xóa.';
-  return q("SELECT 1 FROM sqlite_master WHERE name = 'nr_lenh'").get() && q('SELECT 1 FROM nr_lenh l WHERE l.pid = ? AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(pid, Date.now()) ? 'Tài khoản còn lệnh nạp giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.' : null;
+  return q("SELECT 1 FROM sqlite_master WHERE name = 'nr_lenh'").get() && q(`SELECT 1 FROM nr_lenh l WHERE l.pid = ? AND ${LENH_MO}`).get(pid, Date.now()) ? 'Tài khoản còn lệnh nạp giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.' : null;
 }
 const coBang = (q, ten) => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(ten); // kiem bang truoc khi doc, nhu coBangNr
 const coLichSu = (q, pid) => ['nr_gd', 'nr_gan', 'nr_xl', 'nr_lenh', 'nr_rut'].every(t => coBang(q, t)) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_lenh WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
@@ -192,22 +194,25 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // ===== Lenh nap: moi lenh co ma rieng (NAP + 6 chu). Chuyen dung ma, dung so tien, dung tai khoan thi tu cong; con lai la xem tay =====
   const LENH_HAN = 864e5, MA_LENH = 'ABCDEFGHJKLMNPQRSTUVWXYZ', TTL = { cho: 'Chờ chuyển tiền', cong: 'Đã cộng chip', xem: 'Cần xem tay', tuchoi: 'Từ chối', huy: 'Đã hủy', het: 'Hết hạn' };
   const lenhTT = (l, now = Date.now()) => {
-    const xl = q('SELECT kq FROM nr_lenh_xl WHERE lenh = ?').get(l.id); if (xl) return xl.kq === 'cong' ? 'cong' : 'huy';
+    const xl = q('SELECT kq, gd FROM nr_lenh_xl WHERE lenh = ?').get(l.id); if (xl) return xl.kq === 'cong' ? 'cong' : xl.gd != null ? 'tuchoi' : 'huy'; // gd: nhan vien tu choi giao dich cua lenh nay; gd rong: nguoi choi tu huy
     const sau = q("SELECT x.kq FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND UPPER(REPLACE(g.nd, ' ', '')) = ? ORDER BY g.id DESC LIMIT 1").get(l.pid, l.ma);
     if (sau) return sau.kq === 'tuchoi' ? 'tuchoi' : sau.kq === 'cong' ? 'cong' : 'xem'; // chuyen dung ma nhung sai: cho nhan vien xem
     return l.han <= now ? 'het' : 'cho';
   };
-  const lenhMot = id => { const l = q('SELECT * FROM nr_lenh WHERE id = ?').get(id), t = q('SELECT ten, so FROM nr_tk WHERE id = ?').get(l.tk), tt = lenhTT(l); return { id: l.id, at: l.at, ma: l.ma, tien: l.tien, chip: l.chip, han: l.han, tk: { id: l.tk, ten: t?.ten ?? '', so: t?.so ?? '' }, tt, ttTen: TTL[tt] }; };
+  // Ly do tu choi cua lenh: ghi o lenh, hoac o giao dich da tu choi (lenh cu)
+  const lenhLyDo = l => q('SELECT lydo FROM nr_lenh_xl WHERE lenh = ?').get(l.id)?.lydo ?? q("SELECT x.lydo FROM nr_gd g JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND UPPER(REPLACE(g.nd, ' ', '')) = ? ORDER BY g.id DESC LIMIT 1").get(l.pid, l.ma)?.lydo ?? null;
+  const lenhMot = id => { const l = q('SELECT * FROM nr_lenh WHERE id = ?').get(id), t = q('SELECT ten, so FROM nr_tk WHERE id = ?').get(l.tk), tt = lenhTT(l); return { id: l.id, at: l.at, ma: l.ma, tien: l.tien, chip: l.chip, han: l.han, tk: { id: l.tk, ten: t?.ten ?? '', so: t?.so ?? '' }, tt, ttTen: TTL[tt], lydo: tt === 'tuchoi' ? lenhLyDo(l) : null }; };
   const lenhDs = pid => q('SELECT id FROM nr_lenh WHERE pid = ? ORDER BY id DESC LIMIT 50').all(pid).map(x => lenhMot(x.id));
   const lenhCua = (pid, id) => (Number.isSafeInteger(id) && q('SELECT * FROM nr_lenh WHERE id = ? AND pid = ?').get(id, pid)) || loi(404, 'Không có lệnh nạp này.');
   // Cong mot giao dich mang dung ma lenh (tu cong hoac cong tay): lenh do xong, khong cong them lan nua
-  const lenhCuaMa = g => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(); return /^NAP[A-Z]{6}$/.test(ma) ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(ma) ?? null : null; };
+  // Lenh co ma khop noi dung giao dich (pid: chi lenh cua nguoi do, khong thi moi ma)
+  const lenhCuaMa = (g, pid) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(); if (!/^NAP[A-Z]{6}$/.test(ma)) return null; return pid === undefined ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(ma) ?? null : q('SELECT * FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, pid) ?? null; };
   const lenhKhop = (g, ai, lydo) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
   const nganDs = () => q('SELECT ten FROM nr_tk WHERE bat = 1 AND xoa = 0 GROUP BY ten ORDER BY MIN(id)').all().map(x => x.ten);
   // Chia tai khoan trong ngan: tai khoan co it lenh dang cho nhat truoc, bang nhau thi lay so nho hon
-  const chonTk = ngan => q('SELECT t.id FROM nr_tk t WHERE t.bat = 1 AND t.xoa = 0 AND t.ten = ? ORDER BY (SELECT COUNT(*) FROM nr_lenh l WHERE l.tk = t.id AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)), t.id LIMIT 1').get(ngan, Date.now())?.id ?? null;
+  const chonTk = ngan => q(`SELECT t.id FROM nr_tk t WHERE t.bat = 1 AND t.xoa = 0 AND t.ten = ? ORDER BY (SELECT COUNT(*) FROM nr_lenh l WHERE l.tk = t.id AND ${LENH_MO}), t.id LIMIT 1`).get(ngan, Date.now())?.id ?? null;
   const maLenhMoi = () => 'NAP' + Array.from({ length: 6 }, () => MA_LENH[crypto.randomInt(MA_LENH.length)]).join('');
-  const dangLenh = pid => q('SELECT COUNT(*) n FROM nr_lenh l WHERE l.pid = ? AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(pid, Date.now()).n;
+  const dangLenh = pid => q(`SELECT COUNT(*) n FROM nr_lenh l WHERE l.pid = ? AND ${LENH_MO}`).get(pid, Date.now()).n;
   const rutDs = (dk = '', ...a) => q(`SELECT r.*, p.name nguoi, x.kq, x.at xlLuc, x.ai, x.lydo FROM nr_rut r LEFT JOIN players p ON p.id = r.pid LEFT JOIN nr_rut_xl x ON x.rut = r.id ${dk} ORDER BY r.id DESC`).all(...a).map(({ key, kq, ...r }) => ({ ...r, ma: `RA-${r.id}`, tt: kq ?? 'cho' }));
   const motRut = id => (Number.isSafeInteger(id) && rutDs('WHERE r.id = ?', id)[0]) || loi(404, 'Không có lệnh rút này.');
   const rutHomNay = pid => rutDs('WHERE r.pid = ? AND r.at > ?', pid, Date.now() - 2 * 864e5).filter(r => (r.tt === 'cho' || r.tt === 'duyet') && NGAYCUA(r.at) === NGAYCUA(Date.now())).reduce((s, r) => s + r.chip, 0);
@@ -364,7 +369,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const soNguon = n => q("SELECT TOTAL(vao) - TOTAL(ra) n FROM nguon_nguoi WHERE nguon = ? AND dv = 'chip'").get(n).n;
       return {
         quyen: { cs, ql, chu, dk: c.admin.co('POST nr/dkc') }, thayKm: c.admin.co('GET nr/km'), dk: dk.cau(), cuDk: bamCau(dk.cau()), dkLoai: DK.LOAI, cau: cau(), cuCau: bamCau(cau()), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
-        dem: { lenh: q('SELECT COUNT(*) n FROM nr_lenh l WHERE l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(Date.now()).n, cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
+        dem: { lenh: q(`SELECT COUNT(*) n FROM nr_lenh l WHERE ${LENH_MO}`).get(Date.now()).n, cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
         gd: loc(tat, f('tt')).filter(g => !f('nguon') || g.nguon === f('nguon')).slice(0, 200).map(them), rut: loc(rut, f('ttRut')).slice(0, 200).map(them),
         tk: q('SELECT id, ten, so, bat FROM nr_tk WHERE xoa = 0 ORDER BY id').all().map(t => ({ ...t, dau: dauTk(t) })),
         doiSoat: { nap: cong, soNap: soNguon('napgia'), rut: giu, soRut: -soNguon('rutgia') || 0, lech: cong - soNguon('napgia') + giu + soNguon('rutgia') },
@@ -403,6 +408,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const g = motGd(c.body.gd), r = reason(c);
       if (g.tt === 'cong' || g.tt === 'tuchoi') loi(409, 'Giao dịch này đã xử lý rồi.');
       q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo, dv) VALUES(?, ?, ?, 'tuchoi', ?, ?, 0, ?, ?)").run(g.id, Date.now(), c.admin.name, g.pid, g.tien, r, g.dv);
+      // Tu choi dong lenh nap cua nguoi gui: lenh khong con chiem suat, nguoi choi thay ly do (lenhTT)
+      const lk = lenhCuaMa(g, g.gui); if (lk && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(lk.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'huy', ?, ?)").run(lk.id, Date.now(), c.admin.name, g.id, r);
       audit(c.admin.name, 'Từ chối giao dịch nạp (giả lập)', `${g.ma}${g.nguoi ? ` của ${g.nguoi}` : ''}, ${dong(g.tien, g.dv)}. Lý do: ${r}`);
       return {};
     }),

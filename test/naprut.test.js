@@ -683,3 +683,26 @@ test('cộng hai lần: chuyển sai số tiền rồi đúng số tiền thì c
   assert.equal((await p.toi()).lenh[0].tt, 'cong');
   await m.khop(q);
 });
+
+test('lệnh nạp bị từ chối hay đang xem tay không chiếm suất; từ chối đóng lệnh và người chơi thấy lý do; xóa tài khoản không kẹt bởi lệnh đã kết thúc', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_nhieu_lenh'), q = await m.quan(), ngan = 'Ngân hàng Sao Biển (giả lập)';
+  const nap = () => p.post('nr/nap', { uid: p.id, key: khoa(), ngan, tien: DL(100) });
+  const ls = []; for (let i = 0; i < 5; i++) ls.push((await nap()).j.lenh);
+  const thu6 = await nap(); assert.equal(thu6.status, 400); assert.match(thu6.chu, /5 lệnh nạp/);
+  // Gui sai so tien: lenh thanh Can xem tay, khong con chiem suat
+  const sai = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: ls[0].tk.id, tien: DL(90), nd: ls[0].ma }); assert.equal(sai.status, 200);
+  assert.equal((await p.toi()).lenh.find(l => l.id === ls[0].id).tt, 'xem');
+  const lenhMoi = await nap(); assert.equal(lenhMoi.status, 200, 'lệnh xem tay không chiếm suất'); const ls6 = lenhMoi.j.lenh;
+  // Nhan vien tu choi giao dich sai: lenh dong, nguoi choi thay ly do
+  const gdSai = (await q.xem()).gd.find(g => g.ma === sai.j.ma).id; assert.equal((await q.lam('tuchoi', { gd: gdSai })).status, 200);
+  const lenh0 = (await p.toi()).lenh.find(l => l.id === ls[0].id); assert.equal(lenh0.tt, 'tuchoi'); assert.equal(lenh0.ttTen, 'Từ chối'); assert.equal(lenh0.lydo, 'thử nghiệm');
+  assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: ls[0].id })).status, 409, 'lệnh đã đóng thì không hủy nữa');
+  // Xoa tai khoan: lenh dang cho chan lai, lenh da dong thi khong
+  const cho = (await p.toi()).lenh.filter(l => l.tt === 'cho');
+  assert.equal(cho.length, 5, 'bốn lệnh cũ và lệnh mới còn chờ');
+  assert.match(NR.dangCho(m.app.q, p.id), /Hủy lệnh/, 'lệnh còn chờ chặn xóa');
+  for (const l of cho) assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: l.id })).status, 200);
+  assert.equal(NR.dangCho(m.app.q, p.id), null, 'lệnh đã kết thúc không chặn xóa tài khoản');
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200);
+  assert.ok(ls6);
+});
