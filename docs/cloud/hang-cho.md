@@ -8,6 +8,29 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
 - Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
 
+## Ca `ca-2812-0415` (28/12, từ 04:15 UTC): nạp giả lập 1.000 đ = 1 chip (DEV) — XONG DEV, CHƯA GỘP
+Đã làm (commit bf016cc … 5ef8e06, đã push; không merge main):
+- Đơn vị đồng: 1 chip = 1.000 đ, quản trị chỉnh tỉ giá nạp và rút; trang nạp/rút ghi "1 chip = X đ". Dữ liệu cũ (dv='xu') hiện nhãn "đơn vị cũ", không đọc thành đồng.
+- Luồng nạp: nút mức tiền, chọn ngân hàng, lệnh có mã NAP + 6 chữ, trang chờ có số tài khoản giả và nút chép; tự cộng chỉ khi khớp mã, đúng số tiền, đúng tài khoản; tên người không bao giờ tự cộng.
+- Tài khoản nhận giả: 4 ngân hàng giả, 3 số mỗi ngân hàng, thêm cho DB cũ một lần (cờ tk-seed2), không thêm lại số đã đổi hay xóa.
+- Lịch sử nạp/rút có trạng thái và lý do; quản trị xem chi tiết theo người chơi.
+- Chống cộng trùng: bảng nr_macong khóa theo mã, ghi cùng giao dịch với nr_xl; mọi đường cộng (tự, tay, thẻ) đi qua đó.
+- Hai vòng review độc lập (Opus) đã chạy trên các commit; mỗi vòng sửa lỗi và có test. Vòng bốn: không còn lỗi làm sai tiền; lỗi hiển thị và NUL đã sửa ở 715fbbb, fd9feb0, b46e6b9, 5ef8e06 (4 commit này CHƯA có review độc lập).
+- Test: `node --test` toàn bộ 1762/1762 đạt ở 5ef8e06 (một lần).
+
+Đã tự chọn (chủ dự án review sáng): ngưỡng người duyệt thứ hai = min(LIM.canDuyet, 25.000 chip) cho thẻ, cộng tay, duyệt rút, chỉ siết; quy đổi cũ 1 xu = 100.000 đ theo DONG_CU; lệnh đã hủy/hết hạn chuyển đúng tiền vào xem tay theo tỉ giá hiện tại; lệnh cộng cho người khác hiện "Đã cộng cho người khác", nhận 0; thẻ không dùng mã lệnh; bỏ ký tự NUL khi nhận nội dung chuyển khoản.
+
+Chờ bạn (không tự làm):
+1. Trần 20.000 chip cho giao dịch và thẻ cũ: nới trần hay cho cộng qua người duyệt?
+2. Ngưỡng 25.000 chip: người đã nhận 25.000 chip trong 24 giờ thì mọi lần rút sau đó chờ người thứ hai, đúng ý không?
+3. Có cho hủy lệnh đang "Cần xem tay" không? (Hiện chỉ nhường suất sau 24 giờ.)
+4. Đơn cửa hàng chờ vẫn theo ngưỡng 10 triệu chip (không theo 25.000): giữ hay siết?
+5. Gói cửa hàng cũ không có mã: hiện lại ở trạng thái bật khi bật lại. Giữ hay tắt hẳn?
+6. Số dư cũ 5.000.000 chip = 5 tỷ đ nếu coi là đồng: đổi hay giữ? Quà điểm danh 1.000 chip = 1 triệu đ vẫn rút được theo luật cũ.
+7. Bản dịch 16 ngôn ngữ cho các câu mới là bản tạm máy dịch; cần người dịch lại.
+8. Dữ liệu nr_macong của thẻ đã ghi từ trước 47d45ee chưa được dọn: cần đợt sửa dữ liệu riêng nếu có DB thật.
+9. Cần review độc lập cho 715fbbb, fd9feb0, b46e6b9, 5ef8e06 trước khi gộp main.
+
 ## Đang chạy (28/12, phiên `dem-2712`)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
 - Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.
