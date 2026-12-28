@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|진행 중인 판은 시작할 때처럼 이 게임의 기본 환수율을 유지합니다.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|진행 중인 판은 시작할 때의 환수율을 유지합니다: 약 #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|진행 중인 판은 시작할 때의 환수율을 유지합니다: 단계당 약 #%.
+Ván sau theo tỉ lệ chung của trò.|다음 판부터는 이 게임의 공통 환수율을 따릅니다.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|다음 판부터는 이 게임의 공통 환수율을 따릅니다: 약 #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|다음 판부터는 이 게임의 공통 환수율을 따릅니다: 단계당 약 #%.
+Ván sau theo tỉ lệ trả của bạn.|다음 판부터는 회원님 전용 환수율을 따릅니다.
+Chỉ áp cho tài khoản của bạn.|회원님 계정에만 적용됩니다.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|이 게임에서 회원님의 실제 환수율: 약 #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 약 #% (충전 혜택을 받는 중이라 #포인트 낮아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 약 #% (충전 혜택을 받는 중이라 #포인트 높아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|이 게임에서 회원님의 실제 환수율: 약 #%, 이 게임의 공통 환수율은 #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 약 #%, 이 게임의 공통 환수율은 #% (충전 혜택을 받는 중이라 #포인트 낮아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 약 #%, 이 게임의 공통 환수율은 #% (충전 혜택을 받는 중이라 #포인트 높아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|이 게임에서 회원님의 실제 환수율: 단계당 약 #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 단계당 약 #% (충전 혜택을 받는 중이라 #포인트 낮아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 단계당 약 #% (충전 혜택을 받는 중이라 #포인트 높아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|이 게임에서 회원님의 실제 환수율: 단계당 약 #%, 이 게임의 공통 환수율은 #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 단계당 약 #%, 이 게임의 공통 환수율은 #% (충전 혜택을 받는 중이라 #포인트 낮아짐).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 단계당 약 #%, 이 게임의 공통 환수율은 #% (충전 혜택을 받는 중이라 #포인트 높아짐).
 `);

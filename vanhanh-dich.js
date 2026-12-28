@@ -787,6 +787,26 @@ Số tiền khác với số tiền của lệnh nạp.|The amount differs from 
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
 Trở về|Back
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|Your round in progress keeps the default payout rate of this game, as when it started.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|Your round in progress keeps the payout rate from when it started: about #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|Your round in progress keeps the payout rate from when it started: about #% per step.
+Ván sau theo tỉ lệ chung của trò.|The next round follows the general rate of this game.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|The next round follows the general rate of this game: about #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|The next round follows the general rate of this game: about #% per step.
+Ván sau theo tỉ lệ trả của bạn.|The next round follows your own payout rate.
+Chỉ áp cho tài khoản của bạn.|Applies to your account only.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Your actual payout rate in this game: about #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% (# points higher because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Your actual payout rate in this game: about #%, the general rate of this game is #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #%, the general rate of this game is #% (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #%, the general rate of this game is #% (# points higher because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Your actual payout rate in this game: about #% per step.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step (# points higher because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Your actual payout rate in this game: about #% per step, the general rate of this game is #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step, the general rate of this game is #% (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step, the general rate of this game is #% (# points higher because you are on a deposit offer).
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

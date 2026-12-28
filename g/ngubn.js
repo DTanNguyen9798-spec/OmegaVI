@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|চলমান রাউন্ডে শুরুর সময়ের মতোই এই খেলার ডিফল্ট পেআউট হার থাকবে।
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|চলমান রাউন্ডে শুরুর সময়ের পেআউট হার থাকবে: প্রায় #%।
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|চলমান রাউন্ডে শুরুর সময়ের পেআউট হার থাকবে: প্রতি ধাপে প্রায় #%।
+Ván sau theo tỉ lệ chung của trò.|পরের রাউন্ড এই খেলার সাধারণ হারে হবে।
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|পরের রাউন্ড এই খেলার সাধারণ হারে হবে: প্রায় #%।
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|পরের রাউন্ড এই খেলার সাধারণ হারে হবে: প্রতি ধাপে প্রায় #%।
+Ván sau theo tỉ lệ trả của bạn.|পরের রাউন্ড আপনার নিজস্ব পেআউট হারে হবে।
+Chỉ áp cho tài khoản của bạn.|শুধু আপনার অ্যাকাউন্টে প্রযোজ্য।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #%।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট কম)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট বেশি)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #%, এই খেলার সাধারণ হার #%।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #%, এই খেলার সাধারণ হার #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট কম)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #%, এই খেলার সাধারণ হার #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট বেশি)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রতি ধাপে প্রায় #%।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রতি ধাপে প্রায় #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট কম)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রতি ধাপে প্রায় #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট বেশি)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রতি ধাপে প্রায় #%, এই খেলার সাধারণ হার #%।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রতি ধাপে প্রায় #%, এই খেলার সাধারণ হার #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট কম)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রতি ধাপে প্রায় #%, এই খেলার সাধারণ হার #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট বেশি)।
 `);

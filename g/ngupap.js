@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|E ronda ku ta kore ta keda ku e tasa di pago standart di e wega, meskos ku ora el a kuminsá.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|E ronda ku ta kore ta keda ku e tasa di pago di ora el a kuminsá: mas o ménos #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|E ronda ku ta kore ta keda ku e tasa di pago di ora el a kuminsá: mas o ménos #% pa paso.
+Ván sau theo tỉ lệ chung của trò.|E siguiente ronda ta sigui e tasa general di e wega.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|E siguiente ronda ta sigui e tasa general di e wega: mas o ménos #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|E siguiente ronda ta sigui e tasa general di e wega: mas o ménos #% pa paso.
+Ván sau theo tỉ lệ trả của bạn.|E siguiente ronda ta sigui bo propio tasa di pago.
+Chỉ áp cho tài khoản của bạn.|Ta konta pa bo kuenta so.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Bo tasa di pago real den e wega aki: mas o ménos #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% (# punto mas pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Bo tasa di pago real den e wega aki: mas o ménos #%, e tasa general di e wega ta #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #%, e tasa general di e wega ta #% (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #%, e tasa general di e wega ta #% (# punto mas pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso (# punto mas pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #% (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #% (# punto mas pasobra bo tin un oferta di depósito).
 `);

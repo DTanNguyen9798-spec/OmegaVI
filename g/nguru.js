@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|В текущем раунде действует стандартная ставка выплат этой игры, как на момент начала.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|В текущем раунде сохраняется ставка выплат на момент начала: около #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|В текущем раунде сохраняется ставка выплат на момент начала: около #% за шаг.
+Ván sau theo tỉ lệ chung của trò.|Следующий раунд пойдёт по общей ставке этой игры.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|Следующий раунд пойдёт по общей ставке этой игры: около #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|Следующий раунд пойдёт по общей ставке этой игры: около #% за шаг.
+Ván sau theo tỉ lệ trả của bạn.|Следующий раунд пойдёт по вашей ставке выплат.
+Chỉ áp cho tài khoản của bạn.|Действует только для вашего аккаунта.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Ваша фактическая ставка выплат в этой игре: около #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #% (ниже на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #% (выше на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Ваша фактическая ставка выплат в этой игре: около #%, общая ставка этой игры — #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #%, общая ставка этой игры — #% (ниже на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #%, общая ставка этой игры — #% (выше на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Ваша фактическая ставка выплат в этой игре: около #% за шаг.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #% за шаг (ниже на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #% за шаг (выше на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Ваша фактическая ставка выплат в этой игре: около #% за шаг, общая ставка этой игры — #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #% за шаг, общая ставка этой игры — #% (ниже на # п. п., потому что вы получаете бонус за пополнение).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Ваша фактическая ставка выплат в этой игре: около #% за шаг, общая ставка этой игры — #% (выше на # п. п., потому что вы получаете бонус за пополнение).
 `);

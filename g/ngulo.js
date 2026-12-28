@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|ຮອບທີ່ກຳລັງຫຼິ້ນຍັງໃຊ້ອັດຕາຈ່າຍເລີ່ມຕົ້ນຂອງເກມນີ້ ຄືກັບຕອນເລີ່ມຮອບ.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|ຮອບທີ່ກຳລັງຫຼິ້ນຍັງຄົງອັດຕາຈ່າຍຕອນເລີ່ມຮອບ: ປະມານ #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|ຮອບທີ່ກຳລັງຫຼິ້ນຍັງຄົງອັດຕາຈ່າຍຕອນເລີ່ມຮອບ: ປະມານ #% ຕໍ່ຂັ້ນ.
+Ván sau theo tỉ lệ chung của trò.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາທົ່ວໄປຂອງເກມນີ້.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາທົ່ວໄປຂອງເກມນີ້: ປະມານ #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາທົ່ວໄປຂອງເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ.
+Ván sau theo tỉ lệ trả của bạn.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາຈ່າຍຂອງທ່ານ.
+Chỉ áp cho tài khoản của bạn.|ໃຊ້ກັບບັນຊີຂອງທ່ານເທົ່ານັ້ນ.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% (ຫຼຸດລົງ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% (ເພີ່ມຂຶ້ນ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #%, ອັດຕາທົ່ວໄປຂອງເກມນີ້ແມ່ນ #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #%, ອັດຕາທົ່ວໄປຂອງເກມນີ້ແມ່ນ #% (ຫຼຸດລົງ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #%, ອັດຕາທົ່ວໄປຂອງເກມນີ້ແມ່ນ #% (ເພີ່ມຂຶ້ນ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ (ຫຼຸດລົງ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ (ເພີ່ມຂຶ້ນ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ, ອັດຕາທົ່ວໄປຂອງເກມນີ້ແມ່ນ #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ, ອັດຕາທົ່ວໄປຂອງເກມນີ້ແມ່ນ #% (ຫຼຸດລົງ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ, ອັດຕາທົ່ວໄປຂອງເກມນີ້ແມ່ນ #% (ເພີ່ມຂຶ້ນ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).
 `);

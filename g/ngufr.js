@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|La manche en cours garde le taux de redistribution par défaut du jeu, comme à son début.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|La manche en cours garde le taux de redistribution de son début : environ #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|La manche en cours garde le taux de redistribution de son début : environ #% par étape.
+Ván sau theo tỉ lệ chung của trò.|La prochaine manche suit le taux général du jeu.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|La prochaine manche suit le taux général du jeu : environ #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|La prochaine manche suit le taux général du jeu : environ #% par étape.
+Ván sau theo tỉ lệ trả của bạn.|La prochaine manche suit votre propre taux de redistribution.
+Chỉ áp cho tài khoản của bạn.|S’applique uniquement à votre compte.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Votre taux de redistribution réel à ce jeu : environ #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% (# points de moins car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% (# points de plus car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Votre taux de redistribution réel à ce jeu : environ #%, le taux général du jeu est de #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #%, le taux général du jeu est de #% (# points de moins car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #%, le taux général du jeu est de #% (# points de plus car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Votre taux de redistribution réel à ce jeu : environ #% par étape.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% par étape (# points de moins car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% par étape (# points de plus car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Votre taux de redistribution réel à ce jeu : environ #% par étape, le taux général du jeu est de #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% par étape, le taux général du jeu est de #% (# points de moins car vous profitez d’une offre de dépôt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% par étape, le taux général du jeu est de #% (# points de plus car vous profitez d’une offre de dépôt).
 `);

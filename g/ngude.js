@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|Die laufende Runde behält die Standard-Auszahlungsquote des Spiels wie zu Beginn.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|Die laufende Runde behält die Auszahlungsquote vom Start: etwa #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|Die laufende Runde behält die Auszahlungsquote vom Start: etwa #% pro Schritt.
+Ván sau theo tỉ lệ chung của trò.|Die nächste Runde folgt der allgemeinen Quote des Spiels.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|Die nächste Runde folgt der allgemeinen Quote des Spiels: etwa #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|Die nächste Runde folgt der allgemeinen Quote des Spiels: etwa #% pro Schritt.
+Ván sau theo tỉ lệ trả của bạn.|Die nächste Runde folgt deiner eigenen Auszahlungsquote.
+Chỉ áp cho tài khoản của bạn.|Gilt nur für dein Konto.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% (# Punkte niedriger, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% (# Punkte höher, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #%, die allgemeine Quote des Spiels ist #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #%, die allgemeine Quote des Spiels ist #% (# Punkte niedriger, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #%, die allgemeine Quote des Spiels ist #% (# Punkte höher, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt (# Punkte niedriger, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt (# Punkte höher, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt, die allgemeine Quote des Spiels ist #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt, die allgemeine Quote des Spiels ist #% (# Punkte niedriger, weil du ein Einzahlungsangebot nutzt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt, die allgemeine Quote des Spiels ist #% (# Punkte höher, weil du ein Einzahlungsangebot nutzt).
 `);

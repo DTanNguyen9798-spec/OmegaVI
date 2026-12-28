@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|ជុំដែលកំពុងលេងនៅតែប្រើអត្រាសងដើមរបស់ល្បែងនេះ ដូចពេលចាប់ផ្ដើម។
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|ជុំដែលកំពុងលេងរក្សាអត្រាសងពេលចាប់ផ្ដើម៖ ប្រហែល #%។
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|ជុំដែលកំពុងលេងរក្សាអត្រាសងពេលចាប់ផ្ដើម៖ ប្រហែល #% ក្នុងមួយជំហាន។
+Ván sau theo tỉ lệ chung của trò.|ជុំបន្ទាប់ប្រើអត្រាទូទៅរបស់ល្បែងនេះ។
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|ជុំបន្ទាប់ប្រើអត្រាទូទៅរបស់ល្បែងនេះ៖ ប្រហែល #%។
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|ជុំបន្ទាប់ប្រើអត្រាទូទៅរបស់ល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន។
+Ván sau theo tỉ lệ trả của bạn.|ជុំបន្ទាប់ប្រើអត្រាសងរបស់អ្នក។
+Chỉ áp cho tài khoản của bạn.|អនុវត្តតែចំពោះគណនីរបស់អ្នកប៉ុណ្ណោះ។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #%។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% (ថយ # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% (កើន # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% អត្រាទូទៅរបស់ល្បែងនេះគឺ #%។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% អត្រាទូទៅរបស់ល្បែងនេះគឺ #% (ថយ # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% អត្រាទូទៅរបស់ល្បែងនេះគឺ #% (កើន # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន (ថយ # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន (កើន # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន អត្រាទូទៅរបស់ល្បែងនេះគឺ #%។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន អត្រាទូទៅរបស់ល្បែងនេះគឺ #% (ថយ # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|អត្រាសងពិតរបស់អ្នកក្នុងល្បែងនេះ៖ ប្រហែល #% ក្នុងមួយជំហាន អត្រាទូទៅរបស់ល្បែងនេះគឺ #% (កើន # ពិន្ទុ ព្រោះអ្នកកំពុងទទួលការផ្ដល់ជូនពេលដាក់ប្រាក់)។
 `);

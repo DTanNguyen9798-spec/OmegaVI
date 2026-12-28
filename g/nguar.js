@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|تحتفظ الجولة الجارية بمعدل الدفع الافتراضي لهذه اللعبة كما كان عند بدئها.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|تحتفظ الجولة الجارية بمعدل الدفع وقت بدئها: نحو #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|تحتفظ الجولة الجارية بمعدل الدفع وقت بدئها: نحو #% لكل خطوة.
+Ván sau theo tỉ lệ chung của trò.|الجولة التالية تتبع المعدل العام لهذه اللعبة.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|الجولة التالية تتبع المعدل العام لهذه اللعبة: نحو #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|الجولة التالية تتبع المعدل العام لهذه اللعبة: نحو #% لكل خطوة.
+Ván sau theo tỉ lệ trả của bạn.|الجولة التالية تتبع معدل الدفع الخاص بك.
+Chỉ áp cho tài khoản của bạn.|ينطبق على حسابك فقط.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|معدل الدفع الفعلي لك في هذه اللعبة: نحو #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% (أقل بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% (أعلى بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|معدل الدفع الفعلي لك في هذه اللعبة: نحو #%، والمعدل العام لهذه اللعبة #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #%، والمعدل العام لهذه اللعبة #% (أقل بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #%، والمعدل العام لهذه اللعبة #% (أعلى بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة (أقل بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة (أعلى بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة، والمعدل العام لهذه اللعبة #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة، والمعدل العام لهذه اللعبة #% (أقل بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة، والمعدل العام لهذه اللعبة #% (أعلى بمقدار # نقطة لأنك تستفيد من عرض إيداع).
 `);

@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|ตาที่กำลังเล่นอยู่ยังใช้อัตราจ่ายเริ่มต้นของเกมนี้ เหมือนตอนเริ่มตา
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|ตาที่กำลังเล่นอยู่ยังใช้อัตราจ่ายตอนเริ่มตา: ประมาณ #%
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|ตาที่กำลังเล่นอยู่ยังใช้อัตราจ่ายตอนเริ่มตา: ประมาณ #% ต่อขั้น
+Ván sau theo tỉ lệ chung của trò.|ตาถัดไปใช้อัตราจ่ายทั่วไปของเกมนี้
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|ตาถัดไปใช้อัตราจ่ายทั่วไปของเกมนี้: ประมาณ #%
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|ตาถัดไปใช้อัตราจ่ายทั่วไปของเกมนี้: ประมาณ #% ต่อขั้น
+Ván sau theo tỉ lệ trả của bạn.|ตาถัดไปใช้อัตราจ่ายของคุณ
+Chỉ áp cho tài khoản của bạn.|ใช้กับบัญชีของคุณเท่านั้น
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #%
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% (ลดลง # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% (เพิ่มขึ้น # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% อัตราจ่ายทั่วไปของเกมนี้คือ #%
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% อัตราจ่ายทั่วไปของเกมนี้คือ #% (ลดลง # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% อัตราจ่ายทั่วไปของเกมนี้คือ #% (เพิ่มขึ้น # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% ต่อขั้น
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% ต่อขั้น (ลดลง # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% ต่อขั้น (เพิ่มขึ้น # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% ต่อขั้น อัตราจ่ายทั่วไปของเกมนี้คือ #%
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% ต่อขั้น อัตราจ่ายทั่วไปของเกมนี้คือ #% (ลดลง # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% ต่อขั้น อัตราจ่ายทั่วไปของเกมนี้คือ #% (เพิ่มขึ้น # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)
 `);

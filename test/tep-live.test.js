@@ -94,7 +94,7 @@ test('gói LIVE: từ điển bỏ câu chỉ có ở trang DEV, giữ đủ câ
   for (const l of dong(doc(path.join(ra, 'kiem-tra.txt')))) { const [ma, f] = l.split('  '); assert.equal(bam(fs.readFileSync(path.join(ra, f))), ma, f); }
   // Moi chuoi va chu trong trang nguoi choi, cung cau bao cua may chu, phai dich y nhu voi tep nguon. Trang quan tri khong nap tu dien
   const chuoi = new Set(); for (const f of [...TRANG, ...G.filter(f => !/^(en|ngu\w+)\.js$/.test(f)).map(f => 'g/' + f), ...MAYCHU].filter(f => /\.(js|html)$/.test(f) && !/^(admin|quantri|phongthu)/.test(f))) {
-    let s = doc(path.join(ROOT, f)); for (let i = 0; i < 2; i++) s = s.replace(/\$\{[^{}`]*\}/g, '5');
+    let s = doc(path.join(ROOT, f)).replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, t) => t); for (let i = 0; i < 2; i++) s = s.replace(/\$\{[^{}`]*\}/g, '5');
     for (const re of [/'([^'\n]{2,300})'/g, /"([^"\n]{2,300})"/g, /`([^`]{2,300})`/g, />([^<>`]{2,300})[<`]/g, /([^<>`'"\n]{2,300})</g]) for (const [, x] of s.matchAll(re)) chuoi.add(x.trim());
   }
   assert.ok(chuoi.has('Dữ liệu không hợp lệ') && chuoi.size > 2000);

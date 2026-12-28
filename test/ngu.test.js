@@ -68,3 +68,16 @@ test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {
   const { G } = require('../tep-live.js');
   for (const m of ma) assert.ok(G.includes(`ngu${m}.js`), m);
 });
+// Tỉ lệ trả riêng (g/tile.js, khối DEV) và dòng tin khi mức đổi (g/choi.js): câu ghép đúng như màn chơi dựng, số giữ nguyên chỗ
+test('câu tỉ lệ trả riêng (chỉ DEV) dịch đủ ở mọi ngôn ngữ, giữ đúng số', () => {
+  const vh = doc('vanhanh-dich.js'), rieng = 'Tỉ lệ trả thật của bạn ở trò này: khoảng 90,5%', cau = ['Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.', 'Ván sau theo tỉ lệ trả của bạn.', 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.', `Tỉ lệ trả vừa đổi. ${rieng}.`, `Tỉ lệ trả vừa đổi. ${rieng} mỗi bước.`];
+  for (const moi of ['', ' mỗi bước']) {
+    cau.push(`Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng 96%${moi}. Ván sau theo tỉ lệ chung của trò: khoảng 95%${moi}.`);
+    for (const chung of ['', ', tỉ lệ chung của trò là 95%']) for (const d of ['', ' (giảm 4,5 điểm vì bạn đang nhận khuyến mãi nạp)', ' (tăng 4,5 điểm vì bạn đang nhận khuyến mãi nạp)']) cau.push(`${rieng}${moi}${chung}${d}. Chỉ áp cho tài khoản của bạn.`);
+  }
+  for (const m of ['en', ...ma, ...maDev]) {
+    const c = nap('vi'); vm.runInContext(vh.slice(0, vh.indexOf('if (NGU ===')), c);
+    if (m !== 'en') vm.runInContext(doc(`g/ngu${m}.js`), c);
+    for (const s of cau) { const v = c.enDich(s); assert.doesNotMatch(v, /Tỉ lệ|Ván |trò|#/, `${m}: ${s} => ${v}`); const thu = (s.match(/\d+(?:,\d+)?/g) || []).map(n => n.replace(',', '[.,]')).join('[^]*'); assert.match(v, new RegExp(thu), `${m}: ${s} => ${v}`); } // số giữ đủ, đúng thứ tự
+  }
+});

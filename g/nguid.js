@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|Ronde yang sedang berjalan tetap memakai tingkat pembayaran bawaan permainan ini, seperti saat dimulai.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|Ronde yang sedang berjalan mempertahankan tingkat pembayaran saat dimulai: sekitar #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|Ronde yang sedang berjalan mempertahankan tingkat pembayaran saat dimulai: sekitar #% per langkah.
+Ván sau theo tỉ lệ chung của trò.|Ronde berikutnya mengikuti tingkat umum permainan ini.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|Ronde berikutnya mengikuti tingkat umum permainan ini: sekitar #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|Ronde berikutnya mengikuti tingkat umum permainan ini: sekitar #% per langkah.
+Ván sau theo tỉ lệ trả của bạn.|Ronde berikutnya mengikuti tingkat pembayaran Anda.
+Chỉ áp cho tài khoản của bạn.|Hanya berlaku untuk akun Anda.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% (turun # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% (naik # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #%, tingkat umum permainan ini #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #%, tingkat umum permainan ini #% (turun # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #%, tingkat umum permainan ini #% (naik # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah (turun # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah (naik # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah, tingkat umum permainan ini #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah, tingkat umum permainan ini #% (turun # poin karena Anda sedang memakai promo setoran).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah, tingkat umum permainan ini #% (naik # poin karena Anda sedang memakai promo setoran).
 `);

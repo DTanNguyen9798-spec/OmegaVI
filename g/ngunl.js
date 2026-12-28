@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|De lopende ronde houdt het standaard uitbetalingspercentage van dit spel, net als bij de start.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|De lopende ronde houdt het uitbetalingspercentage van bij de start: ongeveer #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|De lopende ronde houdt het uitbetalingspercentage van bij de start: ongeveer #% per stap.
+Ván sau theo tỉ lệ chung của trò.|De volgende ronde volgt het algemene percentage van dit spel.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|De volgende ronde volgt het algemene percentage van dit spel: ongeveer #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|De volgende ronde volgt het algemene percentage van dit spel: ongeveer #% per stap.
+Ván sau theo tỉ lệ trả của bạn.|De volgende ronde volgt jouw eigen uitbetalingspercentage.
+Chỉ áp cho tài khoản của bạn.|Geldt alleen voor jouw account.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% (# punten lager omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% (# punten hoger omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #%, het algemene percentage van dit spel is #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #%, het algemene percentage van dit spel is #% (# punten lager omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #%, het algemene percentage van dit spel is #% (# punten hoger omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap (# punten lager omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap (# punten hoger omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap, het algemene percentage van dit spel is #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap, het algemene percentage van dit spel is #% (# punten lager omdat je een stortingsactie gebruikt).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap, het algemene percentage van dit spel is #% (# punten hoger omdat je een stortingsactie gebruikt).
 `);

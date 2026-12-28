@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|进行中的这一局沿用本游戏的默认返还率，与开局时一致。
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|进行中的这一局保持开局时的返还率：约 #%。
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|进行中的这一局保持开局时的返还率：每步约 #%。
+Ván sau theo tỉ lệ chung của trò.|下一局按本游戏的通用返还率。
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|下一局按本游戏的通用返还率：约 #%。
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|下一局按本游戏的通用返还率：每步约 #%。
+Ván sau theo tỉ lệ trả của bạn.|下一局按您的专属返还率。
+Chỉ áp cho tài khoản của bạn.|仅适用于您的账户。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|您在本游戏的实际返还率：约 #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：约 #%（因您正在享受充值优惠，降低 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：约 #%（因您正在享受充值优惠，提高 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|您在本游戏的实际返还率：约 #%，本游戏的通用返还率为 #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：约 #%，本游戏的通用返还率为 #%（因您正在享受充值优惠，降低 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：约 #%，本游戏的通用返还率为 #%（因您正在享受充值优惠，提高 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|您在本游戏的实际返还率：每步约 #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：每步约 #%（因您正在享受充值优惠，降低 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：每步约 #%（因您正在享受充值优惠，提高 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|您在本游戏的实际返还率：每步约 #%，本游戏的通用返还率为 #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：每步约 #%，本游戏的通用返还率为 #%（因您正在享受充值优惠，降低 # 个百分点）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|您在本游戏的实际返还率：每步约 #%，本游戏的通用返还率为 #%（因您正在享受充值优惠，提高 # 个百分点）。
 `);

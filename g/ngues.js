@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|La ronda en curso mantiene la tasa de pago predeterminada del juego, como al empezar.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|La ronda en curso mantiene la tasa de pago del momento en que empezó: aproximadamente #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|La ronda en curso mantiene la tasa de pago del momento en que empezó: aproximadamente #% por paso.
+Ván sau theo tỉ lệ chung của trò.|La siguiente ronda usa la tasa general del juego.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|La siguiente ronda usa la tasa general del juego: aproximadamente #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|La siguiente ronda usa la tasa general del juego: aproximadamente #% por paso.
+Ván sau theo tỉ lệ trả của bạn.|La siguiente ronda usa tu propia tasa de pago.
+Chỉ áp cho tài khoản của bạn.|Solo se aplica a tu cuenta.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Tu tasa de pago real en este juego: aproximadamente #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% (# puntos menos porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% (# puntos más porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Tu tasa de pago real en este juego: aproximadamente #%, la tasa general del juego es #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #%, la tasa general del juego es #% (# puntos menos porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #%, la tasa general del juego es #% (# puntos más porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Tu tasa de pago real en este juego: aproximadamente #% por paso.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% por paso (# puntos menos porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% por paso (# puntos más porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Tu tasa de pago real en este juego: aproximadamente #% por paso, la tasa general del juego es #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% por paso, la tasa general del juego es #% (# puntos menos porque tienes una oferta de depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% por paso, la tasa general del juego es #% (# puntos más porque tienes una oferta de depósito).
 `);

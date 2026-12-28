@@ -2888,4 +2888,24 @@ Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The tran
 Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
 Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
 Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|進行中の回は、開始時と同じくこのゲームの標準の還元率のままです。
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|進行中の回は開始時の還元率のままです:約 #%。
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|進行中の回は開始時の還元率のままです:1ステップ約 #%。
+Ván sau theo tỉ lệ chung của trò.|次の回からはこのゲームの共通還元率になります。
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|次の回からはこのゲームの共通還元率になります:約 #%。
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|次の回からはこのゲームの共通還元率になります:1ステップ約 #%。
+Ván sau theo tỉ lệ trả của bạn.|次の回からはあなた専用の還元率になります。
+Chỉ áp cho tài khoản của bạn.|あなたのアカウントにのみ適用されます。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|このゲームでのあなたの実際の還元率:約 #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:約 #%（入金特典を利用中のため # ポイント低下）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:約 #%（入金特典を利用中のため # ポイント上昇）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|このゲームでのあなたの実際の還元率:約 #%、このゲームの共通還元率は #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:約 #%、このゲームの共通還元率は #%（入金特典を利用中のため # ポイント低下）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:約 #%、このゲームの共通還元率は #%（入金特典を利用中のため # ポイント上昇）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|このゲームでのあなたの実際の還元率:1ステップ約 #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:1ステップ約 #%（入金特典を利用中のため # ポイント低下）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:1ステップ約 #%（入金特典を利用中のため # ポイント上昇）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|このゲームでのあなたの実際の還元率:1ステップ約 #%、このゲームの共通還元率は #%。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:1ステップ約 #%、このゲームの共通還元率は #%（入金特典を利用中のため # ポイント低下）。
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:1ステップ約 #%、このゲームの共通還元率は #%（入金特典を利用中のため # ポイント上昇）。
 `);
