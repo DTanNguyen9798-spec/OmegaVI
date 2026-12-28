@@ -610,3 +610,15 @@ test('trang quản trị cũ không đè mức nạp rút và điều kiện cư
   const km = (await q.get('admin/nr/km')).j, luat = (them, dau) => q.post('admin/nr/kmcau', { ...km.cau, ...them, cu: dau, reason: 'thử nghiệm' });
   assert.equal((await luat({ tranPt: 1 }, km.cuCau)).status, 200); assert.equal((await luat({ congDon: true }, km.cuCau)).status, 409); assert.equal((await q.get('admin/nr/km')).j.cau.tranPt, 1);
 });
+
+test('xu cũ: giao dịch, lệnh rút và sao kê trả kèm đơn vị; trang rút hiện "đơn vị cũ", không hiện thành đồng', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_xu_cu');
+  // Dữ liệu cũ không ghi cột dv: mặc định là 'xu' (đơn vị cũ, 100 xu = 1 USD giả lập)
+  m.app.q("INSERT INTO nr_gd(at, ma, nguon, gui, tk, den, tien, chip, nd, pid, dau) VALUES(?, 'GL-XUCU1', 'nganhang', ?, 1, 'Ngân hàng Sao Biển (giả lập) GIA-000001', 100, 100, 'cu', ?, 'cho')").run(Date.now(), p.id, p.id);
+  m.app.q("INSERT INTO nr_rut(at, pid, key, chip, tien, nh, den) VALUES(?, ?, 'khoa-xu-cu-1', 100, 100, 0, 'Ngân hàng Sao Biển (giả lập) GIA-900000000001')").run(Date.now(), p.id);
+  const j = (await p.get('nr')).j, gd = j.gd.find(g => g.ma === 'GL-XUCU1'), rut = j.rut[0];
+  assert.equal(gd.dv, 'xu'); assert.equal(rut.dv, 'xu');
+  const ng = (await p.get('nr/nganhang')).j.ds.find(x => x.ma === 'GL-XUCU1'); assert.equal(ng.dv, 'xu');
+  const h = hopTrang('naprut-web.js', j); await h.cho(); h.o.tab[0].onclick(); await h.cho();
+  assert.match(h.o.ds.innerHTML, /1,00 USD giả lập \(đơn vị cũ\)/); assert.doesNotMatch(h.o.ds.innerHTML, />100 đ</);
+});
