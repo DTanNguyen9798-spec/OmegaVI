@@ -99,10 +99,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
 
   // Goi cho nhieu chip hon muc rut: mua roi rut la loi. r: dong nhan lai cho 1 chip khi rut
   const goiHon = (goi, r) => goi.find(g => g.chip * r > g.gia);
-  // Cau hinh chi hop le khi co dau donvi = 'dong'. Cau hinh cu (tinh bang xu) bi bo qua, dung mac dinh moi
+  // Cau hinh chi hop le khi co dau donvi = 'dong'. Cau hinh cu (tinh bang xu) chi giu cong tac tuDong (khong phu thuoc don vi), con lai dung mac dinh moi
   const cau = () => {
     const r = q('SELECT json FROM nr_cau').get(), v = r && JSON.parse(r.json);
-    return { ...structuredClone(CAU), ...(v?.donvi === 'dong' ? v : {}) };
+    const giu = v?.donvi === 'dong' ? v : typeof v?.tuDong === 'boolean' ? { tuDong: v.tuDong } : {};
+    return { ...structuredClone(CAU), ...giu };
   };
   // The tao truoc khi co cot chip: chot theo so da nap, chua nap thi theo ti gia dang dung
   // node:sqlite dua so JS vao SQL la so thuc nen phep chia phai CAST, khong thi chip le

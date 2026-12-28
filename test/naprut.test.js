@@ -622,3 +622,15 @@ test('xu cũ: giao dịch, lệnh rút và sao kê trả kèm đơn vị; trang 
   const h = hopTrang('naprut-web.js', j); await h.cho(); h.o.tab[0].onclick(); await h.cho();
   assert.match(h.o.ds.innerHTML, /1,00 USD giả lập \(đơn vị cũ\)/); assert.doesNotMatch(h.o.ds.innerHTML, />100 đ</);
 });
+
+test('cấu hình xu cũ: tự cộng tắt vẫn tắt; gói cửa hàng đã tắt vẫn tắt, không bật lại', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_cau_cu'), q = await m.quan();
+  // Cau hinh cu (khong co donvi, tinh bang xu): tu cong tat, va goi nho da tat
+  m.app.q("INSERT INTO nr_cau VALUES(1, ?)").run(JSON.stringify({ tuDong: false, tiGia: 10000, toiDa: 2000, vip: { dong: 1000 } }));
+  m.app.q("INSERT INTO ch_cau VALUES(1, ?)").run(JSON.stringify(['nho', 'vua', 'lon', 'ratlon', 'lonnhat'].map((id, i) => ({ id, ten: 'Gói ' + i, gia: 99, chip: 10000, bat: id !== 'nho' }))));
+  assert.equal((await q.xem()).cau.tuDong, false, 'tuDong không bị đổi thành bật');
+  assert.equal((await p.nap(1000)).status, 200); assert.equal(p.chip(), 0, 'tự cộng đang tắt: chưa cộng chip');
+  assert.equal((await p.toi()).gd[0].tt, 'cho');
+  const goi = (await p.get('ch')).j.goi.map(g => g.id); assert.deepEqual(goi, ['vua', 'lon', 'ratlon', 'lonnhat'], 'gói đã tắt không hiện cho người chơi');
+  assert.equal((await q.get('admin/ch')).j.goi.find(g => g.id === 'nho').bat, false, 'quản trị vẫn thấy gói tắt là tắt');
+});

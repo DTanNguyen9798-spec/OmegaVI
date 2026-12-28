@@ -41,7 +41,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   });
 
   // Goi ban dau la mac dinh. Goi luu trong ch_cau: chi nhan khi co dau donvi = 'dong'; goi cu bang xu bi bo, dung mac dinh
-  const goiDs = () => { const r = q('SELECT json FROM ch_cau').get(), v = r && JSON.parse(r.json); return v?.donvi === 'dong' ? v.goi : structuredClone(GOI); };
+  // Goi cu (mang, bat bang xu): chi giu cong tac bat/tat theo ma goi, gia va chip lay mac dinh moi. Goi da tat thi van tat
+  const goiDs = () => {
+    const r = q('SELECT json FROM ch_cau').get(), v = r && JSON.parse(r.json);
+    if (v?.donvi === 'dong') return v.goi;
+    const cu = Array.isArray(v) ? v : [];
+    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, bat: c.bat === true } : g; });
+  };
   const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid) VALUES(?)').run(pid), q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));
   // Trang thai hien tai cua don: hoan > ket qua xu ly don cho > ket qua luc mua
   const donDs = (dk = '', ...a) => q(`SELECT d.*, p.name nguoi, x.kq, h.at hoanLuc, h.ly, h.lydo, h.thu, h.thieu FROM ch_don d LEFT JOIN players p ON p.id = d.pid LEFT JOIN ch_xl x ON x.don = d.id LEFT JOIN ch_hoan h ON h.don = d.id ${dk} ORDER BY d.id DESC`).all(...a)
