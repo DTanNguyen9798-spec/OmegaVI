@@ -6,7 +6,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 
 ## ƯU TIÊN: nạp giả lập mới (chủ dự án giao 28/12/2026)
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
-- Đã nhận (28/12, phiên điều phối `dem-2712`): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
+- Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
 
 ## Đang chạy (28/12, phiên `dem-2712`)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
