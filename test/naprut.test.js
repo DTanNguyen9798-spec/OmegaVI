@@ -870,3 +870,18 @@ test('lệnh có giao dịch sai tiền vẫn chốt chip: nâng đồng rút b�
   await m.khop(q);
 });
 
+test('lệnh đã hủy hay hết hạn: chuyển đúng tiền không dùng chip đã chốt, vào xem tay theo tỉ giá hiện tại; cộng tay đúng số đó', async t => {
+  const { GOI } = require('../cuahang.js'), m = await mo(t), p = await m.nguoi('lenh_het_huy'), q = await m.quan();
+  assert.equal((await q.post('admin/ch/goi', { goi: GOI.map(g => ({ ...g, gia: g.gia * 2 })) })).status, 200);
+  const lenh = async () => (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(1000) })).j.lenh; // chot 1.000 chip
+  const gui = async L => { const r = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(1000), nd: L.ma }); assert.equal(r.status, 200, r.chu); return (await q.xem()).gd.find(g => g.ma === r.j.ma); };
+  // Lenh da huy: doi dong khi nap len 2.000, chuyen dung tien thi vao xem tay voi 500 chip (1.000.000 đ / 2.000), khong phải 1.000 chip cũ
+  const A = await lenh(); assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: A.id })).status, 200);
+  assert.equal((await q.cau({ dongNap: 2000, dongRut: 2000 })).status, 200, 'lệnh đã hủy không chặn nâng đồng rút');
+  const gA = await gui(A); assert.equal(gA.tt, 'xem'); assert.equal(gA.vi, 'Đã hủy'.length ? gA.vi : '', 'có lý do'); assert.equal(gA.chip, 500, 'chip theo tỉ giá hiện tại');
+  assert.equal((await q.lam('cong', { gd: gA.id, pid: p.id })).status, 200); assert.equal(p.chip(), 500, 'cộng tay đúng 500 chip');
+  // Lenh het han: cung ket qua
+  await q.cau({ dongNap: 1000, dongRut: 1000 }); const B = await lenh(); m.app.q('DROP TRIGGER nr_lenh_upd').run(); m.app.q('UPDATE nr_lenh SET han = 0 WHERE id = ?').run(B.id); m.app.q("CREATE TRIGGER nr_lenh_upd BEFORE UPDATE ON nr_lenh BEGIN SELECT RAISE(ABORT, 'so chi them'); END").run();
+  await q.cau({ dongNap: 2000, dongRut: 2000 }); const gB = await gui(B); assert.equal(gB.tt, 'xem'); assert.equal(gB.chip, 500, 'lệnh hết hạn: chip theo tỉ giá hiện tại');
+  assert.equal((await q.lam('cong', { gd: gB.id, pid: p.id })).status, 200); assert.equal(p.chip(), 1000); await m.khop(q);
+});

@@ -320,9 +320,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const maNd = nd.replace(/\s+/g, '').toUpperCase(), lenh = /^NAP[A-Z]{6}$/.test(maNd) ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(maNd) : null;
       if (!lenh && coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
       const tk = motTk(c.body.tk); lim.take(`nrc:${c.player.id}`, 60, 60000);
-      const x = lenh ? null : khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, nd, chip: lenh && lenh.tien === tien ? lenh.chip : doiChip(k, tien), pid: lenh ? lenh.pid : x.p?.id, dv: 'dong' }; // lenh: chip da chot luc tao lenh, doi ti gia sau do khong doi so chip da hua
+      const xl = lenh && q('SELECT kq FROM nr_lenh_xl WHERE lenh = ?').get(lenh.id);
+      // Chip chot luc tao lenh chi dung khi lenh con hieu luc va dung so tien. Lenh da huy, het han thi theo ti gia hien tai (xem tay), khong giu chip cu
+      const chot = !!lenh && !xl && lenh.han > Date.now() && lenh.tien === tien;
+      const x = lenh ? null : khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, nd, chip: chot ? lenh.chip : doiChip(k, tien), pid: lenh ? lenh.pid : x.p?.id, dv: 'dong' };
       if (lenh) {
-        const xl = q('SELECT kq FROM nr_lenh_xl WHERE lenh = ?').get(lenh.id);
         g.vi = xl ? (xl.kq === 'cong' ? 'lenhDaCong' : 'lenhHuy') : lenh.han <= Date.now() ? 'lenhHet' : lenh.pid !== c.player.id ? 'nguoiKhac' : lenh.tk !== tk.id ? 'saiTk' : lenh.tien !== tien ? 'saiTien' : null;
         if (!g.vi && !tk.bat) g.vi = 'tkTat';
         if (!g.vi) g.vi = vuong(c.player, g) ?? (k.tuDong && cuaHang.quaLon(c.player.id, g.chip) ? 'lon' : null);
