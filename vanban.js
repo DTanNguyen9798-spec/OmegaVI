@@ -10,6 +10,8 @@
   chon.hidden = false;
   chon.onchange = () => { try { localStorage.setItem('omegavi_lang', chon.value); } catch {} location.reload(); };
   if (ngu === 'vi') return;
+  // Tieng chua co g/vb<ma>.js (chi ban DEV): giu ban tieng Viet goc va noi ro, khong tu dich van ban phap ly
+  const THIEU = { /*{DEV*/km: 'ទំព័រនេះមិនទាន់មានការបកប្រែជាភាសាខ្មែរទេ។ ខាងក្រោមជាអត្ថបទដើមជាភាសាវៀតណាម។', lo: 'ໜ້ານີ້ຍັງບໍ່ມີຄຳແປເປັນພາສາລາວ. ດ້ານລຸ່ມແມ່ນສະບັບຕົ້ນເປັນພາສາຫວຽດ.'/*LIVE:}*/ };
 
   const the = (ten, chu, lop) => {
     const e = document.createElement(ten); if (lop) e.className = lop;
@@ -44,5 +46,10 @@
     ve(bai, d.noi[ten]);
     if (location.hash === '#xoa') document.getElementById('xoa')?.scrollIntoView();
   };
+  if (THIEU[ngu]) {
+    const p = the('p', THIEU[ngu], 'goc'); p.lang = ngu; p.setAttribute('role', 'status');
+    document.querySelector('[data-k="may"]').after(p);
+    return;
+  }
   const s = document.createElement('script'); s.src = `g/vb${ngu}.js`; document.head.append(s);
 })();

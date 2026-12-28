@@ -6,6 +6,7 @@ const crypto = require('node:crypto'), path = require('node:path');
 const HET = 70000; // khong thay nhip qua chung nay thi coi nhu da roi (trinh duyet an tab co the chi chay hen gio moi phut mot lan)
 const TEP = { '/dev/quansat-web.js': 'dev/quansat-web.js', '/dev/quansat-quantri.js': 'dev/quansat-quantri.js' };
 const VIEC = 'Quan sát phòng (DEV)';
+const CHO = { vang: 8000 }; // nguoi duoc xem roi ban qua chung nay (cho rot mang noi lai) thi dong duong xem
 
 function gan({ store, Err, player, admin, getPlayer, lim, LIM, GAMES, casino, nay = Date.now }) {
   const { q, audit } = store, nhip = new Map(), dangXem = new Set(); // nhip: pid -> Map(tab -> { tro, luc })
@@ -48,8 +49,8 @@ function gan({ store, Err, player, admin, getPlayer, lim, LIM, GAMES, casino, na
     };
     audit(quanTri.name, VIEC, `${p.name} (#${p.id}), bàn ${GAMES.find(g => g.id === b.id)?.name ?? b.id}`);
     res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
-    let roi = null, hen = null, xong = false;
-    const k = { dong() { if (xong) return; xong = true; clearInterval(hen); dangXem.delete(k); roi?.(); res.end(); } };
+    let roi = null, hen = null, canh = null, vangTu = 0, xong = false;
+    const k = { dong() { if (xong) return; xong = true; clearInterval(hen); clearInterval(canh); dangXem.delete(k); roi?.(); res.end(); } };
     const ghi = s => {
       if (xong || res.destroyed) return;
       if (!duoc()) { res.write('event:het\ndata:{}\n\n'); return k.dong(); }
@@ -57,7 +58,13 @@ function gan({ store, Err, player, admin, getPlayer, lim, LIM, GAMES, casino, na
     };
     dangXem.add(k); res.on('close', () => k.dong()); res.on('error', () => {});
     hen = setInterval(() => ghi('event:nhip\ndata:1\n\n'), 15000); hen.unref?.();
-    roi = casino.xem(b.id, ghi); if (xong) roi();
+    roi = casino.xem(b.id, ghi); if (xong) return roi();
+    // Chi duoc xem khi nguoi do con ngoi o ban
+    canh = setInterval(() => {
+      if (b.ngoi.has(p.id)) vangTu = 0;
+      else if (!vangTu) vangTu = Date.now();
+      else if (Date.now() - vangTu >= CHO.vang) { res.write('event:het\ndata:{"roi":1}\n\n'); k.dong(); }
+    }, Math.min(1000, CHO.vang / 4)); canh.unref?.();
   }
   return {
     routes: { 'POST /api/dev/hiendien': player(512, bao), 'GET /api/admin/quansat': admin(xemNguoi), 'GET /api/admin/quansat/nghe': admin(nghe) },
@@ -66,4 +73,4 @@ function gan({ store, Err, player, admin, getPlayer, lim, LIM, GAMES, casino, na
     dong: () => { for (const k of [...dangXem]) k.dong(); },
   };
 }
-module.exports = { gan, VIEC };
+module.exports = { gan, VIEC, CHO };

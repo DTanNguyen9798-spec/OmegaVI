@@ -68,12 +68,14 @@ function noi() {
   // No hu cua ban: muc theo van, chi co khi quan tri bat. Van vua xong trung thi bao; van cu luc moi mo trang thi khong
   const hu = h => { if (h === undefined) return; $('hu').hidden = !h; if (h) $('hu').textContent = `Nổ hũ: mỗi ván bạn có đặt có cơ hội 1/${fmt(h.n)} nhận thêm ${fmt(h.x)} lần số chip đã đặt. Máy chủ rút sau kết quả, mỗi người một lượt.`; };
   let daBao;
-  nghe('chup', g => { apKhoang(g.muc); hu(g.hu); pha(g.pha, g); S.kq = g.kq; S.cau = g.cau; layCamKet(S.van); });
+  const quanSat = n => { $('qsNhan').hidden = !n; }; // dev/quansat.js: nhan "quan tri dang xem", nhu trang ban chung
+  nghe('quansat', g => quanSat(g.n));
+  nghe('chup', g => { quanSat(0); apKhoang(g.muc); hu(g.hu); pha(g.pha, g); S.kq = g.kq; S.cau = g.cau; layCamKet(S.van); });
   nghe('toi', t => { S.toi = t; uid = t.uid ?? uid; if (t.cu?.hu && daBao !== undefined && daBao !== t.cu.van) bao(`Nổ hũ: bạn nhận thêm ${fmt(t.cu.hu)} chip.`); daBao = t.cu?.van ?? 0; });
   nghe('van', g => { apKhoang(g.muc); hu(g.hu); pha('dat', g); S.kq = null; layCamKet(S.van); });
   nghe('khoa', g => pha('khoa', g)); nghe('mo', g => { pha('mo', g); S.kq = g.kq; S.cau = g.cau; });
   nghe('nghi', g => { apKhoang(g.muc); pha('nghi', g); }); nghe('ngat', () => bao('Ván này bị ngắt, chip đặt đã được hoàn.'));
-  es.addEventListener('het', () => { es.close(); S.pha = 'noi'; ve(); api('nr/vip').then(r => r.vip?.ban ? setTimeout(noi, 3000) : hetHang(true)).catch(loiTrang); }); // may chu dong ban: mat hang, hay phien da het
+  es.addEventListener('het', () => { es.close(); quanSat(0); S.pha = 'noi'; ve(); api('nr/vip').then(r => r.vip?.ban ? setTimeout(noi, 3000) : hetHang(true)).catch(loiTrang); }); // may chu dong ban: mat hang, hay phien da het
   // readyState 2: may chu tu choi (qua dong, het phien, mat hang), EventSource khong tu noi lai
   const e0 = es; es.onerror = () => { if (es !== e0) return; S.pha = 'noi'; if ($('ban')) ve(); if (e0.readyState === 2) setTimeout(noiLai, 3000 + Math.random() * 2000); };
 }

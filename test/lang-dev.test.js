@@ -43,6 +43,24 @@ test('LIVE: gói đóng đủ 18 mã, 16 tệp g/ngu, không còn dấu DEV', t 
   assert.deepEqual(chonVanBan(live('vanban.js')), LIVE);
   assert.equal(fs.readdirSync(path.join(dir, 'live', 'g')).filter(f => /^ngu\w+\.js$/.test(f)).length, 16);
 });
+test('LIVE chạy thẳng từ mã nguồn (node server.js): đủ 18 mã, không còn khối DEV', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-ngon-ngu-')), app = require('../server.js').create({ dir });
+  t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const lay = async p => { const r = await fetch(`http://127.0.0.1:${app.server.address().port}/${p}`); assert.equal(r.status, 200, p); return r.text(); };
+  const en = await lay('g/en.js'), vb = await lay('vanban.js');
+  for (const s of [en, vb]) assert.doesNotMatch(s, /\/\*\{DEV\*\/|\/\*LIVE:/);
+  assert.deepEqual(nap(en, null).ds, LIVE);
+  assert.deepEqual(chonVanBan(vb), LIVE);
+});
+for (const [m, chu] of [['km', /[\u1780-\u17ff]/], ['lo', /[\u0e80-\u0eff]/]]) test(`DEV ${m}: trang Điều khoản báo chưa có bản dịch, giữ tiếng Việt, không nạp g/vb${m}.js`, () => {
+  const sau = [], tao = [], goc = { after: e => sau.push(e) };
+  const c = { window: {}, localStorage: { getItem: () => m }, location: {}, Option: function (t, v) { this.value = v; },
+    document: { getElementById: () => ({ append() {} }), querySelector: () => goc, head: { append: e => sau.push(e) }, createElement: ten => { const e = { ten, con: [], append(x) { this.con.push(x); }, setAttribute() {} }; tao.push(e); return e; } } };
+  vm.runInNewContext(doc('vanban.js'), c);
+  assert.deepEqual(tao.map(e => e.ten), ['p']); assert.deepEqual(sau, tao);
+  assert.equal(tao[0].lang, m); assert.match(tao[0].con.join(''), chu);
+});
 // Khmer (km), Lao (lo): moi khoa cua EN_TU va VH_TU deu co, moi dong dung dinh dang vi|dich va dung so o # va @
 const khoaGoc = () => {
   const c = { localStorage: { getItem: () => null }, window: {} };

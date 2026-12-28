@@ -23,6 +23,8 @@ const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.ru
 const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
 const staticFile = (p, laDev) => { const f = p === '/' ? 'index.html' : p.slice(1); return HOP_LE.has(f) || (laDev && /^g\/[a-z0-9]+\.(js|css)$/.test(f)) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+// Chay LIVE thang tu ma nguon: bo khoi rieng cua ban DEV trong tep trinh duyet, giong dong-goi.js (goi da dong khong con khoi nao nen khong doi gi)
+const boDevTep = (f, d) => /\.(js|html)$/.test(f) ? d.toString().replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay) : d;
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----
 // Ma ban: bam noi dung moi tep chu ma trang goi duoc, tinh mot lan luc mo may. Trang giu ma nay tu luc tai (data-ban), /api/state tra ma hien tai; khac nhau la co ban moi (g/net.js)
 const banDaTinh = new Map();
@@ -760,7 +762,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
       const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}" data-ban="${BAN}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
-      if (!dev) return await phatTep(req, res, f, giuChip ? d => chen(f, dung(d)) : dung).catch(mat);
+      if (!dev) return await phatTep(req, res, f, d => { const s = dung(boDevTep(f, d)); return giuChip ? chen(f, s) : s; }).catch(mat);
       const data = chen(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': f.endsWith('.woff2') ? PHONG_CACHE : 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : data);

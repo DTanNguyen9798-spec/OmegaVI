@@ -112,6 +112,32 @@ test('người quan sát không làm bàn chạy: người chơi rời hết th�
   assert.equal(m.app.casino.ban.sicbo.ngoi.size, 0);
 });
 
+test('người được xem rời bàn thì đóng đường xem sau khoảng chờ; rớt mạng rồi vào lại thì vẫn xem', async t => {
+  const { CHO } = require('../dev/quansat.js'), cu = CHO.vang; CHO.vang = 600; t.after(() => { CHO.vang = cu; });
+  const m = await mo(t), chu = await m.quan('sep'), a = await m.nguoi('Lan_A');
+  let tab = await a.ngoi('sicbo'); await tab.cho('chup');
+  const qs = await m.sse(chu.ck(), `admin/quansat/nghe?id=${a.uid}&ban=sicbo`); await qs.cho('chup');
+  tab.dong(); await new Promise(r => setTimeout(r, 250));
+  tab = await a.ngoi('sicbo'); await tab.cho('chup'); await new Promise(r => setTimeout(r, 1200));
+  assert.ok(!qs.tin.some(([ten]) => ten === 'het'), 'vào lại kịp thì không bị đóng');
+  tab.dong();
+  assert.deepEqual(await qs.cho('het'), { roi: 1 }); await qs.het;
+  assert.equal(m.app.casino.ban.sicbo.xem.size, 0);
+});
+
+test('bàn VIP (banvip-web.js): hiện nhãn khi quản trị đang xem, gói chup xóa nhãn', async () => {
+  assert.match(fs.readFileSync(path.join(ROOT, 'banvip.html'), 'utf8'), /id="qsNhan"[^>]*hidden[^>]*>👁 Quản trị đang xem</);
+  const sk = {}, o = new Map(), the = () => ({ textContent: '', innerHTML: '', hidden: false, dataset: {}, classList: { toggle() {} }, toggleAttribute() {}, querySelector: () => ({}) });
+  const $ = id => { if (id === 'ban' && !o.has('trang')) return null; if (!o.has(id)) o.set(id, the()); return o.get(id); };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'banvip-web.js'), 'utf8'), { $, api: async () => ({ vip: { ban: true } }), fmt: String, bao() {}, loiTrang: e => { throw e; }, crypto: require('node:crypto').webcrypto, AbortSignal, setInterval() {}, setTimeout, clearTimeout,
+    fetch: async () => ({ json: async () => ({}) }), document: { querySelectorAll: () => [] }, localStorage: { getItem: () => null }, EventSource: class { addEventListener(ten, f) { sk[ten] = d => f({ data: JSON.stringify(d) }); } close() {} } });
+  await new Promise(r => setTimeout(r, 10));
+  $('qsNhan').hidden = true;
+  sk.quansat({ n: 1 }); assert.equal($('qsNhan').hidden, false);
+  sk.chup({ pha: 'nghi', van: 0, con: 0, kq: null, cau: [] }); assert.equal($('qsNhan').hidden, true);
+  sk.quansat({ n: 2 }); sk.quansat({ n: 0 }); assert.equal($('qsNhan').hidden, true);
+});
+
 test('LIVE không có: không đường, không tệp, không mã trong gói đóng', async t => {
   const m = await mo(t, create);
   assert.ok(!Object.keys(m.app.routes).some(k => k.includes('quansat') || k.includes('hiendien')));

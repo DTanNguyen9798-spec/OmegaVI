@@ -5,7 +5,7 @@ const { dongGoi } = require('../dong-goi.js');
 const MOC = { // sha256 cua tep sau dong-goi tren nhanh goc (52df068), truoc tinh nang nay
   "choi.js": "eff8829b66bdc6fca771ddff43d853d129c16b85e6000edb23ca1f2c94954226",
   "live.js": "d54a8c08a8bce7fdae2851de16f81302e1c16001937073d501a21f461ab49e65",
-  "server.js": "11b4131252d687961a60706ae735fd993cb8168b2d2550c203c01c1f6081cff8",
+  "server.js": "ff7ab2bca88d47bb3e0e8e2ac92e6453f42e313d1164f73bc9020531d549b8d3",
   "congbang.js": "29459c891f538076c74f0ff37aaf1a0f03d6c393bfc9bb2178be718b0032dd97",
   "tinhlai.js": "540e57f87083360935f331a44361a3713b251eedc9c5d2bc5b8f4a9acf91a368",
   "g/tile.js": "01d53cd7dc6ee64d59caf184cc37ef970de49d44657c5fb5c485c0c638d86294",

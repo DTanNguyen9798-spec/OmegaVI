@@ -35,7 +35,7 @@
       nghe('khoa', () => { if (tin) { tin.pha = 'khoa'; veBan(); } });
       nghe('mo', g => { if (tin) { Object.assign(tin, { pha: 'mo', kq: g.kq, ra: g.ra }); veBan(); } });
       nghe('nghi', g => { if (!tin) return; g.roi?.forEach(t => tin.ds.delete(t)); Object.assign(tin, { pha: 'nghi', kq: null, ra: [] }); veBan(); });
-      nghe('het', () => tat('Phiên hoặc quyền quan sát đã hết.'));
+      nghe('het', g => tat(g.roi ? 'Người này đã rời phòng.' : 'Phiên hoặc quyền quan sát đã hết.'));
       s.onerror = () => { if (es === s) tat('Không vào được phòng hoặc mất kết nối. Bấm lại để vào.'); };
       ve1 = '';
     }
