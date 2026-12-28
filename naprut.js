@@ -216,7 +216,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Nd goc tu nr_gd: g.nd co the da che thanh "(đã ẩn)" khi nguoi gui da xoa tai khoan, nen khong dung g.nd de khop ma lenh
   const maGoc = g => CHUAN_MA(q('SELECT nd FROM nr_gd WHERE id = ?').get(g.id)?.nd);
   // Da cong mot lan cho ma lenh cua giao dich nay: lenh co ket qua cong, hoac giao dich nao cung ma da cong (ke ca lenh da huy hay tu choi)
-  const daCongMa = g => { const ma = maGoc(g); return /^NAP[A-Z]{6}$/.test(ma) && !!q("SELECT 1 FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND l.ma = ? UNION ALL SELECT 1 FROM nr_xl x JOIN nr_gd h ON h.id = x.gd WHERE x.kq = 'cong' AND ma_lenh(h.nd) = ?").get(ma, ma); };
+  const daCongMa = g => { const ma = maGoc(g); return !!lenhCuaMa(g) && !!q("SELECT 1 FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND l.ma = ? UNION ALL SELECT 1 FROM nr_xl x JOIN nr_gd h ON h.id = x.gd WHERE x.kq = 'cong' AND ma_lenh(h.nd) = ?").get(ma, ma); };
   const lenhKhop = (g, ai, lydo) => { const ma = maGoc(g), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
   const nganDs = () => q('SELECT ten FROM nr_tk WHERE bat = 1 AND xoa = 0 GROUP BY ten ORDER BY MIN(id)').all().map(x => x.ten);
   // Chia tai khoan trong ngan: tai khoan co it lenh dang cho nhat truoc, bang nhau thi lay so nho hon

@@ -897,3 +897,12 @@ test('mã lệnh có ký tự khoảng trắng lạ (tab, dọc, tab dọc): JS 
   assert.equal(z.chip(), 90);
   await m.khop(q);
 });
+
+test('nội dung "nap gia lap" không phải mã lệnh thật: không khóa mã NAPGIALAP, người khác dùng cùng nội dung vẫn cộng được', async t => {
+  const m = await mo(t), a = await m.nguoi('nap_gia_a'), b = await m.nguoi('nap_gia_b'), q = await m.quan();
+  const gui = async (c, nd) => { const r = await c.post('nr/chuyen', { uid: c.id, key: khoa(), tk: 1, tien: DL(100), nd }); assert.equal(r.status, 200, r.chu); return (await q.xem()).gd.find(g => g.ma === r.j.ma); };
+  const ga = await gui(a, 'nap gia lap'), gb = await gui(b, 'nap gia lap');
+  assert.equal((await q.lam('gan', { gd: ga.id, ten: 'nap_gia_a' })).status, 200); assert.equal((await q.lam('cong', { gd: ga.id, pid: a.id })).status, 200); assert.equal(a.chip(), 100);
+  assert.equal((await q.lam('gan', { gd: gb.id, ten: 'nap_gia_b' })).status, 200); assert.equal((await q.lam('cong', { gd: gb.id, pid: b.id })).status, 200, 'không phải mã lệnh: không bị 409 mãi');
+  assert.equal(b.chip(), 100); await m.khop(q);
+});
