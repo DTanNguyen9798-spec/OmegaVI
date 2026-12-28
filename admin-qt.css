@@ -77,14 +77,14 @@ tr.doi td:first-child{box-shadow:inset 4px 0 var(--gold)}
 .bc-t{font-size:14px}
 .bc-t th,.bc-t td{padding:7px 9px}
 .bc-t th{position:sticky;top:0;z-index:1;background:#2a1170}
-.bc-t td:first-child,.bc-t th:first-child{position:sticky;left:0;background:#1a0745}
+.bc-t td:first-child,.bc-t th:first-child{position:sticky;left:0;background:#1a0745;min-width:104px}
 .bc-t th:first-child{z-index:2;background:#2a1170}
 .bc-t button{min-height:40px;margin:0;padding:0 10px}
 .bc-t button.bc-ten{border:0;background:none;padding:0;color:var(--gold);text-decoration:underline;text-align:left}
 .bc-phi .loc{margin-top:10px}
 .bc-phi .check{flex:none;min-height:42px}
 @media(max-width:1000px){.bc-the{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-hai{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.bc-nhom{width:100%}.bc-nhom button{flex:1;padding:2px 4px;font-size:15px}.bc-the{gap:8px}.bc-the .card{padding:10px 12px}.bc-the b{font-size:23px}.bc-t thead{display:table-header-group}.bc-t td:first-child{max-width:130px}}
+@media(max-width:760px){.bc-nhom{width:100%}.bc-nhom button{flex:1;padding:2px 4px;font-size:15px}.bc-the{gap:8px}.bc-the .card{padding:10px 12px}.bc-the b{font-size:23px;white-space:normal}.bc-t thead{display:table-header-group}.bc-t td:first-child{max-width:130px}}
 
 .anhqc{display:block;width:100%;max-height:170px;object-fit:contain;border-radius:10px;background:#0006}
 .dsqc{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
@@ -97,6 +97,8 @@ td a{color:var(--gold)}
 .dauh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 8px}
 .dauh h3{margin:0}
 @media(max-width:760px){.haicot{grid-template-columns:1fr}nav{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;margin:0 -12px;padding-left:12px;padding-right:12px}nav button{flex:none}.so[data-l]{text-align:left}.loc label{max-width:none;flex-basis:45%}.loc label.rong{flex-basis:100%}tr.doi{box-shadow:inset 4px 0 var(--gold)}tr.doi td:first-child{box-shadow:none}[data-l=""]:before{content:none}[data-l=""]{padding-left:12px}[data-l]{padding-left:132px}[data-l]:before{max-width:114px;line-height:1.3}}
+
+.loc label:has(>[type=checkbox]){display:flex;align-items:center;gap:8px;min-height:40px}
 
 /* Su kien */
 .dssk{display:grid;gap:12px}
@@ -115,7 +117,7 @@ td a{color:var(--gold)}
 #skmoc{margin:10px 0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;min-width:0}
 .sk-m{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .sk-m label{margin:0;flex:1 1 90px;min-width:0}.sk-m label:first-child{flex-basis:100%}
-@media(max-width:760px){.sk-hai{grid-template-columns:minmax(0,1fr)}.sk-xt{position:static}.dssk .acts{justify-content:stretch}.dssk .acts button{flex:1 1 40%}}
+@media(max-width:760px){.sk-hai{grid-template-columns:minmax(0,1fr)}.sk-xt{position:static}#skf .two[data-k=hien]{grid-template-columns:minmax(0,1fr)}.dssk .acts{justify-content:stretch}.dssk .acts button{flex:1 1 40%}}
 
 /* Ca ban, no hu */
 .caten{display:flex;align-items:center;gap:8px}

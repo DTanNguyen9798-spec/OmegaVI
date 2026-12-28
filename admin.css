@@ -32,7 +32,7 @@ pre{padding:10px 14px;border-radius:12px;background:#0006;overflow-x:auto}
 #note:empty{display:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .stats span{display:block;color:var(--soft);font-size:15px}
-.stats b{font-size:30px;line-height:1.2;color:var(--gold)}
+.stats b{font-size:30px;line-height:1.2;color:var(--gold);overflow-wrap:anywhere}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
 #find{display:flex;gap:8px}
 .main{background:var(--metal);border-color:#fff3b0;color:var(--ink)}
