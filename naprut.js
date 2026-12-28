@@ -104,10 +104,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Don vi tien: cot dv cua cac bang tien. Dong cu co dv = 'xu' (mac dinh cua ALTER), dong moi luon ghi dv = 'dong' tuong minh
   for (const b of ['nr_gd', 'nr_xl', 'nr_rut', 'nr_the']) if (!q(`SELECT 1 FROM pragma_table_info('${b}') WHERE name = 'dv'`).get()) db.exec(`ALTER TABLE ${b} ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'`);
   // Tai khoan nhan gia: them tung so con thieu MOT LAN (co nr_co 'tk-seed2'). Ban cu co cong 'tk-seed' nhung chi con GIA-000001, nen khong dung cong do de bo qua
-  // Moi so chi them khi chua co dong nao (ke ca da xoa): so quan tri da doi hay xoa khong bi ghi de hay them lai
+  // Moi so chi them MOT LAN, va khong them lai so da tung co: con trong nr_tk (ke ca da xoa), hoac da doi di / xoa (nhat ky sua, xoa luon ghi so cu).
+  // Ban 24bc083 khong ghi dau vet theo so, nen DB do dung nhat ky de biet GIA-000005 da tung co roi bi doi thanh GIA-777777
   db.exec('CREATE TABLE IF NOT EXISTS nr_co(ma TEXT PRIMARY KEY)');
   if (!q("SELECT 1 FROM nr_co WHERE ma = 'tk-seed2'").get()) {
-    for (const [ten, ...s] of NGAN) for (const sx of s) if (!q('SELECT 1 FROM nr_tk WHERE so = ?').get(sx)) q('INSERT INTO nr_tk(ten, so) VALUES(?, ?)').run(ten, sx);
+    const da = new Set(q('SELECT so FROM nr_tk').all().map(x => x.so));
+    if (coBang(q, 'audit')) for (const x of q("SELECT detail FROM audit WHERE action IN ('Thêm tài khoản nhận giả lập', 'Sửa tài khoản nhận giả lập', 'Xóa tài khoản nhận giả lập')").all()) for (const so of x.detail.match(/GIA-\d{4,10}/g) ?? []) da.add(so);
+    for (const [ten, ...s] of NGAN) for (const sx of s) if (!da.has(sx)) q('INSERT INTO nr_tk(ten, so) VALUES(?, ?)').run(ten, sx);
     q("INSERT INTO nr_co VALUES('tk-seed2')").run();
   }
   if (!q("SELECT 1 FROM nr_co WHERE ma = 'macong1'").get()) {

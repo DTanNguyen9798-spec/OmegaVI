@@ -742,7 +742,7 @@ test('tài khoản nhận giả tự thêm một lần: quản trị đổi GIA-
   assert.deepEqual(so(), truoc, 'khởi động lại không thêm lại GIA-000001, không thêm số lạ');
   assert.equal(qq("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000001'").get().n, 0); assert.equal(qq("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000099'").get().n, 1);
   // DB cu chi co tai khoan goc: lan dau them du cac so con thieu, khong xoa so goc
-  db.exec("DELETE FROM nr_tk; DELETE FROM nr_co; INSERT INTO nr_tk(ten, so) VALUES('Goc (giả lập)', 'GIA-777777')"); chay();
+  db.exec("DROP TRIGGER audit_del; DELETE FROM audit WHERE action LIKE '%tài khoản nhận giả lập'; DELETE FROM nr_tk; DELETE FROM nr_co; INSERT INTO nr_tk(ten, so) VALUES('Goc (giả lập)', 'GIA-777777')"); chay(); // DB cu nay chua tung co cac so kia: bo nhat ky sua, xoa cu cua chinh DB nay
   assert.equal(so().length, 13); assert.ok(so().includes('GIA-777777')); assert.ok(so().includes('GIA-000012'));
 });
 
@@ -953,4 +953,18 @@ test('lịch sử nạp: chi tiết lệnh liệt kê mọi giao dịch cùng m�
   assert.match(chu, /30\.000 đ 30 chip Cần xem tay/, 'chuyển thêm cùng mã đang xem tay có dòng riêng');
   assert.match(chu, /Lý do cần xem tay : Lệnh nạp này đã được cộng rồi/, 'ghi rõ lý do');
   assert.equal(h.o.ds.innerHTML.split('Chuyển lúc').length - 1, 3, 'ba giao dịch, mỗi giao dịch một dòng');
+});
+
+test('DB chạy bản trước (chưa có cờ tk-seed2): quản trị đã đổi GIA-000005 hoặc xóa GIA-000006 thì khởi động lại không thêm lại số đó', async t => {
+  const m = await mo(t), q = await m.quan(), id = so => m.app.q('SELECT id FROM nr_tk WHERE so = ?').get(so).id;
+  assert.equal((await q.lam('tk', { id: id('GIA-000005'), ten: 'Ngân hàng Trăng Vịnh (giả lập)', so: 'GIA-777777', bat: false })).status, 200);
+  assert.equal((await q.lam('tk', { id: id('GIA-000006'), xoa: true })).status, 200);
+  m.app.q("DELETE FROM nr_co WHERE ma = 'tk-seed2'").run(); // DB dang o ban 24bc083: co cong 'tk-seed' nhung chua co 'tk-seed2'
+  const truoc = m.app.q('SELECT so, bat, xoa FROM nr_tk ORDER BY id').all();
+  await m.app.close(); const b = taoDev({ dir: m.dir, limits: { register: 1e5 }, live: { mucBan: {} } }); m.app.close = () => b.close();
+  assert.deepEqual(b.q('SELECT so, bat, xoa FROM nr_tk ORDER BY id').all(), truoc, 'khởi động lại không thêm dòng nào');
+  assert.equal(b.q("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000005'").get().n, 0, 'GIA-000005 đã đổi đi không mọc lại');
+  assert.deepEqual(b.q("SELECT bat, xoa FROM nr_tk WHERE so = 'GIA-777777'").get(), { bat: 0, xoa: 0 }, 'số quản trị đổi giữ nguyên');
+  assert.equal(b.q("SELECT COUNT(*) n FROM nr_tk WHERE so = 'GIA-000006'").get().n, 1, 'GIA-000006 đã xóa không thêm lại');
+  assert.equal(b.q("SELECT 1 FROM nr_co WHERE ma = 'tk-seed2'").get() ? 1 : 0, 1);
 });
