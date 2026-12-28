@@ -18,7 +18,7 @@ async function mo(t, tuy = {}) {
     return Object.assign(c, { id, ten, ver: () => dg().ver, w: () => JSON.parse(dg().w), o,
       choi: (tro, cuoc, ma = khoa()) => c.post('choi', { uid: id, ver: dg().ver, ma, tro, cuoc }),
       rut: (chip, x = {}) => c.post('nr/rut', { uid: id, ver: dg().ver, key: khoa(), chip, nh: 0, ...x }),
-      dk: async () => (await c.get('nr')).j.dk, nap: (tien = 10000000) => c.post('nr/chuyen', { uid: id, key: khoa(), tk: 1, tien, nd: ten }), // 10.000 chip: mot lan nap toi da
+      dk: async () => (await c.get('nr')).j.dk, nap: async (tien = 10000000) => { const l = (await c.post('nr/nap', { uid: id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien })).j.lenh; return c.post('nr/chuyen', { uid: id, key: khoa(), tk: l.tk.id, tien, nd: l.ma }); }, // 10.000 chip: mot lan nap toi da
       nhan: su => c.post('claim', { uid: id, ver: dg().ver, id: su }) });
   };
   const nguoi = async ten => { const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: blank() }); assert.equal(r.status, 200, JSON.stringify(r.j)); await c.post('ch/tuoi', { du18: true }); return nguoiCua(c, r.j.user.id, ten); };

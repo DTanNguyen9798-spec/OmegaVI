@@ -10,6 +10,8 @@ async function tai(het) {
     $('trang').innerHTML = `<form id="ck" class="card"><label>Tài khoản nhận<select name="tk" required>${d.tk.map(t => `<option value="${t.id}">${esc(t.ten)} ${esc(t.so)}</option>`).join('')}</select></label>
       <label>Số tiền (đồng)<input name="tien" type="number" inputmode="numeric" min="1" max="20000000" step="1" required></label><label>Nội dung chuyển khoản<input name="nd" maxlength="100" autocomplete="off" spellcheck="false"></label>
       <div class="hang"><button class="main">Chuyển</button></div></form><h2>Sao kê giả lập</h2><div class="card" id="ds">${saoKe(d)}</div>`;
+    const lenhId = Number(new URLSearchParams(location.search).get('lenh'));
+    if (Number.isSafeInteger(lenhId) && lenhId > 0) api('nr/lenh', { uid: d.uid, id: lenhId }).then(r => { const f = $('ck').elements, l = r.lenh; f.tk.value = String(l.tk.id); f.tien.value = String(l.tien); f.nd.value = l.ma; bao(`Đã điền theo lệnh ${l.ma}. Bấm Chuyển để gửi giả lập.`); }).catch(x => bao(x.message, true));
     $('ck').onsubmit = async e => {
       e.preventDefault(); const f = e.target.elements, nut = e.target.querySelector('button'), b = { uid: d.uid, tk: Number(f.tk.value), tien: Math.round(f.tien.value), nd: f.nd.value };
       // Mat mang roi bam lai cung noi dung: cung khoa nen khong thanh hai giao dich

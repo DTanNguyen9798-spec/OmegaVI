@@ -1,6 +1,6 @@
 // Van hanh: trung tam ho tro (hotro.js), cua hang chip MO PHONG (cuahang.js), nap rut GIA LAP va VIP (naprut.js). Chi ban DEV: server.js khong nap tep nay o ban Live.
 const TEP = Object.fromEntries(['hotro.html', 'hotro-web.js', 'qt-hotro.html', 'qt-hotro.js', 'cuahang.html', 'cuahang-web.js', 'qt-cuahang.html', 'qt-cuahang.js', 'vanhanh.css', 'vanhanh-chung.js', 'vanhanh-dich.js', 'vanhanh-sanh.js',
-  'naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'].map(f => ['/' + f, f]));
+  'naprut.html', 'naprut-web.js', 'naprut.css', 'naprut-cho.html', 'naprut-cho-web.js', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'].map(f => ['/' + f, f]));
 
 // Chuoi co giong so the (13 den 19 chu so, qua duoc phep kiem Luhn): tu choi de khong bao gio luu so the cua khach
 // The hay di kem so khac (han 12/27, CVV, so don) nen thu tung cum bat dau va ket thuc o ranh gioi nhom so

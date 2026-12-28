@@ -26,6 +26,8 @@ const TTR = { cho: 'Chờ duyệt, đang giữ chip', duyet: 'Đã duyệt (gi�
 const VI = {
   thieu: 'Thiếu nội dung chuyển khoản.', ten: 'Không có tài khoản nào khớp nội dung.', nhieu: 'Nội dung khớp nhiều tài khoản.', tkTat: 'Tài khoản nhận đang tắt.', muc: 'Số tiền ngoài mức cho phép một lần.',
   khoa: 'Tài khoản người chơi đang bị khóa.', xoa: 'Tài khoản này đã bị xóa.', ...CHAN, vi: 'Ví đã quá lớn.', lon: 'Số chip nạp trong ngày đã lớn, cần người xem tay.',
+  lenhDaCong: 'Lệnh nạp này đã được cộng rồi, không cộng lần hai.', lenhHuy: 'Lệnh nạp đã bị hủy.', lenhHet: 'Lệnh nạp đã hết hạn.', nguoiKhac: 'Lệnh nạp này thuộc người chơi khác.',
+  saiTk: 'Chuyển vào tài khoản khác với tài khoản của lệnh nạp.', saiTien: 'Số tiền khác với số tiền của lệnh nạp.', chiTen: 'Chỉ có tên người nhận, không có mã lệnh nạp.',
 };
 // Ten ngan hang, vi, nha mang, thuong hieu the co that: khong cho dat, ke ca khi co chu "gia lap"
 const THAT_DAI = 'vietcombank vietinbank bidv agribank techcombank mbbank vpbank tpbank sacombank hdbank eximbank seabank lpbank lienviet namabank bacabank pvcombank abbank kienlong vietabank baoviet saigonbank ncbbank oceanbank gpbank coopbank dongabank vrbank shinhan hsbc citibank standardchartered publicbank woori hongleong timo momo zalopay vnpay shopeepay viettel vinaphone mobifone vietnamobile gmobile wintel paypal stripe mastercard americanexpress revolut transferwise payoneer westernunion maduro digicel scotiabank banconacional wellsfargo jpmorgan barclays santander deutschebank bankofamerica'.split(' ');
@@ -49,9 +51,10 @@ function dangCho(q, pid) {
   if (rutCho(q, pid)) return CHO_RUT;
   const nap = q(`SELECT 1 FROM nr_gd g LEFT JOIN nr_gan y ON y.id = (SELECT MAX(id) FROM nr_gan WHERE gd = g.id)
     WHERE COALESCE(y.pid, g.pid, g.gui) = ? AND NOT EXISTS (SELECT 1 FROM nr_xl x WHERE x.gd = g.id)`).get(pid);
-  return nap ? 'Tài khoản còn giao dịch nạp giả lập đang chờ. Cộng hoặc từ chối giao dịch đó rồi xóa.' : null;
+  if (nap) return 'Tài khoản còn giao dịch nạp giả lập đang chờ. Cộng hoặc từ chối giao dịch đó rồi xóa.';
+  return q("SELECT 1 FROM sqlite_master WHERE name = 'nr_lenh'").get() && q('SELECT 1 FROM nr_lenh l WHERE l.pid = ? AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(pid, Date.now()) ? 'Tài khoản còn lệnh nạp giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.' : null;
 }
-const coLichSu = (q, pid) => coBangNr(q) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
+const coLichSu = (q, pid) => coBangNr(q) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_lenh WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
 // Ten tai khoan da xoa: chi giu bam cua ten da chuan hoa, khoa nam o tep rieng ngoai co so du lieu (phongthu.js), de che noi dung chua gan ma ai do da go ten nay
 const bamTen = (khoa, chuanTen) => crypto.createHmac('sha256', khoa).update('nr_ten:' + chuanTen).digest('hex');
 const BANG_AN = 'CREATE TABLE IF NOT EXISTS nr_an(bam TEXT PRIMARY KEY, luc INTEGER NOT NULL) WITHOUT ROWID';
@@ -84,6 +87,10 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     CREATE TABLE IF NOT EXISTS nr_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
     ${['nr_gd', 'nr_gan', 'nr_xl', 'nr_the', 'nr_rut', 'nr_rut_xl'].map(chiThem).join('\n')}`);
   db.exec(BANG_AN);
+  // Lenh nap: nr_lenh la lenh (ma, so tien, tai khoan nhan, han); nr_lenh_xl ghi ket qua cuoi (cong hoac huy), khoa chinh bao dam cong mot lan
+  db.exec(`CREATE TABLE IF NOT EXISTS nr_lenh(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, key TEXT NOT NULL, tk INTEGER NOT NULL, tien INTEGER NOT NULL CHECK(tien > 0), chip INTEGER NOT NULL CHECK(chip > 0), ma TEXT NOT NULL UNIQUE, han INTEGER NOT NULL, UNIQUE(pid, key));
+    CREATE TABLE IF NOT EXISTS nr_lenh_xl(lenh INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, kq TEXT NOT NULL CHECK(kq IN ('cong', 'huy')), gd INTEGER, lydo TEXT NOT NULL);
+    ${['nr_lenh', 'nr_lenh_xl'].map(chiThem).join('\n')}`);
   // Don vi tien: cot dv cua cac bang tien. Dong cu co dv = 'xu' (mac dinh cua ALTER), dong moi luon ghi dv = 'dong' tuong minh
   for (const b of ['nr_gd', 'nr_xl', 'nr_rut', 'nr_the']) if (!q(`SELECT 1 FROM pragma_table_info('${b}') WHERE name = 'dv'`).get()) db.exec(`ALTER TABLE ${b} ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'`);
   // Tai khoan nhan gia: them dan cac so con thieu, khong sua dong nao da co
@@ -175,6 +182,24 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
 
   // ===== Rut =====
   const nhanCua = pid => NHAN.map((ten, i) => ({ id: i, ten, so: `GIA-9${i}${String(pid).padStart(6, '0')}` }));
+  // ===== Lenh nap: moi lenh co ma rieng (NAP + 6 chu). Chuyen dung ma, dung so tien, dung tai khoan thi tu cong; con lai la xem tay =====
+  const LENH_HAN = 864e5, MA_LENH = 'ABCDEFGHJKLMNPQRSTUVWXYZ', TTL = { cho: 'Chờ chuyển tiền', cong: 'Đã cộng chip', xem: 'Cần xem tay', tuchoi: 'Từ chối', huy: 'Đã hủy', het: 'Hết hạn' };
+  const lenhTT = (l, now = Date.now()) => {
+    const xl = q('SELECT kq FROM nr_lenh_xl WHERE lenh = ?').get(l.id); if (xl) return xl.kq === 'cong' ? 'cong' : 'huy';
+    const sau = q("SELECT x.kq FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND UPPER(REPLACE(g.nd, ' ', '')) = ? ORDER BY g.id DESC LIMIT 1").get(l.pid, l.ma);
+    if (sau) return sau.kq === 'tuchoi' ? 'tuchoi' : sau.kq === 'cong' ? 'cong' : 'xem'; // chuyen dung ma nhung sai: cho nhan vien xem
+    return l.han <= now ? 'het' : 'cho';
+  };
+  const lenhMot = id => { const l = q('SELECT * FROM nr_lenh WHERE id = ?').get(id), t = q('SELECT ten, so FROM nr_tk WHERE id = ?').get(l.tk), tt = lenhTT(l); return { id: l.id, at: l.at, ma: l.ma, tien: l.tien, chip: l.chip, han: l.han, tk: { id: l.tk, ten: t?.ten ?? '', so: t?.so ?? '' }, tt, ttTen: TTL[tt] }; };
+  const lenhDs = pid => q('SELECT id FROM nr_lenh WHERE pid = ? ORDER BY id DESC LIMIT 50').all(pid).map(x => lenhMot(x.id));
+  const lenhCua = (pid, id) => (Number.isSafeInteger(id) && q('SELECT * FROM nr_lenh WHERE id = ? AND pid = ?').get(id, pid)) || loi(404, 'Không có lệnh nạp này.');
+  // Cong mot giao dich mang dung ma lenh (tu cong hoac cong tay): lenh do xong, khong cong them lan nua
+  const lenhKhop = (g, ai, lydo) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
+  const nganDs = () => q('SELECT ten FROM nr_tk WHERE bat = 1 AND xoa = 0 GROUP BY ten ORDER BY MIN(id)').all().map(x => x.ten);
+  // Chia tai khoan trong ngan: tai khoan co it lenh dang cho nhat truoc, bang nhau thi lay so nho hon
+  const chonTk = ngan => q('SELECT t.id FROM nr_tk t WHERE t.bat = 1 AND t.xoa = 0 AND t.ten = ? ORDER BY (SELECT COUNT(*) FROM nr_lenh l WHERE l.tk = t.id AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)), t.id LIMIT 1').get(ngan, Date.now())?.id ?? null;
+  const maLenhMoi = () => 'NAP' + Array.from({ length: 6 }, () => MA_LENH[crypto.randomInt(MA_LENH.length)]).join('');
+  const dangLenh = pid => q('SELECT COUNT(*) n FROM nr_lenh l WHERE l.pid = ? AND l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(pid, Date.now()).n;
   const rutDs = (dk = '', ...a) => q(`SELECT r.*, p.name nguoi, x.kq, x.at xlLuc, x.ai, x.lydo FROM nr_rut r LEFT JOIN players p ON p.id = r.pid LEFT JOIN nr_rut_xl x ON x.rut = r.id ${dk} ORDER BY r.id DESC`).all(...a).map(({ key, kq, ...r }) => ({ ...r, ma: `RA-${r.id}`, tt: kq ?? 'cho' }));
   const motRut = id => (Number.isSafeInteger(id) && rutDs('WHERE r.id = ?', id)[0]) || loi(404, 'Không có lệnh rút này.');
   const rutHomNay = pid => rutDs('WHERE r.pid = ? AND r.at > ?', pid, Date.now() - 2 * 864e5).filter(r => (r.tt === 'cho' || r.tt === 'duyet') && NGAYCUA(r.at) === NGAYCUA(Date.now())).reduce((s, r) => s + r.chip, 0);
@@ -225,7 +250,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const p = c.player, k = cau(), n = cuaHang.nguoi(p.id), s = chuan(p.name);
       return {
         ten: p.name, uid: p.id, ver: p.ver, chip: JSON.parse(p.w).chip, tuoi: !!n.tuoi, tuKhoa: n.khoa_den > Date.now() ? n.khoa_den : 0, khoaCuoc: dangKhoa(q, p.id), khoaQt: !!n.khoa_qt, han: { ngay: n.ngay, thang: n.thang }, daMua: cuaHang.daMua(p.id),
-        tk: q('SELECT id, ten, so FROM nr_tk WHERE bat = 1 AND xoa = 0 ORDER BY id').all(), trungTen: q("SELECT name FROM players WHERE loai = 'nguoi'").all().filter(x => chuan(x.name) === s).length > 1,
+        ngan: nganDs(), lenh: lenhDs(p.id), tk: q('SELECT id, ten, so FROM nr_tk WHERE bat = 1 AND xoa = 0 ORDER BY id').all(), trungTen: q("SELECT name FROM players WHERE loai = 'nguoi'").all().filter(x => chuan(x.name) === s).length > 1,
         muc: { dongNap: k.dongNap, dongRut: k.dongRut, toiThieu: k.toiThieu, toiDa: k.toiDa, ds: k.muc, rutMin: k.rutMin, rutNgay: k.rutNgay, rutDa: rutHomNay(p.id) }, dk: dk.cua(p.id), km: km.cuaNguoi(p, c.req), nhan: nhanCua(p.id),
         // Giao dich chua ro cua ai thi chi nguoi da bam chuyen thay
         gd: gdDs('WHERE COALESCE(x.pid, y.pid, g.pid) = ?1 OR (g.gui = ?1 AND COALESCE(x.pid, y.pid, g.pid) IS NULL)', p.id).slice(0, 50).map(g => ({ id: g.id, at: g.at, ma: g.ma, nguon: g.nguon, tien: g.tien, chip: g.chip, tt: g.tt, ttTen: TT[g.tt], vi: g.vi && VI[g.vi], lydo: g.tt === 'tuchoi' ? g.lydo : null })),
@@ -240,6 +265,30 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       ds: [...gdDs("WHERE g.gui = ? AND g.nguon = 'nganhang'", c.player.id).slice(0, 50).map(({ at, ma, den, tien, nd }) => ({ at, ma, den, tien, nd, chieu: 'di' })),
         ...rutDs('WHERE r.pid = ?', c.player.id).filter(r => r.tt === 'duyet').slice(0, 50).map(r => ({ at: r.xlLuc, ma: r.ma, den: r.den, tien: r.tien, nd: 'OMEGAVI DEV', chieu: 'den' }))].sort((a, b) => b.at - a.at).slice(0, 50),
     })),
+    'POST /api/nr/nap': player(512, c => {
+      truong(c, ['uid', 'key', 'ngan', 'tien']); dung(c);
+      const key = khoaGui(c.body.key), { ngan, tien } = c.body, pid = c.player.id, k = cau();
+      const cu = q('SELECT id FROM nr_lenh WHERE pid = ? AND key = ?').get(pid, key);
+      if (cu) return { trung: true, lenh: lenhMot(cu.id) }; // gui lai cung khoa: tra lenh cu, khong tao them
+      if (typeof ngan !== 'string' || !nganDs().includes(ngan)) loi(400, 'Chọn ngân hàng giả lập đang nhận.');
+      if (!nguyen(tien, k.toiThieu, k.toiDa)) loi(400, `Mỗi lần nạp từ ${so(k.toiThieu)} đ đến ${so(k.toiDa)} đ.`);
+      const chip = doiChip(k, tien), v = vuong(c.player, { tien, chip, dv: 'dong' }); if (v) loi(400, VI[v]);
+      if (dangLenh(pid) >= 5) loi(400, 'Đang có 5 lệnh nạp chưa xong. Chuyển tiền hoặc hủy bớt rồi nạp tiếp.');
+      lim.take(`nrl:${pid}`, 20, 600000);
+      const tkId = chonTk(ngan); if (tkId === null) loi(400, 'Ngân hàng này chưa có tài khoản nhận đang bật.');
+      let id = null;
+      for (let i = 0; i < 5 && id === null; i++) { const ma = maLenhMoi(); if (q('SELECT 1 FROM nr_lenh WHERE ma = ?').get(ma)) continue; try { id = Number(q('INSERT INTO nr_lenh(at, pid, key, tk, tien, chip, ma, han) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), pid, key, tkId, tien, chip, ma, Date.now() + LENH_HAN).lastInsertRowid); } catch (e) { const d = q('SELECT id FROM nr_lenh WHERE pid = ? AND key = ?').get(pid, key); if (d) return { trung: true, lenh: lenhMot(d.id) }; throw e; } }
+      if (id === null) loi(503, 'Chưa tạo được mã lệnh, thử lại.');
+      return { trung: false, lenh: lenhMot(id) };
+    }),
+    'POST /api/nr/lenh': player(256, c => { dung(c); return { lenh: lenhMot(lenhCua(c.player.id, c.body.id).id) }; }),
+    'POST /api/nr/lenh/huy': player(256, c => {
+      dung(c); const l = lenhCua(c.player.id, c.body.id);
+      if (lenhTT(l) !== 'cho') loi(409, 'Lệnh này không còn chờ chuyển tiền.');
+      q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, '(người chơi)', 'huy', NULL, 'Người chơi hủy')").run(l.id, Date.now());
+      return { lenh: lenhMot(l.id) };
+    }),
+    // Chuyen khoan gia. Ma lenh nap (NAP + 6 chu) khop dung nguoi, so tien, tai khoan thi tu cong; sai mot diem thi xem tay. Ten tai khoan khong con tu cong
     'POST /api/nr/chuyen': player(1024, c => {
       truong(c, ['uid', 'key', 'tk', 'tien', 'nd']); dung(c);
       const key = khoaGui(c.body.key), { tien } = c.body, nd = typeof c.body.nd === 'string' ? c.body.nd.normalize('NFKC').trim() : loi(400, 'Dữ liệu không hợp lệ'), k = cau();
@@ -248,13 +297,19 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (coSoThe(nd)) loi(400, 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.');
       const cu = q('SELECT ma, tk, tien, nd FROM nr_gd WHERE gui = ? AND key = ?').get(c.player.id, key);
       if (cu) { if (cu.tk !== c.body.tk || cu.tien !== tien || cu.nd !== nd) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); return { ma: cu.ma, trung: true }; }
-      if (coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
+      const maNd = nd.replace(/\s+/g, '').toUpperCase(), lenh = /^NAP[A-Z]{6}$/.test(maNd) ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(maNd) : null;
+      if (!lenh && coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
       const tk = motTk(c.body.tk); lim.take(`nrc:${c.player.id}`, 60, 60000);
-      const x = khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, chip: doiChip(k, tien), nd, pid: x.p?.id, dv: 'dong' };
-      g.vi = x.vi ?? (!tk.bat ? 'tkTat' : mucSai(k, tien) ? 'muc' : vuong(x.p, g) ?? (k.tuDong && cuaHang.quaLon(x.p.id, g.chip) ? 'lon' : null));
+      const x = lenh ? null : khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, chip: doiChip(k, tien), nd, pid: lenh ? lenh.pid : x.p?.id, dv: 'dong' };
+      if (lenh) {
+        const xl = q('SELECT kq FROM nr_lenh_xl WHERE lenh = ?').get(lenh.id);
+        g.vi = xl ? (xl.kq === 'cong' ? 'lenhDaCong' : 'lenhHuy') : lenh.han <= Date.now() ? 'lenhHet' : lenh.pid !== c.player.id ? 'nguoiKhac' : lenh.tk !== tk.id ? 'saiTk' : lenh.tien !== tien ? 'saiTien' : null;
+        if (!g.vi && !tk.bat) g.vi = 'tkTat';
+        if (!g.vi) g.vi = vuong(c.player, g) ?? (k.tuDong && cuaHang.quaLon(c.player.id, g.chip) ? 'lon' : null);
+      } else g.vi = x.vi ?? 'chiTen';
       const da = themGd(g);
-      if (!g.vi && k.tuDong) congGd(da, x.p.id === c.player.id ? c.player : x.p, '(tự động)', 'Khớp đúng một tài khoản');
-      return { ma: g.ma, trung: false }; // nhu ngan hang: chi bao da chuyen, khong noi noi dung khop ai
+      if (lenh && !g.vi && k.tuDong) { congGd(da, c.player, '(tự động)', 'Khớp mã lệnh nạp, số tiền và tài khoản'); lenhKhop(da, '(tự động)', 'Khớp mã lệnh nạp'); }
+      return { ma: g.ma, trung: false };
     }),
     'POST /api/nr/the': player(512, c => {
       truong(c, ['uid', 'ma']); dung(c);
@@ -301,7 +356,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const soNguon = n => q("SELECT TOTAL(vao) - TOTAL(ra) n FROM nguon_nguoi WHERE nguon = ? AND dv = 'chip'").get(n).n;
       return {
         quyen: { cs, ql, chu, dk: c.admin.co('POST nr/dkc') }, thayKm: c.admin.co('GET nr/km'), dk: dk.cau(), cuDk: bamCau(dk.cau()), dkLoai: DK.LOAI, cau: cau(), cuCau: bamCau(cau()), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
-        dem: { cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
+        dem: { lenh: q('SELECT COUNT(*) n FROM nr_lenh l WHERE l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)').get(Date.now()).n, cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
         gd: loc(tat, f('tt')).filter(g => !f('nguon') || g.nguon === f('nguon')).slice(0, 200).map(them), rut: loc(rut, f('ttRut')).slice(0, 200).map(them),
         tk: q('SELECT id, ten, so, bat FROM nr_tk WHERE xoa = 0 ORDER BY id').all().map(t => ({ ...t, dau: dauTk(t) })),
         doiSoat: { nap: cong, soNap: soNguon('napgia'), rut: giu, soRut: -soNguon('rutgia') || 0, lech: cong - soNguon('napgia') + giu + soNguon('rutgia') },
@@ -310,6 +365,10 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
         vip: q(`SELECT x.pid id, p.name ten, TOTAL(${GIA_DONG}) tong, v.nv FROM nr_xl x JOIN players p ON p.id = x.pid LEFT JOIN nr_vip v ON v.pid = x.pid WHERE x.kq = 'cong' GROUP BY x.pid ORDER BY tong DESC LIMIT 200`).all().map(x => ({ ...x, hang: h(x.id) })).filter(x => x.hang),
         nv: ql ? nhanVien(q) : [], // ten quan tri: chi nguoi doi duoc nhan vien phu trach
       };
+    }),
+    'GET /api/admin/nr/nguoi': viec(XEM, c => { // tra cuu mot nguoi choi: lenh dang cho, giao dich, lenh rut, hang
+      const ma = c.query.get('pid'), p = ma && Number.isSafeInteger(Number(ma)) ? getPlayer(Number(ma)) : tenNguoi(c.query.get('ten') || '');
+      return { pid: p.id, ten: p.name, lenh: lenhDs(p.id), gd: gdDs('WHERE COALESCE(x.pid, y.pid, g.pid) = ?1 OR (g.gui = ?1 AND COALESCE(x.pid, y.pid, g.pid) IS NULL)', p.id).slice(0, 100), rut: rutDs('WHERE r.pid = ?', p.id).slice(0, 100), tong: tongNap(p.id), vip: vipCong(vip(p.id)) };
     }),
     'POST /api/admin/nr/gan': viec(CS, c => {
       const g = motGd(c.body.gd), p = tenNguoi(c.body.ten), r = reason(c);
@@ -326,7 +385,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (!g.pid) loi(400, 'Gán người chơi trước rồi mới cộng.');
       if (c.body.pid !== g.pid) loi(409, 'Giao dịch vừa được gán cho người khác. Xem lại rồi bấm cộng.');
       const p = getPlayer(g.pid), v = vuong(p, g); if (v) loi(400, `Không cộng được. ${VI[v]}`);
-      congGd(g, p, c.admin.name, r);
+      congGd(g, p, c.admin.name, r); lenhKhop(g, c.admin.name, r);
       audit(c.admin.name, 'Cộng nạp bằng tay (giả lập)', `${g.ma}: ${p.name} (#${p.id}) +${so(g.chip)} chip, ${dong(g.tien, g.dv)}. Lý do: ${r}`);
       return { chip: g.chip };
     }, { dem: (c, r) => r.chip, lenh: { so: (c, r) => r.chip, nhan: c => `p:${motGd(c.body.gd).pid}`, mota: c => { const g = motGd(c.body.gd); return `Cộng nạp giả lập ${g.ma} cho ${g.nguoi}`; } } }),
