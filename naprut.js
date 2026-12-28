@@ -127,13 +127,15 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Goi cho nhieu chip hon muc rut: mua roi rut la loi. r: dong nhan lai cho 1 chip khi rut
   const goiHon = (goi, r) => goi.find(g => g.chip * r > g.gia);
   // Cau hinh chi hop le khi co dau donvi = 'dong'. Cau hinh cu (tinh bang xu) giu tuDong, nguong VIP (quy theo XU_VIP) va muc rut (chip, chi so
-  // quan tri da doi khac mac dinh cu; rutNgay khong noi qua mac dinh moi). Muc nap toi da da siet thi giu (quy theo XU_TRAN). Ti gia dung mac dinh moi
+  // quan tri da doi khac mac dinh cu; rutNgay khong noi qua mac dinh moi). Muc nap toi da da siet, toi thieu da doi thi giu (quy theo XU_TRAN). Ti gia dung mac dinh moi
   const tuCu = v => {
     const g = {}; if (typeof v?.tuDong === 'boolean') g.tuDong = v.tuDong;
     if (HANG.every(h => Number.isSafeInteger(v?.vip?.[h.ma]))) g.vip = Object.fromEntries(HANG.map(h => [h.ma, v.vip[h.ma] * XU_VIP]));
     if (Number.isSafeInteger(v?.rutNgay) && v.rutNgay !== 500000) g.rutNgay = Math.min(v.rutNgay, CAU.rutNgay);
     if (Number.isSafeInteger(v?.rutMin) && v.rutMin !== 10000) g.rutMin = Math.min(v.rutMin, g.rutNgay ?? CAU.rutNgay);
-    if (Number.isSafeInteger(v?.toiDa)) { g.toiDa = Math.max(CAU.toiThieu, Math.min(CAU.toiDa, v.toiDa * XU_TRAN)); g.muc = CAU.muc.filter(n => n <= g.toiDa); if (!g.muc.length) g.muc = [g.toiDa]; }
+    if (Number.isSafeInteger(v?.toiDa)) { g.toiDa = Math.max(CAU.toiThieu, Math.min(CAU.toiDa, v.toiDa * XU_TRAN)); }
+    if (Number.isSafeInteger(v?.toiThieu) && v.toiThieu !== 100) g.toiThieu = Math.max(CAU.toiThieu, Math.min(g.toiDa ?? CAU.toiDa, v.toiThieu * XU_TRAN));
+    const { toiThieu, toiDa } = { ...CAU, ...g }; g.muc = CAU.muc.filter(n => n >= toiThieu && n <= toiDa); if (!g.muc.length) g.muc = [toiDa];
     return g;
   };
   const cau = () => {
@@ -289,7 +291,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // ===== Quyen: Chu lam moi viec; vai khac chi lam viec co ten vai o day (phongthu.js: khong khai thi khoa) =====
   // dem: so chip tinh vao han muc cua nhan vien. lenh: { so, nhan, mota } cua lenh phai co nguoi thu hai duyet khi lon (phongthu.js)
   const viec = (vai, fn, { dem, lenh } = {}) => ({ ...admin(fn), vai, dem, lenh }), XEM = ['hotro', 'ketoan', 'quanly'], CS = ['hotro', 'quanly'], QL = ['quanly'], CHU = [];
-  const km = KN.gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung, congChip, viec, dk }); // khuyen mai nap va chong bao khuyen mai
+  // Khuyen mai tao truoc moc-dong tinh theo chip cu (100 xu = tiGia chip). he: so chip moi cho 1 chip cu, cung ti le XU_TRAN voi han muc va muc nap
+  const cauLuu = JSON.parse(q('SELECT json FROM nr_cau').get()?.json ?? '{}'), doiCu = { moc: cuaHang.moc, he: 100 * XU_TRAN / CAU.dongNap / (cauLuu.donvi !== 'dong' && cauLuu.tiGia > 0 ? cauLuu.tiGia : 10000) };
+  const km = KN.gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung, congChip, viec, dk, doiCu }); // khuyen mai nap va chong bao khuyen mai
   const tkOk = c => {
     const ten = typeof c.body.ten === 'string' ? c.body.ten.normalize('NFKC').replace(/\s+/g, ' ').trim() : '', { so: s } = c.body;
     if (ten.length < 5 || ten.length > 50 || !/^[\p{L}\d ().-]+$/u.test(ten) || /\d{4}/.test(ten) || !boDau(ten).includes('gia lap')) loi(400, 'Tên ngân hàng từ 5 đến 50 ký tự và phải có chữ "giả lập".');
