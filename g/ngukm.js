@@ -2683,6 +2683,8 @@ Nạp, rút giả lập|ការដាក់ប្រាក់ និងដក�
 Ngân hàng giả lập (DEV)|ធនាគារក្លែងធ្វើ (DEV)
 Ngân hàng Sao Biển (giả lập)|ធនាគារ Starfish (ក្លែងធ្វើ)
 Ngân hàng Trăng Vịnh (giả lập)|ធនាគារ Bay Moon (ក្លែងធ្វើ)
+Ngân hàng Mây Xanh (giả lập)|ធនាគារ Blue Cloud (ក្លែងធ្វើ)
+Ngân hàng Núi Ngọc (giả lập)|ធនាគារ Jade Mountain (ក្លែងធ្វើ)
 Ví Đom Đóm (giả lập)|កាបូប Firefly (ក្លែងធ្វើ)
 Người chơi hủy|អ្នកលេងបានបោះបង់
 Giao dịch này đã xử lý rồi.|ប្រតិបត្តិការនេះត្រូវបានដំណើរការរួចហើយ។
@@ -2713,6 +2715,8 @@ Giỏi|ខ្លាំង
 Cao thủ|អ្នកជំនាញ
 Ngân hàng Sao Biển (giả lập) GIA-#|ធនាគារ Starfish (ក្លែងធ្វើ) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|ធនាគារ Bay Moon (ក្លែងធ្វើ) GIA-#
+Ngân hàng Mây Xanh (giả lập) GIA-#|ធនាគារ Blue Cloud (ក្លែងធ្វើ) GIA-#
+Ngân hàng Núi Ngọc (giả lập) GIA-#|ធនាគារ Jade Mountain (ក្លែងធ្វើ) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|កាបូប Firefly (ក្លែងធ្វើ) GIA-#
 Còn phải cược # chip tiền thưởng nữa mới rút được.|អ្នកត្រូវភ្នាល់ឈីបប៉ូណាស់បន្ថែម # ទៀតមុនអាចដកប្រាក់បាន។
 Đã cược # / # chip theo điều kiện thưởng|បានភ្នាល់ # / # ឈីបដល់លក្ខខណ្ឌប៉ូណាស់
@@ -2835,10 +2839,13 @@ Số tiền (đồng)|Amount (VND)
 Số tiền từ # đ đến # đ.|The amount must be # to # VND.
 Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 Nội dung chuyển khoản (mã lệnh)|Transfer note (order code)
-# chip khi tiền về đúng số tiền, đúng mã và đúng tài khoản.|# chips once the money arrives with the right amount, code and account.
+Nhận # chip khi tiền về đúng số tiền, đúng mã và đúng tài khoản.|You get # chips once the money arrives with the right amount, code and account.
 Ghi đúng số tiền và đúng mã, không thêm chữ nào khác. Sai một chỗ thì lệnh thành cần xem tay.|Enter the exact amount and code and nothing else. One mistake makes the order need manual review.
 Trạng thái:|Status:
-Hết hạn lúc #. Lệnh vẫn còn khi bạn đi chơi tiếp; mở lại được ở mục Nạp, rút và VIP.|Expires at #. The order stays open if you go back; reopen it from Deposit, withdraw and VIP.
+Hết hạn lúc|Expires at
+Lệnh vẫn còn khi bạn đi chơi tiếp; mở lại được ở mục Nạp, rút và VIP.|The order stays open if you go back to play; reopen it from Deposit, withdraw and VIP.
+Đừng chuyển tiền vào lệnh này nữa.|Do not send any more money for this order.
+‹ Về nạp, rút|‹ Back to deposit and withdraw
 Hãy tự chép.|Copy it yourself.
 Tiền đã về. Đang quay về trang nạp.|Money has arrived. Going back to the deposit page.
 Đã hủy lệnh.|Order cancelled.
@@ -2859,15 +2866,17 @@ Chỉ ghi tên tài khoản, không có mã lệnh.|Only the account name was wr
 Chờ chuyển tiền|Waiting for transfer
 Hết hạn|Expired
 # chip = # đ. Chọn mức nạp và ngân hàng, bấm Nạp để xem số tài khoản và mã chuyển khoản.|# chip = # VND. Pick an amount and a bank, then press Deposit to see the account and transfer code.
-Mỗi lần từ # đ đến # đ. Lệnh có hiệu lực 24 giờ.|Each deposit from # VND to # VND. The order is valid for 24 hours.
+Lệnh có hiệu lực # giờ.|The order is valid for # hours.
 # đ · # chip|# VND · # chips
-Lập lúc # · hết hạn #|Created # · expires #
+Lập lúc|Created
+Chuyển lúc|Transferred at
 Mở trang chờ chuyển tiền|Open the waiting page
 Đã nhận tiền. Chip đã vào ví (giả lập).|Money received. Chips added to the wallet (simulated).
-Đã điền theo lệnh #. Bấm Chuyển để gửi giả lập.|Filled in from order #. Press Transfer to send (simulated).
+Đã điền theo lệnh nạp. Bấm Chuyển để gửi giả lập.|Filled in from the deposit order. Press Transfer to send (simulated).
+Khoản này đã gửi từ trước, không chuyển thêm.|This transfer was already sent; nothing more was sent.
 Tra cứu người chơi|Look up a player
 Mã số hoặc tên người chơi|Player number or name
-Lệnh nạp|Deposit orders
+Lệnh nạp|Deposit order
 Tổng nạp: #|Total deposits: #
 Chưa có lệnh nạp nào.|No deposit orders yet.
 Trở về|Back

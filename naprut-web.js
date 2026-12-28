@@ -14,12 +14,15 @@ const chep = (ten, v) => `<div class="chep"><div><small>${ten}</small><b data-go
 const huy = v => v ? `<span class="huy" data-vip="${v.ma}">${esc(v.ten)}</span>` : '<span class="mo">Chưa có hạng</span>';
 function lichSu() {
   if (tab === 'nap') { // Moi lenh nap mot dong. Moi giao dich da chuyen dung ma cua lenh (dung tien, sai tien, da huy, cong tay...) hien trong chi tiet lenh voi so tien, chip, trang thai that. Giao dich khong thuoc lenh nao thi mot dong rieng
-    const dongGd = g => `<div class="dong"><p><b>${dong(g.tien, g.dv)}</b> <span class="mo">${fmt(g.chip)} chip</span> <span class="tt ${g.tt}">${esc(g.ttTen)}</span></p><p class="mo">Chuyển lúc ${gio(g.at)}</p>${g.vi ? `<p class="mo"><span>Lý do cần xem tay</span>: ${esc(g.vi)}</p>` : ''}${g.lydo ? `<p class="mo"><span>Lý do từ chối</span>: ${goc(g.lydo)}</p>` : ''}</div>`;
+    const dongGd = g => `<div class="dong"><p><b>${dong(g.tien, g.dv)}</b> <span class="mo">${fmt(g.chip)} chip</span> <span class="tt ${g.tt}">${esc(g.ttTen)}</span></p><p class="mo"><span>Chuyển lúc</span>: ${gio(g.at)}</p>${g.vi ? `<p class="mo"><span>Lý do cần xem tay</span>: ${esc(g.vi)}</p>` : ''}${g.lydo ? `<p class="mo"><span>Lý do từ chối</span>: ${goc(g.lydo)}</p>` : ''}</div>`;
     return D.lenh.map(l => { const ds = D.gd.filter(g => g.lenh === l.ma), chip = l.tt === 'cong' || l.tt === 'congKhac' ? l.nhan : l.chip; // chip thuc nhan do may chu tinh (co the khac chip chot cua lenh khi gui sai tien; cong cho nguoi khac thi 0)
-      return `<details class="dong"><summary><small class="mo">Lệnh nạp</small> <b>${fmt(l.tien)} đ</b> <span class="mo">${fmt(chip)} chip</span> <span class="tt ${l.tt}">${esc(l.ttTen)}</span></summary><p class="mo">${goc(l.ma)} · ${esc(l.tk.ten)} ${esc(l.tk.so)}</p><p class="mo">Lập lúc ${gio(l.at)} · hết hạn ${gio(l.han)}</p>${ds.map(dongGd).join('')}${l.lydo ? `<p class="mo"><span>Lý do từ chối</span>: ${goc(l.lydo)}</p>` : ''}${l.tt === 'cho' ? '<p><a href="naprut-cho.html?id=' + l.id + '">Mở trang chờ chuyển tiền</a></p>' : ''}</details>`; }).join('') + D.gd.filter(g => !g.lenh).map(g => `<div class="dong"><div><b>${dong(g.tien, g.dv)}</b> <span class="mo">${fmt(g.chip)} chip</span><p class="mo">${g.nguon === 'the' ? '<span>Thẻ cào giả lập</span>' : `<span>Chuyển khoản giả lập</span> → ${goc(g.den)} · ${goc(g.nd || '-')}`} · ${goc(g.ma)} · ${gio(g.at)}</p>${g.vi ? `<p class="mo"><span>Lý do cần xem tay</span>: ${esc(g.vi)}</p>` : ''}${g.lydo ? `<p class="mo"><span>Lý do từ chối</span>: ${goc(g.lydo)}</p>` : ''}</div><span class="tt ${g.tt}">${esc(g.ttTen)}</span></div>`).join('') || '<p class="mo">Chưa có giao dịch nạp nào.</p>';
+      return `<details class="dong" data-lenh="${l.id}"><summary><small class="mo">Lệnh nạp</small> <b>${fmt(l.tien)} đ</b> <span class="mo">${fmt(chip)} chip</span> <span class="tt ${l.tt}">${esc(l.ttTen)}</span></summary><p class="mo">${goc(l.ma)} · ${esc(l.tk.ten)} ${esc(l.tk.so)}</p><p class="mo"><span>Lập lúc</span>: ${gio(l.at)} · <span>Hết hạn lúc</span>: ${gio(l.han)}</p>${ds.map(dongGd).join('')}${l.lydo ? `<p class="mo"><span>Lý do từ chối</span>: ${goc(l.lydo)}</p>` : ''}${l.tt === 'cho' ? '<p><a href="naprut-cho.html?id=' + l.id + '">Mở trang chờ chuyển tiền</a></p>' : ''}</details>`; }).join('') + D.gd.filter(g => !g.lenh).map(g => `<div class="dong"><div><b>${dong(g.tien, g.dv)}</b> <span class="mo">${fmt(g.chip)} chip</span><p class="mo">${g.nguon === 'the' ? '<span>Thẻ cào giả lập</span>' : `<span>Chuyển khoản giả lập</span> → <span>${esc(g.den)}</span> · ${goc(g.nd || '-')}`} · ${goc(g.ma)} · ${gio(g.at)}</p>${g.vi ? `<p class="mo"><span>Lý do cần xem tay</span>: ${esc(g.vi)}</p>` : ''}${g.lydo ? `<p class="mo"><span>Lý do từ chối</span>: ${goc(g.lydo)}</p>` : ''}</div><span class="tt ${g.tt}">${esc(g.ttTen)}</span></div>`).join('') || '<p class="mo">Chưa có giao dịch nạp nào.</p>';
   }
-  return D.rut.map(r => `<div class="dong"><div><b>${fmt(r.chip)} chip</b> <span class="mo">${dong(r.tien, r.dv)}</span><p class="mo">${goc(r.den)} · ${gio(r.at)}</p>${r.lydo ? `<p class="mo"><span>Lý do</span>: ${goc(r.lydo)}</p>` : ''}</div><div class="hang"><span class="tt ${r.tt}">${esc(r.ttTen)}</span>${r.tt === 'cho' ? `<button data-huy="${r.id}">Hủy lệnh</button>` : ''}</div></div>`).join('') || '<p class="mo">Chưa có lệnh rút nào.</p>';
+  return D.rut.map(r => `<div class="dong"><div><b>${fmt(r.chip)} chip</b> <span class="mo">${dong(r.tien, r.dv)}</span><p class="mo"><span>${esc(r.den)}</span> · ${gio(r.at)}</p>${r.lydo ? `<p class="mo"><span>Lý do</span>: ${goc(r.lydo)}</p>` : ''}</div><div class="hang"><span class="tt ${r.tt}">${esc(r.ttTen)}</span>${r.tt === 'cho' ? `<button data-huy="${r.id}">Hủy lệnh</button>` : ''}</div></div>`).join('') || '<p class="mo">Chưa có lệnh rút nào.</p>';
 }
+// Ve lai lich su (tu cap nhat 3 giay mot lan): chi tiet lenh dang mo thi mo lai
+const dangMo = () => [...document.querySelectorAll('#ds details')].filter(x => x.open).map(x => x.dataset.lenh);
+function veLichSu(mo = dangMo()) { $('ds').innerHTML = lichSu(); gan('#ds details', x => { if (mo.includes(x.dataset.lenh)) x.open = true; }); noiLichSu(); }
 const dauTrang = () => `<div class="dau"><span class="khung" data-vip="${D.vip?.ma ?? ''}">Ω</span><div>${goc(D.ten)} ${huy(D.vip)}<p><b>${fmt(D.chip)} chip</b></p></div></div>`;
 const gan = (chon, fn) => document.querySelectorAll(chon).forEach(fn);
 function noiLichSu() { gan('[data-huy]', b => { b.onclick = () => lam(() => api('nr/rut/huy', { uid: D.uid, id: +b.dataset.huy }), 'Đã hủy, chip đã về ví.'); }); }
@@ -98,13 +101,14 @@ function noiNap() {
   };
 }
 function ve() {
+  const mo = dangMo();
   if (!D.tuoi) {
     $('trang').innerHTML = '<form id="tuoi" class="card"><h2>Xác nhận độ tuổi</h2><label><input type="checkbox" name="du18">Tôi xác nhận mình đã đủ 18 tuổi trở lên.</label><div class="hang"><button class="main">Tiếp tục</button></div></form>';
     $('tuoi').onsubmit = e => { e.preventDefault(); if (!e.target.elements.du18.checked) return bao('Chỉ dành cho người từ 18 tuổi.', true); lam(() => api('ch/tuoi', { du18: true }), ''); };
     return;
   }
   $('trang').innerHTML = `<div id="dau" class="card">${dauTrang()}</div><div class="tab">${TAB.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t}</button>`).join('')}</div>${tab === 'nap' ? khungNap() : tab === 'rut' ? khungRut() : khungVip()}`;
-  if ($('ds')) { $('ds').innerHTML = lichSu(); noiLichSu(); } veKm();
+  if ($('ds')) veLichSu(mo); veKm();
   gan('[data-tab]', b => { b.onclick = () => { tab = b.dataset.tab; bao(''); ve(); }; });
   gan('[data-kieu]', b => { b.onclick = () => { kieu = b.dataset.kieu; bao(''); ve(); }; });
   gan('[data-chep]', b => { b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.chep); bao('Đã chép.'); } catch { const r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector('b')); getSelection().removeAllRanges(); getSelection().addRange(r); bao('Đã bôi đen, hãy tự chép.'); } }; });
@@ -123,7 +127,7 @@ async function tai(het) {
     const d = await api('nr'), s = JSON.stringify(d); if (s === cuoi && !het) return;
     const cu = D; D = d; cuoi = s;
     // Tu cap nhat: chi thay so du va lich su, khong dung toi o dang go
-    if (!het && cu?.tuoi && $('ds')) { $('dau').innerHTML = dauTrang(); $('ds').innerHTML = lichSu(); noiLichSu(); if (JSON.stringify(cu.km) !== JSON.stringify(D.km) || cu.chip !== D.chip) veKm(); if ($('dk')) { $('dk').innerHTML = khungDk(); $('rut').querySelector('button').disabled = !!D.dk.con; } } else ve();
+    if (!het && cu?.tuoi && $('ds')) { $('dau').innerHTML = dauTrang(); veLichSu(); if (JSON.stringify(cu.km) !== JSON.stringify(D.km) || cu.chip !== D.chip) veKm(); if ($('dk')) { $('dk').innerHTML = khungDk(); $('rut').querySelector('button').disabled = !!D.dk.con; } } else ve();
   } catch (e) { if (het || e.status === 401) { cuoi = ''; loiTrang(e); } } // xoa cuoi de lan tu cap nhat sau ve lai trang
 }
 tai(true); setInterval(() => { if (!document.hidden && D && !dangGui) tai(); }, 3000);

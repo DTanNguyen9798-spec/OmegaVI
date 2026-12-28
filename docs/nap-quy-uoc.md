@@ -44,7 +44,7 @@ Quản trị gán người, cộng tay hoặc từ chối. Cộng tay vẫn tuâ
 | Trạng thái | Nghĩa |
 |---|---|
 | Chờ chuyển tiền | Lệnh còn hiệu lực, chưa có giao dịch khớp |
-| Đã cộng chip | Đã cộng một lần |
+| Đã cộng chip | Đã có chip vào ví chủ lệnh, kể cả khi trước đó lệnh bị hủy, từ chối hay cộng cho người khác |
 | Cần xem tay | Có giao dịch chưa khớp, quản trị xử lý |
 | Từ chối | Quản trị từ chối giao dịch |
 | Đã hủy | Người chơi hủy trước khi chuyển |

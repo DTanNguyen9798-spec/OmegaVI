@@ -1,10 +1,10 @@
 // Cua hang chip MO PHONG (docs/ke-hoach-van-hanh.md muc 3). Chi ban DEV. KHONG thu tien, KHONG noi cong thanh toan,
 // KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la dong gia lap (1 chip = 1.000 dong), luu bang dong (dv = 'dong').
-// Don cu luu bang xu (dv = 'xu'): khong doc thanh dong; khi tinh han muc thi quy chip cu theo DONG_CU.
+// Don cu luu bang xu (dv = 'xu'): khong doc thanh dong; khi tinh han muc thi quy theo XU_TRAN (truoc moc-dong) hay DONG_CU.
 const { dangKhoa } = require('./dev/gioihan.js'), { dangGiu } = require('./quantri.js');
 const NGAY = 864e5, TRAN_NGAY_DONG = 20000000;
-const DONG_CU = 1000; // dong cho 1 chip khi tinh gia tri don hay nap cu (dv = 'xu') de dem han muc va VIP
-const XU_TRAN = TRAN_NGAY_DONG / 2000; // dong cho 1 xu khi dem lich su cu vao han muc: tran ngay cu 2.000 xu = tran ngay moi
+const DONG_CU = 1000; // dong cho 1 chip khi don hay nap cu (dv = 'xu') duoc cong SAU moc-dong: tinh theo so chip se cap
+const XU_TRAN = TRAN_NGAY_DONG / 2000; // dong cho 1 xu, dung cho CA han muc tu dat LAN phan da dung truoc moc-dong: tran ngay cu 2.000 xu = tran ngay moi, 1 xu = 10.000 dong
 const NGUONG_CHIP = 25000; // chip tu cong trong 24 gio tu nap, mua ma vuot muc nay thi can nguoi thu hai (xem gan(), quaLon)
 // Goi: 1 chip = 1.000 dong, gia dung ti le. Goi theo ke hoach muc 3.2, da doi sang chip nho hon
 const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 50000, chip: 50 }, { id: 'vua', ten: 'Gói Vừa', gia: 100000, chip: 100 }, { id: 'lon', ten: 'Gói Lớn', gia: 200000, chip: 200 },
@@ -34,34 +34,46 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     CREATE TABLE IF NOT EXISTS ch_nguoi(pid INTEGER PRIMARY KEY, tuoi INTEGER, ngay INTEGER NOT NULL DEFAULT ${TRAN.ngay}, thang INTEGER NOT NULL DEFAULT ${TRAN.thang}, cho_ngay INTEGER, cho_thang INTEGER, cho_luc INTEGER, khoa_den INTEGER NOT NULL DEFAULT 0, khoa_qt INTEGER NOT NULL DEFAULT 0, don INTEGER NOT NULL DEFAULT 1);
     CREATE TABLE IF NOT EXISTS ch_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
     ${['ch_don', 'ch_xl', 'ch_hoan'].map(chiThem).join('\n')}`);
-  // Don vi: don cu (xu) co dv = 'xu'. Han muc cu cua moi nguoi (xu) doi sang dong: 1 xu = 100.000 dong (100 xu = 10 trieu dong), roi kep ve tran moi (2.000 xu bi kep ve 20 trieu dong)
+  db.exec('CREATE TABLE IF NOT EXISTS ch_co(ma TEXT PRIMARY KEY, at INTEGER NOT NULL)'); // viec da lam mot lan
+  const co1 = ma => !!q('SELECT 1 FROM ch_co WHERE ma = ?').get(ma), ghiCo = ma => q('INSERT OR IGNORE INTO ch_co VALUES(?, ?)').run(ma, Date.now());
+  // Don cu (xu) co dv = 'xu'
   if (!q("SELECT 1 FROM pragma_table_info('ch_don') WHERE name = 'dv'").get()) db.exec("ALTER TABLE ch_don ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'");
-  // Quy doi han muc cu (xu) sang dong theo DONG_CU, cung cach dem don cu va VIP: 1 USD = 100 xu = 10.000 chip = 10 trieu dong, 1 xu = 100.000 dong. Kep ve tran moi
+  // Quy doi han muc cu (xu) sang dong theo XU_TRAN, CUNG ti le voi phan da dung (giaDong): 100 xu = 1 trieu dong. Khac ti le thi han muc da dung het lai mo ra
   if (!q("SELECT 1 FROM pragma_table_info('ch_nguoi') WHERE name = 'don'").get()) store.tx(() => { // cot don = 1: da doi sang dong, khong doi lan nua
     db.exec('ALTER TABLE ch_nguoi ADD COLUMN don INTEGER NOT NULL DEFAULT 1');
-    const doi = 100 * DONG_CU;
+    const doi = XU_TRAN;
     q(`UPDATE ch_nguoi SET ngay = MIN(${TRAN.ngay}, ngay * ${doi}), thang = MIN(${TRAN.thang}, thang * ${doi}), cho_ngay = MIN(${TRAN.ngay}, cho_ngay * ${doi}), cho_thang = MIN(${TRAN.thang}, cho_thang * ${doi})`).run();
+    ghiCo('han-xutran');
   });
 
   // moc-dong: luc DB len don vi dong. Don, nap dv 'xu' TRUOC moc dem vao han muc theo ti le tran cu va moi (nhuTran), khong theo gia chip
-  db.exec('CREATE TABLE IF NOT EXISTS ch_co(ma TEXT PRIMARY KEY, at INTEGER NOT NULL)');
-  q("INSERT OR IGNORE INTO ch_co VALUES('moc-dong', ?)").run(Date.now());
+  ghiCo('moc-dong');
   const moc = q("SELECT at FROM ch_co WHERE ma = 'moc-dong'").get().at;
   // DB nang cap giu mac dinh cot cu (2000, 10000 xu): dong tao sau quy doi ma dua vao mac dinh thanh 2.000 dong mot ngay. Sua MOT LAN cac dong do
   // (dung ca hai so mac dinh cu; han muc nguoi choi tu chon khac di thi giu). Dang cho nang thi lay muc ho da xin
-  if (!q("SELECT 1 FROM ch_co WHERE ma = 'han-macdinh'").get()) store.tx(() => {
+  if (!co1('han-macdinh')) store.tx(() => {
     if (q("SELECT dflt_value d FROM pragma_table_info('ch_nguoi') WHERE name = 'ngay'").get().d === '2000')
       q(`UPDATE ch_nguoi SET ngay = COALESCE(cho_ngay, ${TRAN.ngay}), thang = COALESCE(cho_thang, ${TRAN.thang}), cho_ngay = NULL, cho_thang = NULL, cho_luc = NULL WHERE ngay = 2000 AND thang = 10000`).run();
-    q("INSERT INTO ch_co VALUES('han-macdinh', ?)").run(Date.now());
+    ghiCo('han-macdinh');
+  });
+  // Ban truoc quy doi 1 xu = 100.000 dong, long gap 10. Sua MOT LAN, chi siet: chi DB nang cap (mac dinh cot con la 2000), nguoi co truoc moc, ca hai so dung dang ban do ghi ra
+  // (boi cua 100.000 hay bang tran) thi so duoi tran chia 10, bo yeu cau nang dang cho. So bang tran khong biet goc nen giu. Nguoi tu dat lai so tron sau nang cap cung bi ha: nang lai duoc sau 24 gio
+  if (!co1('han-xutran')) store.tx(() => {
+    if (q("SELECT dflt_value d FROM pragma_table_info('ch_nguoi') WHERE name = 'ngay'").get().d === '2000') {
+      const dang = (cot, tran) => `(${cot} = ${tran} OR ${cot} % 100000 = 0)`, ha = (cot, tran) => `${cot} = CASE WHEN ${cot} < ${tran} THEN ${cot} / 10 ELSE ${cot} END`;
+      q(`UPDATE ch_nguoi SET ${ha('ngay', TRAN.ngay)}, ${ha('thang', TRAN.thang)}, cho_ngay = NULL, cho_thang = NULL, cho_luc = NULL
+        WHERE (ngay < ${TRAN.ngay} OR thang < ${TRAN.thang}) AND ${dang('ngay', TRAN.ngay)} AND ${dang('thang', TRAN.thang)} AND NOT EXISTS (SELECT 1 FROM players p WHERE p.id = pid AND p.created >= ?)`).run(moc);
+    }
+    ghiCo('han-xutran');
   });
 
   // Goi ban dau la mac dinh. Goi luu trong ch_cau: chi nhan khi co dau donvi = 'dong'; goi cu bang xu bi bo, dung mac dinh
-  // Goi cu (mang, bat bang xu): chi giu cong tac bat/tat va ten theo ma goi, gia va chip lay mac dinh moi. Goi da tat thi van tat
+  // Goi cu (mang, bat bang xu): chi giu cong tac bat/tat va ten theo ma goi, gia va chip lay mac dinh moi. Goi da tat, hay da bi quan tri bo khoi bang, thi tat
   const goiDs = () => {
     const r = q('SELECT json FROM ch_cau').get(), v = r && JSON.parse(r.json);
     if (v?.donvi === 'dong') return v.goi;
     const cu = Array.isArray(v) ? v : [];
-    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, ten: typeof c.ten === 'string' && c.ten.trim() && c.ten.length <= 30 ? c.ten : g.ten, bat: c.bat === true } : g; });
+    return structuredClone(GOI).map(g => { const c = cu.find(x => x?.id === g.id); return c ? { ...g, ten: typeof c.ten === 'string' && c.ten.trim() && c.ten.length <= 30 ? c.ten : g.ten, bat: c.bat === true } : cu.length ? { ...g, bat: false } : g; });
   };
   const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid, ngay, thang) VALUES(?, ?, ?)').run(pid, TRAN.ngay, TRAN.thang), // ghi ro: DB cu con mac dinh cot cu
      q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));
@@ -84,13 +96,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   // Chip tu vao vi khong ai duyet (mua giao ngay, nap tu cong) cong don trong 24 gio theo nguoi nhan (cung cua so voi phongthu.js). Toi nguong lenh lon thi phai qua tay nhan vien, noi co luat nguoi thu hai (phongthu.js)
   // daCong: phan quan tri cong cho nguoi do trong 24 gio ma chua qua nguoi thu hai. phongthu.js cung xem tuVao, nen chia ra hai duong khong lach duoc. Don giao tay chi nam o so cua phongthu.js
   let tuThem = () => 0;
-  const tuVao = pid => { const dau = Date.now() - NGAY; return q("SELECT TOTAL(chip) n FROM ch_don WHERE (?1 IS NULL OR pid = ?1) AND at >= ?2 AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); }; // pid null: moi nguoi
+  const tuVao = (pid, dau = Date.now() - NGAY) => { return q("SELECT TOTAL(chip) n FROM ch_don WHERE (?1 IS NULL OR pid = ?1) AND at >= ?2 AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); }; // pid null: moi nguoi
   // Nguong rieng cho duong nap, mua (chi siet, khong noi): 25.000 chip = 25 trieu dong o ti gia mac dinh. LIM.canDuyet dung chung voi cac muc khac nen khong doi
   const nguongChip = Math.min(canDuyet, NGUONG_CHIP), chamHe = khiTuVao(tuVao, () => tuVao(null)), quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= nguongChip || heNap(chip) >= nguongHe || !!chamHe?.(chip); // chamHe: nguong ca he thong trong 24 gio
   // Ca he thong tren duong nap, mua, rut trong 24 gio: 5 lan muc mot nguoi (ti le cu), rieng voi nguong chung cua phongthu.js (van theo muc 10 trieu chip).
   // Gom don da giao, nap da cong, the da tao (napHe, naprut.js dang ky); nap roi rut la cung so chip nen lay ben lon hon giua tu vao vi va rut
   const nguongHe = nguongChip * 5; let napHe = () => ({ tay: 0, rut: 0 });
-  const heNap = (them = 0) => { const dau = Date.now() - NGAY, x = napHe(dau); return x.tay + q("SELECT TOTAL(d.chip) n FROM ch_don d JOIN ch_xl x ON x.don = d.id WHERE x.at >= ? AND x.kq = 'ok'").get(dau).n + Math.max(x.rut, tuVao(null) + them); };
+  // Chi dem tu moc-dong: chip giao dich truoc nang cap theo gia cu (10.000 chip cho 1 USD), dem vao thi ca he thong bi chan ngay
+  const heNap = (them = 0) => { const dau = Math.max(Date.now() - NGAY, moc), x = napHe(dau); return x.tay + q("SELECT TOTAL(d.chip) n FROM ch_don d JOIN ch_xl x ON x.don = d.id WHERE x.at >= ? AND x.kq = 'ok'").get(dau).n + Math.max(x.rut, tuVao(null, dau) + them); };
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
   function congChip(p, so) {

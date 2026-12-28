@@ -47,7 +47,7 @@ test('quà sự kiện phải cược đủ 5 lần mới rút được; máy ch
   let r = await p.rut(1000); assert.equal(r.status, 400); assert.match(r.j.error, /Còn phải cược 5\.000 chip/);
   const ma = khoa(), lap = await Promise.all(Array.from({ length: 6 }, () => p.choi('taixiu', { cua: 'tai', muc: 1000 }, ma)));
   assert.ok(lap.every(x => x.status === 200)); assert.equal(m.h(p.id).da, 1000, 'một ván, tính một lần');
-  assert.deepEqual(await p.dk(), { con: 4000, can: 5000, da: 1000, rutTuan: 2000000, daTuan: 0, rutThang: 5000000, daThang: 0 });
+  assert.deepEqual(await p.dk(), { con: 4000, can: 5000, da: 1000, rutTuan: 80000, daTuan: 0, rutThang: 200000, daThang: 0 });
   for (let i = 0; i < 4; i++) assert.equal((await p.choi('taixiu', { cua: 'xiu', muc: 1000 })).status, 200);
   assert.equal((await p.dk()).con, 0); assert.equal((await p.rut(1000)).status, 200);
   // Du roi nhan thuong moi: tinh lai tu dau, khong cong don so cu

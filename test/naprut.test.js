@@ -811,16 +811,16 @@ test('lịch sử nạp: chuyển khoản cũ, chuyển chỉ ghi tên (cần xe
   assert.match(ds, /ten_khong_ton_tai/); assert.match(ds, /1,00 USD giả lập \(đơn vị cũ\)/);
 });
 
-test('quy đổi cũ thống nhất (1 chip cũ = 1.000 đ): hạn mức cũ được quy đổi cùng cách, VIP cũ giữ nguyên, giao dịch cũ trên 20.000 chip bị chặn đúng hạn mức', async t => {
+test('quy đổi cũ thống nhất (1 xu = 10.000 đ): hạn mức cũ cùng tỉ lệ với phần đã dùng, VIP cũ giữ nguyên, giao dịch cũ trên 20.000 chip bị chặn đúng hạn mức', async t => {
   const m = await mo(t), q = await m.quan(), pm = await m.nguoi('nguoi_han_cu'), pv = await m.nguoi('nguoi_vip_cu'), pg = await m.nguoi('nguoi_gd_cu');
-  // (a) Hạn mức cá nhân cũ (xu) khi lên đồng: 100 xu = 10 triệu đ, 2.000 xu bị kẹp về trần 20 triệu đ
+  // (a) Hạn mức cá nhân cũ (xu) khi lên đồng: 100 xu = 1 triệu đ, 2.000 xu = 20 triệu đ
   m.app.q('UPDATE ch_nguoi SET ngay = 100, thang = 2000, cho_ngay = NULL WHERE pid = ?').run(pm.id);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ch-cu-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
   const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')), qq = s => db.prepare(s); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   db.exec('ALTER TABLE ch_nguoi DROP COLUMN don'); // ban truoc khi quy doi: chua co cot don, se quy doi mot lan
   require('../cuahang.js').gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, Err: Error, mine() {}, putW() {}, player() {}, admin() {}, getPlayer() {}, reason() {}, qt: { nguon() {} } });
   const han = id => qq('SELECT ngay, thang FROM ch_nguoi WHERE pid = ?').get(id);
-  assert.deepEqual([han(pm.id).ngay, han(pm.id).thang], [10000000, 100000000], '100 xu = 10 triệu đ ngày; 2.000 xu tháng = 200 triệu đ, kẹp về trần 100 triệu đ');
+  assert.deepEqual([han(pm.id).ngay, han(pm.id).thang], [1000000, 20000000], '100 xu = 1 triệu đ ngày; 2.000 xu tháng = 20 triệu đ');
   assert.equal(han(pg.id).ngay, 20000000, '2.000 xu là 200 triệu đ, kẹp về trần 20 triệu đ ngày');
   // (b) VIP cũ giữ nguyên hạng: 400 USD cũ (40.000 xu) đúng mức Kim cương cũ thì vẫn Kim cương (1.000 xu = 1 triệu đ, cùng tỉ lệ với ngưỡng)
   m.app.q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo) VALUES(900001, ?, '(cũ)', 'cong', ?, 40000, 4000000, 'cũ')").run(Date.now(), pv.id);
@@ -946,7 +946,7 @@ test('lịch sử nạp: chi tiết lệnh liệt kê mọi giao dịch cùng m�
   const h = hopTrang('naprut-web.js', (await p.get('nr')).j); await h.cho();
   const ds = h.o.ds.innerHTML;
   const chu = ds.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(chu, /Lệnh nạp 100\.000 đ 100 chip Đã hủy/, 'lệnh đã hủy hiện trạng thái thật');
+  assert.match(chu, /Lệnh nạp 100\.000 đ 100 chip Đã cộng chip/, 'lệnh đã hủy rồi cộng tay cho chính chủ: chip đã vào ví nên hiện đã cộng');
   assert.match(chu, /100\.000 đ 100 chip Đã cộng chip/, 'giao dịch cộng tay của lệnh đã hủy hiện trong chi tiết');
   assert.match(chu, /Lệnh nạp 100\.000 đ 50 chip Đã cộng chip/, 'gửi sai tiền được cộng 50: lệnh hiện 50 chip đã nhận, không hiện 100');
   assert.match(chu, /50\.000 đ 50 chip Đã cộng chip/, 'dòng giao dịch 50 đ đã cộng');
