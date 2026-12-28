@@ -418,6 +418,19 @@ test('hạ tỉ giá rút: giao dịch nạp chưa xử lý đã chốt đồng 
   assert.match(doc('qt-naprut.js'), /không tính chip đã ở trong ví/);
 });
 
+test('đổi tỉ giá khi còn lệnh nạp chờ: lệnh còn mở đã chốt chip theo đồng cũ thì không nâng đồng rút; hủy, hết hạn hay đã chuyển xong thì nâng được', async t => {
+  const { GOI } = require('../cuahang.js'), m = await mo(t), p = await m.nguoi('lenh_cho'), q = await m.quan(), lenh = async () => (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(1000) })).j.lenh; // 1.000.000 đ = 1.000 chip
+  assert.equal((await q.post('admin/ch/goi', { goi: GOI.map(g => ({ ...g, gia: g.gia * 2 })) })).status, 200); // goi khong chan nang dong rut len 2.000 truoc kiem lenh
+  const L = await lenh(); assert.equal(L.chip, 1000);
+  let r = await q.cau({ dongNap: 2000, dongRut: 2000 }); assert.equal(r.status, 400, 'lệnh chờ 1.000 đ/chip: nâng đồng rút lên 2.000 là lời'); assert.match(r.j.error, new RegExp(`Lệnh nạp ${L.ma} chưa xong đã chốt 1\\.000 đ cho 1 chip`));
+  assert.equal((await q.cau({ dongNap: 2000, dongRut: 1000 })).status, 200, 'không nâng đồng rút thì lưu được');
+  assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: L.id })).status, 200); assert.equal((await q.cau({ dongNap: 2000, dongRut: 2000 })).status, 200, 'lệnh đã hủy thì nâng được');
+  await q.cau({ dongNap: 1000, dongRut: 1000 }); const L2 = await lenh(); m.app.q('DROP TRIGGER nr_lenh_upd').run(); m.app.q('UPDATE nr_lenh SET han = 0 WHERE id = ?').run(L2.id); m.app.q("CREATE TRIGGER nr_lenh_upd BEFORE UPDATE ON nr_lenh BEGIN SELECT RAISE(ABORT, 'so chi them'); END").run();
+  assert.equal((await q.cau({ dongNap: 2000, dongRut: 2000 })).status, 200, 'lệnh đã hết hạn thì nâng được');
+  await q.cau({ dongNap: 1000, dongRut: 1000 }); await p.chuyen(1000); assert.equal(p.chip(), 1000, 'lệnh đã chuyển đủ và cộng');
+  assert.equal((await q.cau({ dongNap: 2000, dongRut: 2000 })).status, 200, 'lệnh đã có kết quả thì nâng được'); await m.khop(q);
+});
+
 test('thẻ mới: bảng chỉ nhận số chip nguyên; đồng nạp lẻ thì chip nạp, chip thẻ và ví đều nguyên', async t => {
   const m = await mo(t), p = await m.nguoi('ti_gia_le'), q = await m.quan(); await q.cau({ dongNap: 1234 }); const them = chip => m.app.q("INSERT INTO nr_the(ma, tien, at, ai, chip, dv) VALUES(?, 1000000, 0, 'x', ?, 'dong')").run('X' + chip, chip);
   for (const x of [810.5, 0, -1, 'abc']) assert.throws(() => them(x), /CHECK/, String(x));
