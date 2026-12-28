@@ -457,6 +457,19 @@ test('người gửi hộ đã xóa tài khoản: giao dịch dùng mã lệnh c
   const r = await q.lam('cong', { gd: gB.id, pid: a.id }); assert.equal(r.status, 409, 'lệnh đã cộng rồi: giao dịch của người đã xóa không cộng thêm'); assert.equal(a.chip(), 100); await m.khop(q);
 });
 
+test('cộng tay giao dịch của người gửi hộ đã xóa: lệnh được đánh dấu đã cộng, chủ lệnh chuyển lại không được cộng thêm', async t => {
+  const m = await mo(t), a = await m.nguoi('chu_lenh_2'), b = await m.nguoi('gui_ho_2'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const r1 = await b.post('nr/chuyen', { uid: b.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma }); assert.equal(r1.status, 200, r1.chu);
+  assert.equal((await b.post('xoataikhoan', { uid: b.id, pass: MK })).status, 200, 'người gửi hộ xóa tài khoản');
+  const gB = (await q.xem()).gd.find(g => g.ma === r1.j.ma); assert.equal(gB.nd, '(đã ẩn)');
+  assert.equal((await q.lam('cong', { gd: gB.id, pid: a.id })).status, 200, 'cộng tay giao dịch của người đã xóa cho chủ lệnh');
+  assert.equal(a.chip(), 100);
+  const r2 = await a.post('nr/chuyen', { uid: a.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma }); assert.equal(r2.status, 200, r2.chu);
+  assert.equal(a.chip(), 100, 'lệnh đã cộng bằng tay thì chuyển lại đúng mã không cộng thêm'); assert.equal((await a.toi()).lenh.find(x => x.id === L.id).tt, 'cong', 'lệnh ghi đã cộng');
+  await m.khop(q);
+});
+
 test('thẻ mới: bảng chỉ nhận số chip nguyên; đồng nạp lẻ thì chip nạp, chip thẻ và ví đều nguyên', async t => {
   const m = await mo(t), p = await m.nguoi('ti_gia_le'), q = await m.quan(); await q.cau({ dongNap: 1234 }); const them = chip => m.app.q("INSERT INTO nr_the(ma, tien, at, ai, chip, dv) VALUES(?, 1000000, 0, 'x', ?, 'dong')").run('X' + chip, chip);
   for (const x of [810.5, 0, -1, 'abc']) assert.throws(() => them(x), /CHECK/, String(x));

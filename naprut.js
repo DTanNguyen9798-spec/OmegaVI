@@ -206,12 +206,12 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const lenhCua = (pid, id) => (Number.isSafeInteger(id) && q('SELECT * FROM nr_lenh WHERE id = ? AND pid = ?').get(id, pid)) || loi(404, 'Không có lệnh nạp này.');
   // Cong mot giao dich mang dung ma lenh (tu cong hoac cong tay): lenh do xong, khong cong them lan nua
   // Lenh co ma khop noi dung giao dich (pid: chi lenh cua nguoi do, khong thi moi ma)
-  const lenhCuaMa = (g, pid) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(); if (!/^NAP[A-Z]{6}$/.test(ma)) return null; return pid === undefined ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(ma) ?? null : q('SELECT * FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, pid) ?? null; };
+  const lenhCuaMa = (g, pid) => { const ma = maGoc(g); if (!/^NAP[A-Z]{6}$/.test(ma)) return null; return pid === undefined ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(ma) ?? null : q('SELECT * FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, pid) ?? null; };
   // Nd goc tu nr_gd: g.nd co the da che thanh "(đã ẩn)" khi nguoi gui da xoa tai khoan, nen khong dung g.nd de khop ma lenh
   const maGoc = g => String(q('SELECT nd FROM nr_gd WHERE id = ?').get(g.id)?.nd ?? '').replace(/\s+/g, '').toUpperCase();
   // Da cong mot lan cho ma lenh cua giao dich nay: lenh co ket qua cong, hoac giao dich nao cung ma da cong (ke ca lenh da huy hay tu choi)
   const daCongMa = g => { const ma = maGoc(g); return /^NAP[A-Z]{6}$/.test(ma) && !!q("SELECT 1 FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND l.ma = ? UNION ALL SELECT 1 FROM nr_xl x JOIN nr_gd h ON h.id = x.gd WHERE x.kq = 'cong' AND UPPER(REPLACE(h.nd, ' ', '')) = ?").get(ma, ma); };
-  const lenhKhop = (g, ai, lydo) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
+  const lenhKhop = (g, ai, lydo) => { const ma = maGoc(g), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
   const nganDs = () => q('SELECT ten FROM nr_tk WHERE bat = 1 AND xoa = 0 GROUP BY ten ORDER BY MIN(id)').all().map(x => x.ten);
   // Chia tai khoan trong ngan: tai khoan co it lenh dang cho nhat truoc, bang nhau thi lay so nho hon
   const chonTk = ngan => q(`SELECT t.id FROM nr_tk t WHERE t.bat = 1 AND t.xoa = 0 AND t.ten = ? ORDER BY (SELECT COUNT(*) FROM nr_lenh l WHERE l.tk = t.id AND ${LENH_MO}), t.id LIMIT 1`).get(ngan, Date.now())?.id ?? null;
