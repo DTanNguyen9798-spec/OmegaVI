@@ -207,6 +207,10 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Cong mot giao dich mang dung ma lenh (tu cong hoac cong tay): lenh do xong, khong cong them lan nua
   // Lenh co ma khop noi dung giao dich (pid: chi lenh cua nguoi do, khong thi moi ma)
   const lenhCuaMa = (g, pid) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(); if (!/^NAP[A-Z]{6}$/.test(ma)) return null; return pid === undefined ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(ma) ?? null : q('SELECT * FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, pid) ?? null; };
+  // Nd goc tu nr_gd: g.nd co the da che thanh "(đã ẩn)" khi nguoi gui da xoa tai khoan, nen khong dung g.nd de khop ma lenh
+  const maGoc = g => String(q('SELECT nd FROM nr_gd WHERE id = ?').get(g.id)?.nd ?? '').replace(/\s+/g, '').toUpperCase();
+  // Da cong mot lan cho ma lenh cua giao dich nay: lenh co ket qua cong, hoac giao dich nao cung ma da cong (ke ca lenh da huy hay tu choi)
+  const daCongMa = g => { const ma = maGoc(g); return /^NAP[A-Z]{6}$/.test(ma) && !!q("SELECT 1 FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND l.ma = ? UNION ALL SELECT 1 FROM nr_xl x JOIN nr_gd h ON h.id = x.gd WHERE x.kq = 'cong' AND UPPER(REPLACE(h.nd, ' ', '')) = ?").get(ma, ma); };
   const lenhKhop = (g, ai, lydo) => { const ma = String(g.nd ?? '').replace(/\s+/g, '').toUpperCase(), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
   const nganDs = () => q('SELECT ten FROM nr_tk WHERE bat = 1 AND xoa = 0 GROUP BY ten ORDER BY MIN(id)').all().map(x => x.ten);
   // Chia tai khoan trong ngan: tai khoan co it lenh dang cho nhat truoc, bang nhau thi lay so nho hon
@@ -398,7 +402,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (!g.pid) loi(400, 'Gán người chơi trước rồi mới cộng.');
       if (c.body.pid !== g.pid) loi(409, 'Giao dịch vừa được gán cho người khác. Xem lại rồi bấm cộng.');
       // Lenh cung ma da cong (tu cong hoac cong tay truoc): giao dich nay khong cong them lan nua, du so tien khac
-      const lenhDa = lenhCuaMa(g); if (lenhDa && lenhTT(lenhDa) === 'cong') loi(409, VI.lenhDaCong);
+      if (daCongMa(g)) loi(409, VI.lenhDaCong); // theo ma, khong theo trang thai lenh: lenh huy hay tu choi van chi cong mot lan
       const p = getPlayer(g.pid), v = vuong(p, g); if (v) loi(400, `Không cộng được. ${VI[v]}`);
       congGd(g, p, c.admin.name, r); lenhKhop(g, c.admin.name, r);
       audit(c.admin.name, 'Cộng nạp bằng tay (giả lập)', `${g.ma}: ${p.name} (#${p.id}) +${so(g.chip)} chip, ${dong(g.tien, g.dv)}. Lý do: ${r}`);

@@ -431,6 +431,32 @@ test('đổi tỉ giá khi còn lệnh nạp chờ: lệnh còn mở đã chốt
   assert.equal((await q.cau({ dongNap: 2000, dongRut: 2000 })).status, 200, 'lệnh đã có kết quả thì nâng được'); await m.khop(q);
 });
 
+test('cộng tay: mỗi mã lệnh chỉ cộng một lần, kể cả khi lệnh đã hủy hay đã từ chối một giao dịch sai tiền', async t => {
+  const m = await mo(t), p = await m.nguoi('lenh_huy'), q = await m.quan(), lenh = async () => (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const gui = async (L, chip = 100) => { const r = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(chip), nd: L.ma }); assert.equal(r.status, 200, r.chu); return r.j.ma; }, gdCua = async ma => (await q.xem()).gd.find(g => g.ma === ma).id;
+  // Lenh da huy: hai giao dich dung ma, cong tay dau duoc, dau sau bi chan
+  const A = await lenh(); assert.equal((await p.post('nr/lenh/huy', { uid: p.id, id: A.id })).status, 200);
+  const a1 = await gui(A), a2 = await gui(A);
+  assert.equal((await q.lam('cong', { gd: await gdCua(a1), pid: p.id })).status, 200); assert.equal((await q.lam('cong', { gd: await gdCua(a2), pid: p.id })).status, 409, 'lệnh đã hủy: cộng lần hai bị chặn');
+  assert.equal(p.chip(), 100);
+  // Lenh bi tu choi giao dich sai tien: hai giao dich dung ma con lai chi cong mot
+  const B = await lenh(); const sai = await gui(B, 99); assert.equal((await q.lam('tuchoi', { gd: await gdCua(sai) })).status, 200);
+  const b1 = await gui(B), b2 = await gui(B);
+  assert.equal((await q.lam('cong', { gd: await gdCua(b1), pid: p.id })).status, 200); assert.equal((await q.lam('cong', { gd: await gdCua(b2), pid: p.id })).status, 409, 'lệnh đã từ chối một giao dịch: cộng lần hai bị chặn');
+  assert.equal(p.chip(), 200); await m.khop(q);
+});
+
+test('người gửi hộ đã xóa tài khoản: giao dịch dùng mã lệnh của người khác vẫn không cộng tay thêm khi lệnh đã cộng', async t => {
+  const m = await mo(t), a = await m.nguoi('chu_lenh'), b = await m.nguoi('gui_ho'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const r1 = await b.post('nr/chuyen', { uid: b.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma }); assert.equal(r1.status, 200, r1.chu); assert.equal(a.chip(), 0, 'chuyển hộ mã của người khác: không tự cộng cho ai');
+  assert.equal((await b.post('xoataikhoan', { uid: b.id, pass: MK })).status, 200, 'người gửi hộ xóa tài khoản');
+  assert.equal((await a.post('nr/chuyen', { uid: a.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma })).status, 200);
+  assert.equal(a.chip(), 100, 'đúng mã của chính mình thì tự cộng');
+  const gB = (await q.xem()).gd.find(g => g.ma === r1.j.ma); assert.equal(gB.nd, '(đã ẩn)');
+  const r = await q.lam('cong', { gd: gB.id, pid: a.id }); assert.equal(r.status, 409, 'lệnh đã cộng rồi: giao dịch của người đã xóa không cộng thêm'); assert.equal(a.chip(), 100); await m.khop(q);
+});
+
 test('thẻ mới: bảng chỉ nhận số chip nguyên; đồng nạp lẻ thì chip nạp, chip thẻ và ví đều nguyên', async t => {
   const m = await mo(t), p = await m.nguoi('ti_gia_le'), q = await m.quan(); await q.cau({ dongNap: 1234 }); const them = chip => m.app.q("INSERT INTO nr_the(ma, tien, at, ai, chip, dv) VALUES(?, 1000000, 0, 'x', ?, 'dong')").run('X' + chip, chip);
   for (const x of [810.5, 0, -1, 'abc']) assert.throws(() => them(x), /CHECK/, String(x));
