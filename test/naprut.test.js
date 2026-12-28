@@ -851,3 +851,22 @@ test('người duyệt thứ hai cho thẻ, cộng tay và duyệt rút: ngưỡ
   const th = await a.lam('the', { dongNap: 1000, tien: 10000000, n: 1 }); assert.equal(th.status, 409); assert.ok(th.j.choDuyet, 'tạo thẻ tổng 30.000 chip cần người thứ hai');
   assert.equal((await duyet(m.khach ? a : a, th.j.choDuyet)).status, 403, 'không tự duyệt');
 });
+
+test('lệnh có giao dịch sai tiền vẫn chốt chip: nâng đồng rút bị chặn, chuyển đúng tiền vẫn cộng theo chip đã chốt', async t => {
+  const { GOI } = require('../cuahang.js'), m = await mo(t), p = await m.nguoi('lenh_sai_tien'), q = await m.quan();
+  assert.equal((await q.post('admin/ch/goi', { goi: GOI.map(g => ({ ...g, gia: g.gia * 2 })) })).status, 200); // goi khong chan nang dong rut
+  const L = (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(1000) })).j.lenh; assert.equal(L.chip, 1000); // 1.000.000 đ = 1.000 chip
+  assert.equal((await q.cau({ dongNap: 2000, dongRut: 1000 })).status, 200);
+  // Gui dung ma nhung sai tien: giao dich 2.000.000 đ = 1.000 chip theo dong nap 2.000, khong bi chan
+  const sai = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(2000), nd: L.ma }); assert.equal(sai.status, 200, sai.chu);
+  assert.equal((await q.xem()).gd.find(g => g.ma === sai.j.ma).tt, 'xem');
+  const nang = await q.cau({ dongNap: 2000, dongRut: 2000 });
+  assert.equal(nang.status, 400, 'lệnh còn cộng được chốt 1.000 đ/chip: không nâng đồng rút lên 2.000');
+  assert.match(nang.j.error, new RegExp(`Lệnh nạp ${L.ma} chưa xong đã chốt 1\\.000 đ`));
+  assert.equal((await q.xem()).cau.dongRut, 1000, 'cấu hình không đổi');
+  // Chuyen dung tien van cong theo chip da chot (1.000 chip), khong theo ti gia moi
+  assert.equal((await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(1000), nd: L.ma })).status, 200);
+  assert.equal(p.chip(), 1000, 'đúng 1.000 chip đã chốt, cộng một lần');
+  await m.khop(q);
+});
+

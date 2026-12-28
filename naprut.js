@@ -43,8 +43,10 @@ const coDaySo = s => /\p{Nd}(?:[\s.,_/()-]*\p{Nd}){7}/u.test(s.replace(/\p{Cf}/g
 const daXoa = (id, ten) => id != null && tenXoa(ten), DA_AN = '(đã ẩn)';
 
 // Goi duoc ca khi chua co bang (lenh dev.js go tay). dangCho: cau bao vi sao chua xoa duoc, null la xoa duoc
-// Lenh con mo (dang cho chuyen tien): chua co ket qua va chua co giao dich nao gui dung ma. Lenh bi tu choi, dang xem tay, da huy hay het han thi khong chiem suat
-const LENH_MO = "l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id) AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND UPPER(REPLACE(g.nd, ' ', '')) = l.ma)";
+// Lenh con cong duoc (chua co ket qua, chua het han): chuyen dung ma van tu cong duoc, nen chot chip theo lenh nay van phai duoc giu
+const LENH_CON = 'l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)';
+// Lenh con mo de chiem suat (dang cho chuyen tien): con cong duoc va chua co giao dich nao gui dung ma. Lenh bi tu choi, dang xem tay, da huy hay het han thi khong chiem suat
+const LENH_MO = `${LENH_CON} AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND UPPER(REPLACE(g.nd, ' ', '')) = l.ma)`;
 const coBangNr = q => !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_rut_xl'").get();
 const rutCho = (q, pid) => !!q('SELECT 1 FROM nr_rut r WHERE r.pid = ? AND NOT EXISTS (SELECT 1 FROM nr_rut_xl x WHERE x.rut = r.id)').get(pid);
 const CHO_RUT = 'Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.';
@@ -460,7 +462,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
         const gd = q("SELECT g.ma, g.tien * 1.0 / g.chip gia FROM nr_gd g WHERE g.dv = 'dong' AND NOT EXISTS (SELECT 1 FROM nr_xl x WHERE x.gd = g.id) ORDER BY gia ASC LIMIT 1").get();
         if (gd && gd.gia < x.dongRut) loi(400, `Giao dịch ${gd.ma} chưa xử lý đã chốt ${so(Math.floor(gd.gia))} đ cho 1 chip: cộng rồi rút sẽ lời. Cộng hoặc từ chối giao dịch đó trước, hoặc giữ đồng khi rút không cao hơn mức đó.`);
         // Lenh con mo (chua co ket qua, chua het han) chot chip theo ti gia luc tao: chuyen dung ma thi cong dung chip do
-        const lenh = q(`SELECT l.ma, l.tien * 1.0 / l.chip gia FROM nr_lenh l WHERE ${LENH_MO} ORDER BY gia ASC LIMIT 1`).get(Date.now());
+        const lenh = q(`SELECT l.ma, l.tien * 1.0 / l.chip gia FROM nr_lenh l WHERE ${LENH_CON} ORDER BY gia ASC LIMIT 1`).get(Date.now());
         if (lenh && lenh.gia < x.dongRut) loi(400, `Lệnh nạp ${lenh.ma} chưa xong đã chốt ${so(Math.floor(lenh.gia))} đ cho 1 chip: chuyển đúng mã rồi rút sẽ lời. Hủy lệnh đó hoặc chờ hết hạn trước, hoặc giữ đồng khi rút không cao hơn mức đó.`);
         const don = q("SELECT d.id, d.gia * 1.0 / d.chip ti FROM ch_don d WHERE d.dv = 'dong' AND d.dau = 'cho' AND NOT EXISTS (SELECT 1 FROM ch_xl x WHERE x.don = d.id) ORDER BY ti ASC LIMIT 1").get();
         if (don && don.ti < x.dongRut) loi(400, `Đơn #${don.id} ở cửa hàng đang chờ đã chốt ${so(Math.floor(don.ti))} đ cho 1 chip: giao rồi rút sẽ lời. Giao hoặc hủy đơn đó trước, hoặc giữ đồng khi rút không cao hơn mức đó.`);
