@@ -906,3 +906,28 @@ test('nội dung "nap gia lap" không phải mã lệnh thật: không khóa mã
   assert.equal((await q.lam('gan', { gd: gb.id, ten: 'nap_gia_b' })).status, 200); assert.equal((await q.lam('cong', { gd: gb.id, pid: b.id })).status, 200, 'không phải mã lệnh: không bị 409 mãi');
   assert.equal(b.chip(), 100); await m.khop(q);
 });
+
+test('giao dịch sai tiền của A gán cho B rồi cộng: chuyển đúng của A sau đó không cộng thêm, kể cả tự cộng', async t => {
+  const m = await mo(t), a = await m.nguoi('ma_gan_a'), b = await m.nguoi('ma_gan_b'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const sai = await a.post('nr/chuyen', { uid: a.id, key: khoa(), tk: L.tk.id, tien: DL(50), nd: L.ma }); assert.equal(sai.status, 200);
+  const gSai = (await q.xem()).gd.find(g => g.ma === sai.j.ma); assert.equal(gSai.tt, 'xem');
+  assert.equal((await q.lam('gan', { gd: gSai.id, ten: 'ma_gan_b' })).status, 200); assert.equal((await q.lam('cong', { gd: gSai.id, pid: b.id })).status, 200);
+  assert.equal(b.chip(), 50, 'B nhận 50 chip theo giao dịch sai tiền');
+  const dung = await a.post('nr/chuyen', { uid: a.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma }); assert.equal(dung.status, 200, dung.chu);
+  const gDung = (await q.xem()).gd.find(g => g.ma === dung.j.ma);
+  assert.equal(gDung.vi, 'lenhDaCong', 'mã đã cộng cho B: chuyển đúng không tự cộng cho A'); assert.equal(a.chip(), 0, 'A không được cộng 100 chip');
+  assert.equal((await q.lam('cong', { gd: gDung.id, pid: a.id })).status, 409, 'cộng tay cũng không cộng lần hai');
+  assert.equal((await a.toi()).lenh.find(l => l.id === L.id).tt, 'cong', 'lệnh đã có kết quả cộng');
+  assert.equal(b.chip(), 50); await m.khop(q);
+});
+
+test('DB cũ chưa có bảng mã đã cộng: khởi động lại thì điền từ giao dịch cũ, mã đã cộng vẫn không cộng lần hai', async t => {
+  const m = await mo(t), a = await m.nguoi('ma_cu_a'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  assert.equal((await a.post('nr/chuyen', { uid: a.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma })).status, 200); assert.equal(a.chip(), 100);
+  m.app.q('DROP TRIGGER nr_macong_del').run(); m.app.q('DELETE FROM nr_macong').run(); m.app.q("DELETE FROM nr_co WHERE ma = 'macong1'").run();
+  await m.app.close(); const b = taoDev({ dir: m.dir, limits: { register: 1e5 }, live: { mucBan: {} } }); m.app.close = () => b.close();
+  assert.deepEqual(b.q('SELECT ma FROM nr_macong').all().map(x => x.ma), [L.ma], 'mã đã cộng được điền lại');
+  assert.equal(b.q("SELECT 1 FROM nr_co WHERE ma = 'macong1'").get() ? 1 : 0, 1);
+});

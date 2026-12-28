@@ -99,7 +99,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Lenh nap: nr_lenh la lenh (ma, so tien, tai khoan nhan, han); nr_lenh_xl ghi ket qua cuoi (cong hoac huy), khoa chinh bao dam cong mot lan
   db.exec(`CREATE TABLE IF NOT EXISTS nr_lenh(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, key TEXT NOT NULL, tk INTEGER NOT NULL, tien INTEGER NOT NULL CHECK(tien > 0), chip INTEGER NOT NULL CHECK(chip > 0), ma TEXT NOT NULL UNIQUE, han INTEGER NOT NULL, UNIQUE(pid, key));
     CREATE TABLE IF NOT EXISTS nr_lenh_xl(lenh INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, kq TEXT NOT NULL CHECK(kq IN ('cong', 'huy')), gd INTEGER, lydo TEXT NOT NULL);
-    ${['nr_lenh', 'nr_lenh_xl'].map(chiThem).join('\n')}`);
+    CREATE TABLE IF NOT EXISTS nr_macong(ma TEXT PRIMARY KEY, gd INTEGER NOT NULL);
+    ${['nr_lenh', 'nr_lenh_xl', 'nr_macong'].map(chiThem).join('\n')}`);
   // Don vi tien: cot dv cua cac bang tien. Dong cu co dv = 'xu' (mac dinh cua ALTER), dong moi luon ghi dv = 'dong' tuong minh
   for (const b of ['nr_gd', 'nr_xl', 'nr_rut', 'nr_the']) if (!q(`SELECT 1 FROM pragma_table_info('${b}') WHERE name = 'dv'`).get()) db.exec(`ALTER TABLE ${b} ADD COLUMN dv TEXT NOT NULL DEFAULT 'xu'`);
   // Tai khoan nhan gia: them tung so con thieu MOT LAN (co nr_co 'tk-seed2'). Ban cu co cong 'tk-seed' nhung chi con GIA-000001, nen khong dung cong do de bo qua
@@ -108,6 +109,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   if (!q("SELECT 1 FROM nr_co WHERE ma = 'tk-seed2'").get()) {
     for (const [ten, ...s] of NGAN) for (const sx of s) if (!q('SELECT 1 FROM nr_tk WHERE so = ?').get(sx)) q('INSERT INTO nr_tk(ten, so) VALUES(?, ?)').run(ten, sx);
     q("INSERT INTO nr_co VALUES('tk-seed2')").run();
+  }
+  if (!q("SELECT 1 FROM nr_co WHERE ma = 'macong1'").get()) {
+    db.exec(`INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT ma_lenh(g.nd), x.gd FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND ma_lenh(g.nd) IN (SELECT ma FROM nr_lenh);
+      INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT l.ma, x.gd FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND x.gd IS NOT NULL;`);
+    q("INSERT INTO nr_co VALUES('macong1')").run();
   }
   const dk = DK.gan(store); // dieu kien cuoc cho chip thuong, tran rut tuan va thang
 
@@ -164,6 +170,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Noi duy nhat cong chip nap. Khoa chinh nr_xl giu moi giao dich chi cong mot lan
   function congGd(g, p, ai, lydo) {
     const chip = Math.floor(g.chip); // giao dich cu tu the le (truoc 751c97f) con phan le: vi va so chi nhan so nguyen
+    const lenh = lenhCuaMa(g); // ma lenh (phai co trong nr_lenh): chot 1 lan theo ma, ke ca cong cho nguoi khac
+    if (lenh) { if (q('SELECT 1 FROM nr_macong WHERE ma = ?').get(lenh.ma)) loi(409, VI.lenhDaCong); q('INSERT INTO nr_macong(ma, gd) VALUES(?, ?)').run(lenh.ma, g.id); }
     q("INSERT INTO nr_xl(gd, at, ai, kq, pid, tien, chip, lydo, dv) VALUES(?, ?, ?, 'cong', ?, ?, ?, ?, ?)").run(g.id, Date.now(), ai, p.id, g.tien, chip, lydo, g.dv);
     km.daNap(p.id, chip); return congChip(p, chip, 'napgia');
   }
@@ -216,8 +224,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Nd goc tu nr_gd: g.nd co the da che thanh "(đã ẩn)" khi nguoi gui da xoa tai khoan, nen khong dung g.nd de khop ma lenh
   const maGoc = g => CHUAN_MA(q('SELECT nd FROM nr_gd WHERE id = ?').get(g.id)?.nd);
   // Da cong mot lan cho ma lenh cua giao dich nay: lenh co ket qua cong, hoac giao dich nao cung ma da cong (ke ca lenh da huy hay tu choi)
-  const daCongMa = g => { const ma = maGoc(g); return !!lenhCuaMa(g) && !!q("SELECT 1 FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND l.ma = ? UNION ALL SELECT 1 FROM nr_xl x JOIN nr_gd h ON h.id = x.gd WHERE x.kq = 'cong' AND ma_lenh(h.nd) = ?").get(ma, ma); };
-  const lenhKhop = (g, ai, lydo) => { const ma = maGoc(g), l = /^NAP[A-Z]{6}$/.test(ma) && q('SELECT id FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, g.pid); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
+  const daCongMa = g => { const l = lenhCuaMa(g); return !!l && !!q('SELECT 1 FROM nr_macong WHERE ma = ?').get(l.ma); };
+  const lenhKhop = (g, ai, lydo) => { const l = lenhCuaMa(g); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
   const nganDs = () => q('SELECT ten FROM nr_tk WHERE bat = 1 AND xoa = 0 GROUP BY ten ORDER BY MIN(id)').all().map(x => x.ten);
   // Chia tai khoan trong ngan: tai khoan co it lenh dang cho nhat truoc, bang nhau thi lay so nho hon
   const chonTk = ngan => q(`SELECT t.id FROM nr_tk t WHERE t.bat = 1 AND t.xoa = 0 AND t.ten = ? ORDER BY (SELECT COUNT(*) FROM nr_lenh l WHERE l.tk = t.id AND ${LENH_MO}), t.id LIMIT 1`).get(ngan, Date.now())?.id ?? null;
@@ -328,7 +336,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const chot = !!lenh && !xl && lenh.han > Date.now() && lenh.tien === tien;
       const x = lenh ? null : khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, nd, chip: chot ? lenh.chip : doiChip(k, tien), pid: lenh ? lenh.pid : x.p?.id, dv: 'dong' };
       if (lenh) {
-        g.vi = xl ? (xl.kq === 'cong' ? 'lenhDaCong' : 'lenhHuy') : lenh.han <= Date.now() ? 'lenhHet' : lenh.pid !== c.player.id ? 'nguoiKhac' : lenh.tk !== tk.id ? 'saiTk' : lenh.tien !== tien ? 'saiTien' : null;
+        const daCong = !!q('SELECT 1 FROM nr_macong WHERE ma = ?').get(lenh.ma); // ma da cong (tu dong hay tay, ke ca cho nguoi khac)
+        g.vi = daCong || xl?.kq === 'cong' ? 'lenhDaCong' : xl ? 'lenhHuy' : lenh.han <= Date.now() ? 'lenhHet' : lenh.pid !== c.player.id ? 'nguoiKhac' : lenh.tk !== tk.id ? 'saiTk' : lenh.tien !== tien ? 'saiTien' : null;
         if (!g.vi && !tk.bat) g.vi = 'tkTat';
         if (!g.vi) g.vi = vuong(c.player, g) ?? (k.tuDong && cuaHang.quaLon(c.player.id, g.chip) ? 'lon' : null);
       } else g.vi = x.vi ?? 'chiTen';
