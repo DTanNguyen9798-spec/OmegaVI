@@ -85,7 +85,8 @@
   const lechNguoi = ai => !cur ? 'Hãy đăng nhập lại' : cur.id !== ai ? 'Bạn vừa đổi tài khoản ở tab khác.' : '';
   // Loi chung khi may chu tu choi: tra ve true neu da xu ly
   function refused(r) {
-    if (r.status === 409 && r.w) { adopt(r); toast(NOI_KHAC); return true; }
+    // DEV: so chip vua nhan tu may chu la so that, dev/sanh.js khong bu them len (co cho dat so du cu ve 5 trieu)
+    if (r.status === 409 && r.w) { if (!LIVE) window.devChipTuMay = true; adopt(r); toast(NOI_KHAC); return true; }
     if (r.status === 409 && r.other) { dirty = false; queue(sync); return true; }
     if (r.status === 401) { toGuest(); toast(r.error); return true; }
     return false;
@@ -271,7 +272,7 @@
       if (lap) anToast();
       // Thu dieu / chot dieu dang bay, ban ca: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
       if (r.status === 409 && r.w && guiTiep && r.user?.id === cur.id) {
-        lap = false; napVi(r); goi.ver = ver; goi.ma = crypto.randomUUID();
+        lap = false; if (!LIVE) window.devChipTuMay = true; napVi(r); goi.ver = ver; goi.ma = crypto.randomUUID();
         r = await api('POST', 'choi', goi, 6000);
       }
       busy = '';
@@ -329,7 +330,7 @@
       busy = '';
       if (r.ok) { ver = r.ver; w.chip += r.chip; sent = chup(); save(); return r; }
       // Khong tu gui lai: co the lenh truoc da xong ma mat cau tra loi
-      if (r.status === 409 && r.w) { ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
+      if (r.status === 409 && r.w) { if (!LIVE) window.devChipTuMay = true; ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
       if (!refused(r) && matMang(r)) giuTreo(r.error);
       return r;
     }),
