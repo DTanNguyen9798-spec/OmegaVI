@@ -4,7 +4,7 @@
 // Hang rao so gia: moi so tai khoan va ma the phai co tien to GIA-; nguoi choi khong go so tai khoan nao, may chu tu sinh.
 // Chip chi doi o hai cho: congChip (nap da duyet, nhan lai chip rut) va lenh rut (giu chip). Ket qua cuoi cua moi giao dich hay lenh rut
 // la MOT dong trong nr_xl, nr_rut_xl (khoa chinh), ghi cung giao dich SQLite voi vi: cong, duyet, tu choi, huy loai tru nhau.
-const crypto = require('node:crypto'), { TRAN, CHAN, DONG_CU, daXoa: tenXoa } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js'), DK = require('./dkcuoc.js'), KN = require('./khuyennap.js'), { nhoMayXoa } = require('./xacminhkm.js');
+const crypto = require('node:crypto'), { TRAN, CHAN, DONG_CU, NGUONG_CHIP, daXoa: tenXoa } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js'), DK = require('./dkcuoc.js'), KN = require('./khuyennap.js'), { nhoMayXoa } = require('./xacminhkm.js');
 const dauTk = t => bamCau([t.ten, t.so, !!t.bat]);
 const bamCau = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 24); // dau cua cau hinh trang dang hien: luu tu trang cu thi bao, khong de len
 Object.assign(NGUON, { napgia: 'Nạp giả lập', rutgia: 'Rút giả lập' }); // ten trong bao cao; dat o day de tep cua LIVE khong nhac toi
@@ -403,7 +403,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       congGd(g, p, c.admin.name, r); lenhKhop(g, c.admin.name, r);
       audit(c.admin.name, 'Cộng nạp bằng tay (giả lập)', `${g.ma}: ${p.name} (#${p.id}) +${so(g.chip)} chip, ${dong(g.tien, g.dv)}. Lý do: ${r}`);
       return { chip: g.chip };
-    }, { dem: (c, r) => r.chip, lenh: { so: (c, r) => r.chip, nhan: c => `p:${motGd(c.body.gd).pid}`, mota: c => { const g = motGd(c.body.gd); return `Cộng nạp giả lập ${g.ma} cho ${g.nguoi}`; } } }),
+    }, { dem: (c, r) => r.chip, lenh: { so: (c, r) => r.chip, nguong: NGUONG_CHIP, nhan: c => `p:${motGd(c.body.gd).pid}`, mota: c => { const g = motGd(c.body.gd); return `Cộng nạp giả lập ${g.ma} cho ${g.nguoi}`; } } }),
     'POST /api/admin/nr/tuchoi': viec(CS, c => {
       const g = motGd(c.body.gd), r = reason(c);
       if (g.tt === 'cong' || g.tt === 'tuchoi') loi(409, 'Giao dịch này đã xử lý rồi.');
@@ -419,7 +419,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       xongRut(l, c.body.duyet ? 'duyet' : 'tuchoi', c.admin.name, r);
       audit(c.admin.name, c.body.duyet ? 'Duyệt rút (giả lập)' : 'Từ chối rút (giả lập)', `${l.ma} của ${l.nguoi ?? '#' + l.pid}: ${so(l.chip)} chip${c.body.duyet ? '' : ', đã trả chip'}. Lý do: ${r}`);
       return {};
-    }, { lenh: { so: c => c.body.duyet ? motRut(c.body.id).chip : 0, nhan: c => `r:${motRut(c.body.id).pid}`, mota: c => { const l = motRut(c.body.id); return `Duyệt rút giả lập ${l.ma} của ${l.nguoi}`; } } }),
+    }, { lenh: { so: c => c.body.duyet ? motRut(c.body.id).chip : 0, nguong: NGUONG_CHIP, nhan: c => `r:${motRut(c.body.id).pid}`, mota: c => { const l = motRut(c.body.id); return `Duyệt rút giả lập ${l.ma} của ${l.nguoi}`; } } }),
     // Them, sua, tat, xoa tai khoan nhan gia. Xoa la an di: giao dich cu van giu ten va so luc chuyen
     'POST /api/admin/nr/tk': viec(QL, c => {
       const { id, xoa, bat } = c.body, cu = id === undefined ? null : motTk(id);
@@ -488,7 +488,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       for (const ma of ds) q("INSERT INTO nr_the(ma, tien, chip, at, ai, dv) VALUES(?, ?, ?, ?, ?, 'dong')").run(ma, tien, chip, Date.now(), c.admin.name);
       audit(c.admin.name, 'Tạo thẻ cào giả lập', `${n} thẻ, mỗi thẻ ${dong(tien, 'dong')}, ${so(chip)} chip`); // khong ghi ma the vao nhat ky
       return { ds };
-    }, { lenh: { so: c => c.body.n * doiChip(cau(), c.body.tien), nhan: () => 'the', tenNhan: 'mọi thẻ cào giả lập', mota: c => `Tạo ${c.body.n} thẻ cào giả lập, mỗi thẻ ${so(c.body.tien)} đ` } }), // tao the la tao chip: khong tinh thi Chu lach duoc nguoi thu hai
+    }, { lenh: { so: c => c.body.n * doiChip(cau(), c.body.tien), nguong: NGUONG_CHIP, nhan: () => 'the', tenNhan: 'mọi thẻ cào giả lập', mota: c => `Tạo ${c.body.n} thẻ cào giả lập, mỗi thẻ ${so(c.body.tien)} đ` } }), // tao the la tao chip: khong tinh thi Chu lach duoc nguoi thu hai
   };
   cuaHang.tinhThem((pid, tu) => q(`SELECT at, ${GIA_DONG} giaDong FROM nr_xl WHERE pid = ? AND at > ? AND kq = 'cong'`).all(pid, tu));
   cuaHang.khiDoiGoi(goi => kiemRut(cau().dongRut, cau().dongNap, goi));

@@ -217,4 +217,4 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   };
   return { routes, chanMua, daMua, nguoi, goiDs, quaLon, tinhThem: fn => { nguonThem = fn; }, tinhTuCong: fn => { tuThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
 }
-module.exports = { gan, GOI, TRAN, CHAN, DONG_CU, daXoa };
+module.exports = { gan, GOI, TRAN, CHAN, DONG_CU, daXoa, NGUONG_CHIP };

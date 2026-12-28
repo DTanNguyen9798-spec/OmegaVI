@@ -745,3 +745,22 @@ test('quy đổi cũ thống nhất (1 chip cũ = 1.000 đ): hạn mức cũ đ�
   const lon = await q.lam('cong', { gd: idGd('GL-CUQUA1'), pid: pg.id }); assert.equal(lon.status, 400); assert.match(lon.chu, /Vượt hạn mức trong ngày/); assert.equal(pg.chip(), 0);
   assert.equal((await q.lam('cong', { gd: idGd('GL-CUVUA1'), pid: pg.id })).status, 200); assert.equal(pg.chip(), 20000, 'đúng 20.000 chip được cộng');
 });
+
+test('người duyệt thứ hai cho thẻ, cộng tay và duyệt rút: ngưỡng 25.000 chip (đúng ngưỡng nạp), không theo 10 triệu chip của LIM', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_nguong'), ht = await m.quan('nv_hotro', 'hotro'), ql = await m.quan('nv_quanly', 'quanly'), ql2 = await m.quan('nv_quanly2', 'quanly'), a = await m.quan('chu_nguong', 'chu');
+  m.app.q('UPDATE ch_nguoi SET ngay = 1000000000, thang = 10000000000 WHERE pid = ?').run(p.id);
+  const duyet = (ai, id) => ai.post('admin/pt/duyet', { id, ok: true }), idGd = async () => (await a.xem()).gd[0].id;
+  // Cong tay: 24.000 chip thi chua can nguoi thu hai; them 2.000 chip nua thi tong vuot 25.000 va phai co nguoi duyet
+  await p.chuyenTho(p.ten, 20000); assert.equal((await ht.lam('cong', { gd: await idGd(), pid: p.id })).status, 200);
+  await p.chuyenTho(p.ten, 4000); assert.equal((await ht.lam('cong', { gd: await idGd(), pid: p.id })).status, 200, '24.000 chip không cần duyệt');
+  await p.chuyenTho(p.ten, 2000); const r = await ht.lam('cong', { gd: await idGd(), pid: p.id }); assert.equal(r.status, 409); assert.ok(r.j.choDuyet, 'tổng 26.000 cần người thứ hai');
+  assert.equal((await duyet(ql, r.j.choDuyet)).status, 200); assert.equal(p.chip(), 26000);
+  // Duyet rut: 25.000 chip can nguoi thu hai (rut lon hon tran rut ngay mac dinh, nen noi tran len truoc)
+  assert.equal((await a.cau({ rutNgay: 100000 })).status, 200);
+  const rid = (await p.rut(25000)).j.id, rr = await ql.lam('rut', { id: rid, duyet: true }); assert.equal(rr.status, 409); assert.ok(rr.j.choDuyet, 'duyệt rút 25.000 chip cần người thứ hai');
+  assert.equal((await duyet(ql2, rr.j.choDuyet)).status, 200); assert.equal((await a.xem()).rut[0].tt, 'duyet');
+  // The: 20.000 chip thi duoc, them 10.000 chip nua thi tong trong 24 gio vuot nguong
+  assert.equal((await a.lam('the', { dongNap: 1000, tien: 10000000, n: 2 })).status, 200);
+  const th = await a.lam('the', { dongNap: 1000, tien: 10000000, n: 1 }); assert.equal(th.status, 409); assert.ok(th.j.choDuyet, 'tạo thẻ tổng 30.000 chip cần người thứ hai');
+  assert.equal((await duyet(m.khach ? a : a, th.j.choDuyet)).status, 403, 'không tự duyệt');
+});
