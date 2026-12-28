@@ -247,6 +247,21 @@ Năm bước của luật:
 
 Để ý, chưa làm: tách bảng tiếng Anh (chỉ bớt khoảng 1% dung lượng, không đáng đổi thứ tự nạp) và tải muộn `g/luoi.js` (việc lớn, chưa chắc nhanh hơn); người ở mạng mới hoặc 4G đổi địa chỉ vẫn có thể bị khóa đăng nhập 15 phút.
 
+## Ca `ca-2812-0015` (28/12, từ 00:15 UTC)
+Đã làm:
+- **Ô chạm 40px (có cả LIVE):** nhãn Nặn bát, "Chia nhanh", "Luật chơi", nút Đặt lại/Xóa, mũi tên chip và tab Sicbo ở Casino Live, chấm banner sảnh, thẻ BẢN DEV.
+- **Rút, chuyển giả lập (DEV):** máy chủ báo bận (429) thì giữ khóa chống gửi trùng. Agent Opus review: đạt.
+- Test sổ cái `vi.test.js` hết chập chờn (Xì Dách chia ra hòa ngay thì không có dòng sổ).
+
+Năm bước của luật:
+1. Test, nhánh dở: cả bộ đạt ở f9f1e35; sau khi sửa giao diện chạy lại 1.702/1.703, một test chập chờn đã sửa, rồi chạy lại nhóm Live, Xóc Đĩa, gói LIVE, sổ cái 97/97. Không có nhánh bàn giao mới.
+2. Nạp việc: `main` không đổi từ ca trước, không có yêu cầu mới trong kho.
+3. Giao diện: đo vùng chạm mọi trò ở 360x640, 375x667 (LIVE và DEV); Casino Live chỉ đo trên LIVE.
+4. Review bởi agent khác người viết: f9f1e35, 8307bdc..12ebc0b, trò Liêng (thử trên trình duyệt), bản sửa của ca này. Không thấy lỗi chắc chắn.
+5. Test: sửa test chập chờn; chưa có test trang cho nhánh 429.
+
+Còn lại, chưa làm: ô số Roulette Live cao khoảng 22px ở màn dọc 360px (muốn đủ 40px phải đổi bố cục); trang Chuyển giả lập vẫn báo "Đã chuyển" khi máy chủ nói lệnh đã gửi từ trước. Trạng thái của phiên `dem-2712` có ghi việc bật/tắt "tăng tỉ lệ thua" cho người nhận khuyến mãi nhưng nhánh chưa có mã; kho chưa có câu trả lời cho câu 1 ở "Chờ bạn" nên ca này không làm. Nếu chỉ người nhận khuyến mãi bị giảm tỉ lệ trả thì trang tỉ lệ công khai phải nói rõ, không thì người chơi bị hiểu sai.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.

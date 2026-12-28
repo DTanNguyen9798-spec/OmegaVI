@@ -73,7 +73,8 @@ test('sổ cái: mỗi lần đổi chip một dòng có lý do, chỉ ghi thêm
   await a('POST', 'api/admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 100, reason: 'tặng thử', key: key() }); await a('POST', 'api/admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'diem', so: 30, reason: 'tặng thử', key: key() });
   await p.xin('checkin'); await p.xin('claim', { id: 'chao' }); await p.xin('code', { code: JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.type === 'code').code }); await p.xin('quay'); await p.xin('doidiem'); await p.xin('dev/nap', { kieu: 'cong' }); await p.xin('dt/mua', { goi: 'mam', dau: require('../dautu.js').dauGoi(require('../dautu.js').MAC_DINH.goi[0]), key: key() });
   for (let i = 0; i < 5; i++) assert.equal((await p.xin('choi', { ma: key(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } })).status, 200);
-  assert.equal((await p.xin('choi', { ma: key(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } })).status, 200);
+  // Xi dach chia ra hoa ngay thi chip khong doi, so khong co dong: chia lai
+  for (let i = 0; i < 5 && !lyDo(m.app, p.id).some(x => x[0] === 'van:xidach'); i++) assert.equal((await p.xin('choi', { ma: key(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } })).status, 200);
   const co = new Set(lyDo(m.app, p.id).map(x => x[0])); for (const l of ['dau', 'dev', 'quantri', 'diemdanh', 'qua', 'ma', 'vongquay', 'doidiem', 'dautu', 'van:taixiu', 'van:xidach']) assert.ok(co.has(l), l + ' thiếu trong ' + [...co]);
   khop(m.app); assert.throws(() => m.app.q('DELETE FROM so_cai').run(), /chi them/); assert.throws(() => m.app.q('UPDATE so_cai SET so = 1').run(), /chi them/);
   // Giao dich hong thi so va vi cung lui
