@@ -332,7 +332,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     'POST /api/nr/chuyen': player(1024, c => {
       truong(c, ['uid', 'key', 'tk', 'tien', 'nd']); dung(c);
       // Bo ky tu NUL ngay khi nhan: SQLite cat chuoi tai NUL khi doc lai, nen mot noi dung co NUL phai duoc luu y nhu ban khong co NUL
-      const key = khoaGui(c.body.key), { tien } = c.body, nd = typeof c.body.nd === 'string' ? c.body.nd.normalize('NFKC').trim() : loi(400, 'Dữ liệu không hợp lệ'), k = cau();
+      // Bo ky tu NUL ngay khi nhan (cung luat voi chuan hoa ma): SQLite cat chuoi tai NUL khi doc lai, nen noi dung co NUL phai thanh dung noi dung luu
+      const key = khoaGui(c.body.key), { tien } = c.body, nd = typeof c.body.nd === 'string' ? c.body.nd.normalize('NFKC').replace(/\0/g, '').trim() : loi(400, 'Dữ liệu không hợp lệ'), k = cau();
       if (!nguyen(tien, 1, TRAN.ngay)) loi(400, `Số tiền từ 1 đ đến ${so(TRAN.ngay)} đ.`);
       if (nd.length > 100) loi(400, 'Nội dung tối đa 100 ký tự.');
       if (coSoThe(nd)) loi(400, 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.');

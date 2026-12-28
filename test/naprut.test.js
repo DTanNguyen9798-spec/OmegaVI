@@ -1025,3 +1025,15 @@ test('thẻ cào không khóa mã lệnh: người đặt tên trùng mã lệnh
   assert.equal((await a.toi()).lenh.find(l => l.id === L.id).tt, 'cong');
   await m.khop(q);
 });
+
+test('ký tự NUL trong nội dung chuyển khoản: mã kèm \\0 vẫn khớp lệnh như mã thường, nội dung lưu không có NUL, cộng một lần', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_co_nul'), q = await m.quan();
+  const L = (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(1000) })).j.lenh;
+  const r = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(1000), nd: L.ma + '\0' }); assert.equal(r.status, 200, r.chu);
+  assert.equal(m.app.q('SELECT nd FROM nr_gd WHERE ma = ?').get(r.j.ma).nd, L.ma, 'lưu đúng mã, không có NUL');
+  assert.equal(p.chip(), 1000, 'khớp mã lệnh, cộng đúng một lần');
+  assert.equal((await p.toi()).lenh.find(x => x.id === L.id).tt, 'cong');
+  const r2 = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(1000), nd: '\0' + L.ma.toLowerCase() + '\0 ' }); assert.equal(r2.status, 200, r2.chu);
+  assert.equal(p.chip(), 1000, 'mã lệnh đã cộng không cộng lần hai');
+  await m.khop(q);
+});
