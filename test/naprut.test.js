@@ -470,6 +470,24 @@ test('cộng tay giao dịch của người gửi hộ đã xóa: lệnh đượ
   await m.khop(q);
 });
 
+test('DB cũ chỉ có GIA-000001 (đã có cờ seed của bản trước): khởi động thêm đủ 12 tài khoản giả; số đã có và số đã xóa không bị ghi đè hay thêm lại', async t => {
+  const m = await mo(t), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tk-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')); t.after(() => db.close());
+  const qq = s => db.prepare(s), nr = () => NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
+  const dem = () => qq('SELECT COUNT(*) n FROM nr_tk WHERE xoa = 0').get().n;
+  // DB sau 24bc083: có cờ 'tk-seed' (dấu cũ), chỉ còn GIA-000001
+  db.exec("DELETE FROM nr_tk WHERE so <> 'GIA-000001'; DELETE FROM nr_co; INSERT INTO nr_co VALUES('tk-seed')"); assert.equal(qq('SELECT COUNT(*) n FROM nr_tk').get().n, 1, 'DB cũ: chỉ có GIA-000001, cờ seed vẫn còn');
+  nr(); assert.equal(dem(), 12, 'thêm đủ 12 số còn thiếu'); assert.equal(qq('SELECT COUNT(*) n FROM nr_tk').get().n, 12, 'không trùng số');
+  assert.equal(new Set(qq('SELECT so FROM nr_tk').all().map(x => x.so)).size, 12);
+  // Quan tri da sua va da xoa: lan khoi dong sau khong ghi de, khong them lai
+  db.exec("UPDATE nr_tk SET ten = 'Ngân hàng Tự Đặt (giả lập)' WHERE so = 'GIA-000001'; UPDATE nr_tk SET xoa = 1, bat = 0 WHERE so = 'GIA-000005'");
+  nr(); nr();
+  assert.equal(qq("SELECT ten FROM nr_tk WHERE so = 'GIA-000001'").get().ten, 'Ngân hàng Tự Đặt (giả lập)', 'không ghi đè tên quản trị đã sửa');
+  assert.deepEqual(qq("SELECT xoa, bat FROM nr_tk WHERE so = 'GIA-000005'").get(), { xoa: 1, bat: 0 }, 'số đã xóa không thêm lại');
+  assert.equal(qq('SELECT COUNT(*) n FROM nr_tk').get().n, 12); assert.equal(dem(), 11);
+});
+
 test('thẻ mới: bảng chỉ nhận số chip nguyên; đồng nạp lẻ thì chip nạp, chip thẻ và ví đều nguyên', async t => {
   const m = await mo(t), p = await m.nguoi('ti_gia_le'), q = await m.quan(); await q.cau({ dongNap: 1234 }); const them = chip => m.app.q("INSERT INTO nr_the(ma, tien, at, ai, chip, dv) VALUES(?, 1000000, 0, 'x', ?, 'dong')").run('X' + chip, chip);
   for (const x of [810.5, 0, -1, 'abc']) assert.throws(() => them(x), /CHECK/, String(x));
