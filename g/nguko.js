@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|고객지원 센터.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|비밀번호, OTP 코드, 카드 번호는 절대 묻지 않습니다.
 Đừng gửi những thứ đó.|이런 정보는 보내지 마세요.
 MÔ PHỎNG, KHÔNG THU TIỀN.|모의 상점이며 요금이 청구되지 않습니다.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|가격은 모의 달러이며 카드 번호나 결제 정보를 묻지 않습니다.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|칩은 OmegaVI 안에서 게임할 때만 쓰며 현금, 선물, 상품으로 바꾸거나 양도·재판매할 수 없습니다.
 Chỉ dành cho người từ # tuổi.|#세 이상만 이용할 수 있습니다.
 Câu hỏi thường gặp|자주 묻는 질문
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|최대 팩
 USD giả lập|모의 USD
 Mua (mô phỏng)|구매(모의)
 Hạn mức mua|구매 한도
-Hôm nay đã dùng # / # USD giả lập|오늘 사용: # / # 모의 USD
-Tháng này đã dùng # / # USD giả lập|이번 달 사용: # / # 모의 USD
-Hạn mức ngày (USD giả lập)|일일 한도(모의 USD)
-Hạn mức tháng (USD giả lập)|월간 한도(모의 USD)
 Hạ mức có tác dụng ngay.|한도를 낮추면 즉시 적용됩니다.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|한도를 올리려면 #시간 기다린 뒤 다시 저장해 확인해야 합니다.
 Xác nhận nâng mức từ|상향 확인 가능 시각
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|이 메모를 정확히 �
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|성조 부호를 빼면 이름이 다른 사람과 겹칩니다. 부호까지 정확히 복사하세요. 부호 없는 메모는 직접 확인합니다.
 Chưa có tài khoản nhận nào đang bật.|사용 중인 수취 계좌가 없습니다.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|1회당 모의 # ~ # USD
 Mở app ngân hàng giả lập|모의 은행 앱 열기
 Mã thẻ cào giả lập|모의 스크래치 카드 코드
 Mã do quản trị bản DEV tạo, dùng một lần.|코드는 DEV판 관리자가 만들며 한 번만 쓸 수 있습니다.
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|이 출금 �
 Tổng nạp giả lập|모의 입금 총액
 Bạn đã có nhân viên phụ trách riêng.|전담 매니저가 배정되었습니다.
 Vào bàn riêng Rồng Hổ|용호 전용 테이블 입장
-Từ # USD giả lập|모의 # USD부터
 Huy hiệu|배지
 Hỗ trợ ưu tiên|우선 지원
 Bàn riêng|전용 테이블
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|플레이어의 일일 한
 Vượt hạn mức trong tháng của người chơi.|플레이어의 월간 한도를 넘습니다.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|이 페이지는 DEV판에서 테스트 거래만 만들며 어떤 은행과도 연결되지 않습니다.
 Tài khoản nhận|수취 계좌
-Số tiền (USD giả lập)|금액(모의 USD)
 Chuyển|이체
 Sao kê giả lập|모의 거래 명세서
 Đã chuyển|이체됨
 Nhận từ lệnh rút|출금 요청에서 받음
 Đã chuyển (giả lập).|이체했습니다(모의).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|모의 페이지는 결제 정보나 이상한 데이터를 받지 않습니다.
-Số tiền từ # đến # USD giả lập.|금액은 모의 # ~ # USD여야 합니다.
 Nội dung tối đa # ký tự.|메모는 최대 # 자입니다.
 Khóa này đã dùng cho lệnh khác, không áp dụng.|이 키는 다른 요청에 이미 사용되어 적용되지 않습니다.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|GIA-로 시작하는 모의 카드 코드만 받습니다.
@@ -2042,7 +2033,6 @@ Mang chip vào|칩 가져가기
 Đã mang chip vào bàn.|칩을 테이블에 가져왔습니다.
 Đã mang chip về ví.|칩을 지갑으로 옮겼습니다.
 ‹ Nạp, rút và VIP|‹ 입금, 출금 및 VIP
-Khi rút, # chip đổi # USD giả lập.|출금 시 # 칩은 모의 # USD입니다.
 (đã ẩn)|(숨김)
 Số tiền quá nhỏ, chưa đổi được chip nào.|금액이 너무 적어 칩 1개도 바꿀 수 없습니다.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|메모에 계좌번호나 전화번호처럼 보이는 긴 숫자가 있습니다. 지우고 계정 이름만 적으세요.
@@ -2829,4 +2819,16 @@ Cam kết ván tới|다음 판의 커밋 값
 Không chép được|복사하지 못했습니다
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|이 기기에서 두 계정이 프로모션 악용으로 잠겨 프로모션을 받을 수 없습니다.
 Bản này đang tắt xác minh số điện thoại.|이 버전에서는 전화번호 인증이 꺼져 있습니다.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);

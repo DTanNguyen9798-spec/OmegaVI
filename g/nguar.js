@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|مركز الدعم.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|لا نطلب أبدًا كلمة المرور أو رمز OTP أو رقم البطاقة.
 Đừng gửi những thứ đó.|لا ترسلها.
 MÔ PHỎNG, KHÔNG THU TIỀN.|محاكاة، لا يُحصَّل أي مال.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|الأسعار بدولار وهمي؛ لا يُطلب رقم البطاقة أو بيانات الدفع.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|الرقائق للعب داخل OmegaVI فقط. لا تُستبدل بمال أو هدايا أو بضائع، ولا تُنقل أو يعاد بيعها.
 Chỉ dành cho người từ # tuổi.|لمن بلغ # عامًا فأكثر فقط.
 Câu hỏi thường gặp|الأسئلة الشائعة
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|أكبر باقة
 USD giả lập|دولار وهمي
 Mua (mô phỏng)|شراء (محاكاة)
 Hạn mức mua|حدود الشراء
-Hôm nay đã dùng # / # USD giả lập|المستخدم اليوم: # / # دولار وهمي
-Tháng này đã dùng # / # USD giả lập|المستخدم هذا الشهر: # / # دولار وهمي
-Hạn mức ngày (USD giả lập)|الحد اليومي (دولار وهمي)
-Hạn mức tháng (USD giả lập)|الحد الشهري (دولار وهمي)
 Hạ mức có tác dụng ngay.|خفض الحد يسري فورًا.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|رفع الحد يتطلب انتظار # ساعة ثم الحفظ مجددًا للتأكيد.
 Xác nhận nâng mức từ|تأكيد الرفع ابتداءً من
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|اكتب هذه الملا
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|دون علامات التشكيل يطابق اسمك اسمًا آخر. انسخه تمامًا مع العلامات. الملاحظات دون علامات تُراجع يدويًا.
 Chưa có tài khoản nhận nào đang bật.|لا يوجد حساب استلام مفعّل.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|في كل مرة من # إلى # USD (محاكاة)
 Mở app ngân hàng giả lập|افتح تطبيق المصرف الوهمي
 Mã thẻ cào giả lập|رمز بطاقة الكشط الوهمية
 Mã do quản trị bản DEV tạo, dùng một lần.|ينشئ مشرف DEV الرموز، وتُستخدم مرة واحدة.
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|سبق إر�
 Tổng nạp giả lập|إجمالي الإيداع الوهمي
 Bạn đã có nhân viên phụ trách riêng.|لديك مدير حساب خاص.
 Vào bàn riêng Rồng Hổ|ادخل طاولة تنين ونمر الخاصة
-Từ # USD giả lập|من # USD (محاكاة)
 Huy hiệu|شارة
 Hỗ trợ ưu tiên|دعم ذو أولوية
 Bàn riêng|طاولة خاصة
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|تجاوز الحد الي
 Vượt hạn mức trong tháng của người chơi.|تجاوز الحد الشهري للاعب.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|تنشئ هذه الصفحة معاملات تجريبية في نسخة DEV فقط، ولا تتصل بأي مصرف.
 Tài khoản nhận|حساب الاستلام
-Số tiền (USD giả lập)|المبلغ (USD محاكاة)
 Chuyển|إرسال
 Sao kê giả lập|كشف حساب وهمي
 Đã chuyển|أُرسل
 Nhận từ lệnh rút|مستلم من طلب سحب
 Đã chuyển (giả lập).|تم الإرسال (محاكاة).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|صفحات المحاكاة لا تقبل بيانات دفع أو بيانات غريبة.
-Số tiền từ # đến # USD giả lập.|المبلغ من # إلى # USD (محاكاة).
 Nội dung tối đa # ký tự.|الملاحظة # حرفًا كحد أقصى.
 Khóa này đã dùng cho lệnh khác, không áp dụng.|هذا المفتاح استُخدم لطلب آخر؛ لم يُطبّق شيء.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|تُقبل فقط رموز البطاقات الوهمية التي تبدأ بـ GIA-.
@@ -2042,7 +2033,6 @@ Mang chip vào|أدخل الرقائق
 Đã mang chip vào bàn.|الرقائق على الطاولة.
 Đã mang chip về ví.|عادت الرقائق إلى محفظتك.
 ‹ Nạp, rút và VIP|‹ الإيداع والسحب وVIP
-Khi rút, # chip đổi # USD giả lập.|عند السحب، # رقاقة تساوي # USD (محاكاة).
 (đã ẩn)|(مخفي)
 Số tiền quá nhỏ, chưa đổi được chip nào.|المبلغ صغير جدًا ولا يكفي لرقاقة واحدة.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|في الملاحظة رقم طويل يشبه رقم حساب أو هاتف. احذفه واكتب اسم الحساب فقط.
@@ -2829,4 +2819,16 @@ Cam kết ván tới|التزام الجولة القادمة
 Không chép được|تعذّر النسخ
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|قُفل حسابان على هذا الجهاز بسبب إساءة استخدام العروض، لذا لا يمكن الحصول على العروض منه.
 Bản này đang tắt xác minh số điện thoại.|التحقق من رقم الهاتف متوقف في هذه النسخة.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);

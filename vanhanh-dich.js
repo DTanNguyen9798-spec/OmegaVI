@@ -9,7 +9,7 @@ Trung tâm hỗ trợ.|Support center.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|We never ask for your password, OTP code or card number.
 Đừng gửi những thứ đó.|Do not send them.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATION, NO MONEY IS CHARGED.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated USD; no card number or payment details are asked for.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips are only for playing in OmegaVI. They cannot be exchanged for money, gifts or goods, transferred or resold.
 Chỉ dành cho người từ # tuổi.|For people aged # and over only.
 Câu hỏi thường gặp|Frequently asked questions
@@ -105,10 +105,12 @@ Gói Lớn nhất|Largest pack
 USD giả lập|Simulated USD
 Mua (mô phỏng)|Buy (simulation)
 Hạn mức mua|Purchase limits
-Hôm nay đã dùng # / # USD giả lập|Used today: # / # simulated USD
-Tháng này đã dùng # / # USD giả lập|Used this month: # / # simulated USD
-Hạn mức ngày (USD giả lập)|Daily limit (simulated USD)
-Hạn mức tháng (USD giả lập)|Monthly limit (simulated USD)
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
 Hạ mức có tác dụng ngay.|Lowering takes effect immediately.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Raising needs a # hour wait, then save again to confirm.
 Xác nhận nâng mức từ|Confirm the increase from
@@ -181,7 +183,7 @@ Ghi đúng nội dung, không thêm chữ nào khác.|Use exactly this note and 
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Without accents your name is the same as another name. Copy it exactly, accents included. Notes without accents are checked by hand.
 Chưa có tài khoản nhận nào đang bật.|No receiving account is active.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|Each time from # to # simulated USD
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
 Mở app ngân hàng giả lập|Open the simulated bank app
 Mã thẻ cào giả lập|Simulated scratch card code
 Mã do quản trị bản DEV tạo, dùng một lần.|Codes are created by the DEV admin and work once.
@@ -210,7 +212,7 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|This withdra
 Tổng nạp giả lập|Total simulated deposits
 Bạn đã có nhân viên phụ trách riêng.|You have your own account manager.
 Vào bàn riêng Rồng Hổ|Enter the private Dragon Tiger table
-Từ # USD giả lập|From # simulated USD
+Từ # đ|From # VND
 Huy hiệu|Badge
 Hỗ trợ ưu tiên|Priority support
 Bàn riêng|Private table
@@ -253,14 +255,14 @@ Vượt hạn mức trong ngày của người chơi.|Over the player's daily li
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.
 Tài khoản nhận|Receiving account
-Số tiền (USD giả lập)|Amount (simulated USD)
+Số tiền (đồng)|Amount (VND)
 Chuyển|Send
 Sao kê giả lập|Simulated statement
 Đã chuyển|Sent
 Nhận từ lệnh rút|Received from a withdrawal
 Đã chuyển (giả lập).|Sent (simulated).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated pages accept no payment details or unknown data.
-Số tiền từ # đến # USD giả lập.|The amount must be # to # simulated USD.
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
 Nội dung tối đa # ký tự.|The note can have at most # characters.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Only simulated card codes starting with GIA- are accepted.
 Mã thẻ giả lập không đúng hoặc đã dùng.|The simulated card code is wrong or already used.
@@ -288,7 +290,7 @@ Mang chip vào|Bring chips in
 Đã mang chip vào bàn.|Chips are at the table.
 Đã mang chip về ví.|Chips are back in your wallet.
 ‹ Nạp, rút và VIP|‹ Deposit, withdraw and VIP
-Khi rút, # chip đổi # USD giả lập.|When you withdraw, # chips equal # simulated USD.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 (đã ẩn)|(hidden)
 Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small for even one chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.

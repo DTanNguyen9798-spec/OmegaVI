@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|Pusat bantuan.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|Kami tidak pernah meminta kata sandi, kode OTP, atau nomor kartu.
 Đừng gửi những thứ đó.|Jangan kirimkan itu.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULASI, TIDAK MENARIK UANG.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Harga dalam USD simulasi; tidak meminta nomor kartu atau info pembayaran.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chip hanya untuk bermain di OmegaVI, tidak bisa ditukar uang, hadiah, atau barang, tidak bisa dipindahkan atau dijual lagi.
 Chỉ dành cho người từ # tuổi.|Hanya untuk usia # tahun ke atas.
 Câu hỏi thường gặp|Pertanyaan umum
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|Paket terbesar
 USD giả lập|USD simulasi
 Mua (mô phỏng)|Beli (simulasi)
 Hạn mức mua|Batas pembelian
-Hôm nay đã dùng # / # USD giả lập|Terpakai hari ini: # / # USD simulasi
-Tháng này đã dùng # / # USD giả lập|Terpakai bulan ini: # / # USD simulasi
-Hạn mức ngày (USD giả lập)|Batas harian (USD simulasi)
-Hạn mức tháng (USD giả lập)|Batas bulanan (USD simulasi)
 Hạ mức có tác dụng ngay.|Penurunan batas berlaku segera.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Menaikkan batas harus menunggu # jam, lalu simpan lagi.
 Xác nhận nâng mức từ|Konfirmasi kenaikan mulai
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|Gunakan berita ini persis,
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Tanpa tanda aksen, namamu sama dengan nama lain. Salin persis beserta aksennya. Berita tanpa aksen diperiksa manual.
 Chưa có tài khoản nhận nào đang bật.|Tidak ada rekening penerima yang aktif.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|Sekali transaksi dari # sampai # USD simulasi
 Mở app ngân hàng giả lập|Buka aplikasi bank simulasi
 Mã thẻ cào giả lập|Kode kartu gosok simulasi
 Mã do quản trị bản DEV tạo, dùng một lần.|Kode dibuat admin versi DEV dan hanya sekali pakai.
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Permintaan t
 Tổng nạp giả lập|Total setoran simulasi
 Bạn đã có nhân viên phụ trách riêng.|Kamu punya manajer akun pribadi.
 Vào bàn riêng Rồng Hổ|Masuk meja privat Naga Harimau
-Từ # USD giả lập|Mulai # USD simulasi
 Huy hiệu|Lencana
 Hỗ trợ ưu tiên|Dukungan prioritas
 Bàn riêng|Meja privat
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|Melebihi batas harian pema
 Vượt hạn mức trong tháng của người chơi.|Melebihi batas bulanan pemain.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Halaman ini hanya membuat transaksi uji di versi DEV dan tidak terhubung ke bank mana pun.
 Tài khoản nhận|Rekening penerima
-Số tiền (USD giả lập)|Jumlah (USD simulasi)
 Chuyển|Kirim
 Sao kê giả lập|Mutasi rekening simulasi
 Đã chuyển|Terkirim
 Nhận từ lệnh rút|Diterima dari penarikan
 Đã chuyển (giả lập).|Terkirim (simulasi).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Halaman simulasi tidak menerima info pembayaran atau data asing.
-Số tiền từ # đến # USD giả lập.|Jumlah dari # sampai # USD simulasi.
 Nội dung tối đa # ký tự.|Berita maksimal # karakter.
 Khóa này đã dùng cho lệnh khác, không áp dụng.|Kunci ini sudah dipakai untuk permintaan lain; tidak ada yang diterapkan.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Hanya kode kartu simulasi berawalan GIA- yang diterima.
@@ -2042,7 +2033,6 @@ Mang chip vào|Bawa chip
 Đã mang chip vào bàn.|Chip sudah di meja.
 Đã mang chip về ví.|Chip sudah kembali ke dompet.
 ‹ Nạp, rút và VIP|‹ Setor, tarik, dan VIP
-Khi rút, # chip đổi # USD giả lập.|Saat menarik, # chip setara # USD simulasi.
 (đã ẩn)|(disembunyikan)
 Số tiền quá nhỏ, chưa đổi được chip nào.|Jumlah terlalu kecil, belum cukup untuk satu chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|Teks berisi deretan angka panjang mirip nomor rekening atau telepon. Hapus dan tulis nama akun saja.
@@ -2829,4 +2819,16 @@ Cam kết ván tới|Komitmen ronde berikutnya
 Không chép được|Gagal menyalin
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Dua akun di perangkat ini dikunci karena penyalahgunaan promo, jadi promo tidak bisa diambil.
 Bản này đang tắt xác minh số điện thoại.|Verifikasi nomor telepon dinonaktifkan di versi ini.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);

@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|Helpcentrum.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|We vragen nooit om je wachtwoord, OTP-code of kaartnummer.
 Đừng gửi những thứ đó.|Stuur die niet.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATIE, ER WORDT GEEN GELD AFGESCHREVEN.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prijzen zijn gesimuleerde USD; er worden geen kaart- of betaalgegevens gevraagd.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips zijn alleen om in OmegaVI te spelen. Ze zijn niet inwisselbaar voor geld, cadeaus of goederen en niet over te dragen of door te verkopen.
 Chỉ dành cho người từ # tuổi.|Alleen voor personen van # jaar en ouder.
 Câu hỏi thường gặp|Veelgestelde vragen
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|Grootste pakket
 USD giả lập|Gesimuleerde USD
 Mua (mô phỏng)|Kopen (simulatie)
 Hạn mức mua|Aankooplimieten
-Hôm nay đã dùng # / # USD giả lập|Vandaag gebruikt: # / # gesimuleerde USD
-Tháng này đã dùng # / # USD giả lập|Deze maand gebruikt: # / # gesimuleerde USD
-Hạn mức ngày (USD giả lập)|Daglimiet (gesimuleerde USD)
-Hạn mức tháng (USD giả lập)|Maandlimiet (gesimuleerde USD)
 Hạ mức có tác dụng ngay.|Verlagen gaat direct in.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Verhogen vraagt # uur wachten, sla daarna opnieuw op.
 Xác nhận nâng mức từ|Verhoging bevestigen vanaf
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|Gebruik precies deze omsch
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Zonder accenten is je naam gelijk aan een andere. Kopieer hem exact, met accenten. Omschrijvingen zonder accenten worden handmatig gecontroleerd.
 Chưa có tài khoản nhận nào đang bật.|Er is geen ontvangstrekening actief.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|Per keer van # tot # gesimuleerde USD
 Mở app ngân hàng giả lập|Gesimuleerde bank-app openen
 Mã thẻ cào giả lập|Code van gesimuleerde kraskaart
 Mã do quản trị bản DEV tạo, dùng một lần.|Codes worden door de DEV-beheerder gemaakt en werken één keer.
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Deze opname 
 Tổng nạp giả lập|Totaal gesimuleerd gestort
 Bạn đã có nhân viên phụ trách riêng.|Je hebt een eigen accountmanager.
 Vào bàn riêng Rồng Hổ|Naar de privétafel Draak Tijger
-Từ # USD giả lập|Vanaf # gesimuleerde USD
 Huy hiệu|Badge
 Hỗ trợ ưu tiên|Voorrang bij support
 Bàn riêng|Privétafel
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|Boven de daglimiet van de 
 Vượt hạn mức trong tháng của người chơi.|Boven de maandlimiet van de speler.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Deze pagina maakt alleen testtransacties in de DEV-build en is met geen enkele bank verbonden.
 Tài khoản nhận|Ontvangstrekening
-Số tiền (USD giả lập)|Bedrag (gesimuleerde USD)
 Chuyển|Overmaken
 Sao kê giả lập|Gesimuleerd afschrift
 Đã chuyển|Overgemaakt
 Nhận từ lệnh rút|Ontvangen uit een opname
 Đã chuyển (giả lập).|Overgemaakt (gesimuleerd).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|De gesimuleerde pagina's nemen geen betaalgegevens of onbekende gegevens aan.
-Số tiền từ # đến # USD giả lập.|Bedrag van # tot # gesimuleerde USD.
 Nội dung tối đa # ký tự.|De omschrijving mag maximaal # tekens hebben.
 Khóa này đã dùng cho lệnh khác, không áp dụng.|Deze sleutel is al voor een andere aanvraag gebruikt; er is niets toegepast.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Alleen gesimuleerde kaartcodes die met GIA- beginnen worden geaccepteerd.
@@ -2042,7 +2033,6 @@ Mang chip vào|Chips meenemen
 Đã mang chip vào bàn.|De chips liggen aan tafel.
 Đã mang chip về ví.|De chips zijn terug in je portemonnee.
 ‹ Nạp, rút và VIP|‹ Storten, opnemen en VIP
-Khi rút, # chip đổi # USD giả lập.|Bij opname zijn # chips gelijk aan # gesimuleerde USD.
 (đã ẩn)|(verborgen)
 Số tiền quá nhỏ, chưa đổi được chip nào.|Het bedrag is te klein voor zelfs één chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|De tekst bevat een lang nummer dat op een rekening- of telefoonnummer lijkt. Verwijder het en vermeld alleen de accountnaam.
@@ -2829,4 +2819,16 @@ Cam kết ván tới|Vastlegging van de volgende ronde
 Không chép được|Kopiëren mislukt
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Op dit apparaat zijn twee accounts vergrendeld wegens misbruik van acties, dus er kunnen geen acties worden geclaimd.
 Bản này đang tắt xác minh số điện thoại.|Telefoonverificatie staat uit in deze versie.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);

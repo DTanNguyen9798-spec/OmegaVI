@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|Sentro di yudansa.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|Nos nunka ta puntra bo password, kódigo OTP òf number di karchi.
 Đừng gửi những thứ đó.|No manda esakinan.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULASHON, NO TA KOBRA PLAKA.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Preisnan ta USD simulá; no ta puntra number di karchi ni dato di pago.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chipnan ta solamente pa hunga den OmegaVI. No por kambia nan pa plaka, regalo òf merkansia, ni pasa òf bende nan.
 Chỉ dành cho người từ # tuổi.|Solamente pa hende di # aña bai ariba.
 Câu hỏi thường gặp|Preguntanan frekuente
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|Paki di mas grandi
 USD giả lập|USD simulá
 Mua (mô phỏng)|Kumpra (simulashon)
 Hạn mức mua|Límite di kompra
-Hôm nay đã dùng # / # USD giả lập|Usá awe: # / # USD simulá
-Tháng này đã dùng # / # USD giả lập|Usá e luna aki: # / # USD simulá
-Hạn mức ngày (USD giả lập)|Límite pa dia (USD simulá)
-Hạn mức tháng (USD giả lập)|Límite pa luna (USD simulá)
 Hạ mức có tác dụng ngay.|Baha límite ta konta mesora.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Pa subi mester warda # ora, despues warda atrobe.
 Xác nhận nâng mức từ|Konfirmá e subida for di
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|Skirbi e deskripshon aki e
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Sin aksènt bo nòmber ta meskos ku un otro. Kopia eksakto, ku aksènt. Deskripshon sin aksènt ta wòrdu kontrolá na man.
 Chưa có tài khoản nhận nào đang bật.|No tin niun kuenta di risibimentu aktivo.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|Kada biaha di # te # USD simulá
 Mở app ngân hàng giả lập|Habri e app di banko simulá
 Mã thẻ cào giả lập|Kódigo di karchi di krap simulá
 Mã do quản trị bản DEV tạo, dùng một lần.|Atministradó DEV ta krea e kódigonan; nan ta sirbi un biaha.
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|E retiro aki
 Tổng nạp giả lập|Total di depósito simulá
 Bạn đã có nhân viên phụ trách riêng.|Bo tin un enkargado personal.
 Vào bàn riêng Rồng Hổ|Drenta e mesa privá di Draak Tiger
-Từ # USD giả lập|For di # USD simulá
 Huy hiệu|Insignia
 Hỗ trợ ưu tiên|Yudansa ku prioridat
 Bàn riêng|Mesa privá
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|Ta pasa límite di dia di 
 Vượt hạn mức trong tháng của người chơi.|Ta pasa límite di luna di e hungadó.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|E página aki ta krea solamente transakshon di tèst den DEV i no ta konektá ku niun banko.
 Tài khoản nhận|Kuenta di risibimentu
-Số tiền (USD giả lập)|Montante (USD simulá)
 Chuyển|Manda
 Sao kê giả lập|Estado di kuenta simulá
 Đã chuyển|Mandá
 Nhận từ lệnh rút|Risibí for di un retiro
 Đã chuyển (giả lập).|Mandá (simulá).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Páginanan simulá no ta asèptá dato di pago ni dato straño.
-Số tiền từ # đến # USD giả lập.|E montante mester ta di # te # USD simulá.
 Nội dung tối đa # ký tự.|E deskripshon por tin máksimo # karakter.
 Khóa này đã dùng cho lệnh khác, không áp dụng.|E yabi aki a ser usá kaba pa un otro petishon; no a apliká nada.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Ta asèptá solamente kódigo di karchi simulá ku ta kuminsá ku GIA-.
@@ -2042,7 +2033,6 @@ Mang chip vào|Hiba chip
 Đã mang chip vào bàn.|Chip ta na mesa.
 Đã mang chip về ví.|Chip a bai bèk den bo wallet.
 ‹ Nạp, rút và VIP|‹ Depósito, retiro i VIP
-Khi rút, # chip đổi # USD giả lập.|Ora di retirá, # chip ta igual na # USD simulá.
 (đã ẩn)|(skondí)
 Số tiền quá nhỏ, chưa đổi được chip nào.|E montante ta muchu chikitu pa haña asta un chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|E deskripshon tin un number largu ku ta parse number di kuenta òf telefòn. Kit'é i skirbi nòmber di kuenta so.
@@ -2829,4 +2819,16 @@ Cam kết ván tới|Kompromiso di e próksimo ronda
 Không chép được|No por a kopia
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Riba e aparato aki dos kuenta ta será pa abusu di promoshon, p'esei no por tuma promoshon.
 Bản này đang tắt xác minh số điện thoại.|Verifikashon di telefòn ta pagá den e vershon aki.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);

@@ -75,7 +75,7 @@ async function moMay(h) {
   await sep('km/daily', { id: a.id, chon: true });
   for (const reward of ['chip', 'point', 'spin']) await sep('km/bo', { bo: { ten: 'Bộ ' + reward, reward, amount: reward === 'spin' ? 2 : 70, luot: 3, moiDaiLy: 60, tong: 80, moiNguoi: 8, chiNhanh: false, bat: true, caps: [], dl: [a.ten] } });
   await sep('qt/mon', { mon: { ten: 'Túi chip', loai: 'chip', gia: 10, giatri: 500, bat: true, tran: 20000 } }); await sep('qt/mon', { mon: { ten: 'Khung sen', loai: 'khung', gia: 5, giatri: 'sen', bat: true } });
-  await sep('nr/cau', { ...J(NR.CAU), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } });
+  await sep('nr/cau', { ...J(NR.CAU), vip: { dong: 100000, bac: 200000, vang: 300000, kimcuong: 400000 } });
   // No hu day de nhanh tra hu chay that: ghi thang vao cau hinh, khoi mo luong phu cua trang quan tri
   const k = m.cfg(); k.tile = {}; for (const t of ['taixiu', 'baucua', 'longho', 'luoi', 'caothap', 'khobau', 'dieu', 'caoboi']) Object.assign(k.tile, { [t]: 85, ['hu:' + t]: { n: 10, x: 1, bat: true } });
   m.q('UPDATE config SET json = ?').run(JSON.stringify(k));
@@ -150,15 +150,15 @@ const TAO = {
   'ch.mua': [6, (m, r, p) => ng(p, 'ch/mua', { goi: chon(r, ['nho', 'nho', 'vua', 'lon', 'lonnhat']), kichban: chon(r, ['ok', 'ok', 'cho', 'cho', 'huy', 'loi']), lan2: !!r(5), key: khoa() })(m)],
   'ch.cho': [5, (m, r) => quan(m, r, 'ch/cho', { don: cheo(r, uuTien(m, r, "SELECT id FROM ch_don d WHERE dau = 'cho'", 'NOT EXISTS (SELECT 1 FROM ch_xl x WHERE x.don = d.id)')?.id ?? 1), duyet: !!r(4) })],
   'ch.hoan': [4, (m, r) => quan(m, r, 'ch/hoan', { don: cheo(r, uuTien(m, r, 'SELECT id FROM ch_don d WHERE 1', "dau = 'ok' AND NOT EXISTS (SELECT 1 FROM ch_hoan x WHERE x.don = d.id)")?.id ?? 1), ly: chon(r, ['nham', 'trung', 'khac']) })],
-  'nr.chuyen': [7, (m, r, p) => ({ ai: p, d: 'nr/chuyen', b: { uid: p.id, key: khoa(), tk: 1, tien: chon(r, [100, 100, 137, 333, 50, 2000]), nd: r(5) ? chon(r, m.nguoi).ten : chon(r, ['ai do', '', 'THU 001']) }, so: [['tien']] })],
-  'nr.taothe': [2, (m, r) => quan(m, r, 'nr/the', { tien: chon(r, [100, 101, 500]), n: 1 + r(3), tiGia: m.q('SELECT json FROM nr_cau').all().map(x => JSON.parse(x.json).tiGia)[0] }, { sep: 1, so: [['tien'], ['n']] })],
+  'nr.chuyen': [7, (m, r, p) => ({ ai: p, d: 'nr/chuyen', b: { uid: p.id, key: khoa(), tk: 1, tien: chon(r, [2000000, 2000000, 1370000, 3330000, 500000, 5000]), nd: r(5) ? chon(r, m.nguoi).ten : chon(r, ['ai do', '', 'THU 001']) }, so: [['tien']] })],
+  'nr.taothe': [2, (m, r) => quan(m, r, 'nr/the', { tien: chon(r, [1000000, 1010000, 5000000]), n: 1 + r(3), dongNap: m.q('SELECT json FROM nr_cau').all().map(x => JSON.parse(x.json).dongNap ?? 1000)[0] }, { sep: 1, so: [['tien'], ['n']] })],
   'nr.the': [5, (m, r, p) => ({ ai: p, d: 'nr/the', b: { uid: p.id, ma: lay(m, r, 'SELECT ma FROM nr_the')?.ma ?? 'GIA-AAAA-BBBB-CCCC' } })],
-  'nr.rut': [6, (m, r, p) => ng(p, 'nr/rut', { key: khoa(), chip: chon(r, [10000, 10001, 25000, m.w(p.id).chip, m.w(p.id).chip + 1]), nh: r(3) }, { so: [['chip']] })(m)],
-  'nr.huy': [4, (m, r, p) => ({ ai: p, d: 'nr/rut/huy', b: { uid: p.id, id: uuTien(m, r, `SELECT id FROM nr_rut d WHERE pid ${r(5) ? '=' : '<>'} ${p.id}`, CHO_RUT)?.id ?? 999 } })],
+  'nr.rut': [6, (m, r, p) => ng(p, 'nr/rut', { key: khoa(), chip: chon(r, [100, 100, 101, 2500, m.w(p.id).chip]), nh: r(3) }, { so: [['chip']] })(m)],
+  'nr.huy': [4, (m, r, p) => ({ ai: p, d: 'nr/rut/huy', b: { uid: p.id, id: uuTien(m, r, `SELECT id FROM nr_rut d WHERE pid ${r(4) ? '<>' : '='} ${p.id}`, CHO_RUT)?.id ?? 999 } })],
   'nr.cong': [5, (m, r) => { const g = uuTien(m, r, 'SELECT id, COALESCE((SELECT pid FROM nr_gan y WHERE y.gd = g.id ORDER BY y.id DESC LIMIT 1), pid) pid FROM nr_gd g WHERE 1', CHO_NAP); return quan(m, r, 'nr/cong', { gd: g?.id ?? 1, pid: cheo(r, g?.pid ?? 1) }, { sep: 1 }); }],
   'nr.gan': [3, (m, r) => quan(m, r, 'nr/gan', { gd: uuTien(m, r, 'SELECT id FROM nr_gd g WHERE 1', CHO_NAP)?.id ?? 1, ten: chon(r, m.nguoi).ten }, { sep: 1 })], 'nr.tuchoi': [2, (m, r) => quan(m, r, 'nr/tuchoi', { gd: lay(m, r, 'SELECT id FROM nr_gd')?.id ?? 1 }, { sep: 1 })],
   'nr.xuly': [6, (m, r) => quan(m, r, 'nr/rut', { id: uuTien(m, r, 'SELECT id FROM nr_rut d WHERE 1', CHO_RUT)?.id ?? 1, duyet: !!r(2) }, { sep: 1 })],
-  'nr.cau': [1, (m, r) => quan(m, r, 'nr/cau', { ...J(NR.CAU), tuDong: !!r(3), tiGia: chon(r, [10000, 9999, 7333, 12000]), tiGiaRut: chon(r, [12500, 13001]), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }, { sep: 1, so: [['tiGia'], ['tiGiaRut']] })],
+  'nr.cau': [1, (m, r) => quan(m, r, 'nr/cau', { ...J(NR.CAU), tuDong: !!r(3), dongNap: chon(r, [1000, 999, 1234, 1500]), dongRut: chon(r, [1000, 1001, 800.5]), vip: { dong: 100000, bac: 200000, vang: 300000, kimcuong: 400000 } }, { sep: 1, so: [['dongNap'], ['dongRut']] })],
   // ----- quan tri, cong cu Dev -----
   'qt.chinh': [7, (m, r, p) => { const viec = chon(r, ['cong', 'tru', 'dat']); return quan(m, r, 'qt/chinh', { id: p.id, viec, dv: chon(r, ['chip', 'chip', 'diem']), so: chon(r, [1, 7, 100, 5000, 150000, 250000]), key: khoa() }, { so: [['so']] }); }],
   'qt.chuyen': [5, (m, r, p) => quan(m, r, 'qt/chuyen', { tu: p.id, den: chon(r, m.nguoi).id, dv: chon(r, ['chip', 'chip', 'diem']), so: chon(r, [1, 500, 30000, 210000, 1e9]), key: khoa() }, { so: [['so']] })],

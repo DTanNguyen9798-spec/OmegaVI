@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|サポートセンター。
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|パスワード、OTPコード、カード番号をお尋ねすることは一切ありません。
 Đừng gửi những thứ đó.|それらは送らないでください。
 MÔ PHỎNG, KHÔNG THU TIỀN.|シミュレーションです。料金は発生しません。
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|価格は模擬の米ドルです。カード番号や支払い情報は聞きません。
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|チップはOmegaVI内の遊戯専用です。現金、景品、商品との交換、譲渡、転売はできません。
 Chỉ dành cho người từ # tuổi.|#歳以上の方のみ。
 Câu hỏi thường gặp|よくある質問
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|最大パック
 USD giả lập|模擬米ドル
 Mua (mô phỏng)|購入（模擬）
 Hạn mức mua|購入上限
-Hôm nay đã dùng # / # USD giả lập|本日の利用: # / # 模擬米ドル
-Tháng này đã dùng # / # USD giả lập|今月の利用: # / # 模擬米ドル
-Hạn mức ngày (USD giả lập)|1日の上限（模擬米ドル）
-Hạn mức tháng (USD giả lập)|月の上限（模擬米ドル）
 Hạ mức có tác dụng ngay.|上限の引き下げはすぐに反映されます。
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|引き上げは#時間待ってから、もう一度保存して確定します。
 Xác nhận nâng mức từ|引き上げを確定できる時刻
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|このメモを正確に�
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|声調記号を除くと、お名前が他の人と重複します。記号を含めて正確にコピーしてください。記号なしのメモは手動で確認します。
 Chưa có tài khoản nhận nào đang bật.|有効な受取口座がありません。
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|1回につき模擬 # ～ # USD
 Mở app ngân hàng giả lập|模擬銀行アプリを開く
 Mã thẻ cào giả lập|模擬スクラッチカードのコード
 Mã do quản trị bản DEV tạo, dùng một lần.|コードはDEV版の管理者が作成し、1回のみ使えます。
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|この出金
 Tổng nạp giả lập|模擬入金の合計
 Bạn đã có nhân viên phụ trách riêng.|専任の担当者がつきました。
 Vào bàn riêng Rồng Hổ|ドラゴンタイガー専用テーブルに入る
-Từ # USD giả lập|模擬 # USD から
 Huy hiệu|バッジ
 Hỗ trợ ưu tiên|優先サポート
 Bàn riêng|専用テーブル
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|プレイヤーの1日の�
 Vượt hạn mức trong tháng của người chơi.|プレイヤーの月間上限を超えています。
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|このページはDEV版でテスト取引を作るだけで、どの銀行にも接続していません。
 Tài khoản nhận|受取口座
-Số tiền (USD giả lập)|金額（模擬USD）
 Chuyển|送金
 Sao kê giả lập|模擬取引明細
 Đã chuyển|送金済み
 Nhận từ lệnh rút|出金申請からの受取
 Đã chuyển (giả lập).|送金しました（模擬）。
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|模擬ページは支払い情報や不正なデータを受け付けません。
-Số tiền từ # đến # USD giả lập.|金額は模擬 # ～ # USD です。
 Nội dung tối đa # ký tự.|メモは最大 # 文字です。
 Khóa này đã dùng cho lệnh khác, không áp dụng.|このキーは別の申請で使用済みのため、適用されません。
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|GIA- で始まる模擬カードコードのみ受け付けます。
@@ -2042,7 +2033,6 @@ Mang chip vào|チップを持ち込む
 Đã mang chip vào bàn.|チップをテーブルに持ち込みました。
 Đã mang chip về ví.|チップをウォレットに戻しました。
 ‹ Nạp, rút và VIP|‹ 入金・出金とVIP
-Khi rút, # chip đổi # USD giả lập.|出金時、# チップは模擬 # USD になります。
 (đã ẩn)|（非表示）
 Số tiền quá nhỏ, chưa đổi được chip nào.|金額が少なすぎて、1チップにもなりません。
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|メモに口座番号や電話番号のような長い数字があります。削除して、アカウント名だけを書いてください。
@@ -2829,4 +2819,16 @@ Cam kết ván tới|次の回のコミットメント
 Không chép được|コピーできませんでした
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|この端末では2つのアカウントがプロモーションの不正利用でロックされているため、プロモーションを受け取れません。
 Bản này đang tắt xác minh số điện thoại.|このバージョンでは電話番号認証が無効です。
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);

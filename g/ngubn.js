@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|সহায়তা কেন্দ্র।
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|আমরা কখনও পাসওয়ার্ড, OTP কোড বা কার্ড নম্বর চাই না।
 Đừng gửi những thứ đó.|এগুলো পাঠাবেন না।
 MÔ PHỎNG, KHÔNG THU TIỀN.|সিমুলেশন, কোনও টাকা নেওয়া হয় না।
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|দাম নকল USD-তে; কার্ড নম্বর বা পেমেন্ট তথ্য চাওয়া হয় না।
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|চিপ শুধু OmegaVI-তে খেলার জন্য। টাকা, উপহার বা পণ্যে বদলানো যায় না, হস্তান্তর বা বিক্রি করা যায় না।
 Chỉ dành cho người từ # tuổi.|শুধু # বছর বা তার বেশি বয়সীদের জন্য।
 Câu hỏi thường gặp|সাধারণ প্রশ্ন
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|সবচেয়ে বড় প্যাক
 USD giả lập|নকল USD
 Mua (mô phỏng)|কিনুন (সিমুলেশন)
 Hạn mức mua|কেনার সীমা
-Hôm nay đã dùng # / # USD giả lập|আজ ব্যবহৃত: # / # নকল USD
-Tháng này đã dùng # / # USD giả lập|এই মাসে ব্যবহৃত: # / # নকল USD
-Hạn mức ngày (USD giả lập)|দৈনিক সীমা (নকল USD)
-Hạn mức tháng (USD giả lập)|মাসিক সীমা (নকল USD)
 Hạ mức có tác dụng ngay.|সীমা কমালে সঙ্গে সঙ্গে কার্যকর হয়।
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|বাড়াতে # ঘণ্টা অপেক্ষা করে নিশ্চিত করতে আবার সংরক্ষণ করুন।
 Xác nhận nâng mức từ|বাড়ানো নিশ্চিত করা যাবে
@@ -1940,7 +1935,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|ঠিক এই নোট
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|স্বরচিহ্ন বাদ দিলে আপনার নাম অন্য একটি নামের মতো হয়। চিহ্নসহ হুবহু কপি করুন। চিহ্নহীন নোট হাতে যাচাই করা হবে।
 Chưa có tài khoản nhận nào đang bật.|কোনো গ্রহণকারী অ্যাকাউন্ট চালু নেই।
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|প্রতিবার # থেকে # সিমুলেটেড USD
 Mở app ngân hàng giả lập|সিমুলেটেড ব্যাংক অ্যাপ খুলুন
 Mã thẻ cào giả lập|সিমুলেটেড স্ক্র্যাচ কার্ড কোড
 Mã do quản trị bản DEV tạo, dùng một lần.|কোড DEV অ্যাডমিন তৈরি করেন, একবারই চলে।
@@ -1969,7 +1963,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|এই উ�
 Tổng nạp giả lập|মোট সিমুলেটেড জমা
 Bạn đã có nhân viên phụ trách riêng.|আপনার নিজস্ব অ্যাকাউন্ট ম্যানেজার আছেন।
 Vào bàn riêng Rồng Hổ|ব্যক্তিগত ড্রাগন টাইগার টেবিলে যান
-Từ # USD giả lập|# সিমুলেটেড USD থেকে
 Huy hiệu|ব্যাজ
 Hỗ trợ ưu tiên|অগ্রাধিকার সহায়তা
 Bàn riêng|ব্যক্তিগত টেবিল
@@ -2012,14 +2005,12 @@ Vượt hạn mức trong ngày của người chơi.|খেলোয়াড�
 Vượt hạn mức trong tháng của người chơi.|খেলোয়াড়ের মাসিক সীমা পেরিয়েছে।
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|এই পাতা শুধু DEV সংস্করণে পরীক্ষামূলক লেনদেন তৈরি করে, কোনো ব্যাংকের সাথে যুক্ত নয়।
 Tài khoản nhận|গ্রহণকারী অ্যাকাউন্ট
-Số tiền (USD giả lập)|পরিমাণ (সিমুলেটেড USD)
 Chuyển|পাঠান
 Sao kê giả lập|সিমুলেটেড স্টেটমেন্ট
 Đã chuyển|পাঠানো হয়েছে
 Nhận từ lệnh rút|উত্তোলন থেকে প্রাপ্ত
 Đã chuyển (giả lập).|পাঠানো হয়েছে (সিমুলেশন)।
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|সিমুলেটেড পাতা পেমেন্ট তথ্য বা অচেনা তথ্য নেয় না।
-Số tiền từ # đến # USD giả lập.|পরিমাণ # থেকে # সিমুলেটেড USD হতে হবে।
 Nội dung tối đa # ký tự.|নোটে সর্বোচ্চ # অক্ষর।
 Khóa này đã dùng cho lệnh khác, không áp dụng.|এই কী অন্য অনুরোধে ব্যবহৃত; কিছু প্রয়োগ হয়নি।
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|শুধু GIA- দিয়ে শুরু সিমুলেটেড কার্ড কোড গ্রহণযোগ্য।
@@ -2042,7 +2033,6 @@ Mang chip vào|চিপ আনুন
 Đã mang chip vào bàn.|চিপ টেবিলে এসেছে।
 Đã mang chip về ví.|চিপ ওয়ালেটে ফিরেছে।
 ‹ Nạp, rút và VIP|‹ জমা, উত্তোলন ও VIP
-Khi rút, # chip đổi # USD giả lập.|উত্তোলনে # চিপ = # সিমুলেটেড USD।
 (đã ẩn)|(লুকানো)
 Số tiền quá nhỏ, chưa đổi được chip nào.|পরিমাণ খুব কম, একটি চিপও হয় না।
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|নোটে অ্যাকাউন্ট বা ফোন নম্বরের মতো লম্বা সংখ্যা আছে। তা মুছে শুধু অ্যাকাউন্টের নাম লিখুন।
@@ -2829,4 +2819,16 @@ Cam kết ván tới|পরের রাউন্ডের প্রতিশ্
 Không chép được|কপি করা যায়নি
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|অফারের অপব্যবহারের জন্য এই ডিভাইসের দুটি অ্যাকাউন্ট লক করা হয়েছে, তাই এখানে অফার নেওয়া যাবে না।
 Bản này đang tắt xác minh số điện thoại.|এই সংস্করণে ফোন নম্বর যাচাই বন্ধ আছে।
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 `);
