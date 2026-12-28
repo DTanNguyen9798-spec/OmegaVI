@@ -213,16 +213,19 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
 
 ## Nạp, rút giả lập và VIP (chỉ DEV)
-Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Chạy `node dev.js`, đăng nhập một tài khoản thử, rồi:
-1. Mở http://localhost:8130/naprut.html, xác nhận 18+, chép số tài khoản giả và nội dung (là tên tài khoản).
-2. Mở http://localhost:8130/nganhang.html (cài được như app từ menu trình duyệt), gõ số tiền, dán nội dung, bấm **Chuyển**. Khớp đúng một tài khoản thì chip vào ngay; sai tên, vượt mức hay vượt trần thì vào hàng xem tay.
-3. Quản trị: http://localhost:8130/qt-naprut.html. Vai **Hỗ trợ** và **Quản lý** gán người, cộng tay, từ chối, duyệt rút. **Quản lý** sửa tài khoản nhận giả, giao nhân viên phụ trách VIP. Chỉ **Chủ** đổi mức chip, bật tắt tự cộng, đổi ngưỡng VIP, tạo thẻ cào giả. **Kế toán** chỉ xem.
+Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Đơn vị là **đồng giả lập**: mặc định **1.000 đ = 1 chip** cho cả nạp lẫn rút, quản trị đổi được ở mục tỉ giá. Chạy `node dev.js`, đăng nhập một tài khoản thử, rồi:
+1. Mở http://localhost:8130/naprut.html, xác nhận 18+, chọn mức nạp (50.000 đ đến 5.000.000 đ), chọn ngân hàng giả rồi bấm **Nạp**. Máy chủ tạo một **lệnh nạp** có mã `NAP` và sáu chữ cái, gán một tài khoản giả `GIA-…` của ngân hàng đó. Trang chờ hiện ngân hàng, số tài khoản, số tiền, nội dung (là mã lệnh), nút sao chép và trạng thái, tự cập nhật. Bấm **Trở về** không mất lệnh, và có thể **Hủy lệnh** khi chưa chuyển: lệnh vẫn nằm trong lịch sử và mở lại được. Lệnh hết hạn sau 24 giờ, mỗi người tối đa 5 lệnh chưa xong.
+2. Mở http://localhost:8130/nganhang.html (hoặc bấm **Mở app ngân hàng giả lập** từ trang chờ), chọn đúng tài khoản, nhập đúng số tiền, dán đúng mã lệnh rồi bấm **Chuyển**. Đúng cả ba (mã, số tiền, tài khoản) và trong mức thì chip vào ngay, trang chờ tự chuyển về và báo đã cộng. Sai một trong ba, lệnh đã hủy hay hết hạn, hoặc chỉ ghi tên tài khoản thì giao dịch vào hàng **Cần xem tay**; quản trị xử lý.
+3. Quy ước đầy đủ (mã, số tiền, tài khoản, mỗi lệnh chỉ cộng một lần): `docs/nap-quy-uoc.md`. Không có API nhận tiền nào bên ngoài.
+4. Quản trị: http://localhost:8130/qt-naprut.html. Vai **Hỗ trợ** và **Quản lý** gán người, cộng tay, từ chối, duyệt rút. Ô tra cứu theo tên hoặc số người chơi cho thấy lệnh nạp (kể cả đang chờ), giao dịch và lệnh rút của người đó. **Quản lý** sửa tài khoản nhận giả, giao nhân viên phụ trách VIP. Chỉ **Chủ** đổi tỉ giá, mức và tạo thẻ cào.
 
-Tỉ giá rút (mặc định 12.500 chip cho 1 USD) tách khỏi tỉ giá nạp (10.000). Máy chủ từ chối tỉ giá hay giá gói nào làm mua rồi rút có lời, kể cả gói đang tắt. Hỗ trợ và Quản lý cũng đọc, trả lời được phiếu ở http://localhost:8130/qt-hotro.html. Còn lệnh rút chờ thì chưa xóa được tài khoản.
+Tỉ giá nạp và tỉ giá rút tách nhau. Máy chủ từ chối tỉ giá hay giá gói nào làm mua rồi rút có lời, kể cả gói đang tắt. Hỗ trợ và Quản lý cũng không đặt được mức rút lớn hơn mức nạp.
 
-Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được, trừ phần chip còn điều kiện cược. Test: `node --test test/naprut.test.js`.
+Nạp giả lập tính chung vào trần mua của cửa hàng (20 triệu đ một ngày, 100 triệu đ một tháng, giả lập) và tuân theo tự khóa mua. Tự khóa đặt cược ở trang Của tôi chặn cả nạp, kể cả khi nhân viên cộng tay; rút và hủy rút vẫn được.
 
-Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
+Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận. Từ 25.000 chip (25 triệu đ) thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị; không tự duyệt việc của mình.
+
+Dữ liệu DEV cũ lưu bằng xu (1/100 USD giả lập) được đánh dấu "đơn vị cũ" và không bao giờ đọc thành đồng. Cấu hình cũ bằng xu bị bỏ qua, máy chủ dùng mặc định.
 
 ## Đưa lên máy chủ thật
 Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và khóa ví trên LIVE (mã đã có sau cờ `MAY_CHU_GIU_CHIP`, đang tắt; chưa bật thì ai cũng tự sửa được chip; xem mục "Máy chủ giữ chip ở bản thật").
