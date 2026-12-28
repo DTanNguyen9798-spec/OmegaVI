@@ -143,6 +143,8 @@ test('E: cấu hình gói cũ thiếu mã nào thì gói đó tắt; chưa từn
   assert.equal((await ds()).length, 5);
   m.app.q('INSERT INTO ch_cau VALUES(1, ?)').run(JSON.stringify([{ id: 'nho', ten: 'Nhỏ', gia: 99, chip: 1, bat: true }, { id: 'vua', ten: 'Vừa', gia: 99, chip: 1, bat: false }]));
   assert.deepEqual(await ds(), ['nho']);
+  m.app.q('UPDATE ch_cau SET json = ?').run(JSON.stringify([{ id: 'tet', ten: 'Tết', bat: false }])); assert.deepEqual(await ds(), []);
+  m.app.q('UPDATE ch_cau SET json = ?').run(JSON.stringify([{ id: 'tet', ten: 'Tết', bat: true }])); assert.equal((await ds()).length, 5);
 });
 
 test('F: trần rút tuần, tháng đúng mặc định cũ thì hạ một lần; số chủ tự đặt giữ, kể cả đặt lại đúng số cũ sau đó', async t => {
@@ -247,4 +249,6 @@ test('rút đơn vị cũ quy 1/25 vào trần tuần, tháng: rút lớn trư�
   const can = cot.filter(c => !c.pk && (c.name in gia || (c.nn && c.d === null)));
   m.app.q(`INSERT INTO nr_rut(${can.map(c => c.name)}) VALUES(${can.map(() => '?')})`).run(...can.map(c => gia[c.name] ?? (c.type === 'TEXT' ? 'x' : 1)));
   assert.equal((await dk()).daThang, 16000);
+  m.app.q('UPDATE nr_dk_cau SET json = ?').run(JSON.stringify({ ...DK.CAU, rutThang: 500000 }));
+  assert.equal((await dk()).daThang, 400000, 'trần Chủ tự đặt thì đếm đủ');
 });

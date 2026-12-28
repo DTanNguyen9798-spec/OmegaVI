@@ -8,7 +8,7 @@
 const { uocLuong } = require('../minhbach.js'), { GAMES } = require('../server.js');
 const Z = 5, Z_VE = 3; // bao khi lech qua 5 sai so chuan (kiem hon 40 tro, 8 lan moi ngay); da bao thi doi ve trong 3 moi het dot, khoi bao di bao lai quanh nguong
 const LECH = .01, LECH_VE = .005; // lech duoi 1 diem phan tram thi khong bao du mau lon toi dau
-// Tu ngung: 6 sai so chuan (phan phoi chuan: 1 tren 1 ti moi lan xet; 64 phep xet x 2.920 lan do moi nam thi duoi 0,0002 lan ngung oan moi nam), lech tu 2 diem, tu 5.000 van quy doi. Mo phong: docs/thieu-gi-de-van-hanh.md
+// Tu ngung: 6 sai so chuan (phan phoi chuan: 1 tren 1 ti moi lan xet; ke ca moi (tro, muc rieng) mot phep, toi da khoang 1.200 phep x 2.920 lan do moi nam thi khoang 0,003 lan ngung oan moi nam), lech tu 2 diem, tu 5.000 van quy doi. Mo phong: docs/thieu-gi-de-van-hanh.md
 const NGUNG = { z: 6, lech: .02, van: 5000 };
 const VAN_IT = 2000; // so van quy doi theo muc cuoc (vai van cuoc lon khong tinh la nhieu van)
 const NHIP = 3 * 36e5, DAU = 2 * 60000;

@@ -48,6 +48,16 @@ Chờ bạn:
 1. Giảm tỉ lệ trả không áp cho Xì Dách, Xóc Đĩa, Tiến Lên, Sâm Lốc, Đếm Lá, Phỏm, Liêng, Mậu Binh, Đua Thú, bắn cá, Thả Bi, Thuyền, Baccarat, Rồng Hổ, Sicbo, Keno, Casino Live: người bào khuyến mãi chuyển sang đó được. Có áp thêm không, lấy mức nào làm gốc?
 2. Tỉ lệ riêng từng người (`nr_tile_tk`) thuộc nhóm `ban-chip-curacao.md` ghi phải bỏ trước khi bán chip. Giữ hay bỏ?
 3. 25 thẻ lớn đã duyệt đủ chạm ngưỡng 125.000 chip, làm mọi lệnh nạp chờ xem tay 24 giờ. Đúng ý không?
+4. Có DB nào đã mở bằng bản sáng 28/12 (trước 06:32 UTC) không? Loại đó đã quy đổi đúng, bản sửa `han-xutran` sẽ siết hạn mức tự đặt thêm 10 lần.
+
+Để ý, chưa sửa: cảnh báo trả lệch của một mức riêng không còn ai chơi thì còn đỏ tới 28 ngày; khuyến mãi bắt đầu giữa lúc chơi vẫn bị từ chối một lần; LIVE chạy thẳng từ mã nguồn còn gửi vài đoạn chữ riêng DEV (gói `dong-goi.js` không có).
+
+Năm bước của luật:
+1. Test, nhánh dở: đầu ca 1769/1769, cuối ca đạt toàn bộ. Không có nhánh bàn giao mới.
+2. Nạp việc: `main` không đổi, không có yêu cầu mới trong kho; việc còn lại nằm ở "Chờ bạn".
+3. Giao diện: trang nạp, rút, ngân hàng giả, quản trị nạp ở 360x740, 844x390, 1366x768 (Việt, Anh); Roulette Live ở nhiều cỡ dọc; Liêng thiếu chip.
+4. Review bởi agent khác người viết, ba vòng: mọi phần đụng chip, quyền chưa ai xem (nạp, tỉ lệ trả, quản sát, ngôn ngữ) rồi chính các bản sửa. Bản vá nhỏ cuối cùng (trần rút tự đặt, cửa hàng đã tắt hết) chỉ có test, chưa review.
+5. Thêm test cho từng lỗi.
 
 ## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
 Đã sửa, mỗi mục có test trong `test/nap-sua.test.js`: DB nâng cấp không còn cho người mới hạn mức 2.000 đ (dòng đã tạo sai được sửa một lần); chuyển thiếu rồi bù hay chuyển hai lần cùng mã thì nhân viên cộng được khoản thêm sau khi xác nhận; nâng cấp từ xu giữ nguyên hạng VIP, nạp cũ không lấp đầy hạn mức, giữ ngưỡng VIP, mức rút, tên gói đã đặt; đường nạp có ngưỡng cả hệ thống 125.000 chip/24 giờ; trang quản trị có danh sách lệnh chờ. Lỗi tăng đồng khi rút (lệnh cũ giữ chip) đã được sửa từ trước, không đổi thêm. `node --test` 1767/1767.
