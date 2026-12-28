@@ -2,7 +2,7 @@
 
 ## Máy đẩy lên 28/12: đã gộp cloud tới f9f1e35
 - Mới trên DEV: header nạp/rút, cửa hàng, đầu tư, Cá nhân; chat hỗ trợ; trang đăng nhập (`dev/khung.*`); biểu đồ đầu tư kiểu sàn; hình Bầu Cua, cá mập mới; "Cấu hình máy chủ" (`cauhinh-may.js`, bảo trì); công cụ ngoài `may-chu/` (xem `may-chu/HUONG-DAN.md`).
-- Chờ chủ dự án: khi bảo trì vẫn nhận được thưởng khuyến mãi nạp (`nr/km/nhan`), có chặn không.
+- Chủ dự án chốt 28/12: khi bảo trì **vẫn cho nhận** thưởng khuyến mãi nạp (`nr/km/nhan`), không chặn.
 - Còn lại: SSH/DNS của công cụ chưa nối thật; `cdn` mới lưu, chưa áp dụng; LIVE trình duyệt giữ chip thì bảo trì chỉ chặn ở trang; cá mập mới có khoảng 23% hình ngoài vùng trúng đạn (cũ 12%), chưa đổi; chữ mới của biểu đồ chưa dịch.
 
 ## Máy đã gộp cloud tới 54846dd (26/12)
