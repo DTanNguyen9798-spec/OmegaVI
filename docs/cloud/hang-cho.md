@@ -31,6 +31,24 @@ Chờ bạn (không tự làm):
 8. Dữ liệu nr_macong của thẻ đã ghi từ trước 47d45ee chưa được dọn: cần đợt sửa dữ liệu riêng nếu có DB thật.
 9. Cần review độc lập cho 715fbbb, fd9feb0, b46e6b9, 5ef8e06 trước khi gộp main.
 
+## Ca `ca-2812-1016` (28/12, từ 10:15 UTC): review phần chưa ai xem rồi sửa (DEV) — CHƯA GỘP
+Đã làm (review bằng agent Opus khác người viết, mỗi lỗi có test; `node --test` 1796/1796):
+- Nạp, rút: không thấy đường cộng trùng hay sai số dư. Sửa: hạn mức tự đặt bị lỏng ra sau nâng cấp (nặng), mức nạp tối đa đã siết bị nới, ngưỡng hệ thống tính cả giao dịch trước nâng cấp, trần rút tuần/tháng chưa đổi đơn vị, trạng thái lệnh, tra lệnh chậm, lịch sử tự đóng, ô chọn mức nạp, tiếng Anh sót.
+- Giảm tỉ lệ trả (tắt mặc định): sửa người có tỉ lệ bằng mức mặc định không chơi được, phép đo trả lệch tự đóng trò oan, chữ báo sai mức.
+- Quản trị xem người chơi: bàn VIP nay có nhãn "Quản trị đang xem"; rời bàn thì ngừng xem. LIVE chạy từ mã nguồn đủ 18 ngôn ngữ.
+- Casino Live Roulette màn dọc hẹp: ô đủ 40px khi màn cao từ 660px. Liêng thiếu chip không còn báo đỏ (đã hết từ trước).
+
+Đã tự chọn (chủ dự án review):
+- Hạn mức tự đặt cũ quy 1 xu = 10.000 đ (thay cho 100.000 đ ca trước chọn; hướng siết). Bản sai đã kẹp đúng bằng trần thì mất số gốc, giữ nguyên. Ai tự đặt lại số tròn 100.000 đ sau nâng cấp có thể bị hạ nhầm 10 lần, xin nâng lại được sau 24 giờ.
+- Trần rút còn 80.000 chip/tuần, 200.000/tháng (chỉ hạ khi còn đúng mặc định cũ).
+- Màn dọc 360px cao 660-779px: ẩn hàng người chia bài và bảng cầu ở Roulette Live, thay bằng dải cầu nhỏ. Thấp hơn 660px giữ bố cục cũ (ô khoảng 20px).
+- Câu "chưa có bản dịch" tiếng Khmer, Lào ở Điều khoản do agent viết; 17 bản dịch một dòng Điều khoản DEV chưa ai soát.
+
+Chờ bạn:
+1. Giảm tỉ lệ trả không áp cho Xì Dách, Xóc Đĩa, Tiến Lên, Sâm Lốc, Đếm Lá, Phỏm, Liêng, Mậu Binh, Đua Thú, bắn cá, Thả Bi, Thuyền, Baccarat, Rồng Hổ, Sicbo, Keno, Casino Live: người bào khuyến mãi chuyển sang đó được. Có áp thêm không, lấy mức nào làm gốc?
+2. Tỉ lệ riêng từng người (`nr_tile_tk`) thuộc nhóm `ban-chip-curacao.md` ghi phải bỏ trước khi bán chip. Giữ hay bỏ?
+3. 25 thẻ lớn đã duyệt đủ chạm ngưỡng 125.000 chip, làm mọi lệnh nạp chờ xem tay 24 giờ. Đúng ý không?
+
 ## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
 Đã sửa, mỗi mục có test trong `test/nap-sua.test.js`: DB nâng cấp không còn cho người mới hạn mức 2.000 đ (dòng đã tạo sai được sửa một lần); chuyển thiếu rồi bù hay chuyển hai lần cùng mã thì nhân viên cộng được khoản thêm sau khi xác nhận; nâng cấp từ xu giữ nguyên hạng VIP, nạp cũ không lấp đầy hạn mức, giữ ngưỡng VIP, mức rút, tên gói đã đặt; đường nạp có ngưỡng cả hệ thống 125.000 chip/24 giờ; trang quản trị có danh sách lệnh chờ. Lỗi tăng đồng khi rút (lệnh cũ giữ chip) đã được sửa từ trước, không đổi thêm. `node --test` 1767/1767.
 
@@ -40,13 +58,13 @@ Chờ bạn (không tự làm):
 - Mức rút cũ chỉ giữ khi quản trị đã đổi khác mặc định; rút tối đa mỗi ngày không nới quá 20.000 chip.
 - Đổi câu "đã được cộng rồi, không cộng lần hai" thành "khoản chuyển thêm chờ nhân viên xem" (18 tệp ngôn ngữ, bản máy dịch).
 
-Chờ bạn: hạn mức tự đặt cũ đang quy 1 xu = 100.000 đ rồi kẹp trần (ca trước chọn), nên người tự giới hạn 500 xu thành 20 triệu đ/ngày, lỏng hơn ý họ. Đổi sang 1 xu = 10.000 đ không?
+Chờ bạn: hạn mức tự đặt cũ đang quy 1 xu = 100.000 đ rồi kẹp trần (ca trước chọn), nên người tự giới hạn 500 xu thành 20 triệu đ/ngày, lỏng hơn ý họ. Đổi sang 1 xu = 10.000 đ không? (Ca `ca-2812-1016` đã đổi sang 10.000 đ.)
 
 Cần review độc lập (agent khác) trước khi gộp main, cùng bốn commit của `ca-2812-0415`.
 
 ## Đang chạy (28/12, phiên `dem-2712`)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
-- Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.
+- Đã hết (kiểm 28/12): Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.
 - Gỡ ngôn ngữ khỏi DEV, chỉ giữ 9: Anh, Trung, Nhật, Hàn, Việt, Campuchia, Lào, Thái, Nga (`g/ngu*.js`, bộ nạp; LIVE giữ nguyên).
 - Đã xong: nút dưới 40px (Keno, Mậu Binh) commit `f9f1e35`. Phỏm và Leo Tháp đã đủ 40px ở 375px trở lên. Mậu Binh ở 320px: cột nhà cái rất mỏng, chờ chủ dự án chọn.
 - Đã làm: đo máy nghĩ Liêng (`test/lieng-do.js`): mức mặc định `333` cho người giỏi thu 93,78%; mọi tổ hợp 35 cấp đều dưới 100%. Chưa ghi vào `docs/do-tai-may-nghi.md`, chờ chủ dự án chốt.
