@@ -1011,3 +1011,17 @@ test('lệnh được cộng cho người khác: người có lệnh thấy tr�
   assert.doesNotMatch(doc('qt-naprut.js'), /fmt\(l\.chip\), esc\(l\.tk/, 'trang quản trị không in chip chốt cho lệnh đã cộng');
   await m.khop(q);
 });
+
+test('thẻ cào không khóa mã lệnh: người đặt tên trùng mã lệnh thật nạp thẻ, người có lệnh vẫn chuyển đúng mã và được cộng', async t => {
+  const m = await mo(t), a = await m.nguoi('nguoi_co_lenh_3'), q = await m.quan();
+  const L = (await a.post('nr/nap', { uid: a.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const x = await m.nguoi(L.ma); // tên người này trùng đúng mã lệnh của A
+  const the = (await q.lam('the', { tien: 10000, n: 1, dongNap: 1000 })).j.ds[0];
+  const nap = await x.post('nr/the', { uid: x.id, ma: the }); assert.equal(nap.status, 200, nap.chu);
+  assert.equal(x.chip(), 10, 'thẻ cộng đúng 10 chip cho người nạp thẻ');
+  assert.equal((await a.toi()).lenh.find(l => l.id === L.id).tt, 'cho', 'thẻ không làm lệnh của A đã cộng hay bị khóa');
+  const r = await a.post('nr/chuyen', { uid: a.id, key: khoa(), tk: L.tk.id, tien: DL(100), nd: L.ma }); assert.equal(r.status, 200, r.chu);
+  assert.equal(a.chip(), 100, 'A chuyển đúng mã, đúng tiền thì được cộng 100 chip');
+  assert.equal((await a.toi()).lenh.find(l => l.id === L.id).tt, 'cong');
+  await m.khop(q);
+});

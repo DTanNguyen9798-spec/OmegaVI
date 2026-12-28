@@ -50,7 +50,7 @@ const daXoa = (id, ten) => id != null && tenXoa(ten), DA_AN = '(đã ẩn)';
 // Lenh con cong duoc (chua co ket qua, chua het han): chuyen dung ma van tu cong duoc, nen chot chip theo lenh nay van phai duoc giu
 const LENH_CON = 'l.han > ? AND NOT EXISTS (SELECT 1 FROM nr_lenh_xl x WHERE x.lenh = l.id)';
 // Lenh con mo de chiem suat (dang cho chuyen tien): con cong duoc va chua co giao dich nao gui dung ma. Lenh bi tu choi, dang xem tay, da huy hay het han thi khong chiem suat
-const LENH_MO = `${LENH_CON} AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND ${MA_SQL('g.nd')} = l.ma)`;
+const LENH_MO = `${LENH_CON} AND NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.gui = l.pid AND g.nguon <> 'the' AND ${MA_SQL('g.nd')} = l.ma)`;
 const coBangNr = q => !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_rut_xl'").get();
 const rutCho = (q, pid) => !!q('SELECT 1 FROM nr_rut r WHERE r.pid = ? AND NOT EXISTS (SELECT 1 FROM nr_rut_xl x WHERE x.rut = r.id)').get(pid);
 const CHO_RUT = 'Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.';
@@ -115,7 +115,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     q("INSERT INTO nr_co VALUES('tk-seed2')").run();
   }
   if (!q("SELECT 1 FROM nr_co WHERE ma = 'macong1'").get()) {
-    db.exec(`INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT ${MA_SQL('g.nd')}, x.gd FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND ${MA_SQL('g.nd')} IN (SELECT ma FROM nr_lenh);
+    db.exec(`INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT ${MA_SQL('g.nd')}, x.gd FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND g.nguon <> 'the' AND ${MA_SQL('g.nd')} IN (SELECT ma FROM nr_lenh);
       INSERT OR IGNORE INTO nr_macong(ma, gd) SELECT l.ma, x.gd FROM nr_lenh_xl x JOIN nr_lenh l ON l.id = x.lenh WHERE x.kq = 'cong' AND x.gd IS NOT NULL;`);
     q("INSERT INTO nr_co VALUES('macong1')").run();
   }
@@ -215,14 +215,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const congDung = (l, gd) => q('SELECT pid FROM nr_xl WHERE gd = ?').get(gd)?.pid === l.pid ? 'cong' : 'congKhac';
   const lenhTT = (l, now = Date.now()) => {
     const xl = q('SELECT kq, gd FROM nr_lenh_xl WHERE lenh = ?').get(l.id); if (xl) return xl.kq === 'cong' ? congDung(l, xl.gd) : xl.gd != null ? 'tuchoi' : 'huy'; // gd: nhan vien tu choi giao dich cua lenh nay; gd rong: nguoi choi tu huy
-    const sau = q(`SELECT x.kq, x.gd FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma);
+    const sau = q(`SELECT x.kq, x.gd FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND g.nguon <> 'the' AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma);
     if (sau) return sau.kq === 'tuchoi' ? 'tuchoi' : sau.kq === 'cong' ? congDung(l, sau.gd) : 'xem'; // chuyen dung ma nhung sai: cho nhan vien xem
     return l.han <= now ? 'het' : 'cho';
   };
   // Chip thuc nhan cua lenh: tong giao dich cong cho chinh nguoi lenh (nr_macong, bo qua the cao). Nguoi khac duoc cong thi bang 0
   const nhanLenh = l => q(`SELECT TOTAL(x.chip) n FROM nr_macong m JOIN nr_gd g ON g.id = m.gd AND g.nguon <> 'the' JOIN nr_xl x ON x.gd = m.gd AND x.kq = 'cong' AND x.pid = ? WHERE m.ma = ?`).get(l.pid, l.ma).n;
   // Ly do tu choi cua lenh: ghi o lenh, hoac o giao dich da tu choi (lenh cu)
-  const lenhLyDo = l => q('SELECT lydo FROM nr_lenh_xl WHERE lenh = ?').get(l.id)?.lydo ?? q(`SELECT x.lydo FROM nr_gd g JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma)?.lydo ?? null;
+  const lenhLyDo = l => q('SELECT lydo FROM nr_lenh_xl WHERE lenh = ?').get(l.id)?.lydo ?? q(`SELECT x.lydo FROM nr_gd g JOIN nr_xl x ON x.gd = g.id WHERE g.gui = ? AND g.nguon <> 'the' AND ${MA_SQL('g.nd')} = ? ORDER BY g.id DESC LIMIT 1`).get(l.pid, l.ma)?.lydo ?? null;
   const lenhMot = id => { const l = q('SELECT * FROM nr_lenh WHERE id = ?').get(id), t = q('SELECT ten, so FROM nr_tk WHERE id = ?').get(l.tk), tt = lenhTT(l); return { id: l.id, at: l.at, ma: l.ma, tien: l.tien, chip: l.chip, nhan: nhanLenh(l), han: l.han, tk: { id: l.tk, ten: t?.ten ?? '', so: t?.so ?? '' }, tt, ttTen: TTL[tt], lydo: tt === 'tuchoi' ? lenhLyDo(l) : null }; };
   const lenhDs = pid => q('SELECT id FROM nr_lenh WHERE pid = ? ORDER BY id DESC LIMIT 50').all(pid).map(x => lenhMot(x.id));
   const lenhCua = (pid, id) => (Number.isSafeInteger(id) && q('SELECT * FROM nr_lenh WHERE id = ? AND pid = ?').get(id, pid)) || loi(404, 'Không có lệnh nạp này.');
@@ -230,7 +230,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Lenh co ma khop noi dung giao dich (pid: chi lenh cua nguoi do, khong thi moi ma)
   const lenhCuaMa = (g, pid) => { const ma = maGoc(g); if (!MA_RE.test(ma)) return null; return pid === undefined ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(ma) ?? null : q('SELECT * FROM nr_lenh WHERE ma = ? AND pid = ?').get(ma, pid) ?? null; };
   // Nd goc tu nr_gd: g.nd co the da che thanh "(đã ẩn)" khi nguoi gui da xoa tai khoan, nen khong dung g.nd de khop ma lenh
-  const maGoc = g => CHUAN_MA(q('SELECT nd FROM nr_gd WHERE id = ?').get(g.id)?.nd);
+  // The cao (nguon 'the') thi nd la ten nguoi choi, khong bao gio la ma lenh
+  const maGoc = g => { const r = q('SELECT nd, nguon FROM nr_gd WHERE id = ?').get(g.id); return r && r.nguon !== 'the' ? CHUAN_MA(r.nd) : ''; };
   // Da cong mot lan cho ma lenh cua giao dich nay: lenh co ket qua cong, hoac giao dich nao cung ma da cong (ke ca lenh da huy hay tu choi)
   const daCongMa = g => { const l = lenhCuaMa(g); return !!l && !!q('SELECT 1 FROM nr_macong WHERE ma = ?').get(l.ma); };
   const lenhKhop = (g, ai, lydo) => { const l = lenhCuaMa(g); if (l && !q('SELECT 1 FROM nr_lenh_xl WHERE lenh = ?').get(l.id)) q("INSERT INTO nr_lenh_xl(lenh, at, ai, kq, gd, lydo) VALUES(?, ?, ?, 'cong', ?, ?)").run(l.id, Date.now(), ai, g.id, lydo); };
