@@ -636,6 +636,21 @@ test('ban ca: no hu rut mot lan luc keo luoi, tinh tren ca me', async t => {
   assert.ok(no > 0 && no < 40, String(no)); assert.equal(a.w().chip, 1e6 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
 });
 
+test('ban ca: sung thuong van no hu o ca sau ban, moi muc dan cua hai sanh; hu = tong dat cua me x he so', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('ca_6', 1e7), MUC = [100, 200, 300, 500, 1000, 2000, 3000, 5000];
+  for (const tro of CA_TRO) {
+    datCau(app, { tile: { [tro]: 85, ['hu:' + tro]: { n: 10, x: 1, bat: true } } });
+    const [ca] = caDau(tro)[0]; let no = 0;
+    for (let i = 0; i < 200 && (i < MUC.length || !no); i++) {
+      const muc = MUC[i % MUC.length];
+      let r = await banCa(app, a, tro, 'ban', { dan: [[muc, ca, 0]] }); assert.equal(r.st, 200, `${tro} ${muc} ${JSON.stringify(r)}`); assert.ok(!r.hu);
+      r = await banCa(app, a, tro, 'keo'); if (r.hu) { no++; assert.equal(r.hu, muc, `${tro} ${muc}`); }
+    }
+    assert.ok(no > 0, tro + ' khong no hu lan nao');
+  }
+  assert.equal(a.w().chip, 1e7 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+});
+
 // Trinh duyet that (g/net.js, g/luoi.js, g/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
 async function trinhDuyet(goi, a, mang, suaMa = s => s) {
   const L = require('../maychoi.js').nap(), ctx = L('globalThis'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), viec = []; let dangCho = 0; // so lenh da gui, trinh duyet chua nhan xong cau tra loi
