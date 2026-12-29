@@ -463,3 +463,23 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 @media(min-aspect-ratio:1/1) and (max-height:520px){.lvr.lv-baccarat .lvb-bac{grid-template-rows:repeat(6,max(19px,calc(var(--u)*3.3)))}}
 /* San Sicbo thap (nhuong cho cho o cuoc): dong ho chi con so giay, so van sang phai de khong bi dong ho che */
 @container(max-height:64px){.lvr.lv-sicbo .lv-ma{left:auto;right:10px}.lvr.lv-sicbo .lv-gio[data-pha=dat] small{display:none}.lvr.lv-sicbo .lv-gio[data-pha=dat] b{margin:0;font-size:18px}}
+
+/* San thap (Roulette dien thoai doc; Roulette, Sicbo dien thoai xoay ngang): banh xe, bat dia khong du cho nam trong san. Luc dat cuoc
+   thi an han; khoa cuoc, quay thi hien to de len o cuoc (luc nay khong nhan cuoc, lop nay khong bat cham); ra ket qua giu them mot luc
+   roi an cho thay cua trung */
+@media(max-aspect-ratio:1/1) and (max-width:480px){
+  @container(max-height:111px){
+    .lvr.lv-roulette .lv-dien{display:none}
+    .lvr.lv-roulette:has(.lv-gio:is([data-pha=khoa],[data-pha=mo])) .lv-dien{display:flex;top:100%;bottom:auto;padding:0;height:calc(var(--u)*66)}
+    .lvr.lv-roulette:not(.dien):has(.lv-gio[data-pha=mo]) .lv-dien{animation:lvThu .4s 2.4s forwards}
+    .calm .lvr.lv-roulette:not(.dien):has(.lv-gio[data-pha=mo]) .lv-dien{animation:lvThu .4s 2.4s forwards!important}
+  }
+}
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  .lvr:is(.lv-roulette,.lv-sicbo):has(.lv-gio:is([data-pha=khoa],[data-pha=mo])) .lv-dien{display:flex;bottom:auto;padding:0;height:calc(var(--u)*56)}
+  .lvr.lv-sicbo:has(.lv-gio:is([data-pha=khoa],[data-pha=mo])) .lvdia{--d:calc(var(--u)*48)}
+  .lvr.lv-roulette:has(.lv-gio:is([data-pha=khoa],[data-pha=mo])) .lv-dai{visibility:hidden}
+  .lvr:is(.lv-roulette,.lv-sicbo):not(.dien):has(.lv-gio[data-pha=mo]) .lv-dien{animation:lvThu .4s 2.4s forwards}
+  .calm .lvr:is(.lv-roulette,.lv-sicbo):not(.dien):has(.lv-gio[data-pha=mo]) .lv-dien{animation:lvThu .4s 2.4s forwards!important}
+}
+@keyframes lvThu{to{opacity:0;visibility:hidden}}
