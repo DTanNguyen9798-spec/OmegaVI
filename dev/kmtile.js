@@ -51,12 +51,16 @@ const CO_BANG = new WeakSet();
 const bangTk = store => { if (!CO_BANG.has(store)) { store.q('CREATE TABLE IF NOT EXISTS nr_tile_tk(pid INTEGER NOT NULL, tro TEXT NOT NULL, muc REAL NOT NULL, PRIMARY KEY(pid, tro)) WITHOUT ROWID').run(); CO_BANG.add(store); } };
 const tkMuc = (store, pid, tro) => { bangTk(store); return store.q('SELECT muc FROM nr_tile_tk WHERE pid = ? AND tro = ?').get(pid, tro)?.muc ?? undefined; };
 
+// Ba tro bai khong co tran: diem am (tang) khong ap, vi chua chung minh nguoi gioi thu duoi 100% (chu du an chot 29/12)
+const KHONG_TANG = ['tienlen', 'demla', 'phom'];
+const diemCuaTro = (diem, tro) => diem < 0 && KHONG_TANG.includes(tro) ? 0 : diem;
+
 // effectiveTile: muc tra cua mot tro cho mot nguoi. undefined = bang muc chung, choi.js dung muc chung nhu truoc.
 // Muc rieng dung bang muc chung cung phai la undefined: tro dang o mac dinh thi trinh duyet gui tile null, tra ve so mac dinh la lech mai
 function mucNguoi(store, cfg, pid, tro) {
   const m = macDinh(); if (!Object.hasOwn(m, tro) && !Object.hasOwn(GOC, tro)) return undefined;
   // cfg la publicCfg() cua choi.js, khong co kmTile: doc cau hinh day du de biet diem khuyen mai
-  const rieng = tkMuc(store, pid, tro), s = diemNguoi(store, docCfg(store), pid);
+  const rieng = tkMuc(store, pid, tro), s = diemCuaTro(diemNguoi(store, docCfg(store), pid), tro);
   if (rieng === undefined && !s) return undefined;
   const chung = cfg.tile?.[tro] ?? m[tro], goc = rieng ?? chung ?? (s ? chungCua(cfg, tro, s) : null); if (goc == null) return undefined;
   const e = s ? luoi(goc - s, tro) : goc;
@@ -107,10 +111,10 @@ function kmCho(store, pid) {
 }
 // Cho trang quan tri: voi so diem nay thi tung tro giam that bao nhieu, va tro nao khong bi giam (khong co muc nao de tru).
 // Tro khong co mot muc: them khoang, khoangMoi, giamKhoang (moi cai [thap, cao]) va loai ('cửa', 'loài')
-function kmBang(cfg, diem) {
+function kmBang(cfg, diemChung) {
   const bang = [], khong = [];
   for (const tro of troSanh()) {
-    const goc = chungCua(cfg, tro, diem);
+    const diem = diemCuaTro(diemChung, tro), goc = chungCua(cfg, tro, diem);
     if (goc == null) { khong.push(tro); continue; }
     const chung = gocThat(cfg, tro, diem), moi = diem ? luoi(goc - diem, tro) : chung, c = CA.includes(tro) ? caRieng(cfg, tro, diem) : null, x = { tro, chung, moi, giam: le2(chung - moi) };
     if (c) Object.assign(x, { khoang: c.truoc, khoangMoi: c.sau, giamKhoang: c.giam, loai: 'loài', giam: x.giam || c.giam[diem < 0 ? 0 : 1] });
