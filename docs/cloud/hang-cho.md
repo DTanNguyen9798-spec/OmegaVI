@@ -759,6 +759,32 @@ Năm bước của luật:
 3. Giao diện: 45 trò DEV, sảnh, `/dev` ở 360x740, 844x390, 1366x768; không lỗi console.
 4. Review bởi agent khác người viết: các commit chưa ai xem và phần sửa của ca này.
 5. Test: thêm cho từng lỗi.
+## Bắn cá: nét trên điện thoại, 8 mức đạn, mỗi mức một súng một đạn (agent, 29/12) — XONG, CHƯA GỘP, CHƯA REVIEW
+- Mờ do canvas bị chặn ở 1,5 px/điểm trên máy DPR 3. Mức Cao nay vẽ tới DPR 3, trần 3,2 triệu điểm ảnh (`DH.dprCa`); Vừa, Nhẹ giữ nguyên. Ba con duoi, cua, cuadong không còn thu nhỏ ở bản nhẹ.
+- Chưa dựng lại hình cá gấp đôi: một khung badau 1360 px mất 55 s (680 px mất 29 s), dải khung sẽ thành 7140x7920 (vượt trần 4096 px của GPU điện thoại, khoảng 226 MB giải nén). Nền (1500x900) cũng chưa dựng lại.
+- Mức mặc định: Thường 100, 200, 300, 500; Lớn 1000, 2000, 3000, 5000. Mức thấp nhất, cao nhất và tỉ lệ trả không đổi. Trò đã đặt mức riêng ở quản trị thì giữ mức đó.
+- DEV: ghế máy bàn cá mang biệt danh (yêu cầu chủ dự án); LIVE vẫn ghi "Máy 1..3".
+
+
+## Bàn chung cho trò của sảnh (chủ dự án giao 29/12, chỉ DEV)
+
+Đợt 1, xong DEV: Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh là bàn chung (dùng máy chủ của `live.js`: đồng hồ chung, máy chủ giữ kết quả và chip, thấy người khác đặt, cam kết, mức bàn, bảo trì, hũ), giữ hình và hoạt cảnh của trò, có hiệu ứng chip trên ô cược. Ghế máy (biệt danh, cược ảo, không đụng ví, hũ, báo cáo) bật tắt ở quản trị "Máy ở bàn chung (DEV)". Casino Live trên DEV chỉ còn cổng ngoài. LIVE không đổi (`test/ban-chung.test.js`). Chat trong trò và biệt danh ở trò bài: agent khác làm.
+
+Đợt 2 trở đi (chưa làm):
+1. Phòng chung theo lượt, người thật tự đấu nhau, máy lấp ghế trống và nhường ghế khi có người vào: Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng, Bài Cào, Poker, Mậu Binh, Xì Dách. Cần phòng và ghế, giữ chỗ khi rớt mạng, hết giờ thì tự bỏ lượt, máy chủ giữ bài (mỗi người chỉ nhận bài của mình). Làm một khung phòng chung rồi nối từng trò, bắt đầu bằng Tiến Lên.
+2. Vòng chung theo giờ (như bàn đợt 1): Đua Thú, Lô Tô, rồi Tài Xỉu, Bầu Cua.
+3. Công cụ thử của quản trị (tỉ lệ riêng, đặt trước kết quả, xem bài): trên DEV dùng được cả ở bàn có từ hai người thật, không hiện dòng báo nào (chủ dự án chốt 29/12). LIVE không được có chút nào: mỗi đợt kèm test trên gói `dong-goi.js` và `server.js`. Không nới chặn localhost của `dev.js`.
+
+Gợi ý ngoại lệ (chơi một mình, không cần bàn chung): các máy quay hũ, Cao Thấp, Cào Thẻ, Đèn Lồng, Vượt Ải, Keno/số tự chọn. Bắn cá đã có phòng chung riêng.
+
+Đã tự chọn:
+- Khách chưa đăng nhập: chơi một mình như cũ, có dòng mời đăng nhập.
+- Bàn chung áp mức của bàn (ví dụ Baccarat ít nhất 10.000 chip).
+- Ván đặt trước kết quả không rút hũ; bên tự kiểm biên lai sẽ báo không khớp cam kết, chưa tách khỏi thống kê tỉ lệ trả.
+- Rồng Hổ DEV bỏ hình đầu rồng, đầu hổ trên nỉ (một dòng CSS cuối `dev/banchung.css`).
+- Ba bài Chromium của bàn Live chặn `dev/banchung.js` để thử bản bàn dựng sẵn (LIVE vẫn có); phép so tiền giữ nguyên.
+- Phần đụng chip trong `live.js` chưa có agent Opus soát riêng.
+
 
 ## Chat trong trò và ghế máy không chữ "Máy" (29/12, DEV) — CHƯA GỘP
 - Chat: nút 💬 trong mọi trò, mỗi trò một phòng (`dev/chatbn*.js`). Phải đăng nhập, 200 ký tự, 8 tin/30 giây, giữ 50 tin/phòng; chặn khi bảo trì, trò đóng, bị cấm. Quản trị xóa tin, cấm chat (quyền "Chat trong trò", mặc định chỉ Chủ), có nhật ký. Máy không chat.

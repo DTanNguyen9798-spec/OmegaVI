@@ -3,7 +3,7 @@
 // tiet: bo bot lop ve trong san ban ca (0 du, 1 bo bong do va mot lop tia sang, 2 bo them quang, sao, than uon)
 (() => {
   const MUC = {
-    cao: { ten: 'Cao', dpr: 1.5, dprNen: 1, nen: 60, song: 60, tro: 60, hat: 1, tiet: 0 }, // Cao uu tien khung hinh muot: nen va song 60 khung/giay
+    cao: { ten: 'Cao', dpr: 1.5, dprCa: 3, dprNen: 1, nen: 60, song: 60, tro: 60, hat: 1, tiet: 0 }, // Cao uu tien khung hinh muot: nen va song 60 khung/giay
     vua: { ten: 'Vừa', dpr: 1, dprNen: .75, nen: 15, song: 20, tro: 30, hat: .6, tiet: 1 },
     nhe: { ten: 'Nhẹ', dpr: .75, dprNen: .5, nen: 0, song: 10, tro: 30, hat: .35, tiet: 2 }, // nen 0: ve mot lan roi dung yen
   };
@@ -48,6 +48,8 @@
     chonHien: () => chon, // Tu dong hoac ten muc da chon tay
     ten: k => MUC[k]?.ten,
     dpr: () => Math.min(window.devicePixelRatio || 1, MUC[muc].dpr),
+    // San ban ca: muc Cao ve toi dung mat do may (toi da 3) cho net, gioi han 3,2 trieu diem anh; muc khac nhu dpr
+    dprCa(w, h) { const d = window.devicePixelRatio || 1, m = MUC[muc]; return Math.max(Math.min(d, m.dpr), Math.min(d, m.dprCa || m.dpr, Math.sqrt(3.2e6 / (w * h || 1)))); },
     // f(t) duoc goi toi da hz() lan moi giay; tra ve false thi thoi
     vong(f, hz) { viec.set(++so, { f, hz, luc: -1e9 }); hen(); return so; },
     thoi(id) { viec.delete(id); },

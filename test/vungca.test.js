@@ -24,8 +24,8 @@ test('San Thuy Quai: it ca nho, nhieu con to, trum ra day hon; he so, ti le bat 
   assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => { let n = 0; for (let i = 0; i < 1000 * f.m; i++) n += luRoll(f.m, () => i, f.id); return n; }))")), l.map(() => 955));
 });
 test('San Thuy Quai: nang sung chi doi muc dat va hinh. Khong tru chip khi nang, di qua ca hai sanh, bon khau ve khac nhau, ti le bat khong doi', () => {
-  const r = trong('sanquai', `const ds = [], chip0 = w.chip; for (const b of luMoiMuc()) { luChonMuc(b); ds.push([luBet, luTenSung(luCap(b)), luSanh().id, luLoai().map(luChet).join()]); } return { ds, tru: chip0 - w.chip, me: w.live.sanquai === undefined };`);
-  assert.deepEqual(r.ds.map(x => x.slice(0, 3)), [[100, 'Lao Săn', 'thuong'], [500, 'Đại Bác', 'thuong'], [1000, 'Pháo Xoay', 'lon'], [5000, 'Pháo Diệt Quái', 'lon']]);
+  const r = trong('sanquai', `const ds = [], chip0 = w.chip; for (const b of luMoiMuc()) { luChonMuc(b); ds.push([luBet, luTenDu(b), luSanh().id, luLoai().map(luChet).join()]); } return { ds, tru: chip0 - w.chip, me: w.live.sanquai === undefined };`);
+  assert.deepEqual(r.ds.map(x => x.slice(0, 3)), [[100, 'Lao Săn', 'thuong'], [200, 'Lao Săn Song Nòng', 'thuong'], [300, 'Đại Bác Tam Nòng', 'thuong'], [500, 'Đại Bác Băng Tinh', 'thuong'], [1000, 'Pháo Xoay Lôi Điện', 'lon'], [2000, 'Pháo Xoay Hoàng Kim', 'lon'], [3000, 'Pháo Diệt Quái Hỏa Tiễn', 'lon'], [5000, 'Pháo Diệt Quái Long Thần', 'lon']]);
   assert.equal(new Set(r.ds.map(x => x[3])).size, 1); assert.equal(r.tru, 0); assert.equal(r.me, true);
 });
 test('khong vung nao dung lai ca cua vung khac', () => {
@@ -112,5 +112,5 @@ test('khoa: dan di xuyen con khac, chi tinh voi con da khoa; uu tien loai da cho
 });
 test('may choi cung khong dung toi chip, me va lich su cua nguoi choi', () => {
   const r = man(`lu.coMay = true; luBan(); const truoc = JSON.stringify(w); let diem = 0; for (let i = 0; i < 6000; i++) { if (lu.fish.length < 4) { ca(i % 3, 200 + i % 400, 150 + i % 150); lu.fish = lu.fish.filter(f => f.dead < .8); } luStep(1 / 60); } diem = lu.may.reduce((a, m) => a + m.diem, 0); return { giong: truoc === JSON.stringify(w), n: lu.may.length, ten: lu.may.map(m => m.ten), diem: diem > 0 };`);
-  assert.deepEqual(r, { giong: true, n: 3, ten: ['Máy 1', 'Máy 2', 'Máy 3'], diem: true });
+  assert.deepEqual({ ...r, ten: new Set(r.ten).size }, { giong: true, n: 3, ten: 3, diem: true }); // ten: biet danh o ban DEV; LIVE ghi Máy (test/luoi-nhieuca.test.js)
 });
