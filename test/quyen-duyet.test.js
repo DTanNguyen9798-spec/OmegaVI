@@ -75,6 +75,8 @@ test('DEV: Chủ tự duyệt được lệnh của mình (một mình vẫn th�
   const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), dau = m.chip(p);
   const cong = c => c('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 5000, reason: 'thử duyệt', key: khoa() }), duyet = (c, id) => c('POST', 'admin/pt/duyet', { id, ok: true });
   let r = await cong(a); assert.equal(r.st, 409); assert.match(r.j.error, /tự duyệt được/); assert.equal((await a('GET', 'admin/pt')).j.motMinh, false, 'Chủ không cần người thứ hai');
+  assert.doesNotMatch(r.j.error, /người thứ hai/, 'chưa có ai khác đủ quyền thì không bảo Chủ chờ người thứ hai');
+  const haiQt = await m.quan('nv_hai', 'quanly'); assert.match((await cong(a)).j.error, /tự duyệt được, hoặc chờ người thứ hai\./); assert.ok(haiQt);
   assert.equal((await duyet(a, r.j.choDuyet)).st, 200); assert.equal(m.chip(p), dau + 5000); assert.equal((await duyet(a, r.j.choDuyet)).st, 400); assert.equal(m.chip(p), dau + 5000);
   assert.match(m.app.q("SELECT detail FROM audit WHERE admin = 'sep' AND action = 'Duyệt lệnh lớn'").get().detail, /tự duyệt lệnh của mình/);
   assert.equal(m.app.q('SELECT COUNT(*) n FROM canh_bao WHERE khoa LIKE ?').get('%|duyet_moi:%').n, 0, 'không báo nhầm hai tài khoản');

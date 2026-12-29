@@ -815,7 +815,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (e.sau) tx(e.sau); // choi.js: bo hat, giu ket qua van bi tu choi. Chay ngay, truoc moi yeu cau khac
       if (!e.canDuyet) throw e; // DEV: lenh lon da bi huy, ghi lai cho nguoi thu hai duyet
 /*{DEV*/      const { id, coNguoi, tuDuyet } = tx(() => pt.xinDuyet(c, e.canDuyet));
-      throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ ${tuDuyet ? '' : 'người thứ hai '}duyệt (lệnh #${id}, xem mục Bảo vệ).${tuDuyet ? ' Bạn là Chủ nên tự duyệt được, hoặc chờ người thứ hai.' : coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });/*LIVE:      const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
+      throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ ${tuDuyet ? '' : 'người thứ hai '}duyệt (lệnh #${id}, xem mục Bảo vệ).${tuDuyet ? ` Bạn là Chủ nên tự duyệt được${coNguoi ? ', hoặc chờ người thứ hai' : ''}.` : coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });/*LIVE:      const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
       throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).${coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });}*/
     }
     if (!res.headersSent) send(res, 200, out); // hinh, CSV va duong SSE cua Casino Live tu gui lay

@@ -118,3 +118,24 @@ test('Chromium: Đếm Lá: vẽ lại bàn sau khi chia và đánh vẫn ghi m�
   await bam(c, '#tl-deal'); await c.toiKhi("!!w.live.demla?.van && !!document.querySelector('#body .tl-felt .tl-pot')", 'chưa chia bài'); await dung();
   await c.chay('tlRender()'); await dung(); assert.deepEqual(c.loi, []);
 });
+
+test('Chromium: Phỏm, Liêng, Mậu Binh: chia, đánh, xong ván rồi vẽ lại vẫn ghi đúng một dòng mức riêng', MO, async t => {
+  const m = await moSanh(t), { c } = m; m.batDau(); await c.chay("dispatchEvent(new Event('online'))"); await c.toiKhi('!!CFG.kmTile', 'chưa có mức riêng');
+  // [tro, nut chia, cac nut de di het van]
+  for (const [tro, chia, di] of [['lieng', '#deal', ['#lgTheo']], ['maubinh', '#deal', ['#mbGoi', '#mbChot']], ['phom', '#pm-deal', ['#pm-draw', '#pm-out']]]) {
+    await c.chay(`play('${tro}'); stake = 10`);
+    const dung = async buoc => (x => assert.ok(x.length === 1 && /thật của bạn ở trò này/.test(x[0]), `${tro}: ${buoc}: ${JSON.stringify(x)}`))(await c.chay("[...document.querySelectorAll('#body .km-chu')].map(x => x.textContent)"));
+    await dung('mở trò');
+    await bam(c, chia); await c.toiKhi(`!!w.live.${tro} && !!document.querySelector('#body ${di[0]}')`, `${tro}: chưa chia bài`); await dung('vừa chia');
+    for (let i = 0; i < 300 && !(await c.chay(`w.live.${tro}.done && !!document.querySelector('#body ${chia}')`)); i++) {
+      // Phom: la dau tien con danh duoc; Lieng, Mau Binh: bam lan luot cac nut cua van
+      await c.chay(`(() => { const ds = ${JSON.stringify(di)}; if (document.querySelector('#body #pm-out')?.disabled) for (const b of document.querySelectorAll('#body [data-pm]')) { if (!document.querySelector('#body #pm-out').disabled) break; document.querySelector('#body [data-pm="' + b.dataset.pm + '"]')?.click(); }
+        for (const s of ds) { const b = document.querySelector('#body ' + s); if (b && !b.disabled) { b.click(); break; } } })()`);
+      if (tro === 'maubinh') await c.chay("document.querySelector('#body #mbChot:not([disabled])')?.click()");
+      await nghi(400); await dung(`đang đánh, nước ${i}`);
+    }
+    assert.ok(await c.chay(`w.live.${tro}.done`), `${tro}: ván chưa xong`); await nghi(1500); await dung('xong ván');
+    await c.chay(`[...document.querySelectorAll('#body [data-stake]')].find(b => +b.dataset.stake !== stake)?.click()`); await dung('đổi mức cược');
+  }
+  assert.deepEqual(c.loi, []);
+});
