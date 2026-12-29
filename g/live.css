@@ -313,13 +313,21 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 }
 @media(max-aspect-ratio:1/1) and (max-height:700px){.lv-ghe{display:none}}
 /* Dien thoai doc: o Roulette cao 40px de cham. Nhuong cho bang cach an ghe (nut nguoi xem van con); man thap hon 780px an ca hang
-   nguoi chia, lich su xuong dai cau nho. Thap hon 660px khong du cho nen giu bo cuc cu */
-@media(max-aspect-ratio:1/1) and (max-width:480px) and (min-height:660px){
+   nguoi chia, lich su xuong dai cau nho */
+@media(max-aspect-ratio:1/1) and (max-width:480px){
   .lvr.lv-roulette .lvb-ro{grid-auto-rows:40px;gap:2px}
   .lvr.lv-roulette .lv-ghe,.lvr.lv-roulette .lv-dau{display:none}
   .lvr.lv-roulette .lv-dai{display:flex}
   .lvr.lv-roulette .lv-ma{left:auto;right:10px} /* san thap: dong ho ben trai che mat so van */
   .lvr.lv-roulette .lv-gio{width:min(100cqh,clamp(46px,calc(var(--u)*15),120px))}
+}
+/* Thap hon 660px: ep vien va dau ban cho vua 40px; thap nua thi cuon trong khu o cuoc (le 4px de phieu cuoc khong bi cat) */
+@media(max-aspect-ratio:1/1) and (max-width:480px) and (max-height:659px){
+  .lvr.lv-roulette .lv-tren{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:0}
+  .lvr.lv-roulette .lv-ni{border-width:3px;padding:0 4px;gap:2px}
+  .lvr.lv-roulette .lv-san{min-height:32px}
+  .lvr.lv-roulette .lv-o{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:4px 4px 2px}
+  .lvr.lv-roulette .lv-gio[data-pha=dat] small{display:none}.lvr.lv-roulette .lv-gio[data-pha=dat] b{margin:0;font-size:15px}
 }
 @media(max-aspect-ratio:1/1) and (max-width:480px) and (min-height:780px){
   .lvr.lv-roulette .lv-dau{display:grid;height:min(calc(var(--u)*34),calc(100dvh - 650px))}

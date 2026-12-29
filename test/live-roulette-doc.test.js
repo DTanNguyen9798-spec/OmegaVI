@@ -24,5 +24,14 @@ test('Roulette Live màn dọc: ô cược cao từ 40px, không tràn; màn nga
     const r = await do_(w, h), ten = `${w}x${h}`;
     assert.equal(r.n, 49, ten); assert.ok(r.cao >= 40, `${ten}: ô cao ${r.cao}`); assert.ok(r.day <= r.duoi, `${ten}: bàn ${r.day} đè thanh dưới ${r.duoi}`); assert.equal(r.tran, 0, ten);
   }
+  // Man thap hon 660px: o van 40px; khu o cuoc tu cuon, khong tran xuong thanh duoi, keo het thi thay hang cuoi
+  for (const [w, h, cuon] of [[360, 640, false], [360, 560, true], [320, 568, true]]) {
+    const p = await b.newPage({ viewport: { width: w, height: h } }); await p.setContent(html); const ten = `${w}x${h}`;
+    const r = await p.evaluate(() => { const l = document.querySelector('.lvr'), o = l.querySelector('.lv-o'), c = [...l.querySelectorAll('.lvo')];
+      const duoi = l.querySelector('.lv-duoi').getBoundingClientRect().top, cao = Math.min(...c.map(x => x.getBoundingClientRect().height)), thua = o.scrollHeight - o.clientHeight;
+      o.scrollTop = 1e4; return { cao, thua, day: o.getBoundingClientRect().bottom, cuoi: c.at(-1).getBoundingClientRect().bottom, duoi, tran: Math.max(l.scrollWidth - l.clientWidth, o.scrollWidth - o.clientWidth) }; });
+    await p.close();
+    assert.ok(r.cao >= 40, `${ten}: ô cao ${r.cao}`); assert.ok(r.day <= r.duoi && r.cuoi <= r.duoi, `${ten}: bàn đè thanh dưới`); assert.equal(r.thua > 0, cuon, `${ten}: phần phải cuộn ${r.thua}`); assert.equal(r.tran, 0, ten);
+  }
   for (const [w, h] of [[740, 360], [1280, 720]]) assert.ok((await do_(w, h)).cao !== 40, `${w}x${h} không đổi theo luật màn dọc`);
 });
