@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|ຮອບຕໍ່ໄປໃຊ້ອ�
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາທົ່ວໄປຂອງເກມນີ້: ປະມານ #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາທົ່ວໄປຂອງເກມນີ້: ປະມານ #% ຕໍ່ຂັ້ນ.
 Ván sau theo tỉ lệ trả của bạn.|ຮອບຕໍ່ໄປໃຊ້ອັດຕາຈ່າຍຂອງທ່ານ.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|ຄ່າຫັກຂອງທ່ານໃນເກມນີ້: #% ຂອງຊິບທີ່ຊະນະ, ຄ່າຫັກທົ່ວໄປຂອງເກມແມ່ນ #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|ຄ່າຫັກຂອງທ່ານໃນເກມນີ້: #% ຂອງຊິບທີ່ຊະນະ, ຄ່າຫັກທົ່ວໄປຂອງເກມແມ່ນ #% (ສູງກວ່າ # ຄະແນນ ເພາະທ່ານກຳລັງຮັບໂປຝາກເງິນ).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ຄ່າຫັກຂອງທ່ານໃນເກມນີ້: #% ຂອງຊິບທີ່ຊະນະ, ຄ່າຫັກທົ່ວໄປຂອງເກມແມ່ນ #% (ຕ່ຳກວ່າ # ຄະແນນ ເພາະທ່ານກຳລັງຮັບໂປຝາກເງິນ).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|ຮອບທີ່ກຳລັງຫຼິ້ນຮັກສາຄ່າຫັກຕອນເລີ່ມ: #% ຂອງຊິບທີ່ຊະນະ.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|ຮອບຕໍ່ໄປໃຊ້ຄ່າຫັກທົ່ວໄປຂອງເກມ: #% ຂອງຊິບທີ່ຊະນະ.
+Ván sau theo mức phế của bạn.|ຮອບຕໍ່ໄປໃຊ້ຄ່າຫັກສ່ວນຕົວຂອງທ່ານ.
+Mức phế vừa đổi.|ຄ່າຫັກຫາກໍປ່ຽນ.
+Mức phế lúc mở ván: #% trên chip thắng.|ຄ່າຫັກຕອນເປີດຮອບ: #% ຂອງຊິບທີ່ຊະນະ.
+Mức phế của bạn ở trò này: #% trên chip thắng.|ຄ່າຫັກຂອງທ່ານໃນເກມນີ້: #% ຂອງຊິບທີ່ຊະນະ.
 Chỉ áp cho tài khoản của bạn.|ໃຊ້ກັບບັນຊີຂອງທ່ານເທົ່ານັ້ນ.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ອັດຕາຈ່າຍຈິງຂອງທ່ານໃນເກມນີ້: ປະມານ #% (ຫຼຸດລົງ # ຈຸດ ເພາະທ່ານກຳລັງຮັບໂປຣໂມຊັນຕື່ມເງິນ).

@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|다음 판부터는 이 게임의 공�
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|다음 판부터는 이 게임의 공통 환수율을 따릅니다: 약 #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|다음 판부터는 이 게임의 공통 환수율을 따릅니다: 단계당 약 #%.
 Ván sau theo tỉ lệ trả của bạn.|다음 판부터는 회원님 전용 환수율을 따릅니다.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|이 게임에서 내 레이크: 딴 칩의 #%, 게임의 기본 레이크는 #%입니다.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 내 레이크: 딴 칩의 #%, 게임의 기본 레이크는 #%입니다(입금 혜택을 받는 중이라 #포인트 높음).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 내 레이크: 딴 칩의 #%, 게임의 기본 레이크는 #%입니다(입금 혜택을 받는 중이라 #포인트 낮음).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|진행 중인 판은 시작할 때의 레이크를 유지합니다: 딴 칩의 #%.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|다음 판은 게임의 기본 레이크를 따릅니다: 딴 칩의 #%.
+Ván sau theo mức phế của bạn.|다음 판은 내 개별 레이크를 따릅니다.
+Mức phế vừa đổi.|레이크가 방금 바뀌었습니다.
+Mức phế lúc mở ván: #% trên chip thắng.|판을 열 때의 레이크: 딴 칩의 #%.
+Mức phế của bạn ở trò này: #% trên chip thắng.|이 게임에서 내 레이크: 딴 칩의 #%.
 Chỉ áp cho tài khoản của bạn.|회원님 계정에만 적용됩니다.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|이 게임에서 회원님의 실제 환수율: 약 #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|이 게임에서 회원님의 실제 환수율: 약 #% (충전 혜택을 받는 중이라 #포인트 낮아짐).

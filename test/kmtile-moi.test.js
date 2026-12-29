@@ -128,3 +128,29 @@ test('chu duoi luat cua bai doi khang va tro nhieu cua ghi muc that cua nguoi do
   assert.equal(L('TILE_MOI.nay.tienlen'), 93);
   assert.match(chu('xocdia', { tile: { xocdia: 91.5 }, chung: { xocdia: null }, giam: {}, rieng: [] }), /trả thật của bạn ở trò này: khoảng 91,5%\. Chỉ áp cho tài khoản của bạn\./);
 });
+
+test('đếm lá: phế chỉ cắt trên chip thắng nên ghi mức phế, không ghi tỉ lệ trả', () => {
+  const L = nap();
+  L("var ghi = [], li = { innerHTML: 'Người về nhất nhận số chip thu được, trừ 5% phế (làm tròn xuống).' }, luatP = { innerHTML: '', after: x => ghi.push(x) }, than = { querySelectorAll: s => s === 'li' ? [li] : s.startsWith('.rule') ? [luatP] : [], querySelector: s => ghi.find(x => x.className.includes(s.slice(1))) ?? null }; document.createElement = () => ({});");
+  L("var leave = () => {}, applyCfg = c => { CFG = c; }, dclDs = []; addEventListener = (t, f) => dclDs.push(f);"); L(fs.readFileSync(path.join(__dirname, '../g/tile.js'), 'utf8').replace('const TILE = (() =>', 'var TILE_MOI = (() =>').replaceAll("$('body')", 'than'));
+  L("TILE_MOI.KHONG.demla = 'x'; dclDs.forEach(f => f())"); // nhu trinh duyet: g/demla.js nap sau g/tile.js
+  const chu = (km, live = '{}') => { L(`ghi = []; $('dlg').open = false; applyCfg(${JSON.stringify({ off: [], kmTile: km })}); w.live = ${live}; PLAY.demla()`); return L("ghi.map(x => x.textContent).join(' | ')"); };
+  const km = { tile: { demla: 85 }, chung: { demla: 95 }, giam: { demla: 10 }, rieng: [] };
+  const s = chu(km);
+  assert.equal(s, 'Mức phế của bạn ở trò này: 15% trên chip thắng, mức chung của trò là 5% (tăng 10 điểm vì bạn đang nhận khuyến mãi nạp). Chỉ áp cho tài khoản của bạn.');
+  assert.match(L('li.innerHTML'), /trừ 15% phế/);
+  // Van do mo luc chua co khuyen mai giu phe cu; khuyen mai het giua van thi van sau theo muc chung
+  const van = tile => JSON.stringify({ demla: { may: 1, van: 'v', tile, done: false, hands: [[], [], [], []], passed: [], turn: 0, bet: 260, gia: 10, last: null, log: [] } });
+  L("var tlRender0 = tlRender; tlRender = () => {}; tlRun = () => {};");
+  assert.equal(chu(km, van(95)), 'Ván đang dở giữ mức phế lúc mở ván: 5% trên chip thắng. Ván sau theo mức phế của bạn. Mức phế của bạn ở trò này: 15% trên chip thắng, mức chung của trò là 5% (tăng 10 điểm vì bạn đang nhận khuyến mãi nạp). Chỉ áp cho tài khoản của bạn.');
+  assert.equal(chu(undefined, van(85)), 'Ván đang dở giữ mức phế lúc mở ván: 15% trên chip thắng. Ván sau theo mức phế chung của trò: 5% trên chip thắng.');
+});
+
+test('đếm lá trên trang quản trị: hàng ghi phế trên chip thắng, trò khác ghi tỉ lệ trả như cũ', () => {
+  const s = fs.readFileSync(path.join(__dirname, '../admin-qt.js'), 'utf8');
+  const ma = s.slice(s.indexOf('const kmDoi ='), s.indexOf('const kmHtml ='));
+  const html = new Function('num', 'esc', 'gameName', 'table', ma + 'return kmBangHtml;')(n => String(n).replace('.', ','), x => x, x => x, (dau, hang) => hang.join(''))(KT.kmBang({}, 2));
+  const hang = id => html.split('<tr>').find(x => x.includes(`<b>${id}</b>`));
+  assert.match(hang('demla'), /Phế 5% trên chip thắng<\/td><td>Phế 7% trên chip thắng<\/td><td>phế tăng 2 điểm/);
+  assert.match(hang('tienlen'), /<td>95%<\/td><td>93%<\/td><td>giảm 2 điểm/);
+});

@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|ตาถัดไปใช้อั�
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|ตาถัดไปใช้อัตราจ่ายทั่วไปของเกมนี้: ประมาณ #%
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|ตาถัดไปใช้อัตราจ่ายทั่วไปของเกมนี้: ประมาณ #% ต่อขั้น
 Ván sau theo tỉ lệ trả của bạn.|ตาถัดไปใช้อัตราจ่ายของคุณ
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|ค่าต๋งของคุณในเกมนี้: #% ของชิปที่ชนะ ค่าต๋งทั่วไปของเกมคือ #%
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|ค่าต๋งของคุณในเกมนี้: #% ของชิปที่ชนะ ค่าต๋งทั่วไปของเกมคือ #% (สูงขึ้น # คะแนน เพราะคุณกำลังรับโปรฝากเงิน)
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|ค่าต๋งของคุณในเกมนี้: #% ของชิปที่ชนะ ค่าต๋งทั่วไปของเกมคือ #% (ลดลง # คะแนน เพราะคุณกำลังรับโปรฝากเงิน)
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|ตาที่กำลังเล่นใช้ค่าต๋งตอนเริ่มตา: #% ของชิปที่ชนะ
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|ตาถัดไปใช้ค่าต๋งทั่วไปของเกม: #% ของชิปที่ชนะ
+Ván sau theo mức phế của bạn.|ตาถัดไปใช้ค่าต๋งของคุณเอง
+Mức phế vừa đổi.|ค่าต๋งเพิ่งเปลี่ยน
+Mức phế lúc mở ván: #% trên chip thắng.|ค่าต๋งตอนเปิดตา: #% ของชิปที่ชนะ
+Mức phế của bạn ở trò này: #% trên chip thắng.|ค่าต๋งของคุณในเกมนี้: #% ของชิปที่ชนะ
 Chỉ áp cho tài khoản của bạn.|ใช้กับบัญชีของคุณเท่านั้น
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #%
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|อัตราจ่ายจริงของคุณในเกมนี้: ประมาณ #% (ลดลง # จุด เพราะคุณกำลังรับโปรโมชันเติมเงิน)

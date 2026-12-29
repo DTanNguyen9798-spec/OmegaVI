@@ -794,6 +794,14 @@ Ván sau theo tỉ lệ chung của trò.|The next round follows the general rat
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|The next round follows the general rate of this game: about #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|The next round follows the general rate of this game: about #% per step.
 Ván sau theo tỉ lệ trả của bạn.|The next round follows your own payout rate.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Your rake in this game: #% of chips won; the general rake of this game is #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your rake in this game: #% of chips won; the general rake of this game is #% (# points higher because you are on a deposit offer).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your rake in this game: #% of chips won; the general rake of this game is #% (# points lower because you are on a deposit offer).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|Your round in progress keeps the rake from when it started: #% of chips won.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|The next round follows the general rake of this game: #% of chips won.
+Ván sau theo mức phế của bạn.|The next round follows your own rake.
+Mức phế lúc mở ván: #% trên chip thắng.|Rake when the round opened: #% of chips won.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Your rake in this game: #% of chips won.
 Chỉ áp cho tài khoản của bạn.|Applies to your account only.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Your actual payout rate in this game: about #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% (# points lower because you are on a deposit offer).

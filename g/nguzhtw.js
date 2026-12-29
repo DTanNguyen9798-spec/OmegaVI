@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|下一局依本遊戲的通用返還�
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|下一局依本遊戲的通用返還率：約 #%。
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|下一局依本遊戲的通用返還率：每步約 #%。
 Ván sau theo tỉ lệ trả của bạn.|下一局依您的專屬返還率。
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|你在本遊戲的抽水：贏得籌碼的#%，本遊戲通用抽水為#%。
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|你在本遊戲的抽水：贏得籌碼的#%，本遊戲通用抽水為#%（因你正在享受儲值優惠，提高#點）。
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|你在本遊戲的抽水：贏得籌碼的#%，本遊戲通用抽水為#%（因你正在享受儲值優惠，降低#點）。
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|進行中的牌局沿用開局時的抽水：贏得籌碼的#%。
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|下一局按本遊戲通用抽水：贏得籌碼的#%。
+Ván sau theo mức phế của bạn.|下一局按你的專屬抽水。
+Mức phế vừa đổi.|抽水剛剛變動。
+Mức phế lúc mở ván: #% trên chip thắng.|開局時的抽水：贏得籌碼的#%。
+Mức phế của bạn ở trò này: #% trên chip thắng.|你在本遊戲的抽水：贏得籌碼的#%。
 Chỉ áp cho tài khoản của bạn.|僅適用於您的帳戶。
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|您在本遊戲的實際返還率：約 #%。
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|您在本遊戲的實際返還率：約 #%（因您正在享有儲值優惠，降低 # 個百分點）。

@@ -231,9 +231,28 @@ const TILE = (() => {
     if (!TRO[id] && !KM_BAI[id]) return false;
     const g = vanDo(id), c = cfgNay(); return c.kmTile?.tile?.[id] !== undefined || (g ? g.tile !== c.tile?.[id] : kmDung[id] !== undefined);
   }
+  // Dem La chi cat phe tren chip nguoi ve nhat thu duoc (g/demla.js dlTra), von giu truoc khong bi cat nen ti le tra that khong tut nhu so diem:
+  // ghi muc phe (100 - muc), khong ghi ti le tra
+  function vietPhe(body, c, k, g) {
+    const e = k?.tile?.demla, chung = c.tile?.demla ?? k?.chung?.demla ?? 95, nay = g ? g.tile ?? 95 : kmDung.demla ?? chung, phe = p => `${vi(100 - p)}% trên chip thắng`, cau = [];
+    if (g) {
+      cau.push(`Ván đang dở giữ mức phế lúc mở ván: ${phe(nay)}.`);
+      if (e === undefined) cau.push(`Ván sau theo mức phế chung của trò: ${phe(chung)}.`);
+      else if (e !== g.tile) cau.push('Ván sau theo mức phế của bạn.');
+    } else if (kmDung.demla !== e) cau.push('Mức phế vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+    if (e !== undefined && (g || kmDung.demla === e)) {
+      const d = k.giam?.demla;
+      cau.push(`Mức phế của bạn ở trò này: ${phe(e)}, mức chung của trò là ${vi(100 - chung)}%${d ? ` (${d > 0 ? 'tăng' : 'giảm'} ${vi(Math.abs(d))} điểm vì bạn đang nhận khuyến mãi nạp)` : ''}. Chỉ áp cho tài khoản của bạn.`);
+    }
+    for (const li of body.querySelectorAll('li')) if (li.innerHTML.includes('trừ 5% phế')) li.innerHTML = li.innerHTML.replace('trừ 5% phế', `trừ ${vi(100 - nay)}% phế`);
+    const x = document.createElement('p'); x.className = 'rule km-chu'; x.textContent = cau.join(' ');
+    const r = [...body.querySelectorAll('.rule')].at(-1); if (r) r.after(x); else body.append(x);
+  }
   function vietKm(id) {
     const body = $('body'); if (!body?.querySelectorAll || body.querySelector('.km-chu') || !kmKhac(id)) return;
-    const c = cfgNay(), k = c.kmTile, e = k?.tile?.[id], bc = laCa(id), g = bc ? null : vanDo(id), chung = c.tile?.[id] ?? k?.chung?.[id] ?? TRO[id]?.macDinh, moi = TRO[id]?.buoc && !bc ? ' mỗi bước' : '', cau = [];
+    const c = cfgNay(), k = c.kmTile, e = k?.tile?.[id], bc = laCa(id), g = bc ? null : vanDo(id);
+    if (id === 'demla') return vietPhe(body, c, k, g);
+    const chung = c.tile?.[id] ?? k?.chung?.[id] ?? TRO[id]?.macDinh, moi = TRO[id]?.buoc && !bc ? ' mỗi bước' : '', cau = [];
     if (g) {
       const p = g.tile ?? TRO[id]?.macDinh ?? (c.tile?.[id] === undefined ? chung : undefined); // van khong ghi muc = mac dinh cua tro
       cau.push(p === undefined ? 'Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.' : `Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng ${vi(p)}%${moi}.`);

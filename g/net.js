@@ -324,7 +324,8 @@
   // Cho g/live.js: chuyen chip giua vi va ban Casino Live. Luu het ban dang choi truoc, xong cong dung phan chenh; khong dong cua so dang mo
   window.taiKhoan = {
     nguoi: () => cur,
-    chuyen: (path, body, ai = cur?.id) => queue(async () => {
+/*{DEV*/    dongBo: () => queue(sync), // g/live.js: may chu bao muc tra vua doi (doiMuc)
+/*LIVE:}*/    chuyen: (path, body, ai = cur?.id) => queue(async () => {
       const cu = await flush(), lech = lechNguoi(ai);
       if (lech) return { ok: false, error: lech };
       if (dirty || treo) return { ok: false, error: 'Không nối được máy chủ' };

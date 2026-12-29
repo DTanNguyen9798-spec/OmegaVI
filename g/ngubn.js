@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|পরের রাউন্ড এই
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|পরের রাউন্ড এই খেলার সাধারণ হারে হবে: প্রায় #%।
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|পরের রাউন্ড এই খেলার সাধারণ হারে হবে: প্রতি ধাপে প্রায় #%।
 Ván sau theo tỉ lệ trả của bạn.|পরের রাউন্ড আপনার নিজস্ব পেআউট হারে হবে।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|এই খেলায় আপনার রেক: জেতা চিপের #%, খেলাটির সাধারণ রেক #%।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার রেক: জেতা চিপের #%, খেলাটির সাধারণ রেক #% (আপনি ডিপোজিট অফারে থাকায় # পয়েন্ট বেশি)।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার রেক: জেতা চিপের #%, খেলাটির সাধারণ রেক #% (আপনি ডিপোজিট অফারে থাকায় # পয়েন্ট কম)।
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|চলমান রাউন্ড শুরুর সময়ের রেকই রাখে: জেতা চিপের #%।
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|পরের রাউন্ড খেলার সাধারণ রেক অনুযায়ী: জেতা চিপের #%।
+Ván sau theo mức phế của bạn.|পরের রাউন্ড আপনার নিজের রেক অনুযায়ী।
+Mức phế vừa đổi.|রেক এইমাত্র বদলেছে।
+Mức phế lúc mở ván: #% trên chip thắng.|রাউন্ড শুরুর সময়ের রেক: জেতা চিপের #%।
+Mức phế của bạn ở trò này: #% trên chip thắng.|এই খেলায় আপনার রেক: জেতা চিপের #%।
 Chỉ áp cho tài khoản của bạn.|শুধু আপনার অ্যাকাউন্টে প্রযোজ্য।
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #%।
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|এই খেলায় আপনার প্রকৃত পেআউট হার: প্রায় #% (আপনি ডিপোজিট অফার নিচ্ছেন বলে # পয়েন্ট কম)।

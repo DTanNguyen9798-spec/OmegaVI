@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|La prochaine manche suit le taux gén�
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|La prochaine manche suit le taux général du jeu : environ #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|La prochaine manche suit le taux général du jeu : environ #% par étape.
 Ván sau theo tỉ lệ trả của bạn.|La prochaine manche suit votre propre taux de redistribution.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Votre prélèvement à ce jeu : #% des jetons gagnés, le prélèvement général du jeu est de #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Votre prélèvement à ce jeu : #% des jetons gagnés, le prélèvement général du jeu est de #% (# points de plus car vous bénéficiez d’une offre de dépôt).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Votre prélèvement à ce jeu : #% des jetons gagnés, le prélèvement général du jeu est de #% (# points de moins car vous bénéficiez d’une offre de dépôt).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|La manche en cours garde le prélèvement de son ouverture : #% des jetons gagnés.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|La prochaine manche suit le prélèvement général du jeu : #% des jetons gagnés.
+Ván sau theo mức phế của bạn.|La prochaine manche suit votre propre prélèvement.
+Mức phế vừa đổi.|Le prélèvement vient de changer.
+Mức phế lúc mở ván: #% trên chip thắng.|Prélèvement à l’ouverture de la manche : #% des jetons gagnés.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Votre prélèvement à ce jeu : #% des jetons gagnés.
 Chỉ áp cho tài khoản của bạn.|S’applique uniquement à votre compte.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Votre taux de redistribution réel à ce jeu : environ #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Votre taux de redistribution réel à ce jeu : environ #% (# points de moins car vous profitez d’une offre de dépôt).
