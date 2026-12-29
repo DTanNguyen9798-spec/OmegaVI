@@ -90,7 +90,7 @@ const DIEM_NGAY = 1000, DIEM_NGAY_CHU = '1.000';
 const activePromos = () => CFG.promos.filter(promoLive);
 
 // ===== Muc cua tung sanh (dan moi vien, chip moi van) do quan tri dat: CFG.sanh = { tro: { sanh: [muc] } }. Khong dat thi tro giu muc cua minh =====
-const SANH_BAN = [{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 5000] }], SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
+const SANH_BAN = [{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 200, 300, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 5000] }], SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
 const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'samloc', 'demla', 'phom', 'xidach', 'caothap', 'lieng', 'maubinh', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
 // Tro da doc muc tu day. Chua noi thi quan tri va may chu khong nhan muc rieng (neu nhan, nguoi choi dat muc cu se bi ghi nghi van oan)
 const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'samloc', 'demla', 'xidach', 'caothap', 'baccarat', 'lieng', 'maubinh'];

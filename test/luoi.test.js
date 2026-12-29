@@ -15,7 +15,7 @@ test('mo phong 100.000 vien: chip doi dung bang thu tru ban, lich su ghi dung', 
   const r = plain(fresh().run(`(() => {
     w.chip = 1e9; const start = w.chip; let spent = 0, won = 0, fired = 0, bad = 0;
     for (let i = 0; i < 100000; i++) {
-      const bet = LU_BETS[rnd(4)], f = LU_FISH[rnd(LU_FISH.length)];
+      const bet = LU_BETS[rnd(LU_BETS.length)], f = LU_FISH[rnd(LU_FISH.length)];
       if (!luShoot(bet)) { bad++; continue; }
       if (rnd(10) === 0) { luRefund(bet); continue; } // vien truot
       const win = luHit(bet, f); spent += bet; won += win; fired++;
@@ -127,7 +127,7 @@ test('moi muc dan cung nhip, phao cham gap nhip; ky nang danh khong doi gia', ()
   assert.deepEqual(ban(`w.chip = 1e6; lu.phao = luPhaoSo(); const x = []; luHit = (b, f) => { x.push([b, f.tra]); return 0; }; lu.fish = [ca()]; luPlace(lu.fish[0]); const n = luBom(lu.fish[0].x, lu.fish[0].y); return [n, w.chip, x.map(v => v[0])];`), [1, 1e6 - 100, [100]]);
 });
 test('sanh: lay tu mucSanh, hong thi mac dinh; muc dan nam trong sanh dang chon', () => {
-  assert.deepEqual(ban(`return luSanhDs().map(x => x.muc);`), [[100, 500], [1000, 5000]]);
+  assert.deepEqual(ban(`return luSanhDs().map(x => x.muc);`), [[100, 200, 300, 500], [1000, 2000, 3000, 5000]]);
   assert.deepEqual(ban(`let hoi; window.mucSanh = id => (hoi = id, [{ id: 'a', ten: 'A', muc: [200, 50] }, { id: 'b', ten: 'B', muc: [2500] }, { id: 'c', ten: 'C', muc: [] }]); luVg = 'vucsau'; const ds = luSanhDs(); w.chip = 1e6; luDoiSanh('b'); luFire(); return [hoi, ds.map(x => x.muc), luBet, lu.shots[0].tra];`), ['vucsau', [[50, 200], [2500]], 2500, 2500]);
   assert.deepEqual(ban(`w.chip = 500; luDoiSanh('lon'); luFire(); return [luBet, w.chip, lu.shots.length];`), [1000, 500, 0]);
 });

@@ -45,7 +45,7 @@ test('máy chủ: chỉ quản trị, có lịch sử và nhật ký, tới ngư
   assert.deepEqual(js(app.qt.mucHop().sanh), {}, 'trong 3 ngày sau khi rời mặc định chưa giới hạn');
   await goi({ pokerdoi: { chinh: [300] } }); app.q("UPDATE config SET json = json_set(json, '$.sanh.poker', json('{\"chinh\":[700]}'))").run();
   assert.deepEqual(js(app.qt.mucHop().sanh), { poker: [700] });
-  await goi({ luoi: { thuong: [200], lon: [9000] } }); assert.deepEqual(js(app.qt.mucHop().sanh.luoi).sort((x, y) => x - y), [100, 200, 500, 1000, 5000, 9000]);
+  await goi({ luoi: { thuong: [200], lon: [9000] } }); assert.deepEqual(js(app.qt.mucHop().sanh.luoi).sort((x, y) => x - y), [100, 200, 300, 500, 1000, 2000, 3000, 5000, 9000]);
   // Phao
   const ph = (doi, them = {}, ai = a) => ai('POST', 'admin/qt/phao', { doi, reason: 'thử pháo', key: crypto.randomUUID(), ...them }), P = { gia: 2, bat: 2, nhip: 3, phi: 5000 };
   assert.equal((await ph({ luoi: { ...P, gia: 3 } }, {}, p)).status, 401);
