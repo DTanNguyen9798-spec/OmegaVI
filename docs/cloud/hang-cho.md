@@ -16,6 +16,9 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Năm bước của luật: (1) `node --test` đạt, không có nhánh bàn giao mới; (2) làm đợt 2 mục 2, mục 1 do phiên khác làm; (3) 45 trò và sảnh DEV, LIVE ở 3 cỡ màn, lỗi tìm ra đã sửa; (4) review độc lập các commit mới; (5) thêm test cho từng lỗi.
 - Còn để ý: Tài Xỉu ở 375x740 nút "Đặt cược" nằm dưới mép màn (chạm ô Tài/Xỉu vẫn đặt được); Keno 360x740 biển nổ hũ đè nút vài giây.
 
+## ĐÃ NHẬN: phòng chung Đếm Lá, Sâm Lốc (29/12 15:35 UTC, ca `ca-2912-1315`)
+Viết bộ nối trên `dev/phong.js`. Phiên khác vui lòng không làm trùng hai trò này.
+
 ## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
 - Người đã đăng nhập chọn mức rồi "Vào bàn": cùng mức ngồi chung bàn, thấy nhau, đối thủ tự động có biệt danh lấp ghế và nhường khi có người vào. Rời bàn, mất mạng, hết giờ thì đánh tự động. Máy chủ chia bài, giữ chip (bảng `pb_coc`); mỗi trang chỉ nhận bài của mình. Tắt máy giữa ván thì mở lại hoàn cọc.
 - Tệp: `dev/phong.js` (lớp phòng dùng chung, cho Đếm Lá, Sâm Lốc, Phỏm, Liêng sau này: viết bộ nối như `dev/phong-tienlen.js`), `dev/phong-web.js`, `dev/phong-tienlen-web.js`, `dev/phong.css`; test `test/phong-ban.test.js`. LIVE không đổi (có test). Đã thử hai tài khoản ở 360x800 và 844x390.
