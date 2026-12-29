@@ -70,6 +70,19 @@ test('quản trị xóa tin, cấm chat: cần quyền, ghi nhật ký', async t
   assert.match(nk[0].detail, /Lan_A.*tin xấu.*chửi bậy/s);
 });
 
+test('xóa tài khoản (tự xóa hoặc công cụ Dev) thì tin chat và lệnh cấm của người đó mất theo', async t => {
+  const m = await mo(t), chu = await m.quan('sep'), a = await m.nguoi('Lan_A'), b = await m.nguoi('Tu_B'), c = await m.nguoi('Hoa_C');
+  for (const x of [a, b, c]) assert.equal((await gui(x, 'tienlen', 'số của tôi 0900')).st, 200);
+  assert.equal((await chu('POST', 'admin/chatbn/cam', { pid: a.id, phut: 10, reason: 'thử xóa' })).st, 200);
+  const dem = id => ['tro_chat', 'tro_chat_cam'].map(b => m.app.q(`SELECT COUNT(*) n FROM ${b} WHERE pid = ?`).get(id).n);
+  assert.equal((await a('POST', 'xoataikhoan', { uid: a.id, pass: MK })).st, 200);
+  assert.deepEqual(dem(a.id), [0, 0]); assert.deepEqual(dem(b.id), [1, 0]);
+  assert.equal((await m.khach()('POST', 'dev/delete', { pid: b.id })).st, 200);
+  assert.deepEqual(dem(b.id), [0, 0]); assert.deepEqual(dem(c.id), [1, 0]);
+  m.app.q("UPDATE players SET name = 'Hoa_D' WHERE id = ?").run(c.id); // doi ten thuong thi giu tin
+  assert.deepEqual(dem(c.id), [1, 0]);
+});
+
 test('LIVE không có chat: không có đường API, không phát tệp', async t => {
   const m = await mo(t, create);
   assert.ok(!Object.keys(m.app.routes).some(k => /\/chat/.test(k)));

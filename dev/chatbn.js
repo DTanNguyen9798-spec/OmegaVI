@@ -8,7 +8,11 @@ function gan({ store, Err, player, admin, getPlayer, reason, lim, cfg, baoTri, G
   const { db, q, audit } = store, loi = (st, m) => { throw new Err(st, m); };
   db.exec(`CREATE TABLE IF NOT EXISTS tro_chat(id INTEGER PRIMARY KEY AUTOINCREMENT, tro TEXT NOT NULL, pid INTEGER NOT NULL, nd TEXT NOT NULL, at INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS tro_chat_tro ON tro_chat(tro, id);
-    CREATE TABLE IF NOT EXISTS tro_chat_cam(pid INTEGER PRIMARY KEY, den INTEGER NOT NULL);`);
+    CREATE TABLE IF NOT EXISTS tro_chat_cam(pid INTEGER PRIMARY KEY, den INTEGER NOT NULL);
+    -- xoa tai khoan (tu xoa, hay cong cu Dev): tin chat la chu cua nguoi choi, bo theo. Xoa han hoac an danh thanh da_xoa_
+    CREATE TRIGGER IF NOT EXISTS tro_chat_andanh AFTER UPDATE OF name ON players WHEN NEW.locked = 1 AND NEW.name LIKE 'da\\_xoa\\_%' ESCAPE '\\'
+      BEGIN DELETE FROM tro_chat WHERE pid = NEW.id; DELETE FROM tro_chat_cam WHERE pid = NEW.id; END;
+    CREATE TRIGGER IF NOT EXISTS tro_chat_xoatk AFTER DELETE ON players BEGIN DELETE FROM tro_chat WHERE pid = OLD.id; DELETE FROM tro_chat_cam WHERE pid = OLD.id; END;`);
   const phong = tro => GAMES.some(g => g.id === tro) ? tro : loi(400, 'Không có trò này.');
   const camDen = pid => { const x = q('SELECT den FROM tro_chat_cam WHERE pid = ?').get(pid); return x && x.den > nay() ? x.den : 0; };
   const xem = c => {
