@@ -78,8 +78,8 @@
     let o = document.querySelector('#body .msg');
     if (!o) { o = document.createElement('p'); o.className = 'msg'; $('body').querySelector('h2')?.after(o); }
     o.setAttribute('role', 'status');
-    const cau = /Tỉ lệ trả thật .+?%( mỗi bước)?/.exec(document.querySelector('#body .km-chu')?.textContent)?.[0]; // dong duoi luat (g/tile.js) da ghi muc nay; nhac lai o dong tin cho de thay
-    o.textContent = 'Tỉ lệ trả vừa đổi.' + (cau ? ` ${cau}.` : '');
+    const cau = /(Tỉ lệ trả thật .+?%( mỗi bước)?|Mức phế của bạn .+?% trên chip thắng)/.exec(document.querySelector('#body .km-chu')?.textContent)?.[0]; // dong duoi luat (g/tile.js) da ghi muc nay; nhac lai o dong tin cho de thay
+    o.textContent = (tro === 'demla' ? 'Mức phế vừa đổi.' : 'Tỉ lệ trả vừa đổi.') + (cau ? ` ${cau}.` : '');
     return true;
   }
 /*LIVE:}*/  // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }

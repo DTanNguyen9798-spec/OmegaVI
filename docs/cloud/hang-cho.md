@@ -113,6 +113,18 @@ Theo lời chủ dự án "có áp thêm luôn" (trả lời câu 1 của mục 
 - Chưa áp: Baccarat khi quản trị chưa đặt mức chung (các cửa lệch nhau 13 điểm, một mức chung sẽ cắt cửa Con, Cái khoảng 14 điểm). Đặt mức chung cho Baccarat thì khuyến mãi giảm được.
 - Còn thiếu: cược Casino Live theo mức riêng không nằm trong số đo công bố và cầu dao tự ngừng (`minhbach.js`, `dev/caudao.js`).
 
+## Sửa hai lỗi review của 3d0b2e3 (agent, 29/12) — XONG DEV, CHƯA GỘP, CHƯA REVIEW
+- Đếm Lá: giữ nguyên cách tính; chữ người chơi, biên lai, bảng quản trị ghi "phế X% trên chip thắng" (đo 2.150 ván: mức 95/93/85 trả thật 95,37/95,05/93,75%). Bàn Live: bị từ chối vì mức đổi thì đồng bộ ngay, đóng mở lại bàn là đặt được.
+- Đã tự chọn: Tiến Lên, Phỏm, Liêng, Mậu Binh giữ cách ghi cũ vì mức giảm đúng tỉ lệ (93 so 95: 97,9%; 85 so 95: 89,5-89,7%); Sâm Lốc cũng giữ (97,95%, 89,8%). Con số tuyệt đối vẫn tùy cách đánh (người chơi giả lập: Phỏm chỉ thu về khoảng 64% ở mức 95), chủ dự án muốn đổi cách ghi thì nói.
+
+## Review 7c4ad31 và bốn việc nhỏ (agent, 29/12) — XONG DEV, CHƯA GỘP
+- Review 7c4ad31: sửa lỗi Đếm Lá, sau khi chia hay đánh bàn bài vẽ lại làm mất dòng mức phế và quay về "phế 5%".
+- Bàn Live: câu từ chối vì mức đổi nay đúng việc (đóng bàn mở lại / đợi ván sau / cả hai), dùng câu đã có bản dịch. LIVE không đổi.
+- Trang quản trị (Chromium thật, 1280 và 360 px): Chủ duyệt được lệnh rút 30.000 chip của mình, hết cảnh báo "Chưa có người thứ hai".
+- Hai lỗi nạp (tìm lệnh chờ cũ; "Đã cộng cho người khác" sau chuyển thêm): đã sửa từ trước, test G và I trong `test/nap-sua.test.js` đạt.
+- Còn thấy, chưa sửa: mục "Lệnh lớn chờ duyệt" chỉ ghi ngưỡng 10 triệu dù rút bị giữ ở 25.000; cảnh báo vẫn ghi "chờ người thứ hai" với Chủ; Phỏm, Liêng, Mậu Binh vẽ lại bàn có thể mất dòng mức riêng.
+- `node --test`: 1839/1839.
+
 ## Việc của phiên `dem-2712` (không còn chạy từ 28/12 03:22 UTC)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
 - Đã hết (kiểm 28/12): Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.

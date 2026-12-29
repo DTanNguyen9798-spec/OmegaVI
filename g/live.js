@@ -14,11 +14,13 @@
   const tongO = o => Object.values(o).reduce((a, b) => a + b, 0), cong = (...l) => { const r = {}; for (const o of l) for (const k in o) r[k] = (r[k] || 0) + o[k]; return r; };
   const gon = v => v < 1e4 ? fmt(v) : v < 1e6 ? `${fmt(Math.floor(v / 100) / 10)}k` : v < 1e9 ? `${fmt(Math.floor(v / 1e5) / 10)}tr` : `${fmt(Math.floor(v / 1e8) / 10)}tỷ`;
   const nguoi = () => window.taiKhoan?.nguoi();
-  async function goi(path, body) {
+/*{DEV*/  // Muc tra cua nguoi nay vua doi (khuyen mai bat dau, het) luc ban dang mo: lay cau hinh moi ngay nhu g/net.js, mo lai ban la dung muc
+  const dongBoMuc = async r => { if (r.doiMuc) await window.taiKhoan?.dongBo?.(); return r; };
+/*LIVE:}*/  async function goi(path, body) {
     const h = new AbortController(), t = setTimeout(() => h.abort(), 6000);
     try {
       const r = await fetch('/api/live' + path, { signal: h.signal, ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) });
-      return { ...await r.json(), ok: r.ok, status: r.status };
+      return /*{DEV*/await dongBoMuc(/*LIVE:}*/{ ...await r.json(), ok: r.ok, status: r.status }/*{DEV*/)/*LIVE:}*/;
     } catch { return { ok: false, status: 0, error: 'Không nối được máy chủ' }; } finally { clearTimeout(t); }
   }
 
@@ -366,7 +368,6 @@
   async function doiMuc(s, l, uid, loiCu) {
     const tro = s.id.replace(/-vip$/, '');
     s.bay = { ma: l.ma, cua: {} }; veO(); // giu cho: khong gui lenh khac trong luc doi
-    dispatchEvent(new Event('online')); await taiKhoan.chuyen('', {}, -1); // net.js xep hang lay cau hinh; lenh sau cung hang, sai nguoi nen khong gui gi, chi de doi hang chay xong
     s.bay = null; s.cho = {};
     if (S !== s) { if (s.xoaSau === l.van && S?.id !== s.id) await goi('/xoa', { uid, ban: s.id, van: l.van }); return hoi(true); }
     const e = CFG.kmTile?.tile?.[tro], moi = e ?? CFG.tile?.[tro];
