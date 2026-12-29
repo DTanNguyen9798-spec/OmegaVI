@@ -748,7 +748,7 @@ Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms 
 - Khôi phục bị tắt ngang: `donDo` dọn thư mục `tam-nap-*` (có bản sao dữ liệu và `khoa-bi-mat`) và `dang-khoi-phuc.json.*.tam`.
 - Bàn cá mức riêng: mẻ luôn ghi `cb.ap.ca` (rỗng là `{}`) nên máy soi và `minhbach.js` không còn lấy trần 99% cho mẻ mới; khóa nhóm thành `luoi:90:{}`. Mẻ ghi trước đó vẫn tính như cũ tới khi hết cửa sổ soi.
 - `/api/may-chu/trang-thai`: phải gửi thêm mã tính từ `khoa-bi-mat` (công cụ điều khiển tự gửi); gọi tay không mã nhận 404.
-- Chưa có người khác review. Còn lại: sao lưu bị tắt ngang vẫn để `tam-*` (có khóa) trong thư mục sao lưu.
+- Đã có agent khác review. Sao lưu bị tắt ngang: `tam-*` trong thư mục sao lưu được dọn ở lần sao lưu hay bật máy sau, khi đã quá một giờ và bên trong chỉ có tệp do công cụ ghi.
 
 ## Ca `ca-2912-0815` (29/12, từ 08:15 UTC): review các commit chưa ai xem rồi sửa (DEV) — CHƯA GỘP
 Đã làm:
@@ -787,10 +787,11 @@ Gợi ý ngoại lệ (chơi một mình, không cần bàn chung): các máy qu
 Đã tự chọn:
 - Khách chưa đăng nhập: chơi một mình như cũ, có dòng mời đăng nhập.
 - Bàn chung áp mức của bàn (ví dụ Baccarat ít nhất 10.000 chip).
-- Ván đặt trước kết quả không rút hũ; bên tự kiểm biên lai sẽ báo không khớp cam kết, chưa tách khỏi thống kê tỉ lệ trả.
+- Ván đặt trước kết quả không rút hũ; biên lai ghi là ván bị ép (không đưa hạt ra để kiểm), lãi lỗ vào nguồn "Ván thử bị ép", không vào tỉ lệ trả, doanh số, điều kiện cược.
 - Rồng Hổ DEV bỏ hình đầu rồng, đầu hổ trên nỉ (một dòng CSS cuối `dev/banchung.css`).
 - Ba bài Chromium của bàn Live chặn `dev/banchung.js` để thử bản bàn dựng sẵn (LIVE vẫn có); phép so tiền giữ nguyên.
-- Phần đụng chip trong `live.js` chưa có agent Opus soát riêng.
+- Phần đụng chip trong `live.js` đã có agent Opus soát riêng (29/12): không thấy tạo, mất hay trả chip hai lần. Đã sửa: kịch bản Rồng Hổ, Baccarat ra sai lá khi giấy bài của trò chơi một mình đã bị xáo.
+- Kết quả đặt trước bị dùng ở ván kế của bàn, kể cả ván không ai đặt cược.
 
 
 ## Chat trong trò và ghế máy không chữ "Máy" (29/12, DEV) — CHƯA GỘP

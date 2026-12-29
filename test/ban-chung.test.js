@@ -14,7 +14,7 @@ async function mo(t, tao = taoDev) {
     app.q('UPDATE players SET w = ? WHERE id = ?').run(JSON.stringify({ ...blank(), chip }), uid);
     assert.equal((await c('POST', 'live/nap', { uid, ver: app.q('SELECT ver FROM players WHERE id = ?').get(uid).ver, so: chip })).st, 200);
     let so = 0;
-    return { uid, ten, dat: (ban, van, cua) => c('POST', 'live/dat', { uid, ban, van, cua, ma: `lenh-${uid}-${++so}-0000` }), chip: () => app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(uid).chip, ngoi: ban => ngoi(c.ck(), ban) };
+    return { uid, ten, goi: c, dat: (ban, van, cua) => c('POST', 'live/dat', { uid, ban, van, cua, ma: `lenh-${uid}-${++so}-0000` }), chip: () => app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(uid).chip, ngoi: ban => ngoi(c.ck(), ban) };
   };
   const ngoi = (ck, ban) => new Promise(ok => {
     const tin = [];
@@ -65,6 +65,40 @@ test('kết quả sắp sẵn của quản trị áp dụng ở bàn chung (cả
   assert.deepEqual(kq, { n: 0, ep: 1 });
   assert.equal(a.chip(), 100000 - 110 + LUAT.roulette.tra({ n0: 10, red: 100 }, kq)); assert.equal(b.chip(), 99900);
   assert.equal(app.q('SELECT COUNT(*) n FROM dev_cho').get().n, 0, 'dung mot lan'); assert.deepEqual(app.casino.kiem(), []);
+});
+
+test('mọi kịch bản sắp sẵn ra đúng bài ở bàn chung, kể cả khi giấy bài của trò chơi một mình đã bị xáo', async t => {
+  const { app, khach, nguoi } = await mo(t), a = await nguoi('lan_1'), { hopLuat } = require('../choi.js');
+  const CA = { longho: { hoa: q => q.win === 'h' && q.d[0] === 13, rong: q => q.d[0] === 13 && q.t[0] === 14, suyt: q => q.d[0] === 12 && q.t[0] === 13 },
+    baccarat: { hoa: q => q.win === 't' && q.ps === 9 && q.p.length === 2, laba: q => q.win === 'b' && q.bs === 8 && q.b.length === 3, hoalaba: q => q.win === 't' && q.p.length === 3, suyt: q => q.ps === 8 && q.bs === 9 },
+    sicbo: { boba: q => q.d.join() === '6,6,6', tong4: q => q.d.join() === '1,1,2', suyt: q => q.d.join() === '6,6,5' },
+    xocdia: { bondo: q => q.d.join() === '1,1,1,1', bontrang: q => q.d.join() === '0,0,0,0', bado: q => q.d.join() === '1,1,1,0', suyt: q => q.d.join() === '1,1,1,0' } };
+  await Promise.all(Object.entries(CA).map(async ([tro, kbs]) => {
+    const ta = await a.ngoi(tro); let sau = 0;
+    for (const [kb, dung] of Object.entries(kbs)) {
+      hopLuat('for (let i = 0; i < 9; i++) bnShoe(6)');
+      const v = await ta.cho('van', g => g.van > sau); assert.equal((await khach()('POST', 'dev/next', { tro, kb })).st, 200);
+      const kq = await ta.cho('mo', g => g.van >= v.van && g.kq.ep); assert.ok(dung(kq.kq), `${tro} ${kb}: ${JSON.stringify(kq.kq)}`); sau = kq.van;
+    }
+  }));
+});
+
+test('ván bị ép ở bàn chung: biên lai ghi là ép, không vào thống kê tỉ lệ trả, doanh số, số dư vẫn khớp; ván thường vẫn vào', async t => {
+  const { app, khach, nguoi } = await mo(t), a = await nguoi('lan_1'), ta = await a.ngoi('roulette'), tro = () => app.q("SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = 'roulette'").get(a.uid);
+  const lech = () => app.q('SELECT chip - so_chip + cho + live n FROM so_du WHERE pid = ?').get(a.uid).n, dau = lech();
+  // may nang tai thi lenh dat co the toi sau luc khoa (409): dat lai o van sau
+  const choi = async (sau, cua, kb) => { for (;;) { const v = await ta.cho('van', g => g.van > sau), r = await a.dat('roulette', v.van, cua); if (r.st === 409) { sau = v.van; continue; } assert.equal(r.st, 200, JSON.stringify(r.j)); if (kb) assert.equal((await khach()('POST', 'dev/next', { tro: 'roulette', kb })).st, 200); const q = await ta.cho('mo', g => g.van === v.van); if (!kb || q.kq.ep) return q; assert.fail('kich ban toi muon hon luc mo'); } };
+  const ep = await choi(0, { n5: 100 }, 'trungso'); assert.deepEqual(ep.kq, { n: 5, ep: 1 });
+  assert.equal(app.q('SELECT ep FROM lv_cuoc WHERE van = ?').get(ep.van).ep, 1);
+  assert.deepEqual({ ...tro() }, { dat: 0, tra: 0, van: 0 }); assert.equal(app.q("SELECT TOTAL(van) n FROM tro_ngay WHERE tro = 'roulette'").get().n, 0);
+  assert.deepEqual({ ...app.q("SELECT vao, ra FROM nguon_nguoi WHERE pid = ? AND nguon = 'epbai'").get(a.uid) }, { vao: 3500, ra: 0 });
+  assert.equal(lech(), dau, 'so chip van khop');
+  const bl = async van => (await a.goi('GET', `bienlai/mot?van=live:roulette:${van}`)).j, b1 = await bl(ep.van);
+  assert.equal(b1.congBang.trangThai, 'ep'); assert.equal(b1.congBang.hat, undefined); assert.equal(b1.khop, true); assert.equal(b1.tra, 3600);
+  assert.deepEqual(require('../minhbach.js').doVan(app.q, { roulette: 1 }, {}), {});
+  const that = await choi(ep.van, { red: 200 }); assert.equal(that.kq.ep, undefined);
+  assert.equal(tro().van, 1); assert.equal(tro().dat, 200); assert.equal(lech(), dau); assert.equal((await bl(that.van)).congBang.trangThai, 'kiem_duoc');
+  assert.equal(require('../minhbach.js').doVan(app.q, { roulette: 1 }, {}).roulette.n, 1); assert.deepEqual(app.casino.kiem(), []);
 });
 
 test('mục Casino Live bản DEV: chưa nối nhà cung cấp thì danh sách rỗng; trang nạp tệp bàn chung', async t => {

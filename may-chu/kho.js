@@ -68,9 +68,9 @@ function chepLe(tu, den, ds) { // tra ve so tep khong tim thay o noi chep
 function saoLuu({ duLieu, thuMuc, may, tenMay, loai, cheDo, cauHinh }) {
   const nguon = path.join(duLieu, DB); donDo(duLieu); // lan khoi phuc truoc bi ngat (co the da tra tep DB ma chua tra -wal): don cho xong roi moi chep
   if (!fs.existsSync(nguon)) throw new Error('Máy này chưa có dữ liệu để sao lưu.');
-  fs.mkdirSync(thuMuc, { recursive: true, mode: 0o700 }); duCho(thuMuc, coCua(duLieu));
+  fs.mkdirSync(thuMuc, { recursive: true, mode: 0o700 }); donTam(thuMuc); duCho(thuMuc, coCua(duLieu));
   const ten = `${luc()}_${loai}_${may}`; if (!TEN_BAN.test(ten)) throw new Error('Tên bản sao lưu không đúng.');
-  const tam = fs.mkdtempSync(path.join(thuMuc, 'tam-')), f = path.join(tam, DB);
+  const tam = fs.mkdtempSync(path.join(thuMuc, 'tam-sao-luu-')), f = path.join(tam, DB);
   try {
     const d = new DatabaseSync(nguon, { readOnly: true }); try { d.exec('PRAGMA busy_timeout=10000'); d.prepare('VACUUM INTO ?').run(f); } finally { d.close(); }
     const ok = lanh(f); if (ok !== 'ok') throw new Error(`Bản sao hỏng (${ok}), đã bỏ. Các bản cũ còn nguyên.`);
@@ -84,6 +84,21 @@ function saoLuu({ duLieu, thuMuc, may, tenMay, loai, cheDo, cauHinh }) {
     let thieuLe = 0; try { thieuLe = chepLe(path.join(duLieu, LE), path.join(thuMuc, LE), maLe(path.join(thuMuc, ten, DB))); } catch (e) { throw new Error(`Cơ sở dữ liệu đã sao lưu (${ten}), nhưng chép tệp quảng cáo thất bại: ${e.message}`); }
     return { ten, ...tin, thieuLe };
   } finally { fs.rmSync(tam, { recursive: true, force: true }); }
+}
+// Sao luu bi tat ngang con de lai thu muc tam (ban chep co so du lieu va khoa bi mat). Chi bo khi du ca bon dieu: dung dang ten saoLuu dat, la thu muc that (khong phai lien ket),
+// ben trong chi co tep saoLuu ghi ra, va da mot gio khong ai ghi (may khac co the dang sao luu vao cung noi nay). Ten cu 'tam-' + 6 ky tu de trung ten nguoi dung dat,
+// nen da co thong-tin.json (ban chep da du) thi khong dung toi. Ban that co ten TEN_BAN nen khong bao gio khop
+const TAM_SL = /^tam-(sao-luu-)?[A-Za-z0-9]{6}$/, TEP_TAM = new Set([DB, DB + '-journal', KHOA, 'may-chu.json', TIN]), laTepTam = x => TEP_TAM.has(x) || /^thong-tin\.json\.[0-9a-f]{8}\.tam$/.test(x);
+function donTam(thuMuc) {
+  let ds = []; try { ds = fs.readdirSync(thuMuc, { withFileTypes: true }); } catch { return; }
+  for (const x of ds) {
+    const m = x.isDirectory() && TAM_SL.exec(x.name); if (!m) continue;
+    try {
+      const d = path.join(thuMuc, x.name), trong = fs.readdirSync(d, { withFileTypes: true });
+      if (!trong.every(t => t.isFile() && laTepTam(t.name)) || !m[1] && (!trong.length || trong.some(t => t.name === TIN))) continue;
+      if (Date.now() - Math.max(...[d, ...trong.map(t => path.join(d, t.name))].map(f => fs.statSync(f).mtimeMs)) > 36e5) fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    } catch {} // dang bi giu: lan sau don, khong chan sao luu
+  }
 }
 function danhSach(thuMuc) {
   let ds = []; try { ds = fs.readdirSync(thuMuc, { withFileTypes: true }); } catch (e) { if (!['ENOENT', 'ENOTDIR'].includes(e.code)) throw e; }
@@ -173,5 +188,5 @@ const phu = (viec, tham) => new Promise((ok, loi) => {
   w.once('message', m => { x = m; w.terminate(); }); w.once('error', loi);
   w.once('exit', () => x ? ('loi' in x ? loi(new Error(x.loi)) : ok(x.kq)) : loi(new Error('Luồng phụ dừng giữa chừng.')));
 });
-module.exports = { phu, duCho, dangMo, donDo, dauVan, khop, danhSach, kiemBan, DB, KHOA, TEN_BAN };
+module.exports = { phu, duCho, dangMo, donDo, donTam, dauVan, khop, danhSach, kiemBan, DB, KHOA, TEN_BAN };
 if (!isMainThread && workerData?.khoViec) (async () => VIEC[workerData.khoViec](workerData.tham))().then(kq => parentPort.postMessage({ kq }), e => parentPort.postMessage({ loi: e.message }));

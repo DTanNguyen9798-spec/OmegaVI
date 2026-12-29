@@ -39,8 +39,9 @@ function doVan(q, moc, banThem) {
   const coLive = q("SELECT 1 FROM sqlite_master WHERE name = 'lv_cuoc'").get(), ban = JSON.stringify(banThem);
   // Cuoc theo muc rieng (cot tile, live.js) khong do chung voi muc cong bo: moi muc mot nhom, cung khoa voi van rieng o tren. Trong mot van, cac cuoc cung muc la mot quan sat. Kho cu chua co cot thi moi cuoc la muc chung
   const coMuc = !!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get();
+  const boEp = q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get() ? 'AND l.ep = 0 ' : ''; // van bi ep ket qua khong phai mau do
   const khoaLive = x => x.tile === null ? x.tro : `${x.tro}:${x.tile}`; // ghep o JS: cot REAL ghep trong SQLite ra '94.0', lech khoa '94' cua choi_van
-  const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra, ${coMuc ? 'l.tile' : 'NULL'} tile FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0 AND l.${AI}),
+  const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra, ${coMuc ? 'l.tile' : 'NULL'} tile FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0 ${boEp}AND l.${AI}),
     h AS (SELECT c.* FROM c CROSS JOIN m ON m.tro = c.tro WHERE c.van >= m.luc)`; // CROSS JOIN: doc lv_cuoc truoc, tra moc theo tro. De SQLite tu chon thi no quet lai ca lv_cuoc cho moi tro (16 giay voi 100.000 dong)
   if (coLive) {
     for (const x of q(`WITH ${LIVE}, v AS (SELECT tro, tile, SUM(dat) d, SUM(tra) t FROM h GROUP BY tro, tile, ban, van) SELECT tro, tile, ${TONG} FROM v GROUP BY tro, tile`).all(ds, ban)) cong(khoaLive(x), x);

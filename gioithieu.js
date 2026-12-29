@@ -168,7 +168,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   // lay tong dat ca van (kq.tong) doi voi tong nhan (ban ca: kq.thu). Van chua chot thi chua tinh; van xong tinh vao ngay chot
   function gomNgay(d) {
     const [a, b] = khoangNgay(d), o = new Map(), mot = pid => { let x = o.get(pid); if (!x) o.set(pid, x = { ds: 0, nhan: 0 }); return x; };
-    if (coBang('lv_cuoc')) for (const x of q('SELECT pid, SUM(MIN(dat, ABS(tra - dat))) n FROM lv_cuoc WHERE tra IS NOT NULL AND hoan = 0 AND van >= ? AND van < ? GROUP BY pid').all(a, b)) mot(x.pid).ds += x.n;
+    if (coBang('lv_cuoc')) for (const x of q(`SELECT pid, SUM(MIN(dat, ABS(tra - dat))) n FROM lv_cuoc WHERE tra IS NOT NULL AND hoan = 0${q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get() ? ' AND ep = 0' : ''} AND van >= ? AND van < ? GROUP BY pid`).all(a, b)) mot(x.pid).ds += x.n;
     if (coBang('choi_van')) for (const x of q(`SELECT pid, TOTAL(CASE
         WHEN json_extract(kq, '$.nhieu') IS NULL THEN MIN(dat, ABS(tra - dat))
         WHEN json_extract(kq, '$.live.done') AND json_extract(kq, '$.lai') IS NULL THEN MIN(json_extract(kq, '$.tong'), ABS(COALESCE(json_extract(kq, '$.thu'), tra - hu) - json_extract(kq, '$.tong')))

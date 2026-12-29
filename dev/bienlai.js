@@ -19,13 +19,13 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
     const [, ban, so] = MA_LIVE.exec(van) ?? [], c = ban && q('SELECT * FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').get(Number(so), ban, pid);
     if (!c) return null;
     const t = q('SELECT * FROM lv_van WHERE van = ? AND ban = ?').get(c.van, ban), s = q('SELECT SUM(dat) dat, SUM(tra) tra, COUNT(*) n FROM lv_cuoc WHERE van = ? AND ban = ?').get(c.van, ban);
-    const cbv = cbLive?.bienLai(c.van, ban, pid), tra = c.tra ?? 0;
+    const cbv = cbLive?.bienLai(c.van, ban, pid), tra = c.tra ?? 0, ep = !!c.ep && !c.hoan; // ep: ket qua do quan tri sap, khong dua hat ra de kiem
     if (cbv?.ap && c.tile != null) cbv.ap = { ...cbv.ap, tile: c.tile, rieng: true }; // cuoc nay tra theo muc rieng cua nguoi do (live.js)
     return {
       van, tro: banThem[ban] ?? ban, live: true, phien: phienCua(cbv), luc: c.van, dat: c.dat, tra, hu: c.hu ?? 0, lai: c.tra === null ? 0 : tra - c.dat,
       khop: c.hoan ? tra === c.dat : c.tra === null || !!t && t.dat === s.dat && t.tra === s.tra && t.nguoi === s.n,
       soSau: null, dong: [],
-      congBang: { trangThai: c.hoan ? 'hoan' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...cbv, ...(c.huThu && cbv?.hat && { huThu: c.huThu }) },
+      congBang: { trangThai: c.hoan ? 'hoan' : ep ? 'ep' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...(!ep && cbv), ...(c.huThu && cbv?.hat && { huThu: c.huThu }) },
       buoc: [{ ma: van, luc: c.van, cuoc: { cua: JSON.parse(c.cua) }, dat: c.dat, tra }], kq: doc(t?.kq),
     };
   }

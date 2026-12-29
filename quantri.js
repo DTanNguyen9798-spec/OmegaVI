@@ -131,7 +131,13 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     for (const x of q('SELECT v.pid, v.chip + (SELECT COALESCE(SUM(dat), 0) FROM lv_cuoc c WHERE c.pid = v.pid AND c.tra IS NULL) + (SELECT COALESCE(SUM(dat), 0) FROM lv_ngoai n WHERE n.pid = v.pid AND n.tra IS NULL AND n.huy = 0) n FROM lv_vi v JOIN so_du s ON s.pid = v.pid').all()) { q('UPDATE so_du SET live = ? WHERE pid = ?').run(x.n, x.pid); moLive.push([x.pid, x.n]); }
   });
 
-  // Goi sau khi dev.js da tao bang dev_so
+/*{DEV*/  // Van ban chung bi ep ket qua (lv_cuoc.ep, live.js): khong vao so cua tro; lai lo ghi nguon 'epbai'. Trigger chua biet cot nay thi tao lai
+  tx(() => {
+    const c2 = q("SELECT sql FROM sqlite_master WHERE type = 'trigger' AND name = 'so_lv_c2'").get()?.sql;
+    if (!c2 || c2.includes('NEW.ep') || !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get()) return;
+    db.exec(`DROP TRIGGER so_lv_c2; ${c2.replaceAll('NEW.hoan = 0', 'NEW.hoan = 0 AND NEW.ep = 0')}`);
+  });
+/*LIVE:}*/  // Goi sau khi dev.js da tao bang dev_so
   // tran = tong chip mon loai chip duoc phat tu truoc toi nay, da = da phat. DEV: mon co truoc cot nay chua co muc nen tam khong doi duoc. LIVE: chua co muc la khong gioi han, chi Chu dat duoc nhu vay
   function themTran() {
     if (!q("SELECT 1 FROM pragma_table_info('mon') WHERE name = 'tran'").get()) tx(() => db.exec(`ALTER TABLE mon ADD COLUMN tran INTEGER; ALTER TABLE mon ADD COLUMN da INTEGER NOT NULL DEFAULT 0;

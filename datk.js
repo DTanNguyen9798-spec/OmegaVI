@@ -125,7 +125,8 @@ function soiHet(db, run, luc = Date.now()) {
   const doc = q('SELECT van, tro, luc, dat * 1.0 dat, tra * 1.0 tra, kb FROM choi_van INDEXED BY choi_van_mb WHERE pid = ? AND van IS NOT NULL AND luc >= ? ORDER BY van');
   // Cuoc Live theo muc rieng (cot tile, live.js) so voi muc cua chinh cuoc do nhu van choi mot minh; NULL hay kho cu chua co cot: muc chung
   const coMuc = coLive && !!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get();
-  const docLive = coLive && q(`SELECT ban, van luc, dat * 1.0 dat, tra * 1.0 tra, ${coMuc ? 'tile' : 'NULL'} tile FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0`);
+  const boEp = coLive && q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get() ? ' AND ep = 0' : ''; // van bi ep ket qua: khong tinh vao thang bat thuong
+  const docLive = coLive && q(`SELECT ban, van luc, dat * 1.0 dat, tra * 1.0 tra, ${coMuc ? 'tile' : 'NULL'} tile FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0${boEp}`);
   const loc = function* (l) { for (const x of l) if (x.luc >= tu) { const tro = BAN[x.ban] ?? x.ban; yield { tro, luc: x.luc, dat: x.dat, tra: x.tra, r: luat.rMuc(tro, x.tile) }; } };
   let nguoi = 0, van = 0, soThu = 0;
   for (const { id } of q("SELECT id FROM players WHERE loai = 'nguoi' AND name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\'").all()) {

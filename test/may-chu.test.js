@@ -339,6 +339,20 @@ fs.renameSync = (a, b) => { if (o === 'dau' && path.basename(b) === 'dang-khoi-p
   kho.donDo(path.join(d, 'khong-co'));
 });
 
+test('sao lưu bị tắt ngang: thư mục tạm (có khóa bí mật) được dọn sau một giờ; bản thật, thư mục lạ và lần đang chép không bị đụng', { timeout: 200000 }, async t => {
+  const { d, dh, m, duLieu } = dung(t), thuMuc = path.join(d, 'sao-luu'), that = await dh.saoLuuNgay(m.ma), chan = path.join(d, 'chan-sl.js'), xua = new Date(Date.now() - 2 * 36e5);
+  const lui = x => { for (const f of fs.readdirSync(x)) fs.utimesSync(path.join(x, f), xua, xua); fs.utimesSync(x, xua, xua); }, tao = (ten, tep) => { const x = path.join(thuMuc, ten); fs.mkdirSync(x); for (const f of tep) fs.writeFileSync(path.join(x, f), 'x'); lui(x); return ten; };
+  fs.writeFileSync(chan, `const fs = require('node:fs'), path = require('node:path'), c = fs.copyFileSync; fs.copyFileSync = (a, b, m) => { const x = c(a, b, m); if (path.basename(b) === 'khoa-bi-mat' && /^tam-/.test(path.basename(path.dirname(b)))) process.kill(process.pid, 'SIGKILL'); return x; };`);
+  const r = spawnSync(process.execPath, ['-r', chan, '-e', 'require(process.argv[1]).phu("saoLuu", JSON.parse(process.argv[2]))', path.join(ROOT, 'may-chu', 'kho.js'), JSON.stringify({ duLieu, thuMuc, may: m.ma, tenMay: 'A', loai: 'tay', cheDo: 'dev' })], { encoding: 'utf8', timeout: 30000 }); assert.equal(r.signal, 'SIGKILL', r.stderr);
+  const [rac] = fs.readdirSync(thuMuc).filter(x => /^tam-/.test(x)); assert.ok(fs.existsSync(path.join(thuMuc, rac, kho.KHOA)));
+  const cu = tao('tam-aB3dE9', [kho.DB, kho.KHOA]), giu = [tao('tam-ghichu', [kho.DB, 'cua-toi.txt']), tao('tam-anhtoi', []), tao('tam-banday', [kho.DB, kho.KHOA, 'thong-tin.json']), tao('tam-sao-luu-cua-toi', [kho.DB])];
+  lui(path.join(thuMuc, that.ten)); kho.donTam(thuMuc);
+  assert.deepEqual([rac, cu].map(x => fs.existsSync(path.join(thuMuc, x))), [true, false], 'chưa đủ một giờ thì có thể máy khác đang chép');
+  lui(path.join(thuMuc, rac)); const moi = await dh.saoLuuNgay(m.ma);
+  assert.deepEqual(fs.readdirSync(thuMuc).sort(), [...giu, that.ten, moi.ten].sort()); for (const b of [that, moi]) kho.kiemBan({ thuMuc, ten: b.ten, cheDo: 'dev' });
+  kho.donTam(path.join(d, 'khong-co'));
+});
+
 test('công cụ bị giết lúc đang nạp dữ liệu khi chuyển máy: quay về rồi chuyển lại đúng máy đích đó, dữ liệu và khóa cũ của nó còn nguyên', { timeout: 300000 }, async t => {
   const { d, m, duLieu } = dung(t), DO = 'dang-khoi-phuc.json', doc = x => [chip(x), fs.readFileSync(path.join(x, kho.KHOA), 'utf8')], moi = doc(duLieu);
   const goc = path.join(d, 'goc-cu'); fs.mkdirSync(goc); fs.copyFileSync(path.join(duLieu, kho.DB), path.join(goc, kho.DB)); fs.writeFileSync(path.join(goc, kho.KHOA), 'khoa-cu'); sua(goc, 999); const cu = doc(goc);

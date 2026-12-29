@@ -62,6 +62,8 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
 
 /*{DEV*/  // Muc tra rieng cua tung nguoi (dev/kmtile.js): chot o lan dat dau cua van, ghi vao lv_cuoc.tile; NULL la theo muc chung cua van
   if (mucNguoi && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN tile REAL');
+  // Van bi ep ket qua (dev_cho): danh dau tung cuoc. Bien lai goi dung ten; thong ke ti le tra, doanh so, dieu kien cuoc bo qua, nhu choi_van.kb o tro choi don
+  if (thu && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN ep INTEGER NOT NULL DEFAULT 0');
 /*LIVE:}*/  // ---- Vi Live ----
   const vi = pid => q('SELECT chip FROM lv_vi WHERE pid = ?').get(pid)?.chip ?? 0;
   const cong = (pid, so) => { const r = q('UPDATE lv_vi SET chip = chip + ?, tra = tra + ? WHERE pid = ?').run(so, so, pid); if (!r.changes) throw new Error(`Không có ví Live của #${pid}`); };
@@ -179,12 +181,14 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
       for (const c of l) {
         c.tra = /*{DEV*/(c.tile ?? b.tile) === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, c.tile ?? b.tile, JSON.parse(c.cua), kq)/*LIVE:b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, b.tile, JSON.parse(c.cua), kq)}*/;
         if (!Number.isSafeInteger(c.tra) || c.tra < 0) throw new Error(`Số trả sai: ${c.tra}`);
-        if (c.tra) traVe(c.pid, c.tra, b.van); // gioi han thua khong tinh no hu
+/*{DEV*/        if (ep) q('UPDATE lv_cuoc SET ep = 1 WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, c.pid); // truoc khi ghi tra: trigger chot van doc cot nay
+/*LIVE:}*/        if (c.tra) traVe(c.pid, c.tra, b.van); // gioi han thua khong tinh no hu
         // Moi nguoi mot luot, rut sau ket qua, theo thu tu ma tai khoan; muc hu chot luc mo van
         if (b.hu/*{DEV*/ && !ep/*LIVE:}*/) { c.hu = st.so(b.hu.n) === 0 ? c.dat * b.hu.x : 0; c.tra += c.hu; if (!Number.isSafeInteger(c.tra)) throw new Error(`Số trả sai: ${c.tra}`); q('UPDATE lv_cuoc SET tra = ?, hu = ?, huThu = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, c.hu, st.thu(), b.van, b.id, c.pid); }
         else q('UPDATE lv_cuoc SET tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, b.van, b.id, c.pid);
         if (c.tra) cong(c.pid, c.tra);
-      }
+/*{DEV*/        if (ep) thu.xong?.(c.pid, c.tra - c.dat); // lai lo vao so nguon 'epbai', khong vao so cua tro
+/*LIVE:}*/      }
       if (l.length) {
         q('INSERT INTO lv_van VALUES(?, ?, ?, ?, ?, ?)').run(b.van, b.id, JSON.stringify(kq), l.length, l.reduce((s, c) => s + c.dat, 0), l.reduce((s, c) => s + c.tra, 0));
         q('INSERT INTO plays VALUES(?, ?) ON CONFLICT(game) DO UPDATE SET n = n + excluded.n').run(b.goc, l.length);

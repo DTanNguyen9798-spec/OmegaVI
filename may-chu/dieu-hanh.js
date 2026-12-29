@@ -107,7 +107,7 @@ class DieuHanh {
     for (const x of this.tt.may) if (x !== m) await this.chacDaTat(x);
     const r0 = this.banGhi(m); if (r0 && await TT.laCuaTa(r0)) loi('Máy chủ đang chạy rồi.');
     const tepMa = m.cheDo === 'dev' ? 'dev.js' : 'server.js'; if (!fs.existsSync(path.join(m.goc, tepMa))) loi(`Không thấy ${tepMa} trong ${m.goc}.`);
-    kho.donDo(m.duLieu);
+    kho.donDo(m.duLieu); kho.donTam(this.tt.saoLuu.thuMuc);
     // Thieu co so du lieu thi may chu se tu tao ban rong: chi cho may chinh mo lan dau tien
     if (fs.existsSync(path.join(m.duLieu, kho.DB))) { if (!m.coDuLieu) { m.coDuLieu = true; this.luu(); } } else if (m.coDuLieu || m.ma !== 'may-chinh' || this.tt.may.length > 1) loi(`Không thấy cơ sở dữ liệu trong ${m.duLieu}. Khôi phục từ bản sao lưu rồi bật.`);
     if (kho.dangMo(m.duLieu)) loi('Dữ liệu của máy này đang được một máy chủ khác mở. Tắt máy chủ đó trước.');
