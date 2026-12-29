@@ -1,0 +1,8 @@
+PHÂN TÍCH C168 - quan sát ngày 28/12/2026
+
+bao-cao.html   Bản đầy đủ, mở bằng trình duyệt. Để chung chỗ với thư mục img.
+bao-cao.pdf    Bản in hoặc gửi đi, một file là đủ.
+phan-tich.md   Phần chữ, để sửa hoặc đưa cho Claude Code đọc.
+img/           45 ảnh chụp, đánh số theo thứ tự.
+
+Tên tài khoản và số điện thoại trong chat đã làm mờ. Phần chưa xem được nằm ở cuối báo cáo.

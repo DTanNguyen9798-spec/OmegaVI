@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Mổ xẻ C168</title>
+<meta name="claude:search" content="Báo cáo nghiên cứu đối thủ bằng tiếng Việt về trang C168: danh mục 5.858 game, luật chơi từng nhóm, cách vẽ, toán học và logic, các hoạt động khuyến mãi, cùng thiết kế đề xuất cho game Poker giải trí. Có 45 ảnh chụp màn hình và biểu đồ. Còn gọi là teardown, phân tích giao diện và game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1020);--ink:light-dark(#10141f,#eef1f8);--mut:light-dark(#555d70,#a9b2c8);--rule:light-dark(#d9dde6,#2b3450);--blue:#0053df;--bl:light-dark(#0053df,#86b1ff);--hot:light-dark(#c94a00,#ff9a4d);--pan:light-dark(#eef3fd,#141c35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.1;margin:0 0 .6em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(25px,3.2vw,36px);max-width:24ch}h3{font-size:19px;margin-top:1.5em}
+p,li{max-width:70ch}ul,ol{padding-left:1.2em}li{margin:.35em 0}a{color:var(--bl)}img{max-width:100%;display:block}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.pan{background:var(--pan)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(20px,4vw,56px);align-items:start}
+.mut,figcaption{color:var(--mut);font-size:14px}figure{margin:0}figcaption{margin-top:6px}
+pre,.scroll{overflow-x:auto}pre{background:var(--pan);padding:16px;font-size:13.5px;line-height:1.5}.pan pre{background:var(--bg)}.in>.g2+.g2{margin-top:clamp(20px,3vw,40px)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:14px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:104px 1fr 92px;gap:10px;align-items:center;margin:5px 0;font-size:14.5px}.bar i{display:block;height:18px;background:var(--blue)}.bar i.h{background:var(--hot)}.bar b{font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.hero{background:var(--blue);color:#fff}.hero p{font-size:18px}.hero .mut{color:#dbe7ff}.shots{display:grid;grid-template-columns:1fr 1.02fr;gap:10px;align-items:center}.shots div{display:grid;gap:10px}
+nav{border-bottom:1px solid var(--rule);background:var(--bg);display:flex;gap:22px;padding:12px max(5vw,16px);white-space:nowrap}nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}</style>
+<header class="band hero"><div class="in g2"><div><h1>C168 là một cái vỏ bọc 5.858 game của bên khác</h1>
+<p>Phần C168 trưng ra là sảnh, ví và bộ máy khuyến mãi. Mỗi game mở trong khung nhúng của nhà cung cấp. Muốn học cách vẽ và logic game thì phải nhìn vào từng nhà cung cấp; muốn học cách giữ chân thì nhìn vào lớp vỏ.</p>
+<p>Với game Poker của bạn: lấy cách chia sáng của Mahjong Ways, sự gọn gàng của Aviator, sảnh dọc của WG và cách khớp bài thật với màn hình của Baccarat trực tiếp. Bỏ thời gian tải 45 giây và toàn bộ phần thưởng gắn với tiền cược.</p>
+<p class="mut">Quan sát ngày 28/12/2026, số dư 0, không nạp, không cược. Đã mở 9 game; phạm vi và phần chưa xem nằm ở cuối trang.</p></div>
+<div class="shots"><img src="img/24-mahjong-man-choi.jpg" alt="Màn chơi Mahjong Ways"><div><img src="img/21-poker-sanh.jpg" alt="Sảnh V8 Poker"><img src="img/27-aviator-no.jpg" alt="Aviator lúc máy bay đã bay đi"><img src="img/22-poker-ban.jpg" alt="Sơ đồ bàn V8 Poker"></div></div></div></header>
+<nav class="scroll" aria-label="Mục lục"><a href="#danhmuc">Danh mục</a><a href="#cachchoi">Cách chơi</a><a href="#bagame">Game đã mở</a><a href="#live">Dealer thật</a><a href="#toan">Toán và logic</a><a href="#hoatdong">Hoạt động</a><a href="#giaodien">Giao diện</a><a href="#poker">Áp dụng cho Poker</a><a href="#anh">Toàn bộ ảnh</a><a href="#phamvi">Phạm vi</a></nav>
+
+<section class="band" id="danhmuc"><div class="in g2"><div><h2>86% danh mục là nổ hũ</h2><div id="cat"></div>
+<p class="mut">Ngoài ra có sảnh casino trực tiếp (hơn 15 nhà), thể thao (10 nhà) và đá gà (3 nhà), không đếm theo game.</p>
+<p>Mục "Blockchain" thực chất là game crash và mini game như Aviator, Mines, Plinko. Không thấy dấu hiệu nào liên quan tới blockchain ở phần đã xem.</p></div>
+<div><h3 style="margin-top:0">15 nhà nổ hũ lớn nhất, trên tổng 37</h3><div id="prov"></div></div></div>
+<div class="in"><h3>Các mục còn lại theo nhà cung cấp</h3><ul>
+<li><b>Game bài (410):</b> JILI 72, KY 47, KingMidas 46, 2J 40, WG 38, FG 36, Rich88 34, V8 33, KX 33, Funkygames 21, Baison 6, BT Gaming 4.</li>
+<li><b>Blockchain (305):</b> INOUT 68, BGaming 54, TURBO 51, XGAME 33, T1 32, IDN 26, WG 19, Spribe 9, PP 8, AS Gaming 5.</li>
+<li><b>Bắn cá (127):</b> TP 29, JILI 14, Dragoon Soft 14, JDB 11, YGR 10, BT Gaming 10, Baison 8, MG 8, FC 5, CHOICE 5, CQ9 5, Spade 5, 2J 2, 168Game 1.</li>
+<li><b>Tên na ná nhau:</b> 168Game có "Treasures of Aztec II" và "Wild Bounty Deluxe" đứng cạnh các tựa gần giống của PG. WG và TP cũng có tên tương tự. Chưa kiểm tra quan hệ bản quyền.</li></ul></div></section>
+
+<section class="band pan" id="cachchoi"><div class="in"><h2>Hàng nghìn game, khoảng mười kiểu luật</h2>
+<p>Phần lớn khác nhau ở hình và bảng trả thưởng. Dòng ghi "đã mở" dựa trên màn hình thật; các dòng khác là luật phổ biến của thể loại, từng nhà có thể khác.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Kiểu</th><th>Cách chơi</th><th>Lõi logic</th><th>Trạng thái</th></tr></thead><tbody id="fam"></tbody></table></div></div></section>
+
+<section class="band" id="bagame"><div class="in"><h2>Chín game đã mở và cách chúng được dựng</h2>
+<div class="g2"><div><h3>V8 Poker</h3><ul>
+<li><b>Bố cục:</b> màn ngang; nhân vật bên trái, kệ gồm hai hàng, mỗi hàng bốn phòng. Bàn trong ảnh trợ giúp có 9 ghế, pot, nút dealer, mã ván, bong bóng hành động.</li>
+<li><b>Chuyển động:</b> nhân vật chớp mắt và lắc người, thẻ phòng nhúc nhích. Khả năng cao là hoạt ảnh xương hoặc mesh.</li>
+<li><b>Màu:</b> nâu, vàng kim, nỉ đỏ rượu. Lục, lam, tím, cam phân cấp phòng rất dễ nhớ.</li>
+<li><b>Lỗi:</b> viền trắng quanh lá bài ở Sảnh Cao Thủ, dòng chạy chữ đè logo, sai chữ "Frè-Flop", tải 35 đến 45 giây, lần mở đầu báo "đăng nhập ở nơi khác".</li></ul></div>
+<figure><img src="img/21-poker-sanh.jpg" alt="Sảnh V8 Poker, tám phòng"><figcaption>Sảnh V8 Poker. Tên tài khoản đã làm mờ.</figcaption></figure></div>
+<div class="g2"><div><h3>Mahjong Ways (PG)</h3><ul>
+<li><b>Bố cục:</b> cột dọc khoảng 9:16 giữa màn ngang, hai bên là nền mờ. Hệ số trên cùng, lưới ở giữa, nút quay ở tầm ngón cái.</li>
+<li><b>Ánh sáng:</b> nền đỏ trầm, quân bài trắng ngà, vàng chỉ dành cho phần thưởng. Đây là phân cấp thị giác tốt nhất trong các game đã xem.</li>
+<li><b>Cách vẽ (suy luận):</b> ký hiệu từ atlas, cuộn dùng mask, hào quang Scatter cộng sáng. Wild và Scatter tràn khỏi ô để nổi bật.</li>
+<li><b>Tải:</b> khoảng 45 giây. Phần luật đã đọc không thấy ghi RTP.</li></ul></div>
+<figure><img src="img/24-mahjong-man-choi.jpg" alt="Mahjong Ways" style="max-height:560px"><figcaption>Lưới 5×4 với ô mạ vàng, Wild và Scatter.</figcaption></figure></div>
+<div class="g2"><div><h3>Aviator (Spribe)</h3><ul>
+<li><b>Bố cục:</b> ba cột gồm danh sách cược, sân bay, chat. Đóng chat thì sân giãn ra.</li>
+<li><b>Hình:</b> gần đen, một máy bay đỏ, một con số lớn. Ít tài nguyên mà căng thẳng nhờ hệ số tăng liên tục.</li>
+<li><b>Cách vẽ (suy luận):</b> giao diện là DOM, sân là canvas, đường cong vẽ vector, tia nền là một texture xoay.</li>
+<li><b>Lỗi:</b> chat tràn spam số điện thoại dùng ký tự gạch để né lọc; nút nổi của C168 che cột trái.</li></ul></div>
+<figure><img src="img/28-aviator-cho.jpg" alt="Aviator pha chờ cược"><figcaption>Pha chờ cược. Đã làm mờ chat vì có số điện thoại.</figcaption></figure></div><div class="g2"><div><h3>Jackpot Fishing (JILI)</h3><ul>
+<li><b>Cách chơi:</b> chọn cỡ đạn rồi bắn, mỗi viên trừ tiền ngay. Hạ được cá thì nhận thưởng; vài con mở thêm vòng xoay. Có khóa mục tiêu, bắn tự động, ngư lôi, đóng băng (giá 30).</li>
+<li><b>Bố cục:</b> nhìn từ trên xuống, súng nằm mép dưới, số dư và mức cược gắn ngay dưới từng súng. Người trong bàn cùng thấy một đàn cá.</li>
+<li><b>Hình:</b> cá đổ bóng xuống cát, con trùm chiếm gần nửa màn hình, tia bắn và vụ nổ cộng sáng. Có vẻ là cá 3D dựng sẵn thành sprite.</li>
+<li><b>Khóa theo mức cược:</b> hũ lớn chỉ mở khi cược từ 5, hũ Lucky từ 0,8, hũ Speed từ 0,2.</li>
+<li><b>Nhịp đốt tiền:</b> một người cùng bàn bắn mức 0,1, số dư từ 30,60 còn 5,30 sau khoảng một phút.</li>
+<li><b>Vào game:</b> ba lớp che liên tiếp gồm cửa sổ sự kiện, quảng cáo Giáng sinh và bảng xếp hạng.</li></ul></div>
+<figure><img src="img/33-ban-ca.jpg" alt="Bàn bắn cá JILI có ba người chơi"><figcaption>Bàn cá đang chạy, tôi chỉ ngồi xem.</figcaption></figure></div>
+<div class="g2"><div><h3>Ocean King Jackpot (JILI)</h3><ul>
+<li><b>Chọn chế độ ngay cửa vào:</b> "Chế độ hướng dẫn" dùng tiền huấn luyện, bên cạnh là "Chế độ tiền mặt thật". Đây là cách đưa người mới vào game đáng học nhất trong các game đã xem.</li>
+<li><b>Hướng dẫn tại chỗ:</b> nền tối đi, chỉ chừa sáng khẩu súng của bạn, kèm mũi tên và một câu ngắn "Tháp pháo của bạn đây". Nút "Bỏ qua" luôn hiện.</li>
+<li><b>Bàn chơi:</b> bốn vị trí súng, số dư huấn luyện 200, mức đạn 0,2. Có "Đánh cá thông minh" và khóa mục tiêu. Hai vũ khí Pháo Phượng Hoàng và Sức Mạnh Của Rồng ghi 1 và 1,4 cạnh đồng xu, có vẻ là giá mỗi lần dùng.</li>
+<li><b>Giải đấu:</b> cửa sổ Fish_Tournament che màn hình trước khi chơi, kéo dài 24 giờ, đòi mức cược tối thiểu 1, tức gấp 5 mức đạn đang chọn.</li>
+<li><b>Chưa đo được:</b> tỷ lệ hạ cá và hệ số thưởng. Màn hình chuyển đen khi tôi thử bắn, không rõ nguyên nhân, nên chưa ghi nhận phát nào.</li></ul></div>
+<figure><img src="img/42-ocean-huong-dan.jpg" alt="Ocean King chỉ vào khẩu súng của người chơi"><figcaption>Bước đầu của phần hướng dẫn.</figcaption></figure></div>
+<div class="g2"><div><h3>Tài Xỉu (V8)</h3><ul>
+<li><b>Cách chơi:</b> đoán tổng 3 xúc xắc. Xỉu 4 đến 10, Tài 11 đến 17. Ra bộ ba thì cả hai cửa đều thua.</li>
+<li><b>Lãi nhà cái:</b> trả 1,985 (hiểu là gồm cả vốn), xác suất thắng 105/216, tức người chơi nhận về 96,5%. Nhà cái giữ khoảng <b>3,5%</b> mỗi lượt cược.</li>
+<li><b>Sảnh:</b> bốn cột màu, mỗi cột hiện 15 kết quả gần nhất và tỷ lệ Tài, Xỉu. Cách bày này gợi cảm giác có "cầu" để đoán, trong khi mỗi lần lắc độc lập.</li>
+<li><b>Chặn:</b> số dư 0 không vào được bàn, thông báo chỉ mời nạp tiền.</li></ul></div>
+<figure><img src="img/30-tai-xiu-sanh.jpg" alt="Sảnh Tài Xỉu V8"><figcaption>Lịch sử kết quả chiếm phần lớn sảnh.</figcaption></figure></div>
+<div class="g2"><div><h3>Texas Hold'em (WG)</h3><ul>
+<li><b>Khác V8:</b> màn dọc, mỗi phòng là một chiếc bàn oval nhìn từ trên, nút "Bắt đầu nhanh" cố định ở đáy. Vào sảnh dưới 20 giây.</li>
+<li><b>Mức vào tối thiểu:</b> 10, 100, 200, 500 cho blind lớn 2, 10, 20, 50, tức 5 đến 10 BB, vẫn rất nông.</li>
+<li><b>Điểm yếu:</b> chữ có dấu bị rơi sang font khác ("Thể", "Giải trí"), dịch sai "Thể Thao", "Phòng Cờ".</li>
+<li>Với điện thoại, đây là mẫu sảnh đáng tham khảo hơn V8.</li></ul></div>
+<figure><img src="img/39-wg-poker.jpg" alt="Sảnh Poker WG màn dọc" style="max-height:520px"><figcaption>Sảnh WG, bố cục dọc.</figcaption></figure></div>
+<div class="g2"><div><h3>Mines (Spribe)</h3><ul>
+<li><b>Cách chơi:</b> lưới 5×5 giấu mìn, mở từng ô, dừng để nhận tiền bất cứ lúc nào.</li>
+<li><b>Kiểm chứng:</b> 3 mìn, ô đầu trả 1,10x. Xác suất an toàn 22/25 = 88%, nên người chơi nhận về khoảng 96,8%.</li>
+<li><b>Hình:</b> chỉ có gradient, ô bo góc và một màu cam cho hệ số kế tiếp. Rất ít tài nguyên mà vẫn rõ ràng.</li></ul></div>
+<figure><img src="img/40-mines.jpg" alt="Mines lưới 5 nhân 5"><figcaption>"Kế tiếp: 1.10x" báo trước phần thưởng của bước sau.</figcaption></figure></div>
+</div></section>
+<section class="band pan" id="live"><div class="in"><h2>Dealer thật: lá bài có mã vạch</h2>
+<p>Đây là phần đáng học nhất cho phòng live của bạn. Tôi xem trọn một ván Baccarat của Sexy và chụp từng bước. Ảnh đã cắt chỉ còn mặt bàn.</p>
+<div class="g2"><figure><img src="img/35-live-cuoc.jpg" alt="Còn 2 giây cược, bài úp"><figcaption>1. Nhận cược: bài đã chia nhưng úp. Đồng hồ xanh chuyển đỏ khi sắp hết, vùng cược đổi màu theo.</figcaption></figure>
+<figure><img src="img/36-live-lat.jpg" alt="Lật lá đầu của hai bên"><figcaption>2. Khóa cược: máy quay cắt sang cận cảnh, vùng cược xám đi. Lật 8 cơ và 9 bích, màn hình hiện đúng hai lá đó.</figcaption></figure>
+<figure><img src="img/37-live-la-3.jpg" alt="Rút lá thứ ba"><figcaption>3. Rút lá thứ ba: 2 rô. Thấy rõ mã vạch in giữa mặt bài.</figcaption></figure>
+<figure><img src="img/38-live-ket-qua.jpg" alt="Nhà cái thắng 7 so với 3"><figcaption>4. Kết quả: 7 thắng 3, cửa thắng sáng lên, bảng cầu cập nhật.</figcaption></figure></div>
+<div class="g2"><div><h3>Rút ra được gì</h3><ul>
+<li>Mã vạch cho thấy bài được quét bằng máy (suy luận, vì không thấy đầu đọc). Đáng tin hơn nhận diện qua camera.</li>
+<li>Bài số không bao giờ hiện trước bài thật ở các khung đã chụp, nên không lộ kết quả.</li>
+<li>Hai góc máy: toàn cảnh lúc cược, cận cảnh lúc mở bài.</li>
+<li>Chữ số lớn và lá bài vẽ lại nằm riêng ở góc phải, đọc được ngay cả khi video mờ.</li>
+<li>Lỗi: hộp "Lỗi mạng" đè giữa bàn trong khi video vẫn chạy. Có thể do tab chạy nền.</li></ul></div>
+<div><h3>Áp vào Poker live</h3><pre>đầu đọc quét lá  →  server lưu kín {cardId, t_quét}
+  bài tẩy  → chỉ gửi cho chủ ghế
+  bài chung → chờ video tới t_quét rồi mới phát
+server so lá quét với nhận diện camera
+  lệch → dừng ván, gọi giám sát, hoàn điểm</pre><ul>
+<li>Poker khó hơn Baccarat: bài tẩy phải được quét úp, không lọt vào khung hình.</li>
+<li>Gắn mốc thời gian vào luồng video để client hiện lá bài đúng lúc. Độ trễ mỗi người mỗi khác.</li>
+<li>Hạn hành động tính theo server và cộng bù độ trễ video, nếu không người mạng chậm bị thiệt.</li></ul></div></div></div></section>
+<section class="band" id="toan"><div class="in"><h2>Toán phía sau: những gì tính được từ màn hình</h2>
+<div class="g2"><div><h3>Vòng quay vẽ 12 ô bằng nhau, xác suất thì không</h3><div id="wheel"></div>
+<p class="mut">Nếu mọi ô ngang nhau thì mỗi ô là 8,33%.</p></div>
+<div><h3>Điều đó nghĩa là gì</h3><ul>
+<li>Trung bình một lượt là <b>9,01</b>, khớp con số trang công bố. Nếu các ô thật sự bằng nhau thì sẽ là 35,2.</li>
+<li>Một lượt cần 2.500 điểm, tức 2.500 tiền cược. Hoàn lại chỉ <b>0,36%</b>.</li>
+<li>Bảng tin 18 người trúng chỉ toàn 38 và 58. Nếu lấy ngẫu nhiên từ mọi lượt, xác suất vào khoảng 4×10⁻²⁴, nên nó gần như chắc chắn đã được lọc hoặc dựng sẵn. Dữ liệu không cho biết là cách nào.</li>
+<li>Điểm cộng: trang có công khai bảng xác suất, dù nằm trong tab phụ.</li></ul></div></div>
+<div class="g2"><div><h3>Jackpot trang chủ chạy theo nhịp 5 giây</h3><svg id="jp" width="100%" height="230" role="img" aria-label="Jackpot tăng khoảng 3 giây rồi đứng, lặp lại"></svg><p class="mut">30 mẫu, cách nhau khoảng 0,6 giây. Trục dọc là phần vượt trên 8.416.900.</p></div>
+<div><h3>Đọc biểu đồ</h3><p>Số tăng gần tuyến tính khoảng 3 giây rồi nghỉ khoảng 2 giây. Đây là kiểu client chạy số tới mục tiêu mới, không phải mỗi lượt cược đẩy số lên.</p><p>Giữa hai lần xem, số từng <b>giảm</b> 18,05. Một hũ tích lũy bình thường chỉ giảm mạnh khi có người trúng. Có thể là số mô phỏng, cũng có thể lệch cache; chưa kiểm tra gói tin mạng nên không kết luận.</p></div></div>
+<div class="g2"><div><h3>Aviator: lịch sử khớp mô hình chuẩn, nhưng chưa chứng minh gì</h3><div class="scroll"><table><thead><tr><th>Hệ số từ</th><th>Thấy (24 ván)</th><th>Mô hình</th></tr></thead><tbody><tr><td>1,5x</td><td>17</td><td>15,5</td></tr><tr><td>2x</td><td>11</td><td>11,6</td></tr><tr><td>3x</td><td>7</td><td>7,8</td></tr><tr><td>5x</td><td>2</td><td>4,7</td></tr><tr><td>10x</td><td>2</td><td>2,3</td></tr><tr><td>20x</td><td>2</td><td>1,2</td></tr></tbody></table></div><p class="mut">Mô hình P(hệ số ≥ x) = RTP/x, với RTP 97% là giả định. Mẫu quá nhỏ để ước lượng RTP.</p>
+<p>Với mô hình này, rút sớm hay muộn đều có cùng kỳ vọng. Không có mốc rút nào thắng được nhà cái.</p></div>
+<div><h3>V8 Poker: 5% trên tiền thắng</h3><div class="scroll"><table><thead><tr><th>Blind</th><th>Vào tối thiểu</th><th>Phòng có "Cược"</th></tr></thead><tbody><tr><td>2/4</td><td>30 (7,5 BB)</td><td>30 (cược 20)</td></tr><tr><td>6/12</td><td>140 (11,7 BB)</td><td>270 (cược 60)</td></tr><tr><td>13/26</td><td>270 (10,4 BB)</td><td>500 (cược 130)</td></tr><tr><td>40/80</td><td>700 (8,8 BB)</td><td>1.400 (cược 400)</td></tr></tbody></table></div>
+<p>"Cược" nhiều khả năng là ante 5 BB. Ở phòng 2/4, trả ante xong chỉ còn 2,5 BB, gần như buộc all-in ngay. Stack nông làm ván nhanh và giảm vai trò kỹ năng.</p></div></div>
+<h3>Vòng tính của Mahjong Ways</h3><p>Cược 0,40 = 20 × chip 0,02 × mức 1. Số đường của một ký hiệu bằng tích số ô khớp trên các cuộn liên tiếp từ trái. Đoạn dưới dựng lại từ luật đọc được; bảng trả thưởng và dải cuộn không có.</p>
+<pre>spin(free):
+  grid = draw(rng);  mult = free ? [2,4,6,10] : [1,2,3,5];  i = 0
+  loop:
+    wins = evaluateWays(grid)            // 3+ cuộn liên tiếp từ trái, Wild thay thế
+    if wins rỗng: break
+    total += wins * chip * level * mult[min(i, 3)]
+    ô thắng mạ vàng (cuộn 2-4) -> WILD;  ô thắng khác -> xóa
+    rơi xuống;  lấp ô mới;  i++
+  scatter >= 3 -> freeSpins += 12 + 2 * (scatter - 3)
+  return total, log                      // server tính xong, client chỉ diễn lại</pre></div></section>
+
+<section class="band pan" id="hoatdong"><div class="in"><h2>Hầu hết phần thưởng được trả theo tiền cược</h2>
+<div class="g2"><div><h3>"Thưởng đến 100%" chỉ đúng khi nạp đúng 50</h3><div id="dep"></div><p class="mut">Phần trăm thưởng tại từng mốc. 1 điểm = 1.000 đồng. Phải cược (nạp + thưởng) × 3 mới được rút.</p></div>
+<div><h3>Chi phí thật của từng hoạt động</h3><ul>
+<li><b>Điểm danh 15 ngày:</b> tổng đúng 1.000 điểm (1 triệu đồng), nhưng mỗi ngày phải nạp 100 và cược 800. Cộng lại là nạp 1.500, cược 12.000. Bốn ngày cuối chiếm 57% tiền thưởng.</li>
+<li><b>VIP 1:</b> cược 30.000 để có các khoản cộng lại 37, tức 0,12%. Khoản lương tuần, tháng còn đòi cược thêm.</li>
+<li><b>Hoàn trả casino:</b> 0,40% tiền cược hợp lệ.</li>
+<li><b>Mời bạn:</b> 0,2% tổng cược của người được mời, thắng hay thua đều tính.</li>
+<li><b>Nhiệm vụ:</b> tải app 8 đến 188, xác minh SMS 2 đến 68. Banner thì ghi "tặng 68K miễn phí".</li></ul></div></div>
+<h3>Mánh thiết kế và dấu hiệu rủi ro</h3><ul>
+<li>Lời mời lớn tách khỏi điều kiện: banner nói "rinh ngay 1 triệu", điều kiện nạp và cược nằm ở popup khác.</li>
+<li>Dồn thưởng cuối chuỗi để người chơi tiếc công; nút "Cược Ngay" đặt cạnh chữ "lương".</li>
+<li>Đổi tài khoản ngân hàng hoặc tên sau khi nhận thưởng thì bị thu hồi cả thưởng lẫn tiền thắng.</li>
+<li>"Quyền giải thích cuối cùng thuộc về nền tảng."</li>
+<li>Banner khuyên cài app 1.1.1.1 để "không lo bị chặn".</li>
+<li>Giấy phép Curaçao ở chân trang là tự khai và chưa được kiểm chứng. Chưa kiểm tra việc rút tiền.</li></ul></div></section>
+
+<section class="band" id="giaodien"><div class="in"><h2>Khung điều hướng tốt, lớp quảng cáo phá nó</h2><div class="g2"><div><h3>Nên học</h3><ul>
+<li>Thanh đáy 5 mục, cột danh mục trái, lưới 3 cột, lặp lại ở mọi màn.</li>
+<li>Xanh #0053DF cho hành động, cam cho phần thưởng. Skin đổi bằng biến CSS.</li>
+<li>Tìm kiếm, Lịch sử, Yêu thích ở mọi danh mục.</li>
+<li>Tiến độ VIP hiện điều kiện và nút ngay từng dòng.</li>
+<li>Popup có "Hôm nay không cần nhắc" và "Ẩn vĩnh viễn".</li></ul></div>
+<div><h3>Lỗi nặng nhất</h3><ul>
+<li>Hai nút nổi và nút TOP che tên game, che cả dấu bảo trì ở ô WM Casino.</li>
+<li>Tải lạnh lâu: sau 5 giây vẫn là khung xám.</li>
+<li>Ô game bài toàn ảnh phụ nữ cầm bài, không phân biệt được game.</li>
+<li>Chữ xanh nhạt và cam trên nền trắng khó đọc; nút bị cắt thành "ĐIỂM DA…"; "Chúc M/ay Mắn" gãy giữa từ.</li>
+<li>Lỗi dịch "Pocker"; nhiều game khác nhau cùng tên "Kho Báu".</li>
+<li>Bảo trì chỉ có icon cờ lê, không báo giờ mở lại.</li></ul></div></div>
+<p><b>Kỹ thuật:</b> Vue 3 + Vite, một trang, CSS Modules. Trang chủ có 977 node; tải lại khi có cache mất 2,7 giây. Game chạy trong iframe có sandbox. Có web push, gtag và captcha trượt.</p></div></section>
+
+<section class="band pan" id="poker"><div class="in"><h2>Áp dụng cho game Poker của bạn</h2>
+<p><b>Đọc trước khi viết code:</b> Nghị định 147/2024 không cấp phép cho game dùng hình ảnh lá bài và cấm mua bán điểm, vật phẩm ảo giữa người chơi (<a href="https://vietnamnet.vn/en/vietnam-tightens-online-gaming-rules-bans-casino-style-and-card-based-games-2346909.html">VietNamNet</a>, <a href="https://nhandan.vn/ocop/nghi-dinh-moi-cam-mua-ban-vat-pham-ao-trong-tro-choi-dien-tu-tren-mang-giua-nhung-nguoi-choi-post844806.html">Nhân Dân</a>). Không cho rút tiền chưa đủ để hợp lệ nếu phát hành tại Việt Nam. Cần luật sư xác nhận cho cả game lẫn tính năng tặng điểm.</p>
+<div class="g2"><div><h3>Dựng hình</h3><ul>
+<li><b>Engine:</b> PixiJS v8 + TypeScript cho bàn; menu, chat, cửa hàng để DOM. Chọn Cocos nếu cần editor và bản native.</li>
+<li><b>Lớp, dưới lên:</b> phòng, bàn, bóng, pot, bài chung, ghế, bài tẩy, chip bay, nhãn, hiệu ứng sáng, HUD, hộp thoại.</li>
+<li><b>Atlas:</b> đùn mép 2px, đệm 4px, thống nhất premultiplied alpha để không dính viền trắng như V8.</li>
+<li><b>Ngân sách tải:</b> chơi được trong 2,5 MB và 4 giây trên 4G; phần còn lại nạp sau, tổng 8 MB.</li>
+<li><b>Vẽ:</b> tối đa 40 draw call lúc nghỉ, 70 lúc cao điểm; dưới 200 hạt.</li></ul>
+<h3>Thời lượng hoạt ảnh (ms)</h3><div id="anim"></div><p class="mut">Mục tiêu thiết kế, cần chỉnh lại trên máy thật.</p></div>
+<div><h3>Luồng ván</h3><pre>WAITING → BLINDS → DEAL → PREFLOP
+  → FLOP → TURN → RIVER → SHOWDOWN → SETTLE
+Còn 1 người chưa fold     → SETTLE
+Không ai còn quyền cược   → mở hết bài chung
+Hết giờ                   → check, nếu không được thì fold
+Nối lại                   → snapshot + sự kiện sau lastSeq
+Đăng nhập trùng           → sessionEpoch mới thắng, giữ ghế</pre>
+<h3>Bắt buộc ở server</h3><ul>
+<li>Trộn bài bằng CSPRNG và Fisher–Yates; không dùng phép chia dư.</li>
+<li>Client chỉ gửi ý định, không bao giờ nhận bài tẩy của người khác.</li>
+<li>Sổ cái bút toán kép, số nguyên, chỉ ghi thêm. Mỗi lệnh có khóa chống lặp.</li>
+<li>Chia side pot theo từng mức all-in; người fold góp nhưng không nhận.</li>
+<li>Một actor cho mỗi bàn, lưu log để phát lại ván.</li>
+<li>Phòng dealer thật: xem sơ đồ ở mục Dealer thật.</li></ul></div></div>
+<div class="g2"><div><h3>Giữ chân kiểu lành mạnh</h3><ul>
+<li>Điểm danh miễn phí, thưởng gần phẳng, lỡ ngày không mất chuỗi.</li>
+<li>VIP là khung, avatar, lưng bài; lên cấp bằng số ván, không bằng điểm đã cược.</li>
+<li>Mức vào bàn 40 đến 100 BB để kỹ năng có đất diễn.</li>
+<li>Rake có trần, chỉ dùng để rút chip khỏi kinh tế game.</li>
+<li>Nếu được phép tặng điểm: tách điểm miễn phí, đặt trần gửi và nhận, theo dõi cả việc cố ý thua để chuyển chip.</li></ul></div>
+<div><h3>Đừng mang sang</h3><ul>
+<li>Jackpot, người thắng hoặc số online không có thật.</li>
+<li>Vòng quay vẽ ô sai với xác suất.</li>
+<li>Thưởng buộc nạp hoặc cược; hoàn trả theo tiền thua.</li>
+<li>Gợi ý nạp ngay sau khi thua; nút nổi trên bàn chơi.</li>
+<li>Bất kỳ đường đổi điểm ra tiền, thẻ hay quà.</li>
+<li>Hình, logo, nhân vật của V8, PG hay Spribe.</li></ul></div></div></div></section>
+
+<style>#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px;align-items:start}#gal .w{grid-column:span 2}@media(max-width:480px){#gal .w{grid-column:auto}}</style>
+<section class="band" id="anh"><div class="in"><h2>45 ảnh đã chụp</h2><p class="mut">Bấm vào ảnh để phóng to hoặc thu nhỏ.</p><div id="gal"></div></div></section>
+<section class="band pan" id="phamvi"><div class="in"><h2>Phạm vi và phần chưa xem</h2><ul>
+<li><b>Đã xem:</b> trang chủ, 7 danh mục, VIP, khuyến mãi, nhiệm vụ, hoàn trả, vòng quay và 9 game: V8 Poker, WG Poker và Tài Xỉu (chỉ tới sảnh), Mahjong Ways, Mines, Ocean King (màn chơi), Aviator, bắn cá JILI và Baccarat trực tiếp (xem đang chạy).</li>
+<li><b>Bị chặn:</b> WG Poker và Tài Xỉu V8 không cho số dư 0 vào bàn. Bàn V8 Poker chưa thử vào, nhưng cùng nhà và cũng có mức vào tối thiểu nên nhiều khả năng tương tự.</li>
+<li><b>Mở không thành:</b> một slot cao bồi của PG đứng ở màn chờ hơn 13 giây rồi tôi dừng; Jackpot Fishing mở lần hai cũng kẹt sau mốc 99%. Không rõ do mạng, trang hay phiên chơi.</li>
+<li><b>Chưa mở:</b> xóc đĩa, bài Việt, thể thao, đá gà và khoảng 5.850 game còn lại. Mở hết mất chừng 45 giây mỗi game, tức hơn 70 giờ chỉ để tải.</li>
+<li><b>Số lượng game</b> lấy từ chính danh mục của trang, chưa loại trùng.</li>
+<li><b>Engine, RTP thật, độ công bằng và việc rút tiền</b> chưa được kiểm chứng.</li></ul></div></section>
+<script>{
+const $=i=>document.getElementById(i),bars=(id,d,max,u='',hot=()=>0)=>$(id).innerHTML=d.map(([n,v,t])=>`<div class="bar"><span>${n}</span><i class="${hot(v)?'h':''}" style="width:${Math.max(v/max*100,.6)}%"></i><b>${t??v.toLocaleString('vi-VN')+u}</b></div>`).join('');
+bars('cat',[['Nổ hũ',5016],['Game bài',410],['Blockchain',305],['Bắn cá',127]],5016);
+bars('prov',[['PP',709],['YGG',538],['Hacksaw',381],['Relax',351],['MG',305],['TP',263],['Evoplay',251],['BNG',207],['PG',175],['JILI',168],['JDB',116],['Nolimit City',115],['YGR',113],['BT Gaming',103],['Spade',100]],709);
+bars('wheel',[['Trượt',18],['0,5',18],['1',16],['3',12],['5',10],['8',8],['15',6],['28',5],['38',3],['58',2],['108',1],['158',1]],18,'%',v=>v<=3);
+bars('dep',[['Nạp 50',100],['100',68],['300',46],['500',37.6],['1.000',28.8],['5.000',13.8],['10.000',10.3],['50.000',7.8],['300.000',3]],100,'%');
+bars('anim',[['Chia 1 lá',220],['Lật 1 lá',240],['Flop',620],['Đặt chip',260],['Gom chip',560],['Bỏ bài',200],['Thắng pot',1850]],1850,' ms');
+$('fam').innerHTML=[
+['Nổ hũ (slot)','Chọn mức cược, bấm quay. Ký hiệu khớp từ trái sang thì trả thưởng; Scatter mở lượt miễn phí.','RNG chọn kết quả trước, hoạt ảnh chỉ diễn lại. Biến thể: đường cố định, ways, rơi liên hoàn, giữ và quay lại.','Đã mở: Mahjong Ways'],
+['Crash','Cược trước khi bay, hệ số tăng dần, rút trước khi bay mất.','Điểm nổ định sẵn đầu ván; server chốt lệnh theo giờ nhận.','Đã mở: Aviator'],
+['Mines, Tower, Chicken Road','Mở từng ô hoặc bước từng bước, mỗi bước an toàn tăng hệ số; dừng lúc nào cũng được.','Hệ số bằng nghịch đảo xác suất sống sót nhân RTP.','Đã mở: Mines'],
+['Plinko, Dice, Limbo, HiLo','Thả bóng hoặc đoán cao thấp, chỉnh độ rủi ro.','Plinko theo phân bố nhị thức; Dice và Limbo là một số ngẫu nhiên so ngưỡng.','Chưa mở'],
+['Bắn cá','Mỗi viên đạn là một lần cược. Cá to trả cao nhưng khó chết.','Thường mỗi phát trúng là một lần quay số với xác suất chết xấp xỉ RTP chia hệ số.','Đã mở: Jackpot Fishing, Ocean King'],
+['Poker Texas','2 lá tẩy, 5 lá chung, bốn vòng cược, thắng khi mọi người bỏ hoặc bài mạnh nhất.','Người đấu người; nhà cái thu 5% tiền thắng.','Đã mở sảnh V8, WG'],
+['Bài Việt: Phỏm, Tiến Lên, Mậu Binh, Liêng, Cát Tê','Đánh theo lượt hoặc xếp bài rồi so.','Máy trạng thái theo lượt, kiểm nước đi ở server, thu phí trên tiền thắng.','Chưa mở'],
+['Tài Xỉu, Xóc Đĩa, Bầu Cua','Đặt cửa trong thời gian đếm ngược, cả phòng chung một kết quả.','Ván theo đồng hồ, một kết quả cho mọi người. Cửa có lãi cho nhà cái nhờ tỷ lệ trả hoặc trường hợp đặc biệt.','Đã mở sảnh Tài Xỉu'],
+['Baccarat, Rồng Hổ, Ngầu Hầm','Đặt cửa Con, Cái, Hòa hoặc so bài với nhà cái.','Luật rút bài cố định, người chơi không ảnh hưởng kết quả.','Đã xem Baccarat trực tiếp'],
+['Casino trực tiếp','Xem chia bài thật qua video, đặt cửa trên lớp phủ.','Nhận diện lá bài, đồng bộ theo mốc thời gian của video.','Đã xem: Baccarat 11'],
+['Thể thao, đá gà','Cược kết quả trận theo tỷ lệ.','Tỷ lệ chứa sẵn phần lãi của nhà cái; kết quả đến từ nguồn ngoài.','Chưa mở']
+].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+const J=[83.86,94.13,100.69,100.69,100.69,100.95,112.13,123.30,134.51,145.68,156.54,156.54,156.54,156.54,165.48,176.85,188.29,199.68,211.07,213.51,213.51,213.51,219.07,231.52,244.02,256.61,268.97,275.83,275.83,275.83];
+const draw=()=>{const s=$('jp'),w=s.clientWidth,h=230,X=i=>44+i/29*(w-56),Y=v=>h-28-(v-60)/230*(h-46);
+s.innerHTML=[100,150,200,250].map(v=>`<line x1="44" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="0" y="${Y(v)+5}" font-size="13" fill="var(--mut)">+${v}</text>`).join('')+`<polyline fill="none" stroke="var(--bl)" stroke-width="3" points="${J.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`+[0,10,20,29].map(i=>`<text x="${X(i)}" y="${h-6}" font-size="13" text-anchor="${i==29?'end':'middle'}" fill="var(--mut)">${Math.round(i*.6)} s</text>`).join('')};
+const ro=new ResizeObserver(draw);ro.observe($('jp'));
+const G=['01-diem-danh|Điểm danh','02-trang-chu|Trang chủ','03-jackpot-thang-lon|Jackpot và người thắng','04-casino|Casino','05-no-hu|Nổ hũ','06-blockchain|Blockchain','07-ban-ca|Bắn cá','08-game-bai|Game bài','09-the-thao|Thể thao','10-da-ga|Đá gà','11-vip|VIP','12-khuyen-mai|Khuyến mãi','13-nap-dau|Nạp đầu','14-nhiem-vu|Nhiệm vụ','15-hoan-tra|Hoàn trả','16-vong-quay|Vòng quay','17-xac-suat|Bảng xác suất','18-v8-danh-muc|Danh mục V8','19-slot-danh-muc|Danh mục slot','24-mahjong-man-choi|Mahjong Ways','25-mahjong-luat|Luật Mahjong Ways','26-mahjong-free-spin|Luật lượt miễn phí','20-poker-loi-phien|V8 báo trùng phiên','21-poker-sanh|Sảnh V8 Poker','22-poker-ban|Bàn V8 trong trợ giúp','23-poker-hue-hong|Phí 5% của V8','27-aviator-no|Aviator kết thúc','28-aviator-cho|Aviator chờ cược','29-aviator-bay|Aviator đang bay','30-tai-xiu-sanh|Sảnh Tài Xỉu','31-tai-xiu-ty-le|Tỷ lệ trả Tài Xỉu','32-tai-xiu-chan|Tài Xỉu đòi nạp tiền','33-ban-ca|Bắn cá JILI','34-ban-ca-san|Chọn sảnh bắn cá','35-live-cuoc|Baccarat nhận cược','36-live-lat|Baccarat lật bài','37-live-la-3|Baccarat lá thứ ba','38-live-ket-qua|Baccarat kết quả','41-ocean-che-do|Ocean King chọn chế độ','42-ocean-huong-dan|Ocean King hướng dẫn','43-ocean-giai-dau|Ocean King giải đấu','40-mines|Mines','44-jili-ban-ca|Danh sách bắn cá JILI','45-pg-no-hu|Danh sách nổ hũ PG','39-wg-poker|Sảnh Poker WG'];
+$('gal').innerHTML=G.map(g=>{const[f,t]=g.split('|'),w=/^(2[01237-9]|3[0-8]|4[0-3])/.test(f);return`<figure class="${w?'w':''}"><button aria-label="Phóng to: ${t}" style="all:unset;cursor:zoom-in;display:block"><img loading="lazy" src="img/${f}.jpg" alt="${t}"></button><figcaption>${t}</figcaption></figure>`}).join('');
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.parentNode,on=f.style.gridColumn==='1 / -1';f.style.gridColumn=on?'':'1 / -1';f.scrollIntoView({block:'nearest'})});
+}</script></body></html>
