@@ -360,6 +360,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr .lvd{margin-bottom:1px}
   .lvr .lvb-ro{grid-template-columns:repeat(14,1fr);grid-auto-rows:calc(var(--u)*6.4)}.lvr .lvb-ro .lvo{grid-area:var(--h)}
   .lvr .lvb-sb .lvn .lvo{min-height:calc(var(--u)*8.5)}
+  .lvr.lv-roulette .lvb-ro{grid-auto-rows:max(40px,calc(var(--u)*6.4))} /* o so cao it nhat 40px de cham */
   .lvr .lvb-sb .lvo-t i{display:inline;margin-left:.35em}
   .lv-sicbo .lv-tin,.lv-xocdia .lv-tin,.lv-roulette .lv-tin{left:80%;bottom:50%;translate:-50% 50%;max-width:38cqw}
   /* cau ket qua dai hon khung thi xuong dong, khong cat mat so chip thang thua */
@@ -372,13 +373,14 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr:is(.lv-longho,.lv-baccarat) .lv-tin{bottom:8%;max-width:23cqw;height:auto;line-height:1.25;padding:3px 10px;white-space:normal;text-wrap:balance}
   .lvr .lvt output{left:calc(100% + .3em);bottom:50%;translate:0 50%}.lvr .lvt:last-child output{left:auto;right:calc(100% + .3em)}
   .lv-duoi{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:'vi dock nut xem';gap:8px;padding-inline:8px}
-  .lv-nut{flex-direction:column;gap:3px}.lv-nut button{height:clamp(24px,calc(var(--u)*6),50px);min-width:84px}
+  .lv-nut{flex-direction:column;gap:3px}.lv-nut button{height:clamp(40px,calc(var(--u)*6),50px);min-width:84px}
   #dlg .lvr .lv-chip button{width:clamp(38px,calc(var(--u)*11.5),110px);height:clamp(38px,calc(var(--u)*11.5),110px);font-size:clamp(12px,calc(var(--u)*3.2),30px)}
   .lv-ds{bottom:calc(var(--u)*16 + 8px)}
 }
 /* Dien thoai xoay ngang: ten ben dung canh bai de la bai cao het san */
 @media(min-aspect-ratio:1/1) and (max-height:520px){.lvr .lvt{flex-direction:row;gap:5px}.lvr .lvt:last-child{flex-direction:row-reverse}.lvr .lvt>div{height:100%}.lvr .lvt>b{padding:0 6px}.lvr .lv-dau{height:calc(var(--u)*19)}.lvr .lv-lon{--l:calc(var(--u)*3)}.lvr .lv-cau{--o:calc(var(--u)*3)}.lvr .lv-tke{font-size:calc(var(--u)*2.5)}
   .lvr.lv-longho{--rong:9cqw}.lvr.lv-baccarat{--rong:8cqw}.lvr .lvb-ba .lvo{height:calc(var(--u)*20)}.lvr .lvb-bac{grid-template-rows:repeat(6,calc(var(--u)*3.7));gap:3px}#dlg .lvr .lv-chip button{width:38px;height:38px}
+  .lvr .lv-nut{flex-direction:row;gap:6px}.lvr .lv-nut button{min-width:56px} /* man thap: hai nut nam ngang de van cao 40px */
   .lvr:is(.lv-roulette,.lv-sicbo,.lv-xocdia).dien .lv-dien{height:calc(var(--u)*56)}.lvr:is(.lv-sicbo,.lv-xocdia).dien .lvdia{--d:calc(var(--u)*52)}
   .lvr .lvtab button{line-height:22px}.lvr:is(.lv-roulette,.lv-sicbo):not(.dien) .lv-dien{display:none}
   .lvr .lv-gio{width:min(46px,100cqh)}.lvr .lv-gio[data-pha=dat] small{display:none}.lvr .lv-gio[data-pha=dat] b{margin:0;font-size:18px}
