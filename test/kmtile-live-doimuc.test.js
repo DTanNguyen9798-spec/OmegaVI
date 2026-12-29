@@ -55,6 +55,8 @@ async function moTrang(t, m, duong) {
   // ds: [ma trang thai, tile da gui] cua moi lenh dat
   await lenh('Page.addScriptToEvaluateOnNewDocument', { source: "localStorage.setItem('omegavi_tuoi', 'du'); { const g = window.fetch; window.ds = []; window.rut = 0; window.fetch = async (u, o) => { const r = await g(u, o); if (String(u).includes('live/dat')) ds.push([r.status, JSON.parse(o.body).tile]); if (String(u).includes('live/rut')) rut++; return r; }; }" });
   const chay = async x => { const r = await lenh('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (r.error || r.result.exceptionDetails) throw new Error(r.error?.message ?? r.result.exceptionDetails.exception?.description ?? 'loi'); return r.result.result.value; };
+  // Muc Casino Live cua DEV chi con cong ngoai (dev/banchung.js). Bai nay thu ban Live dung san (ban LIVE van co): chan tep do lai
+  await lenh('Network.enable'); await lenh('Network.setBlockedURLs', { urls: ['*/dev/banchung*'] });
   await lenh('Page.navigate', { url: m.o + duong });
   return { chay, loi, toiKhi: (x, ten) => doi(() => chay(x).catch(() => false), ten) };
 }

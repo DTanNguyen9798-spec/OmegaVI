@@ -743,3 +743,22 @@ Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms 
 - `GET /api/may-chu/trang-thai`: chỉ trả cho yêu cầu từ chính máy chủ, không qua proxy; người ngoài nhận 404.
 - Hỗ trợ: mức 60 tin/giờ theo cột `ht_phieu.chat` đặt lúc mở từ khung chat, không theo tiêu đề. Phiếu chat cũ không có cờ: khung chat mở phiếu mới. Gọi API tay vẫn đặt được cờ (trần 30 tin mỗi phiếu, 5 phiếu mỗi ngày vẫn giữ).
 - Khách mở chat DEV bị 401: đã sửa sẵn ở 13bb181, không đổi gì.
+
+## Bàn chung cho trò của sảnh (chủ dự án giao 29/12, chỉ DEV)
+
+Đợt 1, xong DEV: Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh là bàn chung (dùng máy chủ của `live.js`: đồng hồ chung, máy chủ giữ kết quả và chip, thấy người khác đặt, cam kết, mức bàn, bảo trì, hũ), giữ hình và hoạt cảnh của trò, có hiệu ứng chip trên ô cược. Ghế máy (biệt danh, cược ảo, không đụng ví, hũ, báo cáo) bật tắt ở quản trị "Máy ở bàn chung (DEV)". Casino Live trên DEV chỉ còn cổng ngoài. LIVE không đổi (`test/ban-chung.test.js`). Chat trong trò và biệt danh ở trò bài: agent khác làm.
+
+Đợt 2 trở đi (chưa làm):
+1. Phòng chung theo lượt, người thật tự đấu nhau, máy lấp ghế trống và nhường ghế khi có người vào: Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng, Bài Cào, Poker, Mậu Binh, Xì Dách. Cần phòng và ghế, giữ chỗ khi rớt mạng, hết giờ thì tự bỏ lượt, máy chủ giữ bài (mỗi người chỉ nhận bài của mình). Làm một khung phòng chung rồi nối từng trò, bắt đầu bằng Tiến Lên.
+2. Vòng chung theo giờ (như bàn đợt 1): Đua Thú, Lô Tô, rồi Tài Xỉu, Bầu Cua.
+3. Công cụ thử của quản trị (tỉ lệ riêng, đặt trước kết quả, xem bài): trên DEV dùng được cả ở bàn có từ hai người thật, không hiện dòng báo nào (chủ dự án chốt 29/12). LIVE không được có chút nào: mỗi đợt kèm test trên gói `dong-goi.js` và `server.js`. Không nới chặn localhost của `dev.js`.
+
+Gợi ý ngoại lệ (chơi một mình, không cần bàn chung): các máy quay hũ, Cao Thấp, Cào Thẻ, Đèn Lồng, Vượt Ải, Keno/số tự chọn. Bắn cá đã có phòng chung riêng.
+
+Đã tự chọn:
+- Khách chưa đăng nhập: chơi một mình như cũ, có dòng mời đăng nhập.
+- Bàn chung áp mức của bàn (ví dụ Baccarat ít nhất 10.000 chip).
+- Ván đặt trước kết quả không rút hũ; bên tự kiểm biên lai sẽ báo không khớp cam kết, chưa tách khỏi thống kê tỉ lệ trả.
+- Rồng Hổ DEV bỏ hình đầu rồng, đầu hổ trên nỉ (một dòng CSS cuối `dev/banchung.css`).
+- Ba bài Chromium của bàn Live chặn `dev/banchung.js` để thử bản bàn dựng sẵn (LIVE vẫn có); phép so tiền giữ nguyên.
+- Phần đụng chip trong `live.js` chưa có agent Opus soát riêng.
