@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（約 #%）より高くなっています。
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|このゲームでのあなたの実際の還元率:魚の種類により #～#%。
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|このゲームでのあなたの実際の還元率:#～#%。
+Chat trong trò này|このゲームのチャット
+Chat trò này|ゲームチャット
+Đóng chat|チャットを閉じる
+Tin nhắn|メッセージ
+Nhắn gì đó…|何か書いてください…
+Gửi|送信
+Đăng nhập để chat.|チャットするにはログインしてください。
+Chưa gửi được.|送信できませんでした。
+Bạn đang bị cấm chat.|あなたはチャットを禁止されています。
+Tin nhắn từ # đến # ký tự.|メッセージは # 文字から # 文字です。
+Đang gửi cược…|ベットを送信中…
+Đã đặt # chip.|# チップをベットしました。
+Đợi mở.|結果を待っています。
+Đã xóa cược|ベットを取り消しました
+Đang chơi một mình.|一人でプレイ中です。
+Đăng nhập để vào bàn chung.|共有テーブルに参加するにはログインしてください。
+Nổ hũ #/#|ジャックポット #/#
+đang xem|観戦中
+Đặt cược #s|ベット受付 #秒
+Bàn tạm đóng|テーブルは一時休止中
+Sắp mở ván|まもなく開始
+Số chip mỗi lần chạm|タップ1回のチップ数
+Lại|くり返し
+Đặt lại như ván trước|前回と同じベット
+Bàn của @|@のテーブル
+Chưa nối nhà cung cấp nào.|プロバイダーはまだ接続されていません。
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|このコーナーは外部プロバイダーのライブテーブル用です。
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|ロビーのドラゴンタイガー、バカラ、Sicbo、コイン振り、湾のルーレット、大小、ひょうたんカニ、猛獣レース、ロトはすでに共有テーブルです。
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|着順はベット締切後にサーバーが抽選し、レースはそれを再現するだけです。
+Một tờ|1枚
+Tờ này kinh ở bi thứ #|この券は # 番目の玉で当たりました
+Tờ này chưa kinh|この券はまだ当たっていません
+Đặt thêm tờ này|この券に追加ベット
+Đặt tờ này|この券にベット
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|共有テーブルは全員にゲーム共通の還元率で支払います。あなた個人の還元率やキャンペーンによる変更は適用されません。
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|1回の勝負では大か小の片方だけにベットできます。
+Bấm Xóa đặt để đổi bên.|「ベット取消」を押すと反対側に変更できます。
+Mỗi ván chỉ một tờ.|1回の勝負で券は1枚だけです。
+Bấm Xóa đặt để đổi tờ.|「ベット取消」を押すと券を変更できます。
+Bàn #|テーブル #
+Bàn #k|テーブル #k
+Bàn #tr|テーブル #M
+Mỗi lá #k|1枚につき #k
+Giá một lá|1枚の値段
+Về nhất nhận|1着の獲得
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|毎回4席が # ずつ出し、1着が # チップを獲得します。
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|本物のプレイヤーが2人以上の勝負は、キャンペーンやミッションの賭け条件に含まれません。
+Người thật cùng mức ngồi chung bàn.|同じベット額のプレイヤーは同じテーブルに座ります。
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|空席には自動の対戦相手が座り、誰かが参加すると席を譲ります。
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|退席、切断、時間切れの場合は自動でプレイされ、その勝負のチップは通常どおり精算されます。
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|テーブル最初の勝負は先手を抽選で決め、以後は前回の1着が先手です。
+Đánh tự động|自動プレイ
+Đang đi…|プレイ中…
+Sẵn sàng|準備完了
+Bạn vào ván sau, đang xem bàn này.|次の勝負から参加します。今はこのテーブルを観戦中です。
+Đợi @ xét báo Sâm|@がサムを宣言するか待っています
+Đợi chia bài|配札を待っています
+Bấm Ván mới để chơi tiếp|「新しい勝負」を押すと続けて遊べます
+Đã sẵn sàng|準備完了しました
+Rời bàn|退席する
+Rời bàn?|テーブルを離れますか？
+Ván này được đánh tự động, chip đặt vẫn tính.|この勝負は自動でプレイされ、ベットは有効のままです。
+Bàn chung nhiều người|複数人の共有テーブル
+Chọn mức rồi vào bàn|ベット額を選んで着席
+Vào bàn|着席する
+Chơi bàn riêng|個人テーブルで遊ぶ
+Bàn chung mức #|共有テーブル（ベット #）
+Bàn chung mức #k|共有テーブル（ベット #k）
+Bàn chung mức #tr|共有テーブル（ベット #M）
+Về nhất nhận #|1着の獲得 #
+Điểm lẻ|残り札の点数
+Đặt #k|ベット #k
+Đặt #tr|ベット #M
+còn #s|残り #秒
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|配札時に準備できていなかったため、席を外されました。
+Tài khoản đang bị khóa.|アカウントはロックされています。
+Không đủ chip cho mức bàn này.|このテーブルのベットにはチップが足りません。
+Bạn đã đứng dậy vì ngồi lâu không chơi.|長時間プレイしなかったため、席を外されました。
+Ván bị ngắt, chip đặt đã được hoàn.|勝負が中断されたため、ベットは返金されました。
+Trò này chưa có phòng chung.|このゲームにはまだ共有ルームがありません。
+Bạn không còn ở bàn này.|あなたはもうこのテーブルにいません。
+Mức bàn không có trong sảnh.|そのベット額のテーブルはロビーにありません。
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|あなたの勝負はまだ続いています。終わってから入り直してください。
+Ván đang chơi, xong rồi hãy đổi bàn.|勝負の最中です。終わってからテーブルを変えてください。
+Đang đầy bàn|テーブルが満席です
+Hạt hoặc cam kết không hợp lệ.|シードまたはコミットメントが正しくありません。
+Chưa tới lượt bạn.|まだあなたの番ではありません。
+Bạn còn ván ở bàn chung.|共有テーブルにまだ終わっていない勝負があります。
+Đợi ván xong rồi xóa.|勝負が終わってから削除してください。
+Các con số trên đo khi đấu với ba ghế tự động.|上の数値は自動の3席と対戦して測定したものです。
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|質問中に時間切れや切断になると、サムを宣言しない扱いになります。
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|サム宣言：最初の札の前に、先手の席から順に本物のプレイヤーに聞き、次に自動の席に聞きます。どの席も自分の手札だけを見て決めます。
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|複数人の共有テーブルも Casino Live と同じくシードをまとめるため、検証できるのは一部だけです。
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|シードは勝負が終わり、全員の札が開かれてから公開されます。
+Ván bị ngắt: đã hoàn chip, không mở hạt|中断された回：チップは返却、シードは非公開
+Mức trả lúc mở ván: mức riêng của bạn #%.|開始時の払い戻し設定：あなた個人の還元率 #%。
+Bàn chung bốn ghế, đánh số từ # tới #.|4席の共有テーブルで、席番号は # から # です。
+Bạn ngồi ghế #.|あなたは # 番の席に座りました。
+Biên lai không ghi tên người chơi khác.|レシートには他のプレイヤーの名前は記録されません。
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|共有ルームでは、本物のプレイヤーがちょうど1人の勝負だけを数えます。
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|本物のプレイヤーが2人以上の勝負は、チップがその間で移動するため数えません。
 `);

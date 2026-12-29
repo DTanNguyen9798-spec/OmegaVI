@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Hoger dan het algemene percentage (ongeveer #%) omdat je een stortingsactie gebruikt.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Jouw werkelijke uitbetalingspercentage in dit spel: # tot #% afhankelijk van de vissoort.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Jouw werkelijke uitbetalingspercentage in dit spel: # tot #%.
+Chat trong trò này|Chat bij dit spel
+Chat trò này|Spelchat
+Đóng chat|Chat sluiten
+Tin nhắn|Bericht
+Nhắn gì đó…|Typ iets…
+Gửi|Verzenden
+Đăng nhập để chat.|Log in om te chatten.
+Chưa gửi được.|Bericht niet verzonden.
+Bạn đang bị cấm chat.|Je mag niet chatten.
+Tin nhắn từ # đến # ký tự.|Berichten zijn # tot # tekens.
+Đang gửi cược…|Inzet verzenden…
+Đã đặt # chip.|# chips ingezet.
+Đợi mở.|Wachten op de uitslag.
+Đã xóa cược|Inzet gewist
+Đang chơi một mình.|Je speelt alleen.
+Đăng nhập để vào bàn chung.|Log in om aan de gedeelde tafel te zitten.
+Nổ hũ #/#|Jackpot #/#
+đang xem|kijkt mee
+Đặt cược #s|Zet in #s
+Bàn tạm đóng|Tafel tijdelijk dicht
+Sắp mở ván|Straks nieuwe ronde
+Số chip mỗi lần chạm|Chips per tik
+Lại|Herhalen
+Đặt lại như ván trước|Inzet van vorige ronde herhalen
+Bàn của @|Tafels van @
+Chưa nối nhà cung cấp nào.|Er is nog geen aanbieder gekoppeld.
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|Dit onderdeel is voor live tafels van externe aanbieders.
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|Draak Tijger, Baccarat, Sicbo, Muntenschudden, Baairoulette, Groot Klein, Kalebas Krab, Dierenrace en Loto uit de lobby zijn nu gedeelde tafels.
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|De server trekt de finishvolgorde nadat de inzetten sluiten; de race speelt die alleen na.
+Một tờ|Eén lot
+Tờ này kinh ở bi thứ #|Dit lot wint bij bal #
+Tờ này chưa kinh|Dit lot heeft nog niet gewonnen
+Đặt thêm tờ này|Meer op dit lot zetten
+Đặt tờ này|Op dit lot zetten
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|Gedeelde tafels betalen iedereen het algemene percentage van het spel; jouw persoonlijke percentage of wijzigingen door je actie gelden niet.
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|Per ronde maar één kant: Groot of Klein.
+Bấm Xóa đặt để đổi bên.|Tik op ‘Inzetten wissen’ om van kant te wisselen.
+Mỗi ván chỉ một tờ.|Per ronde maar één lot.
+Bấm Xóa đặt để đổi tờ.|Tik op ‘Inzetten wissen’ om van lot te wisselen.
+Bàn #|Tafel #
+Bàn #k|Tafel #k
+Bàn #tr|Tafel #M
+Mỗi lá #k|#k per kaart
+Giá một lá|Prijs per kaart
+Về nhất nhận|De winnaar krijgt
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|Elke ronde leggen alle vier de plaatsen # in; de winnaar krijgt # chips.
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|Rondes met twee of meer echte spelers tellen niet mee voor de inzetvoorwaarden van acties en missies.
+Người thật cùng mức ngồi chung bàn.|Echte spelers met dezelfde inzet zitten aan één tafel.
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|Lege plaatsen worden door automatische tegenstanders bezet, die plaatsmaken als iemand binnenkomt.
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|Als je weggaat, de verbinding verliest of de tijd om is, wordt je beurt automatisch gespeeld en tellen de chips van de ronde gewoon.
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|In de eerste ronde aan een tafel wordt de beginner geloot; daarna begint de vorige winnaar.
+Đánh tự động|Automatisch spelen
+Đang đi…|Aan zet…
+Sẵn sàng|Klaar
+Bạn vào ván sau, đang xem bàn này.|Je doet vanaf de volgende ronde mee; nu kijk je naar deze tafel.
+Đợi @ xét báo Sâm|Wachten of @ Sam roept
+Đợi chia bài|Wachten op het delen
+Bấm Ván mới để chơi tiếp|Tik op ‘Nieuwe ronde’ om door te spelen
+Đã sẵn sàng|Je bent klaar
+Rời bàn|Tafel verlaten
+Rời bàn?|Tafel verlaten?
+Ván này được đánh tự động, chip đặt vẫn tính.|Deze ronde wordt automatisch gespeeld en je inzet blijft meetellen.
+Bàn chung nhiều người|Gedeelde tafel voor meerdere spelers
+Chọn mức rồi vào bàn|Kies een inzet en ga zitten
+Vào bàn|Aan tafel gaan
+Chơi bàn riêng|Aan een eigen tafel spelen
+Bàn chung mức #|Gedeelde tafel, inzet #
+Bàn chung mức #k|Gedeelde tafel, inzet #k
+Bàn chung mức #tr|Gedeelde tafel, inzet #M
+Về nhất nhận #|De winnaar krijgt #
+Điểm lẻ|Losse punten
+Đặt #k|Inzet #k
+Đặt #tr|Inzet #M
+còn #s|nog #s
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|Je bent van tafel gehaald omdat je niet klaar was bij het delen.
+Tài khoản đang bị khóa.|Het account is vergrendeld.
+Không đủ chip cho mức bàn này.|Niet genoeg chips voor deze tafel.
+Bạn đã đứng dậy vì ngồi lâu không chơi.|Je bent van tafel gehaald omdat je te lang niet speelde.
+Ván bị ngắt, chip đặt đã được hoàn.|De ronde is onderbroken en je inzet is teruggegeven.
+Trò này chưa có phòng chung.|Dit spel heeft nog geen gedeelde kamer.
+Bạn không còn ở bàn này.|Je zit niet meer aan deze tafel.
+Mức bàn không có trong sảnh.|Die tafelinzet bestaat niet in de lobby.
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|Je ronde loopt nog; kom terug als die klaar is.
+Ván đang chơi, xong rồi hãy đổi bàn.|Er loopt een ronde; wissel daarna van tafel.
+Đang đầy bàn|Alle tafels zijn vol
+Hạt hoặc cam kết không hợp lệ.|Seed of vastlegging ongeldig.
+Chưa tới lượt bạn.|Je bent nog niet aan de beurt.
+Bạn còn ván ở bàn chung.|Je hebt nog een ronde aan een gedeelde tafel.
+Đợi ván xong rồi xóa.|Wacht tot die klaar is en verwijder dan.
+Các con số trên đo khi đấu với ba ghế tự động.|De cijfers hierboven zijn gemeten tegen drie automatische plaatsen.
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|Als de tijd verstrijkt of de verbinding wegvalt tijdens de vraag, telt dat als geen Sam roepen.
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|Sam roepen: vóór de eerste kaart worden echte spelers om de beurt gevraagd vanaf de beginplaats, daarna de automatische plaatsen; elke plaats beslist alleen op basis van de eigen kaarten.
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|Gedeelde tafels voor meerdere spelers combineren seeds zoals Casino Live en zijn dus ook maar deels te controleren.
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|De seed wordt pas na de ronde onthuld, als alle kaarten open liggen.
+Ván bị ngắt: đã hoàn chip, không mở hạt|Ronde onderbroken: chips terugbetaald, seed niet onthuld
+Mức trả lúc mở ván: mức riêng của bạn #%.|Uitbetalingsniveau bij het begin: jouw persoonlijke percentage #%.
+Bàn chung bốn ghế, đánh số từ # tới #.|Gedeelde tafel met vier plaatsen, genummerd van # tot #.
+Bạn ngồi ghế #.|Je zat op plaats #.
+Biên lai không ghi tên người chơi khác.|De bon vermeldt geen namen van andere spelers.
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|In gedeelde kamers tellen alleen rondes met precies één echte speler.
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|In rondes met twee of meer echte spelers gaan de chips tussen hen onderling, dus die tellen niet.
 `);

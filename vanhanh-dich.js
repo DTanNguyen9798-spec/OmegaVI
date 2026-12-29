@@ -823,7 +823,110 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Higher than the general rate (about #%) because you are on a deposit offer.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Your actual payout rate in this game: # to #% depending on the species.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Your actual payout rate in this game: # to #%.
+Chat trong trò này|Chat for this game
+Chat trò này|Game chat
+Đóng chat|Close chat
+Tin nhắn|Message
+Nhắn gì đó…|Say something…
+Gửi|Send
+Đăng nhập để chat.|Log in to chat.
+Chưa gửi được.|Message not sent.
+Bạn đang bị cấm chat.|You are banned from chat.
+Tin nhắn từ # đến # ký tự.|Messages are # to # characters.
+Đang gửi cược…|Sending your bet…
+Đã đặt # chip.|Bet # chips.
+Đợi mở.|Waiting for the result.
+Đã xóa cược|Bet cleared
+Đang chơi một mình.|Playing solo.
+Đăng nhập để vào bàn chung.|Log in to join the shared table.
+Nổ hũ #/#|Jackpot #/#
+đang xem|watching
+Đặt cược #s|Place bets #s
+Bàn tạm đóng|Table closed for now
+Sắp mở ván|Next round soon
+Số chip mỗi lần chạm|Chips per tap
+Lại|Repeat
+Đặt lại như ván trước|Repeat last round's bet
+Bàn của @|@'s tables
+Chưa nối nhà cung cấp nào.|No provider is connected yet.
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|This section is for live tables from outside providers.
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|The lobby's Dragon Tiger, Baccarat, Sicbo, Coin Shake, Bay Roulette, Big Small, Gourd Crab, Animal Race and Lotto are already shared tables.
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|The server draws the finishing order after betting closes; the track only replays it.
+Một tờ|One ticket
+Tờ này kinh ở bi thứ #|This ticket wins on ball #
+Tờ này chưa kinh|This ticket has not won yet
+Đặt thêm tờ này|Add to this ticket
+Đặt tờ này|Bet on this ticket
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|Shared tables pay everyone at the game's common rate; your personal rate or any change due to your promotion does not apply.
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|Only one side per round: Big or Small.
+Bấm Xóa đặt để đổi bên.|Tap Clear bets to switch sides.
+Mỗi ván chỉ một tờ.|Only one ticket per round.
+Bấm Xóa đặt để đổi tờ.|Tap Clear bets to change ticket.
+Bàn #|Table #
+Bàn #k|Table #k
+Bàn #tr|Table #M
+Mỗi lá #k|#k per card
+Giá một lá|Price per card
+Về nhất nhận|First place wins
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|Each round all four seats put in #, and first place wins # chips.
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|Rounds with two or more real players do not count toward promotion wagering or missions.
+Người thật cùng mức ngồi chung bàn.|Real players at the same stake share a table.
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|Automated opponents fill empty seats and give them up when someone joins.
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|If you leave, disconnect or run out of time, your turns are played automatically and the round's chips count as usual.
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|The first round at a table picks the starter at random; after that the previous winner starts.
+Đánh tự động|Auto play
+Đang đi…|Playing…
+Sẵn sàng|Ready
+Bạn vào ván sau, đang xem bàn này.|You join next round; you are watching this table.
+Đợi @ xét báo Sâm|Waiting for @ to decide on calling Sam
+Đợi chia bài|Waiting for the deal
+Bấm Ván mới để chơi tiếp|Tap New round to keep playing
+Đã sẵn sàng|You are ready
+Rời bàn|Leave table
+Rời bàn?|Leave the table?
+Ván này được đánh tự động, chip đặt vẫn tính.|This round will be played automatically and your bet still counts.
+Bàn chung nhiều người|Shared multiplayer table
+Chọn mức rồi vào bàn|Pick a stake, then join
+Vào bàn|Join table
+Chơi bàn riêng|Play a private table
+Bàn chung mức #|Shared table, stake #
+Bàn chung mức #k|Shared table, stake #k
+Bàn chung mức #tr|Shared table, stake #M
+Về nhất nhận #|First place wins #
+Điểm lẻ|Deadwood points
+Đặt #k|Bet #k
+Đặt #tr|Bet #M
+còn #s|#s left
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|You were stood up because you were not ready at the deal.
+Tài khoản đang bị khóa.|This account is locked.
+Không đủ chip cho mức bàn này.|Not enough chips for this table stake.
+Bạn đã đứng dậy vì ngồi lâu không chơi.|You were stood up for sitting idle too long.
+Ván bị ngắt, chip đặt đã được hoàn.|The round was interrupted and your bet was refunded.
+Trò này chưa có phòng chung.|This game has no shared room yet.
+Bạn không còn ở bàn này.|You are no longer at this table.
+Mức bàn không có trong sảnh.|That table stake is not in the lobby.
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|Your round is still finishing; rejoin once it ends.
+Ván đang chơi, xong rồi hãy đổi bàn.|A round is in progress; change tables after it ends.
+Đang đầy bàn|All tables are full
+Hạt hoặc cam kết không hợp lệ.|Invalid seed or commitment.
+Chưa tới lượt bạn.|It is not your turn yet.
+Bạn còn ván ở bàn chung.|You still have a round at a shared table.
+Đợi ván xong rồi xóa.|Wait until it ends, then delete.
+Các con số trên đo khi đấu với ba ghế tự động.|The figures above were measured against three automated seats.
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|Running out of time or disconnecting while being asked counts as not calling Sam.
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|Calling Sam: before the first card, real players are asked in turn starting from the leading seat, then the automated seats; each seat decides looking only at its own cards.
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|Shared multiplayer tables combine seeds like Casino Live, so they can also only be partly verified.
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|The seed is revealed only when the round is over, after all cards are shown.
+Ván bị ngắt: đã hoàn chip, không mở hạt|Round interrupted: chips refunded, seed not revealed
+Mức trả lúc mở ván: mức riêng của bạn #%.|Payout level when the round opened: your personal rate #%.
+Bàn chung bốn ghế, đánh số từ # tới #.|Shared table with four seats, numbered # to #.
+Bạn ngồi ghế #.|You sat in seat #.
+Biên lai không ghi tên người chơi khác.|The receipt does not list other players' names.
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|In shared rooms, only rounds with exactly one real player are counted.
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Rounds with two or more real players move chips between those players, so they are not counted.
 `;
+// Cau co ten nguoi (chat, phong chung, ban chung): tieng Anh khong dung khoa @ nen them mau, dat truoc mau "bao Sam" cua g/en.js
+EN_MAU.unshift([/^Đợi (.+) xét báo Sâm$/, (_, a) => `Waiting for ${enDich(a)} to decide on calling Sam`], [/^Bàn của (.+)$/, (_, a) => `${a}'s tables`]);
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
 if (NGU === 'en') {

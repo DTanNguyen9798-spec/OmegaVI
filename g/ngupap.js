@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Mas haltu ku e tasa general (mas o ménos #%) pasobra bo tin un oferta di depósito.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Bo tasa di pago real den e wega aki: # te #% segun e sorto di piská.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Bo tasa di pago real den e wega aki: # te #%.
+Chat trong trò này|Chat di e weganan aki
+Chat trò này|Chat di weganan
+Đóng chat|Sera chat
+Tin nhắn|Mensahe
+Nhắn gì đó…|Skirbi algu…
+Gửi|Manda
+Đăng nhập để chat.|Drenta bo kuenta pa chat.
+Chưa gửi được.|Mensahe no a ser mandá.
+Bạn đang bị cấm chat.|Bo tin prohibishon pa chat.
+Tin nhắn từ # đến # ký tự.|Mensahenan tin # te # karakter.
+Đang gửi cược…|Mandando apuesta…
+Đã đặt # chip.|A pone # chip.
+Đợi mở.|Spera resultado.
+Đã xóa cược|Apuesta kitá
+Đang chơi một mình.|Bo ta hunga bo so.
+Đăng nhập để vào bàn chung.|Drenta bo kuenta pa sinta na e mesa kompartí.
+Nổ hũ #/#|Jackpot #/#
+đang xem|ta wak
+Đặt cược #s|Hinka apuesta #s
+Bàn tạm đóng|Mesa será pa awor
+Sắp mở ván|Ronda nobo pronto
+Số chip mỗi lần chạm|Chip pa kada mishi
+Lại|Ripití
+Đặt lại như ván trước|Ripití apuesta di e ronda anterior
+Bàn của @|Mesanan di @
+Chưa nối nhà cung cấp nào.|Ainda no tin ningun proveedor konektá.
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|E parti aki ta pa mesanan na bibu di proveedornan di pafó.
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|Draak Tiger, Baccarat, Sicbo, Sakudi moneda, Ruleta di baai, Grandi Chikí, Kalbas Kangreu, Kareda di bestia i Loto di e sala ta mesanan kompartí kaba.
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|E server ta saka e òrdu di yegada despues ku apuesta sera; e kareda ta mustr'é so.
+Một tờ|Un biyete
+Tờ này kinh ở bi thứ #|E biyete aki ta gana na bala #
+Tờ này chưa kinh|E biyete aki ainda no a gana
+Đặt thêm tờ này|Pone mas riba e biyete aki
+Đặt tờ này|Pone riba e biyete aki
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|Mesanan kompartí ta paga tur hende ku e tarifa komun di e weganan; bo tarifa personal òf kambio pa bo promoshon no ta konta.
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|Un banda so pa ronda: Grandi òf Chikí.
+Bấm Xóa đặt để đổi bên.|Primi "Kita apuestanan" pa kambia di banda.
+Mỗi ván chỉ một tờ.|Un biyete so pa ronda.
+Bấm Xóa đặt để đổi tờ.|Primi "Kita apuestanan" pa kambia di biyete.
+Bàn #|Mesa #
+Bàn #k|Mesa #k
+Bàn #tr|Mesa #M
+Mỗi lá #k|#k pa karta
+Giá một lá|Preis di un karta
+Về nhất nhận|E promé ta haña
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|Kada ronda tur kuater stul ta pone #, e promé ta haña # chip.
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|Rondanan ku dos hungadó real òf mas no ta konta pa kondishon di apuesta di promoshon i mishon.
+Người thật cùng mức ngồi chung bàn.|Hungadónan real ku mesun apuesta ta sinta na mesun mesa.
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|Stulnan bashí ta wòrdu okupá pa oponentenan automátiko, ku ta duna lugá ora un hende drenta.
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|Si bo sali, perde konekshon òf tempu kaba, bo turno ta wòrdu hungá automátikamente i e chipnan di e ronda ta konta manera semper.
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|Den e promé ronda di un mesa ta lòt ken ta kuminsá; despues e ganadó anterior ta kuminsá.
+Đánh tự động|Hunga automátiko
+Đang đi…|Ta hunga…
+Sẵn sàng|Kla
+Bạn vào ván sau, đang xem bàn này.|Bo ta drenta den e siguiente ronda; awor bo ta wak e mesa aki.
+Đợi @ xét báo Sâm|Sperando @ disidí si e ta yama Sam
+Đợi chia bài|Sperando parti karta
+Bấm Ván mới để chơi tiếp|Primi "Ronda nobo" pa sigui hunga
+Đã sẵn sàng|Bo ta kla
+Rời bàn|Bandoná mesa
+Rời bàn?|Bandoná mesa?
+Ván này được đánh tự động, chip đặt vẫn tính.|E ronda aki lo wòrdu hungá automátikamente i bo apuesta ta keda konta.
+Bàn chung nhiều người|Mesa kompartí pa vários hende
+Chọn mức rồi vào bàn|Skohe apuesta i sinta
+Vào bàn|Sinta na mesa
+Chơi bàn riêng|Hunga na un mesa privá
+Bàn chung mức #|Mesa kompartí, apuesta #
+Bàn chung mức #k|Mesa kompartí, apuesta #k
+Bàn chung mức #tr|Mesa kompartí, apuesta #M
+Về nhất nhận #|E promé ta haña #
+Điểm lẻ|Puntonan lòs
+Đặt #k|Apuesta #k
+Đặt #tr|Apuesta #M
+còn #s|ta keda #s
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|A saka bo for di mesa pasobra bo no tabata kla ora parti karta.
+Tài khoản đang bị khóa.|E kuenta ta blokiá.
+Không đủ chip cho mức bàn này.|No tin sufisiente chip pa e mesa aki.
+Bạn đã đứng dậy vì ngồi lâu không chơi.|A saka bo for di mesa pasobra bo a sinta muchu largu sin hunga.
+Ván bị ngắt, chip đặt đã được hoàn.|E ronda a wòrdu interumpí i a debolvé bo apuesta.
+Trò này chưa có phòng chung.|E weganan aki ainda no tin sala kompartí.
+Bạn không còn ở bàn này.|Bo no ta na e mesa aki mas.
+Mức bàn không có trong sảnh.|E apuesta di mesa ei no tin den e sala.
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|Bo ronda ta sigui; bolbe drenta ora e kaba.
+Ván đang chơi, xong rồi hãy đổi bàn.|Tin un ronda ta kore; kambia di mesa despues ku e kaba.
+Đang đầy bàn|Tur mesa ta yen
+Hạt hoặc cam kết không hợp lệ.|Simia òf kompromiso no ta válido.
+Chưa tới lượt bạn.|Ainda no ta bo turno.
+Bạn còn ván ở bàn chung.|Bo tin ainda un ronda na un mesa kompartí.
+Đợi ván xong rồi xóa.|Spera e kaba i despues kita.
+Các con số trên đo khi đấu với ba ghế tự động.|E numbernan ariba a wòrdu midí kontra tres stul automátiko.
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|Si tempu kaba òf konekshon kai ora ta puntra, ta konta komo no yama Sam.
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|Yama Sam: promé ku e promé karta, ta puntra hungadónan real un pa un for di e stul ku ta kuminsá, despues e stulnan automátiko; kada stul ta disidí wak su mes kartanan so.
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|Mesanan kompartí pa vários hende ta kombiná simia manera Casino Live, p'esei por verifiká nan parsialmente so.
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|E simia ta wòrdu mustrá solamente despues ku e ronda kaba i tur karta ta habrí.
+Ván bị ngắt: đã hoàn chip, không mở hạt|Ronda interumpí: chip debolbé, simia no mustrá
+Mức trả lúc mở ván: mức riêng của bạn #%.|Nivel di pago na kuminsamentu: bo tarifa personal #%.
+Bàn chung bốn ghế, đánh số từ # tới #.|Mesa kompartí di kuater stul, numerá di # te #.
+Bạn ngồi ghế #.|Bo a sinta na stul #.
+Biên lai không ghi tên người chơi khác.|E resibu no ta registrá nòmber di otro hungadónan.
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|Den salanan kompartí ta konta solamente ronda ku eksaktamente un hungadó real.
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Den ronda ku dos hungadó real òf mas e chipnan ta bai entre nan, p'esei nan no ta konta.
 `);

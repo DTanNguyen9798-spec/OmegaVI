@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Supérieur au taux général (environ #%) car vous profitez d’une offre de dépôt.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Votre taux de redistribution réel à ce jeu : de # à #% selon l’espèce.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Votre taux de redistribution réel à ce jeu : de # à #%.
+Chat trong trò này|Chat de ce jeu
+Chat trò này|Chat du jeu
+Đóng chat|Fermer le chat
+Tin nhắn|Message
+Nhắn gì đó…|Écrivez quelque chose…
+Gửi|Envoyer
+Đăng nhập để chat.|Connectez-vous pour discuter.
+Chưa gửi được.|Message non envoyé.
+Bạn đang bị cấm chat.|Le chat vous est interdit.
+Tin nhắn từ # đến # ký tự.|Les messages font de # à # caractères.
+Đang gửi cược…|Envoi de la mise…
+Đã đặt # chip.|# jetons misés.
+Đợi mở.|En attente du résultat.
+Đã xóa cược|Mise effacée
+Đang chơi một mình.|Vous jouez en solo.
+Đăng nhập để vào bàn chung.|Connectez-vous pour rejoindre la table partagée.
+Nổ hũ #/#|Jackpot #/#
+đang xem|en spectateur
+Đặt cược #s|Misez #s
+Bàn tạm đóng|Table fermée pour l’instant
+Sắp mở ván|Manche bientôt
+Số chip mỗi lần chạm|Jetons par touche
+Lại|Répéter
+Đặt lại như ván trước|Répéter la mise précédente
+Bàn của @|Tables de @
+Chưa nối nhà cung cấp nào.|Aucun fournisseur n’est encore connecté.
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|Cette rubrique est réservée aux tables en direct de fournisseurs externes.
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|Dragon Tigre, Baccarat, Sicbo, Secoue-pièces, Roulette de la baie, Grand Petit, Gourde Crabe, Course des fauves et Loto du hall sont désormais des tables partagées.
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|Le serveur tire l’ordre d’arrivée après la clôture des mises ; la course ne fait que le rejouer.
+Một tờ|Un ticket
+Tờ này kinh ở bi thứ #|Ce ticket gagne à la boule #
+Tờ này chưa kinh|Ce ticket n’a pas encore gagné
+Đặt thêm tờ này|Miser encore sur ce ticket
+Đặt tờ này|Miser sur ce ticket
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|Les tables partagées paient tout le monde au taux commun du jeu ; votre taux personnel et les changements liés à votre promotion ne s’appliquent pas.
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|Un seul côté par manche : Grand ou Petit.
+Bấm Xóa đặt để đổi bên.|Touchez « Effacer les mises » pour changer de côté.
+Mỗi ván chỉ một tờ.|Un seul ticket par manche.
+Bấm Xóa đặt để đổi tờ.|Touchez « Effacer les mises » pour changer de ticket.
+Bàn #|Table #
+Bàn #k|Table #k
+Bàn #tr|Table #M
+Mỗi lá #k|#k par carte
+Giá một lá|Prix d’une carte
+Về nhất nhận|Le premier remporte
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|À chaque manche les quatre places mettent # ; le premier remporte # jetons.
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|Les manches avec au moins deux joueurs réels ne comptent pas dans les conditions de mise des promotions et des missions.
+Người thật cùng mức ngồi chung bàn.|Les joueurs réels à la même mise partagent une table.
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|Des adversaires automatiques occupent les places libres et les cèdent quand quelqu’un arrive.
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|Si vous quittez, perdez la connexion ou dépassez le temps, votre tour est joué automatiquement et les jetons de la manche comptent normalement.
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|À la première manche d’une table, le premier joueur est tiré au sort ; ensuite le gagnant précédent commence.
+Đánh tự động|Jeu automatique
+Đang đi…|En train de jouer…
+Sẵn sàng|Prêt
+Bạn vào ván sau, đang xem bàn này.|Vous rejoignez à la prochaine manche ; vous regardez cette table.
+Đợi @ xét báo Sâm|En attente de la décision de @ sur Sam
+Đợi chia bài|En attente de la donne
+Bấm Ván mới để chơi tiếp|Touchez « Nouvelle manche » pour continuer
+Đã sẵn sàng|Vous êtes prêt
+Rời bàn|Quitter la table
+Rời bàn?|Quitter la table ?
+Ván này được đánh tự động, chip đặt vẫn tính.|Cette manche sera jouée automatiquement et votre mise compte toujours.
+Bàn chung nhiều người|Table partagée multijoueur
+Chọn mức rồi vào bàn|Choisissez la mise puis installez-vous
+Vào bàn|S’installer
+Chơi bàn riêng|Jouer à une table privée
+Bàn chung mức #|Table partagée, mise #
+Bàn chung mức #k|Table partagée, mise #k
+Bàn chung mức #tr|Table partagée, mise #M
+Về nhất nhận #|Le premier remporte #
+Điểm lẻ|Points isolés
+Đặt #k|Mise #k
+Đặt #tr|Mise #M
+còn #s|encore #s
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|Vous avez été retiré de la table : vous n’étiez pas prêt à la donne.
+Tài khoản đang bị khóa.|Ce compte est bloqué.
+Không đủ chip cho mức bàn này.|Pas assez de jetons pour cette table.
+Bạn đã đứng dậy vì ngồi lâu không chơi.|Vous avez été retiré de la table pour inactivité prolongée.
+Ván bị ngắt, chip đặt đã được hoàn.|La manche a été interrompue et votre mise remboursée.
+Trò này chưa có phòng chung.|Ce jeu n’a pas encore de salle partagée.
+Bạn không còn ở bàn này.|Vous n’êtes plus à cette table.
+Mức bàn không có trong sảnh.|Cette mise de table n’existe pas dans le hall.
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|Votre manche est encore en cours ; revenez quand elle sera finie.
+Ván đang chơi, xong rồi hãy đổi bàn.|Une manche est en cours ; changez de table ensuite.
+Đang đầy bàn|Toutes les tables sont pleines
+Hạt hoặc cam kết không hợp lệ.|Graine ou engagement non valide.
+Chưa tới lượt bạn.|Ce n’est pas encore votre tour.
+Bạn còn ván ở bàn chung.|Vous avez encore une manche à une table partagée.
+Đợi ván xong rồi xóa.|Attendez la fin, puis supprimez.
+Các con số trên đo khi đấu với ba ghế tự động.|Les chiffres ci-dessus ont été mesurés face à trois places automatiques.
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|Si le temps expire ou la connexion se coupe pendant la question, cela compte comme ne pas annoncer Sam.
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|Annoncer Sam : avant la première carte, les joueurs réels sont interrogés à tour de rôle à partir de la place qui commence, puis les places automatiques ; chacune décide en ne regardant que ses cartes.
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|Les tables partagées multijoueur combinent les graines comme Casino Live ; elles ne sont donc vérifiables qu’en partie.
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|La graine n’est révélée qu’à la fin de la manche, une fois toutes les cartes montrées.
+Ván bị ngắt: đã hoàn chip, không mở hạt|Manche interrompue : jetons rendus, graine non révélée
+Mức trả lúc mở ván: mức riêng của bạn #%.|Niveau de paiement à l'ouverture : votre taux personnel #%.
+Bàn chung bốn ghế, đánh số từ # tới #.|Table partagée à quatre places, numérotées de # à #.
+Bạn ngồi ghế #.|Vous étiez à la place #.
+Biên lai không ghi tên người chơi khác.|Le reçu n’indique pas le nom des autres joueurs.
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|Dans les salles partagées, seules les manches avec exactement un joueur réel sont comptées.
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Dans les manches à deux joueurs réels ou plus, les jetons circulent entre eux ; elles ne sont donc pas comptées.
 `);

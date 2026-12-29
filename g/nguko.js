@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|충전 혜택을 받는 중이라 공통 환수율(약 #%)보다 높습니다.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|이 게임에서 회원님의 실제 환수율: 물고기 종류에 따라 #~#%.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|이 게임에서 회원님의 실제 환수율: #~#%.
+Chat trong trò này|이 게임 채팅
+Chat trò này|게임 채팅
+Đóng chat|채팅 닫기
+Tin nhắn|메시지
+Nhắn gì đó…|메시지를 입력하세요…
+Gửi|보내기
+Đăng nhập để chat.|채팅하려면 로그인하세요.
+Chưa gửi được.|전송하지 못했습니다.
+Bạn đang bị cấm chat.|채팅이 금지되었습니다.
+Tin nhắn từ # đến # ký tự.|메시지는 #자에서 #자까지입니다.
+Đang gửi cược…|베팅 보내는 중…
+Đã đặt # chip.|# 칩을 베팅했습니다.
+Đợi mở.|결과를 기다리는 중입니다.
+Đã xóa cược|베팅을 지웠습니다
+Đang chơi một mình.|혼자 플레이 중입니다.
+Đăng nhập để vào bàn chung.|공용 테이블에 앉으려면 로그인하세요.
+Nổ hũ #/#|잭팟 #/#
+đang xem|관전 중
+Đặt cược #s|베팅 #초
+Bàn tạm đóng|테이블 일시 중단
+Sắp mở ván|곧 시작
+Số chip mỗi lần chạm|터치 한 번당 칩 수
+Lại|반복
+Đặt lại như ván trước|지난 판과 같이 베팅
+Bàn của @|@의 테이블
+Chưa nối nhà cung cấp nào.|연결된 공급업체가 아직 없습니다.
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|이 항목은 외부 공급업체의 라이브 테이블용입니다.
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|로비의 용호, 바카라, Sicbo, 동전 흔들기, 만 룰렛, 대소, 호리병 게, 맹수 경주, 로또 빙고는 이미 공용 테이블입니다.
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|순위는 베팅 마감 후 서버가 추첨하며, 경주 화면은 그 결과를 다시 보여줄 뿐입니다.
+Một tờ|티켓 1장
+Tờ này kinh ở bi thứ #|이 티켓은 #번째 공에서 당첨
+Tờ này chưa kinh|이 티켓은 아직 당첨되지 않았습니다
+Đặt thêm tờ này|이 티켓에 추가 베팅
+Đặt tờ này|이 티켓에 베팅
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|공용 테이블은 모두에게 게임의 공통 환급률로 지급합니다. 개인 환급률이나 프로모션에 따른 변경은 적용되지 않습니다.
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|한 판에는 대 또는 소 한쪽에만 베팅할 수 있습니다.
+Bấm Xóa đặt để đổi bên.|'베팅 지우기'를 누르면 반대쪽으로 바꿀 수 있습니다.
+Mỗi ván chỉ một tờ.|한 판에 티켓은 1장만 가능합니다.
+Bấm Xóa đặt để đổi tờ.|'베팅 지우기'를 누르면 티켓을 바꿀 수 있습니다.
+Bàn #|테이블 #
+Bàn #k|테이블 #k
+Bàn #tr|테이블 #M
+Mỗi lá #k|카드당 #k
+Giá một lá|카드 1장 가격
+Về nhất nhận|1등 획득
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|매 판 네 자리가 #씩 내고, 1등이 # 칩을 받습니다.
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|실제 플레이어가 2명 이상인 판은 프로모션 및 미션의 베팅 조건에 포함되지 않습니다.
+Người thật cùng mức ngồi chung bàn.|같은 베팅 금액의 실제 플레이어는 한 테이블에 앉습니다.
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|빈자리는 자동 상대가 앉고, 사람이 들어오면 자리를 내줍니다.
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|자리를 뜨거나 연결이 끊기거나 시간이 다 되면 자동으로 플레이되며, 그 판의 칩은 평소대로 정산됩니다.
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|테이블의 첫 판은 선을 무작위로 정하고, 이후에는 지난 판 1등이 선입니다.
+Đánh tự động|자동 플레이
+Đang đi…|플레이 중…
+Sẵn sàng|준비 완료
+Bạn vào ván sau, đang xem bàn này.|다음 판부터 참여합니다. 지금은 이 테이블을 관전 중입니다.
+Đợi @ xét báo Sâm|@의 삼 선언 여부를 기다리는 중
+Đợi chia bài|카드 분배를 기다리는 중
+Bấm Ván mới để chơi tiếp|'새 판'을 누르면 계속 플레이합니다
+Đã sẵn sàng|준비를 마쳤습니다
+Rời bàn|테이블 나가기
+Rời bàn?|테이블을 나가시겠습니까?
+Ván này được đánh tự động, chip đặt vẫn tính.|이번 판은 자동으로 플레이되며 베팅은 그대로 유효합니다.
+Bàn chung nhiều người|여러 명이 함께하는 공용 테이블
+Chọn mức rồi vào bàn|베팅 금액을 고른 뒤 착석하세요
+Vào bàn|착석
+Chơi bàn riêng|개인 테이블에서 플레이
+Bàn chung mức #|공용 테이블, 베팅 #
+Bàn chung mức #k|공용 테이블, 베팅 #k
+Bàn chung mức #tr|공용 테이블, 베팅 #M
+Về nhất nhận #|1등 획득 #
+Điểm lẻ|남은 패 점수
+Đặt #k|베팅 #k
+Đặt #tr|베팅 #M
+còn #s|#초 남음
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|카드를 나눌 때 준비되지 않아 자리에서 일어났습니다.
+Tài khoản đang bị khóa.|잠긴 계정입니다.
+Không đủ chip cho mức bàn này.|이 테이블에 앉기에는 칩이 부족합니다.
+Bạn đã đứng dậy vì ngồi lâu không chơi.|오랫동안 플레이하지 않아 자리에서 일어났습니다.
+Ván bị ngắt, chip đặt đã được hoàn.|판이 중단되어 베팅 칩이 환불되었습니다.
+Trò này chưa có phòng chung.|이 게임에는 아직 공용 방이 없습니다.
+Bạn không còn ở bàn này.|더 이상 이 테이블에 있지 않습니다.
+Mức bàn không có trong sảnh.|로비에 없는 테이블 금액입니다.
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|진행 중인 판이 아직 끝나지 않았습니다. 끝난 후 다시 들어오세요.
+Ván đang chơi, xong rồi hãy đổi bàn.|판이 진행 중입니다. 끝난 후 테이블을 바꾸세요.
+Đang đầy bàn|테이블이 가득 찼습니다
+Hạt hoặc cam kết không hợp lệ.|시드 또는 커밋 값이 올바르지 않습니다.
+Chưa tới lượt bạn.|아직 차례가 아닙니다.
+Bạn còn ván ở bàn chung.|공용 테이블에 아직 끝나지 않은 판이 있습니다.
+Đợi ván xong rồi xóa.|판이 끝난 후 삭제하세요.
+Các con số trên đo khi đấu với ba ghế tự động.|위 수치는 자동 세 자리와 대결해 측정한 것입니다.
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|묻는 동안 시간이 다 되거나 연결이 끊기면 삼을 선언하지 않은 것으로 처리됩니다.
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|삼 선언: 첫 카드 전에 선 자리부터 차례로 실제 플레이어에게 묻고, 그다음 자동 자리에 묻습니다. 모든 자리는 자기 패만 보고 결정합니다.
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|여러 명이 함께하는 공용 테이블도 Casino Live처럼 시드를 합치므로 일부만 검증할 수 있습니다.
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|시드는 판이 끝나고 모두의 패가 공개된 후에만 열립니다.
+Ván bị ngắt: đã hoàn chip, không mở hạt|중단된 판: 칩 반환, 시드 비공개
+Mức trả lúc mở ván: mức riêng của bạn #%.|시작 시 지급 수준: 내 개인 환급률 #%.
+Bàn chung bốn ghế, đánh số từ # tới #.|#번부터 #번까지 번호가 매겨진 4인 공용 테이블입니다.
+Bạn ngồi ghế #.|#번 자리에 앉았습니다.
+Biên lai không ghi tên người chơi khác.|영수증에는 다른 플레이어의 이름이 기록되지 않습니다.
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|공용 방에서는 실제 플레이어가 정확히 한 명인 판만 셉니다.
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|실제 플레이어가 2명 이상인 판은 칩이 그들 사이에서 오가므로 세지 않습니다.
 `);

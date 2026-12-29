@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Lebih tinggi dari tingkat umum (sekitar #%) karena Anda sedang memakai promo setoran.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: # sampai #% tergantung jenis ikan.
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: # sampai #%.
+Chat trong trò này|Obrolan permainan ini
+Chat trò này|Obrolan permainan
+Đóng chat|Tutup obrolan
+Tin nhắn|Pesan
+Nhắn gì đó…|Tulis sesuatu…
+Gửi|Kirim
+Đăng nhập để chat.|Masuk untuk mengobrol.
+Chưa gửi được.|Pesan tidak terkirim.
+Bạn đang bị cấm chat.|Kamu dilarang mengobrol.
+Tin nhắn từ # đến # ký tự.|Pesan berisi # sampai # karakter.
+Đang gửi cược…|Mengirim taruhan…
+Đã đặt # chip.|Memasang # chip.
+Đợi mở.|Menunggu hasil.
+Đã xóa cược|Taruhan dihapus
+Đang chơi một mình.|Bermain sendiri.
+Đăng nhập để vào bàn chung.|Masuk untuk bergabung di meja bersama.
+Nổ hũ #/#|Jackpot #/#
+đang xem|menonton
+Đặt cược #s|Pasang taruhan #dtk
+Bàn tạm đóng|Meja ditutup sementara
+Sắp mở ván|Segera ronde baru
+Số chip mỗi lần chạm|Chip per ketukan
+Lại|Ulangi
+Đặt lại như ván trước|Ulangi taruhan ronde lalu
+Bàn của @|Meja @
+Chưa nối nhà cung cấp nào.|Belum ada penyedia yang terhubung.
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|Bagian ini untuk meja siaran langsung dari penyedia luar.
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|Naga Harimau, Baccarat, Sicbo, Kocok Koin, Rolet Teluk, Besar Kecil, Labu Kepiting, Balap Satwa, dan Loto di lobi sudah menjadi meja bersama.
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|Server mengundi urutan finis setelah taruhan ditutup; lintasan hanya memutar ulang.
+Một tờ|Satu kupon
+Tờ này kinh ở bi thứ #|Kupon ini menang pada bola ke-#
+Tờ này chưa kinh|Kupon ini belum menang
+Đặt thêm tờ này|Tambah taruhan pada kupon ini
+Đặt tờ này|Pasang pada kupon ini
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|Meja bersama membayar semua orang dengan tingkat umum permainan; tingkat pribadi atau perubahan karena promosimu tidak berlaku.
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|Hanya satu sisi per ronde: Besar atau Kecil.
+Bấm Xóa đặt để đổi bên.|Ketuk "Hapus taruhan" untuk pindah sisi.
+Mỗi ván chỉ một tờ.|Hanya satu kupon per ronde.
+Bấm Xóa đặt để đổi tờ.|Ketuk "Hapus taruhan" untuk ganti kupon.
+Bàn #|Meja #
+Bàn #k|Meja #k
+Bàn #tr|Meja #M
+Mỗi lá #k|#k per kartu
+Giá một lá|Harga per kartu
+Về nhất nhận|Juara pertama mendapat
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|Setiap ronde keempat kursi memasang #, juara pertama mendapat # chip.
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|Ronde dengan dua pemain asli atau lebih tidak dihitung dalam syarat taruhan promosi dan misi.
+Người thật cùng mức ngồi chung bàn.|Pemain asli dengan taruhan sama duduk di satu meja.
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|Kursi kosong diisi lawan otomatis yang akan memberi tempat saat ada yang masuk.
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|Jika keluar, koneksi putus, atau waktu habis, giliranmu dimainkan otomatis dan chip ronde tetap dihitung.
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|Ronde pertama di meja mengundi pemain pembuka; selanjutnya pemenang sebelumnya yang memulai.
+Đánh tự động|Main otomatis
+Đang đi…|Sedang main…
+Sẵn sàng|Siap
+Bạn vào ván sau, đang xem bàn này.|Kamu ikut ronde berikutnya; sekarang sedang menonton meja ini.
+Đợi @ xét báo Sâm|Menunggu @ memutuskan menyatakan Sam
+Đợi chia bài|Menunggu kartu dibagikan
+Bấm Ván mới để chơi tiếp|Ketuk "Ronde baru" untuk lanjut bermain
+Đã sẵn sàng|Kamu siap
+Rời bàn|Tinggalkan meja
+Rời bàn?|Tinggalkan meja?
+Ván này được đánh tự động, chip đặt vẫn tính.|Ronde ini akan dimainkan otomatis dan taruhanmu tetap dihitung.
+Bàn chung nhiều người|Meja bersama banyak pemain
+Chọn mức rồi vào bàn|Pilih taruhan lalu duduk
+Vào bàn|Duduk di meja
+Chơi bàn riêng|Main di meja pribadi
+Bàn chung mức #|Meja bersama, taruhan #
+Bàn chung mức #k|Meja bersama, taruhan #k
+Bàn chung mức #tr|Meja bersama, taruhan #M
+Về nhất nhận #|Juara pertama mendapat #
+Điểm lẻ|Poin kartu lepas
+Đặt #k|Taruhan #k
+Đặt #tr|Taruhan #M
+còn #s|sisa #dtk
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|Kamu diberdirikan karena belum siap saat kartu dibagikan.
+Tài khoản đang bị khóa.|Akun dikunci.
+Không đủ chip cho mức bàn này.|Chip tidak cukup untuk meja ini.
+Bạn đã đứng dậy vì ngồi lâu không chơi.|Kamu diberdirikan karena terlalu lama tidak bermain.
+Ván bị ngắt, chip đặt đã được hoàn.|Ronde terputus, taruhanmu sudah dikembalikan.
+Trò này chưa có phòng chung.|Permainan ini belum punya ruang bersama.
+Bạn không còn ở bàn này.|Kamu sudah tidak di meja ini.
+Mức bàn không có trong sảnh.|Nilai meja itu tidak ada di lobi.
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|Rondemu masih berjalan; masuk lagi setelah selesai.
+Ván đang chơi, xong rồi hãy đổi bàn.|Ronde sedang berjalan; pindah meja setelah selesai.
+Đang đầy bàn|Semua meja penuh
+Hạt hoặc cam kết không hợp lệ.|Seed atau komitmen tidak valid.
+Chưa tới lượt bạn.|Belum giliranmu.
+Bạn còn ván ở bàn chung.|Kamu masih punya ronde di meja bersama.
+Đợi ván xong rồi xóa.|Tunggu ronde selesai lalu hapus.
+Các con số trên đo khi đấu với ba ghế tự động.|Angka di atas diukur saat melawan tiga kursi otomatis.
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|Waktu habis atau koneksi putus saat ditanya dianggap tidak menyatakan Sam.
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|Menyatakan Sam: sebelum kartu pertama, pemain asli ditanya bergiliran mulai dari kursi pembuka, lalu kursi otomatis; tiap kursi memutuskan hanya dengan melihat kartunya sendiri.
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|Meja bersama banyak pemain menggabungkan seed seperti Casino Live, jadi hanya bisa diverifikasi sebagian.
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|Seed baru dibuka setelah ronde selesai dan semua kartu terlihat.
+Ván bị ngắt: đã hoàn chip, không mở hạt|Ronde terputus: chip dikembalikan, seed tidak dibuka
+Mức trả lúc mở ván: mức riêng của bạn #%.|Tingkat pembayaran saat ronde dibuka: tingkat pribadimu #%.
+Bàn chung bốn ghế, đánh số từ # tới #.|Meja bersama empat kursi, bernomor # sampai #.
+Bạn ngồi ghế #.|Kamu duduk di kursi #.
+Biên lai không ghi tên người chơi khác.|Tanda terima tidak mencatat nama pemain lain.
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|Di ruang bersama, hanya ronde dengan tepat satu pemain asli yang dihitung.
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Pada ronde dengan dua pemain asli atau lebih, chip berpindah di antara mereka, jadi tidak dihitung.
 `);

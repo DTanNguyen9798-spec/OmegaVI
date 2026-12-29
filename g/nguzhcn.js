@@ -2930,4 +2930,105 @@ Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp
 Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|高于通用返还率（约 #%），因为您正在享受充值优惠。
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|您在本游戏的实际返还率：# 至 #%，视鱼种而定。
 Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|您在本游戏的实际返还率：# 至 #%。
+Chat trong trò này|本游戏聊天
+Chat trò này|游戏聊天
+Đóng chat|关闭聊天
+Tin nhắn|消息
+Nhắn gì đó…|说点什么…
+Gửi|发送
+Đăng nhập để chat.|请登录后聊天。
+Chưa gửi được.|消息未发送。
+Bạn đang bị cấm chat.|您已被禁言。
+Tin nhắn từ # đến # ký tự.|消息长度为 # 到 # 个字符。
+Đang gửi cược…|正在提交下注…
+Đã đặt # chip.|已下注 # 筹码。
+Đợi mở.|等待开奖。
+Đã xóa cược|下注已清除
+Đang chơi một mình.|正在单人游戏。
+Đăng nhập để vào bàn chung.|登录后可加入共享牌桌。
+Nổ hũ #/#|头奖 #/#
+đang xem|观战中
+Đặt cược #s|下注时间 #秒
+Bàn tạm đóng|本桌暂时关闭
+Sắp mở ván|即将开局
+Số chip mỗi lần chạm|每次点击的筹码数
+Lại|重复
+Đặt lại như ván trước|按上一局下注
+Bàn của @|@的牌桌
+Chưa nối nhà cung cấp nào.|尚未接入任何供应商。
+Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài.|此栏目用于外部供应商的真人牌桌。
+Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.|大厅的龙虎、百家乐、Sicbo、色碟、海湾轮盘、大小、鱼虾蟹、猛兽竞速和越南乐透已经是共享牌桌。
+Thứ hạng do máy chủ rút sau khi khóa cược, đường đua chỉ diễn lại.|名次由服务器在停止下注后抽出，赛道只是重现过程。
+Một tờ|一张票
+Tờ này kinh ở bi thứ #|这张票在第 # 个球中奖
+Tờ này chưa kinh|这张票还未中奖
+Đặt thêm tờ này|给这张票加注
+Đặt tờ này|下注这张票
+Bàn chung trả theo tỉ lệ chung của trò cho mọi người, không áp tỉ lệ riêng hay mức đổi vì khuyến mãi của bạn.|共享牌桌对所有人使用该游戏的统一返还率，不适用您的个人返还率或因优惠活动产生的调整。
+Mỗi ván chỉ đặt một bên, Tài hoặc Xỉu.|每局只能押一边：大或小。
+Bấm Xóa đặt để đổi bên.|按“清除下注”可换边。
+Mỗi ván chỉ một tờ.|每局只能买一张票。
+Bấm Xóa đặt để đổi tờ.|按“清除下注”可换票。
+Bàn #|牌桌 #
+Bàn #k|牌桌 #k
+Bàn #tr|牌桌 #M
+Mỗi lá #k|每张 #k
+Giá một lá|每张牌价格
+Về nhất nhận|第一名可得
+Mỗi ván bốn nhà cùng góp #, về nhất nhận # chip.|每局四家各出 #，第一名赢得 # 筹码。
+Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.|两名及以上真人参与的牌局不计入优惠活动和任务的流水要求。
+Người thật cùng mức ngồi chung bàn.|下注额相同的真人玩家同桌。
+Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.|空位由自动对手入座，有人加入时让出座位。
+Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.|离桌、断线或超时后将自动出牌，本局筹码照常结算。
+Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.|牌桌首局随机决定先手，之后由上一局第一名先手。
+Đánh tự động|自动出牌
+Đang đi…|出牌中…
+Sẵn sàng|已准备
+Bạn vào ván sau, đang xem bàn này.|您将在下一局加入，现在观看本桌。
+Đợi @ xét báo Sâm|等待@决定是否宣告 Sam
+Đợi chia bài|等待发牌
+Bấm Ván mới để chơi tiếp|按“新一局”继续游戏
+Đã sẵn sàng|您已准备
+Rời bàn|离开牌桌
+Rời bàn?|确定离开牌桌吗？
+Ván này được đánh tự động, chip đặt vẫn tính.|本局将自动出牌，您的下注仍然有效。
+Bàn chung nhiều người|多人共享牌桌
+Chọn mức rồi vào bàn|选择下注额后入座
+Vào bàn|入座
+Chơi bàn riêng|玩私人桌
+Bàn chung mức #|共享牌桌，下注额 #
+Bàn chung mức #k|共享牌桌，下注额 #k
+Bàn chung mức #tr|共享牌桌，下注额 #M
+Về nhất nhận #|第一名可得 #
+Điểm lẻ|散牌点数
+Đặt #k|下注 #k
+Đặt #tr|下注 #M
+còn #s|剩余 #秒
+Bạn đã đứng dậy vì chưa sẵn sàng khi chia bài.|发牌时您未准备，已被请离座位。
+Tài khoản đang bị khóa.|账户已被锁定。
+Không đủ chip cho mức bàn này.|筹码不足以加入该下注额的牌桌。
+Bạn đã đứng dậy vì ngồi lâu không chơi.|您长时间未游戏，已被请离座位。
+Ván bị ngắt, chip đặt đã được hoàn.|牌局中断，下注已退还。
+Trò này chưa có phòng chung.|该游戏还没有共享房间。
+Bạn không còn ở bàn này.|您已不在这张牌桌。
+Mức bàn không có trong sảnh.|大厅没有该下注额的牌桌。
+Ván của bạn đang chơi nốt, đợi xong rồi vào lại.|您的牌局仍在进行，结束后请再加入。
+Ván đang chơi, xong rồi hãy đổi bàn.|牌局进行中，结束后再换桌。
+Đang đầy bàn|牌桌已满
+Hạt hoặc cam kết không hợp lệ.|种子或承诺值无效。
+Chưa tới lượt bạn.|还没轮到您。
+Bạn còn ván ở bàn chung.|您在共享牌桌还有未结束的牌局。
+Đợi ván xong rồi xóa.|请等牌局结束后再删除。
+Các con số trên đo khi đấu với ba ghế tự động.|以上数据是与三个自动座位对战时测得的。
+Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.|询问期间超时或断线，视为不宣告 Sam。
+Báo Sâm: trước lá đầu, hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết.|宣告 Sam：出第一张牌前，从先手座位起依次询问真人玩家，然后是自动座位；每个座位只看自己的牌做决定。
+Bàn chung nhiều người cũng gộp hạt như Casino Live, nên cũng chỉ kiểm được một phần.|多人共享牌桌像 Casino Live 一样合并种子，因此也只能部分验证。
+Hạt chỉ mở khi ván xong, lúc cả bàn đã lật bài.|种子仅在牌局结束、全桌亮牌后公开。
+Ván bị ngắt: đã hoàn chip, không mở hạt|本局中断：已退回筹码，种子未公开
+Mức trả lúc mở ván: mức riêng của bạn #%.|开局时的派彩等级：您的个人返还率 #%。
+Bàn chung bốn ghế, đánh số từ # tới #.|四座共享牌桌，座位编号 # 到 #。
+Bạn ngồi ghế #.|您坐在 # 号座位。
+Biên lai không ghi tên người chơi khác.|收据不记录其他玩家的姓名。
+Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|在共享房间中，只统计恰好有一名真人玩家的牌局。
+Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|有两名及以上真人的牌局，筹码在他们之间流动，因此不计入。
 `);
