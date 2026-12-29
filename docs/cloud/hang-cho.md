@@ -744,6 +744,12 @@ Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms 
 - Hỗ trợ: mức 60 tin/giờ theo cột `ht_phieu.chat` đặt lúc mở từ khung chat, không theo tiêu đề. Phiếu chat cũ không có cờ: khung chat mở phiếu mới. Gọi API tay vẫn đặt được cờ (trần 30 tin mỗi phiếu, 5 phiếu mỗi ngày vẫn giữ).
 - Khách mở chat DEV bị 401: đã sửa sẵn ở 13bb181, không đổi gì.
 
+## Ba lỗi còn treo (29/12, chủ dự án giao)
+- Khôi phục bị tắt ngang: `donDo` dọn thư mục `tam-nap-*` (có bản sao dữ liệu và `khoa-bi-mat`) và `dang-khoi-phuc.json.*.tam`.
+- Bàn cá mức riêng: mẻ luôn ghi `cb.ap.ca` (rỗng là `{}`) nên máy soi và `minhbach.js` không còn lấy trần 99% cho mẻ mới; khóa nhóm thành `luoi:90:{}`. Mẻ ghi trước đó vẫn tính như cũ tới khi hết cửa sổ soi.
+- `/api/may-chu/trang-thai`: phải gửi thêm mã tính từ `khoa-bi-mat` (công cụ điều khiển tự gửi); gọi tay không mã nhận 404.
+- Chưa có người khác review. Còn lại: sao lưu bị tắt ngang vẫn để `tam-*` (có khóa) trong thư mục sao lưu.
+
 ## Ca `ca-2912-0815` (29/12, từ 08:15 UTC): review các commit chưa ai xem rồi sửa (DEV) — CHƯA GỘP
 Đã làm:
 - Review ed1ca5b (chặn điểm âm): không thấy lỗi; câu ở trang quản trị nay ghi "trừ Tiến Lên, Đếm Lá, Phỏm".
@@ -759,6 +765,7 @@ Năm bước của luật:
 3. Giao diện: 45 trò DEV, sảnh, `/dev` ở 360x740, 844x390, 1366x768; không lỗi console.
 4. Review bởi agent khác người viết: các commit chưa ai xem và phần sửa của ca này.
 5. Test: thêm cho từng lỗi.
+
 ## Bắn cá: nét trên điện thoại, 8 mức đạn, mỗi mức một súng một đạn (agent, 29/12) — XONG, CHƯA GỘP, CHƯA REVIEW
 - Mờ do canvas bị chặn ở 1,5 px/điểm trên máy DPR 3. Mức Cao nay vẽ tới DPR 3, trần 3,2 triệu điểm ảnh (`DH.dprCa`); Vừa, Nhẹ giữ nguyên. Ba con duoi, cua, cuadong không còn thu nhỏ ở bản nhẹ.
 - Chưa dựng lại hình cá gấp đôi: một khung badau 1360 px mất 55 s (680 px mất 29 s), dải khung sẽ thành 7140x7920 (vượt trần 4096 px của GPU điện thoại, khoảng 226 MB giải nén). Nền (1500x900) cũng chưa dựng lại.

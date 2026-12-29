@@ -63,8 +63,8 @@ const laCuaTa = async r => !!r && song(r.pid) && (con.has(r.ma) ? con.get(r.ma).
 
 const congTrong = (cong, host = '127.0.0.1') => new Promise(ok => { const s = net.createServer(); s.once('error', () => ok(false)); s.listen({ port: cong, host, exclusive: true }, () => s.close(() => ok(true))); });
 const diaChiThu = host => !host || ['0.0.0.0', '::', 'localhost'].includes(host) ? '127.0.0.1' : host;
-const hoi = (cong, host, duong) => new Promise(ok => {
-  const r = http.get({ host: diaChiThu(host), port: cong, path: duong, agent: false, timeout: 3000, headers: { host: `localhost:${cong}` } }, s => {
+const hoi = (cong, host, duong, them) => new Promise(ok => {
+  const r = http.get({ host: diaChiThu(host), port: cong, path: duong, agent: false, timeout: 3000, headers: { host: `localhost:${cong}`, ...them } }, s => {
     let d = ''; s.setEncoding('utf8'); s.on('data', x => { d += x; if (d.length > 65536) r.destroy(); });
     s.on('end', () => { let j = null; try { j = JSON.parse(d); } catch {} ok({ ma: s.statusCode, json: j && typeof j === 'object' && !Array.isArray(j) ? j : null }); });
     s.on('error', () => ok(null));
@@ -72,8 +72,12 @@ const hoi = (cong, host, duong) => new Promise(ok => {
   r.on('timeout', () => r.destroy()); r.on('error', () => ok(null)); r.on('close', () => ok(null));
 });
 // Hoi may chu: laOmega khi tra loi dung kieu OmegaVI. hoTro: may chu da co duong trang thai rieng chua
-async function thamDo(cong, host) {
-  const a = await hoi(cong, host, '/api/may-chu/trang-thai');
+// duLieu: thu muc du lieu cua may, de tinh ma may chu doi (cung cong thuc voi maTaiCho o phongthu.js; chep o day vi cong cu chay rieng, khong nap ma may chu).
+// Thieu hay sai ma thi van nhan ra qua /api/suckhoe
+const maTaiCho = d => crypto.createHmac('sha256', Buffer.from(fs.readFileSync(path.join(d, 'khoa-bi-mat'), 'utf8').trim(), 'hex')).update('may-chu/trang-thai').digest('hex');
+async function thamDo(cong, host, duLieu) {
+  let ma; try { ma = duLieu && maTaiCho(duLieu); } catch {}
+  const a = await hoi(cong, host, '/api/may-chu/trang-thai', ma && { 'x-omegavi-tai-cho': ma });
   if (!a) return { traLoi: false };
   if (a.ma === 200 && a.json) return { traLoi: true, ma: 200, laOmega: true, hoTro: true, chiTiet: a.json };
   const b = await hoi(cong, host, '/api/suckhoe');
