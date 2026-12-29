@@ -97,3 +97,13 @@ test('Chromium: bàn Live: khuyến mãi bắt đầu lúc đang mở bàn thì 
   await vaoBan(); await c.chay("taiKhoan.chuyen('live/nap', { so: 5000 })"); await c.chay('lv.length = 0'); await dat(1); // roi ban thi chip tu ve vi
   assert.deepEqual(await c.chay('lv[0]'), [200, await c.chay('CFG.kmTile.tile.xocdia')]); assert.deepEqual(c.loi, []);
 });
+
+test('Chromium: Đếm Lá: vẽ lại bàn sau khi chia và đánh vẫn ghi mức phế của người đó, không quay về 5%', MO, async t => {
+  const m = await moSanh(t), { c } = m; m.batDau(); await c.chay("dispatchEvent(new Event('online'))"); await c.toiKhi('!!CFG.kmTile', 'chưa có mức riêng');
+  await c.chay("play('demla'); stake = 10");
+  const ghi = "[[...document.querySelectorAll('#body .tl-rules li')].map(x => x.textContent).find(x => x.includes('phế')), document.querySelectorAll('#body .km-chu').length, /Mức phế của bạn ở trò này: 15%/.test(document.querySelector('#body .km-chu')?.textContent)]";
+  const dung = async () => { const [li, n, co] = await c.chay(ghi); assert.match(li, /trừ 15% phế/); assert.deepEqual([n, co], [1, true]); };
+  await dung();
+  await bam(c, '#tl-deal'); await c.toiKhi("!!w.live.demla?.van && !!document.querySelector('#body .tl-felt .tl-pot')", 'chưa chia bài'); await dung();
+  await c.chay('tlRender()'); await dung(); assert.deepEqual(c.loi, []);
+});
