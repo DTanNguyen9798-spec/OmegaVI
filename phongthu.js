@@ -11,6 +11,9 @@ function layKhoa(dir) {
 }
 function docKhoa(f) { const s = fs.readFileSync(f, 'utf8').trim(); if (!/^[0-9a-f]{64}$/.test(s)) throw new Error(`Tệp khóa ${f} bị hỏng. Chép lại từ bản sao lưu của tệp này.`); return Buffer.from(s, 'hex'); }
 
+// Ma cho duong /api/may-chu/trang-thai: proxy cung may co the khong them header nao, nen chi dia chi loopback thi chua du. Ai doc duoc thu muc du lieu moi tinh duoc ma
+const maTaiCho = dir => crypto.createHmac('sha256', docKhoa(path.join(dir, TEP_KHOA))).update('may-chu/trang-thai').digest('hex');
+
 // ---- Nhat ky noi chuoi: moi dong mang ma bam cua dong truoc. Sua, xoa hay chen mot dong o giua thi chuoi dut ----
 function noiNhatKy({ db, q, tx, dir }) {
   const { khoa, moi } = layKhoa(dir), DAU = 'omegavi';
@@ -468,4 +471,4 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   Object.assign(qt.phat, duyet && { heSoDiem: () => nguong().heSo }); // khuyenmai.js: xet bo ma cu luc mo may
   return { routes, xinDuyet, daCong, khiTuVao: (fn, he, muc) => { tuVao = fn; if (he) tuVaoHe = he; mucNap = muc; return chamHe; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, docNk, chuaXem, duocLam: coQuyen, choTrang: vai => ({ vai, tenVai: tenVai(vai), quyen: B.quyenCua(q, vai), ...(duyet && { lienKet: B.lienKet(q, vai) }) }), dong: () => clearInterval(hen) };
 }
-module.exports = { cungMay, gan, phatThem, phanThem, giaPhan, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
+module.exports = { cungMay, maTaiCho, gan, phatThem, phanThem, giaPhan, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };

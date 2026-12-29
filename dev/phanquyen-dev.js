@@ -19,6 +19,7 @@ const MUC = [
   m('kmtile', 'Bản DEV', 'Tỉ lệ trả riêng và khuyến mãi giảm tỉ lệ trả (giả lập)', { xem: ['Bật tắt và điểm khuyến mãi giảm tỉ lệ trả; tỉ lệ trả riêng từng tài khoản.', 'GET qt/kmtile', 'GET qt/tk'] }, { chu: 'Đổi khuyến mãi giảm tỉ lệ trả, tỉ lệ trả riêng từng tài khoản' }),
   // Mac dinh chi Chu
   m('quansat', 'Bản DEV', 'Người chơi đang ở đâu, xem phòng', { xem: ['Người chơi có online không, đang mở trò nào; vào xem công khai phòng Casino Live họ đang ngồi.', 'GET quansat', 'GET quansat/nghe'] }, { can: ['nguoi.xem'] }),
+  m('chatbn', 'Bản DEV', 'Chat trong trò', { xem: ['Tin chat gần đây trong các trò.', 'GET chatbn'], sua: ['Xóa tin, cấm hoặc gỡ cấm chat.', 'POST chatbn/xoa', 'POST chatbn/cam'] }),
   m('vanban', 'Bản DEV', 'Điều khoản và Riêng tư', { xem: ['Nội dung, lịch sử phiên bản, thông tin đơn vị vận hành.', 'GET vanban'], sua: ['Sửa, đặt ngày hiệu lực, đưa về mặc định.', 'POST vanban', 'POST vanban/macdinh'] }),
   m('vungtuoi', 'Bản DEV', 'Chặn nước, hỏi ngày sinh', { xem: ['Nước đang chặn và có hỏi ngày sinh hay không.', 'GET vungtuoi'], sua: ['Đổi danh sách nước chặn, bật tắt hỏi ngày sinh.', 'POST vungtuoi'] }),
 ];

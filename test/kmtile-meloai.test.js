@@ -63,3 +63,8 @@ test('Lieng, Mau Binh o muc rieng: DEV luu vi khong qua soi() nen khong co bao l
   }
   assert.deepEqual(m.app.q('SELECT ma, nd FROM nghi_van WHERE pid = ?').all(m.id), []);
 });
+
+test('ti le rieng ca nhan, khong co loai chinh rieng: bien lai van ghi ca: {}, khong thi may soi tuong me cu va lay tran 99', async t => {
+  const m = await mo(t, { tile: { luoi: 85 } }); KT.tkMuc({ q: m.app.q }, m.id, 'luoi'); m.app.q("INSERT INTO nr_tile_tk VALUES(?, 'luoi', 97)").run(m.id);
+  assert.deepEqual(await m.ban({ luoi: 97 }), DUOC); const ap = await m.keo(); assert.deepEqual([ap.tile, ap.rieng, ap.ca], [97, true, {}]);
+});

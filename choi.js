@@ -603,7 +603,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         // Hu rut tren tong dat cua ca me: muc hu doi giua me thi phai keo luoi truoc, khong cho van cu huong muc moi
         if (g.me && JSON.stringify(g.me.hu ?? null) !== JSON.stringify(muc)) loi(400, 'Nổ hũ vừa đổi. Kéo lưới, đóng trò rồi mở lại.');
         const me = g.me || caMe();
-        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, rieng ? { tile: cfg.tile[tro], hu: muc, rieng: true, ...(caMuc => caMuc.length && { ca: Object.fromEntries(caMuc.map(([k, v]) => [k.split(':')[2], v])) })(JSON.parse(mucCa).filter(([k]) => k !== tro)) } : undefined/*LIVE:}*/); }
+        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, rieng ? { tile: cfg.tile[tro], hu: muc, rieng: true, ca: Object.fromEntries(JSON.parse(mucCa).filter(([k]) => k !== tro).map(([k, v]) => [k.split(':')[2], v])) } : undefined/*LIVE:}*/); }
         const goc = soCua(g.cb);
         if (viec === 'phao') {
           const { gia, bat, phi } = L('luPhaoSo()'), x = cuoc.phao, lan = cuoc.lan;

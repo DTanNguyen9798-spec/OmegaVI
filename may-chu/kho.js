@@ -141,7 +141,7 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
 // tam: thu muc tam. Co so du lieu moi con nam trong do nghia la chua dat vao: tep dang o cho cua no la do may chu mo tay luc do tao ra (rong), khong phai ban moi.
 // truoc: cac tep co truoc khi khoi phuc. Co no moi biet tep dang nam do la cu hay moi; tep DO cua ban cong cu cu khong co muc nay
 function donDo(duLieu) {
-  const j = path.join(duLieu, DO); if (!fs.existsSync(j)) return;
+  const j = path.join(duLieu, DO); if (!fs.existsSync(j)) return donRac(duLieu);
   const { giuLai: ten, tam, truoc } = JSON.parse(fs.readFileSync(j, 'utf8')); if (!/^giu-lai-[\dTZ-]+$/.test(ten) || tam !== undefined && !/^tam-nap-[A-Za-z0-9]+$/.test(tam) || truoc !== undefined && !Array.isArray(truoc)) throw new Error(`Tệp ${j} không đúng dạng, xem lại bằng tay.`);
   if (dangMo(duLieu)) throw new Error('Lần khôi phục trước bị ngắt giữa chừng và dữ liệu đang được một máy chủ mở. Tắt máy chủ đó rồi thử lại.');
   const g = path.join(duLieu, ten), cu = fs.existsSync(g) ? fs.readdirSync(g) : [];
@@ -152,6 +152,14 @@ function donDo(duLieu) {
     for (const x of cu) { const den = path.join(duLieu, x); gat(den); fs.renameSync(path.join(g, x), den); }
   }
   fs.rmSync(j);
+  donRac(duLieu);
+}
+// Khoi phuc bi tat ngang con de lai thu muc tam (ban chep co so du lieu va khoa bi mat) va tep dau viet do. Tep cu khong bao gio chuyen vao thu muc tam
+// (chi ban chep tu sao luu, hay tep vua lay ra tra lai), nen khi khong con tep dau thi bo duoc. Chi dung dung dang ten do chinh khoiPhuc, ghiJson tao ra
+function donRac(duLieu) {
+  let ds = []; try { ds = fs.readdirSync(duLieu, { withFileTypes: true }); } catch (e) { if (!['ENOENT', 'ENOTDIR'].includes(e.code)) throw e; }
+  for (const x of ds) if (x.isDirectory() ? /^tam-nap-[A-Za-z0-9]{6}$/.test(x.name) : /^dang-khoi-phuc\.json\.[0-9a-f]{8}\.tam$/.test(x.name))
+    try { fs.rmSync(path.join(duLieu, x.name), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {} // dang bi giu: lan sau don, khong chan viec bat may
 }
 // Mo thu ban CHEP bang chinh ma cua may chu: cau truc bang mo duoc, nhat ky quan tri lien mach voi tep khoa di kem
 function moThu({ duLieu, cheDo }) {
