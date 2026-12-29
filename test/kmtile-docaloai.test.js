@@ -49,9 +49,9 @@ test('cong diem: loai 97 len 99 tra dung 99 thi khong ngung', async t => {
   m.chep(cb, 200000, 99); assert.deepEqual(await m.soi(), [[], []]);
 });
 
-test('khong co loai chinh rieng: khoa nhu cu, muc phao cong bo cao hon khong che tra cao that', async t => {
-  const m = await mo(t, { tile: { luoi: 95 } }), cb = await m.me({ luoi: 90 }); assert.equal(JSON.parse(cb).ap.ca, undefined);
-  m.chep(cb, 100000, 90); assert.deepEqual(await m.soi(), [[], []]); const [r] = m.tinh().tho.luoi.rieng; assert.deepEqual([r.khoa, r.ten, r.muc, r.phao.muc], ['luoi:90', '90%', [90, 90], [90, 90]]);
+test('khong co loai chinh rieng: nhom ghi ca: {}, muc phao cong bo cao hon khong che tra cao that', async t => {
+  const m = await mo(t, { tile: { luoi: 95 } }), cb = await m.me({ luoi: 90 }); assert.deepEqual(JSON.parse(cb).ap.ca, {});
+  m.chep(cb, 100000, 90); assert.deepEqual(await m.soi(), [[], []]); const [r] = m.tinh().tho.luoi.rieng; assert.deepEqual([r.khoa, r.ten, r.muc, r.phao.muc], ['luoi:90:{}', '90%', [90, 90], [90, 90]]);
   m.xoa(); m.chep(cb, 100000, 95); assert.deepEqual((await m.soi())[1], ['luoi']);
 });
 

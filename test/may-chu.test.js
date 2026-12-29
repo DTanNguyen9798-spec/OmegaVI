@@ -52,7 +52,7 @@ test('bật, bảo trì, đổi cổng, khởi động lại, tắt êm; không 
   assert.equal(y.trangThai, 'chay'); assert.equal(y.pid, r.pid); assert.equal(y.traLoi, true); assert.ok(kho.dangMo(duLieu));
   await assert.rejects(dh.bat(m.ma), /đang chạy/);
   assert.equal((await dh.ghiCauHinh(m.ma, { baoTri: true, thongBaoBaoTri: 'Nghỉ chút' })).canKhoiDongLai, false);
-  for (let i = 0; i < 20; i++) { const s = await TT.thamDo(8171); if (s.chiTiet?.baoTri) break; await TT.cho(300); if (i === 19) assert.fail('máy chủ không nhận bảo trì'); }
+  for (let i = 0; i < 20; i++) { const s = await TT.thamDo(8171, undefined, duLieu); if (s.chiTiet?.baoTri) break; await TT.cho(300); if (i === 19) assert.fail('máy chủ không nhận bảo trì'); }
   assert.equal((await dh.ghiCauHinh(m.ma, { cong: 8173 })).canKhoiDongLai, true); y = (await dh.xem()).may[0]; assert.equal(y.cong, 8171); assert.equal(y.canKhoiDongLai, true);
   await dh.khoiDongLai(m.ma); y = (await dh.xem()).may[0]; assert.equal(y.cong, 8173); assert.equal(y.canKhoiDongLai, false); assert.notEqual(y.pid, r.pid);
   await assert.rejects(async () => new DieuHanh({ thuMuc: dh.dir }), /cửa sổ khác/);
@@ -321,4 +321,20 @@ test('đang đặt lại dữ liệu cũ mà bị ngắt lần nữa ở bất k
     const r = spawnSync(process.execPath, ['-r', chan, '-e', 'require(process.argv[1]).donDo(process.argv[2])', path.join(ROOT, 'may-chu', 'kho.js'), x], { encoding: 'utf8', timeout: 30000, env: { ...process.env, THU_BUOC: String(i) } }); assert.equal(r.signal ?? r.status, i < 3 ? 'SIGKILL' : 0, r.stderr);
     kho.dangMo(x); kho.donDo(x); assert.equal(chip(x), tong, `bước ${i}`); assert.ok(fs.existsSync(path.join(x, kho.KHOA)));
   }
+});
+
+test('khôi phục bị tắt ngang: thư mục tạm (có khóa bí mật) và tệp dấu viết dở được dọn, dữ liệu và khóa còn đủ', { timeout: 200000 }, async t => {
+  const { d, dh, m, duLieu } = dung(t), thuMuc = path.join(d, 'sao-luu'), ban = await dh.saoLuuNgay(m.ma), tong = chip(duLieu), chan = path.join(d, 'chan.js');
+  const rac = x => fs.readdirSync(x).filter(f => /^tam-nap-|\.tam$/.test(f));
+  // chep: sau khi chep khoa vao thu muc tam, truoc khi co tep dau; dau: tep dau da ghi ra ten tam, chua doi ten; doi: co tep dau, chua doi tep nao
+  fs.writeFileSync(chan, `const fs = require('node:fs'), path = require('node:path'), c = fs.copyFileSync, r = fs.renameSync, ct = () => process.kill(process.pid, 'SIGKILL'), o = process.env.THU_LUC;
+fs.copyFileSync = (a, b, m) => { const x = c(a, b, m); if (o === 'chep' && path.basename(b) === 'khoa-bi-mat') ct(); return x; };
+fs.renameSync = (a, b) => { if (o === 'dau' && path.basename(b) === 'dang-khoi-phuc.json' || o === 'doi' && /^giu-lai-/.test(path.basename(path.dirname(b)))) ct(); return r(a, b); };`);
+  for (const luc of ['chep', 'dau', 'doi']) {
+    const x = path.join(d, `rac-${luc}`); fs.cpSync(duLieu, x, { recursive: true }); fs.mkdirSync(path.join(x, 'tam-nap-ghi-chu-cua-toi')); fs.writeFileSync(path.join(x, 'khac.tam'), 'x');
+    const r = spawnSync(process.execPath, ['-r', chan, '-e', 'require(process.argv[1]).phu("khoiPhuc", JSON.parse(process.argv[2]))', path.join(ROOT, 'may-chu', 'kho.js'), JSON.stringify({ duLieu: x, thuMuc, ten: ban.ten, cheDo: 'dev' })], { encoding: 'utf8', timeout: 30000, env: { ...process.env, THU_LUC: luc } }); assert.equal(r.signal, 'SIGKILL', r.stderr);
+    assert.ok(rac(x).some(f => f !== 'khac.tam' && f !== 'tam-nap-ghi-chu-cua-toi'), luc); kho.donDo(x);
+    assert.deepEqual(rac(x).sort(), ['khac.tam', 'tam-nap-ghi-chu-cua-toi'], luc); assert.equal(chip(x), tong, luc); assert.ok(fs.existsSync(path.join(x, kho.KHOA)));
+  }
+  kho.donDo(path.join(d, 'khong-co'));
 });

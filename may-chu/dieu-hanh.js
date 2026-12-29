@@ -72,14 +72,14 @@ class DieuHanh {
     if (r && TT.song(r.pid)) {
       if (this.daNhan !== r.ma) { if (await TT.laCuaTa(r).catch(() => true)) this.daNhan = r.ma; } // nhan dien mot lan; luc tat se nhan dien lai
       if (this.daNhan === r.ma) {
-        const t = await TT.thamDo(r.cong, r.host);
+        const t = await TT.thamDo(r.cong, r.host, m.duLieu);
         Object.assign(kq, { trangThai: 'chay', pid: r.pid, cong: r.cong, batDau: r.batDau, traLoi: t.traLoi, maHttp: t.ma, hoTro: t.hoTro, chiTiet: t.chiTiet, canKhoiDongLai: r.lanh !== this.lanh(CH.doc(m.cauHinh)) || r.cong !== dc.cong });
       }
     }
     if (kq.trangThai === 'tat') {
       if (r) kq.trangThai = 'tu-dung';
       const cuaTa = this.tt.may.some(x => { const y = x !== m && this.banGhi(x); return y && y.cong === dc.cong && TT.song(y.pid); });
-      if (!cuaTa) { const t = await TT.thamDo(dc.cong, dc.host); if (t.traLoi) Object.assign(kq, { trangThai: t.laOmega ? 'ngoai' : 'cong-ban', traLoi: true, maHttp: t.ma, hoTro: t.hoTro, chiTiet: t.chiTiet }); }
+      if (!cuaTa) { const t = await TT.thamDo(dc.cong, dc.host, m.duLieu); if (t.traLoi) Object.assign(kq, { trangThai: t.laOmega ? 'ngoai' : 'cong-ban', traLoi: true, maHttp: t.ma, hoTro: t.hoTro, chiTiet: t.chiTiet }); }
     }
     kq.loiGanNhat = this.loiGanNhat(m);
     this.nho.set(m.ma, { luc: Date.now(), kq }); return kq;

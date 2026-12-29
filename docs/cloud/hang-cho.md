@@ -743,3 +743,9 @@ Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms 
 - `GET /api/may-chu/trang-thai`: chỉ trả cho yêu cầu từ chính máy chủ, không qua proxy; người ngoài nhận 404.
 - Hỗ trợ: mức 60 tin/giờ theo cột `ht_phieu.chat` đặt lúc mở từ khung chat, không theo tiêu đề. Phiếu chat cũ không có cờ: khung chat mở phiếu mới. Gọi API tay vẫn đặt được cờ (trần 30 tin mỗi phiếu, 5 phiếu mỗi ngày vẫn giữ).
 - Khách mở chat DEV bị 401: đã sửa sẵn ở 13bb181, không đổi gì.
+
+## Ba lỗi còn treo (29/12, chủ dự án giao)
+- Khôi phục bị tắt ngang: `donDo` dọn thư mục `tam-nap-*` (có bản sao dữ liệu và `khoa-bi-mat`) và `dang-khoi-phuc.json.*.tam`.
+- Bàn cá mức riêng: mẻ luôn ghi `cb.ap.ca` (rỗng là `{}`) nên máy soi và `minhbach.js` không còn lấy trần 99% cho mẻ mới; khóa nhóm thành `luoi:90:{}`. Mẻ ghi trước đó vẫn tính như cũ tới khi hết cửa sổ soi.
+- `/api/may-chu/trang-thai`: phải gửi thêm mã tính từ `khoa-bi-mat` (công cụ điều khiển tự gửi); gọi tay không mã nhận 404.
+- Chưa có người khác review. Còn lại: sao lưu bị tắt ngang vẫn để `tam-*` (có khóa) trong thư mục sao lưu.

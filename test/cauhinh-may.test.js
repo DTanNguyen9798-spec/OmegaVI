@@ -1,5 +1,5 @@
 // may-chu.json (cauhinh-may.js), bao tri, trang Cau hinh may chu (maychu-qt.js)
-const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { spawn } = require('node:child_process');
+const PT = require('../phongthu.js'), test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { spawn } = require('node:child_process');
 const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), { taoMayChu, THONG_BAO } = require('../cauhinh-may.js'), { cauHinh } = require('../cauhinh.js'), { NAP_MOI } = require('../maychu-qt.js'), { xoa, xoaSau } = require('./win.js');
 const ROOT = path.join(__dirname, '..'), PASS = 'mat-khau-thu-1', LY = 'thử cấu hình', tam = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cauhinh-')), doi = ms => new Promise(r => setTimeout(r, ms));
 const ghi = (dir, o) => fs.writeFileSync(path.join(dir, 'may-chu.json'), typeof o === 'string' ? o : JSON.stringify(o));
@@ -21,9 +21,10 @@ test('LIVE: biến môi trường thắng may-chu.json, may-chu.json thắng may
   const json = taoMayChu({ dir, env: {} }).choEnv(), c = cauHinh({}, env, json); assert.deepEqual([c.port, c.https, c.hosts, c.tz], [9002, false, ['moi.vn', 'www.moi.vn'], 'Asia/Ho_Chi_Minh']); assert.equal(cauHinh({ PORT: '9003' }, env, json).port, 9003);
 });
 
+const maTai = dir => ({ 'x-omegavi-tai-cho': PT.maTaiCho(dir) });
 async function mo(t, { tao = taoDev, json, ...o } = {}) {
   const dir = tam(); if (json) ghi(dir, json); const app = tao({ dir, ...o }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(async () => { await app.close(); xoa(dir); });
-  const g = `http://127.0.0.1:${app.server.address().port}`, khach = () => { let ck = ''; return async (m, p, b) => { const r = await fetch(`${g}/api/${p}`, { method: m, headers: { cookie: ck, origin: g, ...(b && { 'content-type': 'application/json' }) }, body: b && JSON.stringify(b) }), s = r.headers.getSetCookie().at(-1)?.split(';')[0]; if (s) ck = s; return { st: r.status, j: await r.json() }; }; };
+  const g = `http://127.0.0.1:${app.server.address().port}`, khach = () => { let ck = ''; return async (m, p, b) => { const r = await fetch(`${g}/api/${p}`, { method: m, headers: { ...(p === 'may-chu/trang-thai' && maTai(dir)), cookie: ck, origin: g, ...(b && { 'content-type': 'application/json' }) }, body: b && JSON.stringify(b) }), s = r.headers.getSetCookie().at(-1)?.split(';')[0]; if (s) ck = s; return { st: r.status, j: await r.json() }; }; };
   const quan = async (ten, vai) => { await setAdmin(app, ten, PASS); app.q('UPDATE admins SET vai = ? WHERE name = ?').run(vai, ten); const c = khach(); assert.equal((await c('POST', 'admin/login', { name: ten, pass: PASS })).st, 200); return c; };
   const nguoi = async (ten, chip = 100000) => { const c = khach(), r = await c('POST', 'register', { name: ten, pass: PASS }), id = r.j.user.id; app.q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(chip, id);
     const p = () => { const x = app.q('SELECT w, ver FROM players WHERE id = ?').get(id); return { ver: x.ver, w: JSON.parse(x.w) }; }; return { c, id, p, choi: (tro, cuoc, ma = crypto.randomUUID()) => c('POST', 'choi', { uid: id, ver: p().ver, ma, tro, cuoc }) }; };
@@ -102,7 +103,9 @@ test('hình, nén, giới hạn đăng ký; LIVE không có trang hay đường 
   assert.deepEqual(Object.keys(live.app.routes).filter(k => /maychu/.test(k)), []); for (const f of ['qt-cauhinh.html', 'qt-cauhinh.js', 'maychu-qt.js', 'cauhinh-may.js']) assert.equal((await fetch(`${live.g}/${f}`)).status, 404, f);
   assert.equal((await live.khach()('GET', 'may-chu/trang-thai')).j.moiTruong, 'LIVE');
   { const d = `http://127.0.0.1:${live.app.server.address().port}/api/may-chu/trang-thai`; // qua proxy, duong ham: nguoi ngoai khong duoc biet ban, thoi gian chay, bao tri
-    for (const h of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip']) { const r = await fetch(d, { headers: { [h]: '203.0.113.9' } }); assert.equal(r.status, 404, h); assert.deepEqual(Object.keys(await r.json()), ['error']); } }
+    for (const h of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip']) { const r = await fetch(d, { headers: { ...maTai(live.dir), [h]: '203.0.113.9' } }); assert.equal(r.status, 404, h); assert.deepEqual(Object.keys(await r.json()), ['error']); }
+    // proxy cung may khong them header chuyen tiep nao (nginx mac dinh): thieu hay sai ma cua thu muc du lieu thi van 404
+    for (const h of [{}, { 'x-omegavi-tai-cho': '' }, { 'x-omegavi-tai-cho': 'a'.repeat(64) }, maTai(dev.dir)]) assert.equal((await fetch(d, { headers: h })).status, 404, JSON.stringify(h)); }
 });
 test('LIVE giữ chip ở máy chủ: bảo trì cũng chặn cược mới', async t => {
   const m = await mo(t, { tao: o => { const { openDb } = require('../server.js'), s = openDb(o.dir); s.db.exec("CREATE TABLE IF NOT EXISTS giu_chip(id INTEGER PRIMARY KEY CHECK(id = 1), bat INTEGER NOT NULL, luc INTEGER NOT NULL)"); s.q('INSERT INTO giu_chip VALUES(1, 1, ?)').run(Date.now()); s.db.close(); return create({ ...o, giuChip: true }); }, json: { baoTri: true } }), a = await m.nguoi('nguoi_d');
@@ -111,7 +114,7 @@ test('LIVE giữ chip ở máy chủ: bảo trì cũng chặn cược mới', as
 test('chạy thật: dev.js và server.js mở đúng cổng trong may-chu.json; PORT thắng', async t => {
   const chay = async (tep, bien, dir, cong, them = {}) => {
     const { NODE_TEST_CONTEXT: _, PORT: _p, HOST: _h, ...env } = process.env, p = spawn(process.execPath, [tep], { cwd: ROOT, env: { ...env, [bien]: dir, ...them } }); let ra = ''; p.stdout.on('data', d => ra += d); p.stderr.on('data', d => ra += d);
-    try { let s; for (let i = 0; i < 150 && !s && p.exitCode === null; i++) { await doi(100); s = await fetch(`http://127.0.0.1:${cong}/api/may-chu/trang-thai`).then(r => r.json(), () => null); } assert.equal(s?.baoTri, true, ra); return s; } finally { const het = new Promise(r => p.once('exit', r)); if (p.exitCode === null) { p.kill(); await het; } }
+    try { let s; for (let i = 0; i < 150 && !s && p.exitCode === null; i++) { await doi(100); s = await fetch(`http://127.0.0.1:${cong}/api/may-chu/trang-thai`, { headers: fs.existsSync(path.join(dir, 'khoa-bi-mat')) ? maTai(dir) : {} }).then(r => r.ok ? r : Promise.reject()).then(r => r.json(), () => null); } assert.equal(s?.baoTri, true, ra); return s; } finally { const het = new Promise(r => p.once('exit', r)); if (p.exitCode === null) { p.kill(); await het; } }
   };
   const d1 = tam(), d2 = tam(); xoaSau(t, d1); xoaSau(t, d2); ghi(d1, { cong: 8161, baoTri: true, host: '0.0.0.0', https: true }); ghi(d2, { cong: 8162, baoTri: true });
   assert.equal((await chay('dev.js', 'DEV_DATA', d1, 8161, { DEV_SAO_LUU_GIO: '0' })).moiTruong, 'DEV'); assert.equal((await chay('server.js', 'OMEGAVI_DATA', d2, 8162)).moiTruong, 'LIVE'); await chay('server.js', 'OMEGAVI_DATA', d2, 8163, { PORT: '8163' });
