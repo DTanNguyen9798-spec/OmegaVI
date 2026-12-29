@@ -91,6 +91,7 @@ function congCu(store) {
     }),
     xoa: pid => tx(() => {
       const p = lay(pid), w = JSON.parse(p.w), NR = require('./naprut.js'), cho = NR.dangCho(q, pid); if (cho) bad(cho);
+      if (q("SELECT 1 FROM sqlite_master WHERE name = 'pb_coc'").get() && q('SELECT 1 FROM pb_coc WHERE pid = ?').get(pid)) bad('Tài khoản còn ván ở bàn chung, đợi ván xong rồi xóa.');
       NR.nhoTenXoa(store, p.name, pid);
       const lichSu = w.played > 0 || w.log.length > 0 || Object.keys(w.live).length > 0 || w.day !== '' || w.spun !== '' || q('SELECT 1 FROM claims WHERE pid = ?').get(pid) || q('SELECT 1 FROM dev_so WHERE pid = ?').get(pid) || require('./naprut.js').coLichSu(q, pid) || q("SELECT 1 FROM audit WHERE detail LIKE ?").get(`%(#${pid})%`);
       q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(pid); q('DELETE FROM dev_tk WHERE pid = ?').run(pid);
@@ -180,7 +181,7 @@ function gan(captcha, canSoi, hanNghi, thoiPhong) { // canSoi: tu ngung nhan cuo
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
     mucLive: (store, cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro), // Casino Live: muc rieng cua cuoc (live.js)
     kmCho: (store, pid) => require('./dev/kmtile.js').kmCho(store, pid), // khuyen mai nap giam ti le tra: server.js gui kem cho nguoi dang nhan
-    them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
+    them: [...THEM.map(m => require(m)), { gan: () => ({ routes: {}, file: () => null, html: (f, s) => s, dong() {}, chanXoa: pid => phong.chanXoa(pid) }) }], mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => { dk?.dong(); phong?.dong(); }, phong: () => phong,
     choThan: 120000, // tep quang cao lon (lehoi.js) can lau hon 15 giay; DEV chi nghe tren may nay
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay

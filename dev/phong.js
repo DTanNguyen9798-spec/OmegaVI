@@ -78,7 +78,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
   // Ten hien o ghe i: nguoi trong van (khi dang choi, dang xem ket qua), khong thi nguoi ngoi, con lai la may
   function gheHien(P, i, t) {
     const s = P.ghe[i], a = P.van?.ai[i];
-    if (P.pha !== 'cho' && a) return { ten: a.ten, may: !a.pid, roi: !!a.pid && (!!a.tu || !s || s.pid !== a.pid || vang(s, t)), vao: s && s.pid !== a.pid ? s.ten : undefined };
+    if (P.pha !== 'cho' && a) return { ten: a.ten, may: !a.pid, roi: !!a.pid && tuDanh(P, i, t), vao: s && s.pid !== a.pid ? s.ten : undefined };
     if (s) return { ten: s.ten, may: false, san: s.san };
     return { ten: noiTen(P, i), may: true };
   }
@@ -114,7 +114,8 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     for (let i = 0, k = 0; i < noi.soGhe; i++) if (!ai[i]) { let ten = noi.may[k++ % noi.may.length]; ai[i] = { pid: null, ten }; dungTen.add(ten); }
     const truoc = ai.findIndex(a => (a.pid ?? a.ten) === P.thang);
     P.thongBao = '';
-    P.van = { id, luc: t, ai, g: noi.chia(P.muc, truoc < 0 ? null : truoc, rnd), buoc: 0, nk: [], han: 0, may: 0 };
+    let g; try { g = noi.chia(P.muc, truoc < 0 ? null : truoc, rnd); } catch (e) { hoan(id); throw e; } // da tru chip ma chua co van: tra lai ngay
+    P.van = { id, luc: t, ai, g, buoc: 0, nk: [], han: 0, may: 0 };
     P.pha = 'choi'; tatCa();
     henLuot(P, t);
   }
@@ -136,7 +137,8 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     return true;
   }
   // Ghe dang do may chu danh thay: may, da roi ban, hay mat ket noi
-  const tuDanh = (P, i, t) => { const a = P.van.ai[i], s = P.ghe[i]; return !a.pid || a.tu || !s || s.pid !== a.pid || vang(s, t); };
+  // Tim theo nguoi, khong theo so ghe: ghe cu co nguoi khac ngoi thi nguoi quay lai ngoi ghe trong khac ma van cam bai cua minh
+  const tuDanh = (P, i, t) => { const a = P.van.ai[i], s = a.pid && P.ghe.find(x => x?.pid === a.pid); return !s || a.tu || vang(s, t); };
 
   function nhipPhong(P, t) {
     const noi = NOI[P.tro];
@@ -176,7 +178,8 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
   const hen = T.tick ? setInterval(nhip, T.tick) : null; hen?.unref?.();
 
   // ---- Goi tu trinh duyet ----
-  const troHop = tro => Object.hasOwn(NOI, tro) ? tro : loi(404, 'Trò này chưa có phòng chung.');
+  const troHop = tro => typeof tro === 'string' && Object.hasOwn(NOI, tro) ? tro : // ['tienlen'] cung qua duoc hasOwn, roi lot qua cac phep so tro (dong tro, dang co van)
+    loi(404, 'Trò này chưa có phòng chung.');
   function xem(pid, tro) {
     const P = cuaToi.get(khoaNg(pid, tro)), p = nguoiRow(pid), t = nay(), ver = p.ver, chip = JSON.parse(p.w).chip;
     if (!P) {
@@ -187,7 +190,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     const vi = v ? v.ai.findIndex(a => a.pid === pid) : -1;
     P.ghe[i].thay = t; if (vi >= 0) v.ai[vi].tu = false; // noi lai: cam lai bai cua minh
     return {
-      phong: P.id, tro, muc: P.muc, ver, chip, pha: P.pha, toi: i, san: P.ghe[i].san, ghe: Array.from({ length: noi.soGhe }, (_, k) => gheHien(P, k, t)),
+      phong: P.id, tro, muc: P.muc, ver, chip, pha: P.pha, toi: vi >= 0 ? vi : i, san: P.ghe[i].san, ghe: Array.from({ length: noi.soGhe }, (_, k) => gheHien(P, k, t)),
       con: P.pha === 'choi' ? Math.max(0, v.han - t) : P.hen ? Math.max(0, P.hen - t) : 0, thongBao: P.thongBao || undefined,
       ...(v && { van: v.id, buoc: v.buoc, choi: vi >= 0, say: v.say, nk: v.nk, g: noi.xem(v.g, vi >= 0 ? vi : null), ket: v.ket }),
     };
@@ -247,7 +250,9 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     if (!di(P, i, lenh, t)) loi(400, 'Nước đi không hợp lệ.');
   }
 
-  const tro = c => troHop(c.body.tro), pid = c => c.player.id;
+  // uid di kem nhu moi lenh khac (server.js mine): tab con giu nguoi cu khong dat chip hay roi ban thay nguoi vua dang nhap
+  const tro = c => { if (c.body.uid !== c.player.id) loi(409, 'Bạn vừa đổi tài khoản ở tab khác.', { other: true }); return troHop(c.body.tro); }, pid = c => c.player.id;
+  const dangVan = pid => !!q('SELECT 1 FROM pb_coc WHERE pid = ?').get(pid);
   const routes = {
     'GET /api/phong/xem': player(0, c => xem(c.player.id, troHop(c.query.get('tro')))),
     'POST /api/phong/vao': player(1024, c => { const k = tro(c); vao(pid(c), c.player.name, k, c.body.muc); return xem(pid(c), k); }),
@@ -255,6 +260,6 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     'POST /api/phong/danh': player(1024, c => { const k = tro(c); danh(pid(c), k, c.body.van, c.body.buoc, c.body.lenh); return xem(pid(c), k); }),
     'POST /api/phong/roi': player(512, c => { const k = tro(c); roiBan(pid(c), k); return xem(pid(c), k); }),
   };
-  return { routes, nhip, phong: phongDs, dong: () => { clearInterval(hen); } };
+  return { routes, nhip, phong: phongDs, chanXoa: pid => { if (dangVan(pid)) loi(400, 'Bạn còn ván ở bàn chung. Đợi ván xong rồi xóa.'); }, dong: () => { clearInterval(hen); } };
 }
 module.exports = { taoPhong, N };

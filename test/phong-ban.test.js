@@ -22,10 +22,10 @@ async function mo(t, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-')), tao
       lech: () => app.q('SELECT chip + cho + live - so_chip n FROM so_du WHERE pid = ?').get(uid).n,
       live: () => app.q('SELECT live FROM so_du WHERE pid = ?').get(uid).live,
       xem: async () => (await c('GET', 'phong/xem?tro=tienlen')).j,
-      vao: (muc = 100) => { song.add(x); return c('POST', 'phong/vao', { tro: 'tienlen', muc }); },
-      san: () => c('POST', 'phong/san', { tro: 'tienlen' }),
-      roi: () => { song.delete(x); return c('POST', 'phong/roi', { tro: 'tienlen' }); },
-      danh: (d, la) => c('POST', 'phong/danh', { tro: 'tienlen', van: d.van, buoc: d.buoc, lenh: { la } }),
+      vao: (muc = 100) => { song.add(x); return c('POST', 'phong/vao', { uid, tro: 'tienlen', muc }); },
+      san: () => c('POST', 'phong/san', { uid, tro: 'tienlen' }),
+      roi: () => { song.delete(x); return c('POST', 'phong/roi', { uid, tro: 'tienlen' }); },
+      danh: (d, la) => c('POST', 'phong/danh', { uid, tro: 'tienlen', van: d.van, buoc: d.buoc, lenh: { la } }),
     };
     return x;
   }
@@ -159,7 +159,7 @@ test('không đủ chip, mức lạ, chưa đăng nhập: không vào, không tr
   const m = await mo(t), a = await m.nguoi('lan_1', 40);
   assert.equal((await a.vao(50)).st, 400); assert.equal((await a.vao(7)).st, 400);
   assert.equal((await m.khach()('POST', 'phong/vao', { tro: 'tienlen', muc: 10 })).st, 401);
-  assert.equal((await a.c('POST', 'phong/vao', { tro: 'poker', muc: 10 })).st, 404);
+  assert.equal((await a.c('POST', 'phong/vao', { uid: a.uid, tro: 'poker', muc: 10 })).st, 404);
   assert.equal((await a.vao(10)).st, 200);
   m.app.q('UPDATE players SET w = ? WHERE id = ?').run(JSON.stringify({ ...blank(), chip: 5 }), a.uid);
   await m.chay(() => !m.phong().length);
@@ -181,6 +181,62 @@ test('công cụ thử một người của quản trị không đụng tới ph
   assert.equal(m.app.q("SELECT COUNT(*) n FROM choi_do WHERE tro = 'tienlen'").get().n, 0, 'ván phòng không nằm ở nơi công cụ xem bài đọc');
   assert.equal(JSON.parse(m.app.q('SELECT w FROM players WHERE id = ?').get(a.uid).w).live.tienlen, undefined);
   const html = await (await fetch(`http://127.0.0.1:${m.app.server.address().port}/`)).text(); assert.match(html, /dev\/phong-tienlen-web\.js/);
+});
+
+test('ghế cũ có người khác ngồi: quay lại ngồi ghế trống khác vẫn cầm bài mình, không bị đánh thay', async t => {
+  const m = await mo(t), ds = []; for (const n of ['a_1', 'b_2', 'c_3', 'd_4', 'e_5']) ds.push(await m.nguoi(n));
+  const [a, b, c, d, e] = ds; for (const x of [a, b, c, d]) await x.vao();
+  await m.chia(); const P = m.phong()[0], gheA = P.van.ai.findIndex(x => x.pid === a.uid), gheB = P.van.ai.findIndex(x => x.pid === b.uid);
+  await a.roi(); await e.vao(); assert.equal(P.ghe[gheA].pid, e.uid); await b.roi();
+  assert.equal((await a.vao()).st, 200); assert.equal(P.ghe[gheB].pid, a.uid);
+  const x = await a.xem(); assert.equal(x.toi, gheA); assert.deepEqual(x.g.hand, P.van.g.hands[gheA]); assert.equal(x.ghe[gheA].roi, false);
+  const y = await e.xem(); assert.equal(y.g.hand, null); assert.equal(y.choi, false);
+  // Toi luot a: may chu doi het gio luot moi danh thay, a danh duoc
+  P.van.g.done = false; P.van.g.turn = gheA; P.van.g.passed = [false, false, false, false]; P.van.g.table = P.van.g.prev = null; P.van.g.must = false;
+  const buoc = P.van.buoc; P.van.han = Infinity; P.van.may = 0; for (let i = 0; i < 5; i++) await m.buoc();
+  assert.equal(P.van.buoc, buoc, 'không đánh thay người đang ngồi');
+  const r = await a.danh(await a.xem(), [P.van.g.hands[gheA][0]]); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(P.van.buoc, buoc + 1);
+  await m.xong(); assert.equal(m.coc(), 0); for (const z of ds) { assert.equal(z.live(), 0); assert.equal(z.lech(), e.lech()); }
+  assert.equal(e.chip(), CHIP, 'người chờ không bị trừ');
+});
+
+test('tên trò dạng mảng và uid của người khác bị từ chối, không vào bàn', async t => {
+  const m = await mo(t), a = await m.nguoi('lan_1'), b = await m.nguoi('binh_2');
+  m.app.q("UPDATE config SET json = json_set(json, '$.off', json('[\"tienlen\"]'))").run();
+  assert.equal((await a.c('POST', 'phong/vao', { uid: a.uid, tro: ['tienlen'], muc: 100 })).st, 404);
+  m.app.q("UPDATE config SET json = json_set(json, '$.off', json('[]'))").run();
+  for (const uid of [b.uid, undefined]) for (const viec of ['vao', 'san', 'danh', 'roi']) {
+    const r = await a.c('POST', `phong/${viec}`, { uid, tro: 'tienlen', muc: 100 }); assert.equal(r.st, 409); assert.equal(r.j.other, true);
+  }
+  assert.equal(m.phong().length, 0);
+});
+
+test('còn cọc ở bàn chung: chưa cho xóa tài khoản, xong ván thì xóa được', async t => {
+  const m = await mo(t), a = await m.nguoi('lan_1'), lech = a.lech(); await a.vao(); await m.chia();
+  const xoa = () => a.c('POST', 'xoataikhoan', { uid: a.uid, pass: MK });
+  const r = await xoa(); assert.equal(r.st, 400); assert.match(r.j.error, /bàn chung/);
+  const d = await m.khach()('POST', 'dev/delete', { pid: a.uid }); assert.equal(d.st, 400); assert.match(d.j.error, /bàn chung/);
+  await m.xong(); await a.roi(); assert.equal((await xoa()).st, 200); assert.equal(a.chip(), 0); assert.equal(a.lech(), lech); assert.equal(a.live(), 0);
+});
+
+test('chia bài hỏng sau khi đã trừ chip: hoàn ngay, không treo tới lần mở máy sau', async t => {
+  const m = await mo(t), a = await m.nguoi('lan_1'), lech = a.lech(), tl = require('../dev/phong-tienlen.js'), goc = tl.chia, loi = console.error;
+  t.after(() => { tl.chia = goc; console.error = loi; });
+  await a.vao(); tl.chia = () => { throw new Error('thử hỏng'); }; console.error = () => {};
+  await m.chay(() => /hoàn/.test(m.phong()[0].thongBao));
+  assert.equal(a.chip(), CHIP); assert.equal(m.coc(), 0); assert.equal(a.live(), 0); assert.equal(a.lech(), lech);
+});
+
+test('trang: đóng trò lúc lệnh Vào bàn còn trên đường thì rời bàn ngay khi có trả lời', async () => {
+  const goi = [], cho = [], kho = { console, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, performance, AbortSignal, addEventListener() {}, onLeave: null,
+    document: { hidden: false, documentElement: { dataset: { api: '' } } }, taiKhoan: { nguoi: () => ({ id: 7 }), napViMay: async () => true }, choiMayChu: { co: () => true },
+    fetch: (u, o) => new Promise(r => { goi.push([u, o.body && JSON.parse(o.body), o.keepalive]); cho.push(d => r({ ok: true, status: 200, json: async () => d })); }) };
+  kho.window = kho; require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../dev/phong-web.js'), 'utf8'), kho);
+  const doi = () => new Promise(r => setImmediate(r)), P = kho.phongChung;
+  P.mo('tienlen', () => {}, () => {}); cho[0]({ ngoai: true, ver: 1, chip: 5 }); await doi();
+  P.gui('vao', { muc: 100 }); assert.deepEqual(goi[1].slice(0, 2), ['/api/phong/vao', { uid: 7, tro: 'tienlen', muc: 100 }]);
+  P.dong(); assert.equal(goi.length, 2); cho[1]({ phong: 'x', ver: 1, chip: 5, pha: 'cho' }); await doi();
+  assert.deepEqual(goi[2], ['/api/phong/roi', { uid: 7, tro: 'tienlen' }, true]);
 });
 
 test('LIVE: không có đường phòng chung, bảng cọc hay tệp nào của phòng trong gói đóng', async t => {

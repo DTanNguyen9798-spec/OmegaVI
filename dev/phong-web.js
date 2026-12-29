@@ -7,8 +7,9 @@
   const coPhong = () => !!window.taiKhoan?.nguoi?.() && !!window.choiMayChu?.co();
 
   async function goi(path, body) {
+    if (body) body = { uid: window.taiKhoan?.nguoi?.()?.id, ...body };
     try {
-      const r = await fetch('/api/phong/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) } : { signal: AbortSignal.timeout(8000) });
+      const r = await fetch('/api/phong/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: path === 'roi', signal: AbortSignal.timeout(8000) } : { signal: AbortSignal.timeout(8000) });
       return { ...(await r.json().catch(() => ({ error: 'Không nối được máy chủ' }))), ok: r.ok, status: r.status };
     } catch { return { ok: false, status: 0, error: 'Không nối được máy chủ' }; }
   }
@@ -37,9 +38,12 @@
   }
   async function gui(viec, them = {}) {
     const s = S; if (!s || s.dang) return;
+    s.uid = window.taiKhoan?.nguoi?.()?.id;
     s.dang = true; s.loi = '';
     const so = ++s.so, d = await goi(viec, { tro: s.tro, ...them });
     s.dang = false; nhan(s, so, d);
+    // Dong tro luc lenh vao ban con tren duong: may chu da xep ghe ma dong() chua biet, khong roi thi bi chia bai va tru chip
+    if (!S && viec === 'vao' && d.ok && !d.ngoai) goi('roi', { tro: s.tro, uid: s.uid }).then(() => window.taiKhoan?.napViMay?.());
     if (S === s && d.ok) s.loi = '';
   }
   // Dong tro: roi ban (dang giua van thi phan con lai duoc danh tu dong), roi nap vi
