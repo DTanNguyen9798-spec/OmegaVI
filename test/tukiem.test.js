@@ -45,10 +45,10 @@ let luongChung, raChung; const tinhLai = b => { luongChung ??= luongTinh(x => { 
 // Trang /toi that, voi DOM vua du
 async function trangToi(lay, kho) {
   class El { constructor() { this.con = []; this.chu = ''; this.dataset = {}; } append(...x) { this.con.push(...x); } get children() { return this.con; } set textContent(v) { this.chu = v; this.con = []; } get textContent() { return this.chu + this.con.map(c => c.textContent).join('\n'); }
-    tim(chu) { return this.chu === chu ? this : this.con.reduce((a, c) => a || c.tim(chu), null); } }
-  const id = {}, ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, setTimeout, clearTimeout, Worker: class { postMessage(b) { this.onmessage({ data: tinhLai(b) }); } terminate() {} }, localStorage: kho, fetch: lay, dispatchEvent() {}, CustomEvent: class {}, document: { getElementById: k => id[k] ??= new El(), createElement: () => new El() } });
+    tim(chu) { return this.chu === chu ? this : this.con.reduce((a, c) => a || c.tim?.(chu), null); } }
+  const id = {}, ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, setTimeout, clearTimeout, Worker: class { postMessage(b) { this.onmessage({ data: tinhLai(b) }); } terminate() {} }, localStorage: kho, fetch: lay, dispatchEvent() {}, CustomEvent: class {}, structuredClone, document: { getElementById: k => id[k] ??= new El(), createElement: () => new El() } });
   ctx.window = ctx;
-  vm.runInContext(doc('congbang-tinh.js'), ctx); vm.runInContext(doc('dev/toi.js'), ctx);
+  vm.runInContext(doc('congbang-tinh.js'), ctx); vm.runInContext(doc('config.js'), ctx); vm.runInContext(doc('dev/toi.js'), ctx);
   const doi = async f => { for (let i = 0; i < 300; i++) { const x = f(); if (x) return x; await new Promise(r => setTimeout(r, 10)); } assert.fail('doi qua lau: ' + id.loi?.textContent); };
   await doi(() => id.ds?.con.length);
   return async i => { // mo bien lai thu i, bam kiem lai neu co
@@ -73,6 +73,16 @@ test('may chu doi hat va cam ket sau van: tu kiem trong bien lai van dung, nhung
   assert.match(chu, /số ngẫu nhiên tính lại đều khớp/, 'rieng hat va day so thi khong thay gi la'); assert.ok(chu.includes(KHAC)); assert.ok(!chu.includes(KHOP)); assert.ok(chu.includes(cb.camKet));
   app.q('UPDATE choi_van SET cb = NULL WHERE ma = ?').run(x.ma); // giau luon cam ket
   assert.ok((await (await trangToi(lay, kho))(0)).includes(KHAC));
+});
+
+test('lich su van o /toi: ten tro nhu o sanh va de bo dich dich, ma la giu nguyen', async t => {
+  const { app, id, lay } = await mo(t), kho = khoNho(), s = await sanh(lay, kho);
+  await s.dat('taixiu', { cua: 'tai', muc: 100 });
+  let chu = await (await trangToi(lay, kho))(0);
+  assert.match(chu, /^Tài Xỉu\n · /); assert.ok(!chu.startsWith('taixiu'));
+  app.q("UPDATE choi_van SET tro = 'tro_la' WHERE pid = ?").run(id);
+  assert.match(await (await trangToi(lay, kho))(0), /^tro_la\n · /);
+  assert.match(doc('dev/toi.html'), /src="\/config\.js"><\/script>\s*<script src="\/dev\/toi\.js"/);
 });
 
 test('van nhieu buoc va me ca: doi chieu theo lenh mo van, loat ban sau khong ghi de', async t => {

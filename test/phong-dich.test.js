@@ -44,6 +44,6 @@ test('hai tài khoản, tiếng Anh: câu ở bàn Tiến Lên và lịch sử v
   }
   assert.ok([...cau].some(s => / (plays|passes)\b/.test(s)), [...cau].join('\n'));
   await A.goto(`${g}/toi`); await A.waitForSelector('#ds li button');
-  assert.match(await A.textContent('#ds li > div'), /^Shared table · tienlen · /);
+  assert.match(await A.textContent('#ds li > div'), /^Shared table · Tien Len · /);
   assert.deepEqual(loi, []);
 });
