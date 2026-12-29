@@ -85,3 +85,8 @@ test('bản DEV 360px: nút Thử kết quả thu hẹp, khách không gọi đ�
   assert.match(doc('dev/khung.js'), /nguoi\(\) && !\(await goi\('state\?ver='\)\)\.user\) throw[^\n]*401[^\n]*\n\s*const ds = \(await goi\('ht\/toi'\)\)/, 'mở chat: khách được nhận ra trước khi gọi ht/toi');
   assert.match(doc('dev/khung.css'), /\.lvs \.lvc-loc\{margin-right:44px\}/);
 });
+test('bản DEV: bảng nổ hũ không đè nút Thử kết quả', () => {
+  const css = doc('dev/khung.css');
+  assert.match(css, /html body #dlg:has\(#devBang:not\(:empty\)\)>#noHu\{top:72px\}/);
+  assert.match(css, /\{top:4px;left:calc\(50% \+ 70px\);max-width:calc\(50vw - 132px\)\}/);
+});

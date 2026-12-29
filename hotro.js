@@ -55,7 +55,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     ${['ht_tin', 'ht_log'].map(chiThem).join('\n')}`);
   // van: ma van bi khieu nai (null voi yeu cau khac). Moi nguoi moi van mot phieu
   if (!q("SELECT 1 FROM pragma_table_info('ht_phieu') WHERE name = 'van'").get()) db.exec('ALTER TABLE ht_phieu ADD COLUMN van TEXT');
-  if (!q("SELECT 1 FROM pragma_table_info('ht_phieu') WHERE name = 'chat'").get()) db.exec('ALTER TABLE ht_phieu ADD COLUMN chat INTEGER NOT NULL DEFAULT 0'); // phieu mo tu khung chat o sanh
+  if (!q("SELECT 1 FROM pragma_table_info('ht_phieu') WHERE name = 'chat'").get()) db.exec(`ALTER TABLE ht_phieu ADD COLUMN chat INTEGER NOT NULL DEFAULT 0; UPDATE ht_phieu SET chat = 1 WHERE tieude = 'Chat hỗ trợ' AND van IS NULL`); // phieu mo tu khung chat o sanh; phieu cu nhan theo tieu de, chi mot lan luc them cot
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS ht_phieu_van ON ht_phieu(pid, van) WHERE van IS NOT NULL');
   if (!coMau) for (const [t, n] of MAU) q('INSERT INTO ht_mau(ten, nd) VALUES(?, ?)').run(t, n);
 

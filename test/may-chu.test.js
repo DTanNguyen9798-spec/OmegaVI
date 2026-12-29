@@ -322,3 +322,23 @@ test('đang đặt lại dữ liệu cũ mà bị ngắt lần nữa ở bất k
     kho.dangMo(x); kho.donDo(x); assert.equal(chip(x), tong, `bước ${i}`); assert.ok(fs.existsSync(path.join(x, kho.KHOA)));
   }
 });
+
+test('công cụ bị giết lúc đang nạp dữ liệu khi chuyển máy: quay về rồi chuyển lại đúng máy đích đó, dữ liệu và khóa cũ của nó còn nguyên', { timeout: 300000 }, async t => {
+  const { d, m, duLieu } = dung(t), DO = 'dang-khoi-phuc.json', doc = x => [chip(x), fs.readFileSync(path.join(x, kho.KHOA), 'utf8')], moi = doc(duLieu);
+  const goc = path.join(d, 'goc-cu'); fs.mkdirSync(goc); fs.copyFileSync(path.join(duLieu, kho.DB), path.join(goc, kho.DB)); fs.writeFileSync(path.join(goc, kho.KHOA), 'khoa-cu'); sua(goc, 999); const cu = doc(goc);
+  const chan = path.join(d, 'chan.js'); fs.writeFileSync(chan, `const fs = require('node:fs'), path = require('node:path'), r = fs.renameSync; let n = Number(process.env.THU_BUOC);
+fs.renameSync = (a, b) => { if (/^tam-nap-/.test(path.basename(path.dirname(a))) || /^giu-lai-/.test(path.basename(path.dirname(b)))) if (n-- === 0) process.kill(process.pid, 'SIGKILL'); return r(a, b); };`);
+  const lenh = `const { DieuHanh } = require(process.argv[1]); new DieuHanh({ thuMuc: process.argv[2] }).chuyen({ ten: 'Phụ', thuMuc: process.argv[3], cong: 8172, chapNhanLech: true });`;
+  // Buoc 0: chua doi gi; 1: co so du lieu cu da doi di, khoa cu chua; 3: con thieu co so du lieu moi
+  for (const n of [0, 1, 3]) {
+    const dl = path.join(d, `phu-${n}`), thuMuc = path.join(d, `cong-cu-${n}`); fs.cpSync(goc, dl, { recursive: true });
+    let dh = new DieuHanh({ thuMuc, duLieu, cauHinh: m.cauHinh, noiSaoLuu: path.join(d, 'sao-luu') });
+    try {
+      dh.tt.may.push({ ...m, ma: 'may-phu', ten: 'Phụ', duLieu: dl, cauHinh: path.join(dl, 'may-chu.json') }); dh.luu(); dh.dong(); dh = null;
+      const r = spawnSync(process.execPath, ['-r', chan, '-e', lenh, path.join(ROOT, 'may-chu', 'dieu-hanh.js'), thuMuc, ROOT], { encoding: 'utf8', timeout: 60000, env: { ...process.env, THU_BUOC: String(n) } });
+      assert.equal(r.signal, 'SIGKILL', r.stderr); assert.ok(fs.existsSync(path.join(dl, DO)), `bước ${n}: còn tệp đánh dấu`);
+      dh = new DieuHanh({ thuMuc }); await dh.quayVe(); const k = await dh.chuyen({ ten: 'Phụ', thuMuc: ROOT, cong: 8172, chapNhanLech: true });
+      assert.deepEqual(doc(dl), moi, `bước ${n}`); assert.deepEqual(doc(k.giuLaiDuLieu), cu, `bước ${n}: dữ liệu cũ của máy đích`); assert.equal(fs.existsSync(path.join(dl, DO)), false);
+    } finally { if (dh) { for (const x of dh.tt.may) await dh.tatMay(x).catch(() => {}); dh.dong(); } }
+  }
+});

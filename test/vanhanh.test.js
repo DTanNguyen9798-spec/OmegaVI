@@ -338,3 +338,16 @@ test('hỗ trợ: mức 60 tin/giờ theo phiếu mở từ khung chat, đặt t
   }
   assert.match(doc('dev/khung.js'), /tieude: TIEUDE, chat: true/);
 });
+
+test('hỗ trợ: CSDL cũ chưa có cột chat thì phiếu mở từ khung chat được đánh dấu lại một lần', async t => {
+  const { DatabaseSync } = require('node:sqlite'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vh-cu-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  let app = taoDev({ dir });
+  const them = (tieude, van) => app.q("INSERT INTO ht_phieu(pid, loai, muc, tieude, tt, luc, han1, hanx, capnhat, van) VALUES(1, 'khac', 'thuong', ?, 'dang', 0, 0, 0, 0, ?)").run(tieude, van);
+  them('Chat hỗ trợ', null); them('Hỏi về điểm', null);
+  await app.close();
+  const d = new DatabaseSync(path.join(dir, 'omegavi.db')); d.exec('ALTER TABLE ht_phieu DROP COLUMN chat'); d.close();
+  app = taoDev({ dir });
+  assert.deepEqual(app.q('SELECT chat FROM ht_phieu ORDER BY id').all().map(x => x.chat), [1, 0]);
+  await app.close();
+});
