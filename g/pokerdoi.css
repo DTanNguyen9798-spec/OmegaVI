@@ -44,3 +44,13 @@ dialog.g-pokerdoi{width:min(94vw,540px);padding:12px 14px;border:2px solid #c99a
   #dlg.g-pokerdoi .chips{margin:12px 0 10px;gap:6px}
   #dlg.g-pokerdoi .chips button{width:44px;height:44px;font-size:13px}
 }
+/* Máy tính (DEV): bàn bài và bảng trả bên trái, mức đặt và luật bên phải */
+@media(min-width:900px) and (min-height:501px){
+html[data-moi=DEV] dialog.g-pokerdoi{width:min(94vw,980px);padding:14px 20px}
+html[data-moi=DEV] #dlg.g-pokerdoi #body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:22px;align-content:start;max-width:none;width:100%}
+html[data-moi=DEV] #dlg.g-pokerdoi #body>:is(h2,h2+p){grid-column:1/-1}
+html[data-moi=DEV] #dlg.g-pokerdoi .pd-trai{grid-column:1;display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
+html[data-moi=DEV] #dlg.g-pokerdoi .pd-phai{grid-column:2;min-width:0;align-self:center}
+html[data-moi=DEV] #dlg.g-pokerdoi .pd-ban{--w:clamp(60px,min(6vw,14dvh),84px);width:100%;max-width:none;padding:28px 8px 20px}
+html[data-moi=DEV] #dlg.g-pokerdoi .pd-bang{font-size:15px;line-height:1.6}
+}

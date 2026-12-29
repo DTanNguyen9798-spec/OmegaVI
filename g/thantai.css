@@ -33,3 +33,12 @@ dialog.g-thantai{width:min(94vw,460px)}
 }
 .g-thantai{--nen:url(../assets/generated/thantai/lop/nen.webp)}
 @media(min-width:760px){dialog.g-thantai{margin-inline:auto}}
+/* Máy tính (DEV): khung quay bên trái, mức đặt và bảng trả bên phải */
+@media(min-width:900px) and (min-height:501px){
+html[data-moi=DEV] dialog.g-thantai{width:min(94vw,940px)}
+html[data-moi=DEV] #dlg.g-thantai #body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:24px;align-content:start;max-width:none}
+html[data-moi=DEV] #dlg.g-thantai #body>*{grid-column:2}
+html[data-moi=DEV] #dlg.g-thantai #body>h2{grid-column:1/-1}
+html[data-moi=DEV] #dlg.g-thantai #body>.tn-may{grid-column:1;grid-row:2/10;align-self:start;justify-self:center;width:min(100%,430px,calc(100dvh - 200px))}
+html[data-moi=DEV] #dlg.g-thantai #body>.go{justify-self:center}
+}
