@@ -273,7 +273,7 @@ Tệp này nằm trong thư mục dữ liệu (DEV: `data/dev`, LIVE: `data` ho�
 - `cdn`: mới chỉ nhận và giữ, chưa áp dụng.
 - DEV không dùng `tenMien`, `https`, `proxy`, và chỉ nghe trên máy này. DEV mặc định không nén, không cho trình duyệt giữ hình.
 - Bảo trì: máy chủ từ chối cược và nạp mới, ván đang dở vẫn chơi xong và được trả. LIVE chưa bật `MAY_CHU_GIU_CHIP` thì ván chạy ở trình duyệt, nên chỉ trang web tự chặn (chậm tối đa 1 phút), máy chủ không ép được. `PUT /api/save` ở chế độ này không xét bảo trì (chặn thì mất kết quả ván đang dở), nên người sửa mã trang vẫn gửi được ván mới. Lúc mở máy mà tệp hỏng hoặc `baoTri` sai kiểu thì máy chủ coi như đang bảo trì cho tới khi sửa tệp.
-- Xem trạng thái: `GET /api/may-chu/trang-thai`.
+- Xem trạng thái: `GET /api/may-chu/trang-thai`, chỉ trả lời yêu cầu từ chính máy chủ (không qua proxy), người ngoài nhận 404. Theo dõi từ xa dùng `/api/suckhoe`.
 
 ### Tự chạy lại bằng systemd
 Trên máy chủ Linux, gói đã chép vào `/srv/omegavi/live`, tệp mẫu `docs/omegavi.service` chép vào `/tmp`:

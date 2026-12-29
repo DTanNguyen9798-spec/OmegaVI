@@ -326,3 +326,15 @@ test('trang cũ không đè cái mới: mua gói vừa đổi giá, quản trị
   await q.post('admin/ht/traloi', { id, noidung: 'Đã xem.', noibo: true }); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, y, 'ghi chú nội bộ không làm người khác phải đọc lại');
   r = await q.post('admin/ht/sua', { id, thay: x, tt: 'cho' }); assert.equal(r.status, 409); assert.match(r.j.error, /người khác xử lý/); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'xong');
 });
+
+test('hỗ trợ: mức 60 tin/giờ theo phiếu mở từ khung chat, đặt tiêu đề "Chat hỗ trợ" ở biểu mẫu thì vẫn 10', async t => {
+  const m = await mo(t), a = await m.nguoi('khach_a'), b = await m.nguoi('khach_b');
+  for (const [p, them, muoiMot] of [[a, {}, 429], [b, { chat: true }, 200]]) {
+    const id = (await p.post('ht/gui', { loai: 'khac', tieude: 'Chat hỗ trợ', noidung: 'Chat hỗ trợ: chào bạn.', ...them })).j.id;
+    assert.equal((await p.get('ht/toi')).j.ds[0].chat, !!them.chat);
+    const tin = i => p.post('ht/them', { id, noidung: `tin số ${i}` }).then(r => r.status);
+    for (let i = 1; i <= 10; i++) assert.equal(await tin(i), 200);
+    assert.equal(await tin(11), muoiMot);
+  }
+  assert.match(doc('dev/khung.js'), /tieude: TIEUDE, chat: true/);
+});

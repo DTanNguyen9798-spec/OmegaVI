@@ -101,6 +101,8 @@ test('hình, nén, giới hạn đăng ký; LIVE không có trang hay đường 
     const dk = ten => m.khach()('POST', 'register', { name: ten, pass: PASS }).then(r => r.st); assert.deepEqual([await dk('ten_mot'), await dk('ten_hai')], [200, 429]); }
   assert.deepEqual(Object.keys(live.app.routes).filter(k => /maychu/.test(k)), []); for (const f of ['qt-cauhinh.html', 'qt-cauhinh.js', 'maychu-qt.js', 'cauhinh-may.js']) assert.equal((await fetch(`${live.g}/${f}`)).status, 404, f);
   assert.equal((await live.khach()('GET', 'may-chu/trang-thai')).j.moiTruong, 'LIVE');
+  { const d = `http://127.0.0.1:${live.app.server.address().port}/api/may-chu/trang-thai`; // qua proxy, duong ham: nguoi ngoai khong duoc biet ban, thoi gian chay, bao tri
+    for (const h of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip']) { const r = await fetch(d, { headers: { [h]: '203.0.113.9' } }); assert.equal(r.status, 404, h); assert.deepEqual(Object.keys(await r.json()), ['error']); } }
 });
 test('LIVE giữ chip ở máy chủ: bảo trì cũng chặn cược mới', async t => {
   const m = await mo(t, { tao: o => { const { openDb } = require('../server.js'), s = openDb(o.dir); s.db.exec("CREATE TABLE IF NOT EXISTS giu_chip(id INTEGER PRIMARY KEY CHECK(id = 1), bat INTEGER NOT NULL, luc INTEGER NOT NULL)"); s.q('INSERT INTO giu_chip VALUES(1, 1, ?)').run(Date.now()); s.db.close(); return create({ ...o, giuChip: true }); }, json: { baoTri: true } }), a = await m.nguoi('nguoi_d');
@@ -134,4 +136,9 @@ test('LIVE trình duyệt giữ chip: bảo trì chặn ván mới ở mọi tr�
   // Me luoi dang do
   L('w.live[luVg] = Object.assign(luFresh(), { bet: 200, shots: 2, back: 50 })'); assert.equal(L('luShoot(100)'), false); assert.equal(L('luPhi(100)'), false); assert.equal(L('w.chip'), 99900); assert.ok(L('luHaul()')); assert.equal(L('w.chip'), 99900); assert.equal(L('w.live[luVg].done'), true);
   chu = ''; hoi(); await doi(50); assert.equal(L('pay(100)'), true);
+});
+test('trạng thái máy chủ chỉ trả cho yêu cầu từ chính máy đó', () => {
+  const { cungMay } = require('../phongthu.js'), hoi = (remoteAddress, localAddress, headers = {}) => cungMay({ socket: { remoteAddress, localAddress }, headers });
+  assert.equal(hoi('127.0.0.1', '127.0.0.1'), true); assert.equal(hoi('::1', '::1'), true); assert.equal(hoi('192.168.1.5', '192.168.1.5'), true, 'HOST là địa chỉ LAN, công cụ cùng máy');
+  assert.equal(hoi('203.0.113.9', '192.168.1.5'), false); assert.equal(hoi('127.0.0.1', '127.0.0.1', { 'x-forwarded-for': '203.0.113.9' }), false, 'proxy cùng máy'); assert.equal(hoi(undefined, undefined), false);
 });

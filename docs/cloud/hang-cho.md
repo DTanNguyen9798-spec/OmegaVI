@@ -736,3 +736,10 @@ Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms 
 - Câu 1: chặn điểm âm ở Tiến Lên, Đếm Lá, Phỏm (`dev/kmtile.js` KHONG_TANG, `test/kmtile-am.test.js`). Chưa có người khác review.
 - Câu 2 (Quản lý được nâng lên Chủ tự duyệt lệnh cũ): giữ nguyên.
 - Câu 3 (Thuyền trên LIVE): giữ nguyên, sửa khi chuyển cả bộ lên LIVE.
+
+## Việc nhỏ (29/12, chủ dự án giao)
+- Test chập chờn `/toi KHÔNG KHỚP`: xúc xắc ra đúng 1,1,2 (1/216) thì bước "sửa kết quả" không sửa gì. Sổ không sai; đã đổi giá trị sửa cho luôn khác kết quả thật.
+- Bảo trì trên LIVE giữ chip ở trình duyệt: giữ nguyên. Máy chủ không phân biệt được ván mới với ván đang dở khi chưa giữ chip; đã ghi ở `HUONG-DAN.md`.
+- `GET /api/may-chu/trang-thai`: chỉ trả cho yêu cầu từ chính máy chủ, không qua proxy; người ngoài nhận 404.
+- Hỗ trợ: mức 60 tin/giờ theo cột `ht_phieu.chat` đặt lúc mở từ khung chat, không theo tiêu đề. Phiếu chat cũ không có cờ: khung chat mở phiếu mới. Gọi API tay vẫn đặt được cờ (trần 30 tin mỗi phiếu, 5 phiếu mỗi ngày vẫn giữ).
+- Khách mở chat DEV bị 401: đã sửa sẵn ở 13bb181, không đổi gì.

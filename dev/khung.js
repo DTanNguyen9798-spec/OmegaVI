@@ -44,9 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       // Khach: hoi api/state (200 ca khi chua dang nhap) truoc, goi ht/toi thi console bao 401. taiKhoan co the chua biet nguoi da dang nhap nen khong dua rieng vao no
       if (!window.taiKhoan?.nguoi() && !(await goi('state?ver=')).user) throw Object.assign(new Error(), { status: 401 });
-      const ds = (await goi('ht/toi')).ds; phieu = ds.find(p => p.tieude === TIEUDE && p.traLoiDuoc && p.tin.filter(m => m.vai !== 'nv').length < 30) || null;
+      const ds = (await goi('ht/toi')).ds; phieu = ds.find(p => p.chat && p.traLoiDuoc && p.tin.filter(m => m.vai !== 'nv').length < 30) || null;
       dn.hidden = true; gui.hidden = false;
-      nut.disabled = false; const xem = phieu || ds.find(p => p.tieude === TIEUDE), tins = xem ? xem.tin : [], khoa = JSON.stringify(tins);
+      nut.disabled = false; const xem = phieu || ds.find(p => p.chat), tins = xem ? xem.tin : [], khoa = JSON.stringify(tins);
       if (khoa === daVe && tin.childElementCount) return;
       daVe = khoa; tin.replaceChildren(tao('p', 'nv', 'Chào bạn! Bạn cần giúp gì? Hỗ trợ viên sẽ trả lời ngay tại đây.'), ...tins.map(m => tao('p', m.vai === 'nv' ? 'nv' : 'toi', m.nd.replace(TIEUDE + ': ', '')))); tin.scrollTop = tin.scrollHeight;
     } catch (e) {
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault(); const nd = o.value.trim(); if (nd.length < 2 || dangGui || nut.disabled) return;
     dangGui = nut.disabled = true; bao.textContent = '';
     try {
-      if (phieu) await goi('ht/them', { id: phieu.id, noidung: nd }); else await goi('ht/gui', { loai: 'khac', tieude: TIEUDE, noidung: `${TIEUDE}: ${nd}` });
+      if (phieu) await goi('ht/them', { id: phieu.id, noidung: nd }); else await goi('ht/gui', { loai: 'khac', tieude: TIEUDE, chat: true, noidung: `${TIEUDE}: ${nd}` });
       o.value = ''; await tai();
     } catch (x) { bao.textContent = x.message; }
     dangGui = nut.disabled = false;

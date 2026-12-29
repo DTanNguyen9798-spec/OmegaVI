@@ -258,7 +258,7 @@ test('trang /toi: sua ket qua, tien tra hay no hu trong co so du lieu ma giu hat
   await choi('taixiu', { cua: 'tai', muc: 100 }); const ma = cuoi(), goc = app.q('SELECT * FROM choi_van WHERE ma = ?').get(ma), dat = (cot, v) => app.q(`UPDATE choi_van SET ${cot} = ? WHERE ma = ?`).run(v, ma);
   assert.match(await xem(), KHOPL);
   const thu = async (cot, v, cau) => { dat(cot, v); const chu = await xem(); dat(cot, goc[cot]); assert.match(chu, /KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai/); assert.match(chu, cau); assert.doesNotMatch(chu, KHOPL); assert.match(chu, /số ngẫu nhiên tính lại đều khớp/); };
-  await thu('kq', '[1,1,2]', /Kết quả tính lại khác/); await thu('tra', goc.tra + 95, new RegExp(`Tiền trả: tính lại ra ${goc.tra}, biên lai ghi ${goc.tra + 95}\\.`));
+  await thu('kq', goc.kq === '[1,1,2]' ? '[6,6,5]' : '[1,1,2]', /Kết quả tính lại khác/); // gia tri sua phai khac ket qua that, khong thi (1/216) chang sua gi await thu('tra', goc.tra + 95, new RegExp(`Tiền trả: tính lại ra ${goc.tra}, biên lai ghi ${goc.tra + 95}\\.`));
   await thu('cuoc', JSON.stringify({ cua: 'tai', muc: 100, tile: 85, hu: null }), /khác mức màn chơi gửi/); await thu('cuoc', '{"cua":"tai"}', /không chạy được theo luật/);
   const cb = JSON.parse(goc.cb), { ap: _, ...cu } = cb;
   dat('cb', JSON.stringify({ ...cb, ap: { ...cb.ap, luat: 'cu' } })); assert.match(await xem(), KHOPL); dat('tra', goc.tra + 1); assert.match(await xem(), /KHÔNG KHỚP: [\s\S]*Mã trò trên máy chủ đã đổi/); dat('tra', goc.tra);

@@ -80,6 +80,8 @@ function mang(ip) {
 const DAU_PROXY = ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-real-ip', 'cf-connecting-ip', 'cf-ray', 'x-original-host', 'via'];
 const tuMayNay = ip => /^(::ffff:)?127\./.test(ip || '') || ip === '::1';
 const devBiMo = req => !tuMayNay(req.socket.remoteAddress) || DAU_PROXY.some(k => k in req.headers);
+// Yeu cau tu chinh may nay, khong qua proxy: loopback, hoac goi vao dung dia chi may dang nghe (HOST la dia chi LAN)
+const cungMay = ({ socket: s, headers }) => !!s.remoteAddress && (tuMayNay(s.remoteAddress) || s.remoteAddress === s.localAddress) && !DAU_PROXY.some(k => k in headers);
 
 // ---- DEV: su kien phat thuong. Tong co the phat = (suat - so luot da nhan) x phan thuong cao nhat mot luot; luot quay tinh theo o cao nhat ----
 const phan = p => p.moc?.length ? p.moc : [p];
@@ -466,4 +468,4 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   Object.assign(qt.phat, duyet && { heSoDiem: () => nguong().heSo }); // khuyenmai.js: xet bo ma cu luc mo may
   return { routes, xinDuyet, daCong, khiTuVao: (fn, he, muc) => { tuVao = fn; if (he) tuVaoHe = he; mucNap = muc; return chamHe; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, docNk, chuaXem, duocLam: coQuyen, choTrang: vai => ({ vai, tenVai: tenVai(vai), quyen: B.quyenCua(q, vai), ...(duyet && { lienKet: B.lienKet(q, vai) }) }), dong: () => clearInterval(hen) };
 }
-module.exports = { gan, phatThem, phanThem, giaPhan, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
+module.exports = { cungMay, gan, phatThem, phanThem, giaPhan, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };

@@ -517,8 +517,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       try { q('SELECT json FROM config').get().json; q('SELECT id FROM players LIMIT 1').get(); } catch (e) { console.error(e); return send(c.res, 503, { trangThai: 'hong' }); }
       return { trangThai: 'on' };
     }),
-    // Chi doc, cho cong cu ngoai: khong noi gi ve dia chi, thu muc hay gia tri cau hinh khac
-    'GET /api/may-chu/trang-thai': pub(0, () => { const chu = mayChu.baoTri(); return { moiTruong: MOI, ban: BAN, chayGiay: Math.floor((Date.now() - moLuc) / 1000), baoTri: !!chu, ...(chu && { thongBao: chu }) }; }),
+    // Chi doc, cho cong cu quan ly may chu chay cung may (may-chu/): nguoi ngoai nhan 404. Theo doi tu xa dung /api/suckhoe
+    'GET /api/may-chu/trang-thai': pub(0, c => { if (!PT.cungMay(c.req)) throw new Err(404, 'Không tìm thấy'); const chu = mayChu.baoTri(); return { moiTruong: MOI, ban: BAN, chayGiay: Math.floor((Date.now() - moLuc) / 1000), baoTri: !!chu, ...(chu && { thongBao: chu }) }; }),
     'GET /api/nohu': pub(0, c => {
       if (!coTin) return { tat: true };
       const tu = Number(c.query.get('tu')) || mocTin, han = Date.now() - 60000; // lan hoi dau chi lay moc, khong hien tin cu
