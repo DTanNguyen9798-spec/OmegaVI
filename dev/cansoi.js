@@ -49,7 +49,7 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000, nh
     let nd = trang().co;
     if (nd === null) {
       nd = kiemNhanh(); if (nd === null) return;
-      setImmediate(() => { try { phat(nd); } catch (e) { console.error(e); } }); // ghi sau: giao dich cua van nay se bi huy
+      setImmediate(() => { try { phat(nd); } catch (e) { if (db.isOpen !== false) console.error(e); } }); // ghi sau: giao dich cua van nay se bi huy
     }
     throw new Err(403, 'Tạm ngừng nhận cược để đối chiếu sổ chip. Ván đang dở vẫn chơi nốt được.', { dungCuoc: true });
   }
@@ -60,7 +60,9 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000, nh
   // Phong choi chung: dau hieu nguoi that cung ban nhuong nhau (dev/cansoi-phong.js). Chi bao quan tri xem lai: khong ngung cuoc, khong ghi nghi vao tai khoan, khong dung chip
   async function soiBan() {
     const l = await soiNhuong(q); if (db.isOpen === false) return l;
-    if (l.length) tx(() => { for (const x of l) bao(`nhuong_ban:${x.a}:${x.b}`, false, cauNhuong(q, x)); });
+    // Cua so 30 ngay xet lai nguyen: cap da bao ma chua co van moi thi khong bao lai (khoa canh bao gan theo ngay nen se thanh dong moi)
+    const moi = l.filter(x => !(q('SELECT MAX(luc) m FROM canh_bao WHERE khoa LIKE ?').get(`%|nhuong_ban:${x.a}:${x.b}`).m >= x.moi));
+    if (moi.length) tx(() => { for (const x of moi) bao(`nhuong_ban:${x.a}:${x.b}`, false, cauNhuong(q, x)); });
     return l;
   }
   const chayBan = () => soiBan().catch(e => { if (db.isOpen !== false) console.error(e); });

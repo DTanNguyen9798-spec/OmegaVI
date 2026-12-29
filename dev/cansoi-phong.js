@@ -35,8 +35,10 @@ function z(k1, n1, k0, n0) { const p = (k1 + k0) / (n1 + n0), se = Math.sqrt(p *
 async function soiNhuong(q, { luc = Date.now(), nguong = NGUONG } = {}) {
   if (!q("SELECT 1 FROM pragma_table_info('pb_van') WHERE name = 'nguoi'").get()) return [];
   const tu = luc - 30 * NGAY, ghe = new Map();
-  for (const x of q('SELECT van, pid, ghe FROM pb_van_ng WHERE luc >= ? AND hoan = 0 AND tra IS NOT NULL').all(tu)) { if (!ghe.has(x.van)) ghe.set(x.van, new Map()); ghe.get(x.van).set(x.ghe, x.pid); }
-  const ds = q('SELECT van, tro, nguoi, kq FROM pb_van WHERE luc >= ? AND nguoi >= 2 AND kq IS NOT NULL ORDER BY luc DESC LIMIT ?').all(tu, TOI_DA_VAN);
+  const CHON = 'FROM pb_van WHERE luc >= ? AND nguoi >= 2 AND kq IS NOT NULL ORDER BY luc DESC LIMIT ?';
+  const ds = q(`SELECT van, tro, nguoi, kq, luc ${CHON}`).all(tu, TOI_DA_VAN);
+  // Chi doc ghe cua cac van se xet, khong keo ca van mot nguoi
+  for (const x of q(`SELECT van, pid, ghe FROM pb_van_ng WHERE hoan = 0 AND tra IS NOT NULL AND van IN (SELECT van ${CHON})`).all(tu, TOI_DA_VAN)) { if (!ghe.has(x.van)) ghe.set(x.van, new Map()); ghe.get(x.van).set(x.ghe, x.pid); }
   const dem = new Map(), vanCap = new Map();
   let i = 0;
   for (const v of ds) {
@@ -46,7 +48,7 @@ async function soiNhuong(q, { luc = Date.now(), nguong = NGUONG } = {}) {
     if (!chan || nguoi?.size !== v.nguoi) continue;
     demVan(JSON.parse(v.kq), nguoi, chan, (khoa, bo) => {
       const o = dem.get(khoa) ?? { n: 0, k: 0 }; o.n++; o.k += bo; dem.set(khoa, o);
-      if (khoa[0] === 'n') { if (!vanCap.has(khoa)) vanCap.set(khoa, new Set()); vanCap.get(khoa).add(v.van); }
+      if (khoa[0] === 'n') { if (!vanCap.has(khoa)) vanCap.set(khoa, new Map()); vanCap.get(khoa).set(v.van, v.luc); }
     });
   }
   const ra = [];
@@ -55,7 +57,7 @@ async function soiNhuong(q, { luc = Date.now(), nguong = NGUONG } = {}) {
     const [, a, b] = khoa.split(':').map(Number), A = dem.get(`a:${a}`), B = dem.get(`b:${b}`), van = vanCap.get(khoa).size;
     if (van < nguong.van || [o, A, B].some(x => !x || x.n < nguong.it)) continue;
     const p = o.k / o.n;
-    if ([A, B].every(m => p - m.k / m.n >= nguong.lech && z(o.k, o.n, m.k, m.n) >= nguong.z)) ra.push({ a, b, van, n: o.n, k: o.k, rieng: A.k / A.n, may: B.k / B.n });
+    if ([A, B].every(m => p - m.k / m.n >= nguong.lech && z(o.k, o.n, m.k, m.n) >= nguong.z)) ra.push({ a, b, van, n: o.n, k: o.k, rieng: A.k / A.n, may: B.k / B.n, moi: Math.max(...vanCap.get(khoa).values()) });
   }
   return ra;
 }

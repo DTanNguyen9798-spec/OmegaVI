@@ -56,6 +56,10 @@ test('dò nhường nhau: người bỏ lượt trước bạn chơi nhiều hơ
   const bao = [], cs = require('../dev/cansoi.js').taoCanSoi({ store: m.app, Err: Error, admin: f => f, bao: (...x) => bao.push(x) }), cu = JSON.stringify(q('SELECT * FROM players').all());
   await cs.soiBan(); assert.equal(bao.length, 1); assert.deepEqual(bao[0].slice(0, 2), [`nhuong_ban:${a.uid}:${b.uid}`, false]); assert.match(bao[0][2], /dấu hiệu/);
   assert.equal(q('SELECT co FROM dung_cuoc').get().co, null); assert.equal(JSON.stringify(q('SELECT * FROM players').all()), cu);
+  // Da bao roi ma chua co van moi: khong bao lai; co van moi sau lan bao thi bao
+  q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, 0, ?)').run(`2000-01-01|nhuong_ban:${a.uid}:${b.uid}`, luc + 1, 'cu');
+  await cs.soiBan(); assert.equal(bao.length, 1);
+  q('UPDATE pb_van SET luc = ?').run(luc + 2); await cs.soiBan(); assert.equal(bao.length, 2);
   // Thieu dong cua mot nguoi (tai khoan da xoa): bo ca van, khong coi ghe do la may
   q('DELETE FROM pb_van_ng WHERE pid = ?').run(b.uid); assert.deepEqual(await soiNhuong(q), []);
 });
