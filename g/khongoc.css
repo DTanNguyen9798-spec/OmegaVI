@@ -35,3 +35,7 @@ dialog.g-khongoc{width:min(94vw,600px)}
 }
 .g-khongoc{--nen:url(../assets/generated/khongoc/lop/nen.webp)}
 @media(min-width:760px){dialog.g-khongoc{margin-inline:auto}}
+/* DEV: ô trúng loé lần lượt từng cột từ trái, sau khi cột cuối dừng */
+html[data-moi=DEV] .g-khongoc #body:not(.busy) .nc-o.got{animation:nc-loe .34s calc(var(--c)*.13s) ease-out backwards,nc-nhip .7s calc(var(--c)*.13s + .34s) ease-in-out infinite}
+html[data-moi=DEV] body.calm .g-khongoc #body .nc-o.got{animation:none}
+@keyframes nc-loe{0%{filter:brightness(.45);scale:1}55%{filter:brightness(2.1);scale:1.08}}
