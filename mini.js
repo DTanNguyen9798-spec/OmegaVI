@@ -629,7 +629,11 @@ PLAY.thuyen = (msg = '', dien = '') => {
     <p class="msg">${msg || (on ? (n ? `Đã qua ${n} sóng, đang giữ ${fmt(pot)} chip` : 'Thuyền đã rời bến, vượt con sóng đầu') : 'Chọn biển, chọn mức rồi ra khơi')}</p>
     ${on ? `<div class="acts"><button class="go" id="next">Vượt sóng</button><button class="go alt" id="take" ${n ? '' : 'disabled'}>Cập bến, lấy ${fmt(pot)}</button></div>` : `<div class="lv">${Object.entries(TV).map(([k, [t]]) => `<button data-lv="${k}" aria-pressed="${k === tvLv}">${t}</button>`).join('')}</div>${chipsRow()}<button class="go" id="sail">Ra khơi</button>`}
     <p class="rule">Mỗi con sóng ở ${TV[lv][0].toLowerCase()} có ${Math.round(TV[lv][1] * 100)}% qua được. Lật thuyền thì mất mức đặt. Qua đủ ${TV_MAX} sóng tự cập bến.</p>`;
-  onStake(() => PLAY.thuyen(msg));
+/*{DEV*/  // Muc tra giam (khuyen mai): vai song dau he so chua qua 1, cap ben la khong lai. Noi ro truoc khi ra khoi va truoc khi bam, khong kep he so len
+  const he = on && n ? tvMul(lv, n) : 2, tin = $('body').querySelector('.msg'); let lai = 1; while (lai < TV_MAX && tvMul(lv, lai) <= 1) lai++;
+  if (he <= 1) tin.textContent += `${/[.!?]$/.test(tin.textContent) ? '' : '.'} Cập bến lúc này nhận ${he < 1 ? 'ít hơn' : 'đúng bằng'} tiền đặt.`;
+  if (lai > 1) $('body').querySelector('.rule').textContent += ` Cập bến trước sóng ${lai} thì không lãi.`;
+/*LIVE:}*/  onStake(() => PLAY.thuyen(msg));
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { tvLv = b.dataset.lv; PLAY.thuyen(); });
   const take = () => {
     if (vanHet('thuyen', g) || !g.n) return;

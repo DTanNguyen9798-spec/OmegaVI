@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|الجولة التالية تتبع �
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|الجولة التالية تتبع المعدل العام لهذه اللعبة: نحو #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|الجولة التالية تتبع المعدل العام لهذه اللعبة: نحو #% لكل خطوة.
 Ván sau theo tỉ lệ trả của bạn.|الجولة التالية تتبع معدل الدفع الخاص بك.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|عمولتك في هذه اللعبة: #% من الرقائق المكسوبة، والعمولة العامة للعبة #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|عمولتك في هذه اللعبة: #% من الرقائق المكسوبة، والعمولة العامة للعبة #% (أعلى بمقدار # نقطة لأنك تستفيد من عرض الإيداع).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|عمولتك في هذه اللعبة: #% من الرقائق المكسوبة، والعمولة العامة للعبة #% (أقل بمقدار # نقطة لأنك تستفيد من عرض الإيداع).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|تحتفظ الجولة الجارية بعمولة وقت بدئها: #% من الرقائق المكسوبة.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|الجولة التالية تتبع العمولة العامة للعبة: #% من الرقائق المكسوبة.
+Ván sau theo mức phế của bạn.|الجولة التالية تتبع عمولتك الخاصة.
+Mức phế vừa đổi.|تغيّرت العمولة للتو.
+Mức phế lúc mở ván: #% trên chip thắng.|العمولة عند بدء الجولة: #% من الرقائق المكسوبة.
+Mức phế của bạn ở trò này: #% trên chip thắng.|عمولتك في هذه اللعبة: #% من الرقائق المكسوبة.
 Chỉ áp cho tài khoản của bạn.|ينطبق على حسابك فقط.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|معدل الدفع الفعلي لك في هذه اللعبة: نحو #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% (أقل بمقدار # نقطة لأنك تستفيد من عرض إيداع).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة، والمعدل العام لهذه اللعبة #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة، والمعدل العام لهذه اللعبة #% (أقل بمقدار # نقطة لأنك تستفيد من عرض إيداع).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|معدل الدفع الفعلي لك في هذه اللعبة: نحو #% لكل خطوة، والمعدل العام لهذه اللعبة #% (أعلى بمقدار # نقطة لأنك تستفيد من عرض إيداع).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|أقل من المعدل العام (من #% إلى #% حسب نوع الرهان) لأنك تستفيد من عرض إيداع.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|أعلى من المعدل العام (من #% إلى #% حسب نوع الرهان) لأنك تستفيد من عرض إيداع.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|أقل من المعدل العام (من #% إلى #% حسب نوع السمكة) لأنك تستفيد من عرض إيداع.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|أعلى من المعدل العام (من #% إلى #% حسب نوع السمكة) لأنك تستفيد من عرض إيداع.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|أقل من المعدل العام (نحو #%) لأنك تستفيد من عرض إيداع.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|أعلى من المعدل العام (نحو #%) لأنك تستفيد من عرض إيداع.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|معدل الدفع الفعلي لك في هذه اللعبة: من # إلى #% حسب نوع السمكة.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|معدل الدفع الفعلي لك في هذه اللعبة: من # إلى #%.
 `);

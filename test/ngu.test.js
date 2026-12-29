@@ -75,9 +75,12 @@ test('câu tỉ lệ trả riêng (chỉ DEV) dịch đủ ở mọi ngôn ngữ
     cau.push(`Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng 96%${moi}. Ván sau theo tỉ lệ chung của trò: khoảng 95%${moi}.`);
     for (const chung of ['', ', tỉ lệ chung của trò là 95%']) for (const d of ['', ' (giảm 4,5 điểm vì bạn đang nhận khuyến mãi nạp)', ' (tăng 4,5 điểm vì bạn đang nhận khuyến mãi nạp)']) cau.push(`${rieng}${moi}${chung}${d}. Chỉ áp cho tài khoản của bạn.`);
   }
+  for (const h of ['Thấp', 'Cao']) for (const k of ['từ 93,5% đến 95% tùy cửa', 'từ 87,02% đến 96,5% tùy loài', 'khoảng 95%']) cau.push(`${h} hơn mức chung (${k}) vì bạn đang nhận khuyến mãi nạp.`);
+  cau.push('Tỉ lệ trả thật của bạn ở trò này: từ 85 đến 91,5% tùy loài.', 'Tỉ lệ trả vừa đổi. Tỉ lệ trả thật của bạn ở trò này: từ 85 đến 91,5%.', 'Ván sau theo mức phế của bạn.', 'Ván đang dở giữ mức phế lúc mở ván: 7,5% trên chip thắng.', 'Ván sau theo mức phế chung của trò: 5% trên chip thắng.', 'Mức phế của bạn ở trò này: 7,5% trên chip thắng, mức chung của trò là 5% (tăng 2,5 điểm vì bạn đang nhận khuyến mãi nạp).');
+  cau.push('Người về nhất nhận số chip thu được, trừ 7,5% phế (làm tròn xuống).', 'Về nhất nhận cả bốn phần, trừ 7,5% phế (làm tròn xuống).', 'Người thắng nhận 92,5% cả gà, làm tròn xuống.', 'Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận 4 phần trừ 7,5% phế, tiền nhận được làm tròn xuống.');
   for (const m of ['en', ...ma, ...maDev]) {
     const c = nap('vi'); vm.runInContext(vh.slice(0, vh.indexOf('if (NGU ===')), c);
     if (m !== 'en') vm.runInContext(doc(`g/ngu${m}.js`), c);
-    for (const s of cau) { const v = c.enDich(s); assert.doesNotMatch(v, /Tỉ lệ|Ván |trò|#/, `${m}: ${s} => ${v}`); const thu = (s.match(/\d+(?:,\d+)?/g) || []).map(n => n.replace(',', '[.,]')).join('[^]*'); assert.match(v, new RegExp(thu), `${m}: ${s} => ${v}`); } // số giữ đủ, đúng thứ tự
+    for (const s of cau) { const v = c.enDich(s); assert.doesNotMatch(v, /Tỉ lệ|Ván |trò|mức|phế|Phế|#/, `${m}: ${s} => ${v}`); const thu = (s.match(/\d+(?:,\d+)?/g) || []).map(n => n.replace(',', '[.,]')).join('[^]*'); assert.match(v, new RegExp(thu), `${m}: ${s} => ${v}`); } // số giữ đủ, đúng thứ tự
   }
 });

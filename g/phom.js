@@ -287,7 +287,7 @@ function pmDraw(fx, msg) {
     <p class="msg" aria-live="polite">${msg || (g ? pmMessage(g, fx) : '')}</p>
     ${g && !g.done ? `<div class="pm-hand">${hand}</div><p class="pm-info">${window.anhToi?.() ?? ''}Điểm lẻ của bạn: <b>${view.pts}</b> · Đang đặt ${fmt(g.bet)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4</p>` : ''}
     ${g && !g.done ? `<div class="acts pm-acts"><button class="go" id="pm-draw" ${mine && g.phase === 'take' ? '' : 'disabled'}>Bốc</button><button class="go alt" id="pm-eat" ${eatable ? '' : 'disabled'}>Ăn</button><button class="go" id="pm-out" ${can && legal.has(pmSel) ? '' : 'disabled'}>Đánh</button><button class="go alt" id="pm-sort">Xếp bài</button></div>`
-      : `${chipsSanh('phom')}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake/*{DEV*/, typeof TILE === 'object' ? TILE.nay.phom : undefined/*LIVE:}*/))} chip</p>`}${PM_RULE}`;
+      : `${chipsSanh('phom')}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake/*{DEV*/, typeof TILE === 'object' ? TILE.nay.phom : undefined/*LIVE:}*/))} chip</p>`}${/*{DEV*/PM_RULE.replace('5% phế', `${phePt('phom')}% phế`)/*LIVE:PM_RULE}*/}`;
 
   onLeave = () => { clearTimeout(pmTimer); pmPhat = null; hdDon(); };
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {

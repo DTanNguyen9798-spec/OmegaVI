@@ -13,9 +13,9 @@ test('goc khop bang tra that: giam diem thi khong cua nao duoc tra cao hon truoc
       assert.ok(cua(id, KT.luoi(thap - 2, id)).every((v, i) => v < goc[i])); continue;
     }
     if (id !== 'thuyen') assert.ok(Math.abs(Math.min(...goc) - thap) <= .7 && Math.abs(Math.max(...goc) - cao) <= .7, `${id}: ${Math.min(...goc)}..${Math.max(...goc)}`);
-    for (const d of [.5, 2, 5]) {
-      cua(id, KT.luoi(thap - d, id)).forEach((v, i) => assert.ok(v <= goc[i] + .35, `${id} giam ${d}: cua ${i} ${goc[i]} -> ${v}`));
-      cua(id, KT.luoi(cao + d, id)).forEach((v, i) => assert.ok(v >= goc[i] - .35, `${id} tang ${d}: cua ${i} ${goc[i]} -> ${v}`));
+    for (let d = .5; d <= 10; d += .5) {
+      cua(id, KT.luoi(thap - d, id)).forEach((v, i) => assert.ok(v <= goc[i] + .05, `${id} giam ${d}: cua ${i} ${goc[i]} -> ${v}`));
+      cua(id, KT.luoi(cao + d, id)).forEach((v, i) => assert.ok(v >= goc[i] - .05, `${id} tang ${d}: cua ${i} ${goc[i]} -> ${v}`));
     }
   }
 });
@@ -26,7 +26,13 @@ test('tien tra cua bai doi khang theo muc ghi trong van; khong co muc thi nhu cu
   assert.equal(r('pmPrize(100)'), 380); assert.equal(r('pmPrize(100, 93)'), 372);
   r('var dl = { win: 0, white: true, gia: 10, bet: 260, hands: [[], [], [], []] }');
   assert.equal(r('TL_DEMLA.tra(dl)'), 260 + 390 - 19); assert.equal(r('TL_DEMLA.tra({ ...dl, tile: 90 })'), 260 + 390 - 39);
-  assert.equal(r('mbTra(1000, 3)'), 2100); assert.equal(r('mbTra(1000, 3, 92)'), Math.floor(1000 * 210 * 92 / 97 / 100));
+  assert.equal(r('mbTra(1000, 3)'), 2100); 
+  // Mau Binh: he so hien ra (lam tron hai so le) nhan muc dat dung bang chip nhan; khong co muc rieng thi nhu cu
+  for (let m = 85; m <= 99; m += .5) for (const n of [1, 2, 3]) for (const muc of [10, 1000, 12340]) {
+    const he = Math.round(+r(`mbSo(${n}, ${m})`).replace(',', '.') * 100); assert.equal(r(`mbTra(${muc}, ${n}, ${m})`), Math.floor(muc * he / 100), `${m} ${n} ${muc}`);
+  }
+  assert.equal(r('mbTra(1000, 3, 92)'), 1990); assert.equal(r('mbSo(3, 92)'), '1,99');
+  for (const muc of [10, 15, 1234567]) for (const n of [0, 1, 2, 3]) assert.equal(r(`mbTra(${muc}, ${n})`), Math.floor(muc * [0, 60, 120, 210][n] / 100)); assert.equal(r('mbSo(3)'), '2,1');
   assert.equal(r('xdHeMuc(0, undefined)'), 1.9); assert.equal(r('xdHeMuc(0, 91)'), 1.8);
   const lg = tile => r(`(g => { g.theoTay = { 1: false, 2: false, 3: false }; return lgDi(g, 'theo'); })({ muc: 100, bet: 100, capMay: [], me: [[14, 0], [14, 1], [14, 2]], tay: [[[2, 0], [3, 1], [5, 2]], [[2, 1], [3, 2], [5, 3]], [[2, 2], [3, 3], [5, 0]]]${tile ? `, tile: ${tile}` : ''} })`);
   assert.equal(lg(), Math.floor(500 * 19 / 20)); assert.equal(lg(93), 465);
@@ -117,6 +123,110 @@ test('Casino Live: cuoc cua nguoi dang nhan khuyen mai tra theo muc rieng, bien 
   assert.deepEqual(app.casino.kiem(), []);
   // Cuoc theo muc rieng khong do chung voi muc cong bo (minhbach.js)
   assert.equal(app.q('SELECT COUNT(*) n FROM lv_cuoc WHERE van = ? AND tile IS NOT NULL').get(van).n, 1);
+});
+
+// Man choi gia: $('body') giu innerHTML va doc lai duoc cac dong .rule, .km-chu, .hu-chu... nhu trinh duyet
+function manGia() {
+  const L = nap();
+  L(`var theP = (cls, chu) => ({ className: cls, textContent: chu, innerHTML: chu, after(x) { than.ds.splice(than.ds.indexOf(this) + 1, 0, x); } });
+    var than = { ds: [], html: '', set innerHTML(h) { this.html = h; this.ds = [...h.matchAll(/<p class="(rule[^"]*)"[^>]*>([^]*?)<\\/p>/g)].map(m => theP(m[1], m[2])); }, get innerHTML() { return this.html; },
+      append(x) { this.ds.push(x); }, querySelectorAll(s) { return s === '.rule' ? [...this.ds] : s === '.rule:not(.hu-chu)' ? this.ds.filter(x => !x.className.includes('hu-chu')) : []; }, querySelector(s) { return this.ds.find(x => x.className.split(' ').includes(s.slice(1))) ?? null; } };
+    Object.defineProperty($('body'), 'innerHTML', { set(h) { than.innerHTML = h; }, get: () => than.html });
+    for (const id in LU_VUNG) PLAY[id] = () => { than.innerHTML = '<p class="rule">Luật</p>'; }; // man ca can trinh duyet that
+    var napXong, leave = () => {}, applyCfg = c => { CFG = c; }; addEventListener = (t, f) => { napXong = f; }; document.createElement = () => theP('', ''); $('dlg').open = false;`);
+  L(fs.readFileSync(path.join(__dirname, '../g/tile.js'), 'utf8').replace('const TILE = (() =>', 'var TILE_MOI = (() =>').replaceAll("$('body')", 'than'));
+  L('for (const id in TILE.TRO) TILE_MOI.TRO[id] ??= TILE.TRO[id]; napXong()'); // tro nap sau g/tile.js
+  const dat = (cfg, live = {}) => L(`$('dlg').open = false; applyCfg(${JSON.stringify({ off: [], ...cfg })}); TILE.ap({ ...CFG.tile, ...CFG.kmTile?.tile }); w.live = ${JSON.stringify(live)}`);
+  return { L, dat, dong: cls => L(`than.ds.filter(x => x.className.includes('${cls}')).map(x => x.textContent).join(' | ')`), html: () => L('than.html') };
+}
+const mot = (id, e, chung = 95) => ({ tile: { [id]: e }, chung: { [id]: chung }, giam: { [id]: chung - e }, rieng: [] });
+
+test('Tien Len, Dem La, Sam Loc, Phom: ve lai (doi muc cuoc) van con dong muc rieng, dong muc chung va dong hu, moi dong mot lan', () => {
+  const m = manGia(), hu = { n: 1000, x: 1, bat: true };
+  for (const [id, ve] of [['tienlen', "tlRender('')"], ['demla', "tlRender('')"], ['samloc', "tlRender('')"], ['phom', 'pmDraw()']]) {
+    m.dat({ tile: { 'hu:phom': hu }, kmTile: mot(id, 93) });
+    m.L(`PLAY.${id}()`); const dau = m.dong('km-chu'); assert.match(dau, id === 'demla' ? /Mức phế của bạn ở trò này: 7%/ : /của bạn ở trò này: .*93%/, id);
+    for (let i = 0; i < 2; i++) { m.L(ve); assert.equal(m.dong('km-chu'), dau, `${id}: ve lai lan ${i + 1}`); }
+    if (id === 'phom') assert.match(m.dong('hu-chu'), /^Nổ hũ: [^|]+$/);
+  }
+  m.dat({ tile: { samloc: 93 } }); m.L("PLAY.samloc(); tlRender('')"); assert.match(m.dong('tile-chu'), /^Tỉ lệ trả về lý thuyết của trò này: khoảng 93%[^|]+$/);
+});
+
+test('cau luat ghi phe, phan nhan theo muc cua van dang do, roi muc hien tai, roi 95%', () => {
+  const m = manGia(), luat = { tienlen: v => `trừ ${v}% phế`, demla: v => `trừ ${v}% phế`, phom: v => `trừ ${v}% phế` };
+  for (const id of ['tienlen', 'demla', 'phom']) {
+    for (const [cfg, phe] of [[{}, '5'], [{ kmTile: mot(id, 92.5) }, '7,5']]) { m.dat(cfg); m.L(`PLAY.${id}()`); assert.ok(m.html().includes(luat[id](phe)), `${id} ${phe}`); }
+  }
+  m.dat({ kmTile: mot('lieng', 92.5) }); m.L('PLAY.lieng()'); assert.match(m.html(), /Người thắng nhận 92,5% cả gà/); m.dat({}); m.L('PLAY.lieng()'); assert.match(m.html(), /Người thắng nhận 95% cả gà/);
+  // Van dang do: mo o 90 thi 90 du nay la 93; mo o mac dinh (khong ghi muc) thi 95
+  for (const [id, cfg] of [['lieng', mot('lieng', 93)], ['tienlen', mot('tienlen', 93)]]) for (const [tile, ra] of [[90, 90], [undefined, 95], ['xong', 93]]) {
+    m.dat({ kmTile: cfg }, { [id]: { done: tile === 'xong', ...(tile > 0 && { tile }) } }); assert.equal(m.L(`TILE.mucBai('${id}')`), ra, `${id} ${tile}`);
+  }
+});
+
+test('Dem La: ghi muc phe tren chip thang, khong goi la ti le tra that; bang quan tri cung vay', () => {
+  const m = manGia(); m.dat({ kmTile: mot('demla', 93) }); m.L('PLAY.demla()');
+  assert.equal(m.dong('km-chu'), 'Mức phế của bạn ở trò này: 7% trên chip thắng, mức chung của trò là 5% (tăng 2 điểm vì bạn đang nhận khuyến mãi nạp). Chỉ áp cho tài khoản của bạn.');
+  m.dat({}, { demla: { may: 1, van: 'v', tile: 93 } }); assert.equal(m.L("TILE_MOI.mucBai('demla')"), 93);
+  const x = KT.kmBang({}, 2).bang.find(b => b.tro === 'demla');
+  assert.deepEqual(chuQuanTri(x), ['Phế 5% trên chip thắng', 'Phế 7% trên chip thắng', 'phế tăng 2 điểm']);
+});
+// Chu cua mot dong bang khuyen mai trong admin-qt.js
+const chuQuanTri = x => {
+  const s = fs.readFileSync(path.join(__dirname, '../admin-qt.js'), 'utf8'), lay = t => new RegExp(`const ${t} = .+;`).exec(s)[0];
+  return new Function('x', `const num = n => (n || 0).toLocaleString('vi-VN'); ${['kmDoi', 'kmMuc', 'kmGiam'].map(lay).join('\n')} return [kmMuc(x, x.chung, x.khoang), kmMuc(x, x.moi, x.khoangMoi), kmGiam(x)];`)(x);
+};
+
+test('hu cua Xi Dach, Phom tinh tren muc rieng: chu hu va tran 99%', () => {
+  const m = manGia(), hu = { n: 1000, x: 10, bat: true }; // them 1 diem
+  const xem = (id, e) => { m.dat({ tile: { [`hu:${id}`]: hu }, ...(e && { kmTile: mot(id, e, id === 'phom' ? 95 : 96) }) }); m.L(`PLAY.${id}()`); return m.dong('hu-chu'); };
+  assert.match(xem('phom'), /ước tính khoảng 96%\.$/); assert.match(xem('phom', 90), /ước tính khoảng 91%\.$/);
+  assert.match(xem('xidach'), /ước tính khoảng 97,3%\.$/); assert.match(xem('xidach', 90), /ước tính khoảng 91,28%\.$/);
+  assert.match(xem('phom', 98), /khoảng 99%/); assert.equal(xem('phom', 98.5), '', 'vuot 99% thi khong rut hu'); assert.equal(xem('xidach', 99), '');
+});
+
+test('tro nhieu cua chua co muc chung: noi ro thap hon ca khoang vi khuyen mai; bang quan tri hien khoang', async t => {
+  const { nguoi, cfg } = await mo(t); cfg({ kmTile: { bat: true, diem: 2 } });
+  const a = await nguoi('nc_a', true), k = await a.kmTile(), m = manGia(), NHIEU = ['xocdia', 'thabi', 'longho', 'sicbo', 'keno', 'duathu'], bang = KT.kmBang({}, 2).bang;
+  assert.deepEqual(Object.keys(k.khoang).sort(), [...NHIEU].sort()); assert.equal(k.giam.samloc, 2.24, 'Sam Loc: so voi muc that 95,24');
+  assert.ok(Math.abs(95.24 - nap()('TILE.TRO.samloc.cua().at(-1)[1]') * 100) < .01);
+  for (const id of NHIEU) {
+    assert.deepEqual([k.khoang[id], k.vi[id]], [KT.GOC[id], 1], id); m.dat({ kmTile: k }); m.L(`PLAY.${id}()`);
+    const so = v => String(v).replace('.', ','), [lo, hi] = KT.GOC[id];
+    assert.equal(m.dong('km-chu'), `Tỉ lệ trả thật của bạn ở trò này: khoảng ${so(k.tile[id])}%. Thấp hơn mức chung (từ ${so(lo)}% đến ${so(hi)}% tùy cửa) vì bạn đang nhận khuyến mãi nạp. Chỉ áp cho tài khoản của bạn.`);
+    const x = bang.find(b => b.tro === id); assert.deepEqual(chuQuanTri(x), [`${so(lo)}% đến ${so(hi)}% tùy cửa`, `${so(k.tile[id])}%`, `giảm ${so(lo - k.tile[id])} đến ${so(hi - k.tile[id])} điểm tùy cửa`]);
+  }
+  assert.match(m.L("TILE_MOI.luatLive('xocdia', 'Luật.')"), /khoảng 91,5%\. Thấp hơn mức chung \(từ 93,5% đến 95% tùy cửa\) vì bạn đang nhận khuyến mãi nạp\./);
+  cfg({ kmTile: { bat: true, diem: -2 } }); const c = await a.kmTile(); assert.equal(c.vi.xocdia, -1); m.dat({ kmTile: c }); m.L('PLAY.xocdia()'); assert.match(m.dong('km-chu'), /khoảng 97%\. Cao hơn mức chung/);
+  assert.equal(chuQuanTri(KT.kmBang({}, -2).bang.find(b => b.tro === 'xocdia'))[2], 'tăng 2 đến 3,5 điểm tùy cửa');
+  cfg({ tile: { xocdia: 95 }, kmTile: { bat: true, diem: 2 } }); const d = await a.kmTile(); assert.deepEqual([d.khoang.xocdia, d.giam.xocdia, d.chung.xocdia], [undefined, 2, 95]);
+});
+
+test('ban ca co loai chinh rieng: moi loai giam tu chinh muc cua no, ke ca khi muc chung da o san; chu ghi khoang theo loai', async t => {
+  const { nguoi, cfg } = await mo(t), L = nap(), [c1, c2] = JSON.parse(L("JSON.stringify(luLoai('luoi').slice(0, 2).map(f => ({ id: f.id, m: f.m })))"));
+  const a = await nguoi('cr_a', true), k1 = `ca:luoi:${c1.id}`, k2 = `ca:luoi:${c2.id}`, muc = (c, v) => v * c.m / 1e4, dat = (c, p) => Math.round(p * 1e4 / c.m), m = manGia();
+  const v1 = dat(c1, 97), v2 = dat(c2, 87);
+  for (const chung of [undefined, 85, 92]) {
+    const tile = { [k1]: v1, [k2]: v2, ...(chung && { luoi: chung }) }; cfg({ tile, kmTile: { bat: true, diem: 5 } }); const k = await a.kmTile(), saiSo = c => c.m / 1e4;
+    assert.ok(Math.abs(muc(c1, k.tile[k1]) - (muc(c1, v1) - 5)) <= saiSo(c1), `${chung}: ${k.tile[k1]}`); assert.ok(Math.abs(muc(c2, k.tile[k2]) - 85) <= saiSo(c2)); assert.ok(muc(c2, k.tile[k2]) >= 85);
+    assert.equal(k.tile.luoi, chung === 85 ? undefined : (chung ?? 95.5) - 5 < 85 ? 85 : (chung ?? 95.5) - 5); assert.equal(k.giam.luoi, undefined);
+    m.dat({ tile, kmTile: k }); m.L('PLAY.luoi()'); const s = m.dong('km-chu'), so = v => String(v).replace('.', ',');
+    assert.equal(s, `Tỉ lệ trả thật của bạn ở trò này: từ ${so(k.toi.luoi[0])} đến ${so(k.toi.luoi[1])}% tùy loài. Thấp hơn mức chung (từ ${so(k.khoang.luoi[0])}% đến ${so(k.khoang.luoi[1])}% tùy loài) vì bạn đang nhận khuyến mãi nạp. Chỉ áp cho tài khoản của bạn.`);
+    // Khoang ghi ra dung bang ti le bat dang ap
+    const that = JSON.parse(m.L("JSON.stringify((() => { const a = luLoai('luoi').map(f => f.m * luChet(f) / 1e4); return [Math.min(...a), Math.max(...a)]; })())")); that.forEach((v, i) => assert.ok(Math.abs(v - k.toi.luoi[i]) < .01, `${v} ${k.toi.luoi[i]}`));
+    const x = KT.kmBang({ tile }, 5).bang.find(b => b.tro === 'luoi'); assert.ok(x.giam); assert.match(chuQuanTri(x).join(' | '), /tùy loài \| .+ tùy loài \| giảm .+ điểm tùy loài/);
+    // May chu nhan vien dan theo dung cac muc do
+    const ti = JSON.parse(L(`TILE.ap(${JSON.stringify({ ...tile, ...k.tile })}, 'luoi'); { const x = JSON.stringify(luLoai().map(luChet)); TILE.ap({}, 'luoi'); x; }`));
+    const r = await a.choi('luoi', { viec: 'ban', dan: [[L('luSanhDs()[0].muc[0]'), c1.id, 0]], hu: null, ti }); assert.equal(r.status, 200, r.json?.error); await a.choi('luoi', { viec: 'keo', roi: 1 });
+  }
+  cfg({ tile: { [k1]: v1 }, kmTile: { bat: false, diem: 5 } }); assert.equal(await a.kmTile(), undefined);
+});
+
+test('cham san 85: hu van con du lam tron he so ra 84,9; vuot 99% thi van tat', () => {
+  const { mucHu } = require('../choi.js'), L = nap(), h = { n: 1000, x: 1, bat: true };
+  for (const id of ['keno', 'thabi', 'sicbo', 'duathu', 'roulette', 'phom', 'xidach']) assert.deepEqual(mucHu(id, { tile: { [`hu:${id}`]: h } }, 85), { n: 1000, x: 1 }, id);
+  assert.equal(mucHu('keno', { tile: { 'hu:keno': h } }, 99), null);
+  assert.equal(L("TILE.kiem({ keno: 85, 'hu:keno': { n: 1000, x: 1, bat: true } })"), ''); assert.match(L("TILE.kiem({ keno: 99, 'hu:keno': { n: 1000, x: 1, bat: true } })"), /phải nằm trong/);
 });
 
 test('chu duoi luat cua bai doi khang va tro nhieu cua ghi muc that cua nguoi do', () => {

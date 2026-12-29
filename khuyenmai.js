@@ -111,7 +111,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
     let tong = cu.reduce((s, x) => s + x.n, 0);
     for (const { b, so, n } of cu) {
       if (tong < canDuyet) break;
-      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(so)} ${b.reward === 'chip' ? 'chip' : `điểm (tính là ${vi(n)} chip)`} mà chưa ai duyệt${n < canDuyet ? `, cộng các bộ cũ khác là ${vi(tong)},` : ''} nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải có người thứ hai duyệt.`;
+      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(so)} ${b.reward === 'chip' ? 'chip' : `điểm (tính là ${vi(n)} chip)`} mà chưa ai duyệt${n < canDuyet ? `, cộng các bộ cũ khác là ${vi(tong)},` : ''} nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải qua duyệt.`;
       q('UPDATE km_bo SET bat = 0 WHERE id = ?').run(b.id); nk('qt', '(máy chủ)', 'Tạm tắt bộ mã', b.id, null, nd); audit('(máy chủ)', 'Tạm tắt bộ mã khuyến mãi', nd); bao(`km_cu:${b.id}`, true, nd); tong -= n;
     }
   });

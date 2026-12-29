@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|次の回からはこのゲームの�
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|次の回からはこのゲームの共通還元率になります:約 #%。
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|次の回からはこのゲームの共通還元率になります:1ステップ約 #%。
 Ván sau theo tỉ lệ trả của bạn.|次の回からはあなた専用の還元率になります。
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|このゲームでのあなたのレーキ：勝ちチップの#%、ゲーム全体のレーキは#%です。
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたのレーキ：勝ちチップの#%、ゲーム全体のレーキは#%です（入金特典を利用中のため#ポイント高くなります）。
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたのレーキ：勝ちチップの#%、ゲーム全体のレーキは#%です（入金特典を利用中のため#ポイント低くなります）。
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|進行中のラウンドは開始時のレーキを維持します：勝ちチップの#%。
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|次のラウンドはゲーム全体のレーキになります：勝ちチップの#%。
+Ván sau theo mức phế của bạn.|次のラウンドはあなた個別のレーキになります。
+Mức phế vừa đổi.|レーキが変わりました。
+Mức phế lúc mở ván: #% trên chip thắng.|ラウンド開始時のレーキ：勝ちチップの#%。
+Mức phế của bạn ở trò này: #% trên chip thắng.|このゲームでのあなたのレーキ：勝ちチップの#%。
 Chỉ áp cho tài khoản của bạn.|あなたのアカウントにのみ適用されます。
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|このゲームでのあなたの実際の還元率:約 #%。
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:約 #%（入金特典を利用中のため # ポイント低下）。
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|このゲームでのあなたの実際の還元率:1ステップ約 #%、このゲームの共通還元率は #%。
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:1ステップ約 #%、このゲームの共通還元率は #%（入金特典を利用中のため # ポイント低下）。
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|このゲームでのあなたの実際の還元率:1ステップ約 #%、このゲームの共通還元率は #%（入金特典を利用中のため # ポイント上昇）。
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（賭け先により #%～#%）より低くなっています。
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（賭け先により #%～#%）より高くなっています。
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（魚の種類により #%～#%）より低くなっています。
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（魚の種類により #%～#%）より高くなっています。
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（約 #%）より低くなっています。
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|入金特典を利用中のため、共通還元率（約 #%）より高くなっています。
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|このゲームでのあなたの実際の還元率:魚の種類により #～#%。
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|このゲームでのあなたの実際の還元率:#～#%。
 `);

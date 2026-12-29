@@ -22,7 +22,7 @@ const MUC = [
   m('vungtuoi', 'Bản DEV', 'Chặn nước, hỏi ngày sinh', { xem: ['Nước đang chặn và có hỏi ngày sinh hay không.', 'GET vungtuoi'], sua: ['Đổi danh sách nước chặn, bật tắt hỏi ngày sinh.', 'POST vungtuoi'] }),
 ];
 const CHI_CHU = [
-  ['Hệ số điểm và ngưỡng cả hệ thống của lệnh cần người thứ hai duyệt', 'POST pt/nguong'],
+  ['Hệ số điểm và ngưỡng cả hệ thống của lệnh phải qua duyệt', 'POST pt/nguong'],
   ['Trần dung lượng tệp quảng cáo của trang', 'POST qct/tran'],
   ['Đổi mức cược bàn Casino Live', 'POST mucban'],
   ['Bật tắt khuyến mãi giảm tỉ lệ trả, đổi điểm', 'POST qt/kmtile'],

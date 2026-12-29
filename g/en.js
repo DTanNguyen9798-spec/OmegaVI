@@ -1704,6 +1704,7 @@ chơi nốt đã.|finish it first.
 Cửa hoặc mức đặt không hợp lệ.|Invalid bet spot or stake.
 Nước đi không hợp lệ.|Invalid move.
 Tỉ lệ trả vừa đổi.|The payout rate has just changed.
+Mức phế vừa đổi.|The rake has just changed.
 Đóng trò rồi mở lại để xem mức mới.|Close and reopen the game to see the new values.
 Số chip sai|Wrong chip amount
 Nổ hũ vừa đổi.|The jackpot settings have just changed.

@@ -57,7 +57,7 @@ function luatSoi(q, run, tu) {
 }
 
 // rieng: { ma van: ti le tra cao nhat } cua cac van mo o muc rieng.
-// Mot nguoi. dong: cac dong choi_van xep theo van { van, tro, luc, dat, tra, kb }; live: { tro, luc, dat, tra }; ep: ma cac van co can thiep
+// Mot nguoi. dong: cac dong choi_van xep theo van { van, tro, luc, dat, tra, kb }; live: { tro, luc, dat, tra, r }, r: ti le tra cua cuoc (khong co thi muc chung); ep: ma cac van co can thiep
 function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set(), rieng = new Map()) {
   const nhom = new Map(), luc = [], van = [], may = [];
   const cong = (k, d, x, deu) => {
@@ -76,7 +76,7 @@ function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set(), rieng = new Map
     v.a = Math.min(v.a, x.luc); v.b = Math.max(v.b, x.luc); v.dat += x.dat; v.tra += x.tra; if (x.kb !== null) v.ep = true;
   }
   xong();
-  for (const x of live) { luc.push(x.luc); tinh(x.tro, x.dat, x.tra); }
+  for (const x of live) { luc.push(x.luc); tinh(x.tro, x.dat, x.tra, x.r); }
 
   // Choi lien. Van tu quay, tu ban khong tinh la dang choi, nen quang chi co chung duoc tinh la nghi
   luc.sort((a, b) => a - b);
@@ -109,8 +109,10 @@ function soiHet(db, run, luc = Date.now()) {
   for (const x of q(`SELECT pid, van, tro, json_extract(cb, '$.ap.tile') tile FROM choi_van INDEXED BY choi_van_rieng WHERE instr(cb, '"rieng":true') > 0`).iterate()) { const r = luat.rMuc(x.tro, x.tile); if (r > luat.R[x.tro]) (rieng.get(x.pid) ?? rieng.set(x.pid, new Map()).get(x.pid)).set(x.van, r); }
   // Chi muc choi_van_mb (minhbach.js) du cot: khong mo dong choi_van nang vai KB. Moi nguoi mot cau doc ngan, khong giu anh chup lau
   const doc = q('SELECT van, tro, luc, dat * 1.0 dat, tra * 1.0 tra, kb FROM choi_van INDEXED BY choi_van_mb WHERE pid = ? AND van IS NOT NULL AND luc >= ? ORDER BY van');
-  const docLive = coLive && q('SELECT ban, van luc, dat * 1.0 dat, tra * 1.0 tra FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0');
-  const loc = function* (l) { for (const x of l) if (x.luc >= tu) yield { tro: BAN[x.ban] ?? x.ban, luc: x.luc, dat: x.dat, tra: x.tra }; };
+  // Cuoc Live theo muc rieng (cot tile, live.js) so voi muc cua chinh cuoc do nhu van choi mot minh; NULL hay kho cu chua co cot: muc chung
+  const coMuc = coLive && !!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get();
+  const docLive = coLive && q(`SELECT ban, van luc, dat * 1.0 dat, tra * 1.0 tra, ${coMuc ? 'tile' : 'NULL'} tile FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0`);
+  const loc = function* (l) { for (const x of l) if (x.luc >= tu) { const tro = BAN[x.ban] ?? x.ban; yield { tro, luc: x.luc, dat: x.dat, tra: x.tra, r: luat.rMuc(tro, x.tile) }; } };
   let nguoi = 0, van = 0, soThu = 0;
   for (const { id } of q("SELECT id FROM players WHERE loai = 'nguoi' AND name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\'").all()) {
     let n = 0; const dem = function* (l) { for (const x of l) { n++; yield x; } };
@@ -257,7 +259,7 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     dong: () => { clearInterval(hen); const f = tatLuong; tatLuong = null; f?.(); },
   };
 }
-module.exports = { gan, soiNguoi, chinhMay, luatSoi };
+module.exports = { gan, soiNguoi, chinhMay, luatSoi, soiHet };
 
 // Khong dung moDoc cua baocao-dev-luong.js: no giu mot anh chup suot luc tinh
 if (!isMainThread && workerData?.datkSoi) {

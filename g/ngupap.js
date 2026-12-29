@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|E siguiente ronda ta sigui e tasa gene
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|E siguiente ronda ta sigui e tasa general di e wega: mas o ménos #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|E siguiente ronda ta sigui e tasa general di e wega: mas o ménos #% pa paso.
 Ván sau theo tỉ lệ trả của bạn.|E siguiente ronda ta sigui bo propio tasa di pago.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Bo komishon den e wega aki: #% di e fichanan gana, e komishon general di e wega ta #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo komishon den e wega aki: #% di e fichanan gana, e komishon general di e wega ta #% (# punto mas haltu pasobra bo tin un oferta di depósito).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo komishon den e wega aki: #% di e fichanan gana, e komishon general di e wega ta #% (# punto mas abou pasobra bo tin un oferta di depósito).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|E ronda ku ta kore ta keda ku e komishon di ora el a kuminsá: #% di e fichanan gana.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|E siguiente ronda ta sigui e komishon general di e wega: #% di e fichanan gana.
+Ván sau theo mức phế của bạn.|E siguiente ronda ta sigui bo mes komishon.
+Mức phế vừa đổi.|E komishon a kaba di kambia.
+Mức phế lúc mở ván: #% trên chip thắng.|Komishon ora e ronda a habri: #% di e fichanan gana.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Bo komishon den e wega aki: #% di e fichanan gana.
 Chỉ áp cho tài khoản của bạn.|Ta konta pa bo kuenta so.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Bo tasa di pago real den e wega aki: mas o ménos #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% (# punto ménos pasobra bo tin un oferta di depósito).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #% (# punto ménos pasobra bo tin un oferta di depósito).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #% (# punto mas pasobra bo tin un oferta di depósito).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Mas abou ku e tasa general (#% te #% segun e aposta) pasobra bo tin un oferta di depósito.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Mas haltu ku e tasa general (#% te #% segun e aposta) pasobra bo tin un oferta di depósito.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Mas abou ku e tasa general (#% te #% segun e sorto di piská) pasobra bo tin un oferta di depósito.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Mas haltu ku e tasa general (#% te #% segun e sorto di piská) pasobra bo tin un oferta di depósito.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Mas abou ku e tasa general (mas o ménos #%) pasobra bo tin un oferta di depósito.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Mas haltu ku e tasa general (mas o ménos #%) pasobra bo tin un oferta di depósito.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Bo tasa di pago real den e wega aki: # te #% segun e sorto di piská.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Bo tasa di pago real den e wega aki: # te #%.
 `);

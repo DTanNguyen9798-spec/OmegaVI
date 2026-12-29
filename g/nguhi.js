@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|अगला राउंड इस �
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|अगला राउंड इस गेम की सामान्य दर पर होगा: लगभग #%।
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|अगला राउंड इस गेम की सामान्य दर पर होगा: हर कदम पर लगभग #%।
 Ván sau theo tỉ lệ trả của bạn.|अगला राउंड आपकी भुगतान दर पर होगा।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|इस खेल में आपका रेक: जीती चिप का #%, खेल का सामान्य रेक #% है।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस खेल में आपका रेक: जीती चिप का #%, खेल का सामान्य रेक #% है (डिपॉज़िट ऑफ़र के कारण # अंक अधिक)।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस खेल में आपका रेक: जीती चिप का #%, खेल का सामान्य रेक #% है (डिपॉज़िट ऑफ़र के कारण # अंक कम)।
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|चालू दौर शुरू होते समय वाला रेक रखता है: जीती चिप का #%।
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|अगला दौर खेल के सामान्य रेक पर चलेगा: जीती चिप का #%।
+Ván sau theo mức phế của bạn.|अगला दौर आपके अपने रेक पर चलेगा।
+Mức phế vừa đổi.|रेक अभी बदला है।
+Mức phế lúc mở ván: #% trên chip thắng.|दौर शुरू होते समय रेक: जीती चिप का #%।
+Mức phế của bạn ở trò này: #% trên chip thắng.|इस खेल में आपका रेक: जीती चिप का #%।
 Chỉ áp cho tài khoản của bạn.|यह केवल आपके खाते पर लागू है।
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #%।
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #% (जमा ऑफ़र लेने के कारण # अंक कम)।
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%, इस गेम की सामान्य दर #% है।
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%, इस गेम की सामान्य दर #% है (जमा ऑफ़र लेने के कारण # अंक कम)।
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%, इस गेम की सामान्य दर #% है (जमा ऑफ़र लेने के कारण # अंक अधिक)।
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|सामान्य दर (दाँव के अनुसार #% से #%) से कम, क्योंकि आप जमा ऑफ़र ले रहे हैं।
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|सामान्य दर (दाँव के अनुसार #% से #%) से ज़्यादा, क्योंकि आप जमा ऑफ़र ले रहे हैं।
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|सामान्य दर (मछली की प्रजाति के अनुसार #% से #%) से कम, क्योंकि आप जमा ऑफ़र ले रहे हैं।
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|सामान्य दर (मछली की प्रजाति के अनुसार #% से #%) से ज़्यादा, क्योंकि आप जमा ऑफ़र ले रहे हैं।
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|सामान्य दर (लगभग #%) से कम, क्योंकि आप जमा ऑफ़र ले रहे हैं।
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|सामान्य दर (लगभग #%) से ज़्यादा, क्योंकि आप जमा ऑफ़र ले रहे हैं।
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|इस गेम में आपकी वास्तविक भुगतान दर: प्रजाति के अनुसार # से #%।
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|इस गेम में आपकी वास्तविक भुगतान दर: # से #%।
 `);

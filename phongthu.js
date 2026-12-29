@@ -283,7 +283,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       if (q("SELECT COUNT(*) n FROM pt_duyet WHERE aid = ? AND tt = 'cho' AND luc > ?").get(a.id, Date.now() - HAN_DUYET).n >= 20) bad('Bạn đang có quá nhiều lệnh chờ duyệt.');
       const mota = moTa(c, duong, n, viec, don, ct);
       id = Number(q('INSERT INTO pt_duyet(luc, aid, ai, duong, body, mota, n, tong, phan) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), a.id, a.name, duong, body, mota, n, tong ?? null, ds ? JSON.stringify(ds) : null).lastInsertRowid);
-      audit(a.name, 'Xin duyệt lệnh lớn', `#${id}. ${mota}`); bao(`cho_duyet:${id}`, false, `${a.name} chờ người thứ hai duyệt lệnh #${id}. ${mota}`);
+      audit(a.name, 'Xin duyệt lệnh lớn', `#${id}. ${mota}`); bao(`cho_duyet:${id}`, false, `${a.name} ${a.vai === 'chu' ? 'chờ duyệt' : 'chờ người thứ hai duyệt'} lệnh #${id}. ${mota}`);
     }
     return { id, coNguoi: nguoiDuyet(a.id, duong) > 0, tuDuyet: a.vai === 'chu' };
   }

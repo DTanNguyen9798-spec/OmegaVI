@@ -71,7 +71,7 @@ PLAY.lieng = msg => {
     <p class="rule">Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.</p>
     <p class="rule">Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.</p>
     <p class="rule">Phải có ít nhất 2 lần mức mới chia bài, để còn theo được. Mức cao nhất ${LG_TRAN.toLocaleString('vi-VN')} chip.</p>
-    <p class="rule">Người thắng nhận ${LG_HE[0] * 100 / LG_HE[1]}% cả gà, làm tròn xuống.</p>`;
+    <p class="rule">Người thắng nhận ${/*{DEV*/String((typeof TILE === 'object' && TILE.mucBai('lieng')) || LG_HE[0] * 100 / LG_HE[1]).replace('.', ',')/*LIVE:LG_HE[0] * 100 / LG_HE[1]}*/}% cả gà, làm tròn xuống.</p>`;
   if (on) {
     for (const [id, nuoc] of [['lgUp', 'up'], ['lgTheo', 'theo'], ['lgTo', 'to']]) $(id).onclick = e => {
       if (lgChamDoi(e) || vanHet('lieng', g)) return;

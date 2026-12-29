@@ -28,12 +28,22 @@ function nhoCamKet(k, ai) {
     localStorage.setItem('ov_camket', JSON.stringify(Object.fromEntries([...Object.entries(cu), [ma, { c: k.ck, h: k.hat }]].slice(-300))));
   } catch { }
 }
+// Muc tra dang ap may chu gui trong goi 'toi' (live.js), gui kem lenh dat de khong bi tinh o muc chua thay. undefined: chua biet.
+// Doi (khuyen mai nap bat dau, het) thi ghi muc moi, KHONG tu gui lai: nguoi choi tu bam. Cu cham dup ngay sau do bo qua
+let tyLe, doiLuc = 0;
+function nhanTyLe(t) {
+  const so = x => x.toLocaleString('vi-VN'), cu = tyLe, cau = t.rieng ? `Tỉ lệ trả thật của bạn ở trò này: khoảng ${so(t.rieng)}%.` : '';
+  $('tyLe').hidden = !t.rieng; if (cau) $('tyLe').textContent = cau + ' Chỉ áp cho tài khoản của bạn.';
+  tyLe = t.tile; if (cu === undefined || tyLe === undefined || cu === tyLe) return;
+  doiLuc = Date.now(); bao(`Tỉ lệ trả vừa đổi. ${cau || (tyLe === null ? '' : `Tỉ lệ trả về lý thuyết của trò này: khoảng ${so(tyLe)}%.`)}`.trim());
+}
 async function dat(cua) {
+  if (Date.now() - doiLuc < 800) return;
   const k = K; if (S.pha !== 'dat' || k.van !== S.van || !k.xong) return;
   if (!k.ck) k.mu = true;
   const ai = uid; // tai khoan luc bam
   if ((S.toi.van === S.van ? S.toi.dat : 0) + muc > khoang[1]) return bao(`Mỗi ván đặt tối đa ${fmt(khoang[1])} chip.`);
-  if (await gui('live/dat', { ban: BAN, van: k.van, ma: crypto.randomUUID(), cua: { [cua]: muc }, ...(k.ck && { camKet: k.ck, hatKhach: k.hat }) }) && k.ck) nhoCamKet(k, ai);
+  if (await gui('live/dat', { ban: BAN, van: k.van, ma: crypto.randomUUID(), cua: { [cua]: muc }, ...(tyLe !== undefined && { tile: tyLe }), ...(k.ck && { camKet: k.ck, hatKhach: k.hat }) }) && k.ck) nhoCamKet(k, ai);
 }
 const PHA = { noi: 'Đang nối…', dat: 'Mời đặt cược', khoa: 'Đã khóa cược', mo: 'Mở kết quả', nghi: 'Đang mở ván mới' };
 function ve() {
@@ -57,7 +67,7 @@ function ve() {
   $('ckNgan').textContent = K.ck ? K.ck.slice(0, 12) + '…' : K.xong ? 'Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.' : 'Đang lấy cam kết…';
   document.querySelectorAll('[data-muc]').forEach((b, i) => { const v = nutMuc()[i]; b.hidden = v > khoang[1]; b.dataset.muc = v; b.textContent = fmt(v); b.classList.toggle('main', v === muc); });
 }
-async function gui(duong, b) { try { const t = await api(duong, { uid, ...b }); if (t.van === S.van) S.toi = t; bao(''); ve(); return true; } catch (e) { bao(e.message, true); } } // tra loi cua van cu toi muon thi bo
+async function gui(duong, b) { const m = tyLe; try { const t = await api(duong, { uid, ...b }); if (t.van === S.van) S.toi = t; if (m === tyLe) bao(''); ve(); return true; } catch (e) { if (m === tyLe) bao(e.message, true); } } // muc tra doi trong luc cho: giu cau bao muc moi, may chu day goi 'toi' ngay khi tu choi vi lech muc // tra loi cua van cu toi muon thi bo
 const viToi = async () => { const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 }); return s; };
 // Khoa hai nut trong luc gui: bam hai lan khong mang chip hai lan
 let dangChuyen = false;
@@ -71,7 +81,7 @@ function noi() {
   const quanSat = n => { $('qsNhan').hidden = !n; }; // dev/quansat.js: nhan "quan tri dang xem", nhu trang ban chung
   nghe('quansat', g => quanSat(g.n));
   nghe('chup', g => { quanSat(0); apKhoang(g.muc); hu(g.hu); pha(g.pha, g); S.kq = g.kq; S.cau = g.cau; layCamKet(S.van); });
-  nghe('toi', t => { S.toi = t; uid = t.uid ?? uid; $('tyLe').hidden = !t.rieng; if (t.rieng) $('tyLe').textContent = `Tỉ lệ trả thật của bạn ở trò này: khoảng ${t.rieng.toLocaleString("vi-VN")}%. Chỉ áp cho tài khoản của bạn.`; if (t.cu?.hu && daBao !== undefined && daBao !== t.cu.van) bao(`Nổ hũ: bạn nhận thêm ${fmt(t.cu.hu)} chip.`); daBao = t.cu?.van ?? 0; });
+  nghe('toi', t => { S.toi = t; uid = t.uid ?? uid; nhanTyLe(t); if (t.cu?.hu && daBao !== undefined && daBao !== t.cu.van) bao(`Nổ hũ: bạn nhận thêm ${fmt(t.cu.hu)} chip.`); daBao = t.cu?.van ?? 0; });
   nghe('van', g => { apKhoang(g.muc); hu(g.hu); pha('dat', g); S.kq = null; layCamKet(S.van); });
   nghe('khoa', g => pha('khoa', g)); nghe('mo', g => { pha('mo', g); S.kq = g.kq; S.cau = g.cau; });
   nghe('nghi', g => { apKhoang(g.muc); pha('nghi', g); }); nghe('ngat', () => bao('Ván này bị ngắt, chip đặt đã được hoàn.'));

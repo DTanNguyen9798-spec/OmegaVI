@@ -262,7 +262,7 @@
     // Dung day: chip con lai tu ve vi. Con cuoc dang cho mo thi de o may chu, sanh hien nut mang ve
     if (!s.bay && s.xoaSau && s.xoaSau === s.van) goi('/xoa', { uid: nguoi()?.id, ban: s.id, van: s.van }).then(() => hoi(true)); // bam Xoa, rot mang, dong ban truoc khi noi lai
     hoiLuc = 0; const t = { ...s.toi, ...s.toiCho };
-    if (nguoi() && t.chip > 0 && !t.treo && !s.bay && !tongO(s.cho)) hoiLuc = Date.now(), taiKhoan.chuyen('live/rut', {}).then(() => { hoiLuc = 0; hoi(); }); else hoi();
+    if (nguoi() && t.chip > 0 && !t.treo && !s.bay && !tongO(s.cho)/*{DEV*/ && !s.moLai/*LIVE:}*/) hoiLuc = Date.now(), taiKhoan.chuyen('live/rut', {}).then(() => { hoiLuc = 0; hoi(); }); else hoi();
   }
   // Noi SSE. EventSource tu noi lai khi rot mang; neu may chu tu choi han thi tu hen lai
   function mo() {
@@ -353,14 +353,33 @@
       await new Promise(f => setTimeout(f, 400 * (i + 1)));
     }
     s.bay = null; if (S !== s) { if (s.xoaSau === l.van && S?.id !== s.id) goi('/xoa', { uid, ban: s.id, van: l.van }).then(() => hoi(true)); return; } // bam Xoa roi dong ban ngay. Da mo lai chinh ban nay thi thoi: xoa luc nay mat ca cuoc vua dat them
-    if (r.ok) nhanToi(r); else {
+/*{DEV*/    if (r.doiMuc) return doiMuc(s, l, uid, r.error);
+/*LIVE:}*/    if (r.ok) nhanToi(r); else {
       if (s.toiCho) nhanToi(s.toiCho);
       tinNhan(r.error); if (r.thieu) moNap(); if (r.status === 401 || r.other) return $('dlg').close();
     }
     veO(); if (s.xoaSau) { const v = s.xoaSau; s.xoaSau = 0; if (s.van === v) return xoa(true); }
     if (tongO(s.cho)) gui();
   }
-  // Bam Xoa luc lenh dat con dang gui: nho lai, gui xong thi xoa (tiep). Cuoc cham them sau khi bam Xoa thi giu, xoa xong moi gui
+/*{DEV*/  // Muc tra cua nguoi nay vua doi (khuyen mai nap bat dau, het: dev/kmtile.js): lay cau hinh moi roi mo lai ban nhu moLai trong g/choi.js, chip de nguyen o ban.
+  // KHONG tu gui lai: cuoc dang cho cung bo, nguoi choi thay muc moi roi tu bam. Chua co muc moi hon thi giu cau bao cua may chu
+  async function doiMuc(s, l, uid, loiCu) {
+    const tro = s.id.replace(/-vip$/, '');
+    s.bay = { ma: l.ma, cua: {} }; veO(); // giu cho: khong gui lenh khac trong luc doi
+    dispatchEvent(new Event('online')); await taiKhoan.chuyen('', {}, -1); // net.js xep hang lay cau hinh; lenh sau cung hang, sai nguoi nen khong gui gi, chi de doi hang chay xong
+    s.bay = null; s.cho = {};
+    if (S !== s) { if (s.xoaSau === l.van && S?.id !== s.id) await goi('/xoa', { uid, ban: s.id, van: l.van }); return hoi(true); }
+    const e = CFG.kmTile?.tile?.[tro], moi = e ?? CFG.tile?.[tro];
+    if ((TILE.nay[tro] ?? null) === (moi ?? null)) {
+      if (s.toiCho) nhanToi(s.toiCho); tinNhan(loiCu); veO();
+      if (s.xoaSau) { const v = s.xoaSau; s.xoaSau = 0; if (s.van === v) xoa(true); }
+      return;
+    }
+    s.moLai = true; moBan(s.id); if (!S) return; // ban vua tam dong
+    Object.assign(S, { truoc: s.truoc, datVan: s.datVan, daBao: s.daBao }); doiMan = performance.now() + 450; // cu cham dup tu man cu khong tinh
+    tinNhan('Tỉ lệ trả vừa đổi.' + (moi === undefined ? '' : ` ${e === undefined ? 'Tỉ lệ trả về lý thuyết của trò này' : 'Tỉ lệ trả thật của bạn ở trò này'}: khoảng ${moi.toLocaleString('vi-VN')}%.`), '', true);
+  }
+/*LIVE:}*/  // Bam Xoa luc lenh dat con dang gui: nho lai, gui xong thi xoa (tiep). Cuoc cham them sau khi bam Xoa thi giu, xoa xong moi gui
   async function xoa(tiep) {
     const s = S;
     if (tiep === true ? s.pha !== 'dat' : !nhanDuoc()) { // tiep, sat gio khoa: van gui, de may chu quyet

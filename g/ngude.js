@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|Die nächste Runde folgt der allgemein
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|Die nächste Runde folgt der allgemeinen Quote des Spiels: etwa #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|Die nächste Runde folgt der allgemeinen Quote des Spiels: etwa #% pro Schritt.
 Ván sau theo tỉ lệ trả của bạn.|Die nächste Runde folgt deiner eigenen Auszahlungsquote.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Ihr Rake in diesem Spiel: #% der gewonnenen Chips, der allgemeine Rake des Spiels beträgt #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Ihr Rake in diesem Spiel: #% der gewonnenen Chips, der allgemeine Rake des Spiels beträgt #% (# Punkte höher, weil Sie ein Einzahlungsangebot nutzen).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Ihr Rake in diesem Spiel: #% der gewonnenen Chips, der allgemeine Rake des Spiels beträgt #% (# Punkte niedriger, weil Sie ein Einzahlungsangebot nutzen).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|Die laufende Runde behält den Rake vom Rundenbeginn: #% der gewonnenen Chips.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|Die nächste Runde folgt dem allgemeinen Rake des Spiels: #% der gewonnenen Chips.
+Ván sau theo mức phế của bạn.|Die nächste Runde folgt Ihrem eigenen Rake.
+Mức phế vừa đổi.|Der Rake hat sich gerade geändert.
+Mức phế lúc mở ván: #% trên chip thắng.|Rake beim Rundenbeginn: #% der gewonnenen Chips.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Ihr Rake in diesem Spiel: #% der gewonnenen Chips.
 Chỉ áp cho tài khoản của bạn.|Gilt nur für dein Konto.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% (# Punkte niedriger, weil du ein Einzahlungsangebot nutzt).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt, die allgemeine Quote des Spiels ist #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt, die allgemeine Quote des Spiels ist #% (# Punkte niedriger, weil du ein Einzahlungsangebot nutzt).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Deine tatsächliche Auszahlungsquote in diesem Spiel: etwa #% pro Schritt, die allgemeine Quote des Spiels ist #% (# Punkte höher, weil du ein Einzahlungsangebot nutzt).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Niedriger als die allgemeine Quote (#% bis #% je nach Wette), weil du ein Einzahlungsangebot nutzt.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Höher als die allgemeine Quote (#% bis #% je nach Wette), weil du ein Einzahlungsangebot nutzt.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Niedriger als die allgemeine Quote (#% bis #% je nach Fischart), weil du ein Einzahlungsangebot nutzt.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Höher als die allgemeine Quote (#% bis #% je nach Fischart), weil du ein Einzahlungsangebot nutzt.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Niedriger als die allgemeine Quote (etwa #%), weil du ein Einzahlungsangebot nutzt.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Höher als die allgemeine Quote (etwa #%), weil du ein Einzahlungsangebot nutzt.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Deine tatsächliche Auszahlungsquote in diesem Spiel: # bis #% je nach Fischart.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Deine tatsächliche Auszahlungsquote in diesem Spiel: # bis #%.
 `);

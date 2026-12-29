@@ -2,7 +2,7 @@
 // Chu bat cong tac (mac dinh TAT) thi tro lech qua nguong NGUNG, chat hon nguong bao, tu ngung nhan cuoc: khong mo van moi, van dang do choi not va tra dung nhu khi quan tri tam dong tro.
 // Ngung bang cach them tro vao danh sach dong cua server.js (dongTro), khong ghi vao cau hinh: ai co quyen dong mo tro cung khong mo duoc, chi Chu mo o muc "Tự ngừng trò" (dev/caudao-quantri.js).
 // So do lay nguyen tu minhbach.js (van that cua nguoi that trong 28 ngay, tinh tu lan doi ti le gan nhat); o day chi so voi muc cong bo.
-// Van o muc rieng cua nguoi choi (dev/kmtile.js) la nhom khac, moi (tro, muc) mot nhom, so voi dung muc cua no: gop chung thi hoac bao oan, hoac bi van thuong che mat.
+// Van o muc rieng cua nguoi choi (dev/kmtile.js), ca cuoc Casino Live, la nhom khac, moi (tro, muc) mot nhom, so voi dung muc cua no: gop chung thi hoac bao oan, hoac bi van thuong che mat.
 // Khong can du so nguoi nhu trang cong khai: mot nguoi tim ra lo cung phai thay. Canh bao chi co ten tro, so do, so van.
 // Nguong va so lieu mo phong: docs/thieu-gi-de-van-hanh.md muc 4.3 y 14.
 const { uocLuong } = require('../minhbach.js'), { GAMES } = require('../server.js');

@@ -25,6 +25,12 @@ const GOC = { xocdia: [93.5, 95], thabi: [94, 96.5], thuyen: [96, 96], longho: [
 // Muc chung cua tro luc chua giam: quan tri dat, khong thi mac dinh, khong thi goc theo chieu cua diem
 const chungCua = (cfg, tro, s) => cfg.tile?.[tro] ?? macDinh()[tro] ?? GOC[tro]?.[s < 0 ? 1 : 0] ?? null;
 
+// Sam Loc: muc that cua nguoi gioi nhat o he so mac dinh, de noi dung so diem giam (GOC la so do lam tron ve luoi)
+const THAT = { samloc: 95.24 };
+const gocThat = (cfg, tro, s) => cfg.tile?.[tro] ?? macDinh()[tro] ?? THAT[tro] ?? chungCua(cfg, tro, s);
+// Tro cac cua tra khac nhau ma quan tri chua dat muc chung: khong co mot so nao dung, phai ghi ca khoang GOC
+const nhieuCua = (cfg, tro) => cfg.tile?.[tro] === undefined && macDinh()[tro] == null && !THAT[tro] && !!GOC[tro] && GOC[tro][0] !== GOC[tro][1];
+
 // Gia tri ve dung khoang -10..+10, luoi 0,5 (diem le hon luoi co the lam tron nguoc chieu). Khong phai so hoac gia tri la thi thanh 0 (khong tinh gi)
 const kmDiem = v => (typeof v === 'number' && Number.isFinite(v) ? Math.max(-KM_TOI_DA, Math.min(KM_TOI_DA, Math.round(v / KM_BUOC) * KM_BUOC)) : 0);
 // Cau hinh doc tu cfg, luon tra ve dang hop le
@@ -57,41 +63,59 @@ function mucNguoi(store, cfg, pid, tro) {
   return e === chung ? undefined : e;
 }
 
-// Ban ca: con ca quan tri chinh rieng cung giam theo ti le muc moi / muc chung, kep trong 85..99%
-function caRieng(cfg, tro, e) {
-  const ds = Object.entries(cfg.tile || {}).filter(([k]) => k.startsWith(`ca:${tro}:`)); if (!ds.length) return {};
-  const chung = cfg.tile[tro] ?? GOC[tro][0];
-  const m = JSON.parse(nap()(`luVg = ${JSON.stringify(tro)}; { const x = JSON.stringify(Object.fromEntries(luLoai().map(f => [f.id, f.m]))); luVg = 'luoi'; x; }`));
-  return Object.fromEntries(ds.flatMap(([k, v]) => { const he = m[k.split(':')[2]]; return he ? [[k, Math.min(Math.floor(990000 / he), Math.max(Math.ceil(850000 / he), Math.round(v * e / chung)))]] : []; }));
+// Ban ca co loai quan tri chinh rieng ('ca:<tro>:<ca>', co hoi bat tren 1 trieu): moi loai giam tu chinh muc cua no (he so x co hoi), kep trong 85..99%.
+// null: khong co loai nao chinh rieng hay khong co diem. tile: muc moi cua cac loai do; truoc, sau: khoang muc giua moi loai (ca loai theo muc chung); doi: co loai nao doi that khong
+const heCa = {}; // { tro: { ca: he so } }
+const heSoCa = tro => heCa[tro] ??= JSON.parse(nap()(`JSON.stringify(Object.fromEntries(luLoai(${JSON.stringify(tro)}).map(f => [f.id, f.m])))`));
+function caRieng(cfg, tro, s) {
+  if (!s || !Object.keys(cfg.tile || {}).some(k => k.startsWith(`ca:${tro}:`))) return null;
+  const chung = chungCua(cfg, tro, s), tile = {}, truoc = [], sau = [], giam = [];
+  for (const [ca, he] of Object.entries(heSoCa(tro))) {
+    const k = `ca:${tro}:${ca}`, v = cfg.tile[k], min = Math.ceil(MUC_THAP * 1e4 / he - 1e-6), max = Math.floor(MUC_CAO * 1e4 / he + 1e-6);
+    let a = chung, b = luoi(chung - s, tro);
+    if (Number.isInteger(v) && v >= min && v <= max) { // muc sai thi g/tile.js bo qua, loai do theo muc chung
+      a = he * v / 1e4; tile[k] = Math.min(max, Math.max(min, Math.round(Math.min(MUC_CAO, Math.max(MUC_THAP, a - s)) * 1e4 / he))); b = he * tile[k] / 1e4;
+    }
+    truoc.push(a); sau.push(b); giam.push(a - b);
+  }
+  if (!Object.keys(tile).length) return null;
+  const khoang = a => [le2(Math.min(...a)), le2(Math.max(...a))];
+  return { tile, truoc: khoang(truoc), sau: khoang(sau), giam: khoang(giam), doi: Object.entries(tile).some(([k, v]) => v !== cfg.tile[k]) };
 }
-// Cau hinh cua mot me ca cho nguoi choi nay: cfg khong doi thi tra ve chinh no
+// Cau hinh cua mot me ca cho nguoi choi nay: cfg khong doi thi tra ve chinh no. Muc chung da cham san thi loai chinh rieng van co the con giam
 function cfgCa(store, cfg, pid, tro) {
-  const e = mucNguoi(store, cfg, pid, tro); if (e === undefined) return cfg;
-  return { ...cfg, tile: { ...cfg.tile, ...caRieng(cfg, tro, e), [tro]: e } };
+  const e = mucNguoi(store, cfg, pid, tro), c = caRieng(cfg, tro, diemNguoi(store, docCfg(store), pid)); if (e === undefined && !c?.doi) return cfg;
+  return { ...cfg, tile: { ...cfg.tile, ...c?.tile, ...(e !== undefined && { [tro]: e }) } };
 }
 
 // Gui kem cho nguoi choi (server.js, /api/state): chi tro co muc khac muc chung. null = khong co gi de bao. giam: so diem khuyen mai that su tru (am la cong), sau khi lam tron va cham san, tran
-// Tro cac cua tra khac nhau ma quan tri chua dat muc: chung = null, khong ghi "ti le chung" hay so diem giam (khong co mot so nao dung)
+// Tro nhieu cua chua co muc chung, ban ca co loai chinh rieng: khong ghi so diem giam ma gui khoang: { tro: [thap, cao] } muc chung truoc khi giam,
+// vi: { tro: 1 thap hon | -1 cao hon muc chung vi khuyen mai }; ban ca them toi: { tro: [thap, cao] } muc cua nguoi nay giua cac loai
 function kmCho(store, pid) {
-  const cfg = docCfg(store), m = macDinh(), s = diemNguoi(store, cfg, pid), tile = {}, chung = {}, giam = {}, rieng = [];
+  const cfg = docCfg(store), m = macDinh(), s = diemNguoi(store, cfg, pid), tile = {}, chung = {}, giam = {}, rieng = [], khoang = {}, vi = {}, toi = {};
   for (const tro of new Set([...Object.keys(m), ...Object.keys(GOC)])) {
-    const e = mucNguoi(store, cfg, pid, tro); if (e === undefined) continue;
-    const r = tkMuc(store, pid, tro), nhieu = cfg.tile?.[tro] === undefined && m[tro] == null && GOC[tro] !== undefined && GOC[tro][0] !== GOC[tro][1], g = nhieu ? null : chungCua(cfg, tro, s);
-    tile[tro] = e; chung[tro] = g; if (r !== undefined) rieng.push(tro);
-    if (CA.includes(tro)) Object.assign(tile, caRieng(cfg, tro, e));
-    const d = le2((r ?? g) - e); if (s && d && !nhieu) giam[tro] = d;
+    const e = mucNguoi(store, cfg, pid, tro), c = CA.includes(tro) ? caRieng(cfg, tro, s) : null; if (e === undefined && !c?.doi) continue;
+    const r = tkMuc(store, pid, tro), nhieu = nhieuCua(cfg, tro), g = nhieu ? null : gocThat(cfg, tro, s);
+    if (e !== undefined) { tile[tro] = e; chung[tro] = g; }
+    if (r !== undefined) rieng.push(tro);
+    if (c) { Object.assign(tile, c.tile); khoang[tro] = c.truoc; toi[tro] = c.sau; vi[tro] = Math.sign(s); continue; }
+    if (nhieu) { khoang[tro] = GOC[tro]; if (s && r === undefined) vi[tro] = Math.sign(s); continue; }
+    const d = le2((r ?? g) - e); if (s && d) giam[tro] = d;
   }
   if (!Object.keys(tile).length) return null;
-  return { diem: s, tile, chung, giam, rieng };
+  return { diem: s, tile, chung, giam, rieng, khoang, vi, toi };
 }
-// Cho trang quan tri: voi so diem nay thi tung tro giam that bao nhieu, va tro nao khong bi giam (khong co muc nao de tru)
+// Cho trang quan tri: voi so diem nay thi tung tro giam that bao nhieu, va tro nao khong bi giam (khong co muc nao de tru).
+// Tro khong co mot muc: them khoang, khoangMoi, giamKhoang (moi cai [thap, cao]) va loai ('cửa', 'loài')
 function kmBang(cfg, diem) {
   const bang = [], khong = [];
   for (const tro of troSanh()) {
-    const chung = chungCua(cfg, tro, diem);
-    if (chung == null) { khong.push(tro); continue; }
-    const moi = diem ? luoi(chung - diem, tro) : chung;
-    bang.push({ tro, chung, moi, giam: le2(chung - moi) });
+    const goc = chungCua(cfg, tro, diem);
+    if (goc == null) { khong.push(tro); continue; }
+    const chung = gocThat(cfg, tro, diem), moi = diem ? luoi(goc - diem, tro) : chung, c = CA.includes(tro) ? caRieng(cfg, tro, diem) : null, x = { tro, chung, moi, giam: le2(chung - moi) };
+    if (c) Object.assign(x, { khoang: c.truoc, khoangMoi: c.sau, giamKhoang: c.giam, loai: 'loài', giam: x.giam || c.giam[diem < 0 ? 0 : 1] });
+    else if (diem && nhieuCua(cfg, tro)) Object.assign(x, { khoang: GOC[tro], khoangMoi: [moi, moi], giamKhoang: GOC[tro].map(v => le2(v - moi)), loai: 'cửa' });
+    bang.push(x);
   }
   return { bang, khong };
 }

@@ -22,7 +22,7 @@ function uocLuong({ n, d, t, dd, tt, dt }) {
 // RIENG: van mo o muc rieng cua nguoi do (ti le rieng, khuyen mai: dev/kmtile.js), khac muc chung luc mo. Khong do chung voi muc cong bo, neu khong dev/caudao.js tuong tro tra lech; do rieng theo tung muc (cb.ap.tile) cho dev/caudao.js
 const EP = `instr(cb, '"ep":true') > 0`, RIENG = `instr(cb, '"rieng":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS choi_van_mb ON choi_van(pid, van, tro, luc, dat, tra, kb) WHERE van IS NOT NULL; CREATE INDEX IF NOT EXISTS choi_van_ep ON choi_van(pid, van) WHERE ${EP}; CREATE INDEX IF NOT EXISTS choi_van_rieng ON choi_van(pid, van) WHERE ${RIENG}`;
 
-// Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }. Khoa tra ve: ma tro la van o muc chung, 'ma tro:muc' (vd. taixiu:87) la van o muc rieng do
+// Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }. Khoa tra ve: ma tro la van o muc chung, 'ma tro:muc' (vd. taixiu:87) la van o muc rieng do, ca cuoc Casino Live
 function doVan(q, moc, banThem) {
   const AI = "pid IN (SELECT id FROM players WHERE loai = 'nguoi' AND id NOT IN (SELECT pid FROM dev_tk) AND id NOT IN (SELECT pid FROM dev_xoa))", M = 'm(tro, luc) AS MATERIALIZED (SELECT key, value FROM json_each(?))';
   const TONG = 'COUNT(*) n, TOTAL(d) d, TOTAL(t) t, TOTAL(1.0 * d * d) dd, TOTAL(1.0 * t * t) tt, TOTAL(1.0 * d * t) dt', ds = JSON.stringify(moc), ra = {};
@@ -37,12 +37,14 @@ function doVan(q, moc, banThem) {
     SELECT v.tro || COALESCE(r.muc, '') tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro LEFT JOIN r ON r.van = v.van WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, r.muc, v.pid`).all(ds)) gop(cong(x.tro, x), x);
   // Casino Live: ca ban chung mot ket qua nen mot van cua ban la MOT quan sat, khong phai moi nguoi mot quan sat
   const coLive = q("SELECT 1 FROM sqlite_master WHERE name = 'lv_cuoc'").get(), ban = JSON.stringify(banThem);
-  const coMuc = !!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get(); // cuoc theo muc rieng khong do chung voi muc cong bo
-  const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0${coMuc ? ' AND l.tile IS NULL' : ''} AND l.${AI}),
+  // Cuoc theo muc rieng (cot tile, live.js) khong do chung voi muc cong bo: moi muc mot nhom, cung khoa voi van rieng o tren. Trong mot van, cac cuoc cung muc la mot quan sat. Kho cu chua co cot thi moi cuoc la muc chung
+  const coMuc = !!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get();
+  const khoaLive = x => x.tile === null ? x.tro : `${x.tro}:${x.tile}`; // ghep o JS: cot REAL ghep trong SQLite ra '94.0', lech khoa '94' cua choi_van
+  const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra, ${coMuc ? 'l.tile' : 'NULL'} tile FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0 AND l.${AI}),
     h AS (SELECT c.* FROM c CROSS JOIN m ON m.tro = c.tro WHERE c.van >= m.luc)`; // CROSS JOIN: doc lv_cuoc truoc, tra moc theo tro. De SQLite tu chon thi no quet lai ca lv_cuoc cho moi tro (16 giay voi 100.000 dong)
   if (coLive) {
-    for (const x of q(`WITH ${LIVE}, v AS (SELECT tro, SUM(dat) d, SUM(tra) t FROM h GROUP BY tro, ban, van) SELECT tro, ${TONG} FROM v GROUP BY tro`).all(ds, ban)) cong(x.tro, x);
-    for (const x of q(`WITH ${LIVE} SELECT tro, pid, COUNT(*) n, TOTAL(dat) d FROM h GROUP BY tro, pid`).all(ds, ban)) gop(cua(x.tro), x);
+    for (const x of q(`WITH ${LIVE}, v AS (SELECT tro, tile, SUM(dat) d, SUM(tra) t FROM h GROUP BY tro, tile, ban, van) SELECT tro, tile, ${TONG} FROM v GROUP BY tro, tile`).all(ds, ban)) cong(khoaLive(x), x);
+    for (const x of q(`WITH ${LIVE} SELECT tro, tile, pid, COUNT(*) n, TOTAL(dat) d FROM h GROUP BY tro, tile, pid`).all(ds, ban)) gop(cua(khoaLive(x)), x);
   }
   return ra;
 }

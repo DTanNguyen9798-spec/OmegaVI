@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|A próxima rodada segue a taxa geral d
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|A próxima rodada segue a taxa geral do jogo: cerca de #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|A próxima rodada segue a taxa geral do jogo: cerca de #% por passo.
 Ván sau theo tỉ lệ trả của bạn.|A próxima rodada segue a sua taxa de pagamento.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Sua comissão neste jogo: #% das fichas ganhas; a comissão geral do jogo é #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Sua comissão neste jogo: #% das fichas ganhas; a comissão geral do jogo é #% (# pontos a mais porque você está numa oferta de depósito).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Sua comissão neste jogo: #% das fichas ganhas; a comissão geral do jogo é #% (# pontos a menos porque você está numa oferta de depósito).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|A rodada em andamento mantém a comissão de quando começou: #% das fichas ganhas.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|A próxima rodada segue a comissão geral do jogo: #% das fichas ganhas.
+Ván sau theo mức phế của bạn.|A próxima rodada segue a sua própria comissão.
+Mức phế vừa đổi.|A comissão acabou de mudar.
+Mức phế lúc mở ván: #% trên chip thắng.|Comissão ao abrir a rodada: #% das fichas ganhas.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Sua comissão neste jogo: #% das fichas ganhas.
 Chỉ áp cho tài khoản của bạn.|Vale apenas para a sua conta.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Sua taxa de pagamento real neste jogo: cerca de #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Sua taxa de pagamento real neste jogo: cerca de #% (# pontos a menos porque você está com uma oferta de depósito).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Sua taxa de pagamento real neste jogo: cerca de #% por passo, a taxa geral do jogo é #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Sua taxa de pagamento real neste jogo: cerca de #% por passo, a taxa geral do jogo é #% (# pontos a menos porque você está com uma oferta de depósito).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Sua taxa de pagamento real neste jogo: cerca de #% por passo, a taxa geral do jogo é #% (# pontos a mais porque você está com uma oferta de depósito).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Abaixo da taxa geral (de #% a #% conforme a aposta) porque você está com uma oferta de depósito.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Acima da taxa geral (de #% a #% conforme a aposta) porque você está com uma oferta de depósito.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Abaixo da taxa geral (de #% a #% conforme a espécie) porque você está com uma oferta de depósito.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Acima da taxa geral (de #% a #% conforme a espécie) porque você está com uma oferta de depósito.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Abaixo da taxa geral (cerca de #%) porque você está com uma oferta de depósito.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Acima da taxa geral (cerca de #%) porque você está com uma oferta de depósito.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Sua taxa de pagamento real neste jogo: de # a #% conforme a espécie.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Sua taxa de pagamento real neste jogo: de # a #%.
 `);

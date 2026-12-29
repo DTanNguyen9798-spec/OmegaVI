@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|Ronde berikutnya mengikuti tingkat umu
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|Ronde berikutnya mengikuti tingkat umum permainan ini: sekitar #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|Ronde berikutnya mengikuti tingkat umum permainan ini: sekitar #% per langkah.
 Ván sau theo tỉ lệ trả của bạn.|Ronde berikutnya mengikuti tingkat pembayaran Anda.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Potongan Anda di permainan ini: #% dari chip yang dimenangkan, potongan umum permainan ini #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Potongan Anda di permainan ini: #% dari chip yang dimenangkan, potongan umum permainan ini #% (# poin lebih tinggi karena Anda sedang memakai promo deposit).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Potongan Anda di permainan ini: #% dari chip yang dimenangkan, potongan umum permainan ini #% (# poin lebih rendah karena Anda sedang memakai promo deposit).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|Ronde yang berjalan tetap memakai potongan saat dimulai: #% dari chip yang dimenangkan.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|Ronde berikutnya mengikuti potongan umum permainan: #% dari chip yang dimenangkan.
+Ván sau theo mức phế của bạn.|Ronde berikutnya mengikuti potongan Anda sendiri.
+Mức phế vừa đổi.|Potongan baru saja berubah.
+Mức phế lúc mở ván: #% trên chip thắng.|Potongan saat ronde dibuka: #% dari chip yang dimenangkan.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Potongan Anda di permainan ini: #% dari chip yang dimenangkan.
 Chỉ áp cho tài khoản của bạn.|Hanya berlaku untuk akun Anda.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% (turun # poin karena Anda sedang memakai promo setoran).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah, tingkat umum permainan ini #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah, tingkat umum permainan ini #% (turun # poin karena Anda sedang memakai promo setoran).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tingkat pembayaran Anda yang sebenarnya di permainan ini: sekitar #% per langkah, tingkat umum permainan ini #% (naik # poin karena Anda sedang memakai promo setoran).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Lebih rendah dari tingkat umum (#% sampai #% tergantung taruhan) karena Anda sedang memakai promo setoran.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Lebih tinggi dari tingkat umum (#% sampai #% tergantung taruhan) karena Anda sedang memakai promo setoran.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Lebih rendah dari tingkat umum (#% sampai #% tergantung jenis ikan) karena Anda sedang memakai promo setoran.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Lebih tinggi dari tingkat umum (#% sampai #% tergantung jenis ikan) karena Anda sedang memakai promo setoran.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Lebih rendah dari tingkat umum (sekitar #%) karena Anda sedang memakai promo setoran.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Lebih tinggi dari tingkat umum (sekitar #%) karena Anda sedang memakai promo setoran.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: # sampai #% tergantung jenis ikan.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Tingkat pembayaran Anda yang sebenarnya di permainan ini: # sampai #%.
 `);

@@ -86,9 +86,11 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   const goi = (ten, o) => `event:${ten}\ndata:${JSON.stringify(o)}\n\n`;
   const toi = (b, pid) => {
     const c = b.cuoc.get(pid), cu = q(`SELECT van, dat, tra, hoan${coHu ? ', hu' : ''} FROM lv_cuoc WHERE pid = ? AND ban = ? AND tra IS NOT NULL ORDER BY van DESC LIMIT 1`).get(pid, b.id);
-    return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu/*{DEV*/, ...(mucNguoi && b.id !== b.goc && { rieng: (c ? c.tile : mucNguoi(pid, b.goc)) ?? null })/*LIVE:}*/ };
+    return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu/*{DEV*/, ...(mucNguoi && b.id !== b.goc && mucAp(b, c ? c.tile : mucNguoi(pid, b.goc)))/*LIVE:}*/ };
   };
-  const dong1 = (b, pid) => { const c = b.cuoc.get(pid); return [c?.ten ?? b.ngoi.get(pid).ten, c?.dat ?? 0, c?.cua ?? {}]; };
+/*{DEV*/  // Trang ban VIP khong co cau hinh cua sanh: gui kem muc dang ap (tile, trang gui lai dung so nay khi dat) va muc rieng (rieng, null la theo muc chung)
+  const mucAp = (b, rieng) => ({ rieng: rieng ?? null, tile: rieng ?? (b.pha === 'nghi' ? tile(b.goc) : b.tile) ?? null });
+/*LIVE:}*/  const dong1 = (b, pid) => { const c = b.cuoc.get(pid); return [c?.ten ?? b.ngoi.get(pid).ten, c?.dat ?? 0, c?.cua ?? {}]; };
   function ghi(res, s) { // may qua cham thi cat, trinh duyet tu noi lai va nhan ban chup moi
     if (res.destroyed) return;
     res.write(s); if (res.writableLength > 262144) res.destroy();
@@ -218,7 +220,9 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     if (q('SELECT 1 FROM lv_lenh WHERE pid = ? AND ma = ?').get(pid, ma)) return { ...toi(b, pid), lap: true }; // gui lap: khong tru lan nua
     moCuoc(b, van);
 /*{DEV*/    const rieng = b.cuoc.has(pid) ? b.cuoc.get(pid).tile : mucNguoi?.(pid, b.goc);
-/*LIVE:}*/    if ('tile' in c.body && c.body.tile !== (/*{DEV*/rieng ?? /*LIVE:}*/b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
+    // Dang co muc rieng thi lenh phai ghi muc nguoi choi da thay. Lech thi day ngay muc dang ap cho trang cua nguoi do
+    if ((rieng !== undefined || 'tile' in c.body) && c.body.tile !== (rieng ?? b.tile ?? null)) setImmediate(() => { if (!dung) gui1(b, pid); });
+/*LIVE:}*/    if (/*{DEV*/rieng !== undefined && !('tile' in c.body) || /*LIVE:}*/'tile' in c.body && c.body.tile !== (/*{DEV*/rieng ?? /*LIVE:}*/b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
     const l = cua !== null && typeof cua === 'object' && !Array.isArray(cua) ? Object.entries(cua) : [];
     const [mucMin, mucMax] = b.muc ?? [IT_NHAT, TOI_DA]; // muc chot luc mo van; khong co muc rieng thi chi giu muc chung cua ca sanh
     if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= mucMin && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${mucMin.toLocaleString('vi-VN')} chip.`);

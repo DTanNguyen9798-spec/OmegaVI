@@ -335,7 +335,10 @@ const TL_THUONG = {
   luat: '<li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li><li>Chỉ tính nhất, không phạt thối heo.</li>',
 };
 let tlKieu = TL_THUONG;
-// Van do may chu giu (g/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
+/*{DEV*/// Phe trong cau luat theo muc cua van dang do, hay muc hien tai cua nguoi nay (g/tile.js mucBai). Sam Loc khong co phe nen giu nguyen
+const tlLuat = () => tlKieu.luat.replace('5% phế', `${phePt(tlKieu.khoa)}% phế`);
+const phePt = id => String(100 - ((typeof TILE === 'object' && TILE.mucBai(id)) || 95)).replace('.', ',');
+/*LIVE:}*/// Van do may chu giu (g/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
 // di: [[nuoc, ban sau nuoc do], ...], nuoc cuoi khong kem ban vi la chinh w.live; g: ban dang dien; chip: so chip truoc khi van chot. Roi tro hay tai lai thi thay ngay w.live
 let tlPhat = null;
 const tlState = () => tlPhat ? tlPhat.g : w.live[tlKieu.khoa];
@@ -456,7 +459,7 @@ function tlRender(msg) {
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
       ${tlKieu.luatChung}
       <li>Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.</li>
-      ${tlKieu.luat}</ul></details>`;
+      ${/*{DEV*/tlLuat()/*LIVE:tlKieu.luat}*/}</ul></details>`;
   onLeave = tlStop;
   // Ve lai van da xong (doi muc cuoc) thi bang ket van hien ngay, khong nhap nhay
   if (g?.done) { if (tlDaKet === g) document.querySelector('.tl-ket').classList.add('tl-cu'); tlDaKet = g; }

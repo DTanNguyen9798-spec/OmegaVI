@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|De volgende ronde volgt het algemene p
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|De volgende ronde volgt het algemene percentage van dit spel: ongeveer #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|De volgende ronde volgt het algemene percentage van dit spel: ongeveer #% per stap.
 Ván sau theo tỉ lệ trả của bạn.|De volgende ronde volgt jouw eigen uitbetalingspercentage.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Uw rake bij dit spel: #% van de gewonnen chips, de algemene rake van het spel is #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Uw rake bij dit spel: #% van de gewonnen chips, de algemene rake van het spel is #% (# punten hoger omdat u een stortingsaanbieding gebruikt).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Uw rake bij dit spel: #% van de gewonnen chips, de algemene rake van het spel is #% (# punten lager omdat u een stortingsaanbieding gebruikt).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|De lopende ronde houdt de rake van bij de start: #% van de gewonnen chips.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|De volgende ronde volgt de algemene rake van het spel: #% van de gewonnen chips.
+Ván sau theo mức phế của bạn.|De volgende ronde volgt uw eigen rake.
+Mức phế vừa đổi.|De rake is zojuist gewijzigd.
+Mức phế lúc mở ván: #% trên chip thắng.|Rake bij het openen van de ronde: #% van de gewonnen chips.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Uw rake bij dit spel: #% van de gewonnen chips.
 Chỉ áp cho tài khoản của bạn.|Geldt alleen voor jouw account.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% (# punten lager omdat je een stortingsactie gebruikt).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap, het algemene percentage van dit spel is #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap, het algemene percentage van dit spel is #% (# punten lager omdat je een stortingsactie gebruikt).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Jouw werkelijke uitbetalingspercentage in dit spel: ongeveer #% per stap, het algemene percentage van dit spel is #% (# punten hoger omdat je een stortingsactie gebruikt).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Lager dan het algemene percentage (#% tot #% afhankelijk van de inzet) omdat je een stortingsactie gebruikt.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Hoger dan het algemene percentage (#% tot #% afhankelijk van de inzet) omdat je een stortingsactie gebruikt.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Lager dan het algemene percentage (#% tot #% afhankelijk van de vissoort) omdat je een stortingsactie gebruikt.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Hoger dan het algemene percentage (#% tot #% afhankelijk van de vissoort) omdat je een stortingsactie gebruikt.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Lager dan het algemene percentage (ongeveer #%) omdat je een stortingsactie gebruikt.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Hoger dan het algemene percentage (ongeveer #%) omdat je een stortingsactie gebruikt.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Jouw werkelijke uitbetalingspercentage in dit spel: # tot #% afhankelijk van de vissoort.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Jouw werkelijke uitbetalingspercentage in dit spel: # tot #%.
 `);

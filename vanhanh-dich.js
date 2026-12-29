@@ -794,6 +794,14 @@ Ván sau theo tỉ lệ chung của trò.|The next round follows the general rat
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|The next round follows the general rate of this game: about #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|The next round follows the general rate of this game: about #% per step.
 Ván sau theo tỉ lệ trả của bạn.|The next round follows your own payout rate.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Your rake in this game: #% of chips won; the general rake of this game is #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your rake in this game: #% of chips won; the general rake of this game is #% (# points higher because you are on a deposit offer).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your rake in this game: #% of chips won; the general rake of this game is #% (# points lower because you are on a deposit offer).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|Your round in progress keeps the rake from when it started: #% of chips won.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|The next round follows the general rake of this game: #% of chips won.
+Ván sau theo mức phế của bạn.|The next round follows your own rake.
+Mức phế lúc mở ván: #% trên chip thắng.|Rake when the round opened: #% of chips won.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Your rake in this game: #% of chips won.
 Chỉ áp cho tài khoản của bạn.|Applies to your account only.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Your actual payout rate in this game: about #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% (# points lower because you are on a deposit offer).
@@ -807,6 +815,14 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Your actual payout rate in this game: about #% per step, the general rate of this game is #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step, the general rate of this game is #% (# points lower because you are on a deposit offer).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step, the general rate of this game is #% (# points higher because you are on a deposit offer).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Lower than the general rate (#% to #% depending on the bet) because you are on a deposit offer.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Higher than the general rate (#% to #% depending on the bet) because you are on a deposit offer.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Lower than the general rate (#% to #% depending on the species) because you are on a deposit offer.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Higher than the general rate (#% to #% depending on the species) because you are on a deposit offer.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Lower than the general rate (about #%) because you are on a deposit offer.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Higher than the general rate (about #%) because you are on a deposit offer.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Your actual payout rate in this game: # to #% depending on the species.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Your actual payout rate in this game: # to #%.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

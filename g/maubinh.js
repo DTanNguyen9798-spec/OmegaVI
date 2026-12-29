@@ -66,7 +66,9 @@ function mbLung(chi) {
   const [d, g, c] = chi.map(mbXet);
   return g > c ? 'Binh lủng: chi giữa mạnh hơn chi cuối' : d > g ? 'Binh lủng: chi đầu mạnh hơn chi giữa' : '';
 }
-const mbTra = /*{DEV*/(muc, n, tile) => Math.floor(muc * MB_TRA[n] * (tile ?? 97) / 97 / 100)/*LIVE:(muc, n) => Math.floor(muc * MB_TRA[n] / 100)}*/;
+/*{DEV*/// He so theo muc rieng (phan tram muc dat): lam tron hai so le truoc, vua de tra vua de hien, nen so chip nhan dung bang he so nguoi choi thay
+const mbHe = (n, tile) => tile === undefined ? MB_TRA[n] : Math.round(MB_TRA[n] * tile / 97);
+/*LIVE:}*/const mbTra = /*{DEV*/(muc, n, tile) => Math.floor(muc * mbHe(n, tile) / 100)/*LIVE:(muc, n) => Math.floor(muc * MB_TRA[n] / 100)}*/;
 // bo: chia xen ke tu cuoi, ban truoc. Bai nha cai nam o g.cai, may chu khong gui khi van chua xong
 function mbMoi(muc, bo) {
   const g = { bet: muc, me: [], cai: [], xep: [...Array(13).keys()], done: false };
@@ -86,7 +88,7 @@ function mbChot(g, xep) {
 const MB_CHI = ['Chi đầu', 'Chi giữa', 'Chi cuối'];
 const mbMat = c => !c ? '<b class="mb-lung"></b>' : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c);
 const mbTen = c => MB_LOAI[mbXet(c) >> 20];
-const mbSo = /*{DEV*/(n, muc) => String(+(MB_TRA[n] * (muc ?? 97) / 97 / 100).toFixed(2)).replace('.', ',')/*LIVE:n => String(MB_TRA[n] / 100).replace('.', ',')}*/;
+const mbSo = /*{DEV*/(n, tile) => String(mbHe(n, tile) / 100).replace('.', ',')/*LIVE:n => String(MB_TRA[n] / 100).replace('.', ',')}*/;
 const mbDat = xep => { const g = w.live.maubinh; if (!g || g.done) return; g.xep = xep; save(); tieng('card'); mbLuc = Math.min(mbLuc, performance.now() - 650); PLAY.maubinh(); }; // da xep tay: la het bay, chi con cho 350 ms
 let mbChon = -1; // vi tri la dang cam (cham la thu hai thi doi cho)
 let mbLuc = -1e9; // cham dup, hay cham cho nhanh luc bai con dang chia (13 la, khoang 1 giay), khong duoc roi trung nut Chot vua hien ra

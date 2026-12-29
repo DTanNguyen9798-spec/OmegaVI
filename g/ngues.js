@@ -2895,6 +2895,15 @@ Ván sau theo tỉ lệ chung của trò.|La siguiente ronda usa la tasa general
 Ván sau theo tỉ lệ chung của trò: khoảng #%.|La siguiente ronda usa la tasa general del juego: aproximadamente #%.
 Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|La siguiente ronda usa la tasa general del juego: aproximadamente #% por paso.
 Ván sau theo tỉ lệ trả của bạn.|La siguiente ronda usa tu propia tasa de pago.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Su comisión en este juego: #% de las fichas ganadas; la comisión general del juego es #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Su comisión en este juego: #% de las fichas ganadas; la comisión general del juego es #% (# puntos más porque tiene una oferta de depósito).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Su comisión en este juego: #% de las fichas ganadas; la comisión general del juego es #% (# puntos menos porque tiene una oferta de depósito).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|La ronda en curso mantiene la comisión de cuando empezó: #% de las fichas ganadas.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|La próxima ronda sigue la comisión general del juego: #% de las fichas ganadas.
+Ván sau theo mức phế của bạn.|La próxima ronda sigue su propia comisión.
+Mức phế vừa đổi.|La comisión acaba de cambiar.
+Mức phế lúc mở ván: #% trên chip thắng.|Comisión al abrir la ronda: #% de las fichas ganadas.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Su comisión en este juego: #% de las fichas ganadas.
 Chỉ áp cho tài khoản của bạn.|Solo se aplica a tu cuenta.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Tu tasa de pago real en este juego: aproximadamente #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% (# puntos menos porque tienes una oferta de depósito).
@@ -2908,4 +2917,12 @@ Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tă
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Tu tasa de pago real en este juego: aproximadamente #% por paso, la tasa general del juego es #%.
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% por paso, la tasa general del juego es #% (# puntos menos porque tienes una oferta de depósito).
 Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Tu tasa de pago real en este juego: aproximadamente #% por paso, la tasa general del juego es #% (# puntos más porque tienes una oferta de depósito).
+Thấp hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Inferior a la tasa general (del #% al #% según la apuesta) porque tienes una oferta de depósito.
+Cao hơn mức chung (từ #% đến #% tùy cửa) vì bạn đang nhận khuyến mãi nạp.|Superior a la tasa general (del #% al #% según la apuesta) porque tienes una oferta de depósito.
+Thấp hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Inferior a la tasa general (del #% al #% según la especie) porque tienes una oferta de depósito.
+Cao hơn mức chung (từ #% đến #% tùy loài) vì bạn đang nhận khuyến mãi nạp.|Superior a la tasa general (del #% al #% según la especie) porque tienes una oferta de depósito.
+Thấp hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Inferior a la tasa general (aproximadamente #%) porque tienes una oferta de depósito.
+Cao hơn mức chung (khoảng #%) vì bạn đang nhận khuyến mãi nạp.|Superior a la tasa general (aproximadamente #%) porque tienes una oferta de depósito.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #% tùy loài.|Tu tasa de pago real en este juego: del # al #% según la especie.
+Tỉ lệ trả thật của bạn ở trò này: từ # đến #%.|Tu tasa de pago real en este juego: del # al #%.
 `);

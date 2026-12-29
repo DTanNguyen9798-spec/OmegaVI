@@ -64,6 +64,17 @@ test('Chromium: khuyến mãi hết lúc đang mở trò: trò mở lại ở m�
   assert.equal(await c.chay('TILE.nay.taixiu ?? null'), null); await nghi(900); await bam(c, '#tai'); await c.toiKhi('ds.length >= 2', 'chưa gửi'); assert.deepEqual(m.muc(), [['taixiu', null]]);
 });
 
+test('Chromium: Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm: đổi mức cược thì dòng mức riêng vẫn còn, câu luật ghi đúng phế', MO, async t => {
+  const m = await moSanh(t), { c } = m; m.batDau(); await c.chay("dispatchEvent(new Event('online'))"); await c.toiKhi('!!CFG.kmTile', 'chưa có mức riêng');
+  for (const [tro, dong, phe] of [['tienlen', /thật của bạn ở trò này: khoảng 85%/, 'trừ 15% phế'], ['demla', /Mức phế của bạn ở trò này: 15% trên chip thắng/, 'trừ 15% phế'], ['samloc', /thật của bạn ở trò này: khoảng 85%/], ['phom', /thật của bạn ở trò này: khoảng 85%/, 'trừ 15% phế']]) {
+    await c.chay(`play('${tro}')`); const xem = () => c.chay("[[...document.querySelectorAll('#body .km-chu')].map(x => x.textContent), document.querySelector('#body').textContent, stake]");
+    const [a, , cu] = await xem(); assert.equal(a.length, 1, tro); assert.match(a[0], dong);
+    await c.chay("[...document.querySelectorAll('#body [data-stake]')].find(b => +b.dataset.stake !== stake).click()");
+    const [b, chu, moi] = await xem(); assert.notEqual(moi, cu, tro); assert.deepEqual(b, a, tro); if (phe) assert.ok(chu.includes(phe), tro);
+  }
+  assert.deepEqual(c.loi, []);
+});
+
 test('Chromium: đang tự quay mà khuyến mãi bắt đầu: dừng tự quay, không ván nào tính ở mức người chơi chưa thấy', MO, async t => {
   const m = await moSanh(t), { c } = m; await c.chay("play('denlong'); stake = 100; slAuto = 50; slSpin()"); await c.toiKhi('ds.length >= 1', 'chưa quay'); m.batDau();
   await c.toiKhi("/^Tỉ lệ trả vừa đổi/.test(document.querySelector('#body .msg')?.textContent)", 'không báo mức mới');

@@ -591,12 +591,16 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
       if (cu && !cu.done && !cu.may) loi(400, 'Còn ván đang dở, chơi nốt đã.'); // me cu do trinh duyet giu
       theoCa(tro, cfg, () => {
-        const muc = L(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu[${JSON.stringify(tro)}])`);
+/*{DEV*/        // Bien lai va thong ke ghi mot muc cho ca me: muc rieng (khuyen mai, ti le rieng) bat dau, doi hay het giua me thi phai keo luoi truoc. Muc chung doi thi nhu cu.
+        // Xet truoc bang ti le: con me thi trinh duyet tinh theo muc ghi trong me, bao "keo luoi" moi dung viec phai lam
+        const rieng = cfg.tile?.[tro] !== publicCfg().tile?.[tro];
+        if (g.me && g.me.tile !== cfg.tile?.[tro] && (rieng || g.cb?.ap?.rieng)) loi(400, 'Tỉ lệ trả vừa đổi. Kéo lưới, đóng trò rồi mở lại.', { doiMuc: true });
+/*LIVE:}*/        const muc = L(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu[${JSON.stringify(tro)}])`);
         if (JSON.stringify([cuoc.ti, cuoc.hu]) !== JSON.stringify([L('luLoai().map(luChet)'), muc])) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
         // Hu rut tren tong dat cua ca me: muc hu doi giua me thi phai keo luoi truoc, khong cho van cu huong muc moi
         if (g.me && JSON.stringify(g.me.hu ?? null) !== JSON.stringify(muc)) loi(400, 'Nổ hũ vừa đổi. Kéo lưới, đóng trò rồi mở lại.');
         const me = g.me || caMe();
-        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, cfg.tile?.[tro] !== publicCfg().tile?.[tro] ? { tile: cfg.tile[tro], hu: null, rieng: true } : undefined/*LIVE:}*/); }
+        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, rieng ? { tile: cfg.tile[tro], hu: muc, rieng: true } : undefined/*LIVE:}*/); }
         const goc = soCua(g.cb);
         if (viec === 'phao') {
           const { gia, bat, phi } = L('luPhaoSo()'), x = cuoc.phao, lan = cuoc.lan;
