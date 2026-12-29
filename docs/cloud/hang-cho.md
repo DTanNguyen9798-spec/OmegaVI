@@ -720,3 +720,8 @@ Tự học đo thử (cấp 3, tự đấu 20.000 ván, rồi đo lại 20.000 v
 Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms mỗi nước, Tiến Lên cấp 4 khoảng 10 ms, Phỏm cấp 4 khoảng 15 ms và cấp 5 khoảng 50 ms (trung bình). Chưa đo trên điện thoại.
 - Quản trị DEV: Hỗ trợ dùng trang hỗ trợ, xem đơn, khóa mua (không mở); Kế toán xem đơn và phát chip; Quản lý thêm duyệt, hoàn đơn, đổi mức phát; đổi gói chip chỉ Chủ (bảng ở `docs/phong-thu.md`). Cộng từ 10 triệu chip hay điểm một ngày cần người thứ hai (Chủ hoặc Quản lý) duyệt; LIVE không đổi.
 - Review duyệt hai người (Opus, 24/12): vá ba chỗ lách (giao chip đơn chờ cửa hàng không bị tính; "đặt đúng số" cộng nhiều hơn số đã xin lúc duyệt; duyệt lại lệnh đã áp dụng). Người duyệt vừa tạo hay đổi vai trong 24 giờ chỉ cảnh báo, không chặn. Test bắn cá ở trình duyệt chập chờn khi máy nặng tải: bộ chờ của test nay đợi hết câu trả lời.
+
+## Chủ dự án chốt ba câu của `ca-2912-0115` (29/12)
+- Câu 1: chặn điểm âm ở Tiến Lên, Đếm Lá, Phỏm (`dev/kmtile.js` KHONG_TANG, `test/kmtile-am.test.js`). Chưa có người khác review.
+- Câu 2 (Quản lý được nâng lên Chủ tự duyệt lệnh cũ): giữ nguyên.
+- Câu 3 (Thuyền trên LIVE): giữ nguyên, sửa khi chuyển cả bộ lên LIVE.
