@@ -430,3 +430,15 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   #dlg .lvr.lv-baccarat .lv-chip button{width:34px;height:34px}.lvr.lv-baccarat .lv-chip{padding:8px 8px 4px}
   .lvr.lv-baccarat .lv-vi img{width:32px;height:32px}
 }
+/* Dien thoai xoay ngang: o Roulette cao 40px de cham. Nhuong cho bang cach an hang nguoi chia va ghe (nut nguoi xem van con), ep
+   vien ni; dai cau nho nam de len khoang trong giua dong ho va dong tin. Man thap nua thi cuon trong khu o cuoc */
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  .lvr.lv-roulette .lv-tren{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:0}
+  .lvr.lv-roulette .lv-dau,.lvr.lv-roulette .lv-ghe{display:none}
+  .lvr.lv-roulette .lv-ni{margin:0 max(2px,env(safe-area-inset-right)) 0 max(2px,env(safe-area-inset-left));border-width:3px;border-radius:16px;padding:0 4px;gap:2px}
+  .lvr.lv-roulette .lv-san{min-height:32px}
+  .lvr.lv-roulette .lv-o{flex:0 1 auto;min-height:0;max-width:none;overflow:hidden auto;overscroll-behavior:contain;padding:4px 4px 2px}
+  .lvr.lv-roulette .lvb-ro{grid-auto-rows:40px;gap:2px}
+  .lvr.lv-roulette .lv-dai{display:flex;position:absolute;z-index:3;top:3px;left:22%;max-width:36%;pointer-events:none}
+  .lvr.lv-roulette.dien .lv-dai{visibility:hidden}
+}
