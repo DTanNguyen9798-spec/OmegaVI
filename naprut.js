@@ -374,7 +374,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (nd.length > 100) loi(400, 'Nội dung tối đa 100 ký tự.');
       if (coSoThe(nd)) loi(400, 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.');
       const cu = q('SELECT id, ma, tk, tien, nd FROM nr_gd WHERE gui = ? AND key = ?').get(c.player.id, key);
-      if (cu) { if (cu.tk !== c.body.tk || cu.tien !== tien || cu.nd !== nd) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); const { tt } = motGd(cu.id); return { ma: cu.ma, trung: true, tt, ttTen: TT[tt] }; } // trang thai that cua lenh cu
+      if (cu) { if (cu.tk !== c.body.tk || cu.tien !== tien || cu.nd !== nd) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); const { tt, pid } = motGd(cu.id); return { ma: cu.ma, trung: true, ...(!pid || pid === c.player.id ? { tt, ttTen: TT[tt] } : {}) }; } // trang thai that cua lenh cu; giao dich da gan cho nguoi khac thi khong cho biet (nhu GET nr)
       const maNd = CHUAN_MA(nd), lenh = MA_RE.test(maNd) ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(maNd) : null;
       if (!lenh && coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
       const tk = motTk(c.body.tk); baoTri(); lim.take(`nrc:${c.player.id}`, 60, 60000);

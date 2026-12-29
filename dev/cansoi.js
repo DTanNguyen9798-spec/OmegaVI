@@ -60,8 +60,8 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000, nh
   // Phong choi chung: dau hieu nguoi that cung ban nhuong nhau (dev/cansoi-phong.js). Chi bao quan tri xem lai: khong ngung cuoc, khong ghi nghi vao tai khoan, khong dung chip
   async function soiBan() {
     const l = await soiNhuong(q); if (db.isOpen === false) return l;
-    // Cua so 30 ngay xet lai nguyen: cap da bao ma chua co van moi thi khong bao lai (khoa canh bao gan theo ngay nen se thanh dong moi)
-    const moi = l.filter(x => !(q('SELECT MAX(luc) m FROM canh_bao WHERE khoa LIKE ?').get(`%|nhuong_ban:${x.a}:${x.b}`).m >= x.moi));
+    // (pb_van.luc la gio chia bai, van dang do luc bao thi chua duoc xet: chua mot gio). Cua so 30 ngay xet lai nguyen: cap da bao ma chua co van moi thi khong bao lai (khoa canh bao gan theo ngay nen se thanh dong moi)
+    const moi = l.filter(x => !(q('SELECT MAX(luc) m FROM canh_bao WHERE khoa LIKE ?').get(`%|nhuong_ban:${x.a}:${x.b}`).m >= x.moi + 36e5));
     if (moi.length) tx(() => { for (const x of moi) bao(`nhuong_ban:${x.a}:${x.b}`, false, cauNhuong(q, x)); });
     return l;
   }
