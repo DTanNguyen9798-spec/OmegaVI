@@ -52,7 +52,7 @@ test('bố cục: Bánh Xe và Sicbo trên điện thoại, câu kết quả bà
   assert.match(ngang, /@media \(max-height:500px\) and \(orientation:landscape\) and \(min-width:600px\)\{\n#dlg\.g-roulette \.bn-board\{grid-template-columns:repeat\(14,/, 'Bánh Xe 667x375: bàn 14 cột nằm cạnh vòng quay, không rơi xuống dưới màn');
   assert.match(sic, /\.sbgrid:is\(\.two,\.one\) \.sbdoor:not\(:has\(\.sbdice\)\)\{flex-flow:row wrap/, 'Sicbo 375x667: Ba bất kỳ không chui dưới thanh chip');
   assert.match(live, /\.lvr:is\(\.lv-sicbo,\.lv-xocdia,\.lv-roulette\) \.lv-tin:is\(\.kq,\.an\)\{height:auto;[^}]*white-space:normal/, 'bàn Live nằm ngang: không cắt mất số chip thắng thua');
-  assert.match(doc('dev/sanh.js'), /@media\(max-width:819px\)\{#devThe\{position:static/, 'màn hẹp: thẻ BẢN DEV không nổi đè nút');
+  assert.match(doc('dev/sanh.js'), /@media\(max-width:819px\),\(max-height:500px\)\{#devThe\{position:static/, 'màn hẹp hay thấp: thẻ BẢN DEV không nổi đè nút');
 });
 // vanhanh-sanh.js, khoiphuc-sanh.js chay that tren trang gia: khach khong hoi, dang nhap thi hoi mot lan, tra loi cua nguoi truoc bi bo
 test('sảnh DEV: khách không hỏi hạng VIP hay yêu cầu mật khẩu; đăng nhập thì hiện, đăng xuất thì gỡ', async () => {
