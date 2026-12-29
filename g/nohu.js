@@ -45,6 +45,50 @@
     hien();
   };
 
+  // Man no hu cua chinh minh: loe sang, tia quay, mua chip, so dem len, tieng. Giam chuyen dong: the dung yen; muc Nhe: it chip, tia khong quay.
+  // Khong bat cu cham (pointer-events: none) nen nut choi van bam duoc; tu tat
+  let huXoa = null;
+  window.huLon = chip => {
+    if (!Number.isSafeInteger(chip) || chip <= 0) return;
+    huXoa?.();
+    const tinh = still() || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, nhe = (window.DH?.cfg().tiet ?? 0) >= 2;
+    const e = document.createElement('div'); e.id = 'huLon'; e.className = (tinh ? 'tinh' : '') + (nhe ? ' nhe' : ''); e.setAttribute('role', 'status');
+    const so = chu('strong', tinh ? '+' + fmt(chip) : '+0'), hop = chu('div', ''); hop.className = 'hl-hop';
+    hop.append(chu('b', anh ? 'JACKPOT' : 'NỔ HŨ'), so, chu('small', 'chip'));
+    const cv = document.createElement('canvas'); e.append(chu('i', ''), cv, hop);
+    ($('dlg').open ? $('dlg') : document.body).append(e);
+    document.querySelectorAll('.win').forEach(x => x.remove()); // chu thang thuong nhuong cho
+    let raf = 0; const hen = [], keu = (t, ...a) => hen.push(setTimeout(() => window.sfx?.(...a), t));
+    huXoa = () => { cancelAnimationFrame(raf); hen.forEach(clearTimeout); e.remove(); huXoa = null; };
+    keu(0, 'bigwin'); hen.push(setTimeout(huXoa, tinh ? 4000 : 6500));
+    if (tinh) return;
+    keu(900, 'gift'); keu(2600, 'bigwin'); for (let t = 150; t < 2600; t += 130) keu(t, 'chip');
+    window.navigator?.vibrate?.([80, 60, 80, 60, 200]);
+    const d = Math.min(window.devicePixelRatio || 1, nhe ? 1 : 2), W = e.clientWidth || innerWidth, H = e.clientHeight || innerHeight, c = cv.getContext('2d');
+    cv.width = W * d; cv.height = H * d;
+    const MAU = ['#ffd83a', '#ff5a5a', '#4fd8ff', '#7dff8a', '#c88aff'], r = Math.random;
+    const chips = Array.from({ length: nhe ? 45 : 190 }, (_, i) => { // nua ban tung tu giua, nua mua tu tren
+      const no = i % 2, a = r() * 6.283, v = 180 + r() * 620;
+      return { x: no ? W / 2 : r() * W, y: no ? H * .46 : -30 - r() * H * 1.6, vx: no ? Math.cos(a) * v : (r() - .5) * 60, vy: no ? Math.sin(a) * v - 260 : 140 + r() * 260, q: 9 + r() * 11, m: MAU[i % 7 % 5], g: r() * 7, w: 4 + r() * 8 };
+    });
+    let truoc = performance.now(); const t0 = truoc;
+    const ve = t => {
+      const dt = Math.min(.05, (t - truoc) / 1000), u = Math.min(1, (t - t0) / 2600); truoc = t;
+      so.textContent = '+' + fmt(Math.round(chip * (1 - (1 - u) ** 3)));
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+      for (const k of chips) {
+        k.vy += 520 * dt; k.x += k.vx * dt; k.y += k.vy * dt; k.g += k.w * dt;
+        if (k.y > H + 30) { if (t - t0 > 4200) continue; k.x = r() * W; k.y = -20; k.vx = (r() - .5) * 60; k.vy = 120 + r() * 220; }
+        const det = Math.max(.14, Math.abs(Math.cos(k.g)));
+        c.save(); c.translate(k.x, k.y); c.scale(det, 1);
+        c.beginPath(); c.arc(0, 0, k.q, 0, 7); c.fillStyle = k.m; c.fill(); c.lineWidth = k.q * .26; c.strokeStyle = '#fff'; c.setLineDash([k.q * .5, k.q * .55]); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.arc(0, 0, k.q * .56, 0, 7); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); c.restore();
+      }
+      raf = requestAnimationFrame(ve);
+    };
+    raf = requestAnimationFrame(ve);
+  };
+
   if (!('api' in (document.documentElement?.dataset || {}))) return; // chay khong co may chu
   async function hoi() {
     let nghi = NHIP;

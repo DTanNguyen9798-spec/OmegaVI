@@ -806,3 +806,6 @@ Gợi ý ngoại lệ (chơi một mình, không cần bàn chung): các máy qu
 - Bàn bài DEV: chỉ hiện tên ghế, không hiện "Máy"; câu có chữ "máy" đổi thành "đối thủ" (`dev/tenban.js`). LIVE giữ nguyên.
 - Đã tự chọn: giữ tên sẵn có (Bảy Phong, Út Diễm, Năm Khôi, Tuyết Lan, Tám Nghĩa, Hai Thành) để khớp trang quản trị và kịch bản thử; ngôn ngữ khác chỉ ẩn nhãn, câu trong luật vẫn dịch là "bot".
 - Để ý: chat không có trong gói DEV tĩnh (cần máy chủ); khi mở khung trên điện thoại, trò bị đẩy xuống phải cuộn. Chưa có người khác review.
+## Nổ hũ bắn cá và màn nổ hũ lớn (agent, 29/12) — XONG, CHƯA GỘP, CHƯA REVIEW
+- Đã kiểm: bắn súng thường vẫn nổ hũ ở cả 6 bàn, đủ 8 mức, khi quản trị bật `hu:<trò>` (mặc định không bật trò nào; không đổi mức hay mặc định). Máy chủ rút một lần mỗi mẻ lúc Kéo lưới hoặc rời bàn, không rút theo từng viên; hũ / xác suất cộng tỉ lệ trả không quá 99%.
+- `TILE.anHu` (mọi trò, cả Live) thêm `window.huLon` (g/nohu.js): loé sáng, tia quay, mưa chip, số đếm lên, tiếng. Giảm chuyển động: thẻ đứng yên; Nhẹ: ít chip, tia không quay.
