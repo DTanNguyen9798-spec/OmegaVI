@@ -16,13 +16,11 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Năm bước của luật: (1) `node --test` đạt, không có nhánh bàn giao mới; (2) làm đợt 2 mục 2, mục 1 do phiên khác làm; (3) 45 trò và sảnh DEV, LIVE ở 3 cỡ màn, lỗi tìm ra đã sửa; (4) review độc lập các commit mới; (5) thêm test cho từng lỗi.
 - Còn để ý: Tài Xỉu ở 375x740 nút "Đặt cược" nằm dưới mép màn (chạm ô Tài/Xỉu vẫn đặt được); Keno 360x740 biển nổ hũ đè nút vài giây.
 
-## Phòng chung Đếm Lá, Sâm Lốc (29/12, ca `ca-2912-1315`) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
-- Đếm Lá có phòng chung (`dev/phong-demla.js`). Sâm Lốc đã viết (`dev/phong-samloc.js`) nhưng TẮT SẴN, chờ chủ dự án (câu 18).
-- Đã tự chọn: hết giờ hay rớt mạng lúc hỏi báo Sâm thì tính không báo; hỏi người thật trước rồi tới máy; ván Sâm Lốc có từ hai người thật không tính điều kiện cược; đối thủ tự động Đếm Lá trong phòng nghĩ mẫu 60.
-- Còn thiếu: chưa đo thông đồng 2-3 người biết bài nhau; chưa có biên lai, lịch sử ván, dịch câu mới. Trước khi bật Sâm Lốc còn phải chặn ván nhiều người cộng tiến độ nhiệm vụ.
-
-## ĐÃ NHẬN: phòng chung Liêng, Phỏm (29/12, ca `ca-2912-1315`)
-Phiên khác vui lòng không làm trùng hai trò này.
+## Phòng chung theo lượt (29/12, ca `ca-2912-1315`) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
+- Đã viết Đếm Lá, Sâm Lốc, Phỏm (`dev/phong-demla.js`, `dev/phong-samloc.js`, `dev/phong-phom.js`). Cả ba TẮT SẴN vì người thật ngồi cùng bàn nhường nhau thì tạo chip từ nhà (câu 18). Liêng nhiều người phải đặt luật mới, chưa viết (câu 19).
+- Phòng Tiến Lên vẫn BẬT, cùng lỗ hổng đó (câu 18). Đã sửa: ván từ hai người thật không còn tính điều kiện cược, nhiệm vụ.
+- Đã tự chọn: hết giờ hay rớt mạng lúc hỏi báo Sâm thì tính không báo; hỏi người thật trước rồi tới máy; Phỏm ván đầu rút ngẫu nhiên người đi đầu; đối thủ tự động trong phòng nghĩ mẫu 60.
+- Còn thiếu: biên lai, lịch sử ván, dịch câu mới.
 
 ## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
 - Người đã đăng nhập chọn mức rồi "Vào bàn": cùng mức ngồi chung bàn, thấy nhau, đối thủ tự động có biệt danh lấp ghế và nhường khi có người vào. Rời bàn, mất mạng, hết giờ thì đánh tự động. Máy chủ chia bài, giữ chip (bảng `pb_coc`); mỗi trang chỉ nhận bài của mình. Tắt máy giữa ván thì mở lại hoàn cọc.
@@ -520,7 +518,8 @@ Câu mới hoặc còn mở (27/12):
 15. Người đang dở khuyến mãi (hay còn điều kiện hệ số 5) mà tự khóa đặt cược thì tiền nạp kẹt tới hết hạn khóa; khóa vĩnh viễn thì kẹt luôn, quản trị cũng chưa có nút gỡ. Đề xuất: cho họ bấm "Bỏ khuyến mãi để rút", chỉ mất phần thưởng chưa trả. Đồng ý không?
 16. Khách chuyển khoản trong ngày cuối của khuyến mãi, nhân viên cộng sau nửa đêm thì mất khuyến mãi. Đề xuất tính theo giờ khách chuyển. Đồng ý không?
 17. Bốn bàn chung mới (Tài Xỉu, Bầu Cua, Đua Thú, Lô Tô) trả theo mức chung cho cả người đang bị giảm tỉ lệ vì khuyến mãi nạp, trong khi 5 bàn đợt 1 có áp mức giảm: người đó sang bốn bàn này là tránh được. Áp mức giảm như đợt 1, hay không cho tính điều kiện cược ở bốn bàn này?
-18. Sâm Lốc phòng chung: mỗi ghế ăn thua với nhà (x2,1 / x2,3), bốn người nhường nhau thì cả nhóm thu về khoảng 106%. Giới hạn số người thật mỗi bàn, đổi hệ số cho bàn chung, hay bỏ phòng chung Sâm Lốc? (đang tắt)
+18. Phòng chung mà còn ghế máy: 2-3 người thật biết bài nhau thì thu về trên 100% tiền cọc. Đo được (test/phong-thongdong-do.js, test/phong-phom-do.js): Tiến Lên 113-129%, Đếm Lá 106-108%, Phỏm khoảng 112%, Sâm Lốc khoảng 106% (bốn người). Đề xuất: bàn có từ hai người thật thì người thật chỉ ăn chip của nhau (ghế máy không góp), hoặc mỗi bàn một người thật. Chọn cách nào? Tiến Lên đang bật, có tắt tạm không?
+19. Liêng nhiều người thật: cần luật mới (thứ tự nói, tố chồng) và cọc theo số cược thật. Có làm không?
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 

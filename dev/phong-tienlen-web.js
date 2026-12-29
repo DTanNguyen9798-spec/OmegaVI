@@ -7,17 +7,18 @@
   const thuong = muc => tlPrize(muc, typeof TILE === 'object' ? TILE.nay.tienlen : undefined);
   const heSam = i => x => fmt(Math.floor(x * SM_HE[i] + 1e-6));
   // K: bo luat cua tro o g/*.js; hu: chu o goc ni; cuoc: cau duoi nut Vao ban; ket: phan them cua cau bao ket qua; luat: dong them trong Luat choi
-  const MO_SAMLOC = false; // bat lai cung dong phong-samloc.js o dev.js
+  const MO_DEMLA = false, MO_SAMLOC = false; // bat lai cung dong noi: o dev.js
+  const CHI_MOT = '<li>Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi và nhiệm vụ.</li>';
   const KIEU = {
-    tienlen: { K: TL_THUONG, hu: d => `Bàn ${gonMuc(d.muc)} · ${fmt(thuong(d.muc))}`, title: 'Về nhất nhận', cuoc: () => `Mỗi ván bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(thuong(stake))} chip.`, ket: () => '', luat: () => TL_THUONG.luat },
-    demla: typeof TL_DEMLA === 'object' && { K: TL_DEMLA, hu: d => `Mỗi lá ${fmt(d.muc)}`, title: 'Giá một lá', cuoc: () => TL_DEMLA.cuoc(), luat: () => TL_DEMLA.luat,
+    tienlen: { K: TL_THUONG, hu: d => `Bàn ${gonMuc(d.muc)} · ${fmt(thuong(d.muc))}`, title: 'Về nhất nhận', cuoc: () => `Mỗi ván bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(thuong(stake))} chip.`, ket: () => '', luat: () => TL_THUONG.luat + CHI_MOT },
+    demla: MO_DEMLA && typeof TL_DEMLA === 'object' && { K: TL_DEMLA, hu: d => `Mỗi lá ${fmt(d.muc)}`, title: 'Giá một lá', cuoc: () => TL_DEMLA.cuoc(), luat: () => TL_DEMLA.luat + CHI_MOT,
       ket: d => ` ${[0, 1, 2, 3].filter(k => k !== d.g.win).map(k => `${tenGhe(d, k)} ${dlLa(d.g, k)} lá`).join(', ')}.` },
     samloc: MO_SAMLOC && typeof TL_SAMLOC === 'object' && { K: TL_SAMLOC, hu: d => d.g?.sam == null ? `Bàn ${gonMuc(d.muc)} · ${heSam(0)(d.muc)}` : `${esc(tenGhe(d, d.g.sam))} báo Sâm`, title: 'Về nhất nhận', cuoc: () => TL_SAMLOC.cuoc(),
       ket: d => { const g = d.g, hoan = d.choi && g.win !== d.toi ? d.ket.find(x => x.ghe === d.toi).lai + d.muc : 0; // so may chu da tra
         return (hoan ? ` Hoàn ${fmt(hoan)} chip cho ${SM_LA - g.hands[d.toi].length} lá bạn đã ra.` : '') + (g.sam == null ? '' : g.chan ? ` ${tenGhe(d, g.win)} chặn được Sâm của ${tenGhe(d, g.sam)}.` : ` ${tenGhe(d, g.sam)} báo Sâm thành công.`); },
       luat: () => `${TL_SAMLOC.luat.replace('bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết', 'hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết')}
       <li>Các con số trên đo khi đấu với ba ghế tự động. Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.</li>
-      <li>Ván có từ hai người thật trở lên không tính vào điều kiện cược của khuyến mãi.</li>` },
+      ${CHI_MOT}` },
   };
   const chuDau = t => esc([...t][0]?.toUpperCase() ?? '?');
   const mat = x => {

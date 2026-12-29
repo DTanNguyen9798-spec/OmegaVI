@@ -27,7 +27,7 @@ function xem(g, ghe) {
 }
 
 module.exports = {
-  tro: 'tienlen', soGhe: 4, may: MAY, chia, di, xem,
+  tro: 'tienlen', soGhe: 4, kmMotNguoi: true, may: MAY, chia, di, xem,
   coc: muc => muc, tra: (g, ghe, muc, tile) => g.win === ghe ? tlPrize(muc, tile) : 0,
   luot: g => g.turn, xong: g => g.done, thang: g => g.win,
   tuDong: (g, ghe) => ({ la: tlMayDi(g, ghe, MAU) }), MAY, boBai,

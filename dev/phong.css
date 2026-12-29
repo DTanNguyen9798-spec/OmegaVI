@@ -6,3 +6,9 @@
 #dlg.pb .tl-info b{max-width:96px;overflow:hidden;text-overflow:ellipsis;margin-inline:auto;width:fit-content}
 #dlg.pb .tl-info em{max-width:110px;overflow:hidden;text-overflow:ellipsis;margin-inline:auto}
 @media(max-height:500px) and (orientation:landscape){#dlg.pb .tl-felt>.pb-roi{top:auto;bottom:10px;right:44px}}
+/* Phom: nut Roi ban nam ben trai noc bai */
+#dlg.pb .pm-mid>.pb-roi{position:absolute;z-index:2;left:2px;top:4px;min-height:40px;max-width:74px;padding:2px 8px;font-size:12px}
+#dlg.pb .pb-hang{display:flex;gap:8px;align-items:center;justify-content:center}
+#dlg.pb .pm-seat b{overflow:hidden;text-overflow:ellipsis}
+#dlg.pb .pm-seat .pb-chu{position:relative}
+#dlg.pb .pb-them{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#ffe9b0}

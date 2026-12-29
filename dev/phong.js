@@ -3,7 +3,7 @@
 //
 // Bo noi: { tro, soGhe, may: [biet danh], coc(muc) chip giu moi nguoi moi van, tra(g, ghe, muc, tile) chip tra lai khi xong, chia(muc, gheTruoc|null, rnd, [ghe co nguoi that]) -> g,
 //   luot(g) -> ghe, xong(g), thang(g) -> ghe di truoc van sau, di(g, ghe, lenh) -> cau thong bao | null neu sai, tuDong(g, ghe) -> lenh, xem(g, ghe|null),
-//   kmMotNguoi: van co tu hai nguoi that thi khong tinh vao dieu kien cuoc cua khuyen mai (khongTinhKm) }
+//   kmMotNguoi: van co tu hai nguoi that thi khong tinh vao dieu kien cuoc cua khuyen mai (khongTinhKm) va nhiem vu }
 //
 // Pha cua phong: 'cho' (doi nguoi bam San sang), 'choi', 'ket' (xem ket qua). Van dang choi giu danh sach nguoi RIENG (van.ai): roi ban hay nguoi moi vao
 // khong doi ai dang ngoi trong van. Chip: tru khoi vi luc chia (pb_coc), tra luc xong van; so_du.live giu phan dang treo de so doi chieu van khop.
@@ -59,7 +59,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
         const cu = JSON.parse(p.w), w = structuredClone(cu), truoc = w.played, them = Math.min(tra, Number.MAX_SAFE_INTEGER - w.chip);
         w.chip += them; w.played++; w.log = [[P.tro, tra - coc], ...(w.log || [])].slice(0, 20);
         const so = w.so?.[P.tro] || [0, 0, 0]; w.so = { ...w.so, [P.tro]: [so[0] + coc, so[1] + them, so[2] + 1] };
-        w.prog ||= {}; skTien(w.prog, cfg.promos, P.tro); countPlays(truoc, w);
+        w.prog ||= {}; if (!boKm) skTien(w.prog, cfg.promos, P.tro); countPlays(truoc, w);
         live(a.pid, -coc); if (them) { store.lyDo?.(a.pid, 'chip', them, `van:${P.tro}`, v.id); traVe(a.pid, them, v.luc); }
         const ghi = () => { chot(p, cu, w); putW(p, w); }; boKm ? khongTinhKm(a.pid, ghi) : ghi();
       }

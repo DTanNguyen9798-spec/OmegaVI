@@ -246,7 +246,7 @@ test('review: còn ván ở phòng chơi chung thì chưa nhận được', asyn
 });
 
 for (const [tro, pt] of [['demla', 0], ['samloc', 10]]) test(`phòng chung ${tro}: ván vào trước khi nhận khuyến mãi không được tính, ván sau tính đúng tỉ lệ của trò, trần mỗi ván vẫn chặn`, async t => {
-  let gio = Date.now(); const m = await mo(t, { app: { phong: { samloc: true, tick: 0, nay: () => gio, gom: 100, luot: 100, mayIt: 1, mayNhieu: 1, mat: 1e9, ket: 100, ngoi: 1e9 } } }), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_that'), gd = (await a.nap(p, 100000), await a.nap(p, 100000)); // khoan dau: thua van dau van con du chip de nhan
+  let gio = Date.now(); const m = await mo(t, { app: { phong: { demla: true, samloc: true, tick: 0, nay: () => gio, gom: 100, luot: 100, mayIt: 1, mayNhieu: 1, mat: 1e9, ket: 100, ngoi: 1e9 } } }), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_that'), gd = (await a.nap(p, 100000), await a.nap(p, 100000)); // khoan dau: thua van dau van con du chip de nhan
   const P = () => [...m.app.phong.phong.values()][0], toi = async pha => { for (let i = 0; i < 2000; i++) { if (P()?.pha === pha) return; gio += 200; m.app.phong.nhip(); } assert.fail('chờ quá lâu'); }, dat = tro === 'demla' ? 2600 : 100;
   assert.equal((await p.post('phong/vao', { uid: p.id, tro, muc: 100 })).status, 200); await toi('choi');
   assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/);

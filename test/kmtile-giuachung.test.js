@@ -118,7 +118,6 @@ test('Chromium: Đếm Lá: vẽ lại bàn sau khi chia và đánh vẫn ghi m�
   const ghi = "[[...document.querySelectorAll('#body .tl-rules li')].map(x => x.textContent).find(x => x.includes('phế')), document.querySelectorAll('#body .km-chu').length, /Mức phế của bạn ở trò này: 15%/.test(document.querySelector('#body .km-chu')?.textContent)]";
   const dung = async () => { const [li, n, co] = await c.chay(ghi); assert.match(li, /trừ 15% phế/); assert.deepEqual([n, co], [1, true]); };
   await dung();
-  await bam(c, '#pb-rieng'); await dung(); // dang nhap thi Dem La mo phong chung (dev/phong.js), test nay cua ban rieng
   await bam(c, '#tl-deal'); await c.toiKhi("!!w.live.demla?.van && !!document.querySelector('#body .tl-felt .tl-pot')", 'chưa chia bài'); await dung();
   await c.chay('tlRender()'); await dung(); assert.deepEqual(c.loi, []);
 });
