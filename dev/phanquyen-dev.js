@@ -15,6 +15,7 @@ const MUC = [
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
   // Khong vai nao co san: mac dinh chi Chu, Chu giao them o trang Phan quyen
   m('mucban', 'Bản DEV', 'Mức cược Casino Live', { xem: ['Mức cược từng bàn Casino Live.', 'GET mucban'] }, { chu: 'Đổi mức cược từng bàn' }),
+  m('banmay', 'Bản DEV', 'Máy ở bàn chung', { xem: ['Số máy ngồi ở từng bàn chung.', 'GET banmay'] }, { chu: 'Bật tắt, đổi số máy ở bàn chung' }),
   m('kmtile', 'Bản DEV', 'Tỉ lệ trả riêng và khuyến mãi giảm tỉ lệ trả (giả lập)', { xem: ['Bật tắt và điểm khuyến mãi giảm tỉ lệ trả; tỉ lệ trả riêng từng tài khoản.', 'GET qt/kmtile', 'GET qt/tk'] }, { chu: 'Đổi khuyến mãi giảm tỉ lệ trả, tỉ lệ trả riêng từng tài khoản' }),
   // Mac dinh chi Chu
   m('quansat', 'Bản DEV', 'Người chơi đang ở đâu, xem phòng', { xem: ['Người chơi có online không, đang mở trò nào; vào xem công khai phòng Casino Live họ đang ngồi.', 'GET quansat', 'GET quansat/nghe'] }, { can: ['nguoi.xem'] }),
@@ -25,6 +26,7 @@ const CHI_CHU = [
   ['Hệ số điểm và ngưỡng cả hệ thống của lệnh phải qua duyệt', 'POST pt/nguong'],
   ['Trần dung lượng tệp quảng cáo của trang', 'POST qct/tran'],
   ['Đổi mức cược bàn Casino Live', 'POST mucban'],
+  ['Đổi số máy ở bàn chung', 'POST banmay'],
   ['Bật tắt khuyến mãi giảm tỉ lệ trả, đổi điểm', 'POST qt/kmtile'],
   ['Đổi tỉ lệ trả riêng của từng tài khoản', 'POST qt/tk'],
   ['Đầu tư mô phỏng', 'GET dt', 'POST dt/cau', 'POST dt/day', 'POST dt/goi', 'POST dt/xem'],

@@ -5,7 +5,7 @@
 import hashlib, io, json, os, re
 from PIL import Image
 N = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(N); RA = os.path.join(A, 'canho', 'lop')
-CO = {'duoi': .9, 'cua': .81, 'cuadong': .83} # co ve o man 375px / khung goc, cong 10%
+CO = {} # khong thu nho khung nao: do hoa Cao tren dien thoai DPR 3 ve toi 3 px moi don vi
 ma = open(os.path.join(A, '..', '..', 'g', 'luoi.js'), encoding='utf8').read()
 CA = {m[1]: (int(m[2]), int(m[3])) for m in re.finditer(r'^  (\w+): \[(\d+), (\d+), -', ma.split('const LU_ANH')[1].split('\n};')[0], re.M)}
 os.makedirs(RA, exist_ok=True); bam = {}; tong = {}

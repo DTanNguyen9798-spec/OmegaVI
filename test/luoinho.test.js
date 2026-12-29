@@ -9,7 +9,7 @@ test('mọi loài đủ bản nhẹ, nửa số khung, khung không nhỏ hơn c
   for (const [d, t, len, m, quang] of CA) for (const u of ['', 'b', ...(quang ? ['q'] : [])]) {
     const n = `canho/lop/${t}${u}.webp`, g = `${d}/lop/${t}${u}.webp`, [w, h] = co(n), [gw, gh] = co(g), hang = Math.ceil(m[0] / m[1]), hangNho = Math.ceil(m[0] / 2 / m[1]); cang.push(`${t}${u}.webp`);
     assert.equal(m[0] % 2, 0, t); assert.equal(w % m[1] + h % hangNho, 0, n); assert.ok(Math.abs(w / m[1] / (h / hangNho) / (gw / m[1] / (gh / hang)) - 1) < .015, `${n} lệch tỉ lệ`);
-    if (!u) assert.ok(w === gw || w / m[1] >= m[4] / 100 * len * .62 * 1.5, `${n} mờ`); // luSize: s nho nhat .62, canvas toi da 1,5
+    if (!u) assert.ok(w === gw || w / m[1] >= m[4] / 100 * len * .62 * 1.5, `${n} mờ`); // luSize: s nho nhat .62; do net 1,5 la toi thieu chap nhan
     const x = nang[d] ||= [0, 0]; x[0] += fs.statSync(path.join(A, g)).size; x[1] += fs.statSync(path.join(A, n)).size;
   }
   for (const d in nang) assert.ok(nang[d][1] < nang[d][0] * .55, d); assert.deepEqual(fs.readdirSync(path.join(A, 'canho/lop')).sort(), cang.sort());

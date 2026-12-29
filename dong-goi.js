@@ -93,5 +93,5 @@ function dongGoi(ra) {
   fs.writeFileSync(path.join(ra, KIEM), dong.join('\n') + '\n'); // tren may chu: sha256sum -c kiem-tra.txt
   return { ra, ds };
 }
-module.exports = { dongGoi, gop, CAM };
+module.exports = { dongGoi, gop, boDev, CAM };
 if (require.main === module) try { const { ra, ds } = dongGoi(process.argv[2] || path.join(ROOT, 'dist/live')); console.log(`Đã đóng gói ${ds.length} tệp vào ${ra}\nKiểm trên máy chủ: sha256sum -c ${KIEM}`); } catch (e) { console.error(e.message); process.exit(1); }

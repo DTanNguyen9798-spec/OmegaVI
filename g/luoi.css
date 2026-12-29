@@ -154,3 +154,5 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
   .lu-tro .lu-stage{height:calc(96dvh - 230px)}
 }
 @media(max-width:400px){.lu-tro[data-vung=mientay] h2{font-size:22px}}
+/* Man doc hep: bon muc dan cung Doi Phao va Keo luoi phai vua mot hang */
+@media (max-width:430px){.lu-tro .lu-bar{gap:4px}.lu-tro .lu-bets{gap:4px}.lu-tro .lu-bets button{width:38px;height:38px;font-size:13px}.lu-tro .lu-bar .go{padding:4px 7px!important;font-size:13px;min-width:0}}

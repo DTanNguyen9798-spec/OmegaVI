@@ -1,0 +1,50 @@
+/* Ban chung (chi DEV): bang nguoi trong ban, hang chip theo muc ban, muc Casino Live chi con cong ngoai */
+.bc-ban{flex:none;margin:4px 0;padding:6px 10px;border-radius:10px;background:rgba(8,6,14,.82);border:1px solid rgba(255,216,107,.35);color:#f6efdd;font-size:13px;line-height:1.35;text-align:left;position:relative;z-index:6}
+.bc-ban .bc-dau{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.bc-ban .bc-gio{font-weight:800;color:#ffd86b}
+.bc-ban .bc-muc{margin-left:auto;opacity:.7}
+.bc-ban ul{list-style:none;margin:4px 0 0;padding:0;max-height:5.6em;overflow-y:auto}
+.bc-ban li{display:flex;gap:8px;align-items:baseline;margin:0}
+.bc-ban li b{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-ban li.minh b{color:#ffd86b}
+.bc-ban li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
+.bc-ban li em{font-style:normal;font-weight:800;color:#c9c2d6}
+.bc-ban li em.an{color:#5ee08a}
+.bc-ban .bc-hu{margin:2px 0 0;color:#ffd86b}
+.bc-chip{flex:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0;position:relative;z-index:6}
+.bc-chip button{min-width:52px;min-height:40px;border-radius:999px;border:2px solid #ffd86b;background:#1d1428;color:#fff;font-weight:800;cursor:pointer;padding:0 8px}
+.bc-chip button[aria-pressed=true]{background:#ffd86b;color:#2a1400}
+#dlg.bc-chung .chips{display:none}
+.bc-khach{margin:2px 0;font-size:13px;opacity:.75}
+.bc-ngoai{margin:0 0 10px;padding:14px;border-radius:12px;border:1px dashed rgba(255,216,107,.45);text-align:center}
+.bc-ngoai p{margin:2px 0}
+/* Ban Baccarat, Rong Ho phu kin man: bang nguoi nam duoi thanh ten, mat ni co lai, khong de len la bai */
+.bnc>.bc-ban{margin:94px 6px 0}
+.bnc .bn-dock .bc-chip{margin:0}
+@media(min-aspect-ratio:1/1) and (max-height:520px){.bnc>.bc-ban{position:absolute;margin:0;top:46px;left:6px;width:min(230px,28%);max-height:32%;overflow:hidden}.bnc .bc-chip button{min-height:30px;min-width:40px}}
+@media(min-aspect-ratio:1/1) and (min-height:521px){.bnc>.bc-ban{position:absolute;margin:0;top:56px;left:8px;width:min(300px,26%)}.bnc>.bc-ban ul{max-height:11em}}
+/* Hieu ung tren o cuoc (banchung-hieuung.js): lop phu ca man, khong nhan cu cham */
+.hu-lop{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.hu-lop *{pointer-events:none}
+.hu-tong,.hu-chip,.hu-noi{position:absolute;left:0;top:0}
+.hu-chip{will-change:transform}
+.hu-lop{contain:strict}
+.hu-tong{display:flex;align-items:flex-end;gap:3px;white-space:nowrap}
+.hu-tong[hidden]{display:none}
+.hu-tong b{font:800 13px/17px 'Baloo 2',sans-serif;padding:0 6px;border-radius:9px;background:rgba(6,4,10,.86);border:1px solid var(--hu2);color:var(--hu2);font-variant-numeric:tabular-nums}
+.hu-chong{display:flex;flex-direction:column-reverse;align-items:center;height:22px;width:13px}
+.hu-chong i,.hu-chip{display:block;border-radius:50%;background:radial-gradient(circle,var(--hu1) 0 38%,#fff 40% 46%,var(--hu1) 48% 62%,transparent 63%),repeating-conic-gradient(#fff 0 18deg,var(--hu1) 18deg 45deg)}
+.hu-chong i{width:13px;height:6px;margin-bottom:-3.5px;box-shadow:0 1px 0 #000a}
+.hu-chip{width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 0 0 1px var(--hu2),0 3px 5px #0009}
+.hu-tong.nho b{font-size:10px;line-height:13px;padding:0 3px}
+.hu-tong.nho .hu-chong{display:none}
+.hu-tong.thua{opacity:.35;transition:opacity .5s .5s}
+.hu-tong.an b{background:var(--hu2);color:#2a1200}
+.hu-an{position:absolute;border-radius:14px;box-shadow:0 0 0 2px var(--hu2),0 0 22px 6px var(--hu2),inset 0 0 26px var(--hu2);animation:huAn .7s ease-in-out infinite alternate;text-decoration:none}
+@keyframes huAn{from{opacity:.25}to{opacity:.85}}
+.hu-noi{font:800 18px/22px 'Baloo 2',sans-serif;font-style:normal;color:#8dffb0;text-shadow:0 0 6px #000,0 2px 2px #000;white-space:nowrap}
+.hu-dem{position:absolute;left:0;right:0;top:36%;text-align:center;font:900 76px/1 'Baloo 2',sans-serif;color:var(--hu2);-webkit-text-stroke:2px #3a0a00;text-shadow:0 0 24px var(--hu1),0 4px 8px #000}
+.hu-dem:empty{display:none}
+@media(prefers-reduced-motion:reduce){.hu-an{animation:none;opacity:.6}}
+/* Rong Ho ban DEV: bo hinh dau rong, dau ho (chu du an 29/12) */
+.g-longho .bn-thu{display:none}

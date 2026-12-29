@@ -28,6 +28,8 @@ async function moSanh(t) {
   t.after(async () => { app.server.closeAllConnections(); await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const c = await moChrome(t);
+  // Muc Casino Live cua DEV chi con cong ngoai (dev/banchung.js). Bai nay thu ban Live dung san (ban LIVE van co): chan tep do lai
+  await c.lenh('Network.enable'); await c.lenh('Network.setBlockedURLs', { urls: ['*/dev/banchung*'] });
   await c.lenh('Page.navigate', { url: `http://127.0.0.1:${app.server.address().port}/` }); await c.toiKhi("document.readyState === 'complete'", 'trang không tải');
   await c.chay(`(async () => {
     localStorage.setItem('omegavi_tuoi', 'du');
