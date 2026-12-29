@@ -587,7 +587,7 @@ test('ban ca: gui lap khong tinh hai lan; loat sai, thieu chip, muc cu, muc hu c
   assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] })).st, 400); const s = await banCa(app, a, 'luoi', 'ban', { dan: [[200, 'com', 0]] }); assert.equal(s.st, 200, JSON.stringify(s));
   datCau(app, { off: ['luoi'] }); assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[200, 'com', 0]] })).st, 403); assert.equal((await banCa(app, a, 'luoi', 'keo')).st, 200, 'tro tat van keo duoc me dang do');
   assert.equal(a.w().chip, 1000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
-  assert.deepEqual(hopLuat('luSanhDs().flatMap(x => x.muc)').join(), '100,500,1000,5000', 'hop luat ve mac dinh');
+  assert.deepEqual(hopLuat('luSanhDs().flatMap(x => x.muc)').join(), '100,200,300,500,1000,2000,3000,5000', 'hop luat ve mac dinh');
   // Me cu do trinh duyet giu: khong ghi de
   app.q("UPDATE players SET w = json_set(w, '$.live.mientay', json(?)) WHERE id = ?").run(JSON.stringify({ done: false, bet: 500, back: 0, shots: 1, air: 0, airN: 0, got: {} }), a.id);
   assert.equal((await banCa(app, a, 'mientay', 'ban', { dan: [[100, 'ech', 0]] })).st, 400); assert.equal(a.w().live.mientay.bet, 500);

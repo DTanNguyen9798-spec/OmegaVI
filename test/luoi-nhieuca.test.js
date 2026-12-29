@@ -43,7 +43,7 @@ test('nhieu ca hay it ca, sung nao, phao, don danh: tra ve ly thuyet moi chip ti
 
 test('bang chon sung: di qua moi muc dan cua cac sanh, doi sanh khi can, khong dung chip', () => {
   const r = chay(`w.chip = 1000; const ds = luMoiMuc(); luChonMuc(5000); const a = [luBet, luSanh().id]; luChonMuc(100); luChonMuc(77); return [ds, a, luBet, luSanh().id, w.chip];`);
-  assert.deepEqual(r, [[100, 500, 1000, 5000], [5000, 'lon'], 100, 'thuong', 1000]);
+  assert.deepEqual(r, [[100, 200, 300, 500, 1000, 2000, 3000, 5000], [5000, 'lon'], 100, 'thuong', 1000]);
 });
 
 test('bang he so moi vung giu nguyen: lam dong ca chi doi so con moi dan', () => {
@@ -77,4 +77,22 @@ test('sung nguoi choi giua day (co may hay khong), mot dan noi duoi tren cung mo
   assert.deepEqual(r.gx, [.5, .5]);
   assert.equal(r.duong, 1);
   assert.ok(r.u.every((u, i) => !i || u < r.u[i - 1]), 'con sau di sau con truoc: ' + r.u);
+});
+
+test('tam muc dan mac dinh, bon muc moi sanh: moi muc mot khau sung, mot vien dan, mot mau va co rieng, lon dan theo muc', () => {
+  const g = require('./load.js').load('g/luoi.js');
+  const r = JSON.parse(g.run(`JSON.stringify({ bac: LU_BETS.map(luBac), cap: LU_BETS.map(luCap), la: [luBac(1), luBac(150), luBac(9e4)], ten: LU_BETS.map(luTenDu), mau: LU_MUC.map(String), d: LU_CO.map(x => x.d), dan: LU_CO.map(x => x.dan), net: LU_CO.map(x => x.net), kit: LU_KIT.length, dk: LU_DANKIT.length })`));
+  assert.deepEqual(r.bac, [0, 1, 2, 3, 4, 5, 6, 7]); assert.deepEqual(r.cap, [0, 0, 1, 1, 2, 2, 3, 3]); assert.deepEqual(r.la, [0, 0, 7]);
+  assert.equal(new Set(r.ten).size, 8); assert.equal(new Set(r.mau).size, 8); assert.equal(r.kit, 8); assert.equal(r.dk, 8);
+  for (const k of ['d', 'dan', 'net']) assert.ok(r[k].every((v, i) => !i || v > r[k][i - 1]), k);
+});
+
+test('ghe may ban ca: ban DEV mang biet danh khac nhau, goi LIVE van ghi Máy 1, 2, 3 va khong con biet danh', () => {
+  const fs = require('node:fs'), path = require('node:path'), { load } = require('./load.js'), { boDev } = require('../dong-goi.js');
+  const src = fs.readFileSync(path.join(__dirname, '../g/luoi.js'), 'utf8'), live = boDev('g/luoi.js', src);
+  assert.doesNotMatch(live, /luBiDanh|LU_BIDANH/);
+  const ten = ma => { const g = load(); g.run(ma); return JSON.parse(g.run(`window.rand = (a, b) => (a + b) / 2; lu = { W: 800, H: 500, s: 1, coMay: true }; luBan(); const a = lu.may.map(m => m.ten); lu.W = 500; luBan(); JSON.stringify([a, lu.may.map(m => m.ten)])`)); };
+  const [a, sau] = ten(src);
+  assert.equal(new Set(a).size, 3); assert.ok(a.every(t => !/Máy/.test(t)), a.join()); assert.deepEqual(sau, a, 'doi co man khong doi ten');
+  assert.deepEqual(ten(live)[0], ['Máy 1', 'Máy 2', 'Máy 3']);
 });

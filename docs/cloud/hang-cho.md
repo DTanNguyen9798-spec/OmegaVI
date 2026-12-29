@@ -759,6 +759,12 @@ Năm bước của luật:
 3. Giao diện: 45 trò DEV, sảnh, `/dev` ở 360x740, 844x390, 1366x768; không lỗi console.
 4. Review bởi agent khác người viết: các commit chưa ai xem và phần sửa của ca này.
 5. Test: thêm cho từng lỗi.
+## Bắn cá: nét trên điện thoại, 8 mức đạn, mỗi mức một súng một đạn (agent, 29/12) — XONG, CHƯA GỘP, CHƯA REVIEW
+- Mờ do canvas bị chặn ở 1,5 px/điểm trên máy DPR 3. Mức Cao nay vẽ tới DPR 3, trần 3,2 triệu điểm ảnh (`DH.dprCa`); Vừa, Nhẹ giữ nguyên. Ba con duoi, cua, cuadong không còn thu nhỏ ở bản nhẹ.
+- Chưa dựng lại hình cá gấp đôi: một khung badau 1360 px mất 55 s (680 px mất 29 s), dải khung sẽ thành 7140x7920 (vượt trần 4096 px của GPU điện thoại, khoảng 226 MB giải nén). Nền (1500x900) cũng chưa dựng lại.
+- Mức mặc định: Thường 100, 200, 300, 500; Lớn 1000, 2000, 3000, 5000. Mức thấp nhất, cao nhất và tỉ lệ trả không đổi. Trò đã đặt mức riêng ở quản trị thì giữ mức đó.
+- DEV: ghế máy bàn cá mang biệt danh (yêu cầu chủ dự án); LIVE vẫn ghi "Máy 1..3".
+
 
 ## Bàn chung cho trò của sảnh (chủ dự án giao 29/12, chỉ DEV)
 
