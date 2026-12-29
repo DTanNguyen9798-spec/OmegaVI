@@ -239,7 +239,7 @@ class DieuHanh {
     return this.lam('Chuyển máy', async () => {
       const cu = this.canDung(this.tt.dangDung), tc = taoTrinhChuyen(o.loai ?? 'cung-may', this), s = tc.sanSang(); if (!s.co) loi(s.lyDo);
       const ten = chu(o.ten, 'Tên máy mới'), { cong, tenMien } = CH.kiemSua({ cong: o.cong, ...(o.diaChi && { tenMien: o.diaChi }) }, cu.cheDo), nguon = path.join(cu.duLieu, kho.DB);
-      if (!fs.existsSync(nguon)) kho.donDo(cu.duLieu);
+      kho.donDo(cu.duLieu); // tu thoat khi khong co dau khoi phuc do
       if (!fs.existsSync(nguon)) loi('Máy đang dùng chưa có dữ liệu để chuyển.');
       this.donChepDo(); CH.doc(cu.cauHinh); const khac = /* tep cau hinh hong thi biet ngay */ this.tt.may.filter(m => m !== cu);
       // Thu muc may moi: chua co, rong, hoac cua may da co trong danh sach / do cong cu tao ra

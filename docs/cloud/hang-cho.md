@@ -139,7 +139,7 @@ Phiên khác (commit 7c4ad31, bb1c7ec, f07a327) sửa cùng lúc; đã gộp, kh
 
 Vòng cuối ca: sửa luật Mậu Binh, bàn cá lộ dấu mã ở DEV; trang Phân quyền ghi đúng ngưỡng; gộp nhánh máy `claude/dung-hinh-local` (tới 386b45e, không xung đột); sửa `may-chu` trên Linux (test xóa thư mục trước khi tắt máy chủ; tiến trình đã chết bị coi là còn sống).
 
-Sau đó: review mã nhánh máy, sửa công cụ máy chủ (mất tên miền khi chuyển máy, biến môi trường bị bỏ im, khôi phục bị ngắt lẫn khóa, bảo trì trừ lượt nạp, thiếu nhật ký); soi ba cỡ màn, sửa băng nổ hũ đè menu/chat và số cổng. Còn: chuyển máy bị ngắt đúng lúc nạp dữ liệu rồi chuyển lại cùng máy đích ghi đè `dang-khoi-phuc.json` (đọc mã, dữ liệu cũ còn ở `giu-lai-…`); ở 360px nút DEV "Thử kết quả" đè đầu tên vài trò, bong bóng chat che một phần chip lọc Casino Live; khách vào sảnh DEV có lỗi 401 `/api/ht/toi` ở console.
+Sau đó: review mã nhánh máy, sửa công cụ máy chủ (mất tên miền khi chuyển máy, biến môi trường bị bỏ im, khôi phục bị ngắt lẫn khóa, bảo trì trừ lượt nạp, thiếu nhật ký); soi ba cỡ màn, sửa băng nổ hũ đè menu/chat và số cổng. Còn (việc `dang-khoi-phuc.json` bị ghi đè đã sửa ở 5270246): ở 360px nút DEV "Thử kết quả" đè đầu tên vài trò, bong bóng chat che một phần chip lọc Casino Live; khách vào sảnh DEV có lỗi 401 `/api/ht/toi` ở console.
 
 Đợt cuối: review các bản sửa rồi sửa nốt `may-chu` (chuyển máy giữ HTTPS, PROXY, HOST; khôi phục bị ngắt không mất dấu), bàn cá mức riêng không bị nghi oan, lỗi 401 của khách ở DEV, nút "Thử kết quả" và chip lọc ở 360px.
 
@@ -743,3 +743,19 @@ Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms 
 - `GET /api/may-chu/trang-thai`: chỉ trả cho yêu cầu từ chính máy chủ, không qua proxy; người ngoài nhận 404.
 - Hỗ trợ: mức 60 tin/giờ theo cột `ht_phieu.chat` đặt lúc mở từ khung chat, không theo tiêu đề. Phiếu chat cũ không có cờ: khung chat mở phiếu mới. Gọi API tay vẫn đặt được cờ (trần 30 tin mỗi phiếu, 5 phiếu mỗi ngày vẫn giữ).
 - Khách mở chat DEV bị 401: đã sửa sẵn ở 13bb181, không đổi gì.
+
+## Ca `ca-2912-0815` (29/12, từ 08:15 UTC): review các commit chưa ai xem rồi sửa (DEV) — CHƯA GỘP
+Đã làm:
+- Review ed1ca5b (chặn điểm âm): không thấy lỗi; câu ở trang quản trị nay ghi "trừ Tiến Lên, Đếm Lá, Phỏm".
+- Review 13bb181, d2e6317: không thấy lỗi bảo mật, quyền. Sửa hai lỗi nhẹ: phiếu chat cũ biến khỏi khung chat sau khi thêm cột `chat`; sao lưu có thể thiếu phần `-wal` nếu lần dọn khôi phục dở bị ngắt.
+- Băng nổ hũ đè nút "Thử kết quả" (DEV; 33 trò ở 1366px, 32 ở 360px): đã hết.
+- Thêm test cho lỗi khôi phục khi chuyển máy (lỗi đã sửa từ trước).
+
+Để ý, chưa sửa: CSDL đã mở bằng bản d2e6317 trước ca này thì phiếu chat cũ không được đánh dấu lại (DEV, mức nhẹ); khi còn `dang-khoi-phuc.json` mà máy chủ mở tay, sao lưu nay báo lỗi đòi tắt máy chủ; ở 360px băng nổ hũ che một phần nút "Đồ hoạ" của Baccarat khoảng 6 giây (vẫn bấm được).
+
+Năm bước của luật:
+1. Test, nhánh dở: `node --test` toàn bộ đạt; không có nhánh bàn giao mới.
+2. Nạp việc: không có yêu cầu mới trong kho; việc còn lại nằm ở "Chờ bạn".
+3. Giao diện: 45 trò DEV, sảnh, `/dev` ở 360x740, 844x390, 1366x768; không lỗi console.
+4. Review bởi agent khác người viết: các commit chưa ai xem và phần sửa của ca này.
+5. Test: thêm cho từng lỗi.
