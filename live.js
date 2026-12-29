@@ -211,14 +211,16 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   const so = n => Number.isSafeInteger(n) && n > 0 ? n : loi(400, 'Số chip không hợp lệ.');
   const sauDo = (b, pid) => { doi(b, pid); setImmediate(() => { if (!dung) gui1(b, pid); }); }; // sau khi giao dich da xong
   function moCuoc(b, van) { if (van !== b.van || b.pha !== 'dat' || Date.now() >= b.den) loi(409, 'Đã khóa cược, đợi ván sau.', { khoa: true }); }
-  function dat(c) {
+/*{DEV*/  // Ban dang mo giu muc luc mo (g/tile.js), dong mo lai moi lay muc moi (moLai); van dang chay co the con giu muc cu (can) toi van sau
+  const cauDoiMuc = (can, moLai, gui) => 'Tỉ lệ trả vừa đổi. ' + (moLai === can ? 'Đóng bàn rồi mở lại.' : gui === moLai ? 'Đợi ván sau.' : 'Đóng bàn rồi mở lại. Đợi ván sau.');
+/*LIVE:}*/  function dat(c) {
     dungNguoi(c);
     const { ma, van, cua } = c.body, pid = c.player.id, b = banVao(c.body.ban, pid);
     if (typeof ma !== 'string' || !/^[\w-]{8,40}$/.test(ma)) loi(400, 'Thiếu mã lệnh.');
     if (q('SELECT 1 FROM lv_lenh WHERE pid = ? AND ma = ?').get(pid, ma)) return { ...toi(b, pid), lap: true }; // gui lap: khong tru lan nua
     moCuoc(b, van);
 /*{DEV*/    const rieng = b.cuoc.has(pid) ? b.cuoc.get(pid).tile : mucNguoi?.(pid, b.goc);
-/*LIVE:}*/    if ('tile' in c.body && c.body.tile !== (/*{DEV*/rieng ?? /*LIVE:}*/b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
+/*LIVE:}*/    if ('tile' in c.body && c.body.tile !== (/*{DEV*/rieng ?? /*LIVE:}*/b.tile ?? null)) loi(400, /*{DEV*/cauDoiMuc(rieng ?? b.tile ?? null, mucNguoi?.(pid, b.goc) ?? tile(b.goc) ?? null, c.body.tile)/*LIVE:'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.'}*//*{DEV*/, { doiMuc: true }/*LIVE:}*/);
     const l = cua !== null && typeof cua === 'object' && !Array.isArray(cua) ? Object.entries(cua) : [];
     const [mucMin, mucMax] = b.muc ?? [IT_NHAT, TOI_DA]; // muc chot luc mo van; khong co muc rieng thi chi giu muc chung cua ca sanh
     if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= mucMin && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${mucMin.toLocaleString('vi-VN')} chip.`);
