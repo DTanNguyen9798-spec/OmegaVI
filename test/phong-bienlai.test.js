@@ -44,8 +44,8 @@ test('cam kết trước khi chia, hạt chỉ mở sau ván; mỗi người m�
     assert.equal(T.doiChieu({ c: camKet, h }, { ...v, live: true }), 'khop');
     const chu = JSON.stringify([v, dong]); for (const ten of ['lan_1', 'binh_2', '"pid"', ...P.van.ai.filter(y => !y.pid).map(y => y.ten)]) assert.ok(!chu.includes(ten), ten);
     const r = tinhLai(v); assert.equal(r.tt, 'khop', JSON.stringify(r)); assert.equal(r.luatDoi, false);
-    // Sua bien lai thi phai lo ra
-    for (const sua of [y => { y.kq.win = (y.kq.win + 1) % 4; }, y => { y.tra += 1; }, y => { y.kq.nuoc.pop(); }, y => { y.congBang.rut[3][1] ^= 1; }, y => { y.buoc[0].cuoc.ghe = (y.kq.win + (y.tra ? 1 : 0)) % 4; }]) { const y = J(v); sua(y); assert.equal(tinhLai(y).tt, 'lech', sua.toString()); }
+    // Sua bien lai thi phai lo ra (toi trang: van khong co nuoc nao, khong co gi de bo)
+    for (const sua of [y => { y.kq.win = (y.kq.win + 1) % 4; }, y => { y.tra += 1; }, ...(v.kq.nuoc.length ? [y => { y.kq.nuoc.pop(); }] : []), y => { y.congBang.rut[3][1] ^= 1; }, y => { y.buoc[0].cuoc.ghe = (y.kq.win + (y.tra ? 1 : 0)) % 4; }]) { const y = J(v); sua(y); assert.equal(tinhLai(y).tt, 'lech', sua.toString()); }
   }
   assert.equal((await bl(c, van)).st, 404, 'người ngoài không xem được'); assert.deepEqual(await ds(c), []);
   assert.equal((await m.khach()('GET', 'bienlai/mot?van=' + van)).st, 401);
