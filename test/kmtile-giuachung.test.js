@@ -79,7 +79,8 @@ test('Chromium: Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm: đổi mức cượ
 
 test('Chromium: đang tự quay mà khuyến mãi bắt đầu: dừng tự quay, không ván nào tính ở mức người chơi chưa thấy', MO, async t => {
   const m = await moSanh(t), { c } = m; await c.chay("play('denlong'); stake = 100; slAuto = 50; slSpin()"); await c.toiKhi('ds.length >= 1', 'chưa quay'); m.batDau();
-  await c.toiKhi("/^Tỉ lệ trả vừa đổi/.test(document.querySelector('#body .msg')?.textContent)", 'không báo mức mới');
+  // Van dau co khi trung vong quay mien phi (khoang 2%), dien lau hon thoi gian cho: cham khung de bo qua phan dien, nhu nguoi choi
+  await c.toiKhi("(slBusy && $('slBoard')?.onclick(), /^Tỉ lệ trả vừa đổi/.test(document.querySelector('#body .msg')?.textContent))", 'không báo mức mới');
   assert.deepEqual(await c.chay('[slAuto, slBusy]'), [0, false]); const n = m.muc().length; await nghi(2500); assert.equal(m.muc().length, n); assert.ok(m.muc().every(x => x[1] === null));
 });
 
