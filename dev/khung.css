@@ -48,6 +48,12 @@ html body #dlg:has(#devBang:not(:empty))>#noHu .nh-hinh{width:34px;height:34px}
 @media(max-width:560px){#dlg:not(.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang{text-align:left}#dlg:not(.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang>button{margin-left:14px!important}
 html body #dlg:has(#devBang:not(:empty))>#noHu{left:auto;right:58px;max-width:calc(100% - 196px);flex-direction:column;justify-content:center;gap:1px;padding:0 8px}
 html body #dlg:has(#devBang:not(:empty))>#noHu .nh-hinh{display:none}
-/* Năm trò có tên nằm ngay hàng trên: bảng xuống đáy màn */
-html body #dlg:is(.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom):has(#devBang:not(:empty))>#noHu{position:fixed;top:auto;bottom:6px;right:auto;left:50%;translate:-50% 0;max-width:80%;flex-direction:row;gap:8px;transform:translateY(70px)}
-html body #dlg:is(.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom):has(#devBang:not(:empty))>#noHu.hien{transform:none}}
+/* Bốn trò có tên nằm ngay hàng trên: bảng xuống đáy màn (Keno tên nằm dưới, bảng ở hàng trên để không đè nút Quay bóng) */
+html body #dlg:is(.g-taixiu,.g-khobau,.g-leothap,.g-phom):has(#devBang:not(:empty))>#noHu{position:fixed;top:auto;bottom:6px;right:auto;left:50%;translate:-50% 0;max-width:80%;flex-direction:row;gap:8px;transform:translateY(70px)}
+html body #dlg:is(.g-taixiu,.g-khobau,.g-leothap,.g-phom):has(#devBang:not(:empty))>#noHu.hien{transform:none}}
+/* Tài Xỉu màn dọc: đáy màn là hàng chip và nút Đặt cược, bảng nằm đè phần bàn (không có nút) */
+@media(max-width:560px){html body #dlg.g-taixiu:has(#devBang:not(:empty))>#noHu{top:130px;bottom:auto}}
+/* Điện thoại ngang: góc phải trên có nút Đồ hoạ. Keno: bảng nằm trên lồng bóng; họ Tiến Lên: xuống dưới hàng đầu, đè mặt bàn */
+@media(max-height:500px) and (orientation:landscape){html body #dlg.g-keno:has(#devBang:not(:empty))>#noHu{left:180px;right:auto;translate:none;max-width:150px;flex-direction:column;justify-content:center;gap:1px;padding:0 8px}
+html body #dlg.g-keno:has(#devBang:not(:empty))>#noHu .nh-hinh{display:none}
+html body #dlg.g-tienlen:has(#devBang:not(:empty))>#noHu{top:52px}}

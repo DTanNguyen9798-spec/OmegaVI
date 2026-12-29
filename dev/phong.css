@@ -12,3 +12,5 @@
 #dlg.pb .pm-seat b{overflow:hidden;text-overflow:ellipsis}
 #dlg.pb .pm-seat .pb-chu{position:relative}
 #dlg.pb .pb-them{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#ffe9b0}
+/* Sanh ban chung Tien Len, Phom tren dien thoai ngang: nut Choi ban rieng len goc phai duoi, khong nam duoi mep */
+@media(max-height:500px) and (orientation:landscape){#dlg.pb #body>#pb-rieng{position:fixed;right:12px;bottom:8px;z-index:5}}

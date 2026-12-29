@@ -89,5 +89,14 @@ test('bản DEV: bảng nổ hũ không đè nút Thử kết quả', () => {
   const css = doc('dev/khung.css');
   assert.match(css, /html body #dlg:has\(#devBang:not\(:empty\)\)>#noHu\{position:absolute;top:8px;left:calc\(50% \+ 66px\)/, 'nằm cùng hàng với nút, bên phải');
   assert.match(css, />#devBang>button\{margin-left:14px!important\}/, 'màn hẹp: nút dồn trái chừa chỗ cho bảng');
+  assert.doesNotMatch(css, /\.g-keno[^{]*#noHu\{position:fixed;top:auto;bottom:6px/, 'Keno: bảng không nằm đáy màn đè nút Quay bóng');
+  assert.match(css, /#dlg\.g-taixiu:has\(#devBang:not\(:empty\)\)>#noHu\{top:130px;bottom:auto\}/, 'Tài Xỉu màn dọc: bảng không đè hàng chip, nút Đặt cược');
+  assert.match(css, /#dlg\.g-keno:has\(#devBang:not\(:empty\)\)>#noHu\{left:180px/, 'Keno nằm ngang: bảng không đè nút Đồ hoạ');
   assert.doesNotMatch(doc('dev/sanh.js'), /#noHu/, 'chỉ một nơi đặt vị trí bảng');
+});
+test('bản DEV điện thoại: Tài Xỉu, sảnh bàn chung, Baccarat 360px không đẩy hay che nút', () => {
+  assert.match(doc('dev/banchung.css'), /orientation:landscape\) and \(min-width:600px\)\{#dlg\.bc-vong\.g-taixiu\{--db:18px!important\}\}/, 'Tài Xỉu bàn chung nằm ngang: nút Đặt cược nằm trong màn');
+  assert.match(doc('dev/banchung.css'), /#dlg\.g-taixiu:has\(#body>\.bc-khach\) \.table:has\(>\.cube\)\{--k:/, 'khách màn dọc: hàng chip nằm trong màn');
+  assert.match(doc('dev/phong.css'), /#dlg\.pb #body>#pb-rieng\{position:fixed;/, 'sảnh bàn chung nằm ngang: nút Chơi bàn riêng nằm trong màn');
+  assert.match(doc('g/nohu.css'), /:has\(\.bn-tren>\.dh-nut\)>#noHu\{top:calc\(92px/, 'Baccarat 360px: biển nổ hũ không che nút Đồ hoạ');
 });

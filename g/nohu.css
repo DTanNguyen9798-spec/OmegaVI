@@ -20,6 +20,8 @@
 body>#noHu{top:calc(68px + env(safe-area-inset-top));max-width:calc(100vw - 16px)}
 /* ban Baccarat, Rong Ho man doc: hang dau co nut Luat choi, bien xuong duoi no */
 @media(orientation:portrait) and (max-width:699px){#dlg:is(.g-baccarat,.g-longho)>#noHu{top:calc(52px + env(safe-area-inset-top))}}
+/* 360px co nut Do hoa (ban DEV): nut xuong hang hai cua thanh tren, bien xuong duoi nua */
+@media(orientation:portrait) and (max-width:374px){#dlg:is(.g-baccarat,.g-longho):has(.bn-tren>.dh-nut)>#noHu{top:calc(92px + env(safe-area-inset-top))}}
 /* Man no hu cua chinh minh (huLon, g/nohu.js). Bien bao dang hien thi an di, khong chong hai man */
 :is(body,#dlg):has(>#huLon)>#noHu{visibility:hidden}
 #huLon{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;pointer-events:none;margin:0;background:radial-gradient(circle,#5a2400b0 0,#14040ad8 60%,#05010cee);animation:hl-loe .5s ease-out}
