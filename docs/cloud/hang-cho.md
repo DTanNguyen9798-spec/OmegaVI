@@ -8,6 +8,9 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
 - Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
 
+## ĐÃ NHẬN: bàn chung đợt 2 mục 2 (29/12, ca `ca-2912-1315`)
+Đang làm vòng chung theo giờ cho Đua Thú, Lô Tô, Tài Xỉu, Bầu Cua (đụng `live.js`, `dev/banchung*`, `dev.js`, `server.js`). Phiên làm phòng theo lượt (mục 1) vui lòng không làm trùng mục 2. Mục 3 không làm trong ca này.
+
 ## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, CHƯA GỘP main, CHƯA REVIEW
 - Người đã đăng nhập chọn mức rồi "Vào bàn": cùng mức ngồi chung bàn, thấy nhau, đối thủ tự động có biệt danh lấp ghế và nhường khi có người vào. Rời bàn, mất mạng, hết giờ thì đánh tự động. Máy chủ chia bài, giữ chip (bảng `pb_coc`); mỗi trang chỉ nhận bài của mình. Tắt máy giữa ván thì mở lại hoàn cọc.
 - Tệp: `dev/phong.js` (lớp phòng dùng chung, cho Đếm Lá, Sâm Lốc, Phỏm, Liêng sau này: viết bộ nối như `dev/phong-tienlen.js`), `dev/phong-web.js`, `dev/phong-tienlen-web.js`, `dev/phong.css`; test `test/phong-ban.test.js`. LIVE không đổi (có test). Đã thử hai tài khoản ở 360x800 và 844x390.
