@@ -373,8 +373,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (!nguyen(tien, 1, TRAN.ngay)) loi(400, `Số tiền từ 1 đ đến ${so(TRAN.ngay)} đ.`);
       if (nd.length > 100) loi(400, 'Nội dung tối đa 100 ký tự.');
       if (coSoThe(nd)) loi(400, 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.');
-      const cu = q('SELECT ma, tk, tien, nd FROM nr_gd WHERE gui = ? AND key = ?').get(c.player.id, key);
-      if (cu) { if (cu.tk !== c.body.tk || cu.tien !== tien || cu.nd !== nd) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); return { ma: cu.ma, trung: true }; }
+      const cu = q('SELECT id, ma, tk, tien, nd FROM nr_gd WHERE gui = ? AND key = ?').get(c.player.id, key);
+      if (cu) { if (cu.tk !== c.body.tk || cu.tien !== tien || cu.nd !== nd) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); const { tt } = motGd(cu.id); return { ma: cu.ma, trung: true, tt, ttTen: TT[tt] }; } // trang thai that cua lenh cu
       const maNd = CHUAN_MA(nd), lenh = MA_RE.test(maNd) ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(maNd) : null;
       if (!lenh && coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
       const tk = motTk(c.body.tk); baoTri(); lim.take(`nrc:${c.player.id}`, 60, 60000);
@@ -397,7 +397,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const ma = typeof c.body.ma === 'string' ? c.body.ma.trim().toUpperCase() : '', pid = c.player.id, k = cau();
       if (!/^GIA(-[A-Z2-9]{4}){3}$/.test(ma)) loi(400, 'Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-. Đừng nhập mã thẻ thật.');
       const t = q('SELECT * FROM nr_the WHERE ma = ?').get(ma), cu = t && q('SELECT id FROM nr_gd WHERE ma = ?').get(`THE-${t.seri}`);
-      if (cu) { const g = motGd(cu.id); if (g.gui === pid) return { trung: true, tt: g.tt }; }
+      if (cu) { const g = motGd(cu.id); if (g.gui === pid) return { trung: true, tt: g.tt, ttTen: TT[g.tt] }; }
       baoTri(); lim.take(`nrt:${pid}`, 20, 600000); // truoc khi noi ma dung hay sai: van chan do ma
       if (!t || cu) loi(400, 'Mã thẻ giả lập không đúng hoặc đã dùng.');
       const g = { ma: `THE-${t.seri}`, nguon: 'the', gui: pid, den: 'Thẻ cào giả lập', tien: t.tien, chip: t.chip, nd: c.player.name, pid, dv: t.dv }, v = (t.dv === 'dong' && mucSai(k, t.tien)) ? 'muc' : vuong(c.player, g);
@@ -408,7 +408,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     'POST /api/nr/rut': player(512, c => {
       truong(c, ['uid', 'ver', 'key', 'chip', 'nh']); dung(c);
       const key = khoaGui(c.body.key), { chip, nh } = c.body, pid = c.player.id, k = cau(), cu = q('SELECT id, chip, nh FROM nr_rut WHERE pid = ? AND key = ?').get(pid, key);
-      if (cu) { if (cu.chip !== chip || cu.nh !== nh) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); return { trung: true, id: cu.id, tt: motRut(cu.id).tt, ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
+      if (cu) { if (cu.chip !== chip || cu.nh !== nh) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); const { tt } = motRut(cu.id); return { trung: true, id: cu.id, tt, ttTen: TTR[tt], ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
       const w = mine(c), den = nhanCua(pid)[nguyen(nh, 0, NHAN.length - 1) ? nh : -1] ?? loi(400, 'Chọn tài khoản nhận giả.');
       if (!cuaHang.nguoi(pid).tuoi) loi(403, 'Hãy xác nhận bạn từ 18 tuổi trước.');
       if (!nguyen(chip, 1, 1e12) || chip < k.rutMin) loi(400, `Rút ít nhất ${so(k.rutMin)} chip.`);

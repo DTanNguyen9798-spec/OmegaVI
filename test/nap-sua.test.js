@@ -221,13 +221,15 @@ test('O: chỉ lệnh còn chờ mới hiện hướng dẫn chuyển; số ti�
   for (const tt of ['huy', 'xem', 'het', 'tuchoi']) { const s = await trangCho(LENH(tt, tt === 'tuchoi' ? { lydo: 'sai tiền' } : {})); assert.doesNotMatch(s, /data-chep|nganhang\.html|Ghi đúng|Nhận |Hết hạn lúc|data-huy/, tt); assert.match(s, /Đừng chuyển tiền vào lệnh này nữa/); assert.match(s, /naprut\.html/); if (tt === 'tuchoi') assert.match(s, /sai tiền/); }
 });
 
-const nganHang = async trung => {
-  const h = trang('nganhang-web.js', (u, b) => u === 'nr/nganhang' ? { ten: 'a', uid: 1, tk: [{ id: 1, ten: NGAN, so: 'GIA-000001' }], ds: [{ at: 1, ma: 'GL1', den: 'Ngân hàng Núi Ngọc (giả lập) GIA-000010', tien: 5000, dv: 'dong', nd: 'x', chieu: 'di' }] } : u === 'nr/lenh' ? { lenh: LENH('cho') } : { ma: 'GL1', trung }, { tim: '?lenh=7' });
+const nganHang = async (trung, ttTen) => {
+  const h = trang('nganhang-web.js', (u, b) => u === 'nr/nganhang' ? { ten: 'a', uid: 1, tk: [{ id: 1, ten: NGAN, so: 'GIA-000001' }], ds: [{ at: 1, ma: 'GL1', den: 'Ngân hàng Núi Ngọc (giả lập) GIA-000010', tien: 5000, dv: 'dong', nd: 'x', chieu: 'di' }] } : u === 'nr/lenh' ? { lenh: LENH('cho') } : { ma: 'GL1', trung, ttTen }, { tim: '?lenh=7' });
+  const them = []; h.el('bao').append = (...a) => them.push(a.join(''));
   h.el('ck').elements = { tk: {}, tien: {}, nd: {} }; await h.cho(); const dien = h.o.bao.textContent, f = h.el('ck'); f.elements.tk.value = '1';
-  await f.onsubmit({ preventDefault() {}, target: { elements: f.elements, querySelector: () => ({}) } }); return { dien, bao: h.o.bao.textContent, html: h.o.trang.innerHTML };
+  await f.onsubmit({ preventDefault() {}, target: { elements: f.elements, querySelector: () => ({}) } }); return { dien, bao: h.o.bao.textContent, them: them.join(''), html: h.o.trang.innerHTML };
 };
 test('Q: app ngân hàng: máy chủ báo lệnh đã gửi từ trước thì nói rõ là không chuyển thêm', async () => {
   assert.equal((await nganHang(false)).bao, 'Đã chuyển (giả lập).'); assert.equal((await nganHang(true)).bao, 'Khoản này đã gửi từ trước, không chuyển thêm.');
+  assert.equal((await nganHang(true, 'Từ chối')).them, ' Từ chối'); assert.equal((await nganHang(false, 'Từ chối')).them, '');
 });
 
 test('N: trang nạp, trang chờ, app ngân hàng: mọi đoạn chữ đều dịch hết ở mọi thứ tiếng', async () => {

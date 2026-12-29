@@ -41,13 +41,14 @@ test('DEV: trò tự ngừng có trong cấu hình quản trị, tài khoản m�
 });
 
 test('gửi lại lệnh rút máy chủ nhận ra trùng thì trang không báo "Đã gửi lệnh rút"', async () => {
-  let trung = false, bay = [], xong; const nut = {};
+  let trung = false, them, bay = [], xong; const nut = {};
   const ctx = vm.createContext({ URLSearchParams, location: { search: '', href: '' }, $: id => nut[id] ??= { ...el(), elements: { chip: { value: '20000' }, nh: { value: '0' } } }, document: { querySelectorAll: () => [], hidden: false }, setInterval() {}, crypto: require('node:crypto'), confirm: () => true, dich: String, fmt: String, usd: String, esc: String, goc: String, gio: String, loiTrang(e) { throw e; }, bao: m => { bay.push(m); xong?.(); },
-    api: async p => p === 'nr/rut' ? { trung } : { tuoi: true, uid: 1, ver: 1, chip: 0, gd: [], rut: [], hang: [], muc: { ds: [], tiGiaRut: 1, rutMin: 1, rutNgay: 1, rutDa: 0 }, dk: { con: 0 }, tk: [], nhan: [] } });
+    api: async p => p === 'nr/rut' ? { trung, tt: them ? 'huy' : 'cho', ttTen: them } : { tuoi: true, uid: 1, ver: 1, chip: 0, gd: [], rut: [], hang: [], muc: { ds: [], tiGiaRut: 1, rutMin: 1, rutNgay: 1, rutDa: 0 }, dk: { con: 0 }, tk: [], nhan: [] } });
   vm.runInContext(doc('naprut-web.js'), ctx);
   vm.runInContext("tab = 'rut'; ", ctx);
   await new Promise(r => setImmediate(r));
-  for (const [v, cau] of [[false, 'Đã gửi lệnh rút, chip đang được giữ.'], [true, 'Lệnh rút này đã gửi từ trước, không giữ thêm chip.']]) { trung = v; bay = []; await new Promise(r => { xong = r; nut.rut.onsubmit({ preventDefault() {}, target: nut.rut }); }); assert.deepEqual(bay, [cau]); }
+  nut.bao = { ...el(), append: (...a) => bay.push(a.join('')) };
+  for (const [v, ...cau] of [[false, 'Đã gửi lệnh rút, chip đang được giữ.'], [true, 'Lệnh rút này đã gửi từ trước, không giữ thêm chip.'], [true, 'Lệnh rút này đã gửi từ trước, không giữ thêm chip.', ' Đã hủy, đã trả chip']]) { trung = v; them = cau[1]?.slice(1); bay = []; await new Promise(r => { xong = r; nut.rut.onsubmit({ preventDefault() {}, target: nut.rut }); }); assert.deepEqual(bay, cau); }
 });
 
 test('SAO_LUU_THU_HAI: --sao-luu chép cả sang đó và không bỏ bản nào; thiếu SAO_LUU_GIO thì mở máy có cảnh báo', async t => {

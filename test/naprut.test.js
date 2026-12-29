@@ -1051,3 +1051,18 @@ test('ký tự NUL trong nội dung chuyển khoản: mã kèm \\0 vẫn khớp 
   assert.equal(p.chip(), 1000, 'mã lệnh đã cộng không cộng lần hai');
   await m.khop(q);
 });
+
+test('gửi lại cùng khóa: máy chủ trả trạng thái thật của lệnh cũ (chuyển, thẻ, rút), số dư không đổi', async t => {
+  const m = await mo(t), p = await m.nguoi('gui_lai'), q = await m.quan(); await p.chuyen();
+  const b = { uid: p.id, key: khoa(), tk: 1, tien: DL(10), nd: 'khong_co_ai' }, gui = async () => (await p.post('nr/chuyen', b)).j, tt = x => [x.trung, x.tt, x.ttTen];
+  const dau = await gui(); assert.equal(dau.trung, false); assert.deepEqual(tt(await gui()), [true, 'xem', 'Cần xem tay']);
+  await q.lam('tuchoi', { gd: (await q.xem()).gd[0].id }); assert.deepEqual(tt(await gui()), [true, 'tuchoi', 'Từ chối']);
+  await q.cau({ tuDong: false });
+  const [the] = (await q.lam('the', { dongNap: 1000, tien: 1000000, n: 1 })).j.ds, nap = async () => (await p.post('nr/the', { uid: p.id, ma: the })).j;
+  assert.equal((await nap()).trung, false); assert.deepEqual(tt(await nap()), [true, 'cho', 'Chờ cộng chip']);
+  await q.lam('tuchoi', { gd: (await q.xem()).gd[0].id }); assert.deepEqual(tt(await nap()), [true, 'tuchoi', 'Từ chối']);
+  const key = khoa(), rut = await p.rut(100, { key }); assert.equal(rut.status, 200, rut.chu);
+  assert.deepEqual(tt((await p.rut(100, { key })).j), [true, 'cho', 'Chờ duyệt, đang giữ chip']);
+  await p.huy(rut.j.id); const chip = p.chip(); assert.deepEqual(tt((await p.rut(100, { key })).j), [true, 'huy', 'Đã hủy, đã trả chip']); assert.equal(p.chip(), chip);
+  await m.khop(q);
+});

@@ -7,7 +7,7 @@ let dangGui = false; // dang gui thi thoi tu cap nhat (ve lai se mo nut giua chu
 async function lam(fn, xong) {
   if (dangGui) return; dangGui = true;
   const nut = [...document.querySelectorAll('#trang button')].filter(b => !b.disabled); nut.forEach(b => { b.disabled = true; });
-  try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { nut.forEach(b => { b.disabled = false; }); await tai(); if ($('rut') && D.dk.con) $('rut').querySelector('button').disabled = true; bao(e.message, true); } // loi: chi thay so du va lich su, giu chu dang go
+  try { const r = await fn(); await tai(true); const [cau, them] = [typeof xong === 'function' ? xong(r) : xong].flat(); bao(cau); if (them) $('bao').append(' ', them); } catch (e) { nut.forEach(b => { b.disabled = false; }); await tai(); if ($('rut') && D.dk.con) $('rut').querySelector('button').disabled = true; bao(e.message, true); } // loi: chi thay so du va lich su, giu chu dang go
   finally { dangGui = false; }
 }
 const chep = (ten, v) => `<div class="chep"><div><small>${ten}</small><b data-goc>${esc(v)}</b></div><button type="button" data-chep="${esc(v)}">Chép</button></div>`;
@@ -113,13 +113,13 @@ function ve() {
   gan('[data-kieu]', b => { b.onclick = () => { kieu = b.dataset.kieu; bao(''); ve(); }; });
   gan('[data-chep]', b => { b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.chep); bao('Đã chép.'); } catch { const r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector('b')); getSelection().removeAllRanges(); getSelection().addRange(r); bao('Đã bôi đen, hãy tự chép.'); } }; });
   noiNap(); if (da && !daBao) { daBao = true; bao('Đã nhận tiền. Chip đã vào ví (giả lập).'); }
-  if ($('the')) $('the').onsubmit = e => { e.preventDefault(); const ma = e.target.elements.ma.value; lam(() => api('nr/the', { uid: D.uid, ma }), r => r.trung ? 'Thẻ này bạn đã nạp rồi.' : r.tt === 'cong' ? 'Đã cộng chip vào ví (giả lập).' : 'Đã nhận thẻ, đang chờ cộng chip.'); };
+  if ($('the')) $('the').onsubmit = e => { e.preventDefault(); const ma = e.target.elements.ma.value; lam(() => api('nr/the', { uid: D.uid, ma }), r => r.tt === 'cong' ? r.trung ? 'Thẻ này bạn đã nạp rồi.' : 'Đã cộng chip vào ví (giả lập).' : r.tt === 'cho' ? 'Đã nhận thẻ, đang chờ cộng chip.' : r.ttTen); };
   if ($('rut')) $('rut').onsubmit = e => {
     e.preventDefault(); const f = e.target.elements, chip = Number(f.chip.value), nh = Number(f.nh.value);
     if (!confirm(dich(`Rút giả lập, không có tiền nào được chuyển.\nGiữ lại ${fmt(chip)} chip.`))) return;
     // Mat mang roi bam lai cung so chip: dung lai khoa cu nen khong giu chip hai lan
     const nd = `${chip}|${nh}`; if (khoaRut?.nd !== nd) khoaRut = { nd, key: crypto.randomUUID() };
-    lam(async () => { const s = await api('nr'); try { const r = await api('nr/rut', { uid: s.uid, ver: s.ver, key: khoaRut.key, chip, nh }); khoaRut = null; return r; } catch (x) { if (x.status && x.status < 500 && x.status !== 429) khoaRut = null; throw x; } }, r => r.trung ? 'Lệnh rút này đã gửi từ trước, không giữ thêm chip.' : 'Đã gửi lệnh rút, chip đang được giữ.');
+    lam(async () => { const s = await api('nr'); try { const r = await api('nr/rut', { uid: s.uid, ver: s.ver, key: khoaRut.key, chip, nh }); khoaRut = null; return r; } catch (x) { if (x.status && x.status < 500 && x.status !== 429) khoaRut = null; throw x; } }, r => r.trung ? ['Lệnh rút này đã gửi từ trước, không giữ thêm chip.', r.tt !== 'cho' && r.ttTen] : 'Đã gửi lệnh rút, chip đang được giữ.');
   };
 }
 async function tai(het) {
