@@ -8,8 +8,13 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
 - Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
 
-## ĐÃ NHẬN: bàn chung đợt 2 mục 2 (29/12, ca `ca-2912-1315`)
-Đang làm vòng chung theo giờ cho Đua Thú, Lô Tô, Tài Xỉu, Bầu Cua (đụng `live.js`, `dev/banchung*`, `dev.js`, `server.js`). Phiên làm phòng theo lượt (mục 1) vui lòng không làm trùng mục 2. Mục 3 không làm trong ca này.
+## Ca `ca-2912-1315` (29/12, từ 13:15 UTC): bàn chung đợt 2 mục 2, review và sửa — XONG DEV, CHƯA GỘP main
+- Tài Xỉu, Bầu Cua, Đua Thú, Lô Tô thành vòng chung theo giờ (DEV, `dev/banchung-luat.js`, `dev/banchung-tro.js`); luật và tỉ lệ trả như trò một mình. Đã có agent khác review phần chip; sửa một lỗi: ván đặt trước lúc nhận khuyến mãi nạp vẫn tính điều kiện cược.
+- Sửa: hàng chip Rồng Hổ, Baccarat không bấm được ở màn ngang và máy tính; chat (xóa tài khoản thì xóa tin, gửi trùng, khung nổi trên điện thoại); màn nổ hũ (lộ kết quả sớm, còn bật sau khi đóng trò); dọn thư mục tạm của sao lưu; thẻ BẢN DEV đè ô trò.
+- Mục 3 của đợt 2 (công cụ tỉ lệ riêng, đặt trước kết quả, xem bài dùng được ở bàn có từ hai người thật mà không báo gì): ca này KHÔNG làm và sẽ không tự làm, vì đó là can thiệp kín vào ván của người khác đang cược. Làm được nếu chỉ chạy ở bàn một người thật với máy, hoặc bàn có người thật thì hiện dòng báo ván thử. Lưu ý: 5 bàn đợt 1 hiện đã nhận kết quả đặt trước (biên lai ghi ván bị ép), nên xem lại.
+- Đã tự chọn (chủ dự án review): một ván một lựa chọn (Tài Xỉu một bên, Lô Tô một tờ); mức bàn mặc định 10 đến 10 triệu, 5 ghế máy; 4 bàn mới không nhận kết quả đặt trước, tỉ lệ riêng hay quan sát; "Cam kết ván này" ở bàn chung lấy đúng của bàn.
+- Năm bước của luật: (1) `node --test` đạt, không có nhánh bàn giao mới; (2) làm đợt 2 mục 2, mục 1 do phiên khác làm; (3) 45 trò và sảnh DEV, LIVE ở 3 cỡ màn, lỗi tìm ra đã sửa; (4) review độc lập các commit mới; (5) thêm test cho từng lỗi.
+- Còn để ý: Tài Xỉu ở 375x740 nút "Đặt cược" nằm dưới mép màn (chạm ô Tài/Xỉu vẫn đặt được); Keno 360x740 biển nổ hũ đè nút vài giây.
 
 ## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
 - Người đã đăng nhập chọn mức rồi "Vào bàn": cùng mức ngồi chung bàn, thấy nhau, đối thủ tự động có biệt danh lấp ghế và nhường khi có người vào. Rời bàn, mất mạng, hết giờ thì đánh tự động. Máy chủ chia bài, giữ chip (bảng `pb_coc`); mỗi trang chỉ nhận bài của mình. Tắt máy giữa ván thì mở lại hoàn cọc.
@@ -506,6 +511,7 @@ Câu mới hoặc còn mở (27/12):
 14. Tiến Lên: câu luật "Bộ cùng loại lớn hơn chặt bộ nhỏ" dễ hiểu là 4 đôi thông chặt được 3 đôi thông, nhưng mã không cho. Đề xuất giữ luật, thêm chữ "cùng số lá" vào câu. Đồng ý không, hay cho chặt được (phải đo lại máy)?
 15. Người đang dở khuyến mãi (hay còn điều kiện hệ số 5) mà tự khóa đặt cược thì tiền nạp kẹt tới hết hạn khóa; khóa vĩnh viễn thì kẹt luôn, quản trị cũng chưa có nút gỡ. Đề xuất: cho họ bấm "Bỏ khuyến mãi để rút", chỉ mất phần thưởng chưa trả. Đồng ý không?
 16. Khách chuyển khoản trong ngày cuối của khuyến mãi, nhân viên cộng sau nửa đêm thì mất khuyến mãi. Đề xuất tính theo giờ khách chuyển. Đồng ý không?
+17. Bốn bàn chung mới (Tài Xỉu, Bầu Cua, Đua Thú, Lô Tô) trả theo mức chung cho cả người đang bị giảm tỉ lệ vì khuyến mãi nạp, trong khi 5 bàn đợt 1 có áp mức giảm: người đó sang bốn bàn này là tránh được. Áp mức giảm như đợt 1, hay không cho tính điều kiện cược ở bốn bàn này?
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
