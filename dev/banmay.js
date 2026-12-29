@@ -1,7 +1,7 @@
 // Ghe may o ban chung (live.js): quan tri bat tat va chinh so may tung tro. Chi ban DEV. May chi de ban co nguoi:
 // hien bang biet danh (chu du an 29/12), cuoc cua may la cuoc ao, khong dung chip that, ti le tra, gioi han, hu hay bao cao tien.
-const { MUC_BAN } = require('../live.js');
-const TEN = { longho: 'Rồng Hổ', baccarat: 'Baccarat', roulette: 'Bánh Xe Vịnh (Roulette)', sicbo: 'Sicbo', xocdia: 'Xóc Đĩa' };
+const VONG = require('./banchung-luat.js'), MUC_BAN = { ...require('../live.js').MUC_BAN, ...VONG.MUC };
+const TEN = { longho: 'Rồng Hổ', baccarat: 'Baccarat', roulette: 'Bánh Xe Vịnh (Roulette)', sicbo: 'Sicbo', xocdia: 'Xóc Đĩa', ...VONG.TEN };
 const MAC_DINH = 5, TOI_DA_MAY = 8;
 
 // Tra ve ham ma tro -> so may (0 la tat)

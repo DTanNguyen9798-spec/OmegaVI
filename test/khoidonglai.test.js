@@ -17,7 +17,7 @@ if (process.env.KDL_DIR) {
   // Lenh co dau x-chet: gai trung dung COMMIT cua lenh. Duong nguoi choi: server.js mo giao dich o ngoai fn nen gai khi fn da xong; duong cong khai (dev/chip) tu mo giao dich trong fn nen gai truoc
   for (const r of Object.values(app.routes)) { const fn = r.fn; r.fn = c => { const luc = c.req.headers['x-chet'] || null, ngoai = r.role !== 'public'; if (!ngoai) chet ||= luc; const x = fn(c); if (ngoai) chet ||= luc; return x; }; }
   // Gai luc chot van Casino Live: rut ket qua xong thi COMMIT ke tiep la giao dich tra chip
-  const LL = require('../live.js').LUAT; let chetVan = null;
+  const LL = { ...require('../live.js').LUAT, ...require('../dev/banchung-luat.js').VONG }; let chetVan = null;
   for (const l of Object.values(LL)) { const rut = l.rut; l.rut = r => { const k = rut(r); chet ||= chetVan; return k; }; }
   process.on('message', m => { chetVan = m.chetVan; process.send({ xong: 1 }); });
   app.server.listen(0, '127.0.0.1', () => process.send({ port: app.server.address().port }));
@@ -25,7 +25,7 @@ if (process.env.KDL_DIR) {
 }
 
 const { test, describe } = require('node:test'), assert = require('node:assert'), { fork } = require('node:child_process'), { DatabaseSync } = require('node:sqlite');
-const { LUAT, NHIEU, hopLuat: L, xepLaiShoe } = require('../choi.js'), { LUAT: LIVE, xepLaiShoe: xepShoeLive } = require('../live.js'), { bam, soThu } = require('../congbang.js');
+const { LUAT, NHIEU, hopLuat: L, xepLaiShoe } = require('../choi.js'), { LUAT: LIVE_GOC, xepLaiShoe: xepShoeLive } = require('../live.js'), { VONG, khoaTo } = require('../dev/banchung-luat.js'), LIVE = { ...LIVE_GOC, ...VONG }, { bam, soThu } = require('../congbang.js');
 const HAT = Number(process.env.KDL_HAT) || 20261224, cho = ms => new Promise(r => setTimeout(r, ms)), uid = () => crypto.randomUUID();
 const taoRd = hat => { let a = hat >>> 0; return n => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return Math.floor(((t ^ t >>> 14) >>> 0) / 2 ** 32 * n); }; };
 
@@ -340,6 +340,24 @@ bai('Casino Live dang nhan cuoc thi hoan du mot lan; chot van do dang thi hoan, 
   for (let i = 0; i < 300 && !doc(dir, q => q('SELECT 1 FROM lv_van WHERE van = ?', k.van).length); i++) await cho(20);
   for (const p of ds) kiemLive(await bienLai(p, 'sicbo', k.van), p, k);
   doc(dir, q => soat(q, 'cuoi bai')); await s.giet();
+});
+
+bai('vong chung Tai Xiu, Bau Cua, Dua Thu, Lo To: chet dung luc chot van thi tra du hoac hoan du mot lan; gui lai lenh cu khong tru them', async (t, dir, o) => {
+  const to = i => khoaTo([[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47 + i]]), CUOC = { taixiu: i => ({ [i ? 'xiu' : 'tai']: 500 }), baucua: i => i ? { bau: 100, cua: 200 } : { ga: 300 }, duathu: i => i ? { bao: 100, ngua: 50, bo: 10 } : { soi: 400 }, loto: i => ({ [to(i)]: 700 }) };
+  let s = await mo(dir, { KDL_DAT: '1200' }); const ds = await taoNguoi(s, 2); await noi(s, ds); for (const p of ds) { p.so = []; assert.equal((await p.gui('live/nap', { so: 20000 })).status, 200); }
+  for (const [ban, cua] of Object.entries(CUOC)) for (const luc of ['truoc', 'sau']) {
+    o.luc = `${ban}: giet ngay ${luc} COMMIT chot van`; const truoc = ds.map(p => vi(dir, p.id)), k = await (await ngoi(ds[0], ban)).van(); for (const p of ds) p.so = [];
+    const l = await Promise.all(ds.map((p, i) => cuocLive(p, ban, k, cua(i)))); assert.ok(l.every(x => x?.status === 200), JSON.stringify(l.map(x => x?.json)));
+    for (const p of ds) assert.equal((await p.goi('POST', 'live/dat', p.so[0].than)).json.lap, true, 'gui trung');
+    await s.gai(luc); await tuChet(s); doc(dir, q => { soat(q, `${o.luc}, luc chet`); assert.equal(q('SELECT 1 FROM lv_van WHERE van = ? AND ban = ?', k.van, ban).length, luc === 'sau' ? 1 : 0); }, true);
+    s = await mo(dir, { KDL_DAT: '1200' }); await noi(s, ds); doc(dir, q => soat(q, `${o.luc}, mo lai`));
+    for (const [i, p] of ds.entries()) {
+      assert.equal((await p.goi('POST', 'live/dat', p.so[0].than)).json.lap, true, 'gui lai sau khi mo lai');
+      const b = await bienLai(p, ban, k.van), v = vi(dir, p.id), dat = Object.values(cua(i)).reduce((a, c) => a + c); assert.equal(b.dat, dat); assert.deepEqual(v, { chip: truoc[i].chip, live: truoc[i].live - dat + b.tra });
+      if (luc === 'sau') kiemLive(b, p, k); else { assert.equal(b.tra, dat); assert.equal(b.congBang.trangThai, 'hoan'); }
+    }
+  }
+  await s.giet();
 });
 
 bai('nang cap tu ban chua co bang gh_tra, con cuoc Live bi ngat: chet o buoc nao thi phan da tra van tinh dung mot lan', async (t, dir, o) => {

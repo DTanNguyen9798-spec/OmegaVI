@@ -1,7 +1,8 @@
 // Muc cuoc tung ban Casino Live, chinh o trang quan tri. Chi ban DEV (dev.js): goi LIVE khong chep tep nay, LIVE khong co duong nao va khong doc bang nay.
 // Ban nao chua chinh thi theo MUC_BAN trong live.js. live.js chot muc luc mo van: van dang nhan cuoc giu muc cu, doi muc khong dung toi cuoc da nhan hay tien tra.
-const { MUC_BAN, IT_NHAT, TOI_DA } = require('../live.js');
-const TEN = { longho: 'Rồng Hổ', baccarat: 'Baccarat', roulette: 'Roulette', sicbo: 'Sicbo', xocdia: 'Xóc Đĩa' };
+const { MUC_BAN: MUC_LIVE, IT_NHAT, TOI_DA } = require('../live.js'), VONG = require('./banchung-luat.js');
+const MUC_BAN = { ...MUC_LIVE, ...VONG.MUC }; // them vong chung cua Tai Xiu, Bau Cua, Dua Thu, Lo To
+const TEN = { longho: 'Rồng Hổ', baccarat: 'Baccarat', roulette: 'Roulette', sicbo: 'Sicbo', xocdia: 'Xóc Đĩa', ...VONG.TEN };
 const TRAN_IT = 1e7; // muc it nhat khong vuot CUOC_MAX cua o tu dat so chip (games.js), qua do thi nguoi choi khong tu go duoc
 
 const vi = n => n.toLocaleString('vi-VN');

@@ -132,7 +132,7 @@ const TAO = {
     const tat = m.app.casino.ban, mo = () => Object.values(tat).filter(b => b.pha === 'dat' && b.den > Date.now()), co = m.q('SELECT chip FROM lv_vi WHERE pid = ?').get(p.id)?.chip ?? 0;
     if (!mo().length) { await m.moNghe(p, chon(r, Object.keys(LIVE))); await cho(2); } if (co < 10 && r(6)) return TAO['live.nap'][1](m, r, p); // chua co ban dang mo thi ngoi vao mot ban, chua co chip o ban thi mang vao truoc
     const ds = r(9) ? mo() : Object.values(tat), b = ds.length ? chon(r, ds) : tat.longho;
-    const cua = cuaNao(r, [...b.luat.cua], () => muc(r, r(3) ? Math.floor(co / 4) : co)); return { ai: p, d: 'live/dat', b: { uid: p.id, ma: khoa(), ban: b.id, van: b.van, cua }, so: Object.keys(cua).map(k => ['cua', k]) };
+    let cua = cuaNao(r, b.luat.may?.() ?? [...b.luat.cua], () => muc(r, r(3) ? Math.floor(co / 4) : co)); if (b.luat.mot && r(5)) { const k = Object.keys(b.cuoc.get(p.id)?.cua ?? cua)[0]; cua = { [k]: Object.values(cua)[0] }; } // may(): cua cua vong chung (Lo To: mot to do); tro moi van mot cua thi thinh thoang moi thu cua thu hai return { ai: p, d: 'live/dat', b: { uid: p.id, ma: khoa(), ban: b.id, van: b.van, cua }, so: Object.keys(cua).map(k => ['cua', k]) };
   }],
   'live.xoa': [4, (m, r) => { const l = Object.values(m.app.casino.ban).flatMap(b => [...b.cuoc.keys()].map(id => [b, m.nguoi.find(x => x.id === id)])).filter(x => x[1]), [b, p] = l.length ? chon(r, l) : [m.app.casino.ban.sicbo, m.nguoi[0]]; return { ai: p, d: 'live/xoa', b: { uid: p.id, ban: b.id, van: b.van } }; }],
   'live.rut': [4, (m, r, p) => ng(p, 'live/rut', {})(m)],

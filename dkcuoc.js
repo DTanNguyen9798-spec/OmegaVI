@@ -40,7 +40,8 @@ function gan({ db, q, tx }) {
     nr_dk_km_van: `AFTER INSERT ON tro_nguoi WHEN NEW.dat > 0 AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', 'NULL', 'NEW.dat', 'NEW.tra')} END`,
     nr_dk_km_van2: `AFTER UPDATE OF dat, tra ON tro_nguoi WHEN NEW.dat > OLD.dat AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', 'NULL', 'NEW.dat - OLD.dat', 'NEW.tra - OLD.tra')} END`,
     nr_dk_km_cua: `AFTER INSERT ON choi_van WHEN NEW.kb IS NULL AND NEW.dat > 0 AND NEW.tro IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', "json_extract(NEW.cuoc, '$.cua')", 'NEW.dat', 'NEW.tra')} END`,
-    nr_dk_km_live: `AFTER UPDATE OF tra ON lv_cuoc WHEN OLD.tra IS NULL AND NEW.tra IS NOT NULL AND NEW.hoan = 0${coEp ? ' AND NEW.ep = 0' : ''} AND ${DANG} BEGIN ${vaoHang('NEW.ban', 'NEW.van', 'NEW.cua', 'NEW.dat', 'NEW.tra')} END`,
+    nr_dk_km_live: `AFTER UPDATE OF tra ON lv_cuoc WHEN OLD.tra IS NULL AND NEW.tra IS NOT NULL AND NEW.hoan = 0${coEp ? ' AND NEW.ep = 0' : ''} AND NEW.ban IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.ban', 'NEW.van', 'NEW.cua', 'NEW.dat', 'NEW.tra')} END`,
+    // NEW.ban IN CUA: vong chung Tai Xiu, Lo To (moi van mot cua) da vao hang qua tro_nguoi (nr_dk_km_van) nhu choi mot minh, chep nua la tinh hai lan
     // Dang giu khuyen mai nap ma nhan them chip (qua, cua hang, quan tri...): phan rut duoc khong vuot so chip con truoc luc nhan, de chip moi bi giu toi khi xong.
     // duoc khong giam khi thua nen thieu buoc nay thi thua sach roi nhan qua la rut duoc qua. so_chip: ca chip trong van do va ban Live; quantri.js cong so_chip SAU nguon_nguoi
     nr_dk_giu: `AFTER INSERT ON nguon_nguoi WHEN ${NHAN} AND NEW.vao > 0 BEGIN ${giuLai} END`,

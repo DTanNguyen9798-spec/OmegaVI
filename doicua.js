@@ -1,6 +1,6 @@
 // Dat hai cua doi nhau: mot nguoi (ruiRo) va nhieu tai khoan cung van (soiDoi). CHI ban DEV: khuyennap.js goi, LIVE khong chep tep nay.
 // Khong viet tay bang "cua nao doi cua nao": lay chinh luat tro (choi.js LUAT), liet ke moi ket qua roi xem moi cua an thua ra sao. Tro them cua moi thi tu dung.
-const { LUAT, xepLaiShoe } = require('./choi.js');
+const { LUAT, xepLaiShoe } = require('./choi.js'), { VONG } = require('./dev/banchung-luat.js');
 const CUA_TRO = ['baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'duathu']; // tro mot van dat duoc nhieu cua
 const DOC = 1e4, LAY_MAU = 4000, nho = new Map();
 const gocTro = tro => require('./naprut.js').BAN[tro] ?? tro; // ban VIP theo luat ban chung. Goi muon: naprut.js nap tep nay
@@ -22,7 +22,8 @@ function ketQua(rut) {
 // lai[cua][k]: lai cua 1 chip dat o cua do khi ra ket qua k. C[cua][cua]: hiep phuong sai cua hai cua
 function bang(tro) {
   tro = gocTro(tro); if (nho.has(tro)) return nho.get(tro);
-  xepLaiShoe(); const L = LUAT[tro], kq = ketQua(r => L.rut(r)), lai = {}, C = {};
+  if (tro === 'loto') { const b = { n: 1, them: () => [0], hiep: () => 0 }; nho.set(tro, b); return b; } // moi nguoi mot to rieng, khong co cua nao doi cua nao
+  xepLaiShoe(); const L = VONG[tro] ? { rut: VONG[tro].rut, tra: (c, k) => VONG[tro].tra(c.cua, k) } : LUAT[tro], kq = ketQua(r => L.rut(r)), lai = {}, C = {};
   const them = cua => { if (lai[cua]) return lai[cua]; const v = Float64Array.from(kq, k => L.tra({ cua: { [cua]: DOC } }, k) / DOC - 1); v.tb = v.reduce((a, b) => a + b, 0) / v.length; return lai[cua] = v; };
   const hiep = (x, y) => { const k = x < y ? x + '|' + y : y + '|' + x; if (C[k] !== undefined) return C[k]; const a = them(x), b = them(y); let s = 0; for (let i = 0; i < a.length; i++) s += (a[i] - a.tb) * (b[i] - b.tb); return C[k] = s / a.length; };
   xepLaiShoe(); const b = { n: kq.length, them, hiep }; nho.set(tro, b); return b;

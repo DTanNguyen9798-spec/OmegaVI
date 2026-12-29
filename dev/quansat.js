@@ -27,7 +27,7 @@ function gan({ store, Err, player, admin, getPlayer, lim, LIM, GAMES, casino, na
     if (m.size > 8) m.delete(m.keys().next().value);
     return {};
   }
-  const phongCua = pid => Object.values(casino.ban).filter(b => b.ngoi.has(pid));
+  const phongCua = pid => Object.values(casino.ban).filter(b => b.ngoi.has(pid) && !b.luat.vong); // vong chung cua Tai Xiu, Bau Cua, Dua Thu, Lo To: khong mo quan sat
   // Ngoi o ban Live la may chu biet chac; tro dang mo la trinh duyet cua nguoi do khai
   function xemNguoi(c) {
     const p = getPlayer(Number(c.query.get('id')));

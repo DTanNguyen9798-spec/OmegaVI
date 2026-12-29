@@ -14,7 +14,8 @@ function phanDau(f, moc) { const s = doc(f), i = s.indexOf(moc); if (i < 0) thro
 const CJS = {
   choi: `${phanDau('choi.js', '\nfunction taoChoi(')}\nmodule.exports = { LUAT, NHIEU, MAY_BAI, voiNguon, theoTile, tongDat, xemVan, rutHu };`,
   live: `${phanDau('live.js', '\nconst BANG = `')}\nmodule.exports = { LUAT, xepLaiShoe };`,
-};
+/*{DEV*/  vong: doc('dev/banchung-luat.js'), // vong chung cua Tai Xiu, Bau Cua, Dua Thu, Lo To
+/*LIVE:}*/};
 // choi.js, live.js doc luat bang L('bieu thuc'). Trang cam eval (CSP) nen moi bieu thuc viet san thanh mot ham
 const BIEU = [...new Set(['VT', 'tnVan', 'ncVan', ...Object.values(CJS).flatMap(s => [...s.matchAll(/\bL\((['"])((?:(?!\1)[^\\\n])+)\1\)/g)].map(m => m[2]))])];
 const TEP = tepLuat();

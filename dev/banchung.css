@@ -14,7 +14,7 @@
 .bc-chip{flex:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0;position:relative;z-index:6}
 .bc-chip button{min-width:52px;min-height:40px;border-radius:999px;border:2px solid #ffd86b;background:#1d1428;color:#fff;font-weight:800;cursor:pointer;padding:0 8px}
 .bc-chip button[aria-pressed=true]{background:#ffd86b;color:#2a1400}
-#dlg.bc-chung .chips{display:none}
+#dlg.bc-chung .chips:not(.bc-chip){display:none}
 .bc-khach{margin:2px 0;font-size:13px;opacity:.75}
 .bc-ngoai{margin:0 0 10px;padding:14px;border-radius:12px;border:1px dashed rgba(255,216,107,.45);text-align:center}
 .bc-ngoai p{margin:2px 0}
@@ -48,3 +48,24 @@
 @media(prefers-reduced-motion:reduce){.hu-an{animation:none;opacity:.6}}
 /* Rong Ho ban DEV: bo hinh dau rong, dau ho (chu du an 29/12) */
 .g-longho .bn-thu{display:none}
+
+/* Tai Xiu, Bau Cua, Dua Thu, Lo To (dev/banchung-tro.js): hang chip nam dung cho hang chip cu, bang nguoi gon lai de o cuoc khong tut xuong duoi man */
+#dlg.bc-vong #body>.bc-chip.chips,#dlg.bc-vong .bc-chip.chips{display:flex;flex-wrap:nowrap;gap:5px;margin:6px 0}
+#dlg.bc-vong .bc-chip.chips button{flex:0 1 auto;width:auto;height:auto;min-width:44px;min-height:42px;padding:0 7px;border:2px solid #ffd86b;border-radius:999px;background:#1d1428;box-shadow:none;color:#fff;font-size:14px;transform:none}
+#dlg.bc-vong .bc-chip.chips button:before,#dlg.bc-vong .bc-chip.chips button:after{display:none}
+#dlg.bc-vong .bc-chip.chips button[aria-pressed=true]{background:#ffd86b;color:#2a1400}
+#dlg.bc-vong .bc-chip.chips button:disabled{opacity:.45}
+@media(max-width:699px) and (orientation:portrait){#dlg.bc-vong .bc-ban{margin:2px 0;padding:4px 10px}#dlg.bc-vong .bc-ban ul{max-height:2.7em;margin-top:2px}#dlg.bc-vong.g-baucua .table:has(>.cube){--k:.68;min-height:calc(var(--k)*200px)}#dlg.bc-vong.g-taixiu #body>.msg{order:1;margin:0}#dlg.bc-vong.g-taixiu #body>.bc-chip{order:3}#dlg.bc-vong.g-taixiu #body>.acts{order:3}}
+@media(max-height:500px) and (orientation:landscape){#dlg.bc-vong #body .bc-ban{position:absolute;top:8px;left:190px;width:min(300px,38%);margin:0;padding:4px 8px;font-size:12px}#dlg.bc-vong .bc-ban ul{display:none}#dlg.bc-vong .bc-chip.chips button{min-width:36px;min-height:40px;padding:0 5px;font-size:12px}}
+@media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:501px){#dlg.bc-vong:is(.g-taixiu,.g-baucua) #body .bc-ban{position:absolute;top:66px;left:18px;width:min(400px,32%);margin:0}#dlg.bc-vong:is(.g-taixiu,.g-baucua) .bc-ban ul{max-height:4em}}
+#dlg.bc-vong.g-duathu .dt-cua button{padding-bottom:12px}
+/* Ket qua sap san chi co o tro choi mot minh: an nut "Thu ket qua" khi dang o bon ban nay */
+#dlg.bc-vong>#devBang{display:none!important}
+#dlg.bc-vong{--db:0px!important}
+/* Rong Ho, Baccarat man ngang: .bn-dock phu ca ban, nam duoi thanh ten (.bn-tren). Hang chip ve goc phai duoi nhu hang chip cu, khong nam duoi thanh ten nua */
+@media(min-aspect-ratio:1/1){.bnc .bn-dock .bc-chip{position:absolute;right:6px;bottom:10px;width:calc(50% - var(--ni-w)/2 - 12px);gap:6px}}
+@media(min-aspect-ratio:1/1) and (min-height:620px){.bnc .bn-dock .bc-chip{right:14px;bottom:22px;width:min(250px,calc(50% - var(--ni-w)/2 - 24px));gap:10px}}
+@media(min-aspect-ratio:1/1) and (max-height:520px){.bnc>.bc-ban ul{max-height:1.4em}}
+/* Dong moi dang nhap cua khach: ra khoi hang nut tren thanh ten, khong day nut xuong va khong de len chu CON, CAI */
+.bn-tren>.bc-khach{position:absolute;top:calc(100% + 6px);left:12px;right:12px;margin:0;font-size:12px;line-height:16px;text-align:center;pointer-events:none}
+@media(min-aspect-ratio:1/1){.bn-tren>.bc-khach{left:18px;right:auto;width:min(210px,24%);text-align:left}}

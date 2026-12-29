@@ -1,17 +1,17 @@
-// Ban chung (chi DEV): Rong Ho, Baccarat, Sicbo, Xoc Dia, Banh Xe Vinh cua sanh thanh ban nhieu nguoi cho nguoi da dang nhap.
+// Ban chung (chi DEV): Rong Ho, Baccarat, Sicbo, Xoc Dia, Banh Xe Vinh, va (dev/banchung-tro.js) Tai Xiu, Bau Cua, Dua Thu, Lo To cua sanh thanh ban nhieu nguoi cho nguoi da dang nhap.
 // May chu (live.js) dem gio, giu chip, rut ket qua, tra chip; tep nay chi ve bang chinh man va hoat canh cua tung tro.
 // Khach chua dang nhap van choi mot minh nhu cu. Muc Casino Live o sanh chi con cong noi nha cung cap ngoai (docs/cong-casino.md).
 (() => {
-  const TRO = ['longho', 'baccarat', 'roulette', 'sicbo', 'xocdia'];
+  const THEM = window.bcTro ?? {}, TRO = ['longho', 'baccarat', 'roulette', 'sicbo', 'xocdia', ...Object.keys(THEM)];
   const COMAY = document.documentElement?.dataset?.api !== undefined;
   if (!COMAY || typeof PLAY !== 'object') return;
   const goc = {}, nguoi = () => window.taiKhoan?.nguoi?.();
   const tong = o => Object.values(o).reduce((a, b) => a + b, 0), cong = (...l) => { const r = {}; for (const o of l) for (const k in o) r[k] = (r[k] || 0) + o[k]; return r; };
   const gon = v => v < 1e3 ? fmt(v) : v < 1e6 ? `${fmt(Math.floor(v / 100) / 10)}k` : v < 1e9 ? `${fmt(Math.floor(v / 1e5) / 10)}tr` : `${fmt(Math.floor(v / 1e8) / 10)}tỷ`;
   const $b = s => document.querySelector('#body ' + s);
-  const tenCua = (id, k) => id === 'longho' ? { d: 'Rồng', t: 'Hổ', h: 'Hòa' }[k] : id === 'baccarat' ? { p: 'Con', b: 'Cái', t: 'Hòa', pp: 'Con đôi', bp: 'Cái đôi', ep: 'Một bên đôi', pf: 'Đôi hoàn hảo', tai: 'Tài', xiu: 'Xỉu' }[k] ?? k
+  const tenCua = (id, k) => THEM[id] ? THEM[id].ten(k) : id === 'longho' ? { d: 'Rồng', t: 'Hổ', h: 'Hòa' }[k] : id === 'baccarat' ? { p: 'Con', b: 'Cái', t: 'Hòa', pp: 'Con đôi', bp: 'Cái đôi', ep: 'Một bên đôi', pf: 'Đôi hoàn hảo', tai: 'Tài', xiu: 'Xỉu' }[k] ?? k
     : id === 'roulette' ? (k[0] === 'n' ? `Số ${k.slice(1)}` : BN_OUT[k]?.[0] ?? k) : id === 'sicbo' ? SB[k]?.name ?? k : XD[k]?.[0] ?? k;
-  const noiKq = (id, q) => id === 'longho' ? `Rồng ${face(q.d[0])}, Hổ ${face(q.t[0])}: ${{ d: 'Rồng thắng', t: 'Hổ thắng', h: 'Hòa' }[q.win]}`
+  const noiKq = (id, q) => THEM[id] ? THEM[id].noi(q) : id === 'longho' ? `Rồng ${face(q.d[0])}, Hổ ${face(q.t[0])}: ${{ d: 'Rồng thắng', t: 'Hổ thắng', h: 'Hòa' }[q.win]}`
     : id === 'baccarat' ? `Con ${q.ps}, Cái ${q.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[q.win]}`
     : id === 'roulette' ? `Ra ${q.n} ${bnColor(q.n)}`
     : id === 'sicbo' ? `${tong(q.d)} điểm` : `${tong(q.d)} đỏ ${4 - tong(q.d)} trắng`;
@@ -61,7 +61,7 @@
       if (r.ok) {
         const l = { uid: nguoi()?.id, ban: s.id, tile: TILE.nay[s.id] ?? null, ma: crypto.getRandomValues(new Uint32Array(4)).join('-').slice(0, 40), van, cua: them };
         for (let i = 0; ; i++) { r = await goiLive('/dat', l); if (r.status || i >= 3) break; await new Promise(f => setTimeout(f, 500)); }
-        if (r.doiMuc) await window.taiKhoan.dongBo?.();
+        if (r.doiMuc) { await window.taiKhoan.dongBo?.(); if (THEM[s.id] && S === s) window.bcMucChung(s.id); }
       }
       for (const k in them) if (s.cho[k]) { s.cho[k] -= them[k]; if (s.cho[k] <= 0) delete s.cho[k]; }
       if (r.ok) { if (r.van === s.van) s.toi = { ...s.toi, chip: r.chip, cua: r.cua, dat: r.dat }; s.tin = `Đã đặt ${fmt(r.dat)} chip. Đợi mở.`; }
@@ -83,56 +83,63 @@
   // ----- Ve -----
   // Cua dat va lich su lay tu ban chung trong luc ve, xong tra lai vi cua nguoi choi
   function ganDuLieu(id, ve1) {
-    const s = S, cua = s.mo ?? dangDat(), cu = w.live[id], sbCu = id === 'sicbo' && sbHist;
-    if (id === 'sicbo') { sbBets = { ...cua }; sbLast = s.cuoi ?? {}; sbHist = s.cau.slice(-12); }
+    const s = S, cua = s.mo ?? dangDat(), cu = w.live[id], sbCu = id === 'sicbo' && sbHist, luu = save;
+    if (THEM[id]) { THEM[id].gan(cua, s); save = () => {}; } // man tu ghi lich su luc ve: lich su o day la cua ban, khong luu vao vi
+    else if (id === 'sicbo') { sbBets = { ...cua }; sbLast = s.cuoi ?? {}; sbHist = s.cau.slice(-12); }
     else if (id === 'xocdia') { xdBets = { ...cua }; w.live[id] = { done: true, ls: s.cau.slice(-20) }; }
     else { bnBets[id] = { ...cua }; w.live[id] = { done: true, hist: s.cau.slice(-10), cau: s.cau.slice(-72), last: s.cuoi }; }
     try { ve1(); } finally {
+      save = luu;
       if (id === 'sicbo') sbHist = sbCu;
       else if (cu === undefined) delete w.live[id]; else w.live[id] = cu;
     }
   }
   function trangTri() {
-    const s = S, body = $('body');
-    $('dlg').classList.add('bc-chung');
+    const s = S, body = $('body'), T = THEM[s.id];
+    $('dlg').classList.add('bc-chung'); $('dlg').classList.toggle('bc-vong', !!T);
+    if (T) { T.sau(s, { dat, cua: s.mo ?? dangDat(), chip: () => chip }); window.bcGhiMuc(s.id); }
     for (const e of document.querySelectorAll('#body [data-bn], #body [data-sb], #body [data-xd]')) {
       const k = e.dataset.bn ?? e.dataset.sb ?? e.dataset.xd;
       e.onclick = () => dat({ [k]: chip });
     }
     const co = tong(dangDat()), mo = s.pha === 'dat';
     const nut = (sel, fn, tat) => document.querySelectorAll(sel).forEach(b => { b.onclick = fn; b.disabled = tat; });
-    nut('#bnClear, #sbclear, #clear', xoa, !mo || !co);
-    nut('#bnAgain, #sbagain, #xdlai', () => dat(s.cuoi ?? {}), !mo || !!co || !s.cuoi || !tong(s.cuoi));
-    nut('#bnDouble, #sbdoi, #xddoi', () => dat(dangDat()), !mo || !co);
-    nut('#bnGo, #sbshake, #shake', null, true);
-    ($b('#bnGo') || $b('#sbshake') || $b('#shake'))?.classList.add('bc-go');
+    const nutDat = () => { nut('#bnClear, #sbclear, #clear, #bcXoa', xoa, !mo || !co); nut('#bnAgain, #sbagain, #xdlai, #bclai, #bcLai', () => dat(s.cuoi ?? {}), !mo || !!co || !s.cuoi || !tong(s.cuoi)); };
+    nut('#bnDouble, #sbdoi, #xddoi, #bcdoi', () => dat(dangDat()), !mo || !co);
+    nut('#bnGo, #sbshake, #shake, #dtGo', null, true);
+    ($b('#bnGo') || $b('#sbshake') || $b('#shake') || $b('#dtGo'))?.classList.add('bc-go');
     // Hang chip theo muc cua ban
     const [it, nhieu] = s.muc, muc = [...new Set([1, 2, 5, 10, 50].map(x => Math.min(nhieu, it * x)))];
     if (!muc.includes(chip)) chip = muc[0];
     body.querySelector('.bc-ban')?.remove(); body.querySelector('.bc-chip')?.remove();
     const trong = body.querySelector('.bnc') ?? body;
     const hop = document.createElement('div'); hop.className = 'bc-ban';
-    const hangChip = document.createElement('div'); hangChip.className = 'bc-chip'; hangChip.setAttribute('role', 'group'); hangChip.setAttribute('aria-label', 'Số chip mỗi lần chạm');
-    hangChip.innerHTML = muc.map(v => `<button type="button" data-bcchip="${v}" aria-pressed="${v === chip}">${gon(v)}</button>`).join('');
-    hangChip.querySelectorAll('button').forEach(b => { b.onclick = () => { chip = +b.dataset.bcchip; hangChip.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
-    const dockBai = trong.querySelector('.bn-dock'), dock = trong.querySelector('.sbfoot') ?? trong.querySelector('.acts');
+    const hangChip = document.createElement('div'); hangChip.className = T ? 'bc-chip chips' : 'bc-chip'; // chips: bon tro moi giu dung cho cua hang chip cu tren moi co man
+    hangChip.setAttribute('role', 'group'); hangChip.setAttribute('aria-label', 'Số chip mỗi lần chạm');
+    hangChip.innerHTML = muc.map(v => `<button type="button" data-bcchip="${v}" aria-pressed="${v === chip}">${gon(v)}</button>`).join('') + (T?.them ? '<button type="button" id="bcLai" aria-label="Đặt lại như ván trước">Lại</button><button type="button" id="bcXoa" aria-label="Xóa đặt">Xóa</button>' : '');
+    hangChip.querySelectorAll('[data-bcchip]').forEach(b => { b.onclick = () => { chip = +b.dataset.bcchip; hangChip.querySelectorAll('[data-bcchip]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+    const dockBai = trong.querySelector('.bn-dock'), dock = trong.querySelector('.sbfoot') ?? trong.querySelector('.acts, .dt-cua, .lo-nut');
     if (dockBai) dockBai.prepend(hangChip); else if (dock) dock.before(hangChip); else trong.append(hangChip);
+    nutDat();
     const h2 = trong === body && body.querySelector('h2');
-    if (h2) h2.after(hop); else trong.prepend(hop);
+    if (h2) (T ? h2.nextElementSibling : h2).after(hop); // bon tro moi: giu dong Chip ngay sau ten tro, CSS cua tro can dung cho do
+    else trong.prepend(hop);
     if (s.tin) { const e = $b('.msg'); if (e) e.textContent = s.tin; }
+    else if (T && s.goi && s.mo && !tong(s.mo)) { const e = $b('.msg'); if (e?.textContent.includes(outcome(0))) e.textContent = T.noi(s.goi.kq); } // nguoi chi xem: khong ghi thang thua
     veBan();
   }
   // Tong tung cua cua ca ban (nguoi that va ghe may), chi de hien. Chip bay tu dong cua nguoi vua dat
-  const tongCua = () => { const minh = nguoi()?.name, l = [...S.ds].filter(([t]) => t !== minh).map(x => x[1].cua); return cong(...l, ...S.may.map(x => x[2]), S.mo ?? dangDat()); };
+  const oMan = c => { const o = THEM[S.id]?.o; if (!o || !c) return c ?? {}; const r = {}; for (const k in c) r[o(k)] = (r[o(k)] || 0) + c[k]; return r; }; // cua dat -> o tren man
+  const tongCua = () => { const minh = nguoi()?.name, l = [...S.ds].filter(([t]) => t !== minh).map(x => x[1].cua); return oMan(cong(...l, ...S.may.map(x => x[2]), S.mo ?? dangDat())); };
   const diemCua = ten => { const li = [...document.querySelectorAll('#body .bc-ban li')].find(x => x.dataset.ten === ten) ?? $b('.bc-ban'), r = li?.getBoundingClientRect(), h = $b('.bc-ban ul')?.getBoundingClientRect(); return r?.width ? [r.left + 46, h ? Math.min(Math.max(r.top + r.height / 2, h.top), h.bottom) : r.top + r.height / 2] : [innerWidth / 2, 60]; };
-  const aiDat = k => { const l = [...S.may.filter(x => x[2][k]).map(x => x[0]), ...[...S.ds].filter(x => x[1].cua?.[k]).map(x => x[0])]; return diemCua(l[Math.floor(Math.random() * l.length)] ?? nguoi()?.name); };
+  const aiDat = k => { const l = [...S.may.filter(x => oMan(x[2])[k]).map(x => x[0]), ...[...S.ds].filter(x => oMan(x[1].cua)[k]).map(x => x[0])]; return diemCua(l[Math.floor(Math.random() * l.length)] ?? nguoi()?.name); };
   function hieuUng() {
     if (!S) return;
     if (S.pha === 'nghi' || S.pha === 'noi') return window.bcHieuUng.don();
     if (S.kqXong) return;
     window.bcHieuUng.tong(tongCua(), aiDat);
   }
-  const thang = (id, q) => k => id === 'longho' || id === 'baccarat' ? q.win === k || id === 'baccarat' && typeof bnBacTrung === 'function' && typeof BN_PHU === 'object' && !!BN_PHU[k] && bnBacTrung(k, q) : id === 'roulette' ? bnRouMul(k, q.n) > 0 : id === 'sicbo' ? SB[k].mul(q.d) > 0 : XD[k][2](tong(q.d));
+  const thang = (id, q) => THEM[id] ? THEM[id].thang(q) : k => id === 'longho' || id === 'baccarat' ? q.win === k || id === 'baccarat' && typeof bnBacTrung === 'function' && typeof BN_PHU === 'object' && !!BN_PHU[k] && bnBacTrung(k, q) : id === 'roulette' ? bnRouMul(k, q.n) > 0 : id === 'sicbo' ? SB[k].mul(q.d) > 0 : XD[k][2](tong(q.d));
   // Danh sach nguoi o ban: ten, cua, so chip, lai lo sau khi mo. May co nhan. Ve rieng, khong ve lai man (hoat canh khong bi dung)
   function veBan() {
     const s = S, e = $b('.bc-ban'); if (!e) return;
@@ -154,28 +161,32 @@
 
   // ----- Ket qua: dung dung ham dien cua tro -----
   function dien(g) {
-    const s = S, id = s.id, minh = nguoi()?.name, r = g.ra.find(x => x[0] === minh);
+    const s = S, id = s.id, T = THEM[id], minh = nguoi()?.name, r = g.ra.find(x => x[0] === minh);
     const cua = { ...s.toi.cua }, dat = r?.[1] ?? 0, tra = r?.[2] ?? 0, net = tra - dat, kq = g.kq;
-    s.cho = {}; s.dien = true; s.mo = cua; s.tin = '';
-    if (id === 'sicbo') sbLast = cua, sbDien({ d: kq.d, bet: dat, back: tra });
+    s.cho = {}; s.dien = true; s.mo = cua; s.tin = ''; s.goi = g;
+    if (T) { window.bcTraCho = tra; T.dien(kq, cua, dat, tra); soChip(); }
+    else if (id === 'sicbo') sbLast = cua, sbDien({ d: kq.d, bet: dat, back: tra });
     else if (id === 'xocdia') xdDien(kq.d, cua, dat, tra);
     else bnDien[id]({ res: id === 'roulette' ? kq.n : kq, bets: cua, bet: dat, back: tra, net });
-    if (!dat) bao(noiKq(id, kq));
+    if (!dat && !T) bao(noiKq(id, kq));
     const xong = () => {
       if (S !== s || !s.dien || s.goi !== g) return;
-      s.dien = false; s.cau = g.cau; s.cuoi = dat ? cua : s.cuoi;
+      // Dang nan bat: cho nguoi choi keo toi gan het pha mo, roi mo giup
+      if (T && $('body').classList.contains('nan')) { if (s.den - performance.now() > 900) { s.hen = setTimeout(xong, 200); return; } window.bcMoBat(); }
+      window.bcTraCho = 0; s.dien = false; s.cau = g.cau; s.cuoi = dat ? cua : s.cuoi;
       for (const [t, d, tr] of g.ra) s.ds.set(t, { cua: {}, ...s.ds.get(t), dat: d, tra: tr });
       veBan(); if (r?.[3]) TILE.anHu(r[3], dat);
       // Chi sau khi hoat canh mo xong: o thang sang, chip thua bi vet, chip thang bay ve nguoi trung
       s.kqXong = true;
-      window.bcHieuUng.ketQua(thang(id, kq), [...g.ra.map(x => [x[0], x[2] - x[1], s.ds.get(x[0])?.cua ?? {}]), ...s.may.map(x => [x[0], x[3] - x[1], x[2]])].filter(x => x[1] > 0).slice(0, 7).map(([t, lai, c]) => ({ lai, cua: c, diem: diemCua(t) })));
+      window.bcHieuUng.ketQua(thang(id, kq), [...g.ra.map(x => [x[0], x[2] - x[1], s.ds.get(x[0])?.cua ?? {}]), ...s.may.map(x => [x[0], x[3] - x[1], x[2]])].map(x => [x[0], x[1], oMan(x[2])]).filter(x => x[1] > 0).slice(0, 7).map(([t, lai, c]) => ({ lai, cua: c, diem: diemCua(t) })));
       xep(ve);
     };
-    s.goi = g; s.hen = setTimeout(xong, g.dien + 100);
+    s.hen = setTimeout(xong, g.dien + 100);
   }
   function vanMoi() {
     const s = S; clearTimeout(s.hen);
     if (s.dien) { window.stopReveal?.(); window.hdDon?.(); s.dien = false; }
+    if (THEM[s.id]) { window.bcTraCho = 0; THEM[s.id].moi(); window.bcMucChung(s.id); }
     if (s.toi.dat) s.cuoi = { ...s.toi.cua };
     s.mo = null; s.man = MAN0(); s.toi = { ...s.toi, cua: {}, dat: 0 }; s.cho = {}; s.tin = 'Mời đặt cược'; s.may = [];
     for (const v of s.ds.values()) { v.dat = 0; v.cua = {}; v.tra = undefined; }
@@ -207,15 +218,15 @@
     nghe('van', g => { g.roi?.forEach(t => s.ds.delete(t)); s.n = g.n; s.muc = g.muc ?? [10, 1e9]; s.hu = g.hu; pha({ ...g, pha: 'dat' }); vanMoi(); });
     nghe('khoa', g => { pha({ ...g, pha: 'khoa' }); s.tin = 'Đã khóa cược, chờ mở'; if (!s.dien) veTro(); });
     nghe('mo', g => { pha({ ...g, pha: 'mo' }); xep(() => { if (S === s) dien(g); }); });
-    nghe('nghi', g => { s.tam = g.tam; s.muc = g.muc ?? s.muc; pha({ pha: 'nghi', con: 0 }); s.tin = g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới'; if (!s.dien) veTro(); });
+    nghe('nghi', g => { s.may = []; s.tam = g.tam; s.muc = g.muc ?? s.muc; pha({ pha: 'nghi', con: 0 }); s.tin = g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới'; if (!s.dien) veTro(); });
     nghe('ngat', () => { s.tin = 'Ván này bị ngắt, chip đặt đã được hoàn.'; xep(ve); veTro(); });
     nghe('het', () => { es.close(); $('dlg').close(); });
   }
   function roi() {
     const s = S; if (!s) return; S = null;
     s.es?.close(); clearInterval(s.dong); clearTimeout(s.hen); clearTimeout(s.noiLai); clearTimeout(s.an);
-    $('dlg').classList.remove('bc-chung'); window.bcHieuUng.dong();
-    bnBets.longho = {}; bnBets.baccarat = {}; bnBets.roulette = {}; sbBets = {}; xdBets = {};
+    window.bcTraCho = 0; $('dlg').classList.remove('bc-chung', 'bc-vong'); window.bcHieuUng.dong();
+    bnBets.longho = {}; bnBets.baccarat = {}; bnBets.roulette = {}; sbBets = {}; xdBets = {}; THEM[s.id]?.moi();
     xep(ve);
   }
   // Vai tro tu gan onLeave moi lan ve (Rong Ho: lhSan): boc lai de dong cua so van roi ban
@@ -226,6 +237,7 @@
   function vao(id) {
     roi();
     S = { id, pha: 'noi', van: 0, den: 0, n: 1, ds: new Map(), may: [], cau: [], toi: { chip: 0, cua: {}, dat: 0 }, cho: {}, muc: [10, 1e9], man: MAN0(), cuoi: null, mo: null, dien: false, lan: 0, tin: 'Đang nối bàn…' };
+    if (THEM[id]) { THEM[id].moi(); window.bcMucChung(id); }
     window.bcHieuUng.mo(id); veTro(); giuRoi(); noi(); S.dong = setInterval(veGio, 250);
   }
 
@@ -252,7 +264,7 @@
   const veNgoai = () => {
     const e = document.querySelector('.lvs'); if (!e) return;
     const giu = e.querySelector('#lvGiu');
-    e.innerHTML = `<h2 class="sec"><span>Casino Live</span></h2><div class="bc-ngoai">${ngoai?.ban?.length ? `<p>Bàn của ${esc(ngoai.ten)}: ${ngoai.ban.map(b => esc(b.ten ?? b.ma ?? '')).join(', ')}</p>` : '<p><b>Chưa nối nhà cung cấp nào.</b></p><p>Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài. Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa và Bánh Xe Vịnh của sảnh đã là bàn chung.</p>'}</div>`;
+    e.innerHTML = `<h2 class="sec"><span>Casino Live</span></h2><div class="bc-ngoai">${ngoai?.ban?.length ? `<p>Bàn của ${esc(ngoai.ten)}: ${ngoai.ban.map(b => esc(b.ten ?? b.ma ?? '')).join(', ')}</p>` : '<p><b>Chưa nối nhà cung cấp nào.</b></p><p>Mục này dành cho bàn trực tiếp của nhà cung cấp bên ngoài. Rồng Hổ, Baccarat, Sicbo, Xóc Đĩa, Bánh Xe Vịnh, Tài Xỉu, Bầu Cua, Đua Thú và Lô Tô của sảnh đã là bàn chung.</p>'}</div>`;
     if (giu) e.append(giu);
   };
   const sanh0 = lobby;

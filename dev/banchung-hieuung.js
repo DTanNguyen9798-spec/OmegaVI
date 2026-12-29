@@ -2,12 +2,12 @@
 // mo xong o thang sang, chip o thua bi vet di, chip thang bay ve nguoi trung. Chi de nhin: so lay tu goi ban, khong dung toi vi hay ket qua.
 // Lop phu nam ngoai #body va khong nhan cu cham (pointer-events: none). Chi chuyen dong transform, opacity. Giam chuyen dong: chi hien so.
 (() => {
-  const MAU = { longho: ['#d8232f', '#ffc44d'], baccarat: ['#0f9d6e', '#ffd982'], roulette: ['#b0103c', '#ffd257'], sicbo: ['#b8700e', '#ffe08a'], xocdia: ['#8a3b12', '#f5c26b'] };
+  const MAU = { longho: ['#d8232f', '#ffc44d'], baccarat: ['#0f9d6e', '#ffd982'], roulette: ['#b0103c', '#ffd257'], sicbo: ['#b8700e', '#ffe08a'], xocdia: ['#8a3b12', '#f5c26b'], taixiu: ['#a01020', '#ffd36b'], baucua: ['#16508a', '#ffd982'], duathu: ['#8a5a14', '#ffd23e'], loto: ['#8a1a12', '#f0c46a'] };
   let lop = null, id = '', o = new Map(), dang = 0, raf = 0, demCu = '';
   const nhe = () => document.documentElement.dataset.dohoa === 'nhe';
   const tinh = () => !!w.calm || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
   const gon = v => v < 1e3 ? fmt(v) : v < 1e6 ? `${fmt(Math.floor(v / 100) / 10)}k` : v < 1e9 ? `${fmt(Math.floor(v / 1e5) / 10)}tr` : `${fmt(Math.floor(v / 1e8) / 10)}tỷ`;
-  const oCua = k => document.querySelector(`#body [data-bn="${k}"], #body [data-sb="${k}"], #body [data-xd="${k}"]`);
+  const oCua = k => document.querySelector(`#body [data-bn="${k}"], #body [data-sb="${k}"], #body [data-xd="${k}"], #body [data-bcc="${k}"]`);
   const khung = e => { const r = e?.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight ? r : null; };
   const giua = r => [r.left + r.width / 2, r.top + r.height * .6];
   function mo(tro) {
@@ -103,8 +103,8 @@
       v.e.classList.add(an ? 'an' : 'thua');
       if (r && !an) bay(giua(r), dinh, nhe() ? 1 : 3, tre += 60);
     }
-    for (const e of document.querySelectorAll('#body [data-bn], #body [data-sb], #body [data-xd]')) {
-      const k = e.dataset.bn ?? e.dataset.sb ?? e.dataset.xd, r = thang(k) && khung(e); if (!r) continue;
+    for (const e of document.querySelectorAll('#body [data-bn], #body [data-sb], #body [data-xd], #body [data-bcc]')) {
+      const k = e.dataset.bn ?? e.dataset.sb ?? e.dataset.xd ?? e.dataset.bcc, r = thang(k) && khung(e); if (!r) continue;
       const vien = document.createElement('u'); vien.className = 'hu-an'; lop.append(vien);
       Object.assign(vien.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
     }

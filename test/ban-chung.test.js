@@ -1,6 +1,6 @@
 // Ban chung (chi DEV): ghe may, ket qua sap san cua quan tri, muc Casino Live chi con cong ngoai; goi LIVE khong co gi trong so do
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
-const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), { LUAT } = require('../live.js');
+const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), { LUAT } = require('../live.js'), { VONG, MUC, khoaTo, docTo } = require('../dev/banchung-luat.js');
 const MK = 'mat-khau-thu-1', LY = 'thử máy', cho = ms => new Promise(r => setTimeout(r, ms));
 
 async function mo(t, tao = taoDev) {
@@ -51,7 +51,7 @@ test('quản trị tắt hay đổi số máy từng trò; chỉ đúng quyền 
   assert.equal((await khach()('GET', 'admin/banmay')).st, 401);
   assert.equal((await c('POST', 'admin/banmay', { doi: { longho: 9 }, reason: LY })).st, 400);
   const r = await c('POST', 'admin/banmay', { doi: { longho: 0, sicbo: 5 }, reason: LY }); assert.equal(r.st, 200, JSON.stringify(r.j));
-  assert.deepEqual(Object.fromEntries(r.j.tro.map(x => [x.id, x.so])), { longho: 0, baccarat: 5, roulette: 5, sicbo: 5, xocdia: 5 });
+  assert.deepEqual(Object.fromEntries(r.j.tro.map(x => [x.id, x.so])), { longho: 0, baccarat: 5, roulette: 5, sicbo: 5, xocdia: 5, taixiu: 5, baucua: 5, duathu: 5, loto: 5 });
   assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Đổi số máy ở bàn chung'").get().n, 1);
   const a = await nguoi('lan_1'), ta = await a.ngoi('longho'); await ta.cho('van'); assert.deepEqual((await ta.cho('may')).ds, []);
 });
@@ -107,15 +107,98 @@ test('mục Casino Live bản DEV: chưa nối nhà cung cấp thì danh sách r
   const html = await (await fetch(`http://127.0.0.1:${app.server.address().port}/`)).text(); assert.match(html, /dev\/banchung\.js/);
 });
 
+// ===== Vong chung Tai Xiu, Bau Cua, Dua Thu, Lo To =====
+const TO = [[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47]], TO2 = [[4, 15, 26, 37, 48], [5, 16, 27, 38, 49], [6, 17, 28, 39, 50]];
+const DS_CUA = { taixiu: [{ tai: 10000 }, { xiu: 10000 }], baucua: [{ bau: 10000 }, { bau: 10000, cua: 20000, nai: 500000 }], duathu: [{ bao: 10000 }, { bao: 10000, ngua: 20000, soi: 10000, huou: 30000, ho: 10000, bo: 10000 }], loto: [{ [khoaTo(TO)]: 10000 }] };
+
+test('vòng chung: kết quả và tiền trả y hệt trò chơi một mình (chạy chính nút của trò), ở mức mặc định và mức quản trị đặt', () => {
+  const L = require('../maychoi.js').nap();
+  // Mot van choi mot minh that: bam nut cua tro, so ngau nhien lay tu day cho san
+  const VAN = { taixiu: b => `PLAY.taixiu(); $('${Object.keys(b)[0]}').onclick()`, baucua: b => `bets = ${JSON.stringify(b)}; PLAY.baucua(); $('shake').onclick()`, duathu: b => `dtBets = ${JSON.stringify(b)}; PLAY.duathu(); $('dtGo').onclick()`, loto: b => `loTo = ${JSON.stringify(docTo(Object.keys(b)[0]))}; PLAY.loto(); $('loDo').onclick()` };
+  L('var daySo = [], iSo = 0, chot = null; rnd = n => { const v = daySo[iSo++]; return v === undefined ? 0 : v % n; }; settle = (id, dat, tra) => { chot = [id, dat, tra]; }; stake = 10000');
+  let h = 7; const ngau = () => (h = (Math.imul(h, 1664525) + 1013904223) >>> 0) >>> 3;
+  for (const tile of [undefined, 85, 90, 97.5]) for (const [tro, ds] of Object.entries(DS_CUA)) {
+    L(`TILE.ap(${JSON.stringify(tile === undefined ? {} : { [tro]: tile })})`); let thang = 0;
+    // Xuc xac: du 216 ket qua; hai tro con lai lay mau
+    const day = ['taixiu', 'baucua'].includes(tro) ? Array.from({ length: 216 }, (_, i) => [i % 6, Math.floor(i / 6) % 6, Math.floor(i / 36)]) : Array.from({ length: 300 }, () => Array.from({ length: 60 }, ngau));
+    for (const b of ds) for (const d of day) {
+      L('globalThis').d0 = d; L(`w = { chip: 1e9, live: {}, log: [], prog: {}, played: 0, calm: true }; daySo = [...d0]; iSo = 0; chot = null; ${VAN[tro](b)}`);
+      let i = 0; const kq = VONG[tro].rut(n => d[i++] % n), tra = VONG[tro].tra(b, kq, tile), dat = Object.values(b).reduce((x, y) => x + y);
+      assert.deepEqual([...L('chot')], [tro, dat, tra], `${tro} ${tile} ${JSON.stringify(kq)}`); if (tra) thang++;
+    }
+    assert.ok(thang, tro);
+  }
+  let t = 0; for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) for (let c = 1; c < 7; c++) t += VONG.taixiu.tra({ tai: 100 }, [a, b, c]); assert.equal(t, 105 * 200);
+});
+
+test('vòng chung: hai người cùng một kết quả, trả theo luật, trừ và trả một lần khi gửi trùng; biên lai tính lại được; ghế máy đặt cửa hợp lệ', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_1', 1e6), b = await nguoi('binh_2', 1e6);
+  await Promise.all(Object.entries(DS_CUA).map(async ([tro, ds]) => {
+    const ta = await a.ngoi(tro), tb = await b.ngoi(tro), cb = tro === 'loto' ? { [khoaTo(TO2)]: 10000 } : ds.at(-1); let v, sau = 0;
+    for (;;) { v = await ta.cho('van', g => g.van > sau); const l = { uid: a.uid, ban: tro, van: v.van, cua: ds[0], ma: `trung-${tro}-${v.van}` }, r = await a.goi('POST', 'live/dat', l); if (r.st === 409) { sau = v.van; continue; } assert.equal(r.st, 200, JSON.stringify(r.j));
+      const x = await Promise.all([1, 2, 3].map(() => a.goi('POST', 'live/dat', l))); assert.ok(x.every(y => y.j.lap && y.j.dat === 10000)); const y = await b.dat(tro, v.van, cb); assert.equal(y.st, 200, JSON.stringify(y.j)); break; }
+    const ka = await ta.cho('mo', g => g.van === v.van), kb = await tb.cho('mo', g => g.van === v.van); assert.deepEqual(ka.kq, kb.kq); assert.equal(ka.kq.ep, undefined);
+    for (const [u, cua] of [[a, ds[0]], [b, cb]]) { const c = app.q('SELECT dat, tra, tile FROM lv_cuoc WHERE pid = ? AND ban = ? AND van = ?').get(u.uid, tro, v.van); assert.equal(c.tra, VONG[tro].tra(cua, ka.kq)); assert.equal(c.dat, Object.values(cua).reduce((x, y) => x + y)); }
+    const m = await ta.cho('may', g => g.ds.some(x => x[1] > 0)); for (const [, , cua] of m.ds) { assert.ok(Object.keys(cua).every(k => VONG[tro].cua.has(k))); if (VONG[tro].mot) assert.ok(Object.keys(cua).length <= 1); }
+    const bl = (await a.goi('GET', `bienlai/mot?van=live:${tro}:${v.van}`)).j; assert.equal(bl.congBang.trangThai, 'kiem_duoc'); assert.equal(bl.khop, true);
+    const tl = tinhLai(bl); assert.equal(tl.tt, 'khop', JSON.stringify(tl)); assert.equal(tinhLai({ ...bl, tra: bl.tra + 7 }).tt, 'lech');
+  }));
+  for (const u of [a, b]) { const c = app.q('SELECT SUM(dat) d, SUM(tra) t FROM lv_cuoc WHERE pid = ? AND tra IS NOT NULL').get(u.uid); assert.equal(u.chip(), 1e6 - c.d + c.t); }
+  assert.deepEqual(app.casino.kiem(), []);
+});
+// Luong tinh lai that cua trang /toi trong mot hop vm
+let hop; function tinhLai(b) {
+  const vm = require('node:vm'), { GOI } = require('../tinhlai.js'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  if (!hop) { hop = vm.createContext({ console, crypto: require('node:crypto').webcrypto, performance, structuredClone }); hop.self = hop; hop.postMessage = x => { hop.ra = x; }; hop.importScripts = (...l) => l.forEach(u => vm.runInContext(u.startsWith('/api/') ? GOI[u.slice(17)] : doc(u), hop, { filename: u })); vm.runInContext(doc('dev/tinhlai-tho.js'), hop); }
+  hop.onmessage({ data: structuredClone(b) }); return hop.ra;
+}
+
+test('vòng chung: một ván một bên Tài Xỉu, một tờ Lô Tô như chơi một mình; xóa rồi đổi được; tờ sai bị từ chối, không trừ chip', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_1');
+  for (const [tro, x, y] of [['taixiu', 'tai', 'xiu'], ['loto', khoaTo(TO), khoaTo(TO2)]]) {
+    const ta = await a.ngoi(tro), v = await ta.cho('van'), dat = cua => a.dat(tro, v.van, cua), xoa = () => a.goi('POST', 'live/xoa', { uid: a.uid, ban: tro, van: v.van });
+    const truoc = a.chip(); assert.equal((await dat({ [x]: 100, [y]: 100 })).st, 400); assert.equal((await dat({ [x]: 100 })).st, 200); const r = await dat({ [y]: 100 }); assert.equal(r.st, 400); assert.match(r.j.error, /Mỗi ván chỉ/);
+    assert.equal((await dat({ [x]: 50 })).j.dat, 150); assert.equal(a.chip(), truoc - 150); assert.equal((await xoa()).st, 200); assert.equal(a.chip(), truoc); assert.equal((await dat({ [y]: 100 })).st, 200); assert.equal((await xoa()).st, 200);
+    if (tro === 'loto') for (const k of ['to', '1.2.3', khoaTo(TO).replace(/^1\./, '01.'), khoaTo(TO).replace(/47$/, '91'), khoaTo(TO).replace(/47$/, '1'), khoaTo(TO) + '.5']) assert.equal((await dat({ [k]: 100 })).st, 400, k);
+    assert.equal(a.chip(), truoc);
+  }
+  assert.deepEqual(app.casino.kiem(), []);
+});
+
+test('vòng chung: kết quả sắp sẵn, tỉ lệ riêng và quan sát của quản trị KHÔNG tới bốn bàn này; mức trả chung và đóng trò thì có', async t => {
+  const { app, khach, nguoi, chu } = await mo(t), a = await nguoi('lan_1'), c = await chu();
+  app.q("INSERT OR REPLACE INTO nr_tile_tk VALUES(?, 'taixiu', 85)").run(a.uid);
+  assert.equal((await khach()('POST', 'dev/next', { tro: 'taixiu', kb: Object.keys(require('../dev.js').KICHBAN.taixiu)[0] })).st, 200);
+  const ta = await a.ngoi('taixiu'), v = await ta.cho('van'), l = { uid: a.uid, ban: 'taixiu', van: v.van, cua: { tai: 10000 } };
+  assert.equal((await a.goi('POST', 'live/dat', { ...l, ma: 'muc-rieng-85', tile: 85 })).st, 400); assert.equal((await a.goi('POST', 'live/dat', { ...l, ma: 'muc-chung-00', tile: null })).st, 200);
+  const k = await ta.cho('mo', g => g.van === v.van); assert.equal(k.kq.ep, undefined); assert.equal(app.q('SELECT COUNT(*) n FROM dev_cho').get().n, 1, 'van sap san con nguyen cho tro choi mot minh');
+  const d = app.q('SELECT tra, tile, ep FROM lv_cuoc').get(); assert.deepEqual({ ...d }, { tra: VONG.taixiu.tra({ tai: 10000 }, k.kq), tile: null, ep: 0 });
+  assert.deepEqual((await c('GET', `admin/quansat?id=${a.uid}`)).j.phong, []); assert.equal((await c('GET', `admin/quansat/nghe?id=${a.uid}&ban=taixiu`)).st, 409);
+  // Muc chung cua tro: van sau tra theo muc do. Tro bi dong thi ban nghi, khong nhan cuoc
+  const sua = f => { const x = JSON.parse(app.q('SELECT json FROM config').get().json); f(x); app.q('UPDATE config SET json = ?').run(JSON.stringify(x)); };
+  sua(x => { x.tile = { taixiu: 90 }; }); let sau = k.van, v2, r;
+  do { v2 = await ta.cho('van', g => g.van > sau); sau = v2.van; r = await a.goi('POST', 'live/dat', { ...l, van: v2.van, ma: `muc-90-${v2.van}`, tile: 90 }); } while (r.st === 409 || r.j.doiMuc && sau < k.van + 5000);
+  assert.equal(r.st, 200, JSON.stringify(r.j)); const k2 = await ta.cho('mo', g => g.van === v2.van); assert.equal(app.q('SELECT tra FROM lv_cuoc WHERE van = ?').get(v2.van).tra, VONG.taixiu.tra({ tai: 10000 }, k2.kq, 90));
+  sua(x => { x.off = ['taixiu']; }); assert.equal((await ta.cho('nghi', g => g.tam)).tam, true); assert.equal((await a.dat('taixiu', app.casino.ban.taixiu.van, { tai: 100 })).st, 409);
+});
+
+test('vòng chung: khuyến mãi nạp đếm cược một lần; hai người đặt Tài và Xỉu đối nhau vẫn bị nhận ra; Lô Tô không làm hỏng phép soi', () => {
+  const DC = require('../doicua.js'), ng = { van: 10, doi: 80, che: 50, chung: 50, saiSo: 1 }, ds = (ban, x, y) => Array.from({ length: 30 }, (_, i) => ({ van: 1e6 + i * 22000, ban, cua: i % 2 ? x : y, khac: [{ pid: 2, cua: i % 2 ? y : x }] }));
+  const soi = van => DC.soiDoi({ van, ng, lucCua: () => new Map(van.map(v => [v.van + v.ban, { van: v.van, ban: v.ban, cua: v.khac[0].cua }])) });
+  assert.equal(soi(ds('taixiu', { tai: 1000 }, { xiu: 1000 }))?.kieu, 'cap'); assert.equal(soi(ds('taixiu', { tai: 1000 }, { tai: 1000 })), null);
+  assert.equal(soi(ds('loto', { [khoaTo(TO)]: 1000 }, { [khoaTo(TO2)]: 1000 })), null);
+});
+
 test('LIVE: máy chủ và gói đóng không có ghế máy, kết quả sắp sẵn hay tệp bàn chung', async t => {
   const { app, nguoi } = await mo(t, create), a = await nguoi('lan_1'), ta = await a.ngoi('longho'), v = await ta.cho('van');
   assert.equal((await a.dat('longho', v.van, { d: 10 })).st, 200); await ta.cho('mo', g => g.van === v.van);
   assert.ok(!ta.tin.some(([n]) => n === 'may'));
+  assert.deepEqual(Object.keys(app.casino.ban), ['longho', 'baccarat', 'roulette', 'sicbo', 'xocdia'], 'LIVE khong co ban moi'); assert.equal((await a.goi('GET', 'live/nghe?ban=taixiu')).st, 404); assert.equal((await a.dat('taixiu', v.van, { tai: 10 })).st, 404);
   for (const d of ['GET /api/admin/banmay', 'POST /api/admin/banmay', 'GET /api/live/ngoai', 'POST /api/dev/next']) assert.equal(app.routes[d], undefined, d);
   assert.equal(app.q("SELECT 1 FROM sqlite_master WHERE name IN ('bc_may', 'dev_cho')").get(), undefined);
   const ra = fs.mkdtempSync(path.join(os.tmpdir(), 'bc-goi-')); t.after(() => fs.rmSync(ra, { recursive: true, force: true }));
   const { ds } = dongGoi(path.join(ra, 'live'));
   assert.deepEqual(ds.filter(f => /banchung|banmay|^dev/.test(f)), []);
-  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, 'live', f), 'utf8'), /banchung|banmay|banThu|MAY_CUA|TEN_MAY|bcHieuUng|xepMay|guiMay|epKq|dev_cho|DEV_KICHBAN\[/, f);
+  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, 'live', f), 'utf8'), /banchung|banmay|banThu|window\.bcTro|luat\.vong|dev\?\.vong|luat\.mot|MAY_CUA|TEN_MAY|bcHieuUng|xepMay|guiMay|epKq|dev_cho|DEV_KICHBAN\[/, f);
   assert.doesNotMatch(fs.readFileSync(path.join(ra, 'live', 'live.js'), 'utf8'), /thu\b\s*[=?.]|Máy/);
 });

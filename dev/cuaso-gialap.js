@@ -28,11 +28,11 @@
   async function veCam() {
     const dlg = document.getElementById('dlg'), tro = dlg?.open && /(?:^| )g-(\w+)/.exec(dlg.className)?.[1];
     if (!coCam.has(tro) || !window.choiMayChu?.co?.() || document.hidden) return;
-    const than = document.getElementById('body');
+    const than = document.getElementById('body'), chung = dlg.classList.contains('bc-chung'); // ban chung: cam ket cua van dang chay, khong phai cua tro choi mot minh
     // Ban vua ve lai (mat thanh) thi van truoc co the da dung cam ket cu: hoi lai, khong hien so cu
-    if (cam?.tro !== tro || Date.now() - cam.luc > 5000 || !than.querySelector(':scope>.cs-cam')) {
+    if (cam?.tro !== tro || Date.now() - cam.luc > (chung ? 1500 : 5000) || !than.querySelector(':scope>.cs-cam')) {
       const lan = ++lanHoi;
-      let ma = ''; try { ma = (await (await fetch('/api/congbang/camket?tro=' + tro)).json()).camKet || ''; } catch { }
+      let ma = ''; try { ma = (await (await fetch(chung ? '/api/congbang/live?ban=' + tro : '/api/congbang/camket?tro=' + tro)).json()).camKet || ''; } catch { }
       if (lan !== lanHoi) return;
       cam = { tro, ma, luc: Date.now() };
       if (!dlg.open || !dlg.classList.contains('g-' + tro)) return;
@@ -45,6 +45,7 @@
       o.lastChild.onclick = async e => { const n = e.currentTarget; try { await navigator.clipboard.writeText(n.previousSibling.textContent); n.textContent = 'Đã chép'; } catch { n.textContent = 'Không chép được'; } };
       than.append(o);
     }
+    if (chung) o.firstChild.textContent = 'Cam kết ván này';
     if (o.children[1].textContent !== cam.ma) o.children[1].textContent = cam.ma;
   }
   setInterval(veCam, 800);

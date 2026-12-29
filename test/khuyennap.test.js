@@ -166,6 +166,13 @@ test('Casino Live thật qua máy chủ: tính tiền cược thật một lần
   const { dat: d, tra } = m.q('SELECT dat, tra FROM lv_cuoc WHERE van = ? AND pid = ?').get(v, p.id); assert.equal(p.dong()[0].da, tra === d ? 0 : 4000);
 });
 
+test('vòng chung Tài Xỉu, Lô Tô (một cửa mỗi ván): cược vào khuyến mãi nạp đúng một lần', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('vong_1'), gd = await a.nap(p, 100000); assert.equal((await p.nhan(gd, [id])).status, 200); m.lui();
+  m.live('taixiu', [[p, { tai: 700 }]]); await m.xong(); assert.equal(p.dong()[0].da, 700);
+  m.live('loto', [[p, { '1.12.23.34.45.2.13.24.35.46.3.14.25.36.47': 300 }]]); await m.xong(); assert.equal(p.dong()[0].da, 1000);
+  m.live('duathu', [[p, { bao: 500 }]]); await m.xong(); assert.equal(p.dong()[0].da, 1500);
+});
+
 // ===== Loi tim ra khi review doc lap 26/12 =====
 test('review: mức phải cược không dư chip vì phép nhân số lẻ', () => {
   for (const [nap, thuong, tile, can] of [[10 * tr, 5 * tr, 1.1, 16500000], [50, 50, 1.1, 110], [70, 30, 2.3, 230], [1, 2, 1.1, 4]]) assert.deepEqual(KN.tinhCan([{ thuong, tile, tinh: 'ca', don: false }], nap, false), [can], `${nap} + ${thuong} x ${tile}`);
