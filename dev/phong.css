@@ -1,0 +1,8 @@
+/* Chi ban DEV: phan them cua phong choi chung (dev/phong*.js). Ban ni, la bai dung lai g/tienlen.css */
+#dlg.pb .pb-roi{min-height:40px;padding:4px 14px;border-radius:12px;border:1px solid #b98a45;background:#2a0b0e;color:#f5dca8;font:700 13px/1.2 inherit;cursor:pointer}
+#dlg.pb .tl-felt>.pb-roi{position:absolute;z-index:4;top:8px;right:8px;min-height:36px;padding:2px 9px;font-size:11.5px}
+#dlg.pb>#devBang{display:none}
+#dlg.pb .pb-chu{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b4a2a,#241308 75%);box-shadow:inset 0 0 0 2px #d9ab5c;font:700 24px/1 'Times New Roman',serif;color:#ffe6ac}
+#dlg.pb .tl-info b{max-width:96px;overflow:hidden;text-overflow:ellipsis;margin-inline:auto;width:fit-content}
+#dlg.pb .tl-info em{max-width:110px;overflow:hidden;text-overflow:ellipsis;margin-inline:auto}
+@media(max-height:500px) and (orientation:landscape){#dlg.pb .tl-felt>.pb-roi{top:auto;bottom:10px;right:44px}}

@@ -336,6 +336,14 @@
   window.taiKhoan = {
     nguoi: () => cur,
 /*{DEV*/    dongBo: () => queue(sync), // g/live.js: may chu bao muc tra vua doi (doiMuc)
+    // dev/phong-web.js: may chu vua doi vi (chia bai, tra thuong): nap vi tai cho, khong dong tro. Con muc chua luu thi thoi, lan hoi sau nap
+    napViMay: () => queue(async () => {
+      if (!cur || dirty || treo) return false;
+      const r = await api('GET', 'state?ver=' + ver);
+      if (!r.ok || r.user?.id !== cur.id || dirty) return false;
+      if (r.w) { window.devChipTuMay = true; napVi(r); save(); }
+      return true;
+    }),
 /*LIVE:}*/    chuyen: (path, body, ai = cur?.id) => queue(async () => {
       const cu = await flush(), lech = lechNguoi(ai);
       if (lech) return { ok: false, error: lech };

@@ -240,6 +240,11 @@ test('review: còn cược ở casino ngoài chưa trả thì chưa nhận đư�
   assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/); m.q("UPDATE lv_ngoai SET tra = 0 WHERE ma = 'x:1'").run(); assert.equal((await p.nhan(gd, [id])).status, 200); await m.xong(); assert.equal(p.dong()[0].da, 0);
 });
 
+test('review: còn ván ở phòng chơi chung thì chưa nhận được', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_do'), gd = await a.nap(p, 100000); m.q("INSERT INTO pb_coc VALUES('v1', ?, 'tienlen', 5000, 5000, ?)").run(p.id, Date.now());
+  assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/); m.q('DELETE FROM pb_coc').run(); assert.equal((await p.nhan(gd, [id])).status, 200);
+});
+
 test('review: chip đang nằm trong gói đầu tư vẫn là chip của mình, nhận quà hay nhận khuyến mãi mới không làm mất phần rút được', async t => {
   const m = await mo(t), a = await m.quan(), id = await a.ct(), cong = (p, so) => a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so, reason: 'thử nghiệm', key: khoa() });
   const mua = async p => { const g = (await p.get('dt')).j.goi[0], r = await p.post('dt/mua', { uid: p.id, ver: m.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, key: khoa(), goi: g.id, dau: g.dau }); assert.equal(r.status, 200, JSON.stringify(r.j)); return g.gia; };

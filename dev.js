@@ -91,6 +91,7 @@ function congCu(store) {
     }),
     xoa: pid => tx(() => {
       const p = lay(pid), w = JSON.parse(p.w), NR = require('./naprut.js'), cho = NR.dangCho(q, pid); if (cho) bad(cho);
+      if (q("SELECT 1 FROM sqlite_master WHERE name = 'pb_coc'").get() && q('SELECT 1 FROM pb_coc WHERE pid = ?').get(pid)) bad('Tài khoản còn ván ở bàn chung, đợi ván xong rồi xóa.');
       NR.nhoTenXoa(store, p.name, pid);
       const lichSu = w.played > 0 || w.log.length > 0 || Object.keys(w.live).length > 0 || w.day !== '' || w.spun !== '' || q('SELECT 1 FROM claims WHERE pid = ?').get(pid) || q('SELECT 1 FROM dev_so WHERE pid = ?').get(pid) || require('./naprut.js').coLichSu(q, pid) || q("SELECT 1 FROM audit WHERE detail LIKE ?").get(`%(#${pid})%`);
       q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(pid); q('DELETE FROM dev_tk WHERE pid = ?').run(pid);
@@ -158,13 +159,13 @@ function congCu(store) {
 }
 
 // ---- Phan gan vao server.js ----
-const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/cuaso-gialap.js': 'dev/cuaso-gialap.js', '/dev/toi-sanh.js': 'dev/toi-sanh.js', '/dev/khung.js': 'dev/khung.js', '/dev/khung.css': 'dev/khung.css', '/dev/tenban.js': 'dev/tenban.js', '/dev/banchung.js': 'dev/banchung.js', '/dev/banchung.css': 'dev/banchung.css', '/dev/banchung-hieuung.js': 'dev/banchung-hieuung.js', '/dev/banchung-tro.js': 'dev/banchung-tro.js', '/dev/nhac-gio.js': 'dev/nhac-gio.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'g/choi.js', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js', '/dev/ban-quantri.js': 'dev/ban-quantri.js', '/dev/ban-quantri.css': 'dev/ban-quantri.css',
+const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/cuaso-gialap.js': 'dev/cuaso-gialap.js', '/dev/toi-sanh.js': 'dev/toi-sanh.js', '/dev/khung.js': 'dev/khung.js', '/dev/khung.css': 'dev/khung.css', '/dev/tenban.js': 'dev/tenban.js', '/dev/banchung.js': 'dev/banchung.js', '/dev/banchung.css': 'dev/banchung.css', '/dev/phong-web.js': 'dev/phong-web.js', '/dev/phong-tienlen-web.js': 'dev/phong-tienlen-web.js', '/dev/phong.css': 'dev/phong.css', '/dev/banchung-tro.js': 'dev/banchung-tro.js', '/dev/banchung-hieuung.js': 'dev/banchung-hieuung.js', '/dev/nhac-gio.js': 'dev/nhac-gio.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'g/choi.js', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js', '/dev/ban-quantri.js': 'dev/ban-quantri.js', '/dev/ban-quantri.css': 'dev/ban-quantri.css',
   '/toi': 'dev/toi.html', '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'congbang-tinh.js', '/congbang-tinh.js': 'congbang-tinh.js', '/dev/tinhlai-tho.js': 'dev/tinhlai-tho.js',
   '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js', '/dev/maynghi-quantri.js': 'dev/maynghi-quantri.js' };
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
 const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './vanban-qt.js', './vungtuoi.js', './dev/caudao.js', './lehoi.js', './dev/mucban.js', './maychu-qt.js', './dev/kmtile.js', './dev/quansat.js', './dev/banmay.js', './dev/chatbn.js'];
-function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so chip lech
-  let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {}, nguonEp = () => {};
+function gan(captcha, canSoi, hanNghi, thoiPhong) { // canSoi: tu ngung nhan cuoc khi so chip lech
+  let phong, dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {}, nguonEp = () => {};
   const soNghi = taoSoNghi(); // do thoi gian cho cua may nghi
   return {
     chan: (...a) => chanDat(...a), // Casino Live dung truoc khi routes() chay
@@ -181,14 +182,14 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
     mucLive: (store, cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro), // Casino Live: muc rieng cua cuoc (live.js)
     kmCho: (store, pid) => require('./dev/kmtile.js').kmCho(store, pid), // khuyen mai nap giam ti le tra: server.js gui kem cho nguoi dang nhan
-    them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
-    kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => dk?.dong(),
+    them: [...THEM.map(m => require(m)), { gan: () => ({ routes: {}, file: () => null, html: (f, s) => s, dong() {}, chanXoa: pid => phong.chanXoa(pid) }) }], mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
+    kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => { dk?.dong(); phong?.dong(); }, phong: () => phong,
     choThan: 120000, // tep quang cao lon (lehoi.js) can lau hon 15 giay; DEV chi nghe tren may nay
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     banThem: require('./naprut.js').BAN, csp: "; manifest-src 'self'", // ban VIP cung luat ban chung; app ngan hang gia lap cai duoc
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
-    html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script><script src="/dev/maycap-luat.js"></script><script src="/dev/maycap-web.js"></script><script src="/dev/toi-sanh.js"></script><script src="/dev/nhac-gio.js"></script><script src="/dev/cuaso-gialap.js"></script><link rel="stylesheet" href="/dev/khung.css"><script src="/dev/khung.js"></script><link rel="stylesheet" href="/dev/banchung.css"><script src="/dev/banchung-hieuung.js"></script><script src="/dev/banchung-tro.js"></script><script src="/dev/banchung.js"></script><script src="/dev/tenban.js"></script></body>')
+    html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script><script src="/dev/maycap-luat.js"></script><script src="/dev/maycap-web.js"></script><script src="/dev/toi-sanh.js"></script><script src="/dev/nhac-gio.js"></script><script src="/dev/cuaso-gialap.js"></script><link rel="stylesheet" href="/dev/khung.css"><script src="/dev/khung.js"></script><link rel="stylesheet" href="/dev/banchung.css"><script src="/dev/banchung-hieuung.js"></script><script src="/dev/banchung-tro.js"></script><script src="/dev/banchung.js"></script><link rel="stylesheet" href="/dev/phong.css"><script src="/dev/phong-web.js"></script><script src="/dev/phong-tienlen-web.js"></script><script src="/dev/tenban.js"></script></body>')
       : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script><script src="/dev/maynghi-quantri.js"></script><script src="/dev/cansoi-quantri.js"></script></body>') : data,
     routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day, phat, bao, casino, nghi, baoTri }) {
       nguonEp = nguon;
@@ -225,8 +226,14 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
         w.chip += so; w.devCong = (w.devCong || 0) + so; w.devBu = (w.devBu || 0) + so; chot(c.player, cu, w);
         return { ver: putW(c.player, w), chip: so };
       });
+      // Phong choi chung theo luot (dev/phong.js): chip, gioi han, so sach nhu tro choi don o may chu
+      phong = require('./dev/phong.js').taoPhong({ store, Err, player, putW, publicCfg, chot, skTien, countPlays, lim, baoTri, thoi: thoiPhong, ...(thoiPhong?.nay && { nay: thoiPhong.nay }), ...(thoiPhong?.rnd && { rnd: thoiPhong.rnd }),
+        noi: [require('./dev/phong-tienlen.js')],
+        mucDs: (cfg, tro) => { const c = cfg.sanh?.[tro]; return c && !hopLuat('kiemSanh')(tro, c) ? Object.values(c).flat() : hopLuat('SANH')[tro].flatMap(s => s.muc); },
+        tileCua: (cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro) ?? cfg.tile?.[tro],
+        chan: (...a) => chanDat(...a), nha: (...a) => nhaDat(...a), traVe: (...a) => traDat(...a) });
       return {
-        ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }).routes, 'POST /api/dev/nap': nap,
+        ...phong.routes, ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }).routes, 'POST /api/dev/nap': nap,
         ...choi.routes, ...taoBienLai({ store, Err, player, lim, cbLive: cbl, banThem: require('./naprut.js').BAN }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes, ...mayNghiQt.routes,
         'GET /api/live/ngoai': pub(0, () => ({ ten: casino.cong?.ten ?? null, ban: casino.cong?.dsBan() ?? [] })), // muc Casino Live ban DEV: chi con cong ngoai
         'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), gian: Object.fromEntries(require('./dev/angian.js').NHOM.slice(1).map(id => [id, tenTro(id)])), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
@@ -253,8 +260,8 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
 }
 const thuMuc = () => process.env.DEV_DATA ? path.resolve(process.env.DEV_DATA) : path.join(__dirname, 'data', 'dev');
 // captcha, canSoi: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau (test ghi thang chip vao vi de dung canh)
-function taoDev({ dir = thuMuc(), captcha = false, canSoi = false, hanNghi = 0, ...o } = {}) { hangRao(); const dev = gan(captcha, canSoi, hanNghi); // hanNghi: test doi may nghi lau hon khi may ban
-  return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
+function taoDev({ dir = thuMuc(), captcha = false, canSoi = false, hanNghi = 0, phong: thoiPhong, ...o } = {}) { hangRao(); const dev = gan(captcha, canSoi, hanNghi, thoiPhong); // hanNghi: test doi may nghi lau hon khi may ban
+  return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha, phong: dev.phong() }); }
 
 // Sao luu tu dong cua ban DEV: chi main() bat, taoDev() cua test thi khong. Ten bien rieng de cau hinh SAO_LUU_GIO cua ban that khong lan sang
 function lichDev(env = process.env) {

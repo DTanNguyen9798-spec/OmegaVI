@@ -8,6 +8,18 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
 - Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
 
+## ĐÃ NHẬN: bàn chung đợt 2 mục 2 (29/12, ca `ca-2912-1315`)
+Đang làm vòng chung theo giờ cho Đua Thú, Lô Tô, Tài Xỉu, Bầu Cua (đụng `live.js`, `dev/banchung*`, `dev.js`, `server.js`). Phiên làm phòng theo lượt (mục 1) vui lòng không làm trùng mục 2. Mục 3 không làm trong ca này.
+
+## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
+- Người đã đăng nhập chọn mức rồi "Vào bàn": cùng mức ngồi chung bàn, thấy nhau, đối thủ tự động có biệt danh lấp ghế và nhường khi có người vào. Rời bàn, mất mạng, hết giờ thì đánh tự động. Máy chủ chia bài, giữ chip (bảng `pb_coc`); mỗi trang chỉ nhận bài của mình. Tắt máy giữa ván thì mở lại hoàn cọc.
+- Tệp: `dev/phong.js` (lớp phòng dùng chung, cho Đếm Lá, Sâm Lốc, Phỏm, Liêng sau này: viết bộ nối như `dev/phong-tienlen.js`), `dev/phong-web.js`, `dev/phong-tienlen-web.js`, `dev/phong.css`; test `test/phong-ban.test.js`. LIVE không đổi (có test). Đã thử hai tài khoản ở 360x800 và 844x390.
+- Review 29/12 (agent Opus, khác người viết), đã sửa kèm test: tên trò dạng mảng lách được "trò đang đóng" và "đang có ván"; lệnh phòng chưa kiểm uid của tab; quay lại mà ghế cũ có người thì bị đánh thay; đóng trò lúc đang vào bàn vẫn bị chia và trừ chip; chia bài hỏng thì cọc treo tới lần mở máy sau.
+- Đã tự chọn khi review: còn cọc ở bàn chung thì chưa cho xóa tài khoản và chưa cho nhận khuyến mãi nạp (như Casino Live, ván riêng đang dở).
+- Cần làm tiếp: ván phòng chưa có biên lai/kiểm ván công bằng, lịch sử ván, hũ.
+
+Đã tự chọn (chủ dự án review): mỗi mức cược một loại bàn; mỗi ván phải bấm "Ván mới", không bấm thì bị mời ra; chờ 3 giây gom người, lượt 25 giây, mất 10 giây không thấy trang thì đánh tự động; đối thủ tự động trong phòng nghĩ nông hơn bản một người (mau 60) cho nhẹ máy chủ; vẫn giữ nút "Chơi bàn riêng" và công cụ thử kết quả chỉ chạy ở bàn riêng.
+
 ## Sảnh và trò hẹp theo phân tích tham khảo (29/12) — XONG DEV, CHƯA GỘP main
 - Việc 1: sảnh máy tính (từ 900px) và điện thoại ngang: kệ Đề xuất ở màn đầu, rộng tới 1180px, 6 cột, thanh dưới một hàng, Casino Live nằm sau Đề xuất (`g/sanh.css`).
 - Việc 2: Thần Tài, Poker Đổi Bài trên máy tính chia hai cột.

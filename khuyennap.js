@@ -137,6 +137,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     if (q("SELECT 1 FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at >= ? AND COALESCE(x.kq, 'duyet') = 'duyet'").get(p.id, x.at)) return 'Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.';
     if (conCua(p) < Math.floor(x.chip)) return 'Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.';
     if (co('choi_do') && q("SELECT 1 FROM choi_do WHERE pid = ? AND tao = ? AND json_extract(g, '$.van') IS NOT NULL").get(p.id, p.created)) return 'Còn ván đang dở'; // van nhieu buoc, me ca: xong moi vao so nen cuoc truoc luc nhan se bi tinh cho khuyen mai
+    if (co('pb_coc') && q('SELECT 1 FROM pb_coc WHERE pid = ?').get(p.id)) return 'Còn ván đang dở'; // phong choi chung (dev/phong.js)
     if (co('lv_ngoai') && q('SELECT 1 FROM lv_ngoai WHERE pid = ? AND tra IS NULL AND huy = 0 AND dat > 0').get(p.id)) return 'Còn ván đang dở'; // casino ngoai: hang cho khong biet cuoc dat luc nao
     return null;
   }
