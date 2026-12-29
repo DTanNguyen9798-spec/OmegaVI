@@ -82,5 +82,6 @@ test('bản DEV 360px: nút Thử kết quả thu hẹp, khách không gọi đ�
   assert.match(doc('dev/sanh.js'), /@media\(max-width:560px\)\{#dlg:is\(\.g-tienlen[^{]*>#devBang>button\{width:62px!important/);
   assert.match(doc('dev/khung.js'), /fetch\('\/api\/state\?ver='\)/);
   assert.doesNotMatch(doc('dev/khung.js'), /fetch\('\/api\/ht\/toi'\)/);
+  assert.match(doc('dev/khung.js'), /nguoi\(\) && !\(await goi\('state\?ver='\)\)\.user\) throw[^\n]*401[^\n]*\n\s*const ds = \(await goi\('ht\/toi'\)\)/, 'mở chat: khách được nhận ra trước khi gọi ht/toi');
   assert.match(doc('dev/khung.css'), /\.lvs \.lvc-loc\{margin-right:44px\}/);
 });

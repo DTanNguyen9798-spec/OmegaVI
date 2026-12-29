@@ -141,10 +141,19 @@ Vòng cuối ca: sửa luật Mậu Binh, bàn cá lộ dấu mã ở DEV; trang
 
 Sau đó: review mã nhánh máy, sửa công cụ máy chủ (mất tên miền khi chuyển máy, biến môi trường bị bỏ im, khôi phục bị ngắt lẫn khóa, bảo trì trừ lượt nạp, thiếu nhật ký); soi ba cỡ màn, sửa băng nổ hũ đè menu/chat và số cổng. Còn: chuyển máy bị ngắt đúng lúc nạp dữ liệu rồi chuyển lại cùng máy đích ghi đè `dang-khoi-phuc.json` (đọc mã, dữ liệu cũ còn ở `giu-lai-…`); ở 360px nút DEV "Thử kết quả" đè đầu tên vài trò, bong bóng chat che một phần chip lọc Casino Live; khách vào sảnh DEV có lỗi 401 `/api/ht/toi` ở console.
 
-Để ý: `datk.js` chỉ đọc `ap.tile`, chưa đọc `ap.ca` (khuyến mãi điểm âm ở bàn cá loài chỉnh riêng có thể bị nghi oan ở trang Chủ); test `thêm quản trị: đã bật hai lớp` đỏ một lần trong bộ đầy đủ rồi đạt khi chạy lại (chập chờn).
+Đợt cuối: review các bản sửa rồi sửa nốt `may-chu` (chuyển máy giữ HTTPS, PROXY, HOST; khôi phục bị ngắt không mất dấu), bàn cá mức riêng không bị nghi oan, lỗi 401 của khách ở DEV, nút "Thử kết quả" và chip lọc ở 360px.
+
+Đã tự chọn thêm (chủ dự án review): máy chủ (cả gói LIVE) từ chối mở khi thư mục dữ liệu còn `dang-khoi-phuc.json`, phải bật bằng công cụ điều khiển để hoàn tất; mốc băm `server.js` trong `test/kmtile-live.test.js` cập nhật theo. Câu báo chưa nói rõ là công cụ nằm ở thư mục gốc (gói LIVE không kèm `may-chu/`).
+
+Năm bước của luật:
+1. Test, nhánh dở: `node --test` đạt toàn bộ; đã gộp `claude/dung-hinh-local` và các commit của phiên chạy song song; không có PR mở, `ban-giao/*` không có việc mới.
+2. Nạp việc: lấy từ hai commit sáng 29/12, nhánh máy và các kết quả review; việc còn lại cần chủ dự án quyết (các mục "Chờ bạn").
+3. Giao diện: 360x740, 844x390, 1366x768, trò và trang người chơi, quản trị, công cụ máy chủ. Còn: băng nổ hũ có thể chạm nút "Thử kết quả" (DEV, vài trò ở 1366px; phép đo tự động, chưa xem ảnh).
+4. Review: agent khác người viết, nhiều vòng cho giảm tỉ lệ trả, mã nhánh máy, công cụ máy chủ.
+5. Test: thêm cho từng lỗi sửa.
 
 Chờ bạn:
-1. Điểm âm (tăng tỉ lệ) có thể đưa Tiến Lên, Đếm Lá, Phỏm lên 99, ba trò này không có trần, chưa chứng minh được người giỏi thu dưới 100%. Có chặn điểm âm ở ba trò này không?
+1. (Phiên chạy song song đã chặn ở ed1ca5bd) Điểm âm không còn áp cho Tiến Lên, Đếm Lá, Phỏm. Chủ dự án muốn khác thì nói.
 2. Quản lý xin lệnh rồi được nâng lên Chủ thì tự duyệt được lệnh cũ. Để vậy?
 3. LIVE: Thuyền cập bến sau sóng 1 vẫn có thể nhận ít hơn đặt nếu quản trị đặt mức chung thấp (không sửa vì LIVE không đổi).
 

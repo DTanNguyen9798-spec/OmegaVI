@@ -42,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let phieu = null, hen = 0, daVe = '', dangGui = false;
   const tai = async () => {
     try {
+      // Khach: hoi api/state (200 ca khi chua dang nhap) truoc, goi ht/toi thi console bao 401. taiKhoan co the chua biet nguoi da dang nhap nen khong dua rieng vao no
+      if (!window.taiKhoan?.nguoi() && !(await goi('state?ver=')).user) throw Object.assign(new Error(), { status: 401 });
       const ds = (await goi('ht/toi')).ds; phieu = ds.find(p => p.tieude === TIEUDE && p.traLoiDuoc && p.tin.filter(m => m.vai !== 'nv').length < 30) || null;
       dn.hidden = true; gui.hidden = false;
       nut.disabled = false; const xem = phieu || ds.find(p => p.tieude === TIEUDE), tins = xem ? xem.tin : [], khoa = JSON.stringify(tins);

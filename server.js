@@ -212,6 +212,9 @@ const DAU_DEV = 0x4f564456, DAU_LIVE = 0x4f564c56;
 const giuChipLuc = q => q("SELECT 1 FROM sqlite_master WHERE name = 'giu_chip'").get() ? !!q('SELECT bat FROM giu_chip').get()?.bat : null; // null: chua bat lan nao
 function openDb(dir, tuy = false) {
   const { laDev = false, soCai = laDev ? openDb.soCai : null, noiLai = false, giuChip } = tuy !== null && typeof tuy === 'object' ? tuy : { laDev: !!tuy };
+  // Khoi phuc bang cong cu dieu khien (may-chu/kho.js) bi ngat luc dang doi tep: mo ngay thi SQLite tao tep rong va xoa nhat ky -wal con lai cua du lieu cu
+  const doDang = path.join(dir, 'dang-khoi-phuc.json');
+  if (fs.existsSync(doDang)) throw new Err(409, `Lần khôi phục dữ liệu trước bị ngắt giữa chừng nên chưa mở được, để không mất dữ liệu cũ. Mở công cụ điều khiển (node may-chu/dieu-khien.js) rồi bấm Bật ở máy này: công cụ tự xếp lại dữ liệu rồi mở máy chủ. Đừng tự xóa tệp ${doDang}`);
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path.join(dir, 'omegavi.db'));
   // Ban Live khong mo co so du lieu Dev, ban Dev khong mo co so du lieu Live
