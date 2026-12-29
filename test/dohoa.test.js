@@ -87,6 +87,7 @@ test('bản DEV 360px: nút Thử kết quả thu hẹp, khách không gọi đ�
 });
 test('bản DEV: bảng nổ hũ không đè nút Thử kết quả', () => {
   const css = doc('dev/khung.css');
-  assert.match(css, /html body #dlg:has\(#devBang:not\(:empty\)\)>#noHu\{top:72px\}/);
-  assert.match(css, /\{top:4px;left:calc\(50% \+ 70px\);max-width:calc\(50vw - 132px\)\}/);
+  assert.match(css, /html body #dlg:has\(#devBang:not\(:empty\)\)>#noHu\{position:absolute;top:8px;left:calc\(50% \+ 66px\)/, 'nằm cùng hàng với nút, bên phải');
+  assert.match(css, />#devBang>button\{margin-left:14px!important\}/, 'màn hẹp: nút dồn trái chừa chỗ cho bảng');
+  assert.doesNotMatch(doc('dev/sanh.js'), /#noHu/, 'chỉ một nơi đặt vị trí bảng');
 });
