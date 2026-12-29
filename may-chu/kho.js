@@ -85,17 +85,17 @@ function saoLuu({ duLieu, thuMuc, may, tenMay, loai, cheDo, cauHinh }) {
     return { ten, ...tin, thieuLe };
   } finally { fs.rmSync(tam, { recursive: true, force: true }); }
 }
-// Sao luu bi tat ngang con de lai thu muc tam (ban chep co so du lieu va khoa bi mat). Chi bo khi du ca bon dieu: dung dang ten saoLuu dat, la thu muc that (khong phai lien ket),
-// ben trong chi co tep saoLuu ghi ra, va da mot gio khong ai ghi (may khac co the dang sao luu vao cung noi nay). Ten cu 'tam-' + 6 ky tu de trung ten nguoi dung dat,
-// nen da co thong-tin.json (ban chep da du) thi khong dung toi. Ban that co ten TEN_BAN nen khong bao gio khop
-const TAM_SL = /^tam-(sao-luu-)?[A-Za-z0-9]{6}$/, TEP_TAM = new Set([DB, DB + '-journal', KHOA, 'may-chu.json', TIN]), laTepTam = x => TEP_TAM.has(x) || /^thong-tin\.json\.[0-9a-f]{8}\.tam$/.test(x);
+// Sao luu bi tat ngang con de lai thu muc tam (ban chep co so du lieu va khoa bi mat). Chi bo khi du ca bon dieu: dung tien to saoLuu dat, la thu muc that (khong phai lien ket),
+// ben trong chi co tep saoLuu ghi ra, va da mot gio khong ai ghi (may khac co the dang sao luu vao cung noi nay). Ten 'tam-' khac (ke ca ten cu cua saoLuu) de trung
+// ten nguoi dung dat, vd 'tam-backup', nen khong tu xoa. Ban that co ten TEN_BAN nen khong bao gio khop
+const TAM_SL = /^tam-sao-luu-[A-Za-z0-9]{6}$/, TEP_TAM = new Set([DB, DB + '-journal', KHOA, 'may-chu.json', TIN]), laTepTam = x => TEP_TAM.has(x) || /^thong-tin\.json\.[0-9a-f]{8}\.tam$/.test(x);
 function donTam(thuMuc) {
   let ds = []; try { ds = fs.readdirSync(thuMuc, { withFileTypes: true }); } catch { return; }
   for (const x of ds) {
-    const m = x.isDirectory() && TAM_SL.exec(x.name); if (!m) continue;
+    if (!x.isDirectory() || !TAM_SL.test(x.name)) continue;
     try {
       const d = path.join(thuMuc, x.name), trong = fs.readdirSync(d, { withFileTypes: true });
-      if (!trong.every(t => t.isFile() && laTepTam(t.name)) || !m[1] && (!trong.length || trong.some(t => t.name === TIN))) continue;
+      if (!trong.every(t => t.isFile() && laTepTam(t.name))) continue;
       if (Date.now() - Math.max(...[d, ...trong.map(t => path.join(d, t.name))].map(f => fs.statSync(f).mtimeMs)) > 36e5) fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     } catch {} // dang bi giu: lan sau don, khong chan sao luu
   }

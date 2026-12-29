@@ -345,7 +345,7 @@ test('sao lưu bị tắt ngang: thư mục tạm (có khóa bí mật) được
   fs.writeFileSync(chan, `const fs = require('node:fs'), path = require('node:path'), c = fs.copyFileSync; fs.copyFileSync = (a, b, m) => { const x = c(a, b, m); if (path.basename(b) === 'khoa-bi-mat' && /^tam-/.test(path.basename(path.dirname(b)))) process.kill(process.pid, 'SIGKILL'); return x; };`);
   const r = spawnSync(process.execPath, ['-r', chan, '-e', 'require(process.argv[1]).phu("saoLuu", JSON.parse(process.argv[2]))', path.join(ROOT, 'may-chu', 'kho.js'), JSON.stringify({ duLieu, thuMuc, may: m.ma, tenMay: 'A', loai: 'tay', cheDo: 'dev' })], { encoding: 'utf8', timeout: 30000 }); assert.equal(r.signal, 'SIGKILL', r.stderr);
   const [rac] = fs.readdirSync(thuMuc).filter(x => /^tam-/.test(x)); assert.ok(fs.existsSync(path.join(thuMuc, rac, kho.KHOA)));
-  const cu = tao('tam-aB3dE9', [kho.DB, kho.KHOA]), giu = [tao('tam-ghichu', [kho.DB, 'cua-toi.txt']), tao('tam-anhtoi', []), tao('tam-banday', [kho.DB, kho.KHOA, 'thong-tin.json']), tao('tam-sao-luu-cua-toi', [kho.DB])];
+  const cu = tao('tam-sao-luu-aB3dE9', [kho.DB, kho.KHOA]), giu = [tao('tam-backup', [kho.DB, kho.KHOA]), tao('tam-ghichu', [kho.DB, 'cua-toi.txt']), tao('tam-anhtoi', []), tao('tam-banday', [kho.DB, kho.KHOA, 'thong-tin.json']), tao('tam-sao-luu-cua-toi', [kho.DB])];
   lui(path.join(thuMuc, that.ten)); kho.donTam(thuMuc);
   assert.deepEqual([rac, cu].map(x => fs.existsSync(path.join(thuMuc, x))), [true, false], 'chưa đủ một giờ thì có thể máy khác đang chép');
   lui(path.join(thuMuc, rac)); const moi = await dh.saoLuuNgay(m.ma);
