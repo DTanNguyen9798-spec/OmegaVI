@@ -26,20 +26,20 @@ async function tai() {
     const khoa = d.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : d.khoaDen ? (d.khoaLuon ? '<p class="canh">Bạn đã tự khóa mua vĩnh viễn.</p>' : `<p class="canh"><span>Bạn đang tự khóa mua đến</span> ${gio(d.khoaDen)}</p>`) : d.khoaCuoc ? '<p class="canh">Bạn đang tự khóa đặt cược nên không mua được.</p>' : '';
     $('trang').innerHTML = `${khoa}<p class="mo">Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.</p>
       <label>Kịch bản thanh toán giả lập (để thử)<select id="kb">${KB.map(([v, t]) => `<option value="${v}" ${v === kichban ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-      <div class="so">${d.goi.map(g => `<div class="card"><b style="font-size:19px">${esc(g.ten)}</b><span>${fmt(g.chip)} chip</span><p class="gia">${usd(g.gia)} USD giả lập</p><button class="main" data-mua="${g.id}" ${khoa ? 'disabled' : ''}>Mua (mô phỏng)</button></div>`).join('')}</div>
-      <h2>Hạn mức mua</h2><form id="han" class="card"><p>Hôm nay đã dùng ${usd(d.daMua.ngay)} / ${usd(d.han.ngay)} USD giả lập</p><p>Tháng này đã dùng ${usd(d.daMua.thang)} / ${usd(d.han.thang)} USD giả lập</p>
-        <label>Hạn mức ngày (USD giả lập)<input name="ngay" type="number" min="0" max="${d.tran.ngay / 100}" step="0.01" value="${d.han.ngay / 100}" required></label>
-        <label>Hạn mức tháng (USD giả lập)<input name="thang" type="number" min="0" max="${d.tran.thang / 100}" step="0.01" value="${d.han.thang / 100}" required></label>
+      <div class="so">${d.goi.map(g => `<div class="card"><b style="font-size:19px">${esc(g.ten)}</b><span>${fmt(g.chip)} chip</span><p class="gia">${fmt(g.gia)} đ</p><button class="main" data-mua="${g.id}" ${khoa ? 'disabled' : ''}>Mua (mô phỏng)</button></div>`).join('')}</div>
+      <h2>Hạn mức mua</h2><form id="han" class="card"><p>Hôm nay đã dùng ${fmt(d.daMua.ngay)} / ${fmt(d.han.ngay)} đ</p><p>Tháng này đã dùng ${fmt(d.daMua.thang)} / ${fmt(d.han.thang)} đ</p>
+        <label>Hạn mức ngày (đồng)<input name="ngay" type="number" min="0" max="${d.tran.ngay}" step="1" value="${d.han.ngay}" required></label>
+        <label>Hạn mức tháng (đồng)<input name="thang" type="number" min="0" max="${d.tran.thang}" step="1" value="${d.han.thang}" required></label>
         <p class="mo">Hạ mức có tác dụng ngay. Nâng mức phải chờ 24 giờ rồi bấm lưu lại để xác nhận.</p>${d.cho ? `<p class="mo"><span>Xác nhận nâng mức từ</span> ${gio(d.cho.luc)}</p>` : ''}<div class="hang"><button>Lưu hạn mức</button></div></form>
       <h2>Tự khóa mua</h2><div class="card"><p class="mo">Đã khóa thì không mở sớm được.</p><div class="hang">${[['24h', '24 giờ'], ['7d', '7 ngày'], ['30d', '30 ngày'], ['mai', 'Vĩnh viễn']].map(([v, t]) => `<button data-khoa="${v}">${t}</button>`).join('')}</div></div>
-      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'USD giả lập', 'Trạng thái'], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : x.tt === 'ok' ? `<span>${esc(x.ttTen)}</span><br><a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : esc(x.ttTen)]), 'Chưa có đơn nào.')}
+      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'Tiền', 'Trạng thái'], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), x.dv === 'dong' ? `${fmt(x.gia)} đ` : `${(x.gia / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2 })} USD giả lập (đơn vị cũ)`, x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : x.tt === 'ok' ? `<span>${esc(x.ttTen)}</span><br><a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : esc(x.ttTen)]), 'Chưa có đơn nào.')}
       <p><a href="hotro.html">Trung tâm hỗ trợ</a></p>`;
     $('kb').onchange = e => { kichban = e.target.value; };
     document.querySelectorAll('[data-mua]').forEach(b => b.onclick = () => {
       const g = d.goi.find(x => x.id === b.dataset.mua);
       if (confirm(dich(`Mô phỏng, không thu tiền.\nBạn nhận ${fmt(g.chip)} chip.\nChip không đổi ra tiền.`))) lam(() => mua(g), ketQua);
     });
-    $('han').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api('ch/han', { ngay: Math.round(f.ngay.value * 100), thang: Math.round(f.thang.value * 100) }), r => r.cho ? 'Mức nâng sẽ chờ 24 giờ.' : 'Đã lưu hạn mức.'); };
+    $('han').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api('ch/han', { ngay: Math.round(f.ngay.value), thang: Math.round(f.thang.value) }), r => r.cho ? 'Mức nâng sẽ chờ 24 giờ.' : 'Đã lưu hạn mức.'); };
     document.querySelectorAll('[data-khoa]').forEach(b => b.onclick = () => { if (confirm(dich('Khóa mua và không thể mở sớm. Bạn chắc chứ?'))) lam(() => api('ch/khoa', { thoi: b.dataset.khoa }), 'Đã khóa mua.'); });
   } catch (e) { loiTrang(e); }
 }

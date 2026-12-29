@@ -75,7 +75,7 @@ async function moMay(h) {
   await sep('km/daily', { id: a.id, chon: true });
   for (const reward of ['chip', 'point', 'spin']) await sep('km/bo', { bo: { ten: 'Bộ ' + reward, reward, amount: reward === 'spin' ? 2 : 70, luot: 3, moiDaiLy: 60, tong: 80, moiNguoi: 8, chiNhanh: false, bat: true, caps: [], dl: [a.ten] } });
   await sep('qt/mon', { mon: { ten: 'Túi chip', loai: 'chip', gia: 10, giatri: 500, bat: true, tran: 20000 } }); await sep('qt/mon', { mon: { ten: 'Khung sen', loai: 'khung', gia: 5, giatri: 'sen', bat: true } });
-  await sep('nr/cau', { ...J(NR.CAU), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } });
+  await sep('nr/cau', { ...J(NR.CAU), vip: { dong: 100000, bac: 200000, vang: 300000, kimcuong: 400000 } });
   // No hu day de nhanh tra hu chay that: ghi thang vao cau hinh, khoi mo luong phu cua trang quan tri
   const k = m.cfg(); k.tile = {}; for (const t of ['taixiu', 'baucua', 'longho', 'luoi', 'caothap', 'khobau', 'dieu', 'caoboi']) Object.assign(k.tile, { [t]: 85, ['hu:' + t]: { n: 10, x: 1, bat: true } });
   m.q('UPDATE config SET json = ?').run(JSON.stringify(k));
@@ -150,15 +150,20 @@ const TAO = {
   'ch.mua': [6, (m, r, p) => ng(p, 'ch/mua', { goi: chon(r, ['nho', 'nho', 'vua', 'lon', 'lonnhat']), kichban: chon(r, ['ok', 'ok', 'cho', 'cho', 'huy', 'loi']), lan2: !!r(5), key: khoa() })(m)],
   'ch.cho': [5, (m, r) => quan(m, r, 'ch/cho', { don: cheo(r, uuTien(m, r, "SELECT id FROM ch_don d WHERE dau = 'cho'", 'NOT EXISTS (SELECT 1 FROM ch_xl x WHERE x.don = d.id)')?.id ?? 1), duyet: !!r(4) })],
   'ch.hoan': [4, (m, r) => quan(m, r, 'ch/hoan', { don: cheo(r, uuTien(m, r, 'SELECT id FROM ch_don d WHERE 1', "dau = 'ok' AND NOT EXISTS (SELECT 1 FROM ch_hoan x WHERE x.don = d.id)")?.id ?? 1), ly: chon(r, ['nham', 'trung', 'khac']) })],
-  'nr.chuyen': [7, (m, r, p) => ({ ai: p, d: 'nr/chuyen', b: { uid: p.id, key: khoa(), tk: 1, tien: chon(r, [100, 100, 137, 333, 50, 2000]), nd: r(5) ? chon(r, m.nguoi).ten : chon(r, ['ai do', '', 'THU 001']) }, so: [['tien']] })],
-  'nr.taothe': [2, (m, r) => quan(m, r, 'nr/the', { tien: chon(r, [100, 101, 500]), n: 1 + r(3), tiGia: m.q('SELECT json FROM nr_cau').all().map(x => JSON.parse(x.json).tiGia)[0] }, { sep: 1, so: [['tien'], ['n']] })],
+  'nr.chuyen': [7, (m, r, p) => ({ ai: p, d: 'nr/chuyen', b: { uid: p.id, key: khoa(), tk: 1, tien: chon(r, [2000000, 2000000, 1370000, 3330000, 500000, 5000]), nd: r(5) ? chon(r, m.nguoi).ten : chon(r, ['ai do', '', 'THU 001']) }, so: [['tien']] })],
+  // Lenh nap co ma roi chuyen theo ma: duong tu cong. Thinh thoang sai tien, sai tai khoan hay nguoi khac gui (vao hang xem tay, cong tay theo tien thuc ve)
+  'nr.lenh': [6, (m, r, p) => ({ ai: p, d: 'nr/nap', b: { uid: p.id, key: khoa(), ngan: chon(r, ['Ngân hàng Sao Biển (giả lập)', 'Ngân hàng Núi Ngọc (giả lập)']), tien: chon(r, [10000, 50000, 137000, 333333]) }, so: [['tien']] })],
+  'nr.lenhhuy': [1, (m, r, p) => ({ ai: p, d: 'nr/lenh/huy', b: { uid: p.id, id: lay(m, r, `SELECT id FROM nr_lenh WHERE pid = ${p.id}`)?.id ?? 999 } })],
+  'nr.chuyenma': [9, (m, r, p) => { const moi = `SELECT * FROM nr_lenh l WHERE NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.nd = l.ma)`, l = (r(8) && lay(m, r, `${moi} AND l.pid = ${p.id}`)) || lay(m, r, 'SELECT * FROM nr_lenh'), ai = l && (r(10) && m.nguoi.find(x => x.id === l.pid) || p);
+    return l && { ai, d: 'nr/chuyen', b: { uid: ai.id, key: khoa(), tk: r(8) ? l.tk : 1, tien: r(6) ? l.tien : chon(r, [1500, l.tien + 500]), nd: l.ma }, so: [['tien']] }; }],
+  'nr.taothe': [2, (m, r) => quan(m, r, 'nr/the', { tien: chon(r, [1000000, 1010000, 5000000]), n: 1 + r(3), dongNap: m.q('SELECT json FROM nr_cau').all().map(x => JSON.parse(x.json).dongNap ?? 1000)[0] }, { sep: 1, so: [['tien'], ['n']] })],
   'nr.the': [5, (m, r, p) => ({ ai: p, d: 'nr/the', b: { uid: p.id, ma: lay(m, r, 'SELECT ma FROM nr_the')?.ma ?? 'GIA-AAAA-BBBB-CCCC' } })],
-  'nr.rut': [6, (m, r, p) => ng(p, 'nr/rut', { key: khoa(), chip: chon(r, [10000, 10001, 25000, m.w(p.id).chip, m.w(p.id).chip + 1]), nh: r(3) }, { so: [['chip']] })(m)],
-  'nr.huy': [4, (m, r, p) => ({ ai: p, d: 'nr/rut/huy', b: { uid: p.id, id: uuTien(m, r, `SELECT id FROM nr_rut d WHERE pid ${r(5) ? '=' : '<>'} ${p.id}`, CHO_RUT)?.id ?? 999 } })],
-  'nr.cong': [5, (m, r) => { const g = uuTien(m, r, 'SELECT id, COALESCE((SELECT pid FROM nr_gan y WHERE y.gd = g.id ORDER BY y.id DESC LIMIT 1), pid) pid FROM nr_gd g WHERE 1', CHO_NAP); return quan(m, r, 'nr/cong', { gd: g?.id ?? 1, pid: cheo(r, g?.pid ?? 1) }, { sep: 1 }); }],
+  'nr.rut': [6, (m, r, p) => ng(p, 'nr/rut', { key: khoa(), chip: chon(r, [100, 100, 101, 2500, m.w(p.id).chip]), nh: r(3) }, { so: [['chip']] })(m)],
+  'nr.huy': [4, (m, r, p) => ({ ai: p, d: 'nr/rut/huy', b: { uid: p.id, id: uuTien(m, r, `SELECT id FROM nr_rut d WHERE pid ${r(4) ? '=' : '<>'} ${p.id}`, CHO_RUT)?.id ?? 999 } })],
+  'nr.cong': [5, (m, r) => { const g = uuTien(m, r, 'SELECT id, COALESCE((SELECT pid FROM nr_gan y WHERE y.gd = g.id ORDER BY y.id DESC LIMIT 1), pid) pid FROM nr_gd g WHERE 1', CHO_NAP); return quan(m, r, 'nr/cong', { gd: g?.id ?? 1, pid: cheo(r, g?.pid ?? 1), ...(!r(3) && { them: true }) }, { sep: 1 }); }],
   'nr.gan': [3, (m, r) => quan(m, r, 'nr/gan', { gd: uuTien(m, r, 'SELECT id FROM nr_gd g WHERE 1', CHO_NAP)?.id ?? 1, ten: chon(r, m.nguoi).ten }, { sep: 1 })], 'nr.tuchoi': [2, (m, r) => quan(m, r, 'nr/tuchoi', { gd: lay(m, r, 'SELECT id FROM nr_gd')?.id ?? 1 }, { sep: 1 })],
   'nr.xuly': [6, (m, r) => quan(m, r, 'nr/rut', { id: uuTien(m, r, 'SELECT id FROM nr_rut d WHERE 1', CHO_RUT)?.id ?? 1, duyet: !!r(2) }, { sep: 1 })],
-  'nr.cau': [1, (m, r) => quan(m, r, 'nr/cau', { ...J(NR.CAU), tuDong: !!r(3), tiGia: chon(r, [10000, 9999, 7333, 12000]), tiGiaRut: chon(r, [12500, 13001]), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }, { sep: 1, so: [['tiGia'], ['tiGiaRut']] })],
+  'nr.cau': [3, (m, r) => quan(m, r, 'nr/cau', { ...J(NR.CAU), tuDong: !!r(3), dongNap: chon(r, [1000, 999, 1234, 1500]), dongRut: chon(r, [1000, 1000, 1000, 1001, 800.5]), vip: { dong: 100000, bac: 200000, vang: 300000, kimcuong: 400000 } }, { sep: 1, so: [['dongNap'], ['dongRut']] })],
   // ----- quan tri, cong cu Dev -----
   'qt.chinh': [7, (m, r, p) => { const viec = chon(r, ['cong', 'tru', 'dat']); return quan(m, r, 'qt/chinh', { id: p.id, viec, dv: chon(r, ['chip', 'chip', 'diem']), so: chon(r, [1, 7, 100, 5000, 150000, 250000]), key: khoa() }, { so: [['so']] }); }],
   'qt.chuyen': [5, (m, r, p) => quan(m, r, 'qt/chuyen', { tu: p.id, den: chon(r, m.nguoi).id, dv: chon(r, ['chip', 'chip', 'diem']), so: chon(r, [1, 500, 30000, 210000, 1e9]), key: khoa() }, { so: [['so']] })],
@@ -173,7 +178,7 @@ const TAO = {
   viGia: [4, (m, r, p) => { const w = m.w(p.id), n = chon(r, [1e9, -1, .5, MAX]); return { ...ng(p, 'save', { w: { ...w, chip: n, free: n, spins: 99, spun: '', doi: n, devCong: 1e6, devBu: 1e6, so: { taixiu: [1, 1e6, 1] }, live: { khobau: { bet: 1e6, done: false }, xidach: { bet: 1e6, done: true, back: 1e6 } } } })(m), put: true, dung: true }; }],
   gioihan: [1, (m, r, p) => ({ ai: p, d: 'gioihan', b: { uid: p.id, muc: { moiVan: chon(r, [20000, 1e6]), thuaNgay: 1e6 } } })],
   dangky: [1, (m, r) => ({ ai: null, d: 'register', b: { name: 'moi_' + r(1e9).toString(36), pass: MK, w: { chip: 1e9, free: 1e6 }, gt: m.q('SELECT ma FROM gt_tv WHERE pid = ?').get(m.nguoi[0].id)?.ma }, sau: x => m.nguoi.length < 12 && m.nguoi.push({ id: x.j.user.id, ten: x.j.user.name, ck: x.ck, moi: true }) })],
-  xoatk: [1, (m, r) => { const p = m.nguoi.find(x => x.moi); return p && (r(2) ? { ai: p, d: 'xoataikhoan', b: { uid: p.id, pass: MK } } : { ai: null, d: 'dev/delete', b: { pid: p.id } }); }],
+  xoatk: [3, (m, r) => { const p = m.nguoi.find(x => x.moi); return p && (r(2) ? { ai: p, d: 'xoataikhoan', b: { uid: p.id, pass: MK } } : { ai: null, d: 'dev/delete', b: { pid: p.id } }); }],
   gio: [5, (m, r) => { const g = chon(r, [1, 1, 6, 25, 25, 73]); return { rieng: `trôi ${g} giờ`, lam: () => { if (m.ngayDaQua + g / 24 > 20) return; m.ngayDaQua += g / 24; lech += g * 36e5; m.q('UPDATE sessions SET expires = expires + ?, seen = seen + ?').run(g * 36e5, g * 36e5); } }; }], // 20 ngay: so van bi don sau 30 ngay, ma phan kiem can du so van
   khoidong: [1, m => ({ rieng: 'khởi động lại máy chủ', lam: m.moLai })],
   // ----- gui lai mot lenh cu da thanh cong -----
@@ -197,7 +202,7 @@ async function gui(m, x, nhan = '') {
     if (x.d === 'admin/player/adjust' && !t.j.trung) cong(m.chinh, `${x.b.id}${x.b.field === 'chip' ? 'chip' : 'diem'}`, x.b.amount);
     if (x.sau) x.sau(t);
     if (x.d === 'xoataikhoan' || x.d === 'dev/delete') m.nguoi = m.nguoi.filter(p => p.id !== (x.b.pid ?? x.b.uid));
-    if (!t.j.trung && !t.j.lap && x.khoa !== false && !x.laLai && !['register', 'dev/next'].includes(x.d) && m.daGui.length < 4000) m.daGui.push(x);
+    if (!t.j.trung && !t.j.lap && x.khoa !== false && !x.laLai && !['register', 'dev/next', 'live/xoa'].includes(x.d) && m.daGui.length < 4000) m.daGui.push(x); // live/xoa: xoa cuoc dang dat, da dat them cung van thi gui lai xoa ca cuoc moi, dung thiet ke
   }
   return t;
 }
@@ -271,6 +276,8 @@ function kiem(m) {
   khong('Mã dùng quá lượt', 'SELECT m.ma, m.luot, COUNT(*) n FROM km_dung d JOIN km_ma m ON m.ma = d.ma GROUP BY m.ma HAVING n > m.luot'); khong('Dùng một mã hai lần', 'SELECT pid, ma FROM km_dung GROUP BY pid, ma HAVING COUNT(*) > 1');
   khong('Món phát quá mức', 'SELECT id, da, tran FROM mon WHERE da > tran'); khong('Hoa hồng nhận quá sổ', 'SELECT n.pid FROM (SELECT pid, SUM(so) a FROM gt_nhan GROUP BY pid) n WHERE a > (SELECT TOTAL(so) FROM gt_so s WHERE s.pid = n.pid)');
   khong('Hợp đồng trả quá', 'SELECT m.id FROM dt_mua m JOIN dt_tra t ON t.mua = m.id GROUP BY m.id HAVING SUM(t.so) > m.ky * m.moiKy + m.cuoi'); khong('Hoàn quá đơn', 'SELECT h.don FROM ch_hoan h JOIN ch_don d ON d.id = h.don WHERE h.thu + h.thieu <> d.chip OR h.thu < 0 OR h.thieu < 0');
+  khong('Cộng nạp quá số tiền đã về', "SELECT gd, tien, chip FROM nr_xl WHERE kq = 'cong' AND dv = 'dong' AND chip * 1000 > tien"); // 1.000: dong cho 1 chip thap nhat (naprut.js TI_GIA)
+  khong('Một mã lệnh tự cộng hai lần', "SELECT g.nd FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the' GROUP BY g.nd HAVING COUNT(*) > 1");
   khong('Một thẻ nạp hai lần', "SELECT ma FROM nr_gd WHERE nguon = 'the' GROUP BY ma HAVING COUNT(*) > 1"); khong('Lệnh duyệt hai lần', "SELECT detail FROM audit WHERE action = 'Duyệt lệnh lớn' GROUP BY substr(detail, 1, instr(detail, ' ')) HAVING COUNT(*) > 1");
   // 4. Tong phat tru thu: chip dang co (vi, van do, ban Live) = nguon vao tru nguon ra + tien tra tru tien dat
   // Tru ngay trong SQL bang so nguyen 64 bit: tong ca may co the vuot 2^53
@@ -301,7 +308,7 @@ async function choi(h, lenh, { tung = false, het = Infinity } = {}) {
       if (tung || sai.length || xong % DOT === 0 || xong === lenh.length || l.t === 'khoidong') sai.push(...kiem(m));
       if (sai.length) return { sai, xong, nk: m.nk, thongKe: m.thongKe };
     }
-    const sai = kiem(m); return { sai: sai.length ? sai : null, xong, nk: m.nk, thongKe: m.thongKe, lydo: new Set(m.q('SELECT DISTINCT lydo FROM so_cai').all().map(x => x.lydo)), dong: m.q('SELECT COUNT(*) n FROM so_cai').get().n };
+    const sai = kiem(m); return { sai: sai.length ? sai : null, xong, nk: m.nk, thongKe: m.thongKe, tuCong: m.q("SELECT COUNT(*) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get().n, tiGia: m.q("SELECT COUNT(*) n FROM audit WHERE action LIKE 'Đổi cấu hình nạp%' AND detail LIKE '%dongNap:%'").get().n, lydo: new Set(m.q('SELECT DISTINCT lydo FROM so_cai').all().map(x => x.lydo)), dong: m.q('SELECT COUNT(*) n FROM so_cai').get().n };
   } finally { if (m) await m.xoa(); tra(); }
 }
 // Rut gon day lenh: bo tung khuc, khuc nao bo di ma van hong thi bo han
@@ -333,11 +340,12 @@ test('trộn mọi đường đổi chip: sổ luôn khớp', async t => {
     return t.diagnostic(`${n} hạt, ${tong} lệnh, không lệch`);
   }
   if (TRON_HAT) { const l = taoLenh(+TRON_HAT, +TRON_LENH || 1500), chi = TRON_CHI && new Set(TRON_CHI.split(',').map(Number)); await thu(t, +TRON_HAT, chi ? l.filter(x => chi.has(x.i)) : l, Infinity); return; }
-  const het = Date.now() + 20000, co = new Set(), duoc = {}; let du = true;
-  for (const h of [1, 2, 3]) { const x = await thu(t, h, taoLenh(h, 500), het); du &&= x.xong === 500; x.lydo.forEach(l => co.add(l)); for (const [k, [n]] of Object.entries(x.thongKe)) duoc[k] = (duoc[k] || 0) + n; if (Date.now() > het) { du &&= h === 3; break; } }
+  const het = Date.now() + 20000, co = new Set(), duoc = {}; let du = true, tuCong = 0, tiGia = 0;
+  for (const h of [1, 2, 3]) { const x = await thu(t, h, taoLenh(h, 500), het); du &&= x.xong === 500; tuCong += x.tuCong; tiGia += x.tiGia; x.lydo.forEach(l => co.add(l)); for (const [k, [n]] of Object.entries(x.thongKe)) duoc[k] = (duoc[k] || 0) + n; if (Date.now() > het) { du &&= h === 3; break; } }
   if (!du) return t.diagnostic('Máy chậm: dừng sớm theo giờ, bỏ qua phần kiểm độ phủ');
   // Bo thu phai that su cham toi moi nguon chip: duong nao toan bi tu choi thi la bo thu hong
   for (const l of ['dau', 'dev', 'quantri', 'chuyen', 'capmay', 'doithuong', 'doidiem', 'diemdanh', 'vongquay', 'qua', 'ma', 'khuyenmai', 'gioithieu', 'dautu', 'cuahang', 'napgia', 'rutgia', 'live', 'van:may', 'xoa']) assert.ok(co.has(l), `chưa chạm nguồn ${l}`);
+  assert.ok(tuCong > 0, 'chưa lần nào tự cộng theo mã lệnh'); assert.ok(tiGia > 0, 'chưa lần nào đổi tỉ giá nạp');
   assert.deepEqual(Object.keys(TAO).filter(k => !duoc[k] && k !== 'qt.lech'), [], 'đường không lần nào chạy được');
 });
 

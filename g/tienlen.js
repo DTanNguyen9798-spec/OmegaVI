@@ -5,7 +5,7 @@ const tlCode = ([r, s]) => (r === 2 ? 12 : r - 3) * 4 + s;
 const tlPair = c => [tlRank(c) === 12 ? 2 : tlRank(c) + 3, c & 3];
 const tlSort = h => h.slice().sort((a, b) => a - b);
 const tlName = c => `${face(tlPair(c)[0])}${'♠♣♦♥'[c & 3]}`;
-const tlPrize = bet => bet * 4 - Math.floor(bet * 4 * 5 / 100);
+const tlPrize = /*{DEV*/(bet, muc) => bet * 4 - Math.floor(bet * 4 * (100 - (muc >= 85 ? muc : 95)) / 100)/*LIVE:bet => bet * 4 - Math.floor(bet * 4 * 5 / 100)}*/;
 // May: ten, chan dung trong TL_MAT
 const TL_BOTS = [null, ['Bảy Phong', 'phong'], ['Út Diễm', 'diem'], ['Năm Khôi', 'khoi']];
 const tlWho = p => p ? TL_BOTS[p][0] : 'Bạn';
@@ -329,9 +329,9 @@ const TL_THUONG = {
       <li>Đã bỏ lượt thì chờ hết vòng.</li>
       <li>3 đôi thông chặt 1 heo. Tứ quý chặt 1 heo hoặc đôi heo. 4 đôi thông chặt heo, đôi heo và tứ quý. Bộ cùng loại lớn hơn chặt bộ nhỏ.</li>
       <li>Tới trắng, thắng ngay: tứ quý heo, sảnh rồng 3 đến A, sáu đôi.</li>`,
-  coc: () => stake, van() {}, tra: g => g.win === 0 ? tlPrize(g.bet) : 0, ket: () => '',
-  hu: g => `Hũ ${fmt(tlPrize(g.bet))}`,
-  cuoc: () => `Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake))} chip.`,
+  coc: () => stake, van() {}, tra: g => g.win === 0 ? tlPrize(g.bet/*{DEV*/, g.tile/*LIVE:}*/) : 0, ket: () => '',
+  hu: g => `Hũ ${fmt(tlPrize(g.bet/*{DEV*/, g.tile/*LIVE:}*/))}`,
+  cuoc: () => `Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake/*{DEV*/, typeof TILE === 'object' ? TILE.nay.tienlen : undefined/*LIVE:}*/))} chip.`,
   luat: '<li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li><li>Chỉ tính nhất, không phạt thối heo.</li>',
 };
 let tlKieu = TL_THUONG;

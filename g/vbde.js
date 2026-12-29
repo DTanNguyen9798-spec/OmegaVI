@@ -37,6 +37,7 @@ Vor dem Betreten der Lobby fragt die Website, ob du mindestens 18 bist. Das ist 
 - Im Casino Live zieht der Server die Ergebnisse und verwahrt die Chips am Tisch. Wird eine Runde unterbrochen, werden die Einsätze erstattet.
 ~- In den anderen Spielen wird das Ergebnis je nach Servereinrichtung in deinem Browser zufällig gezogen und zum Speichern an den Server geschickt (der Server kann diese Runden nicht selbst bestätigen), oder der Server zieht es.
 - Administratoren können die Auszahlungsquote mancher Spiele ändern. Sie gilt für alle, die das Spiel spielen. Die Quote ist ein Mittelwert über sehr viele Runden, kein Versprechen für die nächste.
+^- Ausnahme in der DEV-Version: Ein Konto kann eine eigene Auszahlungsquote haben, und wer gerade eine Einzahlungsaktion nutzt, kann in vielen Spielen eine andere Auszahlungsquote haben. Deine tatsächliche Quote steht direkt unter den Spielregeln.
 - Viele Spiele haben computergesteuerte Gegner.
 ## 6. Aktionen und Geschenkcodes
 Jede Aktion kann eigene Termine, Bedingungen, Grenzen pro Person und Kontingente haben, die dort stehen. Ist das Kontingent erschöpft oder die Frist um, kann nichts mehr abgeholt werden.

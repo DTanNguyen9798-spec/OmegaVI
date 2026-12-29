@@ -37,6 +37,7 @@ Promé ku drenta e lobby, e sitio ta puntra si bo tin 18 aña òf mas. Ta bo mes
 - Den Casino Live, e server ta saka e resultadonan i ta warda e fishinan riba mesa. Si un ronda wòrdu interumpí, e fishi apostá ta bolbe.
 ~- Den e otro weganan, dependiendo di kon e server ta instalá, e resultado ta wòrdu sakí na suerte den bo browser i manda na server pa warda (e server mes no por konfirmá kada ronda), òf ta server ta sak'é.
 - Administradó por kambia e porsentahe di pago di algun wega. E ta konta pa tur hende ku ta hunga e wega ei. E ta un promedio di hopi ronda, no un promesa pa e siguiente.
+^- Eksepshon den e vershon DEV: un kuenta por tin su mes porsentahe di pago, i hende ku ta usando un promoshon di depósito por tin un otro porsentahe di pago den hopi wega. Bo porsentahe real ta aparesé net bou di e reglanan di e wega.
 - Hopi wega tin kontrario ku mashin ta manehá.
 ## 6. Evento i kódigo di regalo
 Kada evento por tin su mes fecha, kondishon, límite pa persona i kantidat di lugá, pará den e evento mes. Ora e lugánan kaba òf e tempu pasa, no por haña mas.

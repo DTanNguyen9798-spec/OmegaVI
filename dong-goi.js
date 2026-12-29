@@ -23,6 +23,12 @@ function boPhanDev(f, s) {
   return m;
 }
 // Ma ep bai, sap ket qua (chi DEV) trong choi.js, quantri.js: /*{DEV*/ ma DEV /*LIVE: ma thay the}*/. Goi LIVE bo han, khong chi tat (docs/yeu-cau-may-choi.md, phan B). Con sot thi dung lai
+// Tep trinh duyet (admin-qt.js, g/tile.js...) khong thuoc MAYCHU cung dung /*{DEV*/ ... /*LIVE:...}*/ de bo phan rieng cua ban DEV. Con sot thi dung lai
+function boDev(f, s) {
+  const m = s.replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay);
+  if (/\/\*\{DEV\*\/|\/\*LIVE:/.test(m)) throw new Error(`Không bỏ hết được mã DEV trong ${f}.`);
+  return m;
+}
 function boEpBai(f, s) {
   if (!s.includes('/*{DEV*/')) { if (f === 'choi.js') throw new Error('choi.js mất dấu /*{DEV*/ nên không bỏ được mã ép bài.'); return s; }
   const m = s.replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay).replace(/\bbai \? \[\.\.\.bai\] : |\bbai \?\? /g, '');
@@ -80,6 +86,7 @@ function dongGoi(ra) {
     if (/^g\/ngu\w+\.js$/.test(f)) b = Buffer.from(b.toString('utf8').split('\n').filter(l => !l.includes('|') || !bo.has(l.slice(0, l.indexOf('|')))).join('\n'));
     if (!moi[f] && /\.(js|html)$/.test(f)) { const s = b.toString('utf8'), m = boPhanDev(f, s); if (m !== s) b = Buffer.from(m); }
     if (MAYCHU.includes(f) && f.endsWith('.js')) { const s = b.toString('utf8'), m = boEpBai(f, s); if (m !== s) b = Buffer.from(m); }
+    else if (/\.(js|html)$/.test(f) && b.toString('utf8').includes('/*{DEV*/')) { const s = b.toString('utf8'), m = boDev(f, s); if (m !== s) b = Buffer.from(m); }
     fs.mkdirSync(path.dirname(den), { recursive: true }); fs.writeFileSync(den, b);
     dong.push(`${crypto.createHash('sha256').update(b).digest('hex')}  ${f}`);
   }

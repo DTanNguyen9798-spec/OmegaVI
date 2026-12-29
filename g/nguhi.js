@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|सहायता केंद्र।
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|हम कभी पासवर्ड, OTP कोड या कार्ड नंबर नहीं पूछते।
 Đừng gửi những thứ đó.|ये न भेजें।
 MÔ PHỎNG, KHÔNG THU TIỀN.|सिमुलेशन है, कोई पैसा नहीं लिया जाता।
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|कीमतें नकली USD में हैं; कार्ड नंबर या भुगतान जानकारी नहीं पूछी जाती।
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|चिप केवल OmegaVI में खेलने के लिए हैं। इन्हें पैसे, उपहार या सामान में नहीं बदला जा सकता, न किसी को दिया या बेचा जा सकता है।
 Chỉ dành cho người từ # tuổi.|केवल # वर्ष या अधिक के लोगों के लिए।
 Câu hỏi thường gặp|अक्सर पूछे जाने वाले प्रश्न
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|सबसे बड़ा पैक
 USD giả lập|नकली USD
 Mua (mô phỏng)|खरीदें (सिमुलेशन)
 Hạn mức mua|खरीद सीमाएँ
-Hôm nay đã dùng # / # USD giả lập|आज इस्तेमाल: # / # नकली USD
-Tháng này đã dùng # / # USD giả lập|इस महीने इस्तेमाल: # / # नकली USD
-Hạn mức ngày (USD giả lập)|दैनिक सीमा (नकली USD)
-Hạn mức tháng (USD giả lập)|मासिक सीमा (नकली USD)
 Hạ mức có tác dụng ngay.|सीमा घटाना तुरंत लागू होता है।
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|बढ़ाने के लिए # घंटे रुकें, फिर पुष्टि के लिए दोबारा सहेजें।
 Xác nhận nâng mức từ|बढ़ोतरी की पुष्टि इस समय से
@@ -1900,6 +1895,9 @@ Rút|निकासी
 Hạng VIP|VIP स्तर
 Ngân hàng giả lập|सिमुलेटेड बैंक
 Thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड
+Chuyển khoản giả lập|ट्रांसफ़र (सिमुलेटेड)
+Lý do từ chối|अस्वीकार का कारण
+Lý do cần xem tay|मैनुअल जाँच का कारण
 Chưa có hạng|अभी कोई स्तर नहीं
 Kim cương|हीरा
 Ngân hàng|बैंक
@@ -1912,7 +1910,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|यही नोट लि
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|मात्राचिह्न हटाने पर आपका नाम किसी और नाम जैसा हो जाता है। चिह्नों सहित ठीक-ठीक कॉपी करें। बिना चिह्न वाले नोट हाथ से जाँचे जाएँगे।
 Chưa có tài khoản nhận nào đang bật.|कोई प्राप्ति खाता चालू नहीं है।
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|हर बार # से # सिमुलेटेड USD तक
 Mở app ngân hàng giả lập|सिमुलेटेड बैंक ऐप खोलें
 Mã thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड कोड
 Mã do quản trị bản DEV tạo, dùng một lần.|कोड DEV एडमिन बनाता है, एक बार ही चलता है।
@@ -1941,7 +1938,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|यह न�
 Tổng nạp giả lập|कुल सिमुलेटेड जमा
 Bạn đã có nhân viên phụ trách riêng.|आपके लिए अलग खाता प्रबंधक है।
 Vào bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़ पर जाएँ
-Từ # USD giả lập|# सिमुलेटेड USD से
 Huy hiệu|बैज
 Hỗ trợ ưu tiên|प्राथमिकता सहायता
 Bàn riêng|निजी मेज़
@@ -1984,14 +1980,12 @@ Vượt hạn mức trong ngày của người chơi.|खिलाड़ी क�
 Vượt hạn mức trong tháng của người chơi.|खिलाड़ी की मासिक सीमा पार।
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|यह पेज केवल DEV संस्करण में परीक्षण लेन-देन बनाता है, किसी बैंक से जुड़ा नहीं।
 Tài khoản nhận|प्राप्ति खाता
-Số tiền (USD giả lập)|राशि (सिमुलेटेड USD)
 Chuyển|भेजें
 Sao kê giả lập|सिमुलेटेड स्टेटमेंट
 Đã chuyển|भेजा गया
 Nhận từ lệnh rút|निकासी से प्राप्त
 Đã chuyển (giả lập).|भेजा गया (सिमुलेशन)।
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|सिमुलेटेड पेज भुगतान जानकारी या अनजान डेटा नहीं लेते।
-Số tiền từ # đến # USD giả lập.|राशि # से # सिमुलेटेड USD हो।
 Nội dung tối đa # ký tự.|नोट अधिकतम # अक्षर का हो।
 Khóa này đã dùng cho lệnh khác, không áp dụng.|यह कुंजी दूसरे अनुरोध में लग चुकी है; कुछ लागू नहीं हुआ।
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|केवल GIA- से शुरू होने वाले सिमुलेटेड कार्ड कोड मान्य हैं।
@@ -2014,7 +2008,6 @@ Mang chip vào|चिप लाएँ
 Đã mang chip vào bàn.|चिप मेज़ पर आ गए।
 Đã mang chip về ví.|चिप बटुए में लौट आए।
 ‹ Nạp, rút và VIP|‹ जमा, निकासी और VIP
-Khi rút, # chip đổi # USD giả lập.|निकासी पर # चिप = # सिमुलेटेड USD।
 (đã ẩn)|(छिपा हुआ)
 Số tiền quá nhỏ, chưa đổi được chip nào.|राशि बहुत कम है, एक चिप भी नहीं बनता।
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|नोट में खाता या फ़ोन नंबर जैसा लंबा अंक-क्रम है। उसे हटाएँ और केवल खाते का नाम लिखें।
@@ -2672,6 +2665,8 @@ Nạp, rút giả lập|सिम्युलेटेड जमा-निका
 Ngân hàng giả lập (DEV)|सिम्युलेटेड बैंक (DEV)
 Ngân hàng Sao Biển (giả lập)|स्टारफ़िश बैंक (सिम्युलेटेड)
 Ngân hàng Trăng Vịnh (giả lập)|खाड़ी चाँद बैंक (सिम्युलेटेड)
+Ngân hàng Mây Xanh (giả lập)|नीला बादल बैंक (सिम्युलेटेड)
+Ngân hàng Núi Ngọc (giả lập)|जेड पर्वत बैंक (सिम्युलेटेड)
 Ví Đom Đóm (giả lập)|जुगनू वॉलेट (सिम्युलेटेड)
 Người chơi hủy|खिलाड़ी ने रद्द किया
 Giao dịch này đã xử lý rồi.|यह लेन-देन पहले ही निपटाया जा चुका है।
@@ -2702,6 +2697,8 @@ Giỏi|कुशल
 Cao thủ|उस्ताद
 Ngân hàng Sao Biển (giả lập) GIA-#|स्टारफ़िश बैंक (सिम्युलेटेड) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|खाड़ी चाँद बैंक (सिम्युलेटेड) GIA-#
+Ngân hàng Mây Xanh (giả lập) GIA-#|नीला बादल बैंक (सिम्युलेटेड) GIA-#
+Ngân hàng Núi Ngọc (giả lập) GIA-#|जेड पर्वत बैंक (सिम्युलेटेड) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|जुगनू वॉलेट (सिम्युलेटेड) GIA-#
 Còn phải cược # chip tiền thưởng nữa mới rút được.|निकासी से पहले आपको # बोनस चिप की और बाज़ी लगानी होगी।
 Đã cược # / # chip theo điều kiện thưởng|बोनस शर्त के लिए # / # चिप की बाज़ी लगी
@@ -2829,4 +2826,95 @@ Cam kết ván tới|अगले दौर की प्रतिबद्ध�
 Không chép được|कॉपी नहीं हुआ
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|इस डिवाइस के दो खाते ऑफ़र के दुरुपयोग के कारण लॉक हैं, इसलिए यहाँ ऑफ़र नहीं लिए जा सकते।
 Bản này đang tắt xác minh số điện thoại.|इस संस्करण में फ़ोन नंबर सत्यापन बंद है।
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
+Nội dung chuyển khoản (mã lệnh)|Transfer note (order code)
+Nhận # chip khi tiền về đúng số tiền, đúng mã và đúng tài khoản.|You get # chips once the money arrives with the right amount, code and account.
+Ghi đúng số tiền và đúng mã, không thêm chữ nào khác. Sai một chỗ thì lệnh thành cần xem tay.|Enter the exact amount and code and nothing else. One mistake makes the order need manual review.
+Trạng thái:|Status:
+Hết hạn lúc|Expires at
+Lệnh vẫn còn khi bạn đi chơi tiếp; mở lại được ở mục Nạp, rút và VIP.|The order stays open if you go back to play; reopen it from Deposit, withdraw and VIP.
+Đừng chuyển tiền vào lệnh này nữa.|Do not send any more money for this order.
+‹ Về nạp, rút|‹ Back to deposit and withdraw
+Hãy tự chép.|Copy it yourself.
+Tiền đã về. Đang quay về trang nạp.|Money has arrived. Going back to the deposit page.
+Đã hủy lệnh.|Order cancelled.
+Không có lệnh nạp này.|No such deposit order.
+Chọn ngân hàng giả lập đang nhận.|Choose a simulated bank that is accepting deposits.
+Mỗi lần nạp từ # đ đến # đ.|Each deposit must be from # VND to # VND.
+Đang có # lệnh nạp chưa xong. Chuyển tiền hoặc hủy bớt rồi nạp tiếp.|You already have # unfinished deposit orders. Transfer or cancel some before depositing again.
+Ngân hàng này chưa có tài khoản nhận đang bật.|This bank has no account open for deposits.
+Chưa tạo được mã lệnh, thử lại.|Could not create the order code, try again.
+Lệnh này không còn chờ chuyển tiền.|This order is no longer waiting for a transfer.
+Lệnh nạp này đã cộng rồi.|This deposit order was already credited.
+Lệnh nạp này đã hủy.|This deposit order was cancelled.
+Lệnh nạp này đã hết hạn.|This deposit order has expired.
+Lệnh này của người khác.|This order belongs to someone else.
+Chuyển sai tài khoản nhận của lệnh.|Sent to the wrong account for this order.
+Số tiền khác số tiền của lệnh.|The amount differs from the order.
+Chỉ ghi tên tài khoản, không có mã lệnh.|Only the account name was written, with no order code.
+Chờ chuyển tiền|Waiting for transfer
+Hết hạn|Expired
+# chip = # đ. Chọn mức nạp và ngân hàng, bấm Nạp để xem số tài khoản và mã chuyển khoản.|# chip = # VND. Pick an amount and a bank, then press Deposit to see the account and transfer code.
+Lệnh có hiệu lực # giờ.|The order is valid for # hours.
+# đ · # chip|# VND · # chips
+Lập lúc|Created
+Chuyển lúc|Transferred at
+Mở trang chờ chuyển tiền|Open the waiting page
+Đã nhận tiền. Chip đã vào ví (giả lập).|Money received. Chips added to the wallet (simulated).
+Đã điền theo lệnh nạp. Bấm Chuyển để gửi giả lập.|Filled in from the deposit order. Press Transfer to send (simulated).
+Khoản này đã gửi từ trước, không chuyển thêm.|This transfer was already sent; nothing more was sent.
+Tra cứu người chơi|Look up a player
+Mã số hoặc tên người chơi|Player number or name
+Lệnh nạp|Deposit order
+Tổng nạp: #|Total deposits: #
+Chưa có lệnh nạp nào.|No deposit orders yet.
+Trở về|Back
+Lệnh nạp này đã được cộng rồi, khoản chuyển thêm chờ nhân viên xem.|इस जमा ऑर्डर के चिप पहले ही जुड़ चुके हैं। अतिरिक्त ट्रांसफ़र कर्मचारी की जाँच की प्रतीक्षा में है।
+Lệnh nạp đã bị hủy.|This deposit order was cancelled.
+Lệnh nạp đã hết hạn.|This deposit order has expired.
+Lệnh nạp này thuộc người chơi khác.|This deposit order belongs to another player.
+Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The transfer went to a different account from the deposit order.
+Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
+Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
+Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|चल रहे राउंड में इस गेम की डिफ़ॉल्ट भुगतान दर ही रहेगी, जैसी शुरू होते समय थी।
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|चल रहे राउंड में शुरू होते समय की भुगतान दर रहेगी: लगभग #%।
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|चल रहे राउंड में शुरू होते समय की भुगतान दर रहेगी: हर कदम पर लगभग #%।
+Ván sau theo tỉ lệ chung của trò.|अगला राउंड इस गेम की सामान्य दर पर होगा।
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|अगला राउंड इस गेम की सामान्य दर पर होगा: लगभग #%।
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|अगला राउंड इस गेम की सामान्य दर पर होगा: हर कदम पर लगभग #%।
+Ván sau theo tỉ lệ trả của bạn.|अगला राउंड आपकी भुगतान दर पर होगा।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|इस खेल में आपका रेक: जीती चिप का #%, खेल का सामान्य रेक #% है।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस खेल में आपका रेक: जीती चिप का #%, खेल का सामान्य रेक #% है (डिपॉज़िट ऑफ़र के कारण # अंक अधिक)।
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस खेल में आपका रेक: जीती चिप का #%, खेल का सामान्य रेक #% है (डिपॉज़िट ऑफ़र के कारण # अंक कम)।
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|चालू दौर शुरू होते समय वाला रेक रखता है: जीती चिप का #%।
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|अगला दौर खेल के सामान्य रेक पर चलेगा: जीती चिप का #%।
+Ván sau theo mức phế của bạn.|अगला दौर आपके अपने रेक पर चलेगा।
+Mức phế vừa đổi.|रेक अभी बदला है।
+Mức phế lúc mở ván: #% trên chip thắng.|दौर शुरू होते समय रेक: जीती चिप का #%।
+Mức phế của bạn ở trò này: #% trên chip thắng.|इस खेल में आपका रेक: जीती चिप का #%।
+Chỉ áp cho tài khoản của bạn.|यह केवल आपके खाते पर लागू है।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #%।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #% (जमा ऑफ़र लेने के कारण # अंक कम)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #% (जमा ऑफ़र लेने के कारण # अंक अधिक)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #%, इस गेम की सामान्य दर #% है।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #%, इस गेम की सामान्य दर #% है (जमा ऑफ़र लेने के कारण # अंक कम)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: लगभग #%, इस गेम की सामान्य दर #% है (जमा ऑफ़र लेने के कारण # अंक अधिक)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #% (जमा ऑफ़र लेने के कारण # अंक कम)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #% (जमा ऑफ़र लेने के कारण # अंक अधिक)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%, इस गेम की सामान्य दर #% है।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%, इस गेम की सामान्य दर #% है (जमा ऑफ़र लेने के कारण # अंक कम)।
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|इस गेम में आपकी वास्तविक भुगतान दर: हर कदम पर लगभग #%, इस गेम की सामान्य दर #% है (जमा ऑफ़र लेने के कारण # अंक अधिक)।
 `);

@@ -37,6 +37,7 @@ Avant d’entrer dans le hall, le site demande si vous avez 18 ans ou plus. C’
 - Au Casino Live, le serveur tire les résultats et garde les jetons sur la table. Si une manche est interrompue, les mises sont rendues.
 ~- Dans les autres jeux, selon la configuration du serveur, le résultat est tiré au hasard dans votre navigateur puis envoyé au serveur pour enregistrement (le serveur ne peut pas certifier chacune de ces manches), ou tiré par le serveur.
 - Les administrateurs peuvent modifier le taux de redistribution de certains jeux. Il s’applique à tous les joueurs du jeu concerné. C’est une moyenne sur un très grand nombre de manches, pas une promesse pour la suivante.
+^- Exception dans la version DEV : un compte peut avoir son propre taux de redistribution, et ce taux peut changer dans de nombreux jeux pour les joueurs qui bénéficient d’une promotion de dépôt. Votre taux réel s’affiche juste sous les règles du jeu.
 - De nombreux jeux ont des adversaires pilotés par la machine.
 ## 6. Événements et codes cadeaux
 Chaque événement peut avoir ses dates, conditions, limite par personne et nombre de places, indiqués dans l’événement. Places épuisées ou délai passé, on ne peut plus le réclamer.

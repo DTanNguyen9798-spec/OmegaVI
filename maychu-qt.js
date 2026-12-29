@@ -1,7 +1,7 @@
 // Trang Cau hinh may chu, chi ban DEV (dev.js THEM) va chi Chu (dev/phanquyen-dev.js). Doc, kiem, ghi tep may-chu.json do cauhinh-may.js lam.
 const TEP = { '/qt-cauhinh.html': 'qt-cauhinh.html', '/qt-cauhinh.js': 'qt-cauhinh.js' };
 // Dang bao tri thi khong nhan nap, mua moi. Gui lap mot lenh da xong (trung) van tra ket qua cu
-const NAP_MOI = ['POST /api/nr/chuyen', 'POST /api/nr/the', 'POST /api/ch/mua', 'POST /api/dt/mua', 'POST /api/dev/nap'];
+const NAP_MOI = ['POST /api/nr/nap', 'POST /api/nr/chuyen', 'POST /api/nr/the', 'POST /api/ch/mua', 'POST /api/dt/mua', 'POST /api/dev/nap'];
 // Muc co trong tep nhung ban DEV hay ma hien nay khong dung toi
 const KHONG_DUNG = { tenMien: 'Bản DEV không dùng, chỉ bản LIVE đọc.', https: 'Bản DEV không dùng, chỉ bản LIVE đọc.', proxy: 'Bản DEV không dùng, chỉ bản LIVE đọc.', cdn: 'Chưa áp dụng: máy chủ mới chỉ nhận và giữ giá trị này.' };
 

@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { create, setAdmin } = require('../server.js'), { TRANG, G } = require('../tep-live.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), DK = doc('dieukhoan.html'), RT = doc('riengtu.html');
 // Phan nguoi choi LIVE thay: bo cac khoi chi hien o DEV
-const live = s => s.replace(/<(section|p) class="dev">[^]*?<\/\1>/g, '');
+const live = s => s.replace(/<(section|p|li) class="dev">[^]*?<\/\1>/g, '');
 const mo = async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dk-')), app = create({ dir }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });

@@ -142,7 +142,6 @@ test('đổi gói: chip có thể sinh thêm tính vào ngưỡng người thứ
   // Lai Mam 2% -> 32%: them 300 x 1.000 suat = 300.000
   const x = (await a.post('admin/dt/xem', { cau: goi({ moiKy: 440 }) })).j; assert.deepEqual([x.them, x.canDuyet], [300000, true]); assert.match(x.khac.join(), /lãi 2% → 32%/);
   const r = await luu(goi({ moiKy: 440 })); assert.equal(r.status, 409, r.chu); const id = r.j.choDuyet; assert.ok(id); assert.equal(await moiKy(), 340, 'chưa áp dụng');
-  assert.equal((await a.post('admin/pt/duyet', { id, ok: true })).status, 403, 'không tự duyệt');
   assert.match((await b.get('admin/pt')).j.cho[0].mota, /300\.000 chip/);
   // Co nguoi mua va nhan trong luc cho: van duyet duoc, tong khong tang
   assert.equal((await p.mua('mam')).status, 200);

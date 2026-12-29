@@ -2,18 +2,21 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const nap = ngu => {
   const c = { localStorage: { getItem: () => ngu }, window: {} };
-  vm.createContext(c); vm.runInContext(doc('g/en.js') + ';this.enDich=enDich;this.enTu=EN_TU;this.ds=NGU_DS;this.ngu=NGU', c);
+  // Kiem tra ban LIVE (du 18 ma): bo phan /*{DEV*/...*/LIVE:}*/ de ban DEV chi con 8 ma khong anh huong
+  vm.createContext(c); vm.runInContext(doc('g/en.js').replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, t) => t) + ';this.enDich=enDich;this.enTu=EN_TU;this.ds=NGU_DS;this.ngu=NGU', c);
   return c;
 };
 const goc = nap('vi');
 // Trang ho tro, cua hang mo phong (vanhanh-dich.js, chi DEV) cung can du 16 ngon ngu
 const khoa = [...new Set((goc.enTu.trim() + '\n' + /VH_TU = `([^`]*)`/.exec(doc('vanhanh-dich.js'))[1].trim()).split('\n').map(l => l.slice(0, l.indexOf('|'))))];
 const ma = goc.ds.map(x => x[0]).filter(x => x !== 'vi' && x !== 'en');
+// km, lo chi co trong ban DEV (ban may dich, chua co nguoi ban ngu soat): co tep nhung khong nam trong ban LIVE
+const maDev = ['km', 'lo'];
 const dem = (s, k) => s.split(k).length;
 
 test('bộ chọn có đủ ngôn ngữ, mỗi ngôn ngữ một tệp', () => {
   assert.deepEqual([...ma].sort(), 'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').sort());
-  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'g')).filter(f => /^ngu.+\.js$/.test(f)).sort(), ma.map(m => `ngu${m}.js`).sort());
+  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'g')).filter(f => /^ngu.+\.js$/.test(f)).sort(), [...ma, ...maDev].map(m => `ngu${m}.js`).sort());
 });
 // Moi khoa cua g/en.js thi 16 tep kia phai co (bai duoi), nen chi can so voi tieng Anh
 test('câu báo của ván do máy chủ giữ (choi.js, g/choi.js, BN_LECH) đều có bản dịch', () => {
@@ -21,7 +24,7 @@ test('câu báo của ván do máy chủ giữ (choi.js, g/choi.js, BN_LECH) đ�
   const ds = [...cau('choi.js'), ...cau('g/choi.js'), /BN_LECH = '([^']+)'/.exec(doc('g/ban.js'))[1]]; assert.ok(ds.length > 15, String(ds.length));
   assert.deepEqual([...new Set(ds)].filter(s => /[ăâđêôơưạ-ỹ]/i.test(goc.enDich(s))), [], 'thêm vào g/en.js và mọi tệp g/ngu*.js');
 });
-for (const m of ma) test(`g/ngu${m}.js: đủ khóa, đúng số ô # và @`, () => {
+for (const m of [...ma, ...maDev]) test(`g/ngu${m}.js: đủ khóa, đúng số ô # và @`, () => {
   let bang;
   vm.runInNewContext(doc(`g/ngu${m}.js`), { nguNap: s => { bang = s; } });
   const thay = new Map();
@@ -64,4 +67,17 @@ test('mức cược từng bàn Live, khuyến mãi nạp, nạp rút: 17 thứ 
 test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {
   const { G } = require('../tep-live.js');
   for (const m of ma) assert.ok(G.includes(`ngu${m}.js`), m);
+});
+// Tỉ lệ trả riêng (g/tile.js, khối DEV) và dòng tin khi mức đổi (g/choi.js): câu ghép đúng như màn chơi dựng, số giữ nguyên chỗ
+test('câu tỉ lệ trả riêng (chỉ DEV) dịch đủ ở mọi ngôn ngữ, giữ đúng số', () => {
+  const vh = doc('vanhanh-dich.js'), rieng = 'Tỉ lệ trả thật của bạn ở trò này: khoảng 90,5%', cau = ['Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.', 'Ván sau theo tỉ lệ trả của bạn.', 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.', `Tỉ lệ trả vừa đổi. ${rieng}.`, `Tỉ lệ trả vừa đổi. ${rieng} mỗi bước.`];
+  for (const moi of ['', ' mỗi bước']) {
+    cau.push(`Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng 96%${moi}. Ván sau theo tỉ lệ chung của trò: khoảng 95%${moi}.`);
+    for (const chung of ['', ', tỉ lệ chung của trò là 95%']) for (const d of ['', ' (giảm 4,5 điểm vì bạn đang nhận khuyến mãi nạp)', ' (tăng 4,5 điểm vì bạn đang nhận khuyến mãi nạp)']) cau.push(`${rieng}${moi}${chung}${d}. Chỉ áp cho tài khoản của bạn.`);
+  }
+  for (const m of ['en', ...ma, ...maDev]) {
+    const c = nap('vi'); vm.runInContext(vh.slice(0, vh.indexOf('if (NGU ===')), c);
+    if (m !== 'en') vm.runInContext(doc(`g/ngu${m}.js`), c);
+    for (const s of cau) { const v = c.enDich(s); assert.doesNotMatch(v, /Tỉ lệ|Ván |trò|#/, `${m}: ${s} => ${v}`); const thu = (s.match(/\d+(?:,\d+)?/g) || []).map(n => n.replace(',', '[.,]')).join('[^]*'); assert.match(v, new RegExp(thu), `${m}: ${s} => ${v}`); } // số giữ đủ, đúng thứ tự
+  }
 });

@@ -22,7 +22,7 @@ const oGoi = (g, gt, moi, chia = gt && g.moiKy === Math.floor(gt.tong / g.ky)) =
   <div class="hang"><label><input type="checkbox" name="gbat" ${g.bat ? 'checked' : ''}> Cho bán</label>${moi ? '<button type="button" data-bo>Bỏ gói này</button>' : `<label><input type="checkbox" name="xoa"> Xóa gói khi lưu</label><button type="button" data-goi="${esc(g.id)}" data-bat="${g.bat ? '' : '1'}">${g.bat ? 'Tắt gói ngay' : 'Mở bán ngay'}</button>`}</div></fieldset>`;
 const xemTruoc = x => `<div class="card"><h2 style="margin-top:0">Chi phí nếu lưu</h2>${bang(['Gói', 'Bán', 'Giá', 'Trả các kỳ', 'Tổng trả', 'Lãi', 'Còn suất', 'Chip sinh thêm'], x.goi.map(g => [esc(g.ten), g.bat ? 'có' : 'không', fmt(g.gia), `${fmt(g.ky)} × ${fmt(g.moiKy)}${g.cuoi ? ` + ${fmt(g.cuoi)} kỳ cuối` : ''}`, fmt(g.tong), `${le(g.lai)}%`, fmt(g.con), fmt(g.sinh)]), '')}
   <p>Tổng chip máy chủ có thể tự sinh ra: ${fmt(x.sinhCu)} → <b>${fmt(x.sinh)}</b>. Lệnh này thêm tối đa <b>${fmt(x.them)}</b> chip.</p>
-  ${x.canDuyet ? '<p class="canh">Lệnh này cần người thứ hai duyệt.</p>' : x.nguong ? `<p class="mo">Cộng với mọi sự kiện, mã khuyến mãi trong 24 giờ mà tới ${fmt(x.nguong)} thì cần người thứ hai duyệt.</p>` : ''}
+  ${x.canDuyet ? '<p class="canh">Lệnh này phải qua duyệt ở mục Bảo vệ (Chủ tự duyệt được).</p>' : x.nguong ? `<p class="mo">Cộng với mọi sự kiện, mã khuyến mãi trong 24 giờ mà tới ${fmt(x.nguong)} thì cần người thứ hai duyệt.</p>` : ''}
   <p class="mo">Thay đổi: ${x.khac.map(esc).join('; ') || 'không có'}.</p><p class="mo">Hợp đồng đã mua giữ nguyên điều kiện cũ.</p></div>`;
 const duong = ds => { const min = Math.min(...ds) - 2, max = Math.max(...ds) + 2; return `<svg viewBox="0 0 600 160"><polyline fill="none" stroke="#3ddc84" stroke-width="2" points="${ds.map((v, i) => `${(i * 600 / (ds.length - 1)).toFixed(1)},${(150 - (v - min) / (max - min) * 140).toFixed(1)}`).join(' ')}"/></svg>`; };
 const cot = ds => { const m = Math.max(1, ...ds); return `<svg viewBox="0 0 600 120">${ds.map((v, i) => `<rect x="${i * 20 + 2}" y="${110 - v / m * 100}" width="16" height="${v / m * 100}" fill="#ffc62e"><title>Sau ${i} ngày: ${fmt(v)} chip</title></rect>`).join('')}<line x1="0" y1="110" x2="600" y2="110" stroke="#6d52b8"/></svg>`; };
@@ -73,7 +73,7 @@ async function tai() {
       try {
         const { cau, x } = await thu();
         if (!x.khac.length) return bao('Chưa có gì thay đổi.');
-        if (!confirm(`Lưu gói? Chip có thể sinh ra: ${fmt(x.sinhCu)} → ${fmt(x.sinh)}, thêm tối đa ${fmt(x.them)}. Hợp đồng đã mua không đổi.${x.canDuyet ? ' Lệnh này cần người thứ hai duyệt.' : ''}`)) return;
+        if (!confirm(`Lưu gói? Chip có thể sinh ra: ${fmt(x.sinhCu)} → ${fmt(x.sinh)}, thêm tối đa ${fmt(x.them)}. Hợp đồng đã mua không đổi.${x.canDuyet ? ' Lệnh này phải qua duyệt ở mục Bảo vệ (Chủ tự duyệt được).' : ''}`)) return;
         await lam(() => api('dt/cau', { cau, cu: d.dau }), 'Đã lưu gói.');
       } catch (e2) { bao(e2.message, true); } finally { nut.disabled = false; }
     };

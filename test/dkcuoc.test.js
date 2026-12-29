@@ -14,10 +14,11 @@ async function mo(t, tuy = {}) {
   const khach = (ck = '') => { const g = async (m, p, b) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); return { status: r.status, j: await r.json().catch(() => null) }; }; return { get: p => g('GET', p), post: (p, b) => g('POST', p, b), ck: () => ck }; };
   const nguoiCua = (c, id, ten) => {
     const dg = () => app.q('SELECT ver, w FROM players WHERE id = ?').get(id);
+    if (app.q("SELECT 1 FROM sqlite_master WHERE name = 'ch_nguoi'").get()) app.q('INSERT INTO ch_nguoi(pid, ngay, thang) VALUES(?, 1e15, 1e15) ON CONFLICT(pid) DO UPDATE SET ngay = 1e15, thang = 1e15').run(id); // test: bo tran mua ngay, de cac kich ban nap lon
     return Object.assign(c, { id, ten, ver: () => dg().ver, w: () => JSON.parse(dg().w), o,
       choi: (tro, cuoc, ma = khoa()) => c.post('choi', { uid: id, ver: dg().ver, ma, tro, cuoc }),
       rut: (chip, x = {}) => c.post('nr/rut', { uid: id, ver: dg().ver, key: khoa(), chip, nh: 0, ...x }),
-      dk: async () => (await c.get('nr')).j.dk, nap: (tien = 2000) => c.post('nr/chuyen', { uid: id, key: khoa(), tk: 1, tien, nd: ten }),
+      dk: async () => (await c.get('nr')).j.dk, nap: async (tien = 10000000) => { const l = (await c.post('nr/nap', { uid: id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien })).j.lenh; return c.post('nr/chuyen', { uid: id, key: khoa(), tk: l.tk.id, tien, nd: l.ma }); }, // 10.000 chip: mot lan nap toi da
       nhan: su => c.post('claim', { uid: id, ver: dg().ver, id: su }) });
   };
   const nguoi = async ten => { const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: blank() }); assert.equal(r.status, 200, JSON.stringify(r.j)); await c.post('ch/tuoi', { du18: true }); return nguoiCua(c, r.j.user.id, ten); };
@@ -41,17 +42,17 @@ test('LIVE: không bảng, không trigger, không đường; gói không chứa 
 
 test('quà sự kiện phải cược đủ 5 lần mới rút được; máy chủ chặn; gửi trùng, song song không tính hai lần', async t => {
   const m = await mo(t), p = await m.nguoi('nhan_qua'), q = await m.quan(); await p.nap();
-  const id = await q.qua(10000), l = await Promise.all([1, 2, 3, 4].map(() => p.nhan(id)));
-  assert.equal(l.filter(r => r.status === 200).length, 1); assert.deepEqual(m.h(p.id), { can: 50000, da: 0 });
-  let r = await p.rut(10000); assert.equal(r.status, 400); assert.match(r.j.error, /Còn phải cược 50\.000 chip/);
-  const ma = khoa(), lap = await Promise.all(Array.from({ length: 6 }, () => p.choi('taixiu', { cua: 'tai', muc: 10000 }, ma)));
-  assert.ok(lap.every(x => x.status === 200)); assert.equal(m.h(p.id).da, 10000, 'một ván, tính một lần');
-  assert.deepEqual(await p.dk(), { con: 40000, can: 50000, da: 10000, rutTuan: 2000000, daTuan: 0, rutThang: 5000000, daThang: 0 });
-  for (let i = 0; i < 4; i++) assert.equal((await p.choi('taixiu', { cua: 'xiu', muc: 10000 })).status, 200);
-  assert.equal((await p.dk()).con, 0); assert.equal((await p.rut(10000)).status, 200);
+  const id = await q.qua(1000), l = await Promise.all([1, 2, 3, 4].map(() => p.nhan(id)));
+  assert.equal(l.filter(r => r.status === 200).length, 1); assert.deepEqual(m.h(p.id), { can: 5000, da: 0 });
+  let r = await p.rut(1000); assert.equal(r.status, 400); assert.match(r.j.error, /Còn phải cược 5\.000 chip/);
+  const ma = khoa(), lap = await Promise.all(Array.from({ length: 6 }, () => p.choi('taixiu', { cua: 'tai', muc: 1000 }, ma)));
+  assert.ok(lap.every(x => x.status === 200)); assert.equal(m.h(p.id).da, 1000, 'một ván, tính một lần');
+  assert.deepEqual(await p.dk(), { con: 4000, can: 5000, da: 1000, rutTuan: 80000, daTuan: 0, rutThang: 200000, daThang: 0 });
+  for (let i = 0; i < 4; i++) assert.equal((await p.choi('taixiu', { cua: 'xiu', muc: 1000 })).status, 200);
+  assert.equal((await p.dk()).con, 0); assert.equal((await p.rut(1000)).status, 200);
   // Du roi nhan thuong moi: tinh lai tu dau, khong cong don so cu
-  assert.equal((await p.nhan(await q.qua(2000))).status, 200); assert.deepEqual(m.h(p.id), { can: 10000, da: 0 });
-  assert.equal((await p.rut(10000)).status, 400);
+  assert.equal((await p.nhan(await q.qua(200))).status, 200); assert.deepEqual(m.h(p.id), { can: 1000, da: 0 });
+  assert.equal((await p.rut(1000)).status, 400);
 });
 
 test('đặt hai cửa đối nhau, hòa, rút sớm: chỉ tính phần thắng thua thật', async t => {
@@ -128,22 +129,22 @@ test('đổi điểm ra chip cũng là thưởng; hệ số theo loại chốt l
 
 test('trần rút tuần, tháng: tính lệnh chờ và đã duyệt, không tính lệnh hủy, từ chối; gửi song song không vượt', async t => {
   const m = await mo(t), p = await m.nguoi('tran_rut'), q = await m.quan(); await p.nap();
-  assert.equal((await q.dkc({ rutTuan: 50000, rutThang: 0 })).status, 200);
-  const l = await Promise.all(Array.from({ length: 8 }, () => p.rut(20000))); assert.equal(l.filter(r => r.status === 200).length, 1, 'cùng phiên bản ví: một lệnh');
-  assert.equal((await p.rut(20000)).status, 200); l.push(await p.rut(20000));
-  assert.match(l.find(r => r.status === 400).j.error, /Mỗi tuần rút tối đa 50\.000 chip/);
+  assert.equal((await q.dkc({ rutTuan: 5000, rutThang: 0 })).status, 200);
+  const l = await Promise.all(Array.from({ length: 8 }, () => p.rut(2000))); assert.equal(l.filter(r => r.status === 200).length, 1, 'cùng phiên bản ví: một lệnh');
+  assert.equal((await p.rut(2000)).status, 200); l.push(await p.rut(2000));
+  assert.match(l.find(r => r.status === 400).j.error, /Mỗi tuần rút tối đa 5\.000 chip/);
   const ids = (await p.get('nr')).j.rut.map(r => r.id);
   await p.post('nr/rut/huy', { uid: p.id, id: ids[0] }); await q.lam('rut', { id: ids[1], duyet: false }); assert.equal((await p.dk()).daTuan, 0);
-  const x = (await p.rut(40000)).j.id; await q.lam('rut', { id: x, duyet: true }); assert.equal((await p.rut(20000)).status, 400);
-  await q.dkc({ rutTuan: 0, rutThang: 50000 }); assert.match((await p.rut(20000)).j.error, /Mỗi tháng rút tối đa 50\.000 chip/); assert.equal((await p.rut(10000)).status, 200);
-  await q.dkc({ rutTuan: 0, rutThang: 0 }); assert.equal((await p.rut(20000)).status, 200);
+  const x = (await p.rut(4000)).j.id; await q.lam('rut', { id: x, duyet: true }); assert.equal((await p.rut(2000)).status, 400);
+  await q.dkc({ rutTuan: 0, rutThang: 5000 }); assert.match((await p.rut(2000)).j.error, /Mỗi tháng rút tối đa 5\.000 chip/); assert.equal((await p.rut(1000)).status, 200);
+  await q.dkc({ rutTuan: 0, rutThang: 0 }); assert.equal((await p.rut(2000)).status, 200);
 });
 
 test('quyền và kiểm dữ liệu: mặc định chỉ Chủ, Chủ giao được, ghi nhật ký; xóa tài khoản thì xóa điều kiện', async t => {
   const m = await mo(t), q = await m.quan(), p = await m.nguoi('khach_dk');
   assert.equal((await p.post('admin/nr/dkc', {})).status, 401);
   for (const vai of ['hotro', 'ketoan', 'quanly']) { const c = await m.quan('nv_' + vai, vai); assert.equal((await c.dkc()).status, 403, vai); assert.equal((await c.xem()).quyen.dk, false); }
-  for (const [x, he] of [[{ bat: 1 }], [{}, { qua: -1 }], [{}, { qua: 101 }], [{}, { qua: 1.5 }], [{}, { qua: '5' }], [{ rutTuan: -1 }], [{ rutTuan: 9999 }], [{ rutThang: 1e13 }], [{ he: null }]]) assert.equal((await q.lam('dkc', { ...structuredClone(DK.CAU), ...x, ...(he && { he: { ...DK.CAU.he, ...he } }) })).status, 400, JSON.stringify([x, he]));
+  for (const [x, he] of [[{ bat: 1 }], [{}, { qua: -1 }], [{}, { qua: 101 }], [{}, { qua: 1.5 }], [{}, { qua: '5' }], [{ rutTuan: -1 }], [{ rutTuan: 99 }], [{ rutThang: 1e13 }], [{ he: null }]]) assert.equal((await q.lam('dkc', { ...structuredClone(DK.CAU), ...x, ...(he && { he: { ...DK.CAU.he, ...he } }) })).status, 400, JSON.stringify([x, he]));
   assert.equal((await q.lam('dkc', { ...DK.CAU, reason: '' })).status, 400);
   assert.equal((await q.dkc({}, { qua: 7 })).status, 200); assert.equal((await q.xem()).dk.he.qua, 7);
   assert.match(m.app.q("SELECT detail FROM audit WHERE action = 'Đổi điều kiện cược, trần rút (giả lập)' ORDER BY id DESC").get().detail, /he\.qua: 5 → 7/);
@@ -184,6 +185,7 @@ test('mọi nguồn chip đều đã xếp loại thưởng hay không thưởng
 test('mức rút tối thiểu không được đặt cao hơn trần tuần, tháng: không thì không ai rút được', async t => {
   const m = await mo(t), q = await m.quan(); assert.equal((await q.dkc({ rutTuan: 20000 })).status, 200);
   const cau = x => q.lam('cau', { ...(({ cau: k }) => k)(m.k), ...x }); m.k = await q.xem();
+  assert.equal((await cau({ rutNgay: 100000 })).status, 200); m.k = await q.xem(); // tran ngay phai lon hon muc rut toi thieu can thu
   const r = await cau({ rutMin: 30000 }); assert.equal(r.status, 400); assert.match(r.j.error, /trần rút mỗi tuần/);
   assert.equal((await cau({ rutMin: 20000 })).status, 200);
 });

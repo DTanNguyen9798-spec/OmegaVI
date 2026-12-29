@@ -38,11 +38,11 @@ async function tai() {
   try {
     const d = await api('minhbach');
     $('trang').innerHTML = `<details class="card"><summary><b>Cách đọc các con số</b></summary>
-      <p>Đang công bố: mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người. Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.</p>
+      <p>Đang công bố: mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người, trừ tài khoản có tỉ lệ trả riêng hoặc đang nhận khuyến mãi nạp có giảm tỉ lệ trả. Người đó thấy tỉ lệ thật của mình ngay dưới luật của trò. Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.</p>
       <p>Đo được: tổng chip trả chia tổng chip đặt của các ván đã xong trong ${d.ngay} ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.</p>
       <p>Khoảng sai số 95%: tính từ độ chênh thật giữa các ván. Khoảng rộng nghĩa là số đo còn dao động nhiều. Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.</p>
       <p>Cứ khoảng 20 trò thì có 1 trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên. Đo được cao hay thấp không cho biết ván tới thắng hay thua.</p>
-      <p>Dưới ${fmt(d.nguong)} ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván. Dưới 3 người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi. Số ván làm tròn xuống hàng trăm. Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả. Ở Casino Live, mỗi ván của bàn tính là một ván.</p></details>
+      <p>Dưới ${fmt(d.nguong)} ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván. Dưới 3 người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi. Số ván làm tròn xuống hàng trăm. Không tính tài khoản máy, tài khoản thử, ván bị ép kết quả và ván có tỉ lệ trả khác mức chung. Ở Casino Live, mỗi ván của bàn tính là một ván.</p></details>
       <p class="mo"><span>Số liệu lúc</span> ${gio(d.luc)}</p><label>Tìm trò<input id="tim" type="search" autocomplete="off"></label>
       ${d.tro.map(the).join('')}<p id="trong" class="mo" hidden>Không tìm thấy trò nào.</p>`;
     $('tim').oninput = () => { const k = gon($('tim').value.trim()); let n = 0; for (const e of document.querySelectorAll('[data-tro]')) { e.hidden = !gon(e.querySelector('h2').textContent).includes(k); n += !e.hidden; } $('trong').hidden = n > 0; };

@@ -67,11 +67,26 @@
   // Man ve tu truoc khi quan tri doi muc sanh van giu muc cu: bao tai cho va ve lai (chipsSanh chon muc moi), khong gui, vi may chu ghi nghi van muc la
   const lechMuc = (tro, muc) => { const ds = window.mucSanh?.(tro)?.flatMap(s => s.muc); return !!ds && !ds.includes(muc); }; // Dem La: muc la gia mot la, dung so trong sanh
 
-  // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }
+/*{DEV*/  // Muc tra cua nguoi nay doi luc tro dang mo (khuyen mai nap bat dau, het: dev/kmtile.js): may chu khong nhan cuoc o muc cu, net.js da lay cau hinh moi.
+  // Dong roi mo lai tro thay nguoi choi (muc moi van chi ap khi dong, mo tro) va ghi muc moi len dong tin. KHONG tu gui lai: phai thay muc moi roi tu bam.
+  // Cu cham ngay sau do (cham dup tu man cu) bi bo qua. false: chua lay duoc cau hinh moi, giu cau bao cua may chu
+  let doiLuc = -1e9;
+  const vuaDoi = () => performance.now() - doiLuc < 800;
+  function moLai(tro) {
+    if (typeof play !== 'function' || (TILE.nay[tro] ?? null) === (CFG.kmTile?.tile?.[tro] ?? CFG.tile?.[tro] ?? null)) return false;
+    play(tro); doiLuc = performance.now();
+    let o = document.querySelector('#body .msg');
+    if (!o) { o = document.createElement('p'); o.className = 'msg'; $('body').querySelector('h2')?.after(o); }
+    o.setAttribute('role', 'status');
+    const cau = /(Tỉ lệ trả thật .+?%( mỗi bước)?|Mức phế của bạn .+?% trên chip thắng)/.exec(document.querySelector('#body .km-chu')?.textContent)?.[0]; // dong duoi luat (g/tile.js) da ghi muc nay; nhac lai o dong tin cho de thay
+    o.textContent = (tro === 'demla' ? 'Mức phế vừa đổi.' : 'Tỉ lệ trả vừa đổi.') + (cau ? ` ${cau}.` : '');
+    return true;
+  }
+/*LIVE:}*/  // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }
   // Da sang tro khac truoc khi may chu tra loi: o Chip cua tro do ve luc chua co ket qua nen phai ghi lai. Dang dien thi thoi, dien xong tro tu ghi
   const veChip = () => { if (!$('dlg').open || !/(^| )g-/.test($('dlg').className) || $('body').inert || slBusy || qyBusy || vtBusy || dtBan) return; if (Object.keys(LU_VUNG).some(v => $('dlg').classList.contains('g-' + v))) return luHud(); const o = $('slChip') || $('qyChip') || $('vtChip') || document.querySelector('#body>h2+p b:not(.giu), #body .bn-thanh>p:first-child b, #body .dt-trai>h2+p b'); if (o) o.textContent = fmt($('ctMoHet') ? Math.max(0, w.chip - (w.live.caothe?.back ?? 0)) : w.chip); }; // Cao The con che: khong lo tien thuong truoc khi cao. Khong co lop g-: cua so khac (Anh dai dien...), khong co o Chip
   async function gui(tro, nut, van) {
-    if (dang) return;
+    if (dang/*{DEV*/ || !van.tuKhoa && vuaDoi()/*LIVE:}*/) return;
     if ('muc' in van.cuoc && lechMuc(tro, van.cuoc.muc)) return van.bao(BN_LECH);
     if (w.chip < van.tong) return van.bao(need);
     if (van.sai) return van.bao(van.sai);
@@ -80,7 +95,8 @@
     try { r = await window.choiMayChu.dat(tro, { ...van.cuoc, ...hien(tro) }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); van.ghi?.(r); save(); }
     if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || !$(nut)) return veChip(); // da roi tro: chip van dung, khong dien lai
-    if (!r.ok) return van.bao(r.thieu ? need : r.error);
+/*{DEV*/    if (r.doiMuc && moLai(tro)) return;
+/*LIVE:}*/    if (!r.ok) return van.bao(r.thieu ? need : r.error);
     van.dien(r);
   }
   // Boc PLAY[tro]: sau khi ve, thay nut dat. a la tham so lan ve nay
@@ -156,7 +172,7 @@
   // ----- Tro nhieu buoc: may chu giu van, trinh duyet chi ve phan duoc thay -----
   // chip: so phai co de bam; dien(g, r, truoc): g la van moi, truoc la van truoc buoc nay
   async function buoc(tro, viec, them, chip, dien, ghi) {
-    if (dang) return;
+    if (dang/*{DEV*/ || viec === 'mo' && vuaDoi()/*LIVE:}*/) return;
     if (viec === 'mo' && lechMuc(tro, them.muc)) return PLAY[tro](BN_LECH); // chi luc mo: van do van choi not duoc
     if (w.chip < chip) return PLAY[tro](need);
     const truoc = w.live[tro], cu = truoc && !truoc.done ? { van: truoc.van, buoc: truoc.buoc } : {};
@@ -166,7 +182,8 @@
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); save(); }
     if (r.ok && !r.kq.lai && w.live[tro]?.done) ghi?.(w.live[tro]);
     if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || (tro === 'tienlen' && ['g-demla', 'g-samloc'].some(c => $('dlg').classList.contains(c)))) return veChip(); // da roi tro: chip van dung, khong dien lai
-    if (!r.ok) return PLAY[tro](r.thieu ? need : r.error);
+/*{DEV*/    if (r.doiMuc && moLai(tro)) return;
+/*LIVE:}*/    if (!r.ok) return PLAY[tro](r.thieu ? need : r.error);
     if (r.kq.lai) return PLAY[tro](); // van da doi o noi khac: ve lai theo may chu
     dien(w.live[tro], r, truoc);
   }
@@ -373,7 +390,8 @@
 
   // Quay hinh: nut Quay va Tu quay deu goi slSpin / qySpin nen thay chinh hai ham do
   const quayHinh = (id, bet, k) => {
-    const tok = k.moi(), thoi = loi => { if (tok !== k.tok()) return; k.ban(false); k.thoiTuQuay(); k.ve(); k.bao(loi); };
+/*{DEV*/    if (vuaDoi()) return k.thoiTuQuay();
+/*LIVE:}*/    const tok = k.moi(), thoi = loi => { if (tok !== k.tok()) return; k.ban(false); k.thoiTuQuay(); k.ve(); k.bao(loi); };
     k.ban(true); k.ve();
     return gui(id, 'act', { tuKhoa: true, cuoc: { muc: bet }, tong: hopCuoc(bet) ? bet : Infinity, bao: thoi, dien: r => { if (tok === k.tok()) k.dien(r.kq, tok); } })
       // Roi tro luc dang cho (mo lai hay mo tro quay khac): o Chip vua ve bang so cu, ghi lai theo vi

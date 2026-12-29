@@ -23,6 +23,8 @@ const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.ru
 const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
 const staticFile = (p, laDev) => { const f = p === '/' ? 'index.html' : p.slice(1); return HOP_LE.has(f) || (laDev && /^g\/[a-z0-9]+\.(js|css)$/.test(f)) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+// Chay LIVE thang tu ma nguon: bo khoi rieng cua ban DEV trong tep trinh duyet, giong dong-goi.js (goi da dong khong con khoi nao nen khong doi gi)
+const boDevTep = (f, d) => /\.(js|html)$/.test(f) ? d.toString().replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay) : d;
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----
 // Ma ban: bam noi dung moi tep chu ma trang goi duoc, tinh mot lan luc mo may. Trang giu ma nay tu luc tai (data-ban), /api/state tra ma hien tai; khac nhau la co ban moi (g/net.js)
 const banDaTinh = new Map();
@@ -501,7 +503,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const routes = {
     'GET /api/state': pub(0, c => {
       const p = playerOf(c), out = { moiTruong: MOI, ban: BAN, ...(khoaVi && { khoaVi }), ...(mayChu.baoTri() && { baoTri: mayChu.baoTri() }), cfg: publicCfg(), user: null };
-      if (!p) return out;
+/*{DEV*/      const kmTile = p && dev?.kmCho ? dev.kmCho(store, p.id) : null; // ti le rieng va khuyen mai giam ti le tra (chi ban DEV): chi tro khac muc chung
+      if (kmTile) out.cfg = { ...out.cfg, kmTile };
+/*LIVE:}*/      if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
     }),
     // Cho dich vu theo doi goi thu: chi noi on hay hong, khong noi gi ve ban, cau hinh hay loi
@@ -679,7 +683,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: (...a) => { baoTri(); dev?.chan(...a); }, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], /*{DEV*/mucNguoi: dev && ((pid, id) => dev.mucLive(store, cfg(), pid, id)), /*LIVE:}*/chan: (...x) => { baoTri(); dev?.chan(...x); }, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro });
   Object.assign(routes, qt.routes);
@@ -688,7 +692,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   store.cheDo.khiLech = () => pt.bao('che_do', true, 'Có máy chủ khác đã đổi chế độ giữ chip trên cùng dữ liệu. Máy chủ cũ còn chạy đang từ chối mọi lệnh: hãy tắt nó, chỉ để một máy chủ.');
   Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino, nghi, baoTri })); qt.noiDev(); }
-  // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cuDev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
+  // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cu-Dev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
   if (giuChip) {
     const V = require('./vi.js'), chung = { store, Err, player, mine, putW, chot: qt.luu, ghiNghi }; khoaVi = { cai: V.CAI, ve: V.VE };
     Object.assign(routes, V.gan({ ...chung, admin, getPlayer, day, phat: qt.phat, tuChoi: full }).routes,
@@ -699,7 +703,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Goi truoc khi noi ten con hay het. Tra ve ham nha cho khi dang ky khong thanh. LIVE dem ngay luc nay nen gui song song khong lot
   const hoiMa = c => { if (dev) return dev.kiemDangKy(c); const a = capLive.kiem(c), b = canhDk.giu(c); return () => { a(); b(); }; };
   if (capLive) { Object.assign(routes, capLive.routes); them.push(require('./makhoiphuc.js').gan({ store, Err, player, pub, lim, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM })); }
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao, mayChu, baoTri })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao, mayChu, baoTri, casino, GAMES })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
   them.forEach(x => x.boc?.(routes)); // boc duong cua phan khac, khi moi phan da khai xong
 
@@ -763,7 +767,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
       const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}" data-ban="${BAN}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
-      if (!dev) return await phatTep(req, res, f, giuChip ? d => chen(f, dung(d)) : dung).catch(mat);
+      if (!dev) return await phatTep(req, res, f, d => { const s = dung(boDevTep(f, d)); return giuChip ? chen(f, s) : s; }).catch(mat);
       let data = chen(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
       const anh = f.endsWith('.webp'), k = !anh && !f.endsWith('.woff2') && mayChu.lay('nen') ? kieuNen(req.headers['accept-encoding']) : ''; // DEV: hai muc nay tat san
       if (k) data = await (k === 'br' ? br(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }) : gz(data));
@@ -810,8 +814,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     catch (e) {
       if (e.sau) tx(e.sau); // choi.js: bo hat, giu ket qua van bi tu choi. Chay ngay, truoc moi yeu cau khac
       if (!e.canDuyet) throw e; // DEV: lenh lon da bi huy, ghi lai cho nguoi thu hai duyet
-      const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
-      throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).${coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });
+/*{DEV*/      const { id, coNguoi, tuDuyet } = tx(() => pt.xinDuyet(c, e.canDuyet));
+      throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ ${tuDuyet ? '' : 'người thứ hai '}duyệt (lệnh #${id}, xem mục Bảo vệ).${tuDuyet ? ' Bạn là Chủ nên tự duyệt được, hoặc chờ người thứ hai.' : coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });/*LIVE:      const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
+      throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).${coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });}*/
     }
     if (!res.headersSent) send(res, 200, out); // hinh, CSV va duong SSE cua Casino Live tu gui lay
   }

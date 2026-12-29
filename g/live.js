@@ -14,11 +14,13 @@
   const tongO = o => Object.values(o).reduce((a, b) => a + b, 0), cong = (...l) => { const r = {}; for (const o of l) for (const k in o) r[k] = (r[k] || 0) + o[k]; return r; };
   const gon = v => v < 1e4 ? fmt(v) : v < 1e6 ? `${fmt(Math.floor(v / 100) / 10)}k` : v < 1e9 ? `${fmt(Math.floor(v / 1e5) / 10)}tr` : `${fmt(Math.floor(v / 1e8) / 10)}tỷ`;
   const nguoi = () => window.taiKhoan?.nguoi();
-  async function goi(path, body) {
+/*{DEV*/  // Muc tra cua nguoi nay vua doi (khuyen mai bat dau, het) luc ban dang mo: lay cau hinh moi ngay nhu g/net.js, mo lai ban la dung muc
+  const dongBoMuc = async r => { if (r.doiMuc) await window.taiKhoan?.dongBo?.(); return r; };
+/*LIVE:}*/  async function goi(path, body) {
     const h = new AbortController(), t = setTimeout(() => h.abort(), 6000);
     try {
       const r = await fetch('/api/live' + path, { signal: h.signal, ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) });
-      return { ...await r.json(), ok: r.ok, status: r.status };
+      return /*{DEV*/await dongBoMuc(/*LIVE:}*/{ ...await r.json(), ok: r.ok, status: r.status }/*{DEV*/)/*LIVE:}*/;
     } catch { return { ok: false, status: 0, error: 'Không nối được máy chủ' }; } finally { clearTimeout(t); }
   }
 
@@ -275,7 +277,8 @@
       if (es.readyState === 2) s.noiLai = setTimeout(mo, Math.min(15000, 1000 * 2 ** s.lan++) * (.6 + Math.random() * .8));
     };
     nghe('nhip', () => {});
-    nghe('chup', g => {
+/*{DEV*/    nghe('quansat', g => window.hdQuanSat?.(g.n)); nghe('chup', () => window.hdQuanSat?.(0)); // dev/quansat.js: nhan "quan tri dang xem"
+/*LIVE:}*/    nghe('chup', g => {
       s.hen.forEach(clearTimeout); s.hen = []; s.dien = false; dangDien(false); s.toiCho = null; if (!s.bay || g.van !== s.van) s.cho = {}; // da sang van khac thi bo ca cuoc dang cho gui, khong dat nham vao van moi
       if ((g.van !== s.van || g.pha !== 'dat') && s.toi.dat) s.truoc = { ...s.toi.cua }; // rot mang qua luc mo van moi: khong co goi 'van'
       Object.assign(s, { n: g.n, cau: g.cau, ra: g.ra, ds: new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])) });
@@ -347,7 +350,7 @@
     const uid = nguoi()?.id, l = s.bay = { ma: crypto.getRandomValues(new Uint32Array(4)).join('-').slice(0, 40), van: s.van, cua: s.cho }; s.cho = {};
     let r;
     for (let i = 0; ; i++) {
-      r = await goi('/dat', { uid, ban: s.id, tile: TILE.nay[s.id] ?? null, ...l });
+      r = await goi('/dat', { uid, ban: s.id, tile: TILE.nay[/*{DEV*/s.id.replace(/-vip$/, '')/*LIVE:s.id}*/] ?? null, ...l });
       if (r.status || S !== s || i >= 5) break;
       await new Promise(f => setTimeout(f, 400 * (i + 1)));
     }

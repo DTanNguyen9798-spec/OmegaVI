@@ -69,25 +69,27 @@ test('sự kiện: tính theo sức chứa lúc đặt, người chơi nhận qu
 test('chip tự vào ví cũng vào tổng hệ thống; chạm ngưỡng thì đơn mua vào hàng chờ; nạp rồi rút không đếm hai lần', async t => {
   const m = await mo(t, { canDuyet: 60000, tongHe: 40000 }), a = await m.quan('sep'), ds = [await m.nguoi('khach_a'), await m.nguoi('khach_b'), await m.nguoi('khach_c'), await m.nguoi('khach_d')];
   const mua = async p => { await p('POST', 'ch/tuoi', { du18: true }); return qua(p('POST', 'ch/mua', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, goi: 'nho', key: khoa() })); };
+  const { GOI } = require('../cuahang.js'); await qua(a('POST', 'admin/ch/goi', { goi: GOI.map((g, i) => i ? g : { ...g, chip: 10000, gia: 10000000 }), reason: 'thử ngưỡng' })); // đơn vị đồng: gói 10.000 chip = 10 triệu đ, giữ đúng thang ngưỡng của bài test
   for (let i = 0; i < 3; i++) assert.equal((await mua(ds[i])).tt, 'ok'); let x = await m.xem(a); assert.deepEqual([x.dung.tu, x.dung.tong], [30000, 30000]);
   const don = await mua(ds[3]); assert.equal(don.tt, 'cho'); assert.equal(don.lon, true); assert.equal(m.w(ds[3]).chip, blank().chip);
   m.app.q("INSERT INTO pt_tu(luc, ai, nhan, so, dong, phan, quy) VALUES(?, 'sep', 'r:1', 20000, 0, '[[20000]]', 20000)").run(Date.now()); assert.equal((await m.xem(a)).dung.tong, 30000);
   await qua(m.cong(a, ds[0], 9999)); await ma(m.cong(a, ds[1], 1)); await ma(a('POST', 'admin/ch/cho', { don: don.don, duyet: true, reason: 'giao tay' }));
 });
 
-test('đổi hai số: chỉ Chủ; siết áp ngay, nới hay vừa nới vừa siết phải có Chủ khác duyệt; bản cũ không đè; nhật ký trước và sau', async t => {
+test('đổi hai số: chỉ Chủ; siết áp ngay, nới hay vừa nới vừa siết phải qua duyệt (Chủ tự duyệt được); bản cũ không đè; nhật ký trước và sau', async t => {
   const m = await mo(t, { tongHe: 1e6 }), a = await m.quan('sep'), b = await m.quan('pho'), ql = await m.quan('nv_quanly', 'quanly'), ht = await m.quan('nv_hotro', 'hotro'), hai = async () => { const x = await m.xem(a); return [x.heSo, x.tong]; };
   for (const c of [ql, ht]) assert.equal((await m.dat(c, { heSo: 20 }, '10:1000000')).st, 403); assert.equal((await m.dat(m.khach(), { heSo: 20 }, '10:1000000')).st, 401); assert.equal(await m.xem(ht), undefined); assert.equal((await m.xem(ql)).sua, false);
   for (const x of [{ heSo: 0 }, { heSo: 1.5 }, { heSo: '20' }, { heSo: 1001 }, { heSo: null }, { tong: 0 }, { tong: -5 }, { tong: 1e12 + 1 }, { tong: Infinity }, { reason: '' }, { heSo: 10, tong: 1e6 }]) assert.equal((await m.dat(a, { tong: 1e6, ...x })).st, 400, JSON.stringify(x));
   for (const cu of ['', '9:1000000', 5]) assert.equal((await m.dat(a, { heSo: 20, tong: 1e6 }, cu)).st, 409); assert.deepEqual(await hai(), [10, 1e6]);
   assert.deepEqual(await qua(m.dat(a, { heSo: 20, tong: 1e6 })), { noi: false }); await qua(m.dat(a, { heSo: 20, tong: 9e5 })); assert.deepEqual(await hai(), [20, 9e5]);
   const nk = v => m.app.q('SELECT detail FROM audit WHERE action = ? ORDER BY id DESC').all(v).map(x => x.detail); assert.match(nk('Đổi ngưỡng duyệt')[1], /1 điểm tính 10 → 20 chip.*1\.000\.000 → 1\.000\.000.*siết.*Đã dùng trong 24 giờ qua: 0 → 0 chip.*Lý do: thử đổi ngưỡng/);
-  // Noi: cho duyet, chua doi gi, khong tu duyet, Quan ly khong duyet duoc
+  // Noi: cho duyet, chua doi gi, Quan ly khong duyet duoc
   const n1 = await ma(m.dat(a, { heSo: 19, tong: 9e5 })), n2 = await ma(m.dat(a, { heSo: 20, tong: 900001 })), n3 = await ma(m.dat(a, { heSo: 30, tong: 1e6 })); assert.deepEqual(await hai(), [20, 9e5]); assert.equal(nk('Đổi ngưỡng duyệt').length, 2);
-  assert.equal((await m.duyet(a, n1)).st, 403); assert.equal((await m.duyet(ql, n1)).st, 403); assert.ok(!(await ql('GET', 'admin/pt')).j.cho.some(x => x.id === n1));
+  assert.equal((await m.duyet(ql, n1)).st, 403); assert.ok(!(await ql('GET', 'admin/pt')).j.cho.some(x => x.id === n1));
   assert.match((await b('GET', 'admin/pt')).j.cho.find(x => x.id === n3).mota, /^Đổi ngưỡng duyệt lệnh lớn: 1 điểm tính 20 → 30 chip, ngưỡng cả hệ thống trong 24 giờ 900\.000 → 1\.000\.000 chip\. Đã dùng/);
   await qua(m.duyet(b, n3)); assert.deepEqual(await hai(), [30, 1e6]); assert.match(nk('Đổi ngưỡng duyệt')[0], /20 → 30.*nới/); assert.match(nk('Duyệt lệnh lớn')[0], /của sep.*20 → 30/);
   for (const n of [n1, n2]) assert.equal((await m.duyet(b, n)).st, 409, 'lệnh chờ cũ'); assert.deepEqual(await hai(), [30, 1e6]);
+  await qua(m.duyet(a, await ma(m.dat(a, { heSo: 30, tong: 1000001 })))); assert.deepEqual(await hai(), [30, 1000001], 'Chủ tự duyệt được');
   // Hai Chu siet cung luc: mot nguoi vao, nguoi kia phai tai lai
   const cu = (await m.xem(a)).cu; assert.deepEqual((await Promise.all([m.dat(a, { heSo: 40, tong: 1e6 }, cu), m.dat(b, { heSo: 30, tong: 5e5 }, cu)])).map(r => r.st).sort(), [200, 409]);
 });

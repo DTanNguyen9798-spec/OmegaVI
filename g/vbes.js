@@ -37,6 +37,7 @@ Antes de entrar al vestíbulo, el sitio pregunta si tienes 18 años o más. Es u
 - En Casino Live, el servidor sortea los resultados y guarda las fichas de la mesa. Si una ronda se interrumpe, se devuelven las fichas apostadas.
 ~- En los demás juegos, según la configuración del servidor, el resultado se sortea al azar en tu navegador y se envía al servidor para guardarlo (el servidor no puede certificar cada una de esas rondas), o lo sortea el servidor.
 - Los administradores pueden cambiar el porcentaje de pago de algunos juegos. El valor fijado se aplica a todos los que juegan ese juego. Es un promedio de muchísimas rondas, no una promesa sobre la siguiente.
+^- Excepción en la versión DEV: una cuenta puede tener su propio porcentaje de pago, y a quien esté usando una promoción de depósito se le puede cambiar el porcentaje en muchos juegos. Tu porcentaje real aparece justo debajo de las reglas del juego.
 - Muchos juegos tienen rivales controlados por la máquina.
 ## 6. Eventos y códigos de regalo
 Cada evento puede tener fechas, condiciones, límite por persona y número de cupos propios, indicados en el propio evento. Agotados los cupos o vencido el plazo, ya no se puede reclamar.

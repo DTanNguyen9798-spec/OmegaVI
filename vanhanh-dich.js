@@ -9,7 +9,7 @@ Trung tâm hỗ trợ.|Support center.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|We never ask for your password, OTP code or card number.
 Đừng gửi những thứ đó.|Do not send them.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATION, NO MONEY IS CHARGED.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated USD; no card number or payment details are asked for.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips are only for playing in OmegaVI. They cannot be exchanged for money, gifts or goods, transferred or resold.
 Chỉ dành cho người từ # tuổi.|For people aged # and over only.
 Câu hỏi thường gặp|Frequently asked questions
@@ -105,10 +105,12 @@ Gói Lớn nhất|Largest pack
 USD giả lập|Simulated USD
 Mua (mô phỏng)|Buy (simulation)
 Hạn mức mua|Purchase limits
-Hôm nay đã dùng # / # USD giả lập|Used today: # / # simulated USD
-Tháng này đã dùng # / # USD giả lập|Used this month: # / # simulated USD
-Hạn mức ngày (USD giả lập)|Daily limit (simulated USD)
-Hạn mức tháng (USD giả lập)|Monthly limit (simulated USD)
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
 Hạ mức có tác dụng ngay.|Lowering takes effect immediately.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Raising needs a # hour wait, then save again to confirm.
 Xác nhận nâng mức từ|Confirm the increase from
@@ -169,6 +171,9 @@ Rút|Withdraw
 Hạng VIP|VIP tier
 Ngân hàng giả lập|Simulated bank
 Thẻ cào giả lập|Simulated scratch card
+Chuyển khoản giả lập|Simulated transfer
+Lý do từ chối|Reason for rejection
+Lý do cần xem tay|Reason for manual review
 Chưa có hạng|No tier yet
 Kim cương|Diamond
 Ngân hàng|Bank
@@ -181,7 +186,7 @@ Ghi đúng nội dung, không thêm chữ nào khác.|Use exactly this note and 
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Without accents your name is the same as another name. Copy it exactly, accents included. Notes without accents are checked by hand.
 Chưa có tài khoản nhận nào đang bật.|No receiving account is active.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|Each time from # to # simulated USD
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
 Mở app ngân hàng giả lập|Open the simulated bank app
 Mã thẻ cào giả lập|Simulated scratch card code
 Mã do quản trị bản DEV tạo, dùng một lần.|Codes are created by the DEV admin and work once.
@@ -210,7 +215,7 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|This withdra
 Tổng nạp giả lập|Total simulated deposits
 Bạn đã có nhân viên phụ trách riêng.|You have your own account manager.
 Vào bàn riêng Rồng Hổ|Enter the private Dragon Tiger table
-Từ # USD giả lập|From # simulated USD
+Từ # đ|From # VND
 Huy hiệu|Badge
 Hỗ trợ ưu tiên|Priority support
 Bàn riêng|Private table
@@ -253,14 +258,14 @@ Vượt hạn mức trong ngày của người chơi.|Over the player's daily li
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.
 Tài khoản nhận|Receiving account
-Số tiền (USD giả lập)|Amount (simulated USD)
+Số tiền (đồng)|Amount (VND)
 Chuyển|Send
 Sao kê giả lập|Simulated statement
 Đã chuyển|Sent
 Nhận từ lệnh rút|Received from a withdrawal
 Đã chuyển (giả lập).|Sent (simulated).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated pages accept no payment details or unknown data.
-Số tiền từ # đến # USD giả lập.|The amount must be # to # simulated USD.
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
 Nội dung tối đa # ký tự.|The note can have at most # characters.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Only simulated card codes starting with GIA- are accepted.
 Mã thẻ giả lập không đúng hoặc đã dùng.|The simulated card code is wrong or already used.
@@ -288,7 +293,7 @@ Mang chip vào|Bring chips in
 Đã mang chip vào bàn.|Chips are at the table.
 Đã mang chip về ví.|Chips are back in your wallet.
 ‹ Nạp, rút và VIP|‹ Deposit, withdraw and VIP
-Khi rút, # chip đổi # USD giả lập.|When you withdraw, # chips equal # simulated USD.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
 (đã ẩn)|(hidden)
 Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small for even one chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.
@@ -589,6 +594,8 @@ Nạp, rút giả lập|Simulated deposit and withdrawal
 Ngân hàng giả lập (DEV)|Simulated bank (DEV)
 Ngân hàng Sao Biển (giả lập)|Starfish Bank (simulated)
 Ngân hàng Trăng Vịnh (giả lập)|Bay Moon Bank (simulated)
+Ngân hàng Mây Xanh (giả lập)|Blue Cloud Bank (simulated)
+Ngân hàng Núi Ngọc (giả lập)|Jade Mountain Bank (simulated)
 Ví Đom Đóm (giả lập)|Firefly Wallet (simulated)
 Người chơi hủy|Cancelled by player
 Giao dịch này đã xử lý rồi.|This transaction has already been processed.
@@ -619,6 +626,8 @@ Giỏi|Strong
 Cao thủ|Master
 Ngân hàng Sao Biển (giả lập) GIA-#|Starfish Bank (simulated) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bay Moon Bank (simulated) GIA-#
+Ngân hàng Mây Xanh (giả lập) GIA-#|Blue Cloud Bank (simulated) GIA-#
+Ngân hàng Núi Ngọc (giả lập) GIA-#|Jade Mountain Bank (simulated) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Firefly Wallet (simulated) GIA-#
 Còn phải cược # chip tiền thưởng nữa mới rút được.|You must wager # more bonus chips before you can withdraw.
 Đã cược # / # chip theo điều kiện thưởng|Wagered # / # chips toward the bonus requirement
@@ -728,6 +737,84 @@ Cam kết ván tới|Next round's commitment
 Không chép được|Could not copy
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Two accounts on this device have been locked for promotion abuse, so promotions cannot be claimed on it.
 Bản này đang tắt xác minh số điện thoại.|Phone verification is turned off in this version.
+Nội dung chuyển khoản (mã lệnh)|Transfer note (order code)
+Nhận # chip khi tiền về đúng số tiền, đúng mã và đúng tài khoản.|You get # chips once the money arrives with the right amount, code and account.
+Ghi đúng số tiền và đúng mã, không thêm chữ nào khác. Sai một chỗ thì lệnh thành cần xem tay.|Enter the exact amount and code and nothing else. One mistake makes the order need manual review.
+Trạng thái:|Status:
+Hết hạn lúc|Expires at
+Lệnh vẫn còn khi bạn đi chơi tiếp; mở lại được ở mục Nạp, rút và VIP.|The order stays open if you go back to play; reopen it from Deposit, withdraw and VIP.
+Đừng chuyển tiền vào lệnh này nữa.|Do not send any more money for this order.
+‹ Về nạp, rút|‹ Back to deposit and withdraw
+Hãy tự chép.|Copy it yourself.
+Tiền đã về. Đang quay về trang nạp.|Money has arrived. Going back to the deposit page.
+Đã hủy lệnh.|Order cancelled.
+Không có lệnh nạp này.|No such deposit order.
+Chọn ngân hàng giả lập đang nhận.|Choose a simulated bank that is accepting deposits.
+Mỗi lần nạp từ # đ đến # đ.|Each deposit must be from # VND to # VND.
+Đang có # lệnh nạp chưa xong. Chuyển tiền hoặc hủy bớt rồi nạp tiếp.|You already have # unfinished deposit orders. Transfer or cancel some before depositing again.
+Ngân hàng này chưa có tài khoản nhận đang bật.|This bank has no account open for deposits.
+Chưa tạo được mã lệnh, thử lại.|Could not create the order code, try again.
+Lệnh này không còn chờ chuyển tiền.|This order is no longer waiting for a transfer.
+Lệnh nạp này đã cộng rồi.|This deposit order was already credited.
+Lệnh nạp này đã hủy.|This deposit order was cancelled.
+Lệnh nạp này đã hết hạn.|This deposit order has expired.
+Lệnh này của người khác.|This order belongs to someone else.
+Chuyển sai tài khoản nhận của lệnh.|Sent to the wrong account for this order.
+Số tiền khác số tiền của lệnh.|The amount differs from the order.
+Chỉ ghi tên tài khoản, không có mã lệnh.|Only the account name was written, with no order code.
+Chờ chuyển tiền|Waiting for transfer
+Hết hạn|Expired
+# chip = # đ. Chọn mức nạp và ngân hàng, bấm Nạp để xem số tài khoản và mã chuyển khoản.|# chip = # VND. Pick an amount and a bank, then press Deposit to see the account and transfer code.
+Lệnh có hiệu lực # giờ.|The order is valid for # hours.
+# đ · # chip|# VND · # chips
+Lập lúc|Created
+Chuyển lúc|Transferred at
+Mở trang chờ chuyển tiền|Open the waiting page
+Đã nhận tiền. Chip đã vào ví (giả lập).|Money received. Chips added to the wallet (simulated).
+Đã điền theo lệnh nạp. Bấm Chuyển để gửi giả lập.|Filled in from the deposit order. Press Transfer to send (simulated).
+Khoản này đã gửi từ trước, không chuyển thêm.|This transfer was already sent; nothing more was sent.
+Tra cứu người chơi|Look up a player
+Mã số hoặc tên người chơi|Player number or name
+Lệnh nạp|Deposit order
+Tổng nạp: #|Total deposits: #
+Chưa có lệnh nạp nào.|No deposit orders yet.
+Lệnh nạp này đã được cộng rồi, khoản chuyển thêm chờ nhân viên xem.|This deposit order was already credited. The extra transfer awaits staff review.
+Lệnh nạp đã bị hủy.|This deposit order was cancelled.
+Lệnh nạp đã hết hạn.|This deposit order has expired.
+Lệnh nạp này thuộc người chơi khác.|This deposit order belongs to another player.
+Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The transfer went to a different account from the deposit order.
+Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
+Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
+Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Trở về|Back
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|Your round in progress keeps the default payout rate of this game, as when it started.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|Your round in progress keeps the payout rate from when it started: about #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|Your round in progress keeps the payout rate from when it started: about #% per step.
+Ván sau theo tỉ lệ chung của trò.|The next round follows the general rate of this game.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|The next round follows the general rate of this game: about #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|The next round follows the general rate of this game: about #% per step.
+Ván sau theo tỉ lệ trả của bạn.|The next round follows your own payout rate.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Your rake in this game: #% of chips won; the general rake of this game is #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your rake in this game: #% of chips won; the general rake of this game is #% (# points higher because you are on a deposit offer).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your rake in this game: #% of chips won; the general rake of this game is #% (# points lower because you are on a deposit offer).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|Your round in progress keeps the rake from when it started: #% of chips won.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|The next round follows the general rake of this game: #% of chips won.
+Ván sau theo mức phế của bạn.|The next round follows your own rake.
+Mức phế lúc mở ván: #% trên chip thắng.|Rake when the round opened: #% of chips won.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Your rake in this game: #% of chips won.
+Chỉ áp cho tài khoản của bạn.|Applies to your account only.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Your actual payout rate in this game: about #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% (# points higher because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Your actual payout rate in this game: about #%, the general rate of this game is #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #%, the general rate of this game is #% (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #%, the general rate of this game is #% (# points higher because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Your actual payout rate in this game: about #% per step.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step (# points higher because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Your actual payout rate in this game: about #% per step, the general rate of this game is #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step, the general rate of this game is #% (# points lower because you are on a deposit offer).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Your actual payout rate in this game: about #% per step, the general rate of this game is #% (# points higher because you are on a deposit offer).
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

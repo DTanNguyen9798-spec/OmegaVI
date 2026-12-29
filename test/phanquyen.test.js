@@ -26,10 +26,10 @@ const XEM = ['GET overview', 'GET players', 'GET player', 'GET qt/nguoi', 'GET q
 const TIEN = ['GET plays', 'GET audit', 'GET qt/bc', 'GET qt/baocao', 'GET qt/baocao/nguoi', 'GET qt/baocao/csv', 'GET qt/sukien', 'GET qt/sukien/nhan', 'GET qt/qc', 'GET qt/mon', 'GET qt/tile', 'GET qt/sanh', 'GET qt/phao', 'GET qt/them', 'GET qt/may'];
 const HT = ['GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao', 'POST ht/traloi', 'POST ht/sua'], PHAT_XEM = ['GET phat', 'GET phat/bc', 'POST phat/uoc'], NR_CS = ['POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'];
 const CU = {
-  hotro: [...AI, ...XEM, 'POST player/lock', ...HT, 'GET ch', 'POST ch/khoa', 'GET nr', ...NR_CS],
-  ketoan: [...AI, ...XEM, ...TIEN, 'POST qt/phi', 'POST qt/phi/xoa', 'GET ch', ...PHAT_XEM, 'GET nr', 'GET mk'],
+  hotro: [...AI, ...XEM, 'POST player/lock', ...HT, 'GET ch', 'POST ch/khoa', 'GET nr', 'GET nr/nguoi', ...NR_CS],
+  ketoan: [...AI, ...XEM, ...TIEN, 'POST qt/phi', 'POST qt/phi/xoa', 'GET ch', ...PHAT_XEM, 'GET nr', 'GET nr/nguoi', 'GET mk'],
   quanly: [...AI, ...XEM, ...TIEN, ...HT, 'POST ht/mau', 'POST ht/phieumau', 'GET ch', 'POST ch/khoa', 'POST ch/cho', 'POST ch/hoan', ...PHAT_XEM, 'POST phat', 'POST phat/huy', 'POST pt/duyet', 'GET config', 'POST player/lock', 'POST player/adjust', 'POST qt/chinh', 'POST qt/chuyen', 'POST promo', 'POST promo/order', 'POST promo/delete', 'POST game', 'POST feature', 'POST qt/mon', 'POST qt/qc', 'POST qt/qc/hinh', 'POST qt/may/bat', 'POST qt/may/cap', 'POST pt/xem',
-    'GET nr', ...NR_CS, 'POST nr/tk', 'POST nr/vip', 'GET mk', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'],
+    'GET nr', 'GET nr/nguoi', ...NR_CS, 'POST nr/tk', 'POST nr/vip', 'GET mk', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'],
 };
 
 test('bốn vai có sẵn: quyền mặc định đúng y bảng cũ, trên LIVE và DEV', async t => {

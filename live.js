@@ -45,7 +45,7 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
@@ -55,7 +55,9 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   const coHu = !!(hu0 && cb), hu = coHu ? hu0 : () => null;
   if (coHu) for (const k of ['hu', 'huThu']) if (!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = ?").get(k)) db.exec(`ALTER TABLE lv_cuoc ADD COLUMN ${k} INTEGER NOT NULL DEFAULT 0`);
 
-  // ---- Vi Live ----
+/*{DEV*/  // Muc tra rieng cua tung nguoi (dev/kmtile.js): chot o lan dat dau cua van, ghi vao lv_cuoc.tile; NULL la theo muc chung cua van
+  if (mucNguoi && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN tile REAL');
+/*LIVE:}*/  // ---- Vi Live ----
   const vi = pid => q('SELECT chip FROM lv_vi WHERE pid = ?').get(pid)?.chip ?? 0;
   const cong = (pid, so) => { const r = q('UPDATE lv_vi SET chip = chip + ?, tra = tra + ? WHERE pid = ?').run(so, so, pid); if (!r.changes) throw new Error(`Không có ví Live của #${pid}`); };
   const tru = (pid, so) => { if (!q('UPDATE lv_vi SET chip = chip - ?, dat = dat + ? WHERE pid = ? AND chip >= ?').run(so, so, pid, so).changes) loi(400, 'Không đủ chip ở bàn. Mang thêm chip vào.', { thieu: true }); };
@@ -84,7 +86,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   const goi = (ten, o) => `event:${ten}\ndata:${JSON.stringify(o)}\n\n`;
   const toi = (b, pid) => {
     const c = b.cuoc.get(pid), cu = q(`SELECT van, dat, tra, hoan${coHu ? ', hu' : ''} FROM lv_cuoc WHERE pid = ? AND ban = ? AND tra IS NOT NULL ORDER BY van DESC LIMIT 1`).get(pid, b.id);
-    return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu };
+    return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu/*{DEV*/, ...(mucNguoi && b.id !== b.goc && { rieng: (c ? c.tile : mucNguoi(pid, b.goc)) ?? null })/*LIVE:}*/ };
   };
   const dong1 = (b, pid) => { const c = b.cuoc.get(pid); return [c?.ten ?? b.ngoi.get(pid).ten, c?.dat ?? 0, c?.cua ?? {}]; };
   function ghi(res, s) { // may qua cham thi cat, trinh duyet tu noi lai va nhan ban chup moi
@@ -92,7 +94,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     res.write(s); if (res.writableLength > 262144) res.destroy();
   }
   // Mot goi cho ca ban; rieng(pid) neu co thi noi them phan cua tung nguoi
-  function phat(b, s, rieng) { for (const [pid, g] of b.ngoi) { const r = s + (rieng?.(pid) ?? ''); for (const k of g.noi) ghi(k.res, r); } }
+  function phat(b, s, rieng) { for (const [pid, g] of b.ngoi) { const r = s + (rieng?.(pid) ?? ''); for (const k of g.noi) ghi(k.res, r); } /*{DEV*/for (const nhan of b.xem ?? []) nhan(s); /*LIVE:}*/}
   const gui1 = (b, pid) => { const g = b.ngoi.get(pid); if (g) { const s = goi('toi', toi(b, pid)); for (const k of g.noi) ghi(k.res, s); } };
   function doi(b, pid) { // gom thay doi cuoc va cho ngoi, moi 0,4 giay phat mot lan
     b.doi.add(pid);
@@ -135,9 +137,9 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     if (st) xepLaiShoe();
     const kq = b.luat.rut(st ? st.so : rnd);
     const ds = tx(() => {
-      const l = q('SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL ORDER BY pid').all(b.van, b.id);
+      const l = q(/*{DEV*/`SELECT pid, cua, dat${mucNguoi ? ', tile' : ''} FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL ORDER BY pid`/*LIVE:'SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL ORDER BY pid'}*/).all(b.van, b.id);
       for (const c of l) {
-        c.tra = b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, b.tile, JSON.parse(c.cua), kq);
+        c.tra = /*{DEV*/(c.tile ?? b.tile) === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, c.tile ?? b.tile, JSON.parse(c.cua), kq)/*LIVE:b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, b.tile, JSON.parse(c.cua), kq)}*/;
         if (!Number.isSafeInteger(c.tra) || c.tra < 0) throw new Error(`Số trả sai: ${c.tra}`);
         if (c.tra) traVe(c.pid, c.tra, b.van); // gioi han thua khong tinh no hu
         // Moi nguoi mot luot, rut sau ket qua, theo thu tu ma tai khoan; muc hu chot luc mo van
@@ -191,8 +193,18 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     k.nhip = setInterval(() => ghi(res, goi('nhip', 1)), 15000);
     // Noi lai lech nhau de 300 may khong do vao cung luc
     ghi(res, `retry:${1000 + Math.floor(Math.random() * 2000)}\n${goi('chup', chup(b))}${goi('toi', { ...toi(b, p.id), uid: p.id, ten: p.name })}`);
-    if (b.pha === 'nghi') hen(b, 0, moVan);
+/*{DEV*/    if (b.xem) ghi(res, goi('quansat', { n: b.xem.size }));
+/*LIVE:}*/    if (b.pha === 'nghi') hen(b, 0, moVan);
   }
+/*{DEV*/
+  // Quan tri quan sat (dev/quansat.js): chi nhan dung goi chung cua ca ban (khong co 'toi'), khong ngoi ghe, khong lam ban chay. Tra ve ham roi ban
+  function xem(id, nhan) {
+    const b = layBan(id), ds = b.xem ??= new Set(); ds.add(nhan);
+    phat(b, goi('quansat', { n: ds.size }));
+    nhan(goi('chup', chup(b)));
+    return () => { if (ds.delete(nhan) && !dung) phat(b, goi('quansat', { n: ds.size })); };
+  }
+/*LIVE:}*/
 
   // ---- Lenh cua nguoi choi. server.js chay moi lenh trong mot giao dich va da kiem phien ----
   const dungNguoi = c => { if (c.body.uid !== c.player.id) loi(409, 'Bạn vừa đổi tài khoản ở tab khác.', { other: true }); };
@@ -205,7 +217,8 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     if (typeof ma !== 'string' || !/^[\w-]{8,40}$/.test(ma)) loi(400, 'Thiếu mã lệnh.');
     if (q('SELECT 1 FROM lv_lenh WHERE pid = ? AND ma = ?').get(pid, ma)) return { ...toi(b, pid), lap: true }; // gui lap: khong tru lan nua
     moCuoc(b, van);
-    if ('tile' in c.body && c.body.tile !== (b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.');
+/*{DEV*/    const rieng = b.cuoc.has(pid) ? b.cuoc.get(pid).tile : mucNguoi?.(pid, b.goc);
+/*LIVE:}*/    if ('tile' in c.body && c.body.tile !== (/*{DEV*/rieng ?? /*LIVE:}*/b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
     const l = cua !== null && typeof cua === 'object' && !Array.isArray(cua) ? Object.entries(cua) : [];
     const [mucMin, mucMax] = b.muc ?? [IT_NHAT, TOI_DA]; // muc chot luc mo van; khong co muc rieng thi chi giu muc chung cua ca sanh
     if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= mucMin && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${mucMin.toLocaleString('vi-VN')} chip.`);
@@ -218,7 +231,8 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     tru(pid, them);
     q('INSERT INTO lv_lenh VALUES(?, ?, ?)').run(pid, ma, Date.now());
     q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET cua = excluded.cua, dat = excluded.dat').run(b.van, b.id, pid, JSON.stringify(moi), dat);
-    b.lenh.set(pid, lan); b.cuoc.set(pid, { ten: c.player.name, cua: moi, dat }); sauDo(b, pid);
+/*{DEV*/    if (rieng !== undefined) q('UPDATE lv_cuoc SET tile = ? WHERE van = ? AND ban = ? AND pid = ?').run(rieng, b.van, b.id, pid);
+/*LIVE:}*/    b.lenh.set(pid, lan); b.cuoc.set(pid, { ten: c.player.name, cua: moi, dat/*{DEV*/, tile: rieng/*LIVE:}*/ }); sauDo(b, pid);
     return toi(b, pid);
   }
   function xoa(c) {
@@ -255,7 +269,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
       'GET /api/live': pub(0, sanh), 'GET /api/live/nghe': player(0, nghe),
       'POST /api/live/dat': player(4096, dat), 'POST /api/live/xoa': player(1024, xoa), 'POST /api/live/nap': player(1024, nap), 'POST /api/live/rut': player(1024, rut),
     }),
-    ban, daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan, nha, traVe }),
+    ban, /*{DEV*/xem, /*LIVE:}*/daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan, nha, traVe }),
     // Doi chieu so sach: tra ve danh sach sai lech, rong la khop
     kiem: () => [
       ...q('SELECT pid, chip, nap - rut - dat + tra AS phai FROM lv_vi WHERE chip <> nap - rut - dat + tra').all(),

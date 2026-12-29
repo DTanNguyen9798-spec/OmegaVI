@@ -14,7 +14,9 @@ const LOAI = { qua: 'Quà sự kiện', ma: 'Mã quà', khuyenmai: 'Mã khuyến
 const HE_MAX = 100, TRAN_MAX = 1e12;
 // rutTuan, rutThang: 0 la khong gioi han. Tuan tu thu Hai, thang theo lich, tinh nhu tran ngay: lenh dang cho va da duyet
 // quantri mac dinh 0: quan tri cong chip thuong la bu loi; muon bat coi la thuong thi Chu tu dat he so
-const CAU = { bat: true, he: Object.fromEntries(Object.keys(LOAI).map(k => [k, k === 'quantri' ? 0 : 5])), rutTuan: 2000000, rutThang: 5000000 };
+// Tran cu 2.000.000 / 5.000.000 chip la cua ti le cu; ha 25 lan nhu tran rut ngay (500.000 -> 20.000)
+const TRAN_CU = { rutTuan: 2000000, rutThang: 5000000 };
+const CAU = { bat: true, he: Object.fromEntries(Object.keys(LOAI).map(k => [k, k === 'quantri' ? 0 : 5])), rutTuan: 80000, rutThang: 200000 };
 
 function gan({ db, q, tx }) {
   KN.taoBang(db);
@@ -52,17 +54,25 @@ function gan({ db, q, tx }) {
     CREATE TABLE IF NOT EXISTS nr_dk_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);`);
   const cau = () => { const x = JSON.parse(q('SELECT json FROM nr_dk_cau').get().json); return { ...CAU, ...x, he: { ...CAU.he, ...x.he } }; };
   const ghiCau = x => q('UPDATE nr_dk_cau SET json = ?').run(JSON.stringify(x));
+  // DB da luu dung mac dinh cu thi ha MOT LAN (sau do Chu dat lai dung so do thi giu). So khac la Chu tu dat: giu. Khong ha duoi muc rut toi thieu dang dat, khong thi khong ai rut duoc
+  const haTran = () => {
+    db.exec('CREATE TABLE IF NOT EXISTS nr_co(ma TEXT PRIMARY KEY)'); if (q("SELECT 1 FROM nr_co WHERE ma = 'dk-tran'").get()) return;
+    const k = cau(), min = q("SELECT 1 FROM sqlite_master WHERE name = 'nr_cau'").get() && q("SELECT json_extract(json, '$.rutMin') n FROM nr_cau WHERE json_extract(json, '$.donvi') = 'dong'").get()?.n || 0;
+    for (const i of Object.keys(TRAN_CU)) if (k[i] === TRAN_CU[i]) k[i] = Math.max(CAU[i], min);
+    ghiCau(k); q("INSERT INTO nr_co VALUES('dk-tran')").run();
+  };
   // Tao lai moi lan mo de ban moi cua luat co hieu luc; bo ca trigger ten cu khong con trong TRIGGER. Trigger doc thang json nen loai thuong moi them phai duoc ghi vao cau hinh da luu
   tx(() => {
-    q('INSERT OR IGNORE INTO nr_dk_cau VALUES(1, ?)').run(JSON.stringify(CAU)); ghiCau(cau());
+    q('INSERT OR IGNORE INTO nr_dk_cau VALUES(1, ?)').run(JSON.stringify(CAU)); ghiCau(cau()); haTran();
     for (const { name } of q("SELECT name FROM sqlite_master WHERE type = 'trigger' AND name GLOB 'nr_dk_*'").all()) db.exec(`DROP TRIGGER ${name}`);
     for (const [ten, than] of Object.entries(TRIGGER)) if (q('SELECT 1 FROM sqlite_master WHERE name = ?').get(/ ON (\w+)/.exec(than)[1])) db.exec(`CREATE TRIGGER ${ten} ${than}`);
   });
   // Lenh rut tu ngay dau tuan, dau thang toi nay (dang cho hoac da duyet)
   function daRut(pid, nay = Date.now()) {
-    const ngay = t => new Date(t).toLocaleDateString('sv'), ky = dauKy(ngay(nay)), ra = { tuan: 0, thang: 0 };
-    for (const r of q("SELECT r.at, r.chip FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at > ? AND COALESCE(x.kq, 'duyet') = 'duyet'").all(pid, nay - 40 * 864e5)) {
-      const d = ngay(r.at); if (d >= ky.tuan) ra.tuan += r.chip; if (d >= ky.thang) ra.thang += r.chip;
+    const k = cau(), ngay = t => new Date(t).toLocaleDateString('sv'), ky = dauKy(ngay(nay)), ra = { tuan: 0, thang: 0 };
+    for (const r of q("SELECT r.* FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at > ? AND COALESCE(x.kq, 'duyet') = 'duyet'").all(pid, nay - 40 * 864e5)) {
+      // Lenh don vi cu (xu) quy 1/25, cung ti le da ha tran: khong thi rut lon truoc nang cap chan het ky
+      const d = ngay(r.at), n = c => r.dv === 'xu' && k[c] === CAU[c] ? Math.ceil(r.chip / 25) : r.chip; if (d >= ky.tuan) ra.tuan += n('rutTuan'); if (d >= ky.thang) ra.thang += n('rutThang'); // tran Chu tu dat (khong ha): dem du
     }
     return ra;
   }

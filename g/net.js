@@ -86,7 +86,8 @@
   const lechNguoi = ai => !cur ? 'Hãy đăng nhập lại' : cur.id !== ai ? 'Bạn vừa đổi tài khoản ở tab khác.' : '';
   // Loi chung khi may chu tu choi: tra ve true neu da xu ly
   function refused(r) {
-    if (r.status === 409 && r.w) { adopt(r); toast(NOI_KHAC); return true; }
+    // DEV: so chip vua nhan tu may chu la so that, dev/sanh.js khong bu them len (co cho dat so du cu ve 5 trieu)
+    if (r.status === 409 && r.w) { if (!LIVE) window.devChipTuMay = true; adopt(r); toast(NOI_KHAC); return true; }
     if (r.status === 409 && r.other) { dirty = false; queue(sync); return true; }
     if (r.status === 401) { toGuest(); toast(r.error); return true; }
     return false;
@@ -282,14 +283,18 @@
       if (lap) anToast();
       // Thu dieu / chot dieu dang bay, ban ca: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
       if (r.status === 409 && r.w && guiTiep && r.user?.id === cur.id) {
-        lap = false; napVi(r); goi.ver = ver; goi.ma = crypto.randomUUID();
+        lap = false; if (!LIVE) window.devChipTuMay = true; napVi(r); goi.ver = ver; goi.ma = crypto.randomUUID();
         r = await api('POST', 'choi', goi, 6000);
       }
       busy = '';
       if (!r.ok) {
-        // lap: lan truoc da mat cau tra loi, nen lan nay bi tu choi (429...) khong co nghia la van chua tinh
+/*{DEV*/        // Vi vua doi o noi khac (nap roi nhan khuyen mai o tab khac): muc tra cua nguoi nay co the cung doi. Lay cau hinh truoc khi nap vi va dong tro,
+        // de tro mo lai la dung muc moi, khong bi tu choi them lan nua vi muc
+        if (r.status === 409 && r.w) { await sync(); if (cur?.id !== goi.uid) return r; }
+/*LIVE:}*/        // lap: lan truoc da mat cau tra loi, nen lan nay bi tu choi (429...) khong co nghia la van chua tinh
         if (!refused(r) && (lap || matMang(r))) { if (!r.status || !matMang(r)) r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; giuTreo(r.error, goi, !!uid); }
-        return r;
+/*{DEV*/        if (r.doiMuc) await sync(); // muc tra cua nguoi nay vua doi (khuyen mai bat dau, het): lay cau hinh moi ngay, dong tro mo lai la dung, khong cho nhip 60 giay
+/*LIVE:}*/        return r;
       }
       // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
       const hu = r.hu || 0, net = r.tra + hu - r.dat; // hu: thuong no hu may chu rut
@@ -330,7 +335,8 @@
   // Cho g/live.js: chuyen chip giua vi va ban Casino Live. Luu het ban dang choi truoc, xong cong dung phan chenh; khong dong cua so dang mo
   window.taiKhoan = {
     nguoi: () => cur,
-    chuyen: (path, body, ai = cur?.id) => queue(async () => {
+/*{DEV*/    dongBo: () => queue(sync), // g/live.js: may chu bao muc tra vua doi (doiMuc)
+/*LIVE:}*/    chuyen: (path, body, ai = cur?.id) => queue(async () => {
       const cu = await flush(), lech = lechNguoi(ai);
       if (lech) return { ok: false, error: lech };
       if (dirty || treo) return { ok: false, error: 'Không nối được máy chủ' };
@@ -340,7 +346,7 @@
       busy = '';
       if (r.ok) { ver = r.ver; w.chip += r.chip; sent = chup(); save(); return r; }
       // Khong tu gui lai: co the lenh truoc da xong ma mat cau tra loi
-      if (r.status === 409 && r.w) { ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
+      if (r.status === 409 && r.w) { if (!LIVE) window.devChipTuMay = true; ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
       if (!refused(r) && matMang(r)) giuTreo(r.error);
       return r;
     }),

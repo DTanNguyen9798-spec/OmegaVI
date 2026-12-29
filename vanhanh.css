@@ -15,6 +15,7 @@ body.qt label{display:inline-block;margin:0 8px 0 0}
 #bao:empty{display:none}
 body:not(.qt) :is(input:not([type=checkbox]),select){min-height:42px}
 body:not(.qt) :is(.hang>a,td>a,#trang>p>a){display:inline-flex;align-items:center;min-height:40px}
+body.qt summary{overflow-wrap:anywhere}
 body:not(.qt) summary{overflow-wrap:anywhere;min-height:40px;padding:8px 0;cursor:pointer}
 body:not(.qt) label:has(>input[type=checkbox]){display:flex;align-items:center;min-height:40px}
 body:not(.qt) label>input[type=checkbox]{flex:none;width:20px;height:20px}

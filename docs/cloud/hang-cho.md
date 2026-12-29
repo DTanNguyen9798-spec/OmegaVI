@@ -4,6 +4,132 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
+## ƯU TIÊN: nạp giả lập mới (chủ dự án giao 28/12/2026)
+Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
+- Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
+
+## Ca `ca-2812-0415` (28/12, từ 04:15 UTC): nạp giả lập 1.000 đ = 1 chip (DEV) — XONG DEV, CHƯA GỘP
+Đã làm (commit bf016cc … 5ef8e06, đã push; không merge main):
+- Đơn vị đồng: 1 chip = 1.000 đ, quản trị chỉnh tỉ giá nạp và rút; trang nạp/rút ghi "1 chip = X đ". Dữ liệu cũ (dv='xu') hiện nhãn "đơn vị cũ", không đọc thành đồng.
+- Luồng nạp: nút mức tiền, chọn ngân hàng, lệnh có mã NAP + 6 chữ, trang chờ có số tài khoản giả và nút chép; tự cộng chỉ khi khớp mã, đúng số tiền, đúng tài khoản; tên người không bao giờ tự cộng.
+- Tài khoản nhận giả: 4 ngân hàng giả, 3 số mỗi ngân hàng, thêm cho DB cũ một lần (cờ tk-seed2), không thêm lại số đã đổi hay xóa.
+- Lịch sử nạp/rút có trạng thái và lý do; quản trị xem chi tiết theo người chơi.
+- Chống cộng trùng: bảng nr_macong khóa theo mã, ghi cùng giao dịch với nr_xl; mọi đường cộng (tự, tay, thẻ) đi qua đó.
+- Hai vòng review độc lập (Opus) đã chạy trên các commit; mỗi vòng sửa lỗi và có test. Vòng bốn: không còn lỗi làm sai tiền; lỗi hiển thị và NUL đã sửa ở 715fbbb, fd9feb0, b46e6b9, 5ef8e06 (4 commit này CHƯA có review độc lập).
+- Test: `node --test` toàn bộ 1762/1762 đạt ở 5ef8e06 (một lần).
+
+Đã tự chọn (chủ dự án review sáng): ngưỡng người duyệt thứ hai = min(LIM.canDuyet, 25.000 chip) cho thẻ, cộng tay, duyệt rút, chỉ siết; quy đổi cũ 1 xu = 100.000 đ theo DONG_CU; lệnh đã hủy/hết hạn chuyển đúng tiền vào xem tay theo tỉ giá hiện tại; lệnh cộng cho người khác hiện "Đã cộng cho người khác", nhận 0; thẻ không dùng mã lệnh; bỏ ký tự NUL khi nhận nội dung chuyển khoản.
+
+Chờ bạn (không tự làm):
+1. Trần 20.000 chip cho giao dịch và thẻ cũ: nới trần hay cho cộng qua người duyệt?
+2. Ngưỡng 25.000 chip: người đã nhận 25.000 chip trong 24 giờ thì mọi lần rút sau đó chờ người thứ hai, đúng ý không?
+3. Có cho hủy lệnh đang "Cần xem tay" không? (Hiện chỉ nhường suất sau 24 giờ.)
+4. Đơn cửa hàng chờ vẫn theo ngưỡng 10 triệu chip (không theo 25.000): giữ hay siết?
+5. Gói cửa hàng cũ không có mã: hiện lại ở trạng thái bật khi bật lại. Giữ hay tắt hẳn?
+6. Số dư cũ 5.000.000 chip = 5 tỷ đ nếu coi là đồng: đổi hay giữ? Quà điểm danh 1.000 chip = 1 triệu đ vẫn rút được theo luật cũ.
+7. Bản dịch 16 ngôn ngữ cho các câu mới là bản tạm máy dịch; cần người dịch lại.
+8. Dữ liệu nr_macong của thẻ đã ghi từ trước 47d45ee chưa được dọn: cần đợt sửa dữ liệu riêng nếu có DB thật.
+9. Cần review độc lập cho 715fbbb, fd9feb0, b46e6b9, 5ef8e06 trước khi gộp main.
+
+## Ca `ca-2812-1016` (28/12, từ 10:15 UTC): review phần chưa ai xem rồi sửa (DEV) — CHƯA GỘP
+Đã làm (review bằng agent Opus khác người viết, mỗi lỗi có test; `node --test` 1796/1796):
+- Nạp, rút: không thấy đường cộng trùng hay sai số dư. Sửa: hạn mức tự đặt bị lỏng ra sau nâng cấp (nặng), mức nạp tối đa đã siết bị nới, ngưỡng hệ thống tính cả giao dịch trước nâng cấp, trần rút tuần/tháng chưa đổi đơn vị, trạng thái lệnh, tra lệnh chậm, lịch sử tự đóng, ô chọn mức nạp, tiếng Anh sót.
+- Giảm tỉ lệ trả (tắt mặc định): sửa người có tỉ lệ bằng mức mặc định không chơi được, phép đo trả lệch tự đóng trò oan, chữ báo sai mức.
+- Quản trị xem người chơi: bàn VIP nay có nhãn "Quản trị đang xem"; rời bàn thì ngừng xem. LIVE chạy từ mã nguồn đủ 18 ngôn ngữ.
+- Casino Live Roulette màn dọc hẹp: ô đủ 40px khi màn cao từ 660px. Liêng thiếu chip không còn báo đỏ (đã hết từ trước).
+
+Đã tự chọn (chủ dự án review):
+- Hạn mức tự đặt cũ quy 1 xu = 10.000 đ (thay cho 100.000 đ ca trước chọn; hướng siết). Bản sai đã kẹp đúng bằng trần thì mất số gốc, giữ nguyên. Ai tự đặt lại số tròn 100.000 đ sau nâng cấp có thể bị hạ nhầm 10 lần, xin nâng lại được sau 24 giờ.
+- Trần rút còn 80.000 chip/tuần, 200.000/tháng (chỉ hạ khi còn đúng mặc định cũ).
+- Màn dọc 360px cao 660-779px: ẩn hàng người chia bài và bảng cầu ở Roulette Live, thay bằng dải cầu nhỏ. Thấp hơn 660px giữ bố cục cũ (ô khoảng 20px).
+- Câu "chưa có bản dịch" tiếng Khmer, Lào ở Điều khoản do agent viết; 17 bản dịch một dòng Điều khoản DEV chưa ai soát.
+
+Chờ bạn:
+1. Giảm tỉ lệ trả không áp cho Xì Dách, Xóc Đĩa, Tiến Lên, Sâm Lốc, Đếm Lá, Phỏm, Liêng, Mậu Binh, Đua Thú, bắn cá, Thả Bi, Thuyền, Baccarat, Rồng Hổ, Sicbo, Keno, Casino Live: người bào khuyến mãi chuyển sang đó được. Có áp thêm không, lấy mức nào làm gốc?
+2. Tỉ lệ riêng từng người (`nr_tile_tk`) thuộc nhóm `ban-chip-curacao.md` ghi phải bỏ trước khi bán chip. Giữ hay bỏ?
+3. 25 thẻ lớn đã duyệt đủ chạm ngưỡng 125.000 chip, làm mọi lệnh nạp chờ xem tay 24 giờ. Đúng ý không?
+4. Có DB nào đã mở bằng bản sáng 28/12 (trước 06:32 UTC) không? Loại đó đã quy đổi đúng, bản sửa `han-xutran` sẽ siết hạn mức tự đặt thêm 10 lần.
+
+Để ý, chưa sửa: cảnh báo trả lệch của một mức riêng không còn ai chơi thì còn đỏ tới 28 ngày; khuyến mãi bắt đầu giữa lúc chơi vẫn bị từ chối một lần; LIVE chạy thẳng từ mã nguồn còn gửi vài đoạn chữ riêng DEV (gói `dong-goi.js` không có).
+
+Năm bước của luật:
+1. Test, nhánh dở: đầu ca 1769/1769, cuối ca đạt toàn bộ. Không có nhánh bàn giao mới.
+2. Nạp việc: `main` không đổi, không có yêu cầu mới trong kho; việc còn lại nằm ở "Chờ bạn".
+3. Giao diện: trang nạp, rút, ngân hàng giả, quản trị nạp ở 360x740, 844x390, 1366x768 (Việt, Anh); Roulette Live ở nhiều cỡ dọc; Liêng thiếu chip.
+4. Review bởi agent khác người viết, ba vòng: mọi phần đụng chip, quyền chưa ai xem (nạp, tỉ lệ trả, quản sát, ngôn ngữ) rồi chính các bản sửa. Bản vá cuối (7a5f4ac) đã review: không lách được trần. Còn hai trường hợp hiếm chặn chặt quá tới hết tuần hoặc tháng (Chủ đổi trần, hay mức rút tối thiểu lớn hơn trần mới, lúc còn lệnh rút đơn vị cũ): để nguyên.
+- LIVE chạy thẳng từ mã nguồn khác gói ở vài đoạn chữ DEV bị ẩn: chấp nhận, đường phát hành là gói `dong-goi.js`.
+5. Thêm test cho từng lỗi.
+
+## Ca `ca-2812-1615` (28/12, từ 16:15 UTC) — CHƯA GỘP
+Đã làm (mỗi lỗi chip có test; phần đụng chip có agent Opus khác review):
+- Nhánh `claude/omegavi-nap-lenh` là bản nạp làm song song, KHÔNG cần gộp. Đã đối chiếu các lỗi nó sửa; bản chính thức còn mắc hai lỗi dữ liệu cũ (mức nạp tối thiểu đã chỉnh bị bỏ; khuyến mãi nạp cũ chưa đổi đơn vị nên trần thưởng lỏng gấp 10), đã sửa. Thêm ô tra cứu người chơi ở tab Rút, sửa nhãn tự cộng.
+- Giảm tỉ lệ trả (DEV): mức đổi lúc đang mở trò thì trò tự mở lại và báo mức mới (trước đó bấm mãi vẫn đỏ). Thêm bản dịch máy cho các câu tỉ lệ riêng.
+- Trang quản trị: hết tràn ngang, chữ bị cắt, ô bấm nhỏ (soi cả khi trống lẫn có dữ liệu dài).
+- Test cho nhánh máy chủ báo bận (429) ở trang rút, chuyển, nạp giả lập.
+
+Đã tự chọn (chủ dự án review):
+- Khuyến mãi nạp và mức nạp tối thiểu cũ quy 1 xu = 10.000 đ (cùng tỉ lệ hạn mức). Số chip đã duyệt phát hạ theo, nên nâng trần lại vẫn tính là phát thêm.
+- Mức trả đổi giữa chừng: cú bấm đầu thành thông báo, người chơi bấm lại; không tự gửi cược ở mức chưa thấy.
+
+Để ý, chưa sửa được: DB đã ở đơn vị đồng, ghi mốc muộn (28/12 05:26–09:49) và không có dấu vết nào khác thì khuyến mãi mới vẫn bị chia 10 một lần; trần cược mỗi ván của khuyến mãi (`tranChip`) chưa quy đổi.
+
+Chờ bạn:
+1. Xóa nhánh `claude/omegavi-nap-lenh` được chưa? (Phiên tự động không xóa.)
+
+Năm bước của luật:
+1. Test, nhánh dở: nhánh nạp song song đã đối chiếu; ba nhánh cũ `quyen-tien`, `samloc-*` chỉ là số đo và bản thử cũ, không gộp. Không có nhánh bàn giao mới, không có PR mở.
+2. Nạp việc: `main` không đổi; việc còn lại nằm ở "Chờ bạn".
+3. Giao diện: trang quản trị ở 360x740, 844x390, 1366x768; trang người chơi không đổi bố cục từ ca trước.
+4. Review bởi agent khác người viết: ba lượt, lỗi tìm ra đã sửa.
+5. Thêm test cho từng lỗi.
+
+## Ca `ca-2812-2215` (28/12, từ 22:15 UTC): không có việc mới
+Không sửa mã. `main` và nhánh làm việc không đổi từ ca trước.
+
+Năm bước của luật:
+1. Test, nhánh dở: `node --test` 1824/1824 ở 700199c; `dung-hinh-local`, `omegavi-nap-lenh` không có gì cần gộp thêm; không có PR mở.
+2. Nạp việc: không có yêu cầu mới trong kho. Xem lại các điểm ca trước để lại: báo "gửi từ trước" ở trang chuyển và rút giả lập đã đúng; `tranChip` tính bằng chip do quản trị đặt, mặc định 0, không đổi. Việc còn lại nằm ở "Chờ bạn".
+3. Giao diện (DEV, khách chưa đăng nhập): trang người chơi và 45 trò ở 360x740, 844x390, 1366x768, Việt và Anh; không tràn ngang (Rồng Hổ chỉ rộng quá trong lúc hoạt cảnh mở, bị ẩn, không cuộn được). Lỗi console còn lại là do chưa đăng nhập.
+4. Review: mã mới từ các ca trước đã có agent khác review; ca này không có mã mới nên không review thêm.
+5. Test: không có mã mới.
+
+## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
+Đã sửa, mỗi mục có test trong `test/nap-sua.test.js`: DB nâng cấp không còn cho người mới hạn mức 2.000 đ (dòng đã tạo sai được sửa một lần); chuyển thiếu rồi bù hay chuyển hai lần cùng mã thì nhân viên cộng được khoản thêm sau khi xác nhận; nâng cấp từ xu giữ nguyên hạng VIP, nạp cũ không lấp đầy hạn mức, giữ ngưỡng VIP, mức rút, tên gói đã đặt; đường nạp có ngưỡng cả hệ thống 125.000 chip/24 giờ; trang quản trị có danh sách lệnh chờ. Lỗi tăng đồng khi rút (lệnh cũ giữ chip) đã được sửa từ trước, không đổi thêm. `node --test` 1767/1767.
+
+Đã tự chọn:
+- Ngưỡng 125.000 chip (5 × 25.000) chỉ cho đường nạp, mua, duyệt rút, tạo thẻ. Ngưỡng chung của quản trị giữ 50 triệu chip (5 × 10 triệu): hạ chung xuống thì mọi sự kiện, khuyến mãi lớn đều chờ người thứ hai.
+- Hạng VIP cũ quy 1 xu = 1.000 đ (cùng tỉ lệ ngưỡng cũ và mới). Lịch sử nạp, mua cũ tính vào hạn mức 1 xu = 10.000 đ (cùng tỉ lệ trần cũ và mới). Giao dịch cũ còn chờ vẫn theo số chip sẽ cấp.
+- Mức rút cũ chỉ giữ khi quản trị đã đổi khác mặc định; rút tối đa mỗi ngày không nới quá 20.000 chip.
+- Đổi câu "đã được cộng rồi, không cộng lần hai" thành "khoản chuyển thêm chờ nhân viên xem" (18 tệp ngôn ngữ, bản máy dịch).
+
+Chờ bạn: hạn mức tự đặt cũ đang quy 1 xu = 100.000 đ rồi kẹp trần (ca trước chọn), nên người tự giới hạn 500 xu thành 20 triệu đ/ngày, lỏng hơn ý họ. Đổi sang 1 xu = 10.000 đ không? (Ca `ca-2812-1016` đã đổi sang 10.000 đ.)
+
+Cần review độc lập (agent khác) trước khi gộp main, cùng bốn commit của `ca-2812-0415`.
+
+## Giảm tỉ lệ trả khi nhận khuyến mãi: áp thêm trò (agent, 28-29/12) — XONG DEV, CHƯA GỘP, CHƯA REVIEW
+Theo lời chủ dự án "có áp thêm luôn" (trả lời câu 1 của mục "Sửa lỗi nạp sau review"). Mặc định vẫn TẮT, LIVE không đổi hành vi (`test/kmtile-live.test.js`).
+- Áp thêm: Xóc Đĩa, Thả Bi, Thuyền, Rồng Hổ, Sicbo, Keno, Đua Thú, Sâm Lốc, sáu bàn cá, Tiến Lên, Đếm Lá, Phỏm, Liêng, Xì Dách, Mậu Binh, Casino Live (cả bàn VIP). Không đụng cách chia bài, xáo, rút số, cách máy đánh, hoạt cảnh lắc.
+- Đã tự chọn, cần chủ dự án xem lại: (a) trò nhiều cửa lấy mức thấp nhất giữa các cửa làm gốc (bảng `GOC` trong `dev/kmtile.js`) nên có cửa giảm hơn số điểm đặt; (b) bài đối kháng giảm phần người thắng nhận (95% trừ số điểm); Xì Dách, Mậu Binh nhân hệ số trả theo mức/gốc; (c) bàn cá giảm cơ hội bắt (thông số tỉ lệ sẵn có, như Diều).
+- Chưa áp: Baccarat khi quản trị chưa đặt mức chung (các cửa lệch nhau 13 điểm, một mức chung sẽ cắt cửa Con, Cái khoảng 14 điểm). Đặt mức chung cho Baccarat thì khuyến mãi giảm được.
+- Còn thiếu: cược Casino Live theo mức riêng không nằm trong số đo công bố và cầu dao tự ngừng (`minhbach.js`, `dev/caudao.js`).
+
+## Sửa hai lỗi review của 3d0b2e3 (agent, 29/12) — XONG DEV, CHƯA GỘP, CHƯA REVIEW
+- Đếm Lá: giữ nguyên cách tính; chữ người chơi, biên lai, bảng quản trị ghi "phế X% trên chip thắng" (đo 2.150 ván: mức 95/93/85 trả thật 95,37/95,05/93,75%). Bàn Live: bị từ chối vì mức đổi thì đồng bộ ngay, đóng mở lại bàn là đặt được.
+- Đã tự chọn: Tiến Lên, Phỏm, Liêng, Mậu Binh giữ cách ghi cũ vì mức giảm đúng tỉ lệ (93 so 95: 97,9%; 85 so 95: 89,5-89,7%); Sâm Lốc cũng giữ (97,95%, 89,8%). Con số tuyệt đối vẫn tùy cách đánh (người chơi giả lập: Phỏm chỉ thu về khoảng 64% ở mức 95), chủ dự án muốn đổi cách ghi thì nói.
+
+## Việc của phiên `dem-2712` (không còn chạy từ 28/12 03:22 UTC)
+- Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
+- Đã hết (kiểm 28/12): Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.
+- Gỡ ngôn ngữ khỏi DEV, chỉ giữ 9: Anh, Trung, Nhật, Hàn, Việt, Campuchia, Lào, Thái, Nga (`g/ngu*.js`, bộ nạp; LIVE giữ nguyên).
+- Đã xong: nút dưới 40px (Keno, Mậu Binh) commit `f9f1e35`. Phỏm và Leo Tháp đã đủ 40px ở 375px trở lên. Mậu Binh ở 320px: cột nhà cái rất mỏng, chờ chủ dự án chọn.
+- Đã làm: đo máy nghĩ Liêng (`test/lieng-do.js`): mức mặc định `333` cho người giỏi thu 93,78%; mọi tổ hợp 35 cấp đều dưới 100%. Chưa ghi vào `docs/do-tai-may-nghi.md`, chờ chủ dự án chốt.
+
+## Chờ chủ dự án chốt (không tự làm)
+- Mậu Binh ở 320px: đánh đổi cột nhà cái mỏng (`f9f1e35`). Giữ, hay đổi bố cục khác?
+- Mức Liêng: giữ cấp mặc định `333` hay chỉnh?
+- Tăng tỉ lệ thua: bật ở DEV khi nào?
+- Giấy tờ luật sư CGA (trả lời câu hỏi chủ dự án ngày 28/12, đầy đủ ở `docs/ban-chip-curacao.md` mục 5): (1) văn bản luật sư Curaçao có chữ ký; (2) văn bản xác nhận của CGA nếu xin được; (3) công ty ở Curaçao, trụ sở, người quản lý cư trú; (4) giấy phép kinh doanh; (5) xác minh tuổi (18+); (6) luật liên quan ngoài LOK; (7) thuế; (8) bảo vệ dữ liệu; (9) mã giới thiệu; (10) rủi ro với Việt Nam; (11) quảng cáo. Không có cái nào trong số này trong kho.
+
 ## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
 Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).
 A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py` rồi ghép game theo `dung-hinh.md`.
@@ -247,6 +373,21 @@ Năm bước của luật:
 
 Để ý, chưa làm: tách bảng tiếng Anh (chỉ bớt khoảng 1% dung lượng, không đáng đổi thứ tự nạp) và tải muộn `g/luoi.js` (việc lớn, chưa chắc nhanh hơn); người ở mạng mới hoặc 4G đổi địa chỉ vẫn có thể bị khóa đăng nhập 15 phút.
 
+## Ca `ca-2812-0015` (28/12, từ 00:15 UTC)
+Đã làm:
+- **Ô chạm 40px (có cả LIVE):** nhãn Nặn bát, "Chia nhanh", "Luật chơi", nút Đặt lại/Xóa, mũi tên chip và tab Sicbo ở Casino Live, chấm banner sảnh, thẻ BẢN DEV.
+- **Rút, chuyển giả lập (DEV):** máy chủ báo bận (429) thì giữ khóa chống gửi trùng. Agent Opus review: đạt.
+- Test sổ cái `vi.test.js` hết chập chờn (Xì Dách chia ra hòa ngay thì không có dòng sổ).
+
+Năm bước của luật:
+1. Test, nhánh dở: cả bộ đạt ở f9f1e35; sau khi sửa giao diện chạy lại 1.702/1.703, một test chập chờn đã sửa, rồi chạy lại nhóm Live, Xóc Đĩa, gói LIVE, sổ cái 97/97. Không có nhánh bàn giao mới.
+2. Nạp việc: `main` không đổi từ ca trước, không có yêu cầu mới trong kho.
+3. Giao diện: đo vùng chạm mọi trò ở 360x640, 375x667 (LIVE và DEV); Casino Live chỉ đo trên LIVE.
+4. Review bởi agent khác người viết: f9f1e35, 8307bdc..12ebc0b, trò Liêng (thử trên trình duyệt), bản sửa của ca này. Không thấy lỗi chắc chắn.
+5. Test: sửa test chập chờn; chưa có test trang cho nhánh 429.
+
+Còn lại, chưa làm: ô số Roulette Live cao khoảng 22px ở màn dọc 360px (muốn đủ 40px phải đổi bố cục); trang Chuyển giả lập vẫn báo "Đã chuyển" khi máy chủ nói lệnh đã gửi từ trước. Cuối ca thấy phiên `dem-2712` đã đẩy "tăng tỉ lệ thua" (16ba28b, DEV, tắt) và đang làm tiếp cùng việc nạp giả lập mới: ca này không đụng và chưa review hai phần đó.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -377,6 +518,7 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 29/12 (DEV): Chủ tự duyệt được lệnh lớn của chính mình, kể cả nới ngưỡng, để một mình thử được (chủ dự án yêu cầu); vai khác vẫn cần người khác. Đổi lại: tài khoản Chủ bị chiếm thì không còn bước thứ hai; nhật ký ghi "Chủ tự duyệt lệnh của mình".
 - 28/12 (có cả LIVE): mạng người chơi đã vào trong 30 ngày không dính trần sai chung theo tên; chỉ nhớ trong bộ nhớ, tối đa 10 mạng mỗi người, không lưu thêm dữ liệu cá nhân. Đổi lại: người cùng mạng với nạn nhân có thể đoán được tên đó từng vào từ mạng này.
 - 28/12 (có cả LIVE): bản sao lưu có nhật ký đứt đúng cùng chỗ với bản mới thì được dọn theo số bản giữ; bản lành không bao giờ bị bỏ vì lý do này.
 - 28/12 (DEV): hai quản trị cùng sửa thì người lưu sau từ trang cũ bị báo tải lại; lệnh chờ người thứ hai duyệt chỉ hỏng khi mức đang chạy đã đổi, không hỏng vì có người hẹn thêm.

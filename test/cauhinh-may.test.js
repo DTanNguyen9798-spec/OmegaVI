@@ -51,10 +51,11 @@ test('bảo trì: chặn cược và nạp mới, ván dở chơi xong được 
 });
 test('bảo trì: nạp giả lập và mua gói bị từ chối, không để lại dòng nào, chip không đổi; gửi lặp lệnh đã xong thì vẫn trả kết quả', async t => {
   const m = await mo(t), a = await m.nguoi('nguoi_b'), tk = (await a.c('GET', 'nr/nganhang')).j.tk[0]; assert.ok(tk);
-  const lenh = key => a.c('POST', 'nr/chuyen', { uid: a.id, key, tk: tk.id, tien: 500, nd: 'nguoi_b' });
+  const lenh = key => a.c('POST', 'nr/chuyen', { uid: a.id, key, tk: tk.id, tien: 100000, nd: 'nguoi_b' });
   assert.equal((await lenh('khoa-lan-1')).st, 200); const goi = (await a.c('GET', 'ch')).j; await a.c('POST', 'ch/tuoi', { uid: a.id, du18: true }); await m.bat(true);
-  const dem = () => ['nr_gd', 'ch_don', 'dt_mua'].map(b => m.app.q(`SELECT COUNT(*) n FROM ${b}`).get().n), truoc = [dem(), a.p()];
+  const dem = () => ['nr_gd', 'nr_lenh', 'ch_don', 'dt_mua'].map(b => m.app.q(`SELECT COUNT(*) n FROM ${b}`).get().n), truoc = [dem(), a.p()];
   const r = await lenh('khoa-lan-2'); assert.equal(r.st, 403); assert.equal(r.j.baoTri, true); assert.equal((await lenh('khoa-lan-1')).j.trung, true);
+  const n = await a.c('POST', 'nr/nap', { uid: a.id, key: 'khoa-nap-1', ngan: tk.ten, tien: 100000 }); assert.equal(n.j.baoTri, true, JSON.stringify(n.j));
   const g = (goi.goi ?? [])[0]; assert.ok(g, JSON.stringify(goi).slice(0, 300)); const r2 = await a.c('POST', 'ch/mua', { uid: a.id, ver: a.p().ver, key: 'khoa-mua-1', goi: g.id }); assert.equal(r2.j.baoTri, true, JSON.stringify(r2.j));
   assert.deepEqual([dem(), a.p()], truoc);
 });

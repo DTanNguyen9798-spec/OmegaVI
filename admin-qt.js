@@ -63,15 +63,47 @@ const QT = (() => {
   const thanh = () => { const n = Object.keys(doi).length; $('tlLuu').hidden = !n; $('tlLuu').querySelector('span').textContent = `${n} trò có mức mới, chưa lưu`; };
   pages.tile = async () => {
     tl = await api('qt/tile'); doi = {};
-    return `<div class="head"><h2>Tỉ lệ trả thưởng</h2></div><p class="luu-y">Mức trả là phần chip trung bình trả lại trên 100 chip đặt. Mức áp chung cho mọi người chơi, không theo người, số dư hay thắng thua. Bảng trả thưởng trong trò tự đổi theo. Ván đang dở giữ mức lúc bắt đầu, người đang mở trò thấy mức mới khi mở lại.</p>
+/*{DEV*/    km = await api('qt/kmtile').catch(() => null); if (km) km = { ...km, tk: await api('qt/tk') };
+/*LIVE:}*/    return `<div class="head"><h2>Tỉ lệ trả thưởng</h2></div><p class="luu-y">Mức trả là phần chip trung bình trả lại trên 100 chip đặt. Mức áp chung cho mọi người chơi, không theo người, số dư hay thắng thua. Bảng trả thưởng trong trò tự đổi theo. Ván đang dở giữ mức lúc bắt đầu, người đang mở trò thấy mức mới khi mở lại.</p>
       <form class="loc" data-moitro><label>Mức cho mọi trò (%)<input name="m" type="number" min="${tl.gioiHan.min}" max="${tl.gioiHan.max}" step="${tl.gioiHan.buoc}" placeholder="${tl.gioiHan.min} đến ${tl.gioiHan.max}" required></label><button>Điền cho mọi trò</button><button type="button" data-qt="tlve">Mọi trò về mặc định</button></form>
       ${table(['Trò', 'Đang chạy', 'Tỉ lệ thật', 'Mức mới (%)', ''], Object.keys(tl.bang).map(id => `<tr data-tro="${id}"><td><b>${esc(gameName(id))}</b>${tl.buoc?.includes?.(id) ? '<small>Trò nhiều bước: mức tính cho mỗi bước</small>' : ''}${Object.keys(tl.muc).some(k => k.startsWith(`ca:${id}:`)) ? '<small>Có cá chỉnh riêng ở mục Cá bắn</small>' : ''}${tl.muc[`hu:${id}`]?.bat ? '<small>Đang bật hũ, xem mục Nổ hũ</small>' : ''}</td><td><span class="st ${tl.muc[id] ? 'live' : ''}">${muc(tl.muc[id])}</span></td><td>${khoangTi(tl.bang[id])}</td>
         <td><div class="muc"><input type="number" data-muc="${id}" aria-label="Mức mới của ${esc(gameName(id))}" min="${tl.gioiHan.min}" max="${tl.gioiHan.max}" step="${tl.gioiHan.buoc}" value="${tl.muc[id] ?? ''}" placeholder="Mặc định"></div><div class="xem" role="status"></div></td><td><button data-qt="tlxem" data-id="${id}">Xem trước</button> <button data-qt="tlmd" data-id="${id}">Mặc định</button></td></tr>`), '')}
       <div class="thanhluu" id="tlLuu" hidden><span></span><div class="acts"><button data-qt="tlbo">Bỏ thay đổi</button><button class="main" data-qt="tlluu">Xem lại và lưu</button></div></div>
+      ${/*{DEV*/km ? kmHtml() : ''/*LIVE:''}*/}
       <h3>Trò không chỉnh được</h3>${table(['Trò', 'Lý do'], Object.entries(tl.khong).map(([id, l]) => `<tr><td><b>${esc(gameName(id))}</b><small>Không chỉnh được</small></td><td class="long">${esc(l)}</td></tr>`), '')}
       <h3>Lịch sử đổi</h3>${table(['Lúc', 'Trò', 'Đổi', 'Ai, lý do'], tl.lichsu.map(h => `<tr><td class="nw">${when(h.at)}</td><td>${esc(gameName(h.tro))}</td><td>${muc(h.truoc)} → <b>${muc(h.sau)}</b></td><td>${esc(h.ai)}<small>${esc(h.lydo)}</small></td></tr>`), 'Chưa đổi lần nào, mọi trò đang chạy mức mặc định.')}`;
   };
-  function datMuc(id, v) { // v: chuoi trong o nhap
+/*{DEV*/let km = null; // khuyen mai giam ti le tra (dev/kmtile.js), chi ban DEV
+  const tile0 = pages.tile; pages.tile = async () => (await tile0()).replace('không theo người, số dư hay thắng thua.', s => s + (km ? ' Ngoại lệ ở bản DEV: tài khoản có tỉ lệ trả riêng, và người đang nhận khuyến mãi nạp khi bật giảm tỉ lệ trả, hai mục ở cuối trang này.' : ''));
+  const kmDoi = d => d > 0 ? `giảm ${num(d)} điểm` : d < 0 ? `tăng ${num(-d)} điểm` : 'không đổi';
+  const kmKhong = r => [...r.khong, ...r.bang.filter(x => !x.giam).map(x => x.tro)].map(id => esc(gameName(id))).join(', '); // khong co mot muc co dinh, hoac da cham san, tran
+  const kmMuc = (x, p) => x.tro === 'demla' ? `Phế ${num(100 - p)}% trên chip thắng` : `${num(p)}%`; // Dem La: phe chi cat chip thang, khong phai ti le tra
+  // Tro doi khac so diem da dat: lam tron luoi 0,5 hoac cham san, tran
+  const kmBangHtml = r => `<p><b>Không đổi tỉ lệ ở:</b> ${kmKhong(r) || 'không trò nào'}. Bàn cá và Casino Live cũng áp.</p>${table(['Trò', 'Tỉ lệ chung', 'Khi nhận khuyến mãi', 'Thật sự'], r.bang.filter(x => x.giam).map(x => `<tr><td><b>${esc(gameName(x.tro))}</b></td><td>${kmMuc(x, x.chung)}</td><td>${kmMuc(x, x.moi)}</td><td>${x.tro === 'demla' ? 'phế ' + kmDoi(-x.giam) : kmDoi(x.giam)}</td></tr>`), 'Điểm đang là 0, không trò nào đổi.')}`;
+  const kmHtml = () => `<h3>Khuyến mãi nạp: giảm tỉ lệ trả</h3><p class="luu-y">Chỉ áp cho người chơi đang nhận khuyến mãi nạp, không áp cho mọi người. Điểm dương làm giảm tỉ lệ trả của người đó, điểm âm thì tăng. Số giảm thật có thể khác số điểm đã đặt: mức mới làm tròn về bước 0,5 và không xuống dưới ${num(km.san)}%. Người có tỉ lệ riêng thì tính từ tỉ lệ riêng đó. Người đó thấy tỉ lệ thật của mình ngay dưới luật trò. Riêng Đếm Lá chỉ đổi phế trên chip thắng nên ghi theo mức phế, tỉ lệ trả đổi ít hơn số điểm.</p>
+    <details><summary>${km.kmTile.bat ? 'Đang bật' : 'Đang tắt'}, ${num(km.kmTile.diem)} điểm: từng trò đổi bao nhiêu, trò nào không đổi</summary>${kmBangHtml(km)}</details>
+    <form class="loc" data-kmform><label><input type="checkbox" name="bat" ${km.kmTile.bat ? 'checked' : ''}> Bật</label><label>Điểm (từ ${-km.gioiHan.max} đến ${km.gioiHan.max})<input name="diem" type="number" min="${-km.gioiHan.max}" max="${km.gioiHan.max}" step="${km.gioiHan.buoc}" value="${km.kmTile.diem}" required></label><button type="button" data-qt="kmxem">Xem lại và lưu</button></form>${tkHtml()}`;
+  // Ti le rieng tung tai khoan (chi cho tro co muc co dinh): dat ma tai khoan, tro, muc; de trong thi tra ve muc chung
+  const tkHtml = () => `<h3>Tỉ lệ trả riêng từng tài khoản</h3><p class="luu-y">Chỉ chỉnh được trò có một mức cố định. Để trống mức để trả về tỉ lệ chung của trò. Tài khoản có tỉ lệ riêng thấy tỉ lệ thật của mình ngay dưới luật trò.</p>
+    <form class="loc" data-tkform><label>Mã tài khoản<input name="pid" type="number" min="1" step="1" required></label><label>Trò<select name="tro">${Object.keys(km.tk.mac).filter(id => km.tk.mac[id] != null).map(id => `<option value="${id}">${esc(gameName(id))}</option>`).join('')}</select></label><label>Mức (85 đến 99, lẻ 0,5)<input name="muc" type="number" min="85" max="99" step="0.5" placeholder="Theo tỉ lệ chung"></label><button type="button" data-qt="tkxem">Xem lại và lưu</button></form>
+    ${table(['Tài khoản', 'Trò', 'Mức riêng'], km.tk.tk.map(x => `<tr><td>#${x.pid}</td><td>${esc(gameName(x.tro))}</td><td>${muc(x.muc)}</td></tr>`), 'Chưa tài khoản nào có mức riêng.')}`;
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('[data-qt="tkxem"]'); if (t) {
+      const f = t.closest('form'); if (!f.reportValidity()) return;
+      const pid = +f.elements.pid.value, tro = f.elements.tro.value, muc = f.elements.muc.value === '' ? null : +f.elements.muc.value;
+      mo(`<h2>Lưu tỉ lệ trả riêng</h2><p>Tài khoản #${pid}, ${esc(gameName(tro))}: ${muc === null ? 'trả về tỉ lệ chung' : `đặt ${num(muc)}%`}. Các tài khoản khác không đổi.</p><form id="tkf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div></form>`);
+      gui($('tkf'), 'qt/tk', () => ({ pid, tro, muc }), () => { hop.close(); note('Đã lưu tỉ lệ trả riêng.'); return render(); });
+      return;
+    }
+    const b = e.target.closest('[data-qt="kmxem"]'); if (!b) return;
+    const f = b.closest('form'); if (!f.reportValidity()) return;
+    const bat = f.elements.bat.checked, diem = +f.elements.diem.value, cu = km.kmTile;
+    if (bat === cu.bat && diem === cu.diem) return note('Mức mới giống mức đang chạy.', true);
+    let r = null; if (bat) try { r = await api('qt/kmtile?diem=' + diem); } catch (x) { return note(x.message, true); }
+    mo(`<h2>Lưu khuyến mãi giảm tỉ lệ trả</h2>${bat ? `<p>Bật ${num(diem)} điểm: chỉ người đang nhận khuyến mãi nạp bị đổi tỉ lệ trả, như bảng dưới. Người khác không đổi.</p>${kmBangHtml(r)}` : '<p>Tắt: không ai bị đổi tỉ lệ trả vì khuyến mãi.</p>'}<form id="kmf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div></form>`);
+    gui($('kmf'), 'qt/kmtile', () => ({ bat, diem }), () => { hop.close(); note('Đã lưu khuyến mãi giảm tỉ lệ trả.'); return render(); });
+  });
+  /*LIVE:}*/  function datMuc(id, v) { // v: chuoi trong o nhap
     const i = document.querySelector(`[data-muc="${id}"]`), m = v === '' ? null : +v; i.value = v; if (m === (tl.muc[id] ?? null)) delete doi[id]; else doi[id] = m;
     i.closest('tr').classList.toggle('doi', id in doi); i.closest('tr').querySelector('.xem').textContent = ''; thanh();
   }

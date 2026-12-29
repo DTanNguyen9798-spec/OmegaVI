@@ -61,9 +61,10 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 /* isolation: chấm chuyển ảnh không nổi đè thanh nút dưới của sảnh */
 .banner{isolation:isolate}
 .banner .dots{position:absolute;z-index:3;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
-.banner .dots button{position:static;opacity:1;pointer-events:auto;width:22px;height:20px;padding:0;border:0;background:none;overflow:visible}
+.banner .dots button{position:relative;opacity:1;pointer-events:auto;width:22px;height:20px;padding:0;border:0;background:none;overflow:visible}
 .banner .dots button:before{content:'';display:block;position:static;width:9px;height:9px;margin:auto;border-radius:9px;background:#fff9;box-shadow:0 0 3px #000;-webkit-mask:none;mask:none;animation:none}
 .banner .dots button[aria-current=true]:before{width:20px;background:#ffd23e}
+.banner .dots button:after{content:'';display:block;position:absolute;inset:-20px 0 0;background:none;-webkit-mask:none;mask:none;animation:none;opacity:0} /* cham cao 40px, rong thi giu: 9 cham x 40px khong vua man 360 */
 .ava img{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
 /* Rong ho: hai dau thu quay lung vao nhau, lan luot phong to thu nho */
 .k-vot{transform-origin:31% 26%;animation:avot var(--n) var(--l) ease-in-out infinite}

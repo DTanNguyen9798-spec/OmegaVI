@@ -6,7 +6,7 @@ const dlPhat = h => h.length === 13 ? DL_TOIDA : h.length ? Math.min(DL_TOIDA, h
 // Toi trang: chua ai danh nen moi nha chi tra 13 la
 const dlLa = (g, p) => p === g.win ? 0 : g.white ? 13 : dlPhat(g.hands[p]);
 const dlThu = g => [0, 1, 2, 3].reduce((s, p) => s + dlLa(g, p), 0) * g.gia;
-const dlTra = g => g.win === 0 ? g.bet + dlThu(g) - Math.floor(dlThu(g) * 5 / 100) : g.bet - dlLa(g, 0) * g.gia;
+const dlTra = g => g.win === 0 ? g.bet + dlThu(g) - Math.floor(dlThu(g) * /*{DEV*/(100 - (g.tile ?? 95))/*LIVE:5}*/ / 100) : g.bet - dlLa(g, 0) * g.gia;
 const TL_DEMLA = {
   ...TL_THUONG, khoa: 'demla', ten: 'Tiến Lên Đếm Lá', phu: 'Đếm lá',
   coc: () => DL_TOIDA * stake <= CUOC_MAX ? DL_TOIDA * stake : 0,

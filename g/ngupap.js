@@ -1541,7 +1541,6 @@ Trung tâm hỗ trợ.|Sentro di yudansa.
 Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|Nos nunka ta puntra bo password, kódigo OTP òf number di karchi.
 Đừng gửi những thứ đó.|No manda esakinan.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULASHON, NO TA KOBRA PLAKA.
-Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Preisnan ta USD simulá; no ta puntra number di karchi ni dato di pago.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chipnan ta solamente pa hunga den OmegaVI. No por kambia nan pa plaka, regalo òf merkansia, ni pasa òf bende nan.
 Chỉ dành cho người từ # tuổi.|Solamente pa hende di # aña bai ariba.
 Câu hỏi thường gặp|Preguntanan frekuente
@@ -1626,10 +1625,6 @@ Gói Lớn nhất|Paki di mas grandi
 USD giả lập|USD simulá
 Mua (mô phỏng)|Kumpra (simulashon)
 Hạn mức mua|Límite di kompra
-Hôm nay đã dùng # / # USD giả lập|Usá awe: # / # USD simulá
-Tháng này đã dùng # / # USD giả lập|Usá e luna aki: # / # USD simulá
-Hạn mức ngày (USD giả lập)|Límite pa dia (USD simulá)
-Hạn mức tháng (USD giả lập)|Límite pa luna (USD simulá)
 Hạ mức có tác dụng ngay.|Baha límite ta konta mesora.
 Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Pa subi mester warda # ora, despues warda atrobe.
 Xác nhận nâng mức từ|Konfirmá e subida for di
@@ -1928,6 +1923,9 @@ Rút|Retirá
 Hạng VIP|Nivel VIP
 Ngân hàng giả lập|Banko simulá
 Thẻ cào giả lập|Karchi di krap simulá
+Chuyển khoản giả lập|Transferensia simulá
+Lý do từ chối|Motibu di rechazo
+Lý do cần xem tay|Motibu pa revisashon manual
 Chưa có hạng|Ainda sin nivel
 Kim cương|Diamante
 Ngân hàng|Banko
@@ -1940,7 +1938,6 @@ Ghi đúng nội dung, không thêm chữ nào khác.|Skirbi e deskripshon aki e
 Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Sin aksènt bo nòmber ta meskos ku un otro. Kopia eksakto, ku aksènt. Deskripshon sin aksènt ta wòrdu kontrolá na man.
 Chưa có tài khoản nhận nào đang bật.|No tin niun kuenta di risibimentu aktivo.
 # USD|# USD
-Mỗi lần từ # đến # USD giả lập|Kada biaha di # te # USD simulá
 Mở app ngân hàng giả lập|Habri e app di banko simulá
 Mã thẻ cào giả lập|Kódigo di karchi di krap simulá
 Mã do quản trị bản DEV tạo, dùng một lần.|Atministradó DEV ta krea e kódigonan; nan ta sirbi un biaha.
@@ -1969,7 +1966,6 @@ Lệnh rút này đã gửi từ trước, không giữ thêm chip.|E retiro aki
 Tổng nạp giả lập|Total di depósito simulá
 Bạn đã có nhân viên phụ trách riêng.|Bo tin un enkargado personal.
 Vào bàn riêng Rồng Hổ|Drenta e mesa privá di Draak Tiger
-Từ # USD giả lập|For di # USD simulá
 Huy hiệu|Insignia
 Hỗ trợ ưu tiên|Yudansa ku prioridat
 Bàn riêng|Mesa privá
@@ -2012,14 +2008,12 @@ Vượt hạn mức trong ngày của người chơi.|Ta pasa límite di dia di 
 Vượt hạn mức trong tháng của người chơi.|Ta pasa límite di luna di e hungadó.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|E página aki ta krea solamente transakshon di tèst den DEV i no ta konektá ku niun banko.
 Tài khoản nhận|Kuenta di risibimentu
-Số tiền (USD giả lập)|Montante (USD simulá)
 Chuyển|Manda
 Sao kê giả lập|Estado di kuenta simulá
 Đã chuyển|Mandá
 Nhận từ lệnh rút|Risibí for di un retiro
 Đã chuyển (giả lập).|Mandá (simulá).
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Páginanan simulá no ta asèptá dato di pago ni dato straño.
-Số tiền từ # đến # USD giả lập.|E montante mester ta di # te # USD simulá.
 Nội dung tối đa # ký tự.|E deskripshon por tin máksimo # karakter.
 Khóa này đã dùng cho lệnh khác, không áp dụng.|E yabi aki a ser usá kaba pa un otro petishon; no a apliká nada.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Ta asèptá solamente kódigo di karchi simulá ku ta kuminsá ku GIA-.
@@ -2042,7 +2036,6 @@ Mang chip vào|Hiba chip
 Đã mang chip vào bàn.|Chip ta na mesa.
 Đã mang chip về ví.|Chip a bai bèk den bo wallet.
 ‹ Nạp, rút và VIP|‹ Depósito, retiro i VIP
-Khi rút, # chip đổi # USD giả lập.|Ora di retirá, # chip ta igual na # USD simulá.
 (đã ẩn)|(skondí)
 Số tiền quá nhỏ, chưa đổi được chip nào.|E montante ta muchu chikitu pa haña asta un chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|E deskripshon tin un number largu ku ta parse number di kuenta òf telefòn. Kit'é i skirbi nòmber di kuenta so.
@@ -2672,6 +2665,8 @@ Nạp, rút giả lập|Depósito i retiro simulá
 Ngân hàng giả lập (DEV)|Banko simulá (DEV)
 Ngân hàng Sao Biển (giả lập)|Banko Strea di Laman (simulá)
 Ngân hàng Trăng Vịnh (giả lập)|Banko Luna di Baai (simulá)
+Ngân hàng Mây Xanh (giả lập)|Banko Nubia Blou (simulá)
+Ngân hàng Núi Ngọc (giả lập)|Banko Seru di Jade (simulá)
 Ví Đom Đóm (giả lập)|Karter Kokolishi di Kandela (simulá)
 Người chơi hủy|Kanselá dor di hungadó
 Giao dịch này đã xử lý rồi.|E transakshon aki ya a wòrdu prosesá.
@@ -2702,6 +2697,8 @@ Giỏi|Bon
 Cao thủ|Maestro
 Ngân hàng Sao Biển (giả lập) GIA-#|Banko Strea di Laman (simulá) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banko Luna di Baai (simulá) GIA-#
+Ngân hàng Mây Xanh (giả lập) GIA-#|Banko Nubia Blou (simulá) GIA-#
+Ngân hàng Núi Ngọc (giả lập) GIA-#|Banko Seru di Jade (simulá) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Karter Kokolishi di Kandela (simulá) GIA-#
 Còn phải cược # chip tiền thưởng nữa mới rút được.|Bo mester pusta # chip di bono mas promé ku bo por saka.
 Đã cược # / # chip theo điều kiện thưởng|Pustá # / # chip di e kondishon di bono
@@ -2829,4 +2826,95 @@ Cam kết ván tới|Kompromiso di e próksimo ronda
 Không chép được|No por a kopia
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Riba e aparato aki dos kuenta ta será pa abusu di promoshon, p'esei no por tuma promoshon.
 Bản này đang tắt xác minh số điện thoại.|Verifikashon di telefòn ta pagá den e vershon aki.
+Giá là đồng giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND; no card number or payment details are asked for.
+# đ|# VND
+# USD giả lập (đơn vị cũ)|# simulated USD (old unit)
+Hôm nay đã dùng # / # đ|Used today: # / # VND
+Tháng này đã dùng # / # đ|Used this month: # / # VND
+Hạn mức ngày (đồng)|Daily limit (VND)
+Hạn mức tháng (đồng)|Monthly limit (VND)
+Mỗi lần từ # đ đến # đ|Each deposit from # VND to # VND
+Từ # đ|From # VND
+Số tiền (đồng)|Amount (VND)
+Số tiền từ # đ đến # đ.|The amount must be # to # VND.
+Khi rút, # chip đổi # đ.|When you withdraw, # chip = # VND.
+Nội dung chuyển khoản (mã lệnh)|Transfer note (order code)
+Nhận # chip khi tiền về đúng số tiền, đúng mã và đúng tài khoản.|You get # chips once the money arrives with the right amount, code and account.
+Ghi đúng số tiền và đúng mã, không thêm chữ nào khác. Sai một chỗ thì lệnh thành cần xem tay.|Enter the exact amount and code and nothing else. One mistake makes the order need manual review.
+Trạng thái:|Status:
+Hết hạn lúc|Expires at
+Lệnh vẫn còn khi bạn đi chơi tiếp; mở lại được ở mục Nạp, rút và VIP.|The order stays open if you go back to play; reopen it from Deposit, withdraw and VIP.
+Đừng chuyển tiền vào lệnh này nữa.|Do not send any more money for this order.
+‹ Về nạp, rút|‹ Back to deposit and withdraw
+Hãy tự chép.|Copy it yourself.
+Tiền đã về. Đang quay về trang nạp.|Money has arrived. Going back to the deposit page.
+Đã hủy lệnh.|Order cancelled.
+Không có lệnh nạp này.|No such deposit order.
+Chọn ngân hàng giả lập đang nhận.|Choose a simulated bank that is accepting deposits.
+Mỗi lần nạp từ # đ đến # đ.|Each deposit must be from # VND to # VND.
+Đang có # lệnh nạp chưa xong. Chuyển tiền hoặc hủy bớt rồi nạp tiếp.|You already have # unfinished deposit orders. Transfer or cancel some before depositing again.
+Ngân hàng này chưa có tài khoản nhận đang bật.|This bank has no account open for deposits.
+Chưa tạo được mã lệnh, thử lại.|Could not create the order code, try again.
+Lệnh này không còn chờ chuyển tiền.|This order is no longer waiting for a transfer.
+Lệnh nạp này đã cộng rồi.|This deposit order was already credited.
+Lệnh nạp này đã hủy.|This deposit order was cancelled.
+Lệnh nạp này đã hết hạn.|This deposit order has expired.
+Lệnh này của người khác.|This order belongs to someone else.
+Chuyển sai tài khoản nhận của lệnh.|Sent to the wrong account for this order.
+Số tiền khác số tiền của lệnh.|The amount differs from the order.
+Chỉ ghi tên tài khoản, không có mã lệnh.|Only the account name was written, with no order code.
+Chờ chuyển tiền|Waiting for transfer
+Hết hạn|Expired
+# chip = # đ. Chọn mức nạp và ngân hàng, bấm Nạp để xem số tài khoản và mã chuyển khoản.|# chip = # VND. Pick an amount and a bank, then press Deposit to see the account and transfer code.
+Lệnh có hiệu lực # giờ.|The order is valid for # hours.
+# đ · # chip|# VND · # chips
+Lập lúc|Created
+Chuyển lúc|Transferred at
+Mở trang chờ chuyển tiền|Open the waiting page
+Đã nhận tiền. Chip đã vào ví (giả lập).|Money received. Chips added to the wallet (simulated).
+Đã điền theo lệnh nạp. Bấm Chuyển để gửi giả lập.|Filled in from the deposit order. Press Transfer to send (simulated).
+Khoản này đã gửi từ trước, không chuyển thêm.|This transfer was already sent; nothing more was sent.
+Tra cứu người chơi|Look up a player
+Mã số hoặc tên người chơi|Player number or name
+Lệnh nạp|Deposit order
+Tổng nạp: #|Total deposits: #
+Chưa có lệnh nạp nào.|No deposit orders yet.
+Trở về|Back
+Lệnh nạp này đã được cộng rồi, khoản chuyển thêm chờ nhân viên xem.|E òrdu di depósito akí a wòrdu kreditá kaba. E transferensia èkstra ta warda revishon di personal.
+Lệnh nạp đã bị hủy.|This deposit order was cancelled.
+Lệnh nạp đã hết hạn.|This deposit order has expired.
+Lệnh nạp này thuộc người chơi khác.|This deposit order belongs to another player.
+Chuyển vào tài khoản khác với tài khoản của lệnh nạp.|The transfer went to a different account from the deposit order.
+Số tiền khác với số tiền của lệnh nạp.|The amount differs from the deposit order.
+Chỉ có tên người nhận, không có mã lệnh nạp.|Only the recipient name was given, without a deposit order code.
+Chưa có giao dịch nạp nào.|No deposit transactions yet.
+Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.|E ronda ku ta kore ta keda ku e tasa di pago standart di e wega, meskos ku ora el a kuminsá.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #%.|E ronda ku ta kore ta keda ku e tasa di pago di ora el a kuminsá: mas o ménos #%.
+Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng #% mỗi bước.|E ronda ku ta kore ta keda ku e tasa di pago di ora el a kuminsá: mas o ménos #% pa paso.
+Ván sau theo tỉ lệ chung của trò.|E siguiente ronda ta sigui e tasa general di e wega.
+Ván sau theo tỉ lệ chung của trò: khoảng #%.|E siguiente ronda ta sigui e tasa general di e wega: mas o ménos #%.
+Ván sau theo tỉ lệ chung của trò: khoảng #% mỗi bước.|E siguiente ronda ta sigui e tasa general di e wega: mas o ménos #% pa paso.
+Ván sau theo tỉ lệ trả của bạn.|E siguiente ronda ta sigui bo propio tasa di pago.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #%.|Bo komishon den e wega aki: #% di e fichanan gana, e komishon general di e wega ta #%.
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo komishon den e wega aki: #% di e fichanan gana, e komishon general di e wega ta #% (# punto mas haltu pasobra bo tin un oferta di depósito).
+Mức phế của bạn ở trò này: #% trên chip thắng, mức chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo komishon den e wega aki: #% di e fichanan gana, e komishon general di e wega ta #% (# punto mas abou pasobra bo tin un oferta di depósito).
+Ván đang dở giữ mức phế lúc mở ván: #% trên chip thắng.|E ronda ku ta kore ta keda ku e komishon di ora el a kuminsá: #% di e fichanan gana.
+Ván sau theo mức phế chung của trò: #% trên chip thắng.|E siguiente ronda ta sigui e komishon general di e wega: #% di e fichanan gana.
+Ván sau theo mức phế của bạn.|E siguiente ronda ta sigui bo mes komishon.
+Mức phế vừa đổi.|E komishon a kaba di kambia.
+Mức phế lúc mở ván: #% trên chip thắng.|Komishon ora e ronda a habri: #% di e fichanan gana.
+Mức phế của bạn ở trò này: #% trên chip thắng.|Bo komishon den e wega aki: #% di e fichanan gana.
+Chỉ áp cho tài khoản của bạn.|Ta konta pa bo kuenta so.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%.|Bo tasa di pago real den e wega aki: mas o ménos #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% (# punto mas pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #%.|Bo tasa di pago real den e wega aki: mas o ménos #%, e tasa general di e wega ta #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #%, e tasa general di e wega ta #% (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #%, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #%, e tasa general di e wega ta #% (# punto mas pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước.|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso (# punto mas pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #%.|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #%.
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (giảm # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #% (# punto ménos pasobra bo tin un oferta di depósito).
+Tỉ lệ trả thật của bạn ở trò này: khoảng #% mỗi bước, tỉ lệ chung của trò là #% (tăng # điểm vì bạn đang nhận khuyến mãi nạp).|Bo tasa di pago real den e wega aki: mas o ménos #% pa paso, e tasa general di e wega ta #% (# punto mas pasobra bo tin un oferta di depósito).
 `);

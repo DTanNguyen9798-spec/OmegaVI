@@ -32,7 +32,7 @@ function tinhCan(ds, nap, congDon) {
   return can;
 }
 
-function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung, congChip, viec, dk }) {
+function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung, congChip, viec, dk, doiCu }) {
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, so = n => n.toLocaleString('vi-VN'), ngayCua = t => new Date(t).toLocaleDateString('sv');
   const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), nguyen = (v, a, b) => Number.isSafeInteger(v) && v >= a && v <= b;
   if (!q('SELECT 1 FROM nr_km_cau').get()) q('INSERT INTO nr_km_cau VALUES(1, ?)').run(JSON.stringify(CAU));
@@ -265,6 +265,17 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     const mang = q(`SELECT DISTINCT pid FROM nr_km WHERE km IN (${ds.map(() => '?').join(', ')}) AND pid <> ? AND tu > ? AND tt <> 'huy'`).all(...ds, pid, luc - CUA_SO).map(x => x.pid).filter(b => chungMang(pid, b));
     if (mang.length >= 2) bao?.(`km_mang:${pid}`, false, `${mang.length + 1} tài khoản cùng mạng nhận cùng khuyến mãi nạp trong 30 ngày: ${[pid, ...mang].slice(0, 10).map(x => '#' + x).join(', ')}. Chưa giữ gì, chỉ báo để xem.`);
   }
+  // Don vi cu: khuyen mai tao truoc moc giu muc toi thieu va tran thuong theo gia tri tien cu. Lam MOT LAN; so nao quan tri da sua sau moc (nhat ky) thi da la don vi moi, giu nguyen.
+  // phat (so chip da duyet phat) ha theo, de nang tran lai van phai dem nhu phat them. Khoan da nhan (nr_km) giu nguyen
+  if (doiCu && !q("SELECT 1 FROM nr_co WHERE ma = 'km-dong'").get()) store.tx(() => {
+    const cu = doiCu();
+    if (cu) for (const x of q('SELECT * FROM nr_km_ct WHERE at < ?').all(cu.moc)) {
+      const sua = q("SELECT detail FROM audit WHERE action = 'Sửa khuyến mãi nạp' AND at >= ? AND detail LIKE ?").all(cu.moc, `#${x.id} %`).map(y => y.detail + ';');
+      const doi = c => sua.some(y => y.includes(` ${c}: `) && y.includes(` → ${x[c]};`)) ? x[c] : Math.max(1, Math.round(x[c] * cu.he)), tran = doi('tran');
+      q('UPDATE nr_km_ct SET min = ?, tran = ?, phat = ? WHERE id = ?').run(doi('min'), tran, tran === x.tran ? x.phat : Math.min(x.phat, q('SELECT TOTAL(thuong) n FROM nr_km WHERE km = ?').get(x.id).n + Math.max(0, x.suat - daNhan(x.id)) * tran), x.id);
+    }
+    q("INSERT INTO nr_co VALUES('km-dong')").run();
+  });
   const hen = setInterval(docHet, 1000); hen.unref?.();
   return {
     routes, cuaNguoi, docHet, xuLy, soi, timNghi,

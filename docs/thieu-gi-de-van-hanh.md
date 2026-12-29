@@ -297,6 +297,7 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 
 **Cảnh báo tỉ lệ trả lệch (ý 14, `dev/caudao.js`, chỉ DEV, 24/12).**
 - **Đo:** dùng số của trang minh bạch (`minhbach.js`): ván thật của người thật trong 28 ngày, tính từ lần đổi tỉ lệ gần nhất. Đo 2 phút sau khi mở máy rồi 3 giờ một lần.
+- **Ván ở mức riêng** (tỉ lệ riêng tài khoản, khuyến mãi giảm tỉ lệ): không vào số công khai. Mỗi (trò, mức) là một nhóm, xét cảnh báo và tự ngừng bằng đúng các ngưỡng dưới đây nhưng so với mức của chính nhóm đó. Mỗi nhóm phải tự đủ số ván, nên nhiều mức ít ván thì bắt chậm hơn.
 - **Báo khi:** có từ 2.000 ván quy đổi theo mức cược, lệch quá 5 lần sai số chuẩn và quá 1 điểm phần trăm. Hiện ở mục Cảnh báo của trang quản trị, gồm tên trò, số đo, số ván. Một đợt báo một lần; lệch còn dưới 3 lần sai số chuẩn (hoặc dưới 0,5 điểm) thì hết đợt.
 - **Báo cả hai chiều:** 26 trò. **Chỉ báo khi trả cao hơn mức cao nhất:** Poker Đổi Bài, Cao Thấp, Leo Tháp, Thuyền Vượt Sóng, Diều Gặp Gió, Đảo Kho Báu, Sâm Lốc (người chơi tự quyết) và sáu trò bắn cá (phí đổi pháo làm tỉ lệ đo thấp xuống). **Không xét:** Liêng, Mậu Binh, Xì Dách, Tiến Lên, Đếm Lá, Phỏm, vì không có mức công bố.
 - **Báo nhầm (mô phỏng):** 0 lần trong khoảng 5.600 năm-trò. Thử 13 kiểu chơi hay gặp giải lớn, 720 và 7.200 ván mỗi ngày, mức cược từ 10 đến 5.000. Suy ra cả sảnh báo nhầm dưới khoảng 0,02 lần mỗi năm (mức tin 95%). Chỉ dùng sai số của mẫu như bản nháp đầu thì riêng Mỏ Vàng báo nhầm hơn một lần mỗi năm, vì giải lớn chưa ra làm mẫu trông êm hơn thật.

@@ -14,7 +14,11 @@
 [data-vip=dong]{--v1:#f2c9a0;--v2:#c07a40}[data-vip=bac]{--v1:#fff;--v2:#a9b8cc}[data-vip=vang]{--v1:#fff0b0;--v2:#ffb400}[data-vip=kimcuong]{--v1:#e2fbff;--v2:#59c8f5}
 .khung{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#2a1658;font-size:24px;border:3px solid var(--v2,#6d52b8);box-shadow:0 0 14px var(--v2,transparent)}
 .dau{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dau>div{min-width:0;flex:1}
-.muc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* Nut muc nap: luat input chung trong vanhanh.css (block, rong 100%, cao 42px) lam nut tron phinh ra, nen dat lai o day voi do uu tien cao hon */
+.muc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:8px;margin-top:8px}
+.muc label.tt{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;padding:4px 10px;border:1px solid #6d52b8;border-radius:12px;white-space:normal;line-height:1.25;cursor:pointer}
+.muc label.tt:has(:checked){border-color:#ffd23e;background:#5a3fa0}
+body:not(.qt) .muc label>input[type=radio]{display:block;flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#ffd23e}
 body.nh{background:#06302d linear-gradient(#0b5c56,#06302d 50%) fixed}
 body.nh .card{background:#04211fcc;border-color:#3f9088}body.nh h1,body.nh h2{color:#ffe08a}
 body.nh .mo,body.nh .chep small{color:#b7ddd8}body.nh select option{background:#06302d}
