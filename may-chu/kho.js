@@ -66,7 +66,7 @@ function chepLe(tu, den, ds) { // tra ve so tep khong tim thay o noi chep
 
 // Chep an toan khi may chu dang chay (VACUUM INTO tu ket noi chi doc), kiem xong moi dat ten that
 function saoLuu({ duLieu, thuMuc, may, tenMay, loai, cheDo, cauHinh }) {
-  const nguon = path.join(duLieu, DB); if (!fs.existsSync(nguon)) donDo(duLieu); // lan khoi phuc truoc bi ngat: du lieu cu con trong giu-lai-
+  const nguon = path.join(duLieu, DB); donDo(duLieu); // lan khoi phuc truoc bi ngat (co the da tra tep DB ma chua tra -wal): don cho xong roi moi chep
   if (!fs.existsSync(nguon)) throw new Error('Máy này chưa có dữ liệu để sao lưu.');
   fs.mkdirSync(thuMuc, { recursive: true, mode: 0o700 }); duCho(thuMuc, coCua(duLieu));
   const ten = `${luc()}_${loai}_${may}`; if (!TEN_BAN.test(ten)) throw new Error('Tên bản sao lưu không đúng.');

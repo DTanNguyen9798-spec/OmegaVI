@@ -37,3 +37,6 @@ dialog#dlg.k-dangnhap{width:100vw;max-width:100vw;height:100dvh;max-height:100dv
 @media(prefers-reduced-motion:reduce){.k-dautu,.k-dautu::after,.k-dola{animation:none}}
 /* Điện thoại: hàng lọc Casino Live chừa mép phải, chip không nằm dưới bong bóng chat */
 @media(max-width:400px){body .lvs .lvc-loc{margin-right:44px}}
+/* Bảng nổ hũ xuống dưới nút "Thử kết quả"; điện thoại ngang thì né sang phải thêm. html body: thắng luật chèn sau của dev/sanh.js */
+html body #dlg:has(#devBang:not(:empty))>#noHu{top:72px}
+@media(max-height:500px) and (min-width:600px){html body #dlg:has(#devBang:not(:empty))>#noHu{top:4px;left:calc(50% + 70px);max-width:calc(50vw - 132px)}}
