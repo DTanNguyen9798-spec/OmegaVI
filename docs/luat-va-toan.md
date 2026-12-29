@@ -40,7 +40,7 @@ Mỗi mục trò bên dưới ghi "**TD / MC**": rút ở trình duyệt hoặc 
 - Mức đặt ở Casino Live (`live.js`): bản LIVE mọi bàn ít nhất 10 mỗi cửa, tối đa 1 tỷ mỗi người mỗi ván. Bản DEV mỗi bàn một mức (`MUC_BAN`, ít nhất mỗi cửa đến tối đa mỗi ván): Xóc Đĩa 10 đến 100.000 · Sicbo 100 đến 500.000 · Roulette 100 đến 1 triệu · Rồng Hổ 1.000 đến 10 triệu · Baccarat 10.000 đến 1 tỷ; Chủ chỉnh được (`dev/mucban.js`).
 - Chip lẻ: `tron()` làm tròn lên hoặc xuống ngẫu nhiên, xác suất bằng phần lẻ, nên không đổi tỉ lệ trả. Chỗ nào làm tròn **xuống** thì ghi rõ ở trò đó; mức đặt nhỏ sẽ trả thấp hơn số công bố.
 - Quản trị đổi mức trả 85% đến 99% (bước 0,5), áp chung mọi người (`g/tile.js`, `test/tile.test.js`). Sâm Lốc tối đa 98%. Không đổi được: Xì Dách, Liêng, Mậu Binh, Tiến Lên, Đếm Lá, Phỏm.
-- Nổ hũ: mặc định tắt. Bật thì mỗi ván có cơ hội 1/N nhận thêm X lần chip đặt, rút sau kết quả; tổng tỉ lệ phải trong 85% đến 99%. Khóa ở Tiến Lên, Đếm Lá, Liêng, Sâm Lốc, Mậu Binh.
+- Nổ hũ: bản LIVE mặc định tắt. Bản DEV (`node dev.js`) bật sẵn mọi trò được phép mà chưa ai chỉnh: 1/200 nhận thêm 3 lần cược (+1,5%), riêng Baccarat 1/2000 nhận thêm 1 lần (+0,05%) vì cửa cao nhất đã 98,94% (`dev/nohu-macdinh.js`). Bật thì mỗi ván có cơ hội 1/N nhận thêm X lần chip đặt, rút sau kết quả; tổng tỉ lệ phải trong 85% đến 99%. Khóa ở Tiến Lên, Đếm Lá, Liêng, Sâm Lốc, Mậu Binh.
 - Test chung: `test/choi.test.js`, `test/tile.test.js`, `test/congbang.test.js`, `test/nohu.test.js`, `test/live*.test.js`.
 
 ## 1. Bảng tóm tắt

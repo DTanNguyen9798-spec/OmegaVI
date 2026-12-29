@@ -367,6 +367,8 @@ async function main(args) {
     return;
   }
   const { gio, giu } = lichDev(), dir = thuMuc(), app = taoDev({ dir, captcha: true, canSoi: true, saoLuuGio: gio }), host = process.env.HOST || app.mayChu.mo.host, port = Number(process.env.PORT || app.mayChu.mo.cong); // may-chu.json trong thu muc du lieu; host o day chi nhan may nay
+  const hu = require('./dev/nohu-macdinh.js').batHuMacDinh(app);
+  if (hu.length) console.log(`Bật sẵn nổ hũ cho ${hu.length} trò. Chỉnh hoặc tắt ở trang quản trị, mục Nổ hũ.`);
   let dungLich = () => {};
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {

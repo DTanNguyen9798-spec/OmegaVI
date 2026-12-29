@@ -4,6 +4,10 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
+## Nổ hũ bật sẵn ở bản DEV (chủ dự án giao 29/12) — XONG DEV, CHƯA REVIEW
+- `node dev.js` bật hũ cho 40 trò chưa ai chỉnh (`dev/nohu-macdinh.js`); mức quản trị đã lưu được giữ; LIVE không đổi. Năm trò không bật (chưa đo được dưới 100% khi thêm hũ): Tiến Lên, Đếm Lá, Liêng, Sâm Lốc, Mậu Binh.
+- Đã tự chọn (chủ dự án review): 1/200 nhận thêm 3 lần cược; Baccarat 1/2000 nhận thêm 1 lần vì cửa cao nhất đã 98,94%. Không đổi tỉ lệ trả của trò.
+
 ## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): đang làm
 Đã nhận: (a) dịch câu DEV mới (chat, bàn chung, phòng, biên lai); (b) trang minh bạch và dò bất thường đọc ván phòng chung; (c) lỗi bố cục còn treo (Tài Xỉu, Keno, Baccarat, Tiến Lên ngang); (d) trang Chuyển giả lập báo sai "Đã chuyển"; (e) ô số Roulette Live ở màn dọc 360px. Mục 3 của bàn chung đợt 2 không làm (xem ca `ca-2912-1315`).
 
