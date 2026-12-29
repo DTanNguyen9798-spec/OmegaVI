@@ -471,9 +471,9 @@ test('cộng tay giao dịch của người gửi hộ đã xóa: lệnh đượ
 });
 
 test('DB cũ chỉ có GIA-000001 (đã có cờ seed của bản trước): khởi động thêm đủ 12 tài khoản giả; số đã có và số đã xóa không bị ghi đè hay thêm lại', async t => {
-  const m = await mo(t), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tk-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const m = await mo(t), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tk-'));
   m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
-  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')); t.after(() => db.close());
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   const qq = s => db.prepare(s), nr = () => NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
   const dem = () => qq('SELECT COUNT(*) n FROM nr_tk WHERE xoa = 0').get().n;
   // DB sau 24bc083: có cờ 'tk-seed' (dấu cũ), chỉ còn GIA-000001

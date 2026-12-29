@@ -13,8 +13,8 @@ function docTep(tep) {
   });
   return o;
 }
-function cauHinh(env = process.env, tep = path.join(__dirname, 'may-chu.env')) {
-  const t = docTep(tep), l = k => env[k] || t[k] || '', port = Number(l('PORT') || 8123);
+function cauHinh(env = process.env, tep = path.join(__dirname, 'may-chu.env'), json = {}) { // json: cac muc lay tu may-chu.json trong thu muc du lieu (cauhinh-may.js), thang may-chu.env
+  const t = docTep(tep), l = k => env[k] || json[k] || t[k] || '', port = Number(l('PORT') || 8123);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT phải là số từ 0 đến 65535.');
   const so = (k, macDinh, min) => { const n = Number(l(k) || macDinh); if (!Number.isInteger(n) || n < min || n > 8760) throw new Error(`${k} phải là số nguyên từ ${min} đến 8760.`); return n; };
   // Ban LIVE de may chu giu chip (docs/live-may-chu-giu-chip.md). Dang thu, mac dinh tat. Doi gia tri thi lan mo may ke tiep tu chuyen du lieu (chuyenvi.js)

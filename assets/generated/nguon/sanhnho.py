@@ -9,7 +9,7 @@ N = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(N); G = os.p
 TI_LE = '''
 baicao j:.51 k:.51 nen:.63 q:.51
 bangcuc o_canh:.62 o_chu:.62
-baucua o_bau:.62 o_canh:.62 o_cua:.62
+baucua o_bau:.62 o_canh:.62
 ca rong:.55 xu:.76
 caoboi o_canh:.62 o_chu:.62
 caothap nen:.69 nut_cao:.34 nut_thap:.34

@@ -23,6 +23,6 @@ const GIU_CHIP = ['g/choi.js'];
 // Ban dich chi DEV (km, lo): co tep g/ngu*.js nhung KHONG nam trong G, dong-goi.js khong chep vao LIVE
 const NGU_DEV = ['ngukm.js', 'ngulo.js'];
 // Ma chay o may chu, khong bao gio phat ra trinh duyet. Dong hai: chi nap khi may chu giu chip
-const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'phanquyen.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js', 'saoluu.js', 'canhbao.js', 'nhatloi.js', 'captcha.js', 'makhoiphuc.js',
+const MAYCHU = ['server.js', 'cauhinh.js', 'cauhinh-may.js', 'tep-live.js', 'phongthu.js', 'phanquyen.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js', 'saoluu.js', 'canhbao.js', 'nhatloi.js', 'captcha.js', 'makhoiphuc.js',
   'chuyenvi.js', 'vi.js', 'choi.js', 'maynghi.js', 'socai.js', 'congbang.js', 'congbang-tinh.js', 'tinhlai.js', ...GIU_CHIP]; // GIU_CHIP: de o day cho dong-goi.js chep theo
 module.exports = { TRANG, G, MAYCHU, GIU_CHIP, NGU_DEV };

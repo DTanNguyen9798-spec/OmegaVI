@@ -116,7 +116,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       const p = cuaToi(c), nd = chu(c.body.noidung, 2, 2000, 'Nội dung');
       if (!moLaiDuoc(p)) loi(400, 'Yêu cầu này đã đóng quá 30 ngày. Hãy gửi yêu cầu mới.');
       const cuoi = q('SELECT vai, nd, at FROM ht_tin WHERE phieu = ? ORDER BY id DESC LIMIT 1').get(p.id); if (cuoi?.vai === 'khach' && cuoi.nd === nd && Date.now() - cuoi.at < 600000 && p.tt !== 'xong' && p.tt !== 'dong' && p.tt !== 'cho') return { trung: true }; // mat mang roi bam lai
-      lim.take(`ht:${c.player.id}`, 10, GIO);
+      if (p.tieude === 'Chat hỗ trợ') lim.take(`htchat:${c.player.id}`, 60, GIO); else lim.take(`ht:${c.player.id}`, 10, GIO); // khung chat o sanh gui nhieu tin ngan
       if (q("SELECT COUNT(*) n FROM ht_tin WHERE phieu = ? AND vai = 'khach'").get(p.id).n >= 30) loi(429, 'Yêu cầu này đã quá dài. Hãy gửi yêu cầu mới.');
       tin(p.id, 'khach', `#${c.player.id}`, nd);
       const xong = p.tt === 'xong' || p.tt === 'dong';

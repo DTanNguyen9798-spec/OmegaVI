@@ -1,3 +1,4 @@
+# CU: Bau Cua da doi sang baucua_ngoc.py (26/12). Chay lai tep nay hay baucua_xx.py, baucua_nai.py, baucua_cua.py (buoc xuat) se ghi de hinh moi.
 # Nen hinh Bau Cua vao game. python baucua_xuat.py <thu muc PNG cua baucua_xx.py va baucua_cua.py>
 # mat* 256, con* 192, cua lon 288; nam1..3 dat vao dung khung x1..x3 (640) cua o sanh; qua bau o sanh dung hinh ta thuc.
 import os, sys

@@ -137,6 +137,10 @@ Phiên khác (commit 7c4ad31, bb1c7ec, f07a327) sửa cùng lúc; đã gộp, kh
 - Mậu Binh ở mức riêng: hai số "xếp theo gợi ý / xếp giỏi nhất" là quy đổi theo tỉ lệ, chưa đo lại.
 - Thuyền: chỉ cảnh báo, không khóa nút. Bản dịch câu mới là bản máy, chưa ai soát.
 
+Vòng cuối ca: sửa luật Mậu Binh, bàn cá lộ dấu mã ở DEV; trang Phân quyền ghi đúng ngưỡng; gộp nhánh máy `claude/dung-hinh-local` (tới 386b45e, không xung đột); sửa `may-chu` trên Linux (test xóa thư mục trước khi tắt máy chủ; tiến trình đã chết bị coi là còn sống).
+
+Để ý: `datk.js` chỉ đọc `ap.tile`, chưa đọc `ap.ca` (khuyến mãi điểm âm ở bàn cá loài chỉnh riêng có thể bị nghi oan ở trang Chủ); test `thêm quản trị: đã bật hai lớp` đỏ một lần trong bộ đầy đủ rồi đạt khi chạy lại (chập chờn).
+
 Chờ bạn:
 1. Điểm âm (tăng tỉ lệ) có thể đưa Tiến Lên, Đếm Lá, Phỏm lên 99, ba trò này không có trần, chưa chứng minh được người giỏi thu dưới 100%. Có chặn điểm âm ở ba trò này không?
 2. Quản lý xin lệnh rồi được nâng lên Chủ thì tự duyệt được lệnh cũ. Để vậy?

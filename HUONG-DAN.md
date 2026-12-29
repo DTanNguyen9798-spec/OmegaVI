@@ -265,6 +265,16 @@ Các bước:
 6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
 7. Bật sao lưu tự động (`SAO_LUU_GIO=24`, mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
 
+### Đổi cấu hình không sửa mã: `may-chu.json`
+Tệp này nằm trong thư mục dữ liệu (DEV: `data/dev`, LIVE: `data` hoặc `OMEGAVI_DATA`; đổi chỗ bằng biến `CAU_HINH`). Không có tệp thì máy chủ chạy như cũ. Thứ tự thắng: biến môi trường, `may-chu.json`, `may-chu.env`, mặc định. Ở DEV sửa được bằng quản trị, mục **Cấu hình máy chủ** (chỉ Chủ); LIVE chỉ đọc tệp.
+
+- Có hiệu lực trong khoảng 1 giây: `baoTri`, `thongBaoBaoTri`, `cacheAnhGiay`, `nen`.
+- Cần khởi động lại: `tenMien`, `cong`, `host`, `https`, `proxy`, `dangKyMoiGio` (1 đến 1000).
+- `cdn`: mới chỉ nhận và giữ, chưa áp dụng.
+- DEV không dùng `tenMien`, `https`, `proxy`, và chỉ nghe trên máy này. DEV mặc định không nén, không cho trình duyệt giữ hình.
+- Bảo trì: máy chủ từ chối cược và nạp mới, ván đang dở vẫn chơi xong và được trả. LIVE chưa bật `MAY_CHU_GIU_CHIP` thì ván chạy ở trình duyệt, nên chỉ trang web tự chặn (chậm tối đa 1 phút), máy chủ không ép được. `PUT /api/save` ở chế độ này không xét bảo trì (chặn thì mất kết quả ván đang dở), nên người sửa mã trang vẫn gửi được ván mới. Lúc mở máy mà tệp hỏng hoặc `baoTri` sai kiểu thì máy chủ coi như đang bảo trì cho tới khi sửa tệp.
+- Xem trạng thái: `GET /api/may-chu/trang-thai`.
+
 ### Tự chạy lại bằng systemd
 Trên máy chủ Linux, gói đã chép vào `/srv/omegavi/live`, tệp mẫu `docs/omegavi.service` chép vào `/tmp`:
 ```

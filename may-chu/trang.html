@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Điều khiển máy chủ OmegaVI</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/trang.css">
+</head>
+<body>
+<header><h1>Điều khiển máy chủ OmegaVI</h1><p id="noi" role="status">Đang đọc trạng thái…</p></header>
+<main>
+  <section id="canhbao" class="khoi do" hidden><h2>Lần chuyển máy trước chưa xong</h2><p id="cbChu"></p><button type="button" id="quayVe">Quay về máy cũ</button></section>
+  <section id="viec" class="khoi" hidden aria-live="polite"><h2 id="viecTen"></h2><ol id="viecBuoc"></ol><p id="viecChu"></p></section>
+
+  <section class="khoi rong">
+    <div class="dau"><h2 id="tenMay">Máy chủ</h2><span id="tt" class="nhan"></span></div>
+    <dl id="so"></dl>
+    <div class="nut"><button type="button" id="bat" class="chinh">Bật</button><button type="button" id="tat">Tắt</button><button type="button" id="lai">Khởi động lại</button><a id="moGame" target="_blank" rel="noopener noreferrer">Mở trang game</a></div>
+    <p id="canLai" class="nhac" hidden>Có cấu hình mới cần khởi động lại để áp dụng.</p>
+  </section>
+
+  <section class="khoi"><h2>Bảo trì</h2><p class="mo">Đang bảo trì thì máy chủ không nhận cược và nạp mới; ván dở vẫn chơi nốt.</p>
+    <label>Thông báo cho người chơi<input id="btChu" maxlength="200" placeholder="Để trống thì dùng câu có sẵn"></label>
+    <div class="nut"><button type="button" id="btNut"></button><span id="btTT" class="nhan"></span></div></section>
+
+  <section class="khoi"><h2>Sao lưu</h2><p class="mo" id="slTT"></p>
+    <form id="slForm"><label>Thư mục sao lưu<input name="thuMuc" required></label>
+      <div class="hang"><label class="co"><input type="checkbox" name="bat"> Tự động</label><label>Mỗi (giờ)<input name="gio" type="number" min="1" max="720" required></label><label>Giữ (bản)<input name="giu" type="number" min="1" max="365" required></label></div>
+      <p class="mo">Tự động chỉ chạy khi cửa sổ công cụ đang mở. Bản sao lưu có cả tệp khóa bí mật: giữ thư mục này kín.</p>
+      <div class="nut"><button type="button" id="slNgay" class="chinh">Sao lưu ngay</button><button>Lưu lịch</button></div></form></section>
+
+  <section class="khoi rong"><h2>Khôi phục</h2><p class="mo">Dữ liệu đang có không bị xóa: nó được đổi chỗ vào thư mục giu-lai-… cạnh đó.</p><div class="cuon"><table><thead><tr><th>Lúc</th><th>Loại</th><th>Máy</th><th>Người</th><th>Chip</th><th>Cỡ</th><th></th></tr></thead><tbody id="ban"></tbody></table></div></section>
+
+  <section class="khoi rong"><h2>Cấu hình</h2><p id="chHong" class="nhac" hidden></p><form id="ch"><div id="chMuc" class="luoi"></div><div class="nut"><button class="chinh">Lưu cấu hình</button></div></form></section>
+
+  <section class="khoi rong"><h2>Chuyển máy</h2>
+    <p class="nhac">Bản này chỉ chuyển sang một thư mục và cổng khác trên cùng máy. Cài lên máy xa (SSH) và đổi DNS chưa có.</p>
+    <form id="cm"><div class="luoi"><label>Tên máy mới<input name="ten" maxlength="60" required></label><label>Địa chỉ hoặc tên miền<input name="diaChi" placeholder="vd. play.example.com"></label><label>Thư mục máy mới<input name="thuMuc" required></label><label>Cổng<input name="cong" type="number" min="1024" max="65535" required></label></div>
+      <label class="co"><input type="checkbox" name="chapNhanLech"> Vẫn chuyển khi sổ chip ở máy cũ đã lệch từ trước</label>
+      <p class="mo">Trình tự: chép mã, bật bảo trì, tắt máy cũ, sao lưu lần cuối, nạp và kiểm ở máy mới, bật máy mới. Lỗi ở bước nào thì quay về máy cũ.</p>
+      <div class="nut"><button class="chinh">Chuyển máy</button></div></form></section>
+
+  <section class="khoi rong"><h2>Danh sách máy</h2><div class="cuon"><table><thead><tr><th>Tên</th><th>Trạng thái</th><th>Cổng</th><th>Thư mục</th><th></th></tr></thead><tbody id="may"></tbody></table></div>
+    <form id="tm" class="hang"><label>Tên<input name="ten" maxlength="60" required></label><label>Thư mục đã có mã OmegaVI<input name="thuMuc" required></label><button>Thêm máy</button></form></section>
+
+  <section class="khoi rong"><div class="dau"><h2>Nhật ký máy chủ</h2><div class="nut"><select id="nkMay" aria-label="Máy"></select><select id="nkLoai" aria-label="Loại nhật ký"><option value="ra">Hoạt động</option><option value="loi">Lỗi và cảnh báo</option></select></div></div><pre id="nk" tabindex="0"></pre></section>
+</main>
+<dialog id="hoi"><form method="dialog"><p id="hoiChu"></p><label id="hoiO" hidden><span></span><input id="hoiNhap" maxlength="60"></label><div class="nut"><button value="co" class="chinh" id="hoiCo">Đồng ý</button><button value="">Thôi</button></div></form></dialog>
+<div id="tin" role="alert" hidden></div>
+<script src="/trang.js"></script>
+</body>
+</html>

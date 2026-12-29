@@ -28,8 +28,8 @@ const NGAY = 864e5;
 
 test('LIVE: không có đường, không có trang, không hiện mục', async t => {
   const m = await mo(t, false), p = await m.nguoi('nguoi_live', 5000);
-  for (const u of ['dautu.html', 'qt-dautu.html', 'dautu-web.js', 'dautu-sanh.js', 'qt-dautu.js', 'dautu.js', 'gioithieu.css']) assert.equal((await p.raw(u)).status, 404, u);
-  assert.equal((await p.get('dt')).status, 404); assert.equal((await p.post('dt/mua')).status, 404); assert.equal((await p.get('admin/dt')).status, 404);
+  for (const u of ['dautu.html', 'qt-dautu.html', 'dautu-web.js', 'dautu-bieudo.js', 'dautu-sanh.js', 'qt-dautu.js', 'dautu.js', 'gioithieu.css']) assert.equal((await p.raw(u)).status, 404, u);
+  assert.equal((await p.get('dt')).status, 404); assert.equal((await p.get('dt/nen?tu=0&phut=1&lech=0')).status, 404); assert.equal((await p.post('dt/mua')).status, 404); assert.equal((await p.get('admin/dt')).status, 404);
   assert.ok(!Object.keys(m.app.routes).some(k => /\/dt\b/.test(k)));
   for (const u of ['index.html', 'admin.html']) assert.ok(!/dautu|Đầu tư/.test((await p.raw(u)).chu), u);
   assert.equal(m.app.q("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE 'dt!_%' ESCAPE '!'").get().n, 0);
@@ -252,6 +252,31 @@ test('hơn 50 hợp đồng: nút Nhận vẫn thấy hết chip đến hạn, h
   const d = (await p.get('dt')).j; assert.equal(d.cho, 110); assert.equal(d.hd.length, 50); assert.equal(d.hd[0].id, cu, 'đến hạn thì lên đầu');
   assert.equal((await p.nhan()).j.so, 110); const sau = (await p.get('dt')).j; assert.equal(sau.cho, 0); assert.ok(sau.hd.every(h => h.tong > h.daTra), 'xong rồi thì xuống cuối');
   assert.match((await p.raw('dautu-web.js')).chu, /d\.cho/);
+});
+
+test('lịch sử chỉ số cho biểu đồ: nến gộp đúng từ chuỗi từng phút, khớp giờ người xem, không trả tương lai, chỉ đọc', async t => {
+  const m = await mo(t), p = await m.nguoi('nha_dau_tu', 5000), q = await m.quan(), P = 60000, nen = (tu, phut, lech = -420) => p.get(`dt/nen?tu=${tu}&phut=${phut}&lech=${lech}`);
+  assert.equal((await m.khach().get('dt/nen?tu=0&phut=1&lech=0')).status, 401);
+  if (Date.now() % P > 50000) await new Promise(r => setTimeout(r, P - Date.now() % P + 50)); // cả bài nằm trong một phút
+  assert.equal((await q.post('admin/dt/day', { so: 7 })).status, 200);
+  const truoc = JSON.stringify([p.chip(), m.app.q('SELECT COUNT(*) n FROM dt_day').get().n]);
+  const { do: chuoi } = (await p.get('dt')).j, mot = (await nen(Date.now() - 119 * P, 1)).j;
+  assert.deepEqual(mot.nen.map(x => x[3]), chuoi, 'đóng nến 1 phút = đúng chuỗi chỉ số'); assert.ok(chuoi.at(-1) - chuoi.at(-2) > 0, 'lần đẩy vào đúng phút');
+  const cuoi = mot.tu + (mot.nen.length - 1) * P; assert.ok(cuoi <= mot.nay && mot.nay - cuoi < P, 'dừng ở phút hiện tại');
+  const theo = new Map((await nen(Date.now() - 1440 * P, 1)).j.nen.map((x, i, a) => [cuoi - (a.length - 1 - i) * P, x]));
+  for (const phut of [5, 15, 30, 60, 240, 1440]) for (const lech of [-420, 240, -330]) {
+    const r = (await nen(Date.now() - 1000 * P, phut, lech)).j; assert.equal((r.tu / P - lech) % phut, 0, 'mốc nến chẵn theo giờ người xem');
+    r.nen.forEach((x, i) => {
+      const con = []; for (let k = 0; k < phut; k++) { const y = theo.get(r.tu + (i * phut + k) * P); if (y) con.push(y); }
+      if (r.tu + i * phut * P < Math.min(...theo.keys())) return;
+      assert.deepEqual(x, [con[0][0], Math.max(...con.map(y => y[1])), Math.min(...con.map(y => y[2])), con.at(-1)[3]]); if (i) assert.equal(x[0], r.nen[i - 1][3], 'mở = đóng nến trước');
+    });
+  }
+  assert.equal((await nen(Date.now() - 30 * NGAY, 60)).j.nen.length, 721);
+  const xa = (await nen(Date.now() + 5 * NGAY, 5)).j; assert.equal(xa.nen.length, 1); assert.ok(xa.tu <= xa.nay, 'hỏi tương lai chỉ được nến hiện tại');
+  for (const [a, b, c] of [[0, 1440], [Date.now() - 3 * NGAY, 1], [Date.now(), 7], [Date.now(), 0], ['x', 5], ['', 5], [Date.now(), 5, 1.5], [Date.now(), 5, 1e6], [Date.now(), 5, '']]) assert.equal((await nen(a, b, c)).status, 400, `${a} ${b} ${c}`);
+  assert.equal(JSON.stringify([p.chip(), m.app.q('SELECT COUNT(*) n FROM dt_day').get().n]), truoc);
+  const web = (await p.raw('dautu-bieudo.js')).chu; assert.match(web, /không ảnh hưởng mức trả của gói/); assert.doesNotMatch(web, /https?:\/\//);
 });
 
 test('hợp đồng của tài khoản đã tự xóa không còn chiếm trần phải trả; bị khóa thì vẫn tính', async t => {

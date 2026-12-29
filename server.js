@@ -11,7 +11,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
 const { soi, giu } = require('./soi.js');
 const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
-const PT = require('./phongthu.js'), PQ = require('./phanquyen.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js'), { taoCaptcha, canhDangKy } = require('./captcha.js');
+const PT = require('./phongthu.js'), PQ = require('./phanquyen.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js'), { taoCaptcha, canhDangKy } = require('./captcha.js'), { taoMayChu } = require('./cauhinh-may.js');
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
@@ -305,13 +305,15 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0, giuChip = false, captcha = false } = {}) { // dev: chi dev.js truyen vao. captcha: LIVE hoi captcha luc dang ky khi can (CAPTCHA_DANG_KY); ban DEV co cong tac rieng o dev.js. giuChip: LIVE may chu giu chip (MAY_CHU_GIU_CHIP), mac dinh tat
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0, giuChip = false, captcha = false, mayChu = taoMayChu({ dir, laDev: !!dev }) } = {}) { // mayChu: may-chu.json trong thu muc du lieu (cauhinh-may.js).
+  // dev: chi dev.js truyen vao. captcha: LIVE hoi captcha luc dang ky khi can (CAPTCHA_DANG_KY); ban DEV co cong tac rieng o dev.js. giuChip: LIVE may chu giu chip (MAY_CHU_GIU_CHIP), mac dinh tat
   if (giuChip && dev) throw new Err(400, 'giuChip chỉ dành cho bản LIVE: bản DEV đã giữ chip ở máy chủ.');
   const store = openDb(dir, dev ? { laDev: true } : { giuChip: !!giuChip, ...(giuChip && { soCai: require('./socai.js').moSoCai }) }), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
+  const LIM = { register: mayChu.mo.dangKyMoiGio, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
+  const moLuc = Date.now(), baoTri = () => { const chu = mayChu.baoTri(); if (chu) throw new Err(403, chu, { baoTri: true }); }; // goi truoc khi nhan cuoc, nap moi. 403 nhu tro tam dong: trinh duyet khong tu gui lai
   let khoaVi = dev?.khoaVi; // cac muc trinh duyet duoc luu khi vi khoa
   const tungGiu = !dev && giuChipLuc(q) === false; // da bat roi tat: con tab mo tu luc bat, chi gui cai dat
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
@@ -500,7 +502,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
   const routes = {
     'GET /api/state': pub(0, c => {
-      const p = playerOf(c), out = { moiTruong: MOI, ban: BAN, ...(khoaVi && { khoaVi }), cfg: publicCfg(), user: null };
+      const p = playerOf(c), out = { moiTruong: MOI, ban: BAN, ...(khoaVi && { khoaVi }), ...(mayChu.baoTri() && { baoTri: mayChu.baoTri() }), cfg: publicCfg(), user: null };
 /*{DEV*/      const kmTile = p && dev?.kmCho ? dev.kmCho(store, p.id) : null; // ti le rieng va khuyen mai giam ti le tra (chi ban DEV): chi tro khac muc chung
       if (kmTile) out.cfg = { ...out.cfg, kmTile };
 /*LIVE:}*/      if (!p) return out;
@@ -512,6 +514,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       try { q('SELECT json FROM config').get().json; q('SELECT id FROM players LIMIT 1').get(); } catch (e) { console.error(e); return send(c.res, 503, { trangThai: 'hong' }); }
       return { trangThai: 'on' };
     }),
+    // Chi doc, cho cong cu ngoai: khong noi gi ve dia chi, thu muc hay gia tri cau hinh khac
+    'GET /api/may-chu/trang-thai': pub(0, () => { const chu = mayChu.baoTri(); return { moiTruong: MOI, ban: BAN, chayGiay: Math.floor((Date.now() - moLuc) / 1000), baoTri: !!chu, ...(chu && { thongBao: chu }) }; }),
     'GET /api/nohu': pub(0, c => {
       if (!coTin) return { tat: true };
       const tu = Number(c.query.get('tu')) || mocTin, han = Date.now() - 60000; // lan hoi dau chi lay moc, khong hien tin cu
@@ -679,7 +683,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], /*{DEV*/mucNguoi: dev && ((pid, id) => dev.mucLive(store, cfg(), pid, id)), /*LIVE:}*/chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], /*{DEV*/mucNguoi: dev && ((pid, id) => dev.mucLive(store, cfg(), pid, id)), /*LIVE:}*/chan: (...x) => { baoTri(); dev?.chan(...x); }, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro });
   Object.assign(routes, qt.routes);
@@ -687,20 +691,21 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, pt.routes);
   store.cheDo.khiLech = () => pt.bao('che_do', true, 'Có máy chủ khác đã đổi chế độ giữ chip trên cùng dữ liệu. Máy chủ cũ còn chạy đang từ chối mọi lệnh: hãy tắt nó, chỉ để một máy chủ.');
   Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino, nghi })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino, nghi, baoTri })); qt.noiDev(); }
   // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cu-Dev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
   if (giuChip) {
     const V = require('./vi.js'), chung = { store, Err, player, mine, putW, chot: qt.luu, ghiNghi }; khoaVi = { cai: V.CAI, ve: V.VE };
     Object.assign(routes, V.gan({ ...chung, admin, getPlayer, day, phat: qt.phat, tuChoi: full }).routes,
-      require('./choi.js').taoChoi({ ...chung, skTien, countPlays, publicCfg, lim, nghi, cb: require('./congbang.js').taoCongBang({ store, Err }), onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }) }).routes);
+      require('./choi.js').taoChoi({ ...chung, skTien, countPlays, publicCfg, lim, nghi, baoTri, cb: require('./congbang.js').taoCongBang({ store, Err }), onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }) }).routes);
   }
   // Phan them: LIVE chi co ma khoi phuc. DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [], canhDk = canhDangKy({ lim, LIM, bao: pt.bao }), capLive = dev ? null : taoCaptcha({ lim, LIM, Err, pub, can: c => captcha && canhDk.can(c) });
   // Goi truoc khi noi ten con hay het. Tra ve ham nha cho khi dang ky khong thanh. LIVE dem ngay luc nay nen gui song song khong lot
   const hoiMa = c => { if (dev) return dev.kiemDangKy(c); const a = capLive.kiem(c), b = canhDk.giu(c); return () => { a(); b(); }; };
   if (capLive) { Object.assign(routes, capLive.routes); them.push(require('./makhoiphuc.js').gan({ store, Err, player, pub, lim, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM })); }
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao, casino, GAMES })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao, mayChu, baoTri, casino, GAMES })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
+  them.forEach(x => x.boc?.(routes)); // boc duong cua phan khac, khi moi phan da khai xong
 
   // --- HTTP ---
   // Duong dan -> tep duoc phat; html cua DEV con duoc chen them ma cua tung phan
@@ -719,7 +724,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     return isObj(v) ? v : bad();
   }
   // Chu (html, js, css) giu san trong bo nho, moi kieu nen chi nen mot lan; tep doi thi doc lai. Anh da nen san, chi doc khi can gui
-  const kho = new Map();
+  const kho = new Map(), cacheAnh = () => { const s = mayChu.lay('cacheAnhGiay'); return s ? `public, max-age=${s}` : 'no-cache'; };
   async function phatTep(req, res, f, dung) {
     const file = path.join(ROOT, f), st = await fs.promises.stat(file), dau = `${st.mtimeMs}-${st.size}`, phong = f.endsWith('.woff2'), anh = phong || f.endsWith('.webp');
     let m = anh ? null : kho.get(f);
@@ -729,13 +734,13 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       kho.set(f, m);
     }
     const tag = anh ? `W/"${dau}"` : m.tag;
-    // Anh dung lai 1 gio khong can hoi; chu thi luon hoi lai (304 neu chua doi) de ban cap nhat hien ngay
-    const h = { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': phong ? PHONG_CACHE : anh ? 'public, max-age=3600' : 'no-cache', ETag: tag, ...(anh ? {} : { Vary: 'Accept-Encoding' }) };
+    // Anh dung lai (cacheAnhGiay, mac dinh 1 gio) khong can hoi; chu thi luon hoi lai (304 neu chua doi) de ban cap nhat hien ngay
+    const h = { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': phong ? PHONG_CACHE : anh ? cacheAnh() : 'no-cache', ETag: tag, ...(anh ? {} : { Vary: 'Accept-Encoding' }) };
     if (khop(req.headers['if-none-match'], tag)) { delete h['Content-Type']; res.writeHead(304, h); return res.end(); }
     let data;
     if (anh) data = req.method === 'HEAD' ? null : await fs.promises.readFile(file);
     else {
-      const k = kieuNen(req.headers['accept-encoding']), goc = m.ban[''];
+      const k = mayChu.lay('nen') ? kieuNen(req.headers['accept-encoding']) : '', goc = m.ban[''];
       if (k) { h['Content-Encoding'] = k; m.ban[k] ??= k === 'br' ? br(goc, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }) : gz(goc); }
       data = await m.ban[k];
     }
@@ -763,8 +768,10 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}" data-ban="${BAN}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
       if (!dev) return await phatTep(req, res, f, d => { const s = dung(boDevTep(f, d)); return giuChip ? chen(f, s) : s; }).catch(mat);
-      const data = chen(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': f.endsWith('.woff2') ? PHONG_CACHE : 'no-cache' });
+      let data = chen(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
+      const anh = f.endsWith('.webp'), k = !anh && !f.endsWith('.woff2') && mayChu.lay('nen') ? kieuNen(req.headers['accept-encoding']) : ''; // DEV: hai muc nay tat san
+      if (k) data = await (k === 'br' ? br(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }) : gz(data));
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': f.endsWith('.woff2') ? PHONG_CACHE : anh ? cacheAnh() : 'no-cache', ...(k && { 'Content-Encoding': k, Vary: 'Accept-Encoding' }) });
       return res.end(req.method === 'HEAD' ? undefined : data);
     }
     const r = Object.hasOwn(routes, `${req.method} ${p}`) && routes[`${req.method} ${p}`];
@@ -828,7 +835,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   });
   // Goi thang listen('0.0.0.0') voi ban DEV cung bi dong lai
   if (dev) server.on('listening', () => { const d = server.address()?.address; if (!PT.tuMayNay(d)) { server.close(); server.emit('error', new Err(403, `Bản DEV chỉ được nghe trên máy này (127.0.0.1), không được mở ra ${d}.`)); } });
-  return { ...store, server, routes, captcha: capLive, maCaptcha: id => capLive?._ma(id), phatNoHu, qt, casino, pt, nghi, close: async () => { await Promise.all([nghi?.dong(), capLive?.dong(), dev?.dong?.()]); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, mayChu, captcha: capLive, maCaptcha: id => capLive?._ma(id), phatNoHu, qt, casino, pt, nghi, close: async () => { await Promise.all([nghi?.dong(), capLive?.dong(), dev?.dong?.()]); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
@@ -844,7 +851,7 @@ async function hoiMatKhau() {
   return pass;
 }
 async function main([cmd, ...args]) {
-  let ch; try { ch = require('./cauhinh.js').cauHinh(); } catch (e) { throw new Err(400, e.message); } // dia chi, ten mien, thu muc du lieu: mot cho
+  let ch, mayChu; try { const { cauHinh } = require('./cauhinh.js'); mayChu = taoMayChu({ dir: cauHinh().dir }); ch = cauHinh(process.env, undefined, mayChu.choEnv()); } catch (e) { throw new Err(400, e.message); } // dia chi, ten mien, thu muc du lieu: mot cho
   const { dir, host, port, https, proxy, hosts } = ch; if (ch.tz) process.env.TZ = ch.tz;
   if (cmd === '--tao-admin') {
     if (args.length !== 1) throw new Err(400, 'Dùng: node server.js --tao-admin <tên>. Mật khẩu sẽ được hỏi sau, đừng ghi vào dòng lệnh.');
@@ -899,7 +906,7 @@ async function main([cmd, ...args]) {
       const r = await require('./chuyenvi.js').chuyen({ dir, bat: ch.giuChip, create, openDb, Err, ghiNghi, saoLuu: SL.saoLuu });
       console.log(`Đã chuyển sang chế độ ${ch.giuChip ? 'máy chủ' : 'trình duyệt'} giữ chip: đóng ${r.van} ván dở, hoàn ${r.chip.toLocaleString('vi-VN')} chip${r.ket ? `, ${r.ket} ván không hoàn được (xem Nghi vấn)` : ''}. Bản sao trước khi chuyển: ${r.tep}`);
     } }
-  const app = create({ dir, giuChip: ch.giuChip, captcha: ch.captcha, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl), saoLuuGio: ch.saoLuuGio });
+  const app = create({ dir, mayChu, giuChip: ch.giuChip, captcha: ch.captcha, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl), saoLuuGio: ch.saoLuuGio });
   let dungLich = () => {};
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {

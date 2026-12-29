@@ -76,7 +76,7 @@ PLAY.lieng = msg => {
     for (const [id, nuoc] of [['lgUp', 'up'], ['lgTheo', 'theo'], ['lgTo', 'to']]) $(id).onclick = e => {
       if (lgChamDoi(e) || vanHet('lieng', g)) return;
       const them = LG_THEM[nuoc] * g.muc;
-      if (them && !pay(them)) return PLAY.lieng(need);
+      if (them && !pay(them, 'lieng')) return PLAY.lieng(need);
       settle('lieng', g.bet + them, lgDi(g, nuoc));
       lgDien(g);
     };

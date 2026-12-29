@@ -3,9 +3,9 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { dongGoi } = require('../dong-goi.js');
 
 const MOC = { // sha256 cua tep sau dong-goi tren nhanh goc (52df068), truoc tinh nang nay
-  "choi.js": "eff8829b66bdc6fca771ddff43d853d129c16b85e6000edb23ca1f2c94954226",
+  "choi.js": "f5f3051f5624c1f1dfc2737e1d8f7d6fdc8d8cbd3a65862222e8a52b29d419d5",
   "live.js": "d54a8c08a8bce7fdae2851de16f81302e1c16001937073d501a21f461ab49e65",
-  "server.js": "ff7ab2bca88d47bb3e0e8e2ac92e6453f42e313d1164f73bc9020531d549b8d3",
+  "server.js": "0a6e4bcdc179ab36bf1991930955d87ec80cbf78d5354496b9246d975329fd9c",
   "congbang.js": "29459c891f538076c74f0ff37aaf1a0f03d6c393bfc9bb2178be718b0032dd97",
   "tinhlai.js": "540e57f87083360935f331a44361a3713b251eedc9c5d2bc5b8f4a9acf91a368",
   "g/tile.js": "01d53cd7dc6ee64d59caf184cc37ef970de49d44657c5fb5c485c0c638d86294",
@@ -14,7 +14,7 @@ const MOC = { // sha256 cua tep sau dong-goi tren nhanh goc (52df068), truoc tin
   "g/tienlen.js": "3fc3b47bc1d3620ccdd597f5b57e6f4c16c052abccb042b4353eeefdd9b58180",
   "g/demla.js": "9a354b2f843410dc94e11e81c2d496de5c3b9664678532cded62c5d670ed133e",
   "g/phom.js": "a8785aaa6e6b2a618aec9f4606a9d10caff69d4b93075b8f93cfc4cd02da9cc9",
-  "g/lieng.js": "17e2cd619d61b83535de660f1c54242f6fb578518beef9d56b9b45354842f55c",
+  "g/lieng.js": "a35a9ef07bf71665564123049fcd7aa993caf17a367cfbc7e289e95b9ee44e38",
   "g/maubinh.js": "4b37978bf4c87b74398d2662522e869aee2c390916eefd4a7a0ffa1deead96d2",
   "games.js": "a3845a8e4501a985be521fc3b2c0181310c9b5847badf206b860eb39a82e71b7",
   "g/live.js": "b84ec65605ee143ea6bd4fcc94c4485f8de4464d69dae6b299b8d46479ed67c4",

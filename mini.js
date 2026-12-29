@@ -267,7 +267,7 @@ PLAY.hainhip = (msg = '') => {
     if (on ? vanHet('hainhip', g) : vanDang('hainhip')) return;
     const tu = hdO(hdChon());
     const mul = on ? hnMul(g.d[0], tai) : hnDau();
-    if (!pay(stake)) return PLAY.hainhip(need);
+    if (!pay(stake, 'hainhip')) return PLAY.hainhip(need);
     if (on) { g.bets.push({ tai, n: stake, m: mul }); finish(); return hdChip(tu, $(tai ? 'tai' : 'xiu'), { n: 3, ms: 300 }); }
     w.live.hainhip = { d: [rnd(6) + 1], bets: [{ tai, n: stake, m: mul }], ...window.tileMoi?.('hainhip') }; save(); hnNhip1(tu, tai);
   };

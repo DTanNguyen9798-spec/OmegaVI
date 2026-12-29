@@ -321,7 +321,7 @@ const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1,
 const rutHu = (tro, h, dat, tra, r) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
 
 // Phan tren ham taoChoi la luat: tinhlai.js gui nguyen van cho trang /toi tinh lai van. Dung de bi mat hay viec cua may chu o tren do
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, /*{DEV*/cuDev = null, /*LIVE:}*//*{DEV*/mucNguoi = null, cfgCa = null, /*LIVE:}*/chot = () => {}, onHu = () => {}, lim = null, cb = null, chan = () => {}, traVe = () => {}, ghiNghi = () => {}, nghi = null, rnd = n => crypto.randomInt(n) }) { // nghi: maynghi.js, may nghi nuoc o luong phu; khong truyen thi may nghi ngay trong giao dich. cb: congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, /*{DEV*/cuDev = null, /*LIVE:}*//*{DEV*/mucNguoi = null, cfgCa = null, /*LIVE:}*/chot = () => {}, onHu = () => {}, lim = null, cb = null, chan = () => {}, baoTri = () => {}, traVe = () => {}, ghiNghi = () => {}, nghi = null, rnd = n => crypto.randomInt(n) }) { // nghi: maynghi.js, may nghi nuoc o luong phu; khong truyen thi may nghi ngay trong giao dich. cb: congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
 /*{DEV*/  // cuDev { sap, tay, epSo, xong }: cong cu ep bai, chi dev.js va dev/may-gia.js truyen. Khong truyen thi khong co duong nao ep duoc ket qua: van nao cung rut ngau nhien, kb luon null
   //   epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
   //   tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
@@ -465,6 +465,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (viec === 'mo') {
       if (g) return lai(); // truoc kiem tra tat tro: van do van phai lay lai duoc de choi not
       if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
+      baoTri(); // chi chan van moi: van do va lenh gui lap da di qua o tren
       const cuTrinhDuyet = w.live[tro]; // van do cu do trinh duyet giu: ghi de la mat chip dang cuoc
       if (cuTrinhDuyet && !cuTrinhDuyet.done && !cuTrinhDuyet.may) loi(400, 'Còn ván đang dở, chơi nốt đã.');
       them = luat.mo.dat(cuoc);
@@ -589,6 +590,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     } else {
       if (g.treo) loi(400, QUA_LON); // no hu cua me chua tra duoc: phai keo luoi nhan truoc, ban tiep la doi cho rut hu trong day so
       if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
+      baoTri(); // keo luoi thi van duoc
       if (cu && !cu.done && !cu.may) loi(400, 'Còn ván đang dở, chơi nốt đã.'); // me cu do trinh duyet giu
       theoCa(tro, cfg, () => {
 /*{DEV*/        // Bien lai va thong ke ghi mot muc cho ca me: muc rieng (khuyen mai, ti le rieng) bat dau, doi hay het giua me thi phai keo luoi truoc. Muc chung doi thi nhu cu.
@@ -668,6 +670,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (CA_TRO.includes(tro)) return banCa(c, p, ma, tro, cuoc);
     const luat = typeof tro === 'string' && Object.hasOwn(LUAT, tro) ? LUAT[tro] : loi(404, 'Trò này chưa chạy ở máy chủ.');
     const cfg = publicCfg(); if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
+    baoTri();
     const dat = cuoc !== null && typeof cuoc === 'object' ? luat.kiem(cuoc) : 0;
     if (!dat) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
     const w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), tile = /*{DEV*/mucNguoi?.(store, cfg, p.id, tro) ?? /*LIVE:}*/cfg.tile?.[tro];
