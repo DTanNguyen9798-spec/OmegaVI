@@ -1,0 +1,46 @@
+/* Sảnh máy tính và điện thoại ngang (chỉ DEV): trò chơi hiện ngay màn đầu, dùng bề ngang màn hình */
+@media(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:600px){
+html[data-moi=DEV] main{max-width:1180px;display:flex;flex-direction:column;padding-bottom:84px}
+html[data-moi=DEV] main>*{order:1;min-width:0}
+html[data-moi=DEV] main>header{order:0}
+html[data-moi=DEV] main>.khung{order:0;margin:8px 0 0}
+html[data-moi=DEV] main>.ticker{order:2}
+html[data-moi=DEV] main>.banner{order:2;margin-top:8px}
+html[data-moi=DEV] main>.tabs{margin:8px 0 0}
+html[data-moi=DEV] #lobby{display:flex;flex-direction:column}
+html[data-moi=DEV] #lobby h2.sec{margin:8px 0}
+html[data-moi=DEV] #lobby>.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+/* Casino Live xuống sau kệ Đề xuất, trước Khám phá */
+html[data-moi=DEV] #lobby>.lvs{order:1}
+html[data-moi=DEV] #lobby>h2.sec~h2.sec,html[data-moi=DEV] #lobby>h2.sec~h2.sec+.games{order:2}
+html[data-moi=DEV] #lobby .lvc-day:not(:has(.lvc-rong)){grid-template-columns:repeat(auto-fit,minmax(160px,220px));justify-content:center}
+/* Thanh dưới gộp một hàng để không che ô trò */
+html[data-moi=DEV] .bottom{max-width:1180px;display:flex;align-items:flex-end;justify-content:center;gap:10px}
+html[data-moi=DEV] .filters{margin:0 0 6px;flex:0 1 380px;align-items:center}
+html[data-moi=DEV] .bottom nav{flex:0 1 640px;display:flex;justify-content:space-around;align-items:center;gap:8px;padding:5px 10px;border-radius:20px 20px 0 0}
+html[data-moi=DEV] .bottom nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;white-space:nowrap}
+html[data-moi=DEV] .bottom nav .big{padding:4px 14px}
+html[data-moi=DEV] .bottom nav :is(img,svg){width:34px;height:34px;margin:0}
+html[data-moi=DEV] .k-bong{bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+/* Máy tính: bảng quảng bá thấp hơn, nằm dưới tab trò chơi */
+@media(min-width:900px) and (min-height:501px){
+html[data-moi=DEV] main>.banner{order:0;height:150px}
+html[data-moi=DEV] main>.ticker{order:0}
+}
+/* Điện thoại ngang: đầu trang và lối tắt chung một hàng */
+@media(orientation:landscape) and (max-height:500px) and (min-width:600px){
+html[data-moi=DEV] main{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:10px;padding-top:6px}
+html[data-moi=DEV] main>*{grid-column:1/-1;grid-row:auto}
+html[data-moi=DEV] main>header{grid-column:1;grid-row:1;gap:10px}
+html[data-moi=DEV] main>header h1{display:none}
+html[data-moi=DEV] main>.khung{grid-column:2;grid-row:1;margin:0;align-self:center}
+html[data-moi=DEV] .k-dautu small{display:none}
+html[data-moi=DEV] main>:not(header,.khung){order:1}
+html[data-moi=DEV] main>:is(.ticker,.banner){order:2}
+html[data-moi=DEV] .tabs button{min-height:40px;padding-block:4px}
+html[data-moi=DEV] #lobby h2.sec{margin:4px 0;font-size:17px}
+html[data-moi=DEV] #lobby>.games{gap:10px}
+html[data-moi=DEV] #lobby .play b{font-size:14px}
+html[data-moi=DEV] #lobby .mixa .tile:is(:nth-child(1),:nth-child(4)) b{font-size:19px}
+}

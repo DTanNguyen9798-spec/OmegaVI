@@ -101,7 +101,7 @@
 @media(max-width:819px){#devThe{position:static;display:block;writing-mode:horizontal-tb;margin:0 0 8px;padding:3px 7px;line-height:34px;border-radius:12px;text-align:center}}`;
   css.textContent += `
 #devBang{position:sticky;top:0;z-index:30;margin:0 44px 8px;text-align:center;font-weight:800;font-size:14px}#devBang:empty{display:none}
-#devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(#devBang:not(:empty)){--db:58px}\n#dlg:has(#devBang:not(:empty))>#noHu{top:54px}\n@media(max-height:500px) and (min-width:600px){#dlg:has(#devBang:not(:empty))>#noHu{top:4px;left:calc(50% + 62px);translate:none;max-width:calc(50vw - 124px)}#dlg:has(#devBang:not(:empty))>#noHu strong{font-size:17px}}
+#devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(#devBang:not(:empty)){--db:58px}
 :is(.g-baccarat,.g-longho)[open]:has(#devBang:not(:empty)) #body{height:calc(100dvh - 58px)}
 #devBang button{min-height:44px;margin:3px;padding:6px 12px;border-radius:12px;border:2px solid #ffd23e;background:#1a0745;color:#ffe27a;font:inherit;cursor:pointer}
 #devBang button.chon{background:#ffd23e;color:#2a0a4a}#devBang div{max-height:46vh;overflow:auto;margin-top:4px;padding:8px;border-radius:14px;background:#0d0326f2;border:2px dashed #ffd23e;text-align:left}

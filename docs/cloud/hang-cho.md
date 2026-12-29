@@ -8,6 +8,14 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
 - Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
 
+## Sảnh và trò hẹp theo phân tích tham khảo (29/12) — XONG DEV, CHƯA GỘP main
+- Việc 1: sảnh máy tính (từ 900px) và điện thoại ngang: kệ Đề xuất ở màn đầu, rộng tới 1180px, 6 cột, thanh dưới một hàng, Casino Live nằm sau Đề xuất (`g/sanh.css`).
+- Việc 2: Thần Tài, Poker Đổi Bài trên máy tính chia hai cột.
+- Việc 4: cột dừng lần lượt đã có sẵn; thêm loé đường trúng Thần Tài (trước đây vẽ lúc còn ẩn) và loé ô trúng Kho Ngọc Cổ. Không đổi kết quả, tỉ lệ.
+- Bảng nổ hũ DEV: thu gọn cạnh nút "Thử kết quả"; Keno, Tài Xỉu, Đảo Kho Báu, Leo Tháp, Phỏm màn hẹp thì xuống đáy.
+
+Đã tự chọn (chủ dự án review): mọi luật CSS mới chỉ chạy khi `data-moi=DEV`, LIVE giữ như cũ; trên sảnh rộng Casino Live đứng sau kệ Đề xuất.
+
 ## Ca `ca-2812-0415` (28/12, từ 04:15 UTC): nạp giả lập 1.000 đ = 1 chip (DEV) — XONG DEV, CHƯA GỘP
 Đã làm (commit bf016cc … 5ef8e06, đã push; không merge main):
 - Đơn vị đồng: 1 chip = 1.000 đ, quản trị chỉnh tỉ giá nạp và rút; trang nạp/rút ghi "1 chip = X đ". Dữ liệu cũ (dv='xu') hiện nhãn "đơn vị cũ", không đọc thành đồng.

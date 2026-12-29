@@ -8,7 +8,7 @@ const TRANG = ['index.html', 'admin.html', 'bieutuong.svg', 'phong.js', 'style.c
 const G = [
   'gop.js', 'gopma.js', 'gopma.css', 'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'lieng.css', 'lieng.js', 'maubinh.css', 'maubinh.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
   'caothe.css', 'caothe.js', 'cuaso.css', 'cuaso.js', 'demla.js', 'samloc.js', 'dien.css', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',
-  'leothap.js', 'live.css', 'live.js', 'loi.js', 'longho.css', 'luoi.css', 'luoi.js', 'net.js', 'ngang.css', 'nohu.css', 'nohu.js', 'phom.css', 'phom.js',
+  'leothap.js', 'live.css', 'live.js', 'loi.js', 'longho.css', 'luoi.css', 'luoi.js', 'net.js', 'ngang.css', 'nohu.css', 'nohu.js', 'phom.css', 'phom.js', 'sanh.css',
   'phu.js', 'poker.css', 'poker.js', 'pokerdoi.css', 'pokerdoi.js', 'quangcao.css', 'quangcao.js', 'quay.css', 'quay.js', 'loto.css', 'loto.js', 'duathu.css', 'duathu.js', 'sanhqt.css', 'sanhqt.js',
   'sanhsong.js', 'sicbo.css', 'sicbo.js', 'slot.css', 'slot.js', 'so.css', 'so.js', 'sukien.css', 'sukien.js', 'taixiu.css', 'taixiu.js', 'thabi.css',
   'thabi.js', 'thantai.css', 'thantai.js', 'thu.js', 'tienlen.css', 'tienlen.js', 'tile.js', 'trong.css', 'vongquay.css', 'vongquay.js',
