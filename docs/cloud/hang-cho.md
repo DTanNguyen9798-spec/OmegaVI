@@ -4,6 +4,9 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
+## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): đang làm
+Đã nhận: (a) dịch câu DEV mới (chat, bàn chung, phòng, biên lai); (b) trang minh bạch và dò bất thường đọc ván phòng chung; (c) lỗi bố cục còn treo (Tài Xỉu, Keno, Baccarat, Tiến Lên ngang); (d) trang Chuyển giả lập báo sai "Đã chuyển"; (e) ô số Roulette Live ở màn dọc 360px. Mục 3 của bàn chung đợt 2 không làm (xem ca `ca-2912-1315`).
+
 ## ƯU TIÊN: nạp giả lập mới (chủ dự án giao 28/12/2026)
 Đề bài đầy đủ: `docs/cloud/viec-nap-lenh.md`. Làm TRƯỚC các mục khác, CHỈ DEV, một phiên nhận (ghi "đã nhận" vào đây và push trước khi làm để khỏi trùng). Phiên này đụng `naprut*`, `cuahang*`, `khuyennap.js`: gộp bản mới nhất trước.
 - Đã nhận (28/12, phiên điều phối `dem-2712`; 04:15 UTC phiên `ca-2812-0415` nhận lại vì `dem-2712` không có dấu hiệu từ 03:22 UTC): agent nạp giả lập, đụng `naprut*`, `nganhang*`, `cuahang*`, `qt-naprut.js`, `khuyennap.js` (chỉ phần đơn vị), `dkcuoc.js` (chỉ phần đơn vị). Sau khi xong: một agent khác phải review trước khi chủ dự án nhận.
