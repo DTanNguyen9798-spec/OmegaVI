@@ -24,7 +24,8 @@ test('Casino Live màn thấp: bánh xe, bát đĩa thấy được lúc khóa, 
   for (const [ban, w, h] of [['roulette', 360, 640], ['roulette', 360, 700], ['roulette', 320, 568], ['roulette', 640, 360], ['roulette', 844, 390], ['sicbo', 640, 360], ['sicbo', 844, 390]]) {
     const ten = `${ban} ${w}x${h}`;
     const dat = (await do_(ban, w, h, 'dat')).dau;
-    assert.ok(!dat.thay || (h > 659 && dat.cao >= 80), `${ten} đặt cược: còn hiện cao ${dat.cao}`); // hoac an han, hoac du nhin (tu 80px) assert.ok(dat.o >= 40, `${ten}: ô cao ${dat.o}`); assert.equal(dat.tran, 0, ten);
+    assert.ok(!dat.thay || (h > 659 && dat.cao >= 80), `${ten} đặt cược: còn hiện cao ${dat.cao}`); // hoac an han, hoac du nhin (tu 80px)
+    assert.ok(dat.o >= 40, `${ten}: ô cao ${dat.o}`); assert.equal(dat.tran, 0, ten);
     for (const [pha, dien] of [['khoa', false], ['mo', true], ['mo', false]]) {
       const { dau, sau } = await do_(ban, w, h, pha, dien), o = `${ten} ${pha}${dien ? ' đang diễn' : ''}`;
       assert.ok(dau.thay && dau.cao >= (dat.thay ? 80 : 150), `${o}: cao ${dau.cao}`); assert.ok(dau.day <= dau.duoi, `${o}: ${dau.day} đè thanh dưới ${dau.duoi}`); assert.equal(dau.cham, 'none', o); assert.equal(dau.tran, 0, o);
