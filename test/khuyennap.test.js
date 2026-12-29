@@ -309,3 +309,17 @@ test('quản trị sửa khuyến mãi ngay trước lúc bấm nhận: báo xem
   for (const sai of [[], 'x', [1, 2], [null]]) assert.equal((await nhan(sai)).status, 409);
   const moi = await dau(); assert.equal((await nhan(moi)).status, 200); assert.equal((await nhan(cu)).j.trung, true, 'gửi lại sau khi đã nhận thì trả kết quả cũ');
 });
+
+test('vòng chung Tài Xỉu, Lô Tô: ván mở trước lúc nhận khuyến mãi không tính, ván sau tính đúng một lần, ván chơi một mình vẫn tính', async t => {
+  const to = '1.12.23.34.45.2.13.24.35.46.3.14.25.36.47';
+  for (const [i, [ban, cua]] of [['taixiu', { tai: 4000 }], ['loto', { [to]: 4000 }], ['baucua', { bau: 4000 }]].entries()) {
+    const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('vong_' + i), gd = await a.nap(p, 100000), v = Date.now() - 5000;
+    // Da dat, chua mo van thi bam nhan; van chot sau luc nhan
+    const dat = v => m.q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, ?, ?, ?, 4000)').run(v, ban, p.id, JSON.stringify(cua)), chot = v => m.q('UPDATE lv_cuoc SET tra = 0 WHERE van = ? AND ban = ?').run(v, ban);
+    dat(v); assert.equal((await p.nhan(gd, [id])).status, 200); chot(v); await m.xong(); assert.equal(p.dong()[0].da, 0, ban + ': ván mở trước lúc nhận');
+    const sau = Date.now() + 1; dat(sau); chot(sau); await m.xong(); assert.equal(p.dong()[0].da, 4000, ban + ': đúng một lần');
+    assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_lv').get().n, 0);
+    if (ban !== 'baucua') { p.van(ban, 1000); await m.xong(); assert.equal(p.dong()[0].da, 5000, ban + ': một mình'); }
+    await m.dong();
+  }
+});

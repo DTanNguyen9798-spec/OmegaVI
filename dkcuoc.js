@@ -32,16 +32,19 @@ function gan({ db, q, tx }) {
   const meCa = `COALESCE((SELECT SUM(json_extract(g, '$.me.bet') - json_extract(g, '$.me.back')) FROM choi_do d JOIN players p ON p.id = d.pid AND p.created = d.tao WHERE d.pid = NEW.pid AND d.tro IN (${ds(CA_TRO)})), 0)`;
   const giuLai = `UPDATE nr_km_dot SET duoc = MIN(duoc, MAX(0, (SELECT so_chip FROM so_du WHERE pid = NEW.pid) - ${meCa}) + ${KN.vonGoi('NEW.pid')}) WHERE pid = NEW.pid;`; // von dang nam trong goi dau tu van la chip cua minh
   const coEp = q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get(); // van Live bi ep ket qua (live.js)
+  // Vong chung mot cua (Tai Xiu, Lo To) vao hang qua tro_nguoi, noi khong co luc mo van. nr_dk_km_lv ghi ma van truoc khi trigger so_lv_c2 cong tro_nguoi, hai trigger do doc roi xoa
+  const CHOT = `OLD.tra IS NULL AND NEW.tra IS NOT NULL AND NEW.hoan = 0${coEp ? ' AND NEW.ep = 0' : ''}`, VAN_LV = '(SELECT van FROM nr_km_lv WHERE pid = NEW.pid AND tro = NEW.tro)', XOA_LV = 'DELETE FROM nr_km_lv WHERE pid = NEW.pid AND tro = NEW.tro;';
   const TRIGGER = {
     nr_dk_thuong: `AFTER INSERT ON nguon_nguoi WHEN ${THUONG} AND NEW.vao > 0 BEGIN ${themCan('NEW.vao')} END`,
     nr_dk_thuong2: `AFTER UPDATE OF vao ON nguon_nguoi WHEN ${THUONG} AND NEW.vao > OLD.vao BEGIN ${themCan('NEW.vao - OLD.vao')} END`,
     nr_dk_van: `AFTER INSERT ON tro_nguoi WHEN NOT ${DANG} BEGIN ${troTinh('NEW.dat', 'NEW.tra')} END`,
     nr_dk_van2: `AFTER UPDATE OF dat, tra ON tro_nguoi WHEN NOT ${DANG} BEGIN ${troTinh('NEW.dat - OLD.dat', 'NEW.tra - OLD.tra')} END`,
-    nr_dk_km_van: `AFTER INSERT ON tro_nguoi WHEN NEW.dat > 0 AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', 'NULL', 'NEW.dat', 'NEW.tra')} END`,
-    nr_dk_km_van2: `AFTER UPDATE OF dat, tra ON tro_nguoi WHEN NEW.dat > OLD.dat AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', 'NULL', 'NEW.dat - OLD.dat', 'NEW.tra - OLD.tra')} END`,
+    nr_dk_km_van: `AFTER INSERT ON tro_nguoi WHEN NEW.dat > 0 AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', VAN_LV, 'NULL', 'NEW.dat', 'NEW.tra')} ${XOA_LV} END`,
+    nr_dk_km_van2: `AFTER UPDATE OF dat, tra ON tro_nguoi WHEN NEW.dat > OLD.dat AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', VAN_LV, 'NULL', 'NEW.dat - OLD.dat', 'NEW.tra - OLD.tra')} ${XOA_LV} END`,
     nr_dk_km_cua: `AFTER INSERT ON choi_van WHEN NEW.kb IS NULL AND NEW.dat > 0 AND NEW.tro IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', "json_extract(NEW.cuoc, '$.cua')", 'NEW.dat', 'NEW.tra')} END`,
-    nr_dk_km_live: `AFTER UPDATE OF tra ON lv_cuoc WHEN OLD.tra IS NULL AND NEW.tra IS NOT NULL AND NEW.hoan = 0${coEp ? ' AND NEW.ep = 0' : ''} AND NEW.ban IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.ban', 'NEW.van', 'NEW.cua', 'NEW.dat', 'NEW.tra')} END`,
-    // NEW.ban IN CUA: vong chung Tai Xiu, Lo To (moi van mot cua) da vao hang qua tro_nguoi (nr_dk_km_van) nhu choi mot minh, chep nua la tinh hai lan
+    nr_dk_km_live: `AFTER UPDATE OF tra ON lv_cuoc WHEN ${CHOT} AND NEW.ban IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.ban', 'NEW.van', 'NEW.cua', 'NEW.dat', 'NEW.tra')} END`,
+    // Vong chung mot cua: chep o day nua la tinh hai lan, chi bao ma van de khuyennap.js bo van mo truoc luc nhan khuyen mai
+    nr_dk_km_lv: `BEFORE UPDATE OF tra ON lv_cuoc WHEN ${CHOT} AND NEW.dat > 0 AND NEW.ban NOT IN (${CUA}) AND ${DANG} BEGIN INSERT OR REPLACE INTO nr_km_lv VALUES(NEW.pid, NEW.ban, NEW.van); END`,
     // Dang giu khuyen mai nap ma nhan them chip (qua, cua hang, quan tri...): phan rut duoc khong vuot so chip con truoc luc nhan, de chip moi bi giu toi khi xong.
     // duoc khong giam khi thua nen thieu buoc nay thi thua sach roi nhan qua la rut duoc qua. so_chip: ca chip trong van do va ban Live; quantri.js cong so_chip SAU nguon_nguoi
     nr_dk_giu: `AFTER INSERT ON nguon_nguoi WHEN ${NHAN} AND NEW.vao > 0 BEGIN ${giuLai} END`,
@@ -53,6 +56,7 @@ function gan({ db, q, tx }) {
     nr_dk_xoa: `AFTER DELETE ON players BEGIN ${['nr_dk', 'nr_km', 'nr_km_dot', 'nr_km_cho', 'nr_km_tv'].map(b => `DELETE FROM ${b} WHERE pid = OLD.id;`).join(' ')} END`, // ma so co the duoc dung lai
   };
   db.exec(`CREATE TABLE IF NOT EXISTS nr_dk(pid INTEGER PRIMARY KEY, can INTEGER NOT NULL, da INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS nr_km_lv(pid INTEGER NOT NULL, tro TEXT NOT NULL, van INTEGER NOT NULL, PRIMARY KEY(pid, tro)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS nr_dk_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);`);
   const cau = () => { const x = JSON.parse(q('SELECT json FROM nr_dk_cau').get().json); return { ...CAU, ...x, he: { ...CAU.he, ...x.he } }; };
   const ghiCau = x => q('UPDATE nr_dk_cau SET json = ?').run(JSON.stringify(x));
