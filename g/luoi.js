@@ -2781,12 +2781,6 @@ function luSummary(L) {
   return `${luW('Kéo lưới', 'Thu quân')}: ${fmt(L.shots)} viên, bắn ${fmt(L.bet - (L.phi || 0))}, thu ${fmt(L.back)} chip. ${L.phi ? `Phí đổi pháo ${fmt(L.phi)} chip. ` : ''}${outcome(luLai(L))}.${got ? `<small>${got}</small>` : ''}`;
 }
 
-// Tuy chon do hoa ngay trong tro ban ca (cung mot cai voi muc Tinh nang o sanh)
-function luDoHoaHtml() {
-  const chon = window.DH?.chonHien?.() ?? 'auto', o = (v, t) => `<option value="${v}" ${chon === v ? 'selected' : ''}>${t}</option>`;
-  return o('auto', 'Tự động') + ['cao', 'vua', 'nhe'].map(k => o(k, window.DH?.ten?.(k) ?? k)).join('');
-}
-
 function luMo(id) {
   luQuit(); luVg = id;
   { const x = luSanh(); luSanhId = x.id; if (!x.muc.includes(luBet)) luBet = x.muc[0]; }
