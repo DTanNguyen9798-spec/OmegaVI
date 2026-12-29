@@ -115,11 +115,12 @@
     $('pb-vao').onclick = () => window.phongChung.gui('vao', { muc: stake });
     $('pb-rieng').onclick = () => { rieng = true; window.phongChung.dong(); $('dlg').classList.remove('pb'); goc(); };
   }
-  // Dong ho: toi luot thi hien tren ni (cho cua .tl-me), giua hai van thi hien tren nut
+  // Dong ho: toi luot thi dem tren nut Danh, giua hai van thi tren nut Van moi
   const gio = giay => {
-    const nut = $('pb-san'), me = document.querySelector('#body .tl-me');
-    if (nut) { const t = `${nut.dataset.chu}${giay > 0 ? ` · ${giay}s` : ''}`; if (nut.textContent !== t) nut.textContent = t; }
-    else if (me && document.querySelector('#body .tl-turn')) { const t = giay > 0 ? `Còn ${giay}s` : ''; if (me.textContent !== t) me.textContent = t; }
+    const nut = $('pb-san') || $('pb-danh'); if (!nut) return;
+    const chu = nut.id === 'pb-san' ? nut.dataset.chu : 'Đánh', hien = giay > 0 && (nut.id === 'pb-san' || document.querySelector('#body .tl-turn'));
+    const t = hien ? `${chu} · ${giay}s` : chu;
+    if (nut.textContent !== t) nut.textContent = t;
   };
   $('dlg').addEventListener('close', () => { rieng = false; chon.clear(); $('dlg').classList.remove('pb'); });
   PLAY.tienlen = msg => {
