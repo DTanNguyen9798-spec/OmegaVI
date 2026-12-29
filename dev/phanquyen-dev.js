@@ -1,7 +1,7 @@
 // Phan quyen cac muc chi co o ban DEV, noi them vao phanquyen.js (doc cach khai o do). Goi LIVE khong chep tep nay.
 const { m } = require('../phanquyen.js');
 const MUC = [
-  m('duyetlon', 'Số liệu và an toàn', 'Lệnh lớn chờ duyệt', { duyet: ['Duyệt lệnh lớn do người khác xin. Phải có cả quyền làm chính lệnh đó, và không ai tự duyệt lệnh của mình.', 'POST pt/duyet'] }),
+  m('duyetlon', 'Số liệu và an toàn', 'Lệnh lớn chờ duyệt', { duyet: ['Duyệt lệnh lớn do người khác xin. Phải có cả quyền làm chính lệnh đó, và chỉ Chủ được tự duyệt lệnh của mình.', 'POST pt/duyet'] }),
 
   m('phat', 'Bản DEV', 'Phát chip', { xem: ['Mức phát, thống kê, ước tính.', 'GET phat', 'GET phat/bc', 'POST phat/uoc'], sua: ['Đổi mức phát, hủy hẹn đổi mức.', 'POST phat', 'POST phat/huy'] }),
   m('hotro', 'Bản DEV', 'Hỗ trợ', { xem: ['Phiếu của người chơi, mẫu trả lời, báo cáo.', 'GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao'], sua: ['Trả lời, giao việc, đổi trạng thái phiếu.', 'POST ht/traloi', 'POST ht/sua'] }),

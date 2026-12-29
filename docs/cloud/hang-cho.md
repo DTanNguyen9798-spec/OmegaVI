@@ -507,6 +507,7 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 29/12 (DEV): Chủ tự duyệt được lệnh lớn của chính mình, kể cả nới ngưỡng, để một mình thử được (chủ dự án yêu cầu); vai khác vẫn cần người khác. Đổi lại: tài khoản Chủ bị chiếm thì không còn bước thứ hai; nhật ký ghi "Chủ tự duyệt lệnh của mình".
 - 28/12 (có cả LIVE): mạng người chơi đã vào trong 30 ngày không dính trần sai chung theo tên; chỉ nhớ trong bộ nhớ, tối đa 10 mạng mỗi người, không lưu thêm dữ liệu cá nhân. Đổi lại: người cùng mạng với nạn nhân có thể đoán được tên đó từng vào từ mạng này.
 - 28/12 (có cả LIVE): bản sao lưu có nhật ký đứt đúng cùng chỗ với bản mới thì được dọn theo số bản giữ; bản lành không bao giờ bị bỏ vì lý do này.
 - 28/12 (DEV): hai quản trị cùng sửa thì người lưu sau từ trang cũ bị báo tải lại; lệnh chờ người thứ hai duyệt chỉ hỏng khi mức đang chạy đã đổi, không hỏng vì có người hẹn thêm.

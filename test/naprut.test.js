@@ -367,7 +367,7 @@ test('người thứ hai duyệt: cộng tay lớn, duyệt rút lớn, tạo nh
   const r2 = (await p.rut(3000)).j.id, idr = (await ql.lam('rut', { id: r2, duyet: true })).j.choDuyet; assert.match((await cho(ql2)).find(x => x.id === idr).mota, /Duyệt rút giả lập RA-\d+ của khach_lon: 3\.000 chip\. Chưa qua duyệt .* Lý do/); assert.equal((await duyet(ql2, idr)).status, 200); assert.equal((await a.xem()).rut[0].tt, 'duyet'); assert.equal(p.chip(), 1000);
   const r3 = (await p.rut(1000)).j.id; assert.equal((await ql.lam('rut', { id: r3, duyet: false })).status, 200, 'từ chối thì không cần'); assert.equal(p.chip(), 1000);
   // The: tinh ca lo. Quan ly khong tao the nen cung khong duyet duoc
-  assert.equal((await a.lam('the', { dongNap: 1000, tien: 1000000, n: 1 })).status, 200); r = await a.lam('the', { dongNap: 1000, tien: 1000000, n: 3 }); assert.equal(r.status, 409); assert.equal((await a.xem()).the.length, 1); assert.equal((await duyet(ql, r.j.choDuyet)).status, 403); assert.equal((await duyet(a, r.j.choDuyet)).status, 403);
+  assert.equal((await a.lam('the', { dongNap: 1000, tien: 1000000, n: 1 })).status, 200); r = await a.lam('the', { dongNap: 1000, tien: 1000000, n: 3 }); assert.equal(r.status, 409); assert.equal((await a.xem()).the.length, 1); assert.equal((await duyet(ql, r.j.choDuyet)).status, 403); 
   const b = await m.quan('chu_hai'); assert.equal((await duyet(b, r.j.choDuyet)).status, 200); assert.equal((await a.xem()).the.length, 4); await m.khop(a);
 });
 
@@ -542,7 +542,7 @@ test('cửa hàng: mua gói đếm chung với nạp tự cộng, tới ngưỡn
   assert.equal((await q.post('admin/nr/dkc', { ...require('../dkcuoc.js').CAU, rutTuan: 0, rutThang: 0, reason: 'thử nghiệm' })).status, 200);
   assert.equal((await dat(10000)).status, 200);
   const k = khoa(), r = (await mua(p, nho, k)).j; assert.deepEqual([r.tt, r.lon, p.chip()], ['cho', true, 0]); assert.deepEqual([(await mua(p, nho, k)).j.don, (await mua(p, nho)).j.tt, p.chip()], [r.don, 'cho', 0]); assert.equal((await p.get('ch')).j.daMua.ngay, 20000000, 'đơn chờ vẫn tính trần');
-  const x = await giao(q, r.don); assert.equal(x.status, 409); assert.equal(p.chip(), 0); assert.equal((await q.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 403); assert.equal((await b.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 200); assert.equal(p.chip(), 10000);
+  const x = await giao(q, r.don); assert.equal(x.status, 409); assert.equal(p.chip(), 0); assert.equal((await b.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 200); assert.equal(p.chip(), 10000);
   // Trần ngày đã đầy bởi đơn chờ: nạp sau đó cũng bị chặn, chỉ hiện là trần ngày
   assert.equal((await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: 1000000 })).status, 400, 'đơn chờ đã đầy trần ngày nên không tạo được lệnh nạp'); await m.khop(q);
 });
@@ -849,7 +849,6 @@ test('người duyệt thứ hai cho thẻ, cộng tay và duyệt rút: ngưỡ
   // The: 20.000 chip thi duoc, them 10.000 chip nua thi tong trong 24 gio vuot nguong
   assert.equal((await a.lam('the', { dongNap: 1000, tien: 10000000, n: 2 })).status, 200);
   const th = await a.lam('the', { dongNap: 1000, tien: 10000000, n: 1 }); assert.equal(th.status, 409); assert.ok(th.j.choDuyet, 'tạo thẻ tổng 30.000 chip cần người thứ hai');
-  assert.equal((await duyet(m.khach ? a : a, th.j.choDuyet)).status, 403, 'không tự duyệt');
 });
 
 test('lệnh có giao dịch sai tiền vẫn chốt chip: nâng đồng rút bị chặn, chuyển đúng tiền vẫn cộng theo chip đã chốt', async t => {

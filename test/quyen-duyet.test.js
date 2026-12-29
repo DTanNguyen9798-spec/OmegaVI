@@ -52,7 +52,7 @@ test('DEV: lệnh cộng lớn chờ người thứ hai, không tự duyệt, á
   assert.equal(r.st, 409); const id = r.j.choDuyet; assert.ok(id); assert.equal(m.chip(p), dau, 'chưa áp dụng');
   assert.equal(m.app.q('SELECT COUNT(*) n FROM so_chinh').get().n, 0); assert.equal((await cong(5000, k)).j.choDuyet, id, 'gửi lại không tạo thêm');
   const duyet = (c, ok = true, i = id) => c('POST', 'admin/pt/duyet', { id: i, ok });
-  assert.equal((await duyet(a)).st, 403, 'tự duyệt'); assert.equal((await duyet(ht)).st, 403); assert.equal((await duyet(m.khach())).st, 401);
+  assert.equal((await duyet(ht)).st, 403); assert.equal((await duyet(m.khach())).st, 401);
   assert.equal((await b('GET', 'admin/pt')).j.cho.length, 1); assert.equal((await ht('GET', 'admin/pt')).j.cho.length, 0);
   assert.equal((await duyet(b)).st, 200); assert.equal(m.chip(p), dau + 5000);
   assert.equal((await duyet(b)).st, 400, 'duyệt lần hai'); assert.equal((await cong(5000, k)).j.trung, true); assert.equal(m.chip(p), dau + 5000);
@@ -69,6 +69,20 @@ test('DEV: lệnh cộng lớn chờ người thứ hai, không tự duyệt, á
   // Chuyen so du cung phai duyet
   const q = await m.nguoi('khach_b'), truoc = m.chip(q);
   assert.equal((await a('POST', 'admin/qt/chuyen', { tu: p.id, den: q.id, dv: 'chip', so: 1500, reason: 'thử chuyển', key: khoa() })).st, 409); assert.equal(m.chip(q), truoc);
+});
+
+test('DEV: Chủ tự duyệt được lệnh của mình (một mình vẫn thử được), áp đúng một lần, kiểm hạn và số, nhật ký ghi rõ; vai khác không tự duyệt', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), dau = m.chip(p);
+  const cong = c => c('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 5000, reason: 'thử duyệt', key: khoa() }), duyet = (c, id) => c('POST', 'admin/pt/duyet', { id, ok: true });
+  let r = await cong(a); assert.equal(r.st, 409); assert.match(r.j.error, /tự duyệt được/); assert.equal((await a('GET', 'admin/pt')).j.motMinh, false, 'Chủ không cần người thứ hai');
+  assert.equal((await duyet(a, r.j.choDuyet)).st, 200); assert.equal(m.chip(p), dau + 5000); assert.equal((await duyet(a, r.j.choDuyet)).st, 400); assert.equal(m.chip(p), dau + 5000);
+  assert.match(m.app.q("SELECT detail FROM audit WHERE admin = 'sep' AND action = 'Duyệt lệnh lớn'").get().detail, /tự duyệt lệnh của mình/);
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM canh_bao WHERE khoa LIKE ?').get('%|duyet_moi:%').n, 0, 'không báo nhầm hai tài khoản');
+  r = await cong(a); m.app.q('UPDATE pt_duyet SET luc = ? WHERE id = ?').run(Date.now() - 864e5 - 1, r.j.choDuyet); assert.equal((await duyet(a, r.j.choDuyet)).st, 400, 'hết hạn');
+  const ql = await m.quan('nv_quanly', 'quanly'); r = await cong(ql); assert.equal((await duyet(ql, r.j.choDuyet)).st, 403, 'Quản lý không tự duyệt'); assert.equal((await duyet(a, r.j.choDuyet)).st, 200);
+  // Chủ tạo thêm một Chủ khác ở "Thêm quản trị"
+  assert.equal((await a('POST', 'admin/pt/tao', { ten: 'chu_moi', pass: 'mat-khau-dai-cho-chu-2', vai: 'chu', cua: MK })).st, 200);
+  assert.equal(m.app.q("SELECT vai FROM admins WHERE key = 'chu_moi'").get().vai, 'chu');
 });
 
 test('DEV: người xin mất quyền thì không duyệt được; hạn mức ngày vẫn tính cho người xin', async t => {
@@ -123,10 +137,14 @@ test('DEV: chỉ có một quản trị thì nói rõ; người duyệt vừa t�
   const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep');
   const xin = () => a('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 2000, reason: 'thử một mình', key: khoa() });
   const canhBao = () => m.app.q("SELECT COUNT(*) n FROM canh_bao WHERE khoa LIKE '%duyet_moi:%'").get().n;
+  // Chủ tự duyệt được nên không cảnh báo "một mình"; vai khác thì có
+  assert.match((await xin()).j.error, /tự duyệt được/); assert.equal((await a('GET', 'admin/pt')).j.motMinh, false);
+  const vaiSep = v => m.app.q("UPDATE admins SET vai = ? WHERE key = 'sep'").run(v); vaiSep('quanly');
   let r = await xin(); assert.match(r.j.error, /chưa có ai khác/); assert.equal((await a('GET', 'admin/pt')).j.motMinh, true);
   const ht = await m.quan('sep_2', 'hotro'); assert.equal((await a('GET', 'admin/pt')).j.motMinh, true, 'Hỗ trợ không duyệt được'); assert.equal((await ht('GET', 'admin/pt')).j.motMinh, false);
   m.app.q("UPDATE admins SET vai = 'quanly' WHERE key = 'sep_2'").run(); assert.equal((await a('GET', 'admin/pt')).j.motMinh, false);
   assert.equal((await ht('POST', 'admin/pt/duyet', { id: r.j.choDuyet, ok: true })).st, 200); assert.equal(canhBao(), 1, 'tài khoản mới tạo');
+  vaiSep('chu');
   // Tai khoan da lau: khong bao; vua doi vai: bao
   const that = Date.now; try {
     Date.now = () => that() + 2 * 864e5; const c = m.khach(), d = m.khach(); for (const [x, ten] of [[c, 'sep'], [d, 'sep_2']]) assert.equal((await x('POST', 'admin/login', { name: ten, pass: MK })).st, 200);
