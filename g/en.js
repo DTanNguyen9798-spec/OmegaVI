@@ -1706,6 +1706,11 @@ Nước đi không hợp lệ.|Invalid move.
 Tỉ lệ trả vừa đổi.|The payout rate has just changed.
 Mức phế vừa đổi.|The rake has just changed.
 Đóng trò rồi mở lại để xem mức mới.|Close and reopen the game to see the new values.
+Cập bến lúc này nhận ít hơn tiền đặt.|You would now get back less than your stake.
+Cập bến lúc này nhận đúng bằng tiền đặt.|You would now get back exactly your stake.
+Cập bến trước sóng # thì không lãi.|Docking before wave # makes no profit.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|The theoretical return is #% per hit, whatever came before.
+không phụ thuộc các viên trước.|whatever came before.
 Số chip sai|Wrong chip amount
 Nổ hũ vừa đổi.|The jackpot settings have just changed.
 đóng trò rồi mở lại.|close and reopen the game.

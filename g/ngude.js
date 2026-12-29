@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Ungültiges Feld oder Einsatz.
 Nước đi không hợp lệ.|Ungültiger Zug.
 Tỉ lệ trả vừa đổi.|Die Auszahlungsquote hat sich gerade geändert.
 Đóng trò rồi mở lại để xem mức mới.|Schließe das Spiel und öffne es neu, um die neuen Werte zu sehen.
+Cập bến lúc này nhận ít hơn tiền đặt.|Wer jetzt anlegt, bekommt weniger als den Einsatz zurück.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Wer jetzt anlegt, bekommt genau den Einsatz zurück.
+Cập bến trước sóng # thì không lãi.|Anlegen vor Welle # bringt keinen Gewinn.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|Die theoretische Rückzahlung ist #% je Treffer, egal was vorher war.
+không phụ thuộc các viên trước.|egal was vorher war.
 Số chip sai|Falsche Chip-Anzahl
 Nổ hũ vừa đổi.|Die Jackpot-Einstellungen haben sich gerade geändert.
 đóng trò rồi mở lại.|Spiel schließen und neu öffnen.

@@ -574,7 +574,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     let dat = 0, tra = 0, hu = 0, s = null/*{DEV*/, vien1, cbv = null/*LIVE:, cbv = null}*/, van = null, kq = { nhieu: 1, tong: 0 };/*{DEV*/ // vien1: [dat, tra] cua vien sap san; moi me/*LIVE: // moi me}*/ mot hat cam ket (g.cb)
     const luuDo = () => { if (g.me || g.phao) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(g)); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro); };
     if (viec === 'keo') {
-      const me = g.me, st = g.cb; g.me = null; delete g.cb; delete g.treo; if (cuoc.roi) g.phao = null;
+      const me = g.me, st = g.cb; g.me = null; delete g.cb; delete g.treo; /*{DEV*/delete g.mucCa; /*LIVE:}*/if (cuoc.roi) g.phao = null;
       van = g.van ?? null; delete g.van;
       luuDo();
       if (!me) { if (cu?.may && !cu.done) delete w.live[tro]; return ghiVan(p, ma, tro, { viec }, 0, 0, w, { ...kq, lai: 1, live: null }, null); }
@@ -593,14 +593,15 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       theoCa(tro, cfg, () => {
 /*{DEV*/        // Bien lai va thong ke ghi mot muc cho ca me: muc rieng (khuyen mai, ti le rieng) bat dau, doi hay het giua me thi phai keo luoi truoc. Muc chung doi thi nhu cu.
         // Xet truoc bang ti le: con me thi trinh duyet tinh theo muc ghi trong me, bao "keo luoi" moi dung viec phai lam
-        const rieng = cfg.tile?.[tro] !== publicCfg().tile?.[tro];
-        if (g.me && g.me.tile !== cfg.tile?.[tro] && (rieng || g.cb?.ap?.rieng)) loi(400, 'Tỉ lệ trả vừa đổi. Kéo lưới, đóng trò rồi mở lại.', { doiMuc: true });
+        // Muc gom ca tung loai ca (ca:<tro>:<ca>): muc chung da o san thi khuyen mai chi giam loai chinh rieng. g.mucCa: bo muc cua me; me mo truoc khi co truong nay chi so muc chung
+        const boMuc = t => JSON.stringify(Object.entries(t || {}).filter(([k]) => k === tro || k.startsWith(`ca:${tro}:`)).sort(([a], [b]) => a < b ? -1 : 1)), mucCa = boMuc(cfg.tile), rieng = mucCa !== boMuc(publicCfg().tile);
+        if (g.me && (g.mucCa === undefined ? g.me.tile !== cfg.tile?.[tro] : g.mucCa !== mucCa) && (rieng || g.cb?.ap?.rieng)) loi(400, 'Tỉ lệ trả vừa đổi. Kéo lưới, đóng trò rồi mở lại.', { doiMuc: true });
 /*LIVE:}*/        const muc = L(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu[${JSON.stringify(tro)}])`);
         if (JSON.stringify([cuoc.ti, cuoc.hu]) !== JSON.stringify([L('luLoai().map(luChet)'), muc])) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
         // Hu rut tren tong dat cua ca me: muc hu doi giua me thi phai keo luoi truoc, khong cho van cu huong muc moi
         if (g.me && JSON.stringify(g.me.hu ?? null) !== JSON.stringify(muc)) loi(400, 'Nổ hũ vừa đổi. Kéo lưới, đóng trò rồi mở lại.');
         const me = g.me || caMe();
-        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, rieng ? { tile: cfg.tile[tro], hu: muc, rieng: true } : undefined/*LIVE:}*/); }
+        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, rieng ? { tile: cfg.tile[tro], hu: muc, rieng: true, ...(caMuc => caMuc.length && { ca: Object.fromEntries(caMuc.map(([k, v]) => [k.split(':')[2], v])) })(JSON.parse(mucCa).filter(([k]) => k !== tro)) } : undefined/*LIVE:}*/); }
         const goc = soCua(g.cb);
         if (viec === 'phao') {
           const { gia, bat, phi } = L('luPhaoSo()'), x = cuoc.phao, lan = cuoc.lan;
@@ -634,7 +635,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         // Muc dang ap da khop voi muc nguoi choi thay nen me theo muc moi nhat
         delete me.tile; if (cfg.tile?.[tro] !== undefined) me.tile = cfg.tile[tro];
         me.hu = muc;
-        if (me.shots || me.phi) g.me = me;
+        if (me.shots || me.phi) /*{DEV*/{ g.mucCa = mucCa; g.me = me; }/*LIVE:g.me = me;}*/
       });
       if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
       if (dat > 0) chan(p.id, dat, g.me.bet); // mot me la mot van: gioi han moi van tinh ca me

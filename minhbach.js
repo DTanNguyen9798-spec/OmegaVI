@@ -19,10 +19,10 @@ function uocLuong({ n, d, t, dd, tt, dt }) {
 }
 
 // Hai chi muc du cot de khong phai mo dong choi_van (moi dong vai KB): 300.000 van doc het 0,4 giay thay vi hon 5 giay
-// RIENG: van mo o muc rieng cua nguoi do (ti le rieng, khuyen mai: dev/kmtile.js), khac muc chung luc mo. Khong do chung voi muc cong bo, neu khong dev/caudao.js tuong tro tra lech; do rieng theo tung muc (cb.ap.tile) cho dev/caudao.js
+// RIENG: van mo o muc rieng cua nguoi do (ti le rieng, khuyen mai: dev/kmtile.js), khac muc chung luc mo. Khong do chung voi muc cong bo, neu khong dev/caudao.js tuong tro tra lech; do rieng theo tung muc (cb.ap.tile; ban ca them cb.ap.ca, co hoi bat cua cac loai chinh rieng) cho dev/caudao.js
 const EP = `instr(cb, '"ep":true') > 0`, RIENG = `instr(cb, '"rieng":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS choi_van_mb ON choi_van(pid, van, tro, luc, dat, tra, kb) WHERE van IS NOT NULL; CREATE INDEX IF NOT EXISTS choi_van_ep ON choi_van(pid, van) WHERE ${EP}; CREATE INDEX IF NOT EXISTS choi_van_rieng ON choi_van(pid, van) WHERE ${RIENG}`;
 
-// Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }. Khoa tra ve: ma tro la van o muc chung, 'ma tro:muc' (vd. taixiu:87) la van o muc rieng do, ca cuoc Casino Live
+// Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }. Khoa tra ve: ma tro la van o muc chung, 'ma tro:muc' (vd. taixiu:87) la van o muc rieng do, ca cuoc Casino Live; ban ca co loai chinh rieng thi them ':' va JSON cua cb.ap.ca (vd. luoi:85:{"com":460000})
 function doVan(q, moc, banThem) {
   const AI = "pid IN (SELECT id FROM players WHERE loai = 'nguoi' AND id NOT IN (SELECT pid FROM dev_tk) AND id NOT IN (SELECT pid FROM dev_xoa))", M = 'm(tro, luc) AS MATERIALIZED (SELECT key, value FROM json_each(?))';
   const TONG = 'COUNT(*) n, TOTAL(d) d, TOTAL(t) t, TOTAL(1.0 * d * d) dd, TOTAL(1.0 * t * t) tt, TOTAL(1.0 * d * t) dt', ds = JSON.stringify(moc), ra = {};
@@ -32,7 +32,7 @@ function doVan(q, moc, banThem) {
   // Van nhieu buoc va me ca gom moi dong cung ma van. Bo van con do, va ca van neu co buoc nao bi ep (kich ban, sap bai, quan tri danh thay)
   for (const x of q(`WITH ${M}, dang AS (SELECT json_extract(g, '$.van') van FROM choi_do WHERE json_extract(g, '$.van') IS NOT NULL),
       e AS (SELECT van FROM choi_van INDEXED BY choi_van_ep WHERE ${EP}),
-      r AS MATERIALIZED (SELECT van, ':' || COALESCE(MAX(json_extract(cb, '$.ap.tile')), '') muc FROM choi_van INDEXED BY choi_van_rieng WHERE ${RIENG} AND van IS NOT NULL GROUP BY van),
+      r AS MATERIALIZED (SELECT van, ':' || COALESCE(MAX(json_extract(cb, '$.ap.tile')), '') || COALESCE(':' || MAX(json_extract(cb, '$.ap.ca')), '') muc FROM choi_van INDEXED BY choi_van_rieng WHERE ${RIENG} AND van IS NOT NULL GROUP BY van),
       v AS (SELECT van, tro, pid, MIN(luc) luc, SUM(dat) d, SUM(tra) t, MAX(kb IS NOT NULL) ep FROM choi_van INDEXED BY choi_van_mb WHERE van IS NOT NULL AND van NOT IN (SELECT van FROM dang) AND van NOT IN (SELECT van FROM e WHERE van IS NOT NULL) AND ${AI} GROUP BY pid, van)
     SELECT v.tro || COALESCE(r.muc, '') tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro LEFT JOIN r ON r.van = v.van WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, r.muc, v.pid`).all(ds)) gop(cong(x.tro, x), x);
   // Casino Live: ca ban chung mot ket qua nen mot van cua ban la MOT quan sat, khong phai moi nguoi mot quan sat
@@ -92,16 +92,23 @@ function tinh(q, run, { banThem = {}, luc = Date.now() } = {}) {
   // tho: tong gop chua lam tron va luc doi ti le gan nhat, chi cho dev/caudao.js o may chu; gui() bo di truoc khi tra ra trang
   const thoCua = (id, khoa) => ({ ...gop(so[khoa]), doi: su[id]?.[0].at ?? 0, ...(mocLai[id] && { lai: gop(soLai[khoa]) }) }), tho = Object.fromEntries(tro.map(({ id }) => [id, thoCua(id, id)]));
   // rieng: van o muc rieng, moi (tro, muc) mot nhom kem ti le tra dung luat cua chinh muc do
+  // Ban ca: tran lay tu loai tra cao nhat cua chinh nhom do, ca vien thuong lan vien phao; khong lay muc phao cong bo (cao hon muc rieng thi che mat tra cao that, thap hon thi bao oan)
+  const phaoCua = (id, muc) => { const p = { ...PHAO, ...phao[id] }; return { muc: hep(muc.map(([m, c]) => ['', Math.min(1, c / 1e6 * p.bat) * m / p.gia])), phi: p.phi }; };
   for (const khoa of Object.keys(so)) {
     const [id, v] = khoa.split(':'), i = JSON.stringify(id); if (v === undefined || !nay[id]) continue;
-    const cua = J(`(TILE.ap(${JSON.stringify(v ? { [id]: +v } : {})}, ${i}), TILE.TRO[${i}].cua())`); run(`TILE.ap({}, ${i})`);
-    (tho[id].rieng ||= []).push({ khoa, ten: v ? `${v.replace('.', ',')}%` : 'mặc định', muc: hep(cua), ...thoCua(id, khoa) });
+    const ghi = khoa.slice(id.length + v.length + 2), chinh = ca[id]?.ds.filter(f => tile[`ca:${id}:${f.id}`] !== undefined) ?? [];
+    // Me ghi truoc khi co cb.ap.ca: khong biet loai chinh rieng da giam hay cong bao nhieu, lay muc cao nhat duoc phep (99%) de khong ngung oan. Cac me nay het sau CUA_SO ngay
+    const loai = ghi ? JSON.parse(ghi) : Object.fromEntries(chinh.map(f => [f.id, f.max])), muc = { ...(v && { [id]: +v }), ...Object.fromEntries(Object.entries(loai).map(([f, c]) => [`ca:${id}:${f}`, c])) };
+    const cua = J(`(TILE.ap(${JSON.stringify(muc)}, ${i}), TILE.TRO[${i}].cua())`); run(`TILE.ap({}, ${i})`);
+    const ds = ca[id] && J(`TILE.bangThem(${JSON.stringify(muc)}).ca[${i}].ds`), rl = ds?.filter(f => loai[f.id] !== undefined).map(f => ['', f.m * loai[f.id] / 1e6]) ?? [], rieng = rl.length ? hep(rl) : null;
+    const so2 = x => String(x).replace('.', ','), ten = (v ? `${so2(v)}%` : 'mặc định') + (!rieng ? '' : ghi ? `, loài chỉnh riêng ${rieng[0] === rieng[1] ? '' : `${so2(rieng[0])}% đến `}${so2(rieng[1])}%` : ', có loài chỉnh riêng');
+    (tho[id].rieng ||= []).push({ khoa, ten, muc: hep(cua), ...(ds && { phao: phaoCua(id, ds.map(f => [f.m, loai[f.id] ?? f.chung])) }), ...thoCua(id, khoa) });
   }
   return { luc, tho, khoa: khoaCua(cfg), nguong: VAN_IT, ngay: CUA_SO, tro: tro.map(({ id, ten }) => {
     const c = nay[id], o = { id, ten, chinh: !!c, do: gonDo(so[id], moc[id]), suN: su[id]?.length || 0, su: (su[id] || []).slice(0, DONG_SU).map(({ at: _, ...x }) => x) };
     if (c) Object.assign(o, { muc: hep(c), macDinh: hep(goc[id]), cua: c.map(([t, v]) => [t, phanTram(v)]) });
     if (hu[id]) o.hu = { ...hu[id], them: phanTram(hu[id].x / hu[id].n) };
-    if (ca[id]) { const p = { ...PHAO, ...phao[id] }, a = ca[id].ds.map(f => ['', Math.min(1, (tile[`ca:${id}:${f.id}`] ?? f.chung) / 1e6 * p.bat) * f.m / p.gia]); o.phao = { muc: hep(a), phi: p.phi }; }
+    if (ca[id]) o.phao = phaoCua(id, ca[id].ds.map(f => [f.m, tile[`ca:${id}:${f.id}`] ?? f.chung]));
     return o;
   }) };
 }

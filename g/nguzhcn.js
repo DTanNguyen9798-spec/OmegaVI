@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|下注位置或注额无效。
 Nước đi không hợp lệ.|操作无效。
 Tỉ lệ trả vừa đổi.|赔付比例刚刚更改。
 Đóng trò rồi mở lại để xem mức mới.|请关闭游戏后重新打开查看新数值。
+Cập bến lúc này nhận ít hơn tiền đặt.|现在靠岸拿回的少于下注额。
+Cập bến lúc này nhận đúng bằng tiền đặt.|现在靠岸拿回的正好等于下注额。
+Cập bến trước sóng # thì không lãi.|在第 # 个浪之前靠岸没有盈利。
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|理论返还率为每次命中 #%,与之前发生过什么无关。
+không phụ thuộc các viên trước.|与之前发生过什么无关。
 Số chip sai|筹码数错误
 Nổ hũ vừa đổi.|奖池设置刚刚更改。
 đóng trò rồi mở lại.|关闭游戏后重新打开。

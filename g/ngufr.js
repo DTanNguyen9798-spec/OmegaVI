@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Case ou mise non valide.
 Nước đi không hợp lệ.|Coup non valide.
 Tỉ lệ trả vừa đổi.|Le taux de gain vient de changer.
 Đóng trò rồi mở lại để xem mức mới.|Fermez puis rouvrez le jeu pour voir les nouvelles valeurs.
+Cập bến lúc này nhận ít hơn tiền đặt.|Accoster maintenant rend moins que la mise.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Accoster maintenant rend exactement la mise.
+Cập bến trước sóng # thì không lãi.|Accoster avant la vague # ne rapporte aucun gain.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|Le retour théorique est de #% par impact, quoi qu'il se soit passé avant.
+không phụ thuộc các viên trước.|quoi qu'il se soit passé avant.
 Số chip sai|Nombre de jetons incorrect
 Nổ hũ vừa đổi.|Les réglages du jackpot viennent de changer.
 đóng trò rồi mở lại.|fermez puis rouvrez le jeu.

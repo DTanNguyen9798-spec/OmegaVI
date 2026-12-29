@@ -43,7 +43,7 @@ function phaiNgung(s, { thap, cao, dao, le }) {
 
 function gan({ store, them, bao, Err, admin, reason }, { nhip = NHIP, dau = DAU } = {}) {
   const { db, q, tx, audit } = store, pt = v => `${(v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%`;
-  db.exec('CREATE TABLE IF NOT EXISTS cau_dao(tro TEXT PRIMARY KEY, chieu INTEGER NOT NULL, luc INTEGER NOT NULL)'); // cac dot lech dang mo, giu qua lan mo may. tro: ma tro, hoac 'ma tro:muc' cho nhom van o muc rieng
+  db.exec('CREATE TABLE IF NOT EXISTS cau_dao(tro TEXT PRIMARY KEY, chieu INTEGER NOT NULL, luc INTEGER NOT NULL)'); // cac dot lech dang mo, giu qua lan mo may. tro: ma tro, hoac 'ma tro:muc...' cho nhom van o muc rieng (khoa cua doVan, minhbach.js)
   // co: ly do dang ngung, NULL la dang nhan cuoc. mo: lan Chu mo lai gan nhat, tu do chi xet cac van sau luc ay (khong thi van cu trong 28 ngay lam ngung lai ngay)
   db.exec('CREATE TABLE IF NOT EXISTS ngung_tro(tro TEXT PRIMARY KEY, co TEXT, luc INTEGER, mo INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS ngung_tro_bat(id INTEGER PRIMARY KEY CHECK(id = 1), bat INTEGER NOT NULL); INSERT OR IGNORE INTO ngung_tro_bat VALUES(1, 0)');
   const bat = () => !!q('SELECT bat FROM ngung_tro_bat').get().bat, ngungTro = () => q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL').all().map(x => x.tro), tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
@@ -68,7 +68,7 @@ function gan({ store, them, bao, Err, admin, reason }, { nhip = NHIP, dau = DAU 
       const con = new Set(Object.values(kq.tho).flatMap(s => (s.rieng ?? []).map(r => r.khoa)));
       for (const { tro } of q("SELECT tro FROM cau_dao WHERE instr(tro, ':') > 0").all()) if (!con.has(tro)) q('DELETE FROM cau_dao WHERE tro = ?').run(tro);
       const nhom = kq.tro.flatMap(x => [{ x, khoa: x.id, ten: x.ten, k: khoang(x), goi: 'mức công bố', s: kq.tho[x.id] },
-        ...(kq.tho[x.id].rieng ?? []).map(s => ({ x, khoa: s.khoa, ten: `${x.ten} (các ván ở mức riêng ${s.ten})`, k: khoang({ ...x, muc: s.muc }), goi: 'mức riêng', s }))]);
+        ...(kq.tho[x.id].rieng ?? []).map(s => ({ x, khoa: s.khoa, ten: `${x.ten} (các ván ở mức riêng ${s.ten})`, k: khoang({ ...x, muc: s.muc, phao: s.phao }), goi: 'mức riêng', s }))]);
       for (const { x, khoa, ten, k: k0, goi, s } of nhom) {
         if (!k0) continue; const k = { ...k0, goi };
         if (tuNgung) xetNgung(x, ten, k, s, kq.luc);

@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|বাজির ঘর বা প�
 Nước đi không hợp lệ.|অবৈধ চাল।
 Tỉ lệ trả vừa đổi.|পেআউট হার এইমাত্র বদলেছে।
 Đóng trò rồi mở lại để xem mức mới.|নতুন মান দেখতে গেম বন্ধ করে আবার খুলুন।
+Cập bến lúc này nhận ít hơn tiền đặt.|এখন ভিড়লে বাজির চেয়ে কম ফেরত পাবেন।
+Cập bến lúc này nhận đúng bằng tiền đặt.|এখন ভিড়লে ঠিক বাজির সমান ফেরত পাবেন।
+Cập bến trước sóng # thì không lãi.|# নম্বর ঢেউয়ের আগে ভিড়লে কোনো লাভ নেই।
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|তাত্ত্বিক ফেরত প্রতি আঘাতে #%, আগে যাই ঘটুক।
+không phụ thuộc các viên trước.|আগে যাই ঘটুক।
 Số chip sai|চিপের সংখ্যা ভুল
 Nổ hũ vừa đổi.|জ্যাকপট সেটিং এইমাত্র বদলেছে।
 đóng trò rồi mở lại.|গেম বন্ধ করে আবার খুলুন।

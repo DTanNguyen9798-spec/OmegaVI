@@ -264,3 +264,14 @@ test('đếm lá trên trang quản trị: hàng ghi phế trên chip thắng, t
   assert.match(hang('demla'), /Phế 5% trên chip thắng<\/td><td>Phế 7% trên chip thắng<\/td><td>phế tăng 2 điểm/);
   assert.match(hang('tienlen'), /<td>95%<\/td><td>93%<\/td><td>giảm 2 điểm/);
 });
+
+test('câu luật Mậu Binh và bắn cá theo mức riêng của người chơi', () => {
+  const L = nap(), r = s => L(s);
+  assert.match(r('mbDo()'), /khoảng 93%, xếp giỏi nhất khoảng 97% tổng đặt/);
+  assert.match(r('mbDo(92)'), /khoảng 88%, xếp giỏi nhất khoảng 92% tổng đặt/);
+  assert.match(r('mbDo(92.5)'), /khoảng 89%, xếp giỏi nhất khoảng 92,5% tổng đặt/);
+  r("CFG = {}; luVg = 'luoi'");
+  assert.equal(r('luMucRieng()'), false);
+  r("CFG = { kmTile: { tile: { mientay: 90 } } }"); assert.equal(r('luMucRieng()'), false);
+  for (const k of ['luoi', 'ca:luoi:x']) { r(`CFG = { kmTile: { tile: { '${k}': 90 } } }`); assert.equal(r('luMucRieng()'), true, k); }
+});

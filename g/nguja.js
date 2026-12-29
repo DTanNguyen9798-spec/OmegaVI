@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|賭ける場所または額が無�
 Nước đi không hợp lệ.|その操作は無効です。
 Tỉ lệ trả vừa đổi.|配当率が変更されました。
 Đóng trò rồi mở lại để xem mức mới.|ゲームを閉じて開き直すと新しい値を確認できます。
+Cập bến lúc này nhận ít hơn tiền đặt.|今接岸すると賭け額より少なく戻ります。
+Cập bến lúc này nhận đúng bằng tiền đặt.|今接岸すると賭け額と同じ額が戻ります。
+Cập bến trước sóng # thì không lãi.|# 番目の波より前に接岸しても利益は出ません。
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|理論還元率は命中ごとに #%。直前に何があっても同じです。
+không phụ thuộc các viên trước.|直前に何があっても同じです。
 Số chip sai|チップ数が正しくありません
 Nổ hũ vừa đổi.|ジャックポット設定が変更されました。
 đóng trò rồi mở lại.|ゲームを閉じて開き直してください。

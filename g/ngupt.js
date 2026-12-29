@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Casa ou aposta inválida.
 Nước đi không hợp lệ.|Jogada inválida.
 Tỉ lệ trả vừa đổi.|A taxa de pagamento acabou de mudar.
 Đóng trò rồi mở lại để xem mức mới.|Feche e reabra o jogo para ver os novos valores.
+Cập bến lúc này nhận ít hơn tiền đặt.|Atracando agora você recebe menos que a aposta.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Atracando agora você recebe exatamente a aposta.
+Cập bến trước sóng # thì không lãi.|Atracar antes da onda # não dá lucro.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|O retorno teórico é de #% por acerto, não importa o que veio antes.
+không phụ thuộc các viên trước.|não importa o que veio antes.
 Số chip sai|Quantidade de fichas errada
 Nổ hũ vừa đổi.|As configurações do jackpot acabaram de mudar.
 đóng trò rồi mở lại.|feche e reabra o jogo.

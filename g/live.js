@@ -355,7 +355,7 @@
       await new Promise(f => setTimeout(f, 400 * (i + 1)));
     }
     s.bay = null; if (S !== s) { if (s.xoaSau === l.van && S?.id !== s.id) goi('/xoa', { uid, ban: s.id, van: l.van }).then(() => hoi(true)); return; } // bam Xoa roi dong ban ngay. Da mo lai chinh ban nay thi thoi: xoa luc nay mat ca cuoc vua dat them
-/*{DEV*/    if (r.doiMuc) return doiMuc(s, l, uid, r.error);
+/*{DEV*/    if (r.doiMuc) return doiMuc(s, r.error);
 /*LIVE:}*/    if (r.ok) nhanToi(r); else {
       if (s.toiCho) nhanToi(s.toiCho);
       tinNhan(r.error); if (r.thieu) moNap(); if (r.status === 401 || r.other) return $('dlg').close();
@@ -363,13 +363,11 @@
     veO(); if (s.xoaSau) { const v = s.xoaSau; s.xoaSau = 0; if (s.van === v) return xoa(true); }
     if (tongO(s.cho)) gui();
   }
-/*{DEV*/  // Muc tra cua nguoi nay vua doi (khuyen mai nap bat dau, het: dev/kmtile.js): lay cau hinh moi roi mo lai ban nhu moLai trong g/choi.js, chip de nguyen o ban.
+/*{DEV*/  // Muc tra cua nguoi nay vua doi (khuyen mai nap bat dau, het: dev/kmtile.js): mo lai ban nhu moLai trong g/choi.js, chip de nguyen o ban.
   // KHONG tu gui lai: cuoc dang cho cung bo, nguoi choi thay muc moi roi tu bam. Chua co muc moi hon thi giu cau bao cua may chu
-  async function doiMuc(s, l, uid, loiCu) {
+  async function doiMuc(s, loiCu) {
     const tro = s.id.replace(/-vip$/, '');
-    s.bay = { ma: l.ma, cua: {} }; veO(); // giu cho: khong gui lenh khac trong luc doi
-    s.bay = null; s.cho = {};
-    if (S !== s) { if (s.xoaSau === l.van && S?.id !== s.id) await goi('/xoa', { uid, ban: s.id, van: l.van }); return hoi(true); }
+    s.cho = {}; // goi() da lay cau hinh moi (dongBoMuc) truoc khi vao day
     const e = CFG.kmTile?.tile?.[tro], moi = e ?? CFG.tile?.[tro];
     if ((TILE.nay[tro] ?? null) === (moi ?? null)) {
       if (s.toiCho) nhanToi(s.toiCho); tinNhan(loiCu); veO();

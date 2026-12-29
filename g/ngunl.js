@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Ongeldig vak of inzet.
 Nước đi không hợp lệ.|Ongeldige zet.
 Tỉ lệ trả vừa đổi.|Het uitbetalingspercentage is net gewijzigd.
 Đóng trò rồi mở lại để xem mức mới.|Sluit het spel en open het opnieuw om de nieuwe waarden te zien.
+Cập bến lúc này nhận ít hơn tiền đặt.|Nu aanmeren levert minder op dan je inzet.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Nu aanmeren levert precies je inzet op.
+Cập bến trước sóng # thì không lãi.|Aanmeren vóór golf # levert geen winst op.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|De theoretische uitkering is #% per treffer, wat er ook vooraf ging.
+không phụ thuộc các viên trước.|wat er ook vooraf ging.
 Số chip sai|Verkeerd aantal chips
 Nổ hũ vừa đổi.|De jackpotinstellingen zijn net gewijzigd.
 đóng trò rồi mở lại.|sluit het spel en open het opnieuw.

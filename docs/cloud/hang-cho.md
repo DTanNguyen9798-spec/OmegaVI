@@ -111,7 +111,7 @@ Theo lời chủ dự án "có áp thêm luôn" (trả lời câu 1 của mục 
 - Áp thêm: Xóc Đĩa, Thả Bi, Thuyền, Rồng Hổ, Sicbo, Keno, Đua Thú, Sâm Lốc, sáu bàn cá, Tiến Lên, Đếm Lá, Phỏm, Liêng, Xì Dách, Mậu Binh, Casino Live (cả bàn VIP). Không đụng cách chia bài, xáo, rút số, cách máy đánh, hoạt cảnh lắc.
 - Đã tự chọn, cần chủ dự án xem lại: (a) trò nhiều cửa lấy mức thấp nhất giữa các cửa làm gốc (bảng `GOC` trong `dev/kmtile.js`) nên có cửa giảm hơn số điểm đặt; (b) bài đối kháng giảm phần người thắng nhận (95% trừ số điểm); Xì Dách, Mậu Binh nhân hệ số trả theo mức/gốc; (c) bàn cá giảm cơ hội bắt (thông số tỉ lệ sẵn có, như Diều).
 - Chưa áp: Baccarat khi quản trị chưa đặt mức chung (các cửa lệch nhau 13 điểm, một mức chung sẽ cắt cửa Con, Cái khoảng 14 điểm). Đặt mức chung cho Baccarat thì khuyến mãi giảm được.
-- Còn thiếu: cược Casino Live theo mức riêng không nằm trong số đo công bố và cầu dao tự ngừng (`minhbach.js`, `dev/caudao.js`).
+- Số đo công bố vẫn chỉ tính mức chung; cầu dao đã đo cả cược Casino Live theo mức riêng (ca `ca-2912-0115`).
 
 ## Sửa hai lỗi review của 3d0b2e3 (agent, 29/12) — XONG DEV, CHƯA GỘP, CHƯA REVIEW
 - Đếm Lá: giữ nguyên cách tính; chữ người chơi, biên lai, bảng quản trị ghi "phế X% trên chip thắng" (đo 2.150 ván: mức 95/93/85 trả thật 95,37/95,05/93,75%). Bàn Live: bị từ chối vì mức đổi thì đồng bộ ngay, đóng mở lại bàn là đặt được.
@@ -124,6 +124,25 @@ Theo lời chủ dự án "có áp thêm luôn" (trả lời câu 1 của mục 
 - Hai lỗi nạp (tìm lệnh chờ cũ; "Đã cộng cho người khác" sau chuyển thêm): đã sửa từ trước, test G và I trong `test/nap-sua.test.js` đạt.
 - Còn thấy, chưa sửa: mục "Lệnh lớn chờ duyệt" chỉ ghi ngưỡng 10 triệu dù rút bị giữ ở 25.000; cảnh báo vẫn ghi "chờ người thứ hai" với Chủ; Phỏm, Liêng, Mậu Binh vẽ lại bàn có thể mất dòng mức riêng.
 - `node --test`: 1839/1839.
+
+## Ca `ca-2912-0115` (29/12, từ 01:15 UTC): review hai commit sáng 29/12 rồi sửa (DEV) — CHƯA GỘP
+Phiên khác (commit 7c4ad31, bb1c7ec, f07a327) sửa cùng lúc; đã gộp, không ghi đè.
+
+Đã sửa, mỗi lỗi chip có test:
+- Giảm tỉ lệ trả: bàn VIP nhận cược ở mức người chơi chưa thấy; dòng mức riêng và câu phế mất hoặc ghi sai; Mậu Binh hệ số hiện khác số trả; trò nhiều cửa không nói đang bị giảm; cá chỉnh riêng không giảm ở mức sàn; mất nổ hũ khi chạm sàn 85; biên lai và nhóm thống kê bàn cá; Thuyền cảnh báo khi cập bến nhận ít hơn đặt.
+- Casino Live theo mức riêng nay có trong số đo nội bộ cho cầu dao (số trên trang công khai vẫn chỉ tính mức chung); `datk.js` hết nghi oan người có mức riêng ở bàn Live; cầu dao không ngừng oan bàn cá có loài chỉnh riêng.
+- Chủ tự duyệt: tài liệu, cảnh báo, chữ trang quản trị theo đúng code. Sicbo 360px và Xóc Đĩa 1366px hết tràn.
+
+Đã tự chọn (chủ dự án review):
+- Mậu Binh ở mức riêng: hai số "xếp theo gợi ý / xếp giỏi nhất" là quy đổi theo tỉ lệ, chưa đo lại.
+- Thuyền: chỉ cảnh báo, không khóa nút. Bản dịch câu mới là bản máy, chưa ai soát.
+
+Chờ bạn:
+1. Điểm âm (tăng tỉ lệ) có thể đưa Tiến Lên, Đếm Lá, Phỏm lên 99, ba trò này không có trần, chưa chứng minh được người giỏi thu dưới 100%. Có chặn điểm âm ở ba trò này không?
+2. Quản lý xin lệnh rồi được nâng lên Chủ thì tự duyệt được lệnh cũ. Để vậy?
+3. LIVE: Thuyền cập bến sau sóng 1 vẫn có thể nhận ít hơn đặt nếu quản trị đặt mức chung thấp (không sửa vì LIVE không đổi).
+
+Để ý, chưa sửa: mẻ cá ghi trước bản sửa, ở trò có loài chỉnh riêng, được đo với trần 99% trong 28 ngày; `soi.js` tính lại Liêng, Mậu Binh không theo mức riêng (hiện không đường nào gọi tới ở DEV).
 
 ## Việc của phiên `dem-2712` (không còn chạy từ 28/12 03:22 UTC)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.

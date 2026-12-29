@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|베팅 위치나 금액이 잘못�
 Nước đi không hợp lệ.|잘못된 동작입니다.
 Tỉ lệ trả vừa đổi.|배당률이 방금 바뀌었습니다.
 Đóng trò rồi mở lại để xem mức mới.|게임을 닫았다가 다시 열어 새 값을 확인하세요.
+Cập bến lúc này nhận ít hơn tiền đặt.|지금 정박하면 베팅액보다 적게 돌려받습니다.
+Cập bến lúc này nhận đúng bằng tiền đặt.|지금 정박하면 베팅액만큼만 돌려받습니다.
+Cập bến trước sóng # thì không lãi.|# 번째 파도 전에 정박하면 이익이 없습니다.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|이론 환급률은 명중당 #%이며, 이전에 무슨 일이 있었든 같습니다.
+không phụ thuộc các viên trước.|이전에 무슨 일이 있었든 같습니다.
 Số chip sai|칩 수가 틀립니다
 Nổ hũ vừa đổi.|잭팟 설정이 방금 바뀌었습니다.
 đóng trò rồi mở lại.|게임을 닫았다가 다시 여세요.

@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Casilla o apuesta no válida.
 Nước đi không hợp lệ.|Jugada no válida.
 Tỉ lệ trả vừa đổi.|La tasa de pago acaba de cambiar.
 Đóng trò rồi mở lại để xem mức mới.|Cierra y vuelve a abrir el juego para ver los nuevos valores.
+Cập bến lúc này nhận ít hơn tiền đặt.|Si atracas ahora recuperas menos de lo apostado.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Si atracas ahora recuperas justo lo apostado.
+Cập bến trước sóng # thì không lãi.|Atracar antes de la ola # no da ganancia.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|El retorno teórico es del #% por impacto, pase lo que pasara antes.
+không phụ thuộc các viên trước.|pase lo que pasara antes.
 Số chip sai|Cantidad de fichas incorrecta
 Nổ hũ vừa đổi.|Los ajustes del bote acaban de cambiar.
 đóng trò rồi mở lại.|cierra y vuelve a abrir el juego.

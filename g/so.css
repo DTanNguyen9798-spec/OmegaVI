@@ -6,7 +6,7 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 .g-sicbo h2{margin-bottom:0}
 .g-sicbo p{margin:3px 0}
 .g-sicbo .msg{font-size:16px;line-height:1.25}
-.g-sicbo .sbfoot{position:sticky;bottom:-14px;z-index:3;margin:6px -6px 0;padding:8px 6px 10px;border-radius:16px;background:#1d0a52f2}
+.g-sicbo .sbfoot{position:sticky;bottom:-14px;z-index:3;margin:6px 0 0;padding:8px 4px 10px;border-radius:16px;background:#1d0a52f2}
 .g-sicbo .sbfoot .chips{margin:6px 0 8px}
 .g-sicbo .sbfoot .chips button{width:50px;height:50px;font-size:15px}
 .g-sicbo .sbfoot .chips [aria-pressed=true]{transform:translateY(-4px) scale(1.08)}

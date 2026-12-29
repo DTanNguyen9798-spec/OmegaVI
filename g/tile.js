@@ -289,9 +289,7 @@ const TILE = (() => {
   const daGhi = new Set(moiTro().filter(id => PLAY[id]));
   if (typeof addEventListener === 'function') addEventListener('DOMContentLoaded', () => {
     for (const id of moiTro()) if (PLAY[id] && !daGhi.has(id)) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); vietHu(id);/*{DEV*/ vietKm(id);/*LIVE:}*/ return r; }; }
-/*{DEV*/    // Ban bai Tien Len (ca Dem La) ve lai ca cua so sau moi nuoc: ghi lai dong muc rieng va muc phe moi lan
-    if (typeof tlRender === 'function') { const ve0 = tlRender; tlRender = (...a) => { ve0(...a); vietKm(tlKieu.khoa); }; }
-/*LIVE:}*/  });
+  });
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua
   function anHu(chip, bet) {

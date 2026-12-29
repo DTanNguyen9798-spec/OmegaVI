@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|خانة الرهان أو قيمت
 Nước đi không hợp lệ.|حركة غير صالحة.
 Tỉ lệ trả vừa đổi.|تغيّرت نسبة الدفع للتو.
 Đóng trò rồi mở lại để xem mức mới.|أغلق اللعبة وافتحها لرؤية القيم الجديدة.
+Cập bến lúc này nhận ít hơn tiền đặt.|إذا رسوت الآن تسترد أقل من رهانك.
+Cập bến lúc này nhận đúng bằng tiền đặt.|إذا رسوت الآن تسترد رهانك تماماً.
+Cập bến trước sóng # thì không lãi.|الرسو قبل الموجة # لا يحقق ربحاً.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|العائد النظري #% لكل إصابة، مهما حدث من قبل.
+không phụ thuộc các viên trước.|مهما حدث من قبل.
 Số chip sai|عدد الرقائق خاطئ
 Nổ hũ vừa đổi.|تغيّرت إعدادات الجائزة الكبرى للتو.
 đóng trò rồi mở lại.|أغلق اللعبة وأعد فتحها.

@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Faki òf apuesta no ta válido.
 Nước đi không hợp lệ.|Hungada no ta válido.
 Tỉ lệ trả vừa đổi.|E porsentahe di pago a kaba di kambia.
 Đóng trò rồi mở lại để xem mức mới.|Sera i habri e wega atrobe pa mira balor nobo.
+Cập bến lúc này nhận ít hơn tiền đặt.|Si bo mara awor bo ta haña ménos ku bo apuesta.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Si bo mara awor bo ta haña eksaktamente bo apuesta.
+Cập bến trước sóng # thì không lãi.|Mara promé ku ola # no ta duna ganashi.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|E retorno teorétiko ta #% pa toke, kiko ku a pasa promé.
+không phụ thuộc các viên trước.|kiko ku a pasa promé.
 Số chip sai|Kantidat di chip robes
 Nổ hũ vừa đổi.|Ahuste di jackpot a kaba di kambia.
 đóng trò rồi mở lại.|sera i habri e wega atrobe.

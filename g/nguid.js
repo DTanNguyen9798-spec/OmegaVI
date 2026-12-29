@@ -1804,6 +1804,11 @@ Cửa hoặc mức đặt không hợp lệ.|Petak atau taruhan tidak valid.
 Nước đi không hợp lệ.|Langkah tidak valid.
 Tỉ lệ trả vừa đổi.|Tingkat bayaran baru saja berubah.
 Đóng trò rồi mở lại để xem mức mới.|Tutup lalu buka lagi game untuk melihat nilai baru.
+Cập bến lúc này nhận ít hơn tiền đặt.|Berlabuh sekarang mengembalikan kurang dari taruhan.
+Cập bến lúc này nhận đúng bằng tiền đặt.|Berlabuh sekarang mengembalikan persis taruhan.
+Cập bến trước sóng # thì không lãi.|Berlabuh sebelum ombak # tidak untung.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc các viên trước.|Pengembalian teoretis #% tiap kena, apa pun yang terjadi sebelumnya.
+không phụ thuộc các viên trước.|apa pun yang terjadi sebelumnya.
 Số chip sai|Jumlah chip salah
 Nổ hũ vừa đổi.|Pengaturan jackpot baru saja berubah.
 đóng trò rồi mở lại.|tutup lalu buka lagi game.

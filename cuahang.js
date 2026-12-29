@@ -98,7 +98,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   let tuThem = () => 0;
   const tuVao = (pid, dau = Date.now() - NGAY) => { return q("SELECT TOTAL(chip) n FROM ch_don WHERE (?1 IS NULL OR pid = ?1) AND at >= ?2 AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); }; // pid null: moi nguoi
   // Nguong rieng cho duong nap, mua (chi siet, khong noi): 25.000 chip = 25 trieu dong o ti gia mac dinh. LIM.canDuyet dung chung voi cac muc khac nen khong doi
-  const nguongChip = Math.min(canDuyet, NGUONG_CHIP), chamHe = khiTuVao(tuVao, () => tuVao(null)), quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= nguongChip || heNap(chip) >= nguongHe || !!chamHe?.(chip); // chamHe: nguong ca he thong trong 24 gio
+  const nguongChip = Math.min(canDuyet, NGUONG_CHIP), chamHe = khiTuVao(tuVao, () => tuVao(null), { lenh: nguongChip, he: nguongChip * 5 }), quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= nguongChip || heNap(chip) >= nguongHe || !!chamHe?.(chip); // chamHe: nguong ca he thong trong 24 gio
   // Ca he thong tren duong nap, mua, rut trong 24 gio: 5 lan muc mot nguoi (ti le cu), rieng voi nguong chung cua phongthu.js (van theo muc 10 trieu chip).
   // Gom don da giao, nap da cong, the da tao (napHe, naprut.js dang ky); nap roi rut la cung so chip nen lay ben lon hon giua tu vao vi va rut
   const nguongHe = nguongChip * 5; let napHe = () => ({ tay: 0, rut: 0 });

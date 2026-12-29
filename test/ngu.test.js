@@ -84,3 +84,13 @@ test('câu tỉ lệ trả riêng (chỉ DEV) dịch đủ ở mọi ngôn ngữ
     for (const s of cau) { const v = c.enDich(s); assert.doesNotMatch(v, /Tỉ lệ|Ván |trò|mức|phế|Phế|#/, `${m}: ${s} => ${v}`); const thu = (s.match(/\d+(?:,\d+)?/g) || []).map(n => n.replace(',', '[.,]')).join('[^]*'); assert.match(v, new RegExp(thu), `${m}: ${s} => ${v}`); } // số giữ đủ, đúng thứ tự
   }
 });
+// Bàn cá đổi mức, cảnh báo Thuyền, câu luật Mậu Binh và bắn cá theo mức riêng (chỉ DEV)
+test('câu từ chối bàn cá, cảnh báo Thuyền, câu luật theo mức riêng dịch đủ ở mọi ngôn ngữ', () => {
+  const cau = ['Tỉ lệ trả vừa đổi. Kéo lưới, đóng trò rồi mở lại.', 'Cập bến lúc này nhận ít hơn tiền đặt.', 'Đã qua 1 sóng, đang giữ 95 chip. Cập bến lúc này nhận đúng bằng tiền đặt.', 'Cập bến trước sóng 3 thì không lãi.',
+    'Trả về lý thuyết 92,5% trên mỗi viên trúng cá, không phụ thuộc các viên trước.', 'Trả về lý thuyết trên mỗi viên trúng cá từ 90% đến 92% tùy loài, không phụ thuộc các viên trước.', 'Đo bằng máy: xếp theo gợi ý thu về khoảng 88%, xếp giỏi nhất khoảng 92% tổng đặt.'];
+  for (const m of ['en', ...ma, ...maDev]) {
+    const c = nap('vi');
+    if (m !== 'en') vm.runInContext(doc(`g/ngu${m}.js`), c);
+    for (const s of cau) assert.doesNotMatch(c.enDich(s), /Tỉ lệ|Kéo lưới|đóng trò|Cập bến|Trả về|không phụ thuộc|Đo bằng|#/, `${m}: ${s} => ${c.enDich(s)}`);
+  }
+});

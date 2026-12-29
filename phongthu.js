@@ -150,7 +150,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const tong24 = (cot, dk, v) => q(`SELECT COALESCE(SUM(${cot}), 0) n FROM pt_tu WHERE ${dk} = ? AND luc > ?`).get(v, Date.now() - 864e5).n;
 
   // DEV: chip tu vao vi khong ai bam (mua giao ngay, nap tu cong) trong 24 gio, cuahang.js dang ky. 'p:' la cong them, 'r:' la duyet rut
-  let tuVao = () => 0, tuVaoHe = () => 0; // tuVaoHe: cua moi nguoi
+  let tuVao = () => 0, tuVaoHe = () => 0, mucNap; // tuVaoHe: cua moi nguoi. mucNap: nguong rieng cua duong nap, rut, the (cuahang.js), de trang Bao ve ghi dung
   const daCong = pid => duyet ? quy24('duyet = 0 AND nhan = ?', `p:${pid}`) : 0;
   const chamHe = chip => duyet && heThong(chip).tong >= nguong().tong; // them chip tu vao vi thi ca he thong cham nguong: don mua, nap vao hang nhan vien xem tay
 
@@ -400,7 +400,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       const chu = c.admin.vai === 'chu' && !thieu2(c.admin), rong = coQuyen(c.admin.vai, 'POST pt/xem') && !thieu2(c.admin);
       return { toi: { ten: c.admin.name, vai: c.admin.vai, tenVai: tenVai(c.admin.vai), hai: co2(c.admin.id) }, ep: can2Lop, vai: chu ? PQ.cacVai(q) : VAI, hanMuc: LIM.hanMuc, hanMucThem: B.hanMucThem,
         nguoi: chu ? q("SELECT a.name ten, a.vai, (SELECT COUNT(*) FROM admin_2lop h WHERE h.aid = a.id) hai, (SELECT COUNT(*) FROM sessions s WHERE s.kind = 'a' AND s.uid = a.id AND s.expires > ?) phien FROM admins a ORDER BY a.id").all(Date.now()) : null,
-        canhBao: rong ? q('SELECT id, khoa, luc, nang, nd, n, xem FROM canh_bao ORDER BY xem IS NOT NULL, luc DESC, id DESC LIMIT 500').all().filter(x => thayCb(c.admin.vai, x.khoa)).slice(0, 100).map(({ khoa, ...x }) => x) : null, nhatKy: chu ? store.kiemNhatKy() : null, ...(duyet && !thieu2(c.admin) && { cho: dsCho(c.admin), nguong: LIM.canDuyet, ...(coQuyen(c.admin.vai, 'POST pt/duyet') && { nguongHe: xemNguong(c.admin) }), motMinh: c.admin.vai !== 'chu' && coQuyen(c.admin.vai, 'POST pt/duyet') && !nguoiDuyet(c.admin.id, 'POST pt/duyet') }) };
+        canhBao: rong ? q('SELECT id, khoa, luc, nang, nd, n, xem FROM canh_bao ORDER BY xem IS NOT NULL, luc DESC, id DESC LIMIT 500').all().filter(x => thayCb(c.admin.vai, x.khoa)).slice(0, 100).map(({ khoa, ...x }) => x) : null, nhatKy: chu ? store.kiemNhatKy() : null, ...(duyet && !thieu2(c.admin) && { cho: dsCho(c.admin), nguong: LIM.canDuyet, nguongNap: mucNap, ...(coQuyen(c.admin.vai, 'POST pt/duyet') && { nguongHe: xemNguong(c.admin) }), motMinh: c.admin.vai !== 'chu' && coQuyen(c.admin.vai, 'POST pt/duyet') && !nguoiDuyet(c.admin.id, 'POST pt/duyet') }) };
     }),
     'POST /api/admin/pt/xem': admin(c => { if (!Number.isSafeInteger(c.body.id)) bad('Dữ liệu không hợp lệ'); const x = q('SELECT khoa FROM canh_bao WHERE id = ?').get(c.body.id); if (x && !thayCb(c.admin.vai, x.khoa)) return {}; q('UPDATE canh_bao SET xem = ? WHERE id = ? AND xem IS NULL').run(c.admin.name, c.body.id); return {}; }),
     'POST /api/admin/pt/vai': admin(c => {
@@ -464,6 +464,6 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     }), lenh: { so: () => 0 } };
   }
   Object.assign(qt.phat, duyet && { heSoDiem: () => nguong().heSo }); // khuyenmai.js: xet bo ma cu luc mo may
-  return { routes, xinDuyet, daCong, khiTuVao: (fn, he) => { tuVao = fn; if (he) tuVaoHe = he; return chamHe; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, docNk, chuaXem, duocLam: coQuyen, choTrang: vai => ({ vai, tenVai: tenVai(vai), quyen: B.quyenCua(q, vai), ...(duyet && { lienKet: B.lienKet(q, vai) }) }), dong: () => clearInterval(hen) };
+  return { routes, xinDuyet, daCong, khiTuVao: (fn, he, muc) => { tuVao = fn; if (he) tuVaoHe = he; mucNap = muc; return chamHe; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, docNk, chuaXem, duocLam: coQuyen, choTrang: vai => ({ vai, tenVai: tenVai(vai), quyen: B.quyenCua(q, vai), ...(duyet && { lienKet: B.lienKet(q, vai) }) }), dong: () => clearInterval(hen) };
 }
 module.exports = { gan, phatThem, phanThem, giaPhan, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };

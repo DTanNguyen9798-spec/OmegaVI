@@ -184,3 +184,5 @@
 #dlg.g-xocdia #body>.xdkhung{border-image:var(--ho) 40 fill/22px stretch}
 #dlg.g-xocdia .table .cs-hu{top:-6px}
 @media (max-height:500px) and (orientation:landscape){#dlg.g-xocdia #body>.xdkhung{border-image-width:14px}}
+/* man rong: phan khung lan ra hai ben ve bang outset, khong dung margin am (margin am lam #body tran ngang 13px). Dat cuoi tep vi border-image o tren dat lai outset */
+@media (min-width:700px) and (min-height:501px){#dlg.g-xocdia #body>.xdkhung{margin:-12px 0;border-image-outset:0 13px}}

@@ -89,7 +89,9 @@ const MB_CHI = ['Chi đầu', 'Chi giữa', 'Chi cuối'];
 const mbMat = c => !c ? '<b class="mb-lung"></b>' : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c);
 const mbTen = c => MB_LOAI[mbXet(c) >> 20];
 const mbSo = /*{DEV*/(n, tile) => String(mbHe(n, tile) / 100).replace('.', ',')/*LIVE:n => String(MB_TRA[n] / 100).replace('.', ',')}*/;
-const mbDat = xep => { const g = w.live.maubinh; if (!g || g.done) return; g.xep = xep; save(); tieng('card'); mbLuc = Math.min(mbLuc, performance.now() - 650); PLAY.maubinh(); }; // da xep tay: la het bay, chi con cho 350 ms
+/*{DEV*/// Muc rieng doi he so nhan theo ti le muc/97 (mbHe) nen hai so do duoc cung doi theo
+const mbDo = (tile = 97) => { const so = v => Math.round(v * 10) / 10 === Math.round(v) ? Math.round(v) : String(Math.round(v * 10) / 10).replace('.', ','); return `<p class="rule">Đo bằng máy: xếp theo gợi ý thu về khoảng ${so(Math.round(93 * tile / 97))}%, xếp giỏi nhất khoảng ${so(tile)}% tổng đặt.</p>`; };
+/*LIVE:}*/const mbDat = xep => { const g = w.live.maubinh; if (!g || g.done) return; g.xep = xep; save(); tieng('card'); mbLuc = Math.min(mbLuc, performance.now() - 650); PLAY.maubinh(); }; // da xep tay: la het bay, chi con cho 350 ms
 let mbChon = -1; // vi tri la dang cam (cham la thu hai thi doi cho)
 let mbLuc = -1e9; // cham dup, hay cham cho nhanh luc bai con dang chia (13 la, khoang 1 giay), khong duoc roi trung nut Chot vua hien ra
 const mbChamDoi = e => !!(e?.isTrusted && performance.now() - mbLuc < (still() ? 350 : 1000));
@@ -113,7 +115,7 @@ PLAY.maubinh = msg => {
     <p class="rule">So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó. Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống. Không ăn chi nào thì mất tiền đặt.</p>
     <p class="rule">Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh. Cùng loại thì so lá từ to xuống, không so chất. A 2 3 4 5 là sảnh nhỏ nhất. Không có thắng trắng.</p>
     <p class="rule">Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.</p>
-    <p class="rule">Đo bằng máy: xếp theo gợi ý thu về khoảng 93%, xếp giỏi nhất khoảng 97% tổng đặt.</p></div>`;
+    /*{DEV*/${mbDo(on || xong ? g.tile : typeof TILE === 'object' ? TILE.nay.maubinh : undefined)}/*LIVE:<p class="rule">Đo bằng máy: xếp theo gợi ý thu về khoảng 93%, xếp giỏi nhất khoảng 97% tổng đặt.</p>}*/</div>`;
   if (on) {
     mbKeo(g);
     $('mbGoi').onclick = () => { if (vanHet('maubinh', g)) return; mbChon = -1; const so = c => g.me.findIndex(x => x[0] === c[0] && x[1] === c[1]); mbDat(mbGoiY(g.me).flat().map(so)); $('mbChot')?.focus?.({ preventScroll: true }); };
