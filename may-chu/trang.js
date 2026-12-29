@@ -33,7 +33,7 @@ function veCauHinh() {
   const { muc, hong } = S.cauHinh; $('chHong').hidden = !hong; $('chHong').textContent = hong || '';
   const dau = JSON.stringify([S.dangDung, muc]); if (dau === chCu || $('ch').contains(document.activeElement)) return; chCu = dau;
   $('chMuc').replaceChildren(...muc.filter(x => x.k !== 'baoTri' && x.k !== 'thongBaoBaoTri').map(x => {
-    const l = tao('label', x.ten), i = document.createElement(x.kieu === 'co' ? 'select' : 'input'), md = x.kieu === 'co' ? (x.macDinh ? 'bật' : 'tắt') : x.macDinh === '' ? 'trống' : x.kieu === 'so' ? so(x.macDinh) : x.macDinh;
+    const l = tao('label', x.ten), i = document.createElement(x.kieu === 'co' ? 'select' : 'input'), md = x.kieu === 'co' ? (x.macDinh ? 'bật' : 'tắt') : x.macDinh === '' ? 'trống' : x.kieu === 'so' ? String(x.macDinh) : x.macDinh;
     if (x.kieu === 'co') for (const [v, c] of [['', `Mặc định (${md})`], ['1', 'Bật'], ['0', 'Tắt']]) { const o = tao('option', c); o.value = v; i.append(o); }
     else { i.placeholder = `Mặc định: ${md}`; if (x.kieu === 'so') { i.type = 'number'; i.min = x.min; i.max = x.max; } }
     i.name = x.k; i.value = x.giaTri === null ? '' : x.kieu === 'co' ? (x.giaTri ? '1' : '0') : x.giaTri; i.dataset.cu = i.value;

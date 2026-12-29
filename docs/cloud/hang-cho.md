@@ -139,6 +139,8 @@ Phiên khác (commit 7c4ad31, bb1c7ec, f07a327) sửa cùng lúc; đã gộp, kh
 
 Vòng cuối ca: sửa luật Mậu Binh, bàn cá lộ dấu mã ở DEV; trang Phân quyền ghi đúng ngưỡng; gộp nhánh máy `claude/dung-hinh-local` (tới 386b45e, không xung đột); sửa `may-chu` trên Linux (test xóa thư mục trước khi tắt máy chủ; tiến trình đã chết bị coi là còn sống).
 
+Sau đó: review mã nhánh máy, sửa công cụ máy chủ (mất tên miền khi chuyển máy, biến môi trường bị bỏ im, khôi phục bị ngắt lẫn khóa, bảo trì trừ lượt nạp, thiếu nhật ký); soi ba cỡ màn, sửa băng nổ hũ đè menu/chat và số cổng. Còn: chuyển máy bị ngắt đúng lúc nạp dữ liệu rồi chuyển lại cùng máy đích ghi đè `dang-khoi-phuc.json` (đọc mã, dữ liệu cũ còn ở `giu-lai-…`); ở 360px nút DEV "Thử kết quả" đè đầu tên vài trò, bong bóng chat che một phần chip lọc Casino Live; khách vào sảnh DEV có lỗi 401 `/api/ht/toi` ở console.
+
 Để ý: `datk.js` chỉ đọc `ap.tile`, chưa đọc `ap.ca` (khuyến mãi điểm âm ở bàn cá loài chỉnh riêng có thể bị nghi oan ở trang Chủ); test `thêm quản trị: đã bật hai lớp` đỏ một lần trong bộ đầy đủ rồi đạt khi chạy lại (chập chờn).
 
 Chờ bạn:
