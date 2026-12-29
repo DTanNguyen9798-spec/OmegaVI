@@ -81,6 +81,9 @@ async function thamDo(cong, host) {
 }
 
 const BO = ['PORT', 'HOST', 'HTTPS', 'PROXY', 'TEN_MIEN', 'OMEGAVI_DATA', 'DEV_DATA', 'CAU_HINH', 'NODE_TEST_CONTEXT', 'NODE_CHANNEL_FD', 'NODE_OPTIONS'];
+// Trong so do, cac muc nguoi dung co the da dat de mo may chu bang tay. Cong cu chi theo may-chu.json va may-chu.env, nen phai noi ra chu khong bo im lang
+const bienBo = (env = process.env) => ['HOST', 'HTTPS', 'PROXY', 'TEN_MIEN'].filter(k => env[k]);
+const nhacBo = ds => `Biến môi trường ${ds.join(', ')} đang được đặt nhưng KHÔNG áp dụng cho máy chủ bật bằng công cụ này. Cần dùng thì đặt ở mục Cấu hình.`;
 // o: { goc, tep: 'dev.js' | 'server.js', env, nhatKy: { ra, loi }, tepTat }
 function mo(o) {
   const ma = crypto.randomBytes(12).toString('hex'), env = {};
@@ -89,7 +92,7 @@ function mo(o) {
   fs.rmSync(o.tepTat, { force: true });
   const ra = fs.openSync(o.nhatKy.ra, 'a', 0o600), loi = fs.openSync(o.nhatKy.loi, 'a', 0o600);
   try {
-    const dau = `\n--- ${new Date().toLocaleString('vi-VN')} mở máy chủ ---\n`; fs.writeSync(ra, dau); fs.writeSync(loi, dau);
+    const bo = bienBo(), dau = `\n${bo.length ? nhacBo(bo) + '\n' : ''}--- ${new Date().toLocaleString('vi-VN')} mở máy chủ ---\n`; fs.writeSync(ra, dau); fs.writeSync(loi, dau);
     const c = spawn(process.execPath, [`--title=omegavi-${ma}`, '-r', path.join(__dirname, 'tat-em.js'), path.join(o.goc, o.tep)],
       { cwd: o.goc, env: { ...env, ...o.env, OMEGAVI_TEP_TAT: o.tepTat, OMEGAVI_MA_TAT: ma }, detached: true, windowsHide: true, stdio: ['ignore', ra, loi], shell: false });
     c.on('error', () => {}); c.unref();
@@ -121,4 +124,4 @@ async function dongNgoai(cong, host, tepDb) {
   if (!await doiChet(pid, 20000)) throw new Error(`Đã gửi lệnh tắt nhưng tiến trình ${pid} chưa dừng.`);
   return pid;
 }
-module.exports = { song, mo, dong, dongNgoai, laCuaTa, aiNghe, aiMo, dongLenh, thamDo, congTrong, cho };
+module.exports = { bienBo, nhacBo, song, mo, dong, dongNgoai, laCuaTa, aiNghe, aiMo, dongLenh, thamDo, congTrong, cho };

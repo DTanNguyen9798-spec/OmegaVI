@@ -119,7 +119,8 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
     const thieuLe = chepLe(path.join(thuMuc, LE), path.join(duLieu, LE), maLe(g)); // truoc khi doi co so du lieu; tep thua thi may chu tu don
     const cu = [DB, ...PHU.map(x => DB + x), ...(k ? [KHOA] : [])].filter(x => fs.existsSync(path.join(duLieu, x)));
     if (cu.length) fs.mkdirSync(giuLai, { mode: 0o700 });
-    ghiJson(path.join(duLieu, DO), { giuLai: path.basename(giuLai) }); // mat dien giua luc doi ten thi lan mo sau biet duong ma don (donDo)
+    const truoc = [DB, ...PHU.map(x => DB + x), KHOA].filter(x => fs.existsSync(path.join(duLieu, x)));
+    ghiJson(path.join(duLieu, DO), { giuLai: path.basename(giuLai), truoc }); // mat dien giua luc doi ten thi lan mo sau biet duong ma don (donDo)
     try {
       for (const x of cu) { fs.renameSync(path.join(duLieu, x), path.join(giuLai, x)); daDoi.push(x); }
       for (const x of k ? [KHOA, DB] : [DB]) { fs.renameSync(path.join(tam, x), path.join(duLieu, x)); daDat.push(x); }
@@ -134,14 +135,16 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
     return { giuLai: cu.length ? giuLai : null, dau: tin.dau, thieuLe };
   } finally { fs.rmSync(tam, { recursive: true, force: true }); }
 }
-// Lan khoi phuc truoc bi tat ngang luc doi ten. Co so du lieu luon dat vao sau cung: da co thi xong roi, chua co thi dua tep cu ve
+// Lan khoi phuc truoc bi tat ngang luc doi ten. Co so du lieu luon doi di dau tien va dat vao sau cung.
+// truoc: cac tep co truoc khi khoi phuc. Co no moi biet tep dang nam do la cu hay moi; tep DO cua ban cong cu cu khong co muc nay
 function donDo(duLieu) {
   const j = path.join(duLieu, DO); if (!fs.existsSync(j)) return;
-  const ten = JSON.parse(fs.readFileSync(j, 'utf8')).giuLai; if (!/^giu-lai-[\dTZ-]+$/.test(ten)) throw new Error(`Tệp ${j} không đúng dạng, xem lại bằng tay.`);
+  const { giuLai: ten, truoc } = JSON.parse(fs.readFileSync(j, 'utf8')); if (!/^giu-lai-[\dTZ-]+$/.test(ten) || truoc !== undefined && !Array.isArray(truoc)) throw new Error(`Tệp ${j} không đúng dạng, xem lại bằng tay.`);
   const g = path.join(duLieu, ten), cu = fs.existsSync(g) ? fs.readdirSync(g) : [];
-  if (!(fs.existsSync(path.join(duLieu, DB)) && (!cu.length || cu.includes(DB)))) for (const x of cu) {
-    const den = path.join(duLieu, x); if (fs.existsSync(den)) fs.renameSync(den, `${den}.do-dang-${luc()}`);
-    fs.renameSync(path.join(g, x), den);
+  const xong = fs.existsSync(path.join(duLieu, DB)) && (cu.includes(DB) || (truoc ? !truoc.includes(DB) : !cu.length)), gat = f => { if (fs.existsSync(f)) fs.renameSync(f, `${f}.do-dang-${luc()}`); };
+  if (!xong) {
+    if (truoc && !truoc.includes(KHOA)) gat(path.join(duLieu, KHOA)); // khoa cua ban sao luu, chua kip dat co so du lieu di kem
+    for (const x of cu) { const den = path.join(duLieu, x); gat(den); fs.renameSync(path.join(g, x), den); }
   }
   fs.rmSync(j);
 }

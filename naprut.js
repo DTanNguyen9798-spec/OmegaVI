@@ -78,7 +78,7 @@ function nhoTenXoa(store, ten, pid) { // goi truoc khi ten mat: nho ca dau may c
 const NGUOI_HUY = '(người chơi)'; // so chi ghi them: khong chep ten vao, tai khoan xoa roi thi ten khong xoa duoc nua
 const NGAYCUA = t => new Date(t).toLocaleDateString('sv');
 
-function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang, bao }) {
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang, bao, baoTri = () => {} }) { // baoTri: goi sau buoc tra lenh gui lap, truoc lim.take, de lenh bi tu choi vi bao tri khong tru luot
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, so = n => n.toLocaleString('vi-VN');
   // So tien hien thi: dong, hoac so xu cu kem nhan ro la don vi cu
   const dong = (v, dv) => dv === 'xu' ? `${(v / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2 })} USD giả lập (đơn vị cũ)` : `${so(v)} đ`;
@@ -350,7 +350,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (!nguyen(tien, k.toiThieu, k.toiDa)) loi(400, `Mỗi lần nạp từ ${so(k.toiThieu)} đ đến ${so(k.toiDa)} đ.`);
       const chip = doiChip(k, tien), v = vuong(c.player, { tien, chip, dv: 'dong' }); if (v) loi(400, VI[v]);
       if (dangLenh(pid) >= 5) loi(400, 'Đang có 5 lệnh nạp chưa xong. Chuyển tiền hoặc hủy bớt rồi nạp tiếp.');
-      lim.take(`nrl:${pid}`, 20, 600000);
+      baoTri(); lim.take(`nrl:${pid}`, 20, 600000);
       const tkId = chonTk(ngan); if (tkId === null) loi(400, 'Ngân hàng này chưa có tài khoản nhận đang bật.');
       let id = null;
       for (let i = 0; i < 5 && id === null; i++) { const ma = maLenhMoi(); if (q('SELECT 1 FROM nr_lenh WHERE ma = ?').get(ma)) continue; try { id = Number(q('INSERT INTO nr_lenh(at, pid, key, tk, tien, chip, ma, han) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), pid, key, tkId, tien, chip, ma, Date.now() + LENH_HAN).lastInsertRowid); } catch (e) { const d = q('SELECT id FROM nr_lenh WHERE pid = ? AND key = ?').get(pid, key); if (d) return { trung: true, lenh: lenhMot(d.id) }; throw e; } }
@@ -377,7 +377,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (cu) { if (cu.tk !== c.body.tk || cu.tien !== tien || cu.nd !== nd) loi(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); return { ma: cu.ma, trung: true }; }
       const maNd = CHUAN_MA(nd), lenh = MA_RE.test(maNd) ? q('SELECT * FROM nr_lenh WHERE ma = ?').get(maNd) : null;
       if (!lenh && coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
-      const tk = motTk(c.body.tk); lim.take(`nrc:${c.player.id}`, 60, 60000);
+      const tk = motTk(c.body.tk); baoTri(); lim.take(`nrc:${c.player.id}`, 60, 60000);
       const xl = lenh && q('SELECT kq FROM nr_lenh_xl WHERE lenh = ?').get(lenh.id);
       // Chip chot luc tao lenh chi dung khi lenh con hieu luc va dung so tien. Lenh da huy, het han thi theo ti gia hien tai (xem tay), khong giu chip cu
       const chot = !!lenh && !xl && lenh.han > Date.now() && lenh.tien === tien;
@@ -396,9 +396,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       truong(c, ['uid', 'ma']); dung(c);
       const ma = typeof c.body.ma === 'string' ? c.body.ma.trim().toUpperCase() : '', pid = c.player.id, k = cau();
       if (!/^GIA(-[A-Z2-9]{4}){3}$/.test(ma)) loi(400, 'Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-. Đừng nhập mã thẻ thật.');
-      lim.take(`nrt:${pid}`, 20, 600000);
       const t = q('SELECT * FROM nr_the WHERE ma = ?').get(ma), cu = t && q('SELECT id FROM nr_gd WHERE ma = ?').get(`THE-${t.seri}`);
       if (cu) { const g = motGd(cu.id); if (g.gui === pid) return { trung: true, tt: g.tt }; }
+      baoTri(); lim.take(`nrt:${pid}`, 20, 600000); // truoc khi noi ma dung hay sai: van chan do ma
       if (!t || cu) loi(400, 'Mã thẻ giả lập không đúng hoặc đã dùng.');
       const g = { ma: `THE-${t.seri}`, nguon: 'the', gui: pid, den: 'Thẻ cào giả lập', tien: t.tien, chip: t.chip, nd: c.player.name, pid, dv: t.dv }, v = (t.dv === 'dong' && mucSai(k, t.tien)) ? 'muc' : vuong(c.player, g);
       if (v) loi(400, VI[v]); // chua dung toi the: con nap lai duoc khi het vuong

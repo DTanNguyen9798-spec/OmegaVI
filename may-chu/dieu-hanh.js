@@ -2,7 +2,7 @@
 // Luat chinh: moi luc chi MOT may duoc nhan nguoi choi (tt.dangDung). Moi lan bat deu xem cac may khac da tat that chua, bang khoa cua co so du lieu chu khong chi bang cong.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const CH = require('./cau-hinh.js'), TT = require('./tien-trinh.js'), kho = require('./kho.js'), DD = require('./duong-dan.js'), { taoTrinhChuyen, CHUA } = require('./trinh-chuyen.js');
-const ROOT = path.join(__dirname, '..'), TEP_MAY = 'omegavi-may.json', CONG = { dev: 8130, thuong: 8123 };
+const ROOT = path.join(__dirname, '..'), TEP_MAY = 'omegavi-may.json', NHAT_KY = 'nhat-ky-viec.jsonl', CONG = { dev: 8130, thuong: 8123 };
 const loi = (s, ma = 400) => { throw Object.assign(new Error(s), { ma }); };
 const chu = (v, ten, dai = 60) => typeof v === 'string' && v.trim() && v.length <= dai && !/[\x00-\x1f]/.test(v) ? v.trim() : loi(`${ten}: từ 1 đến ${dai} ký tự.`);
 
@@ -41,11 +41,18 @@ class DieuHanh {
   tep(ma, duoi) { return path.join(this.dir, `${ma}${duoi}`); }
 
   // ---- Moi luc mot viec ----
-  async lam(ten, fn) {
+  // vet: viec phai de lai dau trong NHAT_KY, ca luc bat dau (cong cu bi tat ngang thi van thay) lan luc xong hay loi
+  async lam(ten, fn, vet) {
     if (this.viec && !this.viec.xong) loi(`Đang làm việc khác: ${this.viec.ten}. Đợi xong rồi thử lại.`, 409);
-    const v = this.viec = { ten, luc: Date.now(), buoc: [], xong: null, loi: null, ket: null };
+    const v = this.viec = { ten, luc: Date.now(), buoc: [], xong: null, loi: null, ket: null }, ma = vet && crypto.randomBytes(4).toString('hex');
+    if (vet) this.ghiVet({ ma, viec: ten, tt: 'bat-dau', vao: vet });
     try { v.ket = await fn() ?? null; return v.ket; } catch (e) { v.loi = e.message; const b = v.buoc.at(-1); if (b && !b.xong) b.hong = true; throw e; }
-    finally { v.xong = Date.now(); this.nho.clear(); this.ghi(`${ten}: ${v.loi ? 'LỖI: ' + v.loi : 'xong'}`); }
+    finally { v.xong = Date.now(); this.nho.clear(); this.ghi(`${ten}: ${v.loi ? 'LỖI: ' + v.loi : 'xong'}`); if (vet) this.ghiVet({ ma, viec: ten, ...(v.loi !== null ? { tt: 'loi', loi: v.loi } : { tt: 'xong', ket: v.ket }) }); }
+  }
+  // Chi them dong, khong bao gio sua hay xoa. Khong ghi duoc (o dia day) thi bao ra cua so chu khong chan: khoi phuc co khi la cach cuu duy nhat
+  ghiVet(o) {
+    const gon = JSON.stringify({ luc: new Date().toISOString(), ...o }, (_, v) => typeof v === 'string' ? v.slice(0, 1000) : v);
+    try { const h = fs.openSync(path.join(this.dir, NHAT_KY), 'a', 0o600); try { fs.writeSync(h, gon + '\n'); fs.fsyncSync(h); } finally { fs.closeSync(h); } } catch (e) { this.ghi(`Không ghi được ${NHAT_KY}: ${e.message}`); }
   }
   async buoc(ten, fn) {
     const b = { ten, xong: false, chu: '' }; this.viec?.buoc.push(b);
@@ -87,7 +94,7 @@ class DieuHanh {
     const may = await Promise.all(this.tt.may.map(async m => ({ ...m, dangDung: m.ma === this.tt.dangDung, ...await this.xemMay(m) })));
     const m = this.may(this.tt.dangDung); let muc = [], hong = null;
     try { const c = CH.doc(m.cauHinh); muc = Object.entries(CH.KHOA).map(([k, x]) => ({ k, ten: x.ten, kieu: x.kieu, nong: !!x.nong, min: x.min, max: x.max, giaTri: c[k] ?? null, macDinh: k === 'cong' || k === 'host' ? this.diaChi({ ...m, cauHinh: m.cauHinh + '.khong-co' })[k] : (m.cheDo === 'dev' ? x.macDev ?? x.mac : x.mac) })); } catch (e) { hong = e.message; }
-    return { dangDung: this.tt.dangDung, may, cauHinh: { muc, hong }, viec: this.viec, chuyenDo: this.tt.chuyen && { tu: this.tt.chuyen.tu, den: this.tt.chuyen.den, luc: this.tt.chuyen.luc },
+    return { dangDung: this.tt.dangDung, may, cauHinh: { muc, hong }, viec: this.viec, bienBo: TT.bienBo(), chuyenDo: this.tt.chuyen && { tu: this.tt.chuyen.tu, den: this.tt.chuyen.den, luc: this.tt.chuyen.luc },
       saoLuu: { ...this.tt.saoLuu, loi: this.saoLuuLoi, ban: kho.danhSach(this.tt.saoLuu.thuMuc) }, mayXa: CHUA };
   }
 
@@ -106,11 +113,12 @@ class DieuHanh {
     if (kho.dangMo(m.duLieu)) loi('Dữ liệu của máy này đang được một máy chủ khác mở. Tắt máy chủ đó trước.');
     const { cong, host } = this.diaChi(m); if (!await TT.congTrong(cong, host)) loi(`Cổng ${cong} đang có chương trình khác dùng. Đổi cổng hoặc tắt chương trình đó.`);
     const env = { [m.cheDo === 'dev' ? 'DEV_DATA' : 'OMEGAVI_DATA']: m.duLieu, CAU_HINH: m.cauHinh, PORT: String(cong) }; // muc khac may chu tu doc trong may-chu.json
+    const bienBo = TT.bienBo(); if (bienBo.length) this.ghi(TT.nhacBo(bienBo));
     const lanh = this.lanh(CH.doc(m.cauHinh)), t = TT.mo({ goc: m.goc, tep: tepMa, env, nhatKy: { ra: this.tep(m.ma, '.ra.log'), loi: this.tep(m.ma, '.loi.log') }, tepTat: this.tep(m.ma, '.tat') });
     const r = { ...t, cong, host, lanh }; CH.ghiJson(this.tep(m.ma, '.chay.json'), r); this.daNhan = r.ma;
     for (const het = Date.now() + 45000; ;) {
       if (!TT.song(r.pid)) { fs.rmSync(this.tep(m.ma, '.chay.json'), { force: true }); loi(`Máy chủ mở lên rồi dừng ngay: ${this.loiGanNhat(m) ?? 'xem nhật ký lỗi'}`); }
-      if ((await TT.thamDo(cong, host)).traLoi) { if (!m.coDuLieu) { m.coDuLieu = true; this.luu(); } return { pid: r.pid, cong }; }
+      if ((await TT.thamDo(cong, host)).traLoi) { if (!m.coDuLieu) { m.coDuLieu = true; this.luu(); } return { pid: r.pid, cong, bienBo }; }
       if (Date.now() > het) { await this.tatMay(m); loi('Máy chủ mở quá 45 giây mà chưa trả lời, đã tắt lại. Xem nhật ký.'); }
       await TT.cho(300);
     }
@@ -183,7 +191,7 @@ class DieuHanh {
       } catch (e) { if (chay) await this.moMay(m).catch(x => loi(`${e.message} Và chưa bật lại được máy chủ: ${x.message}`)); throw e; }
       if (chay) await this.buoc('Bật lại máy chủ', () => this.moMay(m));
       return { giuLai: r.giuLai, nguoi: r.dau.nguoi, chip: r.dau.chip, ...(r.thieuLe && { thieuLe: r.thieuLe }) };
-    });
+    }, { may: ma, ban: ten });
   }
 
   // ---- Danh sach may ----
@@ -211,7 +219,7 @@ class DieuHanh {
       for (const x of this.tt.may) await this.chacDaTat(x);
       if (!fs.existsSync(path.join(m.duLieu, kho.DB))) loi(`${m.ten} chưa có dữ liệu, không dùng được. Dùng Chuyển máy để mang dữ liệu sang.`);
       this.tt.dangDung = ma; this.luu(); return { baoTri: !!CH.doc(m.cauHinh).baoTri };
-    });
+    }, { tu: this.tt.dangDung, den: ma });
   }
 
   // ---- Chuyen may ----
@@ -257,9 +265,9 @@ class DieuHanh {
           bao(`${await tc.chepMa(cu.goc, goc, ds, bao)} tệp`);
         } catch (e) { try { this.donChepDo(); } catch (x) { loi(`${e.message} ${x.message}`); } throw e; }
       });
-      const chepEnv = () => {
-        const e = path.join(cu.goc, 'may-chu.env'); // giu cac co cua ban thuong (vd. MAY_CHU_GIU_CHIP); bo dong tro ve du lieu, cong, ten mien cua may cu
-        if (cu.cheDo === 'thuong' && fs.existsSync(e)) CH.ghiTep(path.join(goc, 'may-chu.env'), fs.readFileSync(e, 'utf8').split(/\r?\n/).filter(l => !/^\s*(OMEGAVI_DATA|PORT|TEN_MIEN)\s*=/.test(l)).join('\n'));
+      const chepEnv = dich => {
+        const e = path.join(cu.goc, 'may-chu.env'); // giu cac co cua ban thuong (vd. MAY_CHU_GIU_CHIP); bo dong tro ve du lieu, cong cua may cu. Ten mien chi bo khi co ten moi (dich.tenMien)
+        if (cu.cheDo === 'thuong' && fs.existsSync(e)) CH.ghiTep(path.join(goc, 'may-chu.env'), fs.readFileSync(e, 'utf8').split(/\r?\n/).filter(l => !(dich.tenMien ? /^\s*(OMEGAVI_DATA|PORT|TEN_MIEN)\s*=/ : /^\s*(OMEGAVI_DATA|PORT)\s*=/).test(l)).join('\n'));
       };
       if (!moi) { moi = this.dungMay({ ma: this.maMoi(), ten, goc, cheDo: cu.cheDo }); this.tt.may.push(moi); }
 
@@ -279,7 +287,9 @@ class DieuHanh {
           return { nguoi: dau.nguoi, chip: dau.chip, so, nhatKyDut: thu.nhatKyDut };
         });
         // Doc lai sau khi may cu da tat: trang quan tri co the vua sua cau hinh trong luc chep ma
-        const dich = { ...this.boBaoTri(CH.doc(cu.cauHinh)), cong, ...(tenMien && { tenMien }) }; if (!giuMa) chepEnv();
+        const dich = { ...this.boBaoTri(CH.doc(cu.cauHinh)), cong, ...(tenMien && { tenMien }) };
+        // May dich giu may-chu.env rieng cua no: ten mien dang dung ma chi nam trong may-chu.env cua may cu thi ghi vao may-chu.json, khong thi khach vao bang ten do bi tu choi
+        if (!giuMa) chepEnv(dich); else if (!dich.tenMien) { const ds = this.envCu(cu)?.hosts ?? []; if (ds.length) dich.tenMien = CH.kiemSua({ tenMien: ds.join(',') }, cu.cheDo).tenMien; }
         await this.buoc('Bật máy mới (còn bảo trì)', async () => {
           if (fs.existsSync(moi.cauHinh)) fs.renameSync(moi.cauHinh, `${moi.cauHinh}.giu-lai-${Date.now()}`);
           CH.ghiJson(moi.cauHinh, { ...dich, baoTri: true, thongBaoBaoTri: 'Máy chủ đang chuyển sang máy khác.' });
@@ -297,7 +307,7 @@ class DieuHanh {
         try { await this.buoc('Có lỗi: quay về máy cũ', () => this._quayVe()); } catch (x) { loi(!this.tt.chuyen ? `${e.message} ${x.message}` : `${e.message} Chưa quay về máy cũ được: ${x.message} Bấm "Quay về máy cũ" để thử lại.`); }
         loi(`${e.message} Chưa chuyển, máy cũ còn nguyên${chay ? ' và đã chạy lại' : ''}.`);
       }
-    });
+    }, { tu: this.tt.dangDung, ten: o.ten, diaChi: o.diaChi, thuMuc: o.thuMuc, cong: o.cong });
   }
   // Bo hai muc bao tri do lan chuyen dat, tra ve nhu truoc khi chuyen; muc khac giu theo tep hien tai
   boBaoTri(nay) {
@@ -315,6 +325,6 @@ class DieuHanh {
     try { this.donChepDo(); } catch (e) { this.ghi(e.message); } // khong dat lai duoc thi van mo may cu
     if (c.dangChay && !this.dangChay(cu) && !kho.dangMo(cu.duLieu)) await this.moMay(cu).catch(e => loi(`Đã quay về máy cũ, dữ liệu còn nguyên, nhưng chưa bật lại được: ${e.message}`));
   }
-  quayVe() { return this.lam('Quay về máy cũ', () => this._quayVe()); }
+  quayVe() { return this.lam('Quay về máy cũ', () => this._quayVe(), { tu: this.tt.chuyen?.den, ve: this.tt.chuyen?.tu }); }
 }
 module.exports = { DieuHanh, ROOT };

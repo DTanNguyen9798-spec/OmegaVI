@@ -59,6 +59,16 @@ test('bảo trì: nạp giả lập và mua gói bị từ chối, không để 
   const g = (goi.goi ?? [])[0]; assert.ok(g, JSON.stringify(goi).slice(0, 300)); const r2 = await a.c('POST', 'ch/mua', { uid: a.id, ver: a.p().ver, key: 'khoa-mua-1', goi: g.id }); assert.equal(r2.j.baoTri, true, JSON.stringify(r2.j));
   assert.deepEqual([dem(), a.p()], truoc);
 });
+test('bảo trì: lệnh nạp bị từ chối không trừ lượt giới hạn; lệnh, thẻ đã xong gửi lại vẫn có kết quả', async t => {
+  const m = await mo(t), a = await m.nguoi('nguoi_e'), tk = (await a.c('GET', 'nr/nganhang')).j.tk[0]; await a.c('POST', 'ch/tuoi', { uid: a.id, du18: true });
+  const nap = key => a.c('POST', 'nr/nap', { uid: a.id, key, ngan: tk.ten, tien: 100000 }), chuyen = key => a.c('POST', 'nr/chuyen', { uid: a.id, key, tk: tk.id, tien: 100000, nd: 'nguoi_e' }), the = ma => a.c('POST', 'nr/the', { uid: a.id, ma });
+  const them = ma => m.app.q("INSERT INTO nr_the(ma, tien, at, ai, chip) VALUES(?, 100000, ?, 'thu', 1000)").run(ma, Date.now());
+  them('GIA-AAAA-AAAA-AAAA'); them('GIA-BBBB-BBBB-BBBB'); const t1 = await the('GIA-AAAA-AAAA-AAAA'); assert.equal(t1.st, 200, JSON.stringify(t1.j)); assert.equal((await nap('khoa-nap-0')).st, 200); await m.bat(true);
+  for (let i = 0; i < 21; i++) for (const r of [await nap(`khoa-nap-x${i}`), await the('GIA-BBBB-BBBB-BBBB')]) assert.equal(r.j.baoTri, true, `${i} ${JSON.stringify(r.j)}`);
+  for (let i = 0; i < 61; i++) { const r = await chuyen(`khoa-chuyen-x${i}`); assert.equal(r.j.baoTri, true, `${i} ${JSON.stringify(r.j)}`); }
+  assert.equal((await nap('khoa-nap-0')).j.trung, true); assert.equal((await the('GIA-AAAA-AAAA-AAAA')).j.trung, true); await m.bat(false);
+  for (const r of [await nap('khoa-nap-1'), await chuyen('khoa-chuyen-1'), await the('GIA-BBBB-BBBB-BBBB')]) assert.equal(r.st, 200, JSON.stringify(r.j));
+});
 test('bảo trì: Casino Live không nhận cược thêm, cược đã đặt vẫn trả', async t => {
   const m = await mo(t, { live: { nhip: { dat: 2500, khoa: 50, xem: 50, dien: .01 } } }), a = await m.nguoi('nguoi_c'), ngat = new AbortController(); t.after(() => ngat.abort());
   const p = () => ({ uid: a.id, ver: a.p().ver }); assert.equal((await a.c('POST', 'live/nap', { ...p(), so: 50000 })).st, 200);

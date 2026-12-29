@@ -44,6 +44,7 @@ function ve() {
   const m = may(), [ten, lop] = TEN[m.trangThai], muc = Object.fromEntries(S.cauHinh.muc.map(x => [x.k, x.giaTri]));
   $('noi').textContent = `Đã nối. ${m.cheDo === 'dev' ? 'Bản DEV, dữ liệu thử.' : 'Bản máy chủ thường, dữ liệu thật.'}`;
   $('canhbao').hidden = !S.chuyenDo; if (S.chuyenDo) $('cbChu').textContent = `Bắt đầu lúc ${gio(S.chuyenDo.luc)}. Công cụ không cho bật máy nào cho tới khi quay về máy cũ. Dữ liệu máy cũ còn nguyên.`;
+  $('bienBo').hidden = !S.bienBo.length; $('bienBo').textContent = S.bienBo.length ? `Biến môi trường ${S.bienBo.join(', ')} đang được đặt ở cửa sổ mở công cụ nhưng không áp dụng cho máy chủ bật từ đây. Cần dùng thì đặt ở mục Cấu hình.` : '';
   const v = S.viec; $('viec').hidden = !v; if (v) {
     $('viecTen').textContent = `${v.ten}: ${!v.xong ? 'đang làm…' : v.loi ? 'có lỗi' : 'xong'}`; $('viecChu').textContent = v.loi || ''; $('viecChu').className = 'chudo';
     $('viecBuoc').replaceChildren(...v.buoc.map(b => tao('li', `${b.ten}${b.chu ? ` (${b.chu})` : ''}${b.xong ? ' ✓' : b.hong ? ' ✗' : ' …'}`, b.xong ? 'xong' : b.hong ? 'hong' : '')));
