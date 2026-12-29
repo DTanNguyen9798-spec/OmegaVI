@@ -228,10 +228,10 @@ function gan(captcha, canSoi, hanNghi, thoiPhong) { // canSoi: tu ngung nhan cuo
       });
       // Phong choi chung theo luot (dev/phong.js): chip, gioi han, so sach nhu tro choi don o may chu
       phong = require('./dev/phong.js').taoPhong({ store, Err, player, putW, publicCfg, chot, skTien, countPlays, lim, baoTri, thoi: thoiPhong, ...(thoiPhong?.nay && { nay: thoiPhong.nay }), ...(thoiPhong?.rnd && { rnd: thoiPhong.rnd }),
-        noi: [require('./dev/phong-tienlen.js')],
+        noi: [require('./dev/phong-tienlen.js'), require('./dev/phong-demla.js'), ...(thoiPhong?.samloc ? [require('./dev/phong-samloc.js')] : [])], // Sam Loc tat san: bon nguoi nhuong nhau thu ve ~106% (hang-cho, cho chu du an)
         mucDs: (cfg, tro) => { const c = cfg.sanh?.[tro]; return c && !hopLuat('kiemSanh')(tro, c) ? Object.values(c).flat() : hopLuat('SANH')[tro].flatMap(s => s.muc); },
         tileCua: (cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro) ?? cfg.tile?.[tro],
-        chan: (...a) => chanDat(...a), nha: (...a) => nhaDat(...a), traVe: (...a) => traDat(...a) });
+        chan: (...a) => chanDat(...a), nha: (...a) => nhaDat(...a), traVe: (...a) => traDat(...a), khongTinhKm: (pid, lam) => require('./dkcuoc.js').khongTinh(store.q, pid, lam) });
       return {
         ...phong.routes, ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }).routes, 'POST /api/dev/nap': nap,
         ...choi.routes, ...taoBienLai({ store, Err, player, lim, cbLive: cbl, banThem: require('./naprut.js').BAN }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes, ...mayNghiQt.routes,

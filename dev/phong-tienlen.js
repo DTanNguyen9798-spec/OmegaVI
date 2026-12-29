@@ -4,11 +4,12 @@ const { tlNew, tlApply, tlMayDi, tlPrize, tlLabel, tlCode } = hopLuat('({ tlNew,
 const MAY = ['Bảy Phong', 'Út Diễm', 'Năm Khôi']; // trung ten voi chan dung TL_MAT; moi van nhieu nhat ba may
 const MAU = 60; // so van choi thu moi nuoc cua may: du manh, nhanh tren luong chinh
 
-function chia(muc, truoc, rnd) {
+function boBai(rnd) {
   const d = []; for (let c = 0; c < 52; c++) d.push(c);
   for (let i = 51; i; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; }
-  return tlNew(muc, truoc, d);
+  return d;
 }
+const chia = (muc, truoc, rnd) => tlNew(muc, truoc, boBai(rnd));
 // lenh: { la: [ma la] } hay { la: null } (bo luot)
 function di(g, ghe, lenh) {
   const la = lenh?.la;
@@ -29,5 +30,5 @@ module.exports = {
   tro: 'tienlen', soGhe: 4, may: MAY, chia, di, xem,
   coc: muc => muc, tra: (g, ghe, muc, tile) => g.win === ghe ? tlPrize(muc, tile) : 0,
   luot: g => g.turn, xong: g => g.done, thang: g => g.win,
-  tuDong: (g, ghe) => ({ la: tlMayDi(g, ghe, MAU) }), tlCode,
+  tuDong: (g, ghe) => ({ la: tlMayDi(g, ghe, MAU) }), MAY, boBai,
 };

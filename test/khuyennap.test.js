@@ -5,7 +5,7 @@ const { create, setAdmin, blank } = require('../server.js'), { taoDev } = requir
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), cho = ms => new Promise(r => setTimeout(r, ms ?? 10)), tr = 1e6;
 
 async function mo(t, tuy = {}) {
-  const dir = tuy.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'kn-')), app = (tuy.tao ?? taoDev)({ dir, limits: { register: 1e5, canDuyet: 1e13, ...tuy.limits }, live: { nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } });
+  const dir = tuy.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'kn-')), app = (tuy.tao ?? taoDev)({ dir, limits: { register: 1e5, canDuyet: 1e13, ...tuy.limits }, live: { nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } }, ...tuy.app });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`, q = app.q; if (!tuy.tao) q("INSERT OR REPLACE INTO nr_cau(id, json) VALUES(1, ?)").run(JSON.stringify({ donvi: 'dong', rutNgay: 1e9 })); // test: rut khong bi tran ngay chen vao cac kich ban khuyen mai
   let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } };
@@ -243,6 +243,26 @@ test('review: còn cược ở casino ngoài chưa trả thì chưa nhận đư�
 test('review: còn ván ở phòng chơi chung thì chưa nhận được', async t => {
   const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_do'), gd = await a.nap(p, 100000); m.q("INSERT INTO pb_coc VALUES('v1', ?, 'tienlen', 5000, 5000, ?)").run(p.id, Date.now());
   assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/); m.q('DELETE FROM pb_coc').run(); assert.equal((await p.nhan(gd, [id])).status, 200);
+});
+
+for (const [tro, pt] of [['demla', 0], ['samloc', 10]]) test(`phòng chung ${tro}: ván vào trước khi nhận khuyến mãi không được tính, ván sau tính đúng tỉ lệ của trò, trần mỗi ván vẫn chặn`, async t => {
+  let gio = Date.now(); const m = await mo(t, { app: { phong: { samloc: true, tick: 0, nay: () => gio, gom: 100, luot: 100, mayIt: 1, mayNhieu: 1, mat: 1e9, ket: 100, ngoi: 1e9 } } }), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_that'), gd = (await a.nap(p, 100000), await a.nap(p, 100000)); // khoan dau: thua van dau van con du chip de nhan
+  const P = () => [...m.app.phong.phong.values()][0], toi = async pha => { for (let i = 0; i < 2000; i++) { if (P()?.pha === pha) return; gio += 200; m.app.phong.nhip(); } assert.fail('chờ quá lâu'); }, dat = tro === 'demla' ? 2600 : 100;
+  assert.equal((await p.post('phong/vao', { uid: p.id, tro, muc: 100 })).status, 200); await toi('choi');
+  assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/);
+  await toi('ket'); assert.equal((await p.nhan(gd, [id])).status, 200, 'xong ván thì nhận được'); await m.xong(); assert.equal(p.dong()[0].da, 0, 'ván vào trước không tính');
+  await toi('cho'); assert.equal((await p.post('phong/san', { uid: p.id, tro })).status, 200); const chip = p.chip(); await toi('choi'); assert.equal(p.chip(), chip - dat); await toi('ket'); await m.xong();
+  const [v] = m.q("SELECT TOTAL(dat) dat, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = ?").all(p.id, tro); assert.equal(v.van, 2); assert.equal(v.dat, 2 * dat); assert.equal(p.dong()[0].da, dat * pt / 100);
+  // Sam Loc tu hai nguoi that: thong dong khong mat gi nen khong tinh dieu kien nao (ca nr_dk cua thuong khac); so sach van ghi du
+  if (tro === 'samloc') {
+    const b = await m.nguoi('ban_thu_hai'), gd2 = await a.nap(b, 100000), da = p.dong()[0].da; assert.equal((await b.nhan(gd2, [id])).status, 200); m.q('INSERT OR REPLACE INTO nr_dk VALUES(?, 5000, 7)').run(p.id);
+    await toi('cho'); assert.equal((await b.post('phong/vao', { uid: b.id, tro, muc: 100 })).status, 200); await p.post('phong/san', { uid: p.id, tro }); await toi('choi'); assert.equal(P().van.ai.filter(x => x.pid).length, 2); await toi('ket'); await m.xong();
+    assert.equal(p.dong()[0].da, da); assert.equal(b.dong()[0].da, 0); assert.equal(m.q('SELECT da FROM nr_dk WHERE pid = ?').get(p.id).da, 7); assert.equal(m.q("SELECT TOTAL(van) n FROM tro_nguoi WHERE tro = 'samloc'").get().n, 4);
+  }
+  // Tran moi van khi con khuyen mai tinh tren ca phan giu truoc (Dem La: 26 la)
+  await p.post('phong/roi', { uid: p.id, tro }); m.q('UPDATE nr_km SET can = 2000').run(); const sau = p.chip();
+  assert.equal((await p.post('phong/vao', { uid: p.id, tro, muc: tro === 'demla' ? 100 : 500 })).status, 200); for (let i = 0; i < 20; i++) { gio += 200; m.app.phong.nhip(); }
+  assert.equal(p.chip(), sau); assert.match((await p.get('phong/xem?tro=' + tro)).j.tin, /khuyến mãi nạp: mỗi ván đặt nhiều nhất 100 chip/);
 });
 
 test('review: chip đang nằm trong gói đầu tư vẫn là chip của mình, nhận quà hay nhận khuyến mãi mới không làm mất phần rút được', async t => {

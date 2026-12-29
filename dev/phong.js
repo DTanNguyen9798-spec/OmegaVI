@@ -1,8 +1,9 @@
 // Chi ban DEV (dev.js goi): khung phong choi chung theo luot cho tro bai. Nguoi that ngoi cung ban, may (biet danh) lap ghe trong va nhuong ghe
 // khi co nguoi vao. May chu chia bai, giu bai va chip; moi nguoi chi nhan bai cua minh. Luat tung tro nam o bo noi (dev/phong-tienlen.js).
 //
-// Bo noi: { tro, soGhe, may: [biet danh], coc(muc) chip giu moi nguoi moi van, tra(g, ghe, muc, tile) chip tra lai khi xong, chia(muc, gheTruoc|null, rnd) -> g,
-//   luot(g) -> ghe, xong(g), thang(g) -> ghe di truoc van sau, di(g, ghe, lenh) -> cau thong bao | null neu sai, tuDong(g, ghe) -> lenh, xem(g, ghe|null) }
+// Bo noi: { tro, soGhe, may: [biet danh], coc(muc) chip giu moi nguoi moi van, tra(g, ghe, muc, tile) chip tra lai khi xong, chia(muc, gheTruoc|null, rnd, [ghe co nguoi that]) -> g,
+//   luot(g) -> ghe, xong(g), thang(g) -> ghe di truoc van sau, di(g, ghe, lenh) -> cau thong bao | null neu sai, tuDong(g, ghe) -> lenh, xem(g, ghe|null),
+//   kmMotNguoi: van co tu hai nguoi that thi khong tinh vao dieu kien cuoc cua khuyen mai (khongTinhKm) }
 //
 // Pha cua phong: 'cho' (doi nguoi bam San sang), 'choi', 'ket' (xem ket qua). Van dang choi giu danh sach nguoi RIENG (van.ai): roi ban hay nguoi moi vao
 // khong doi ai dang ngoi trong van. Chip: tru khoi vi luc chia (pb_coc), tra luc xong van; so_du.live giu phan dang treo de so doi chieu van khop.
@@ -12,7 +13,7 @@ const crypto = require('node:crypto');
 const N = { tick: 200, gom: 3000, cho: 20000, luot: 25000, mayIt: 900, mayNhieu: 1700, mat: 10000, ket: 5000, ngoi: 90000 };
 const TOI_DA_PHONG = 200;
 
-function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = () => undefined, chan = () => {}, nha = () => {}, traVe = () => {}, baoTri = () => {}, skTien = () => {}, countPlays = () => {}, noi: ds, lim = null, thoi = {}, rnd = n => crypto.randomInt(n), nay = Date.now }) {
+function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = () => undefined, chan = () => {}, nha = () => {}, traVe = () => {}, baoTri = () => {}, skTien = () => {}, countPlays = () => {}, noi: ds, lim = null, khongTinhKm = (pid, lam) => lam(), thoi = {}, rnd = n => crypto.randomInt(n), nay = Date.now }) {
   const T = { ...N, ...thoi }, { db, q, tx } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   const NOI = Object.fromEntries(ds.map(x => [x.tro, x]));
   db.exec('CREATE TABLE IF NOT EXISTS pb_coc(van TEXT NOT NULL, pid INTEGER NOT NULL, tro TEXT NOT NULL, muc INTEGER NOT NULL, coc INTEGER NOT NULL, luc INTEGER NOT NULL, PRIMARY KEY(van, pid)) WITHOUT ROWID');
@@ -48,6 +49,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
 
   function chotVan(P) {
     const v = P.van, noi = NOI[P.tro], cfg = publicCfg(), ket = [];
+    const boKm = noi.kmMotNguoi && v.ai.filter(a => a.pid).length > 1;
     tx(() => v.ai.forEach((a, i) => {
       const tra = a.pid ? noi.tra(v.g, i, P.muc, a.tile) : 0, coc = noi.coc(P.muc);
       ket.push({ ghe: i, lai: a.pid ? tra - coc : noi.tra(v.g, i, P.muc) - coc });
@@ -59,7 +61,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
         const so = w.so?.[P.tro] || [0, 0, 0]; w.so = { ...w.so, [P.tro]: [so[0] + coc, so[1] + them, so[2] + 1] };
         w.prog ||= {}; skTien(w.prog, cfg.promos, P.tro); countPlays(truoc, w);
         live(a.pid, -coc); if (them) { store.lyDo?.(a.pid, 'chip', them, `van:${P.tro}`, v.id); traVe(a.pid, them, v.luc); }
-        chot(p, cu, w); putW(p, w);
+        const ghi = () => { chot(p, cu, w); putW(p, w); }; boKm ? khongTinhKm(a.pid, ghi) : ghi();
       }
       q('DELETE FROM pb_coc WHERE van = ? AND pid = ?').run(v.id, a.pid);
     }));
@@ -114,7 +116,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     for (let i = 0, k = 0; i < noi.soGhe; i++) if (!ai[i]) { let ten = noi.may[k++ % noi.may.length]; ai[i] = { pid: null, ten }; dungTen.add(ten); }
     const truoc = ai.findIndex(a => (a.pid ?? a.ten) === P.thang);
     P.thongBao = '';
-    let g; try { g = noi.chia(P.muc, truoc < 0 ? null : truoc, rnd); } catch (e) { hoan(id); throw e; } // da tru chip ma chua co van: tra lai ngay
+    let g; try { g = noi.chia(P.muc, truoc < 0 ? null : truoc, rnd, ai.map(a => !!a.pid)); } catch (e) { hoan(id); throw e; } // da tru chip ma chua co van: tra lai ngay
     P.van = { id, luc: t, ai, g, buoc: 0, nk: [], han: 0, may: 0 };
     P.pha = 'choi'; tatCa();
     henLuot(P, t);

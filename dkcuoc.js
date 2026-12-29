@@ -90,4 +90,11 @@ function gan({ db, q, tx }) {
   const congDa = (pid, n) => q('UPDATE nr_dk SET da = MIN(can, da + ?) WHERE pid = ? AND da < can').run(n, pid); // khuyennap.js: phan cuoc khong dung toi khuyen mai nap
   return { cau, ghiCau, cua, congDa };
 }
-module.exports = { gan, CAU, LOAI, HE_MAX, TRAN_MAX };
+// Phong choi chung (dev/phong.js) o tro ma nhieu nguoi thong dong khong mat gi (Sam Loc): lam() ghi van vao so nhu thuong nhung khong day dieu kien cuoc nao di. Goi trong giao dich cua van
+function khongTinh(q, pid, lam) {
+  const da = q('SELECT da FROM nr_dk WHERE pid = ?').get(pid)?.da, id = q('SELECT COALESCE(MAX(id), 0) n FROM nr_km_cho').get().n;
+  lam();
+  if (da !== undefined) q('UPDATE nr_dk SET da = ? WHERE pid = ?').run(da, pid);
+  q('DELETE FROM nr_km_cho WHERE pid = ? AND id > ?').run(pid, id);
+}
+module.exports = { gan, khongTinh, CAU, LOAI, HE_MAX, TRAN_MAX };
