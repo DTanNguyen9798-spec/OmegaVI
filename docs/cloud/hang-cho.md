@@ -759,3 +759,9 @@ Năm bước của luật:
 3. Giao diện: 45 trò DEV, sảnh, `/dev` ở 360x740, 844x390, 1366x768; không lỗi console.
 4. Review bởi agent khác người viết: các commit chưa ai xem và phần sửa của ca này.
 5. Test: thêm cho từng lỗi.
+
+## Chat trong trò và ghế máy không chữ "Máy" (29/12, DEV) — CHƯA GỘP
+- Chat: nút 💬 trong mọi trò, mỗi trò một phòng (`dev/chatbn*.js`). Phải đăng nhập, 200 ký tự, 8 tin/30 giây, giữ 50 tin/phòng; chặn khi bảo trì, trò đóng, bị cấm. Quản trị xóa tin, cấm chat (quyền "Chat trong trò", mặc định chỉ Chủ), có nhật ký. Máy không chat.
+- Bàn bài DEV: chỉ hiện tên ghế, không hiện "Máy"; câu có chữ "máy" đổi thành "đối thủ" (`dev/tenban.js`). LIVE giữ nguyên.
+- Đã tự chọn: giữ tên sẵn có (Bảy Phong, Út Diễm, Năm Khôi, Tuyết Lan, Tám Nghĩa, Hai Thành) để khớp trang quản trị và kịch bản thử; ngôn ngữ khác chỉ ẩn nhãn, câu trong luật vẫn dịch là "bot".
+- Để ý: chat không có trong gói DEV tĩnh (cần máy chủ); khi mở khung trên điện thoại, trò bị đẩy xuống phải cuộn. Chưa có người khác review.
