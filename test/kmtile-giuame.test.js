@@ -109,3 +109,21 @@ test('Chromium: thuyen: cap ben luc he so khong qua 1 thi co canh bao, muc thuon
   assert.doesNotMatch(await c.chay("TILE.ap({}); PLAY.thuyen(); document.querySelector('#body .rule').textContent"), /không lãi/);
   assert.deepEqual(c.loi, []);
 });
+
+// Dau ma /*{DEV*/ nam trong chuoi mau thi khong con la chu thich: ban DEV gui tep nguyen van nen nguoi choi doc thay
+test('Chromium: luat Mau Binh va ban ca khong lo dau ma, cau theo muc rieng dung', MO, async t => {
+  const { c } = await moTrang(t);
+  const doc = x => c.chay(`${x}; document.querySelector('#body').textContent`);
+  for (const tile of ['{}', '{ maubinh: 92, luoi: 90 }']) {
+    await c.chay(`CFG.kmTile = { tile: ${tile} }; TILE.ap(${tile}); w.live.maubinh = null`);
+    const rieng = tile !== '{}';
+    let chu = await doc("play('maubinh'); PLAY.maubinh()");
+    assert.doesNotMatch(chu, /DEV\*|LIVE:|\}\*\//); assert.equal(chu.split('Đo bằng máy').length, 2);
+    assert.match(chu, rieng ? /xếp giỏi nhất khoảng 92% tổng đặt/ : /xếp giỏi nhất khoảng 97% tổng đặt/);
+    chu = await doc("$('dlg').close(); play('luoi')");
+    assert.doesNotMatch(chu, /DEV\*|LIVE:|\}\*\//);
+    assert.equal(chu.includes('không phụ thuộc người chơi'), !rieng);
+    await c.chay("$('dlg').close()");
+  }
+  assert.deepEqual(c.loi, []);
+});

@@ -115,8 +115,9 @@ PLAY.maubinh = msg => {
     <p class="rule">So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó. Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống. Không ăn chi nào thì mất tiền đặt.</p>
     <p class="rule">Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh. Cùng loại thì so lá từ to xuống, không so chất. A 2 3 4 5 là sảnh nhỏ nhất. Không có thắng trắng.</p>
     <p class="rule">Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.</p>
-    /*{DEV*/${mbDo(on || xong ? g.tile : typeof TILE === 'object' ? TILE.nay.maubinh : undefined)}/*LIVE:<p class="rule">Đo bằng máy: xếp theo gợi ý thu về khoảng 93%, xếp giỏi nhất khoảng 97% tổng đặt.</p>}*/</div>`;
-  if (on) {
+    <p class="rule">Đo bằng máy: xếp theo gợi ý thu về khoảng 93%, xếp giỏi nhất khoảng 97% tổng đặt.</p></div>`;
+/*{DEV*/  { const p = Array.from($('body').querySelectorAll?.('.rule') ?? []).at(-1); if (p) p.outerHTML = mbDo(on || xong ? g.tile : typeof TILE === 'object' ? TILE.nay.maubinh : undefined); } // hai so theo muc dang hien o bang he so
+/*LIVE:}*/  if (on) {
     mbKeo(g);
     $('mbGoi').onclick = () => { if (vanHet('maubinh', g)) return; mbChon = -1; const so = c => g.me.findIndex(x => x[0] === c[0] && x[1] === c[1]); mbDat(mbGoiY(g.me).flat().map(so)); $('mbChot')?.focus?.({ preventScroll: true }); };
     $('mbChot').onclick = e => {
