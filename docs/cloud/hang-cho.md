@@ -144,6 +144,12 @@ Chờ bạn:
 
 Để ý, chưa sửa: mẻ cá ghi trước bản sửa, ở trò có loài chỉnh riêng, được đo với trần 99% trong 28 ngày; `soi.js` tính lại Liêng, Mậu Binh không theo mức riêng (hiện không đường nào gọi tới ở DEV).
 
+## Bốn việc nhỏ sau ca `ca-2912-0115` (29/12) — XONG DEV, CHƯA GỘP
+- "Lệnh lớn chờ duyệt" chỉ ghi 10 triệu: ca `ca-2912-0115` (1da41f2) đã sửa, không đổi gì thêm.
+- Chữ "người thứ hai" với Chủ: cảnh báo và trang Bảo vệ đã đúng; sửa thêm câu từ chối khi Chủ là người duy nhất duyệt được, và ghi chú hạn mức ở mục Phân quyền (kèm test câu từ chối).
+- Phỏm, Liêng, Mậu Binh mất dòng mức riêng: thử trên Chromium (chia, đánh, xong ván, đổi mức cược) không tái hiện được, không sửa; thêm test giữ.
+- Đọc lại d2a7dcf: không thấy lỗi mới ngoài những lỗi 1da41f2 đã sửa (chỉ đọc code phần chính, không chạy phép thử riêng).
+
 ## Việc của phiên `dem-2712` (không còn chạy từ 28/12 03:22 UTC)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
 - Đã hết (kiểm 28/12): Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.

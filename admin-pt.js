@@ -54,7 +54,7 @@ pages.phanquyen = async () => {
       <p>${v.quyen ? pqTom(v) : 'Mọi quyền. Không sửa, không xóa được.'}</p>${v.quyen ? `<div class="acts"><button data-pq="sua" data-ma="${esc(v.ma)}">Sửa quyền</button>${v.coSan ? v.macDinh ? '' : `<button data-pq="macdinh" data-ma="${esc(v.ma)}">Về mặc định</button>` : `<button class="del" data-pq="xoa" data-ma="${esc(v.ma)}">Xóa</button>`}</div>` : ''}</div>`).join('')}</div>
     <h3>Ai giữ vai trò nào</h3>${r.nguoi ? bangQt(r) : ''}
     <details><summary>Việc luôn chỉ Chủ làm được</summary><ul style="padding-left:20px">${d.chiChu.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
-    <p class="hint">Dù tick quyền gì, người không phải Chủ vẫn bị hạn mức ${num(r.hanMuc)} chip và điểm mỗi ngày. Hạn mức gồm: cộng, trừ, chuyển số dư; cấp chip cho máy; phần sự kiện và món đổi thưởng được phép phát thêm (phải khai tổng số suất hoặc tổng chip, để trống thì chỉ Chủ lưu được)${esc(r.hanMucThem ?? '')}${r.nguong ? `, và lệnh từ ${num(r.nguong)} vẫn cần hai người khác nhau` : ''}.</p>`;
+    <p class="hint">Dù tick quyền gì, người không phải Chủ vẫn bị hạn mức ${num(r.hanMuc)} chip và điểm mỗi ngày. Hạn mức gồm: cộng, trừ, chuyển số dư; cấp chip cho máy; phần sự kiện và món đổi thưởng được phép phát thêm (phải khai tổng số suất hoặc tổng chip, để trống thì chỉ Chủ lưu được)${esc(r.hanMucThem ?? '')}${r.nguong ? `, và lệnh cộng từ ${num(r.nguong)} chip của họ vẫn phải do người khác duyệt (Chủ tự duyệt được lệnh của mình; cộng nạp, duyệt rút, thẻ cào có ngưỡng thấp hơn, xem mục Bảo vệ)` : ''}.</p>`;
 };
 function pqForm() {
   const v = pqSua, nhom = [...new Set(pq.muc.map(x => x.nhom))];
