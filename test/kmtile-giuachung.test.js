@@ -26,6 +26,8 @@ async function moSanh(t) {
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...JSON.parse(app.q('SELECT json FROM config').get().json), kmTile: { bat: true, diem: 10 } }));
   const c = await moChrome(t);
+  // Muc Casino Live cua DEV chi con cong ngoai (dev/banchung.js). Bai nay thu ban Live dung san (ban LIVE van co): chan tep do lai
+  await c.lenh('Network.enable'); await c.lenh('Network.setBlockedURLs', { urls: ['*/dev/banchung*'] });
   await c.lenh('Page.navigate', { url: `http://127.0.0.1:${app.server.address().port}/` }); await c.toiKhi("document.readyState === 'complete'", 'trang không tải');
   const pid = await c.chay(`(async () => { localStorage.setItem('omegavi_tuoi', 'du'); const r = await fetch('/api/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'giua_chung', pass: 'mat-khau-thu-1' }) }); return (await r.json()).user.id; })()`);
   const doiVi = so => app.q("UPDATE players SET w = json_set(w, '$.chip', ?), ver = ver + 1 WHERE id = ?").run(so, pid); doiVi(1e6);
