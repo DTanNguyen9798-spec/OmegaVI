@@ -374,12 +374,12 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr .lvt output{left:calc(100% + .3em);bottom:50%;translate:0 50%}.lvr .lvt:last-child output{left:auto;right:calc(100% + .3em)}
   .lv-duoi{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:'vi dock nut xem';gap:8px;padding-inline:8px}
   .lv-nut{flex-direction:column;gap:3px}.lv-nut button{height:clamp(40px,calc(var(--u)*6),50px);min-width:84px}
-  #dlg .lvr .lv-chip button{width:clamp(38px,calc(var(--u)*11.5),110px);height:clamp(38px,calc(var(--u)*11.5),110px);font-size:clamp(12px,calc(var(--u)*3.2),30px)}
+  #dlg .lvr .lv-chip button{width:clamp(40px,calc(var(--u)*11.5),110px);height:clamp(40px,calc(var(--u)*11.5),110px);font-size:clamp(12px,calc(var(--u)*3.2),30px)}
   .lv-ds{bottom:calc(var(--u)*16 + 8px)}
 }
 /* Dien thoai xoay ngang: ten ben dung canh bai de la bai cao het san */
 @media(min-aspect-ratio:1/1) and (max-height:520px){.lvr .lvt{flex-direction:row;gap:5px}.lvr .lvt:last-child{flex-direction:row-reverse}.lvr .lvt>div{height:100%}.lvr .lvt>b{padding:0 6px}.lvr .lv-dau{height:calc(var(--u)*19)}.lvr .lv-lon{--l:calc(var(--u)*3)}.lvr .lv-cau{--o:calc(var(--u)*3)}.lvr .lv-tke{font-size:calc(var(--u)*2.5)}
-  .lvr.lv-longho{--rong:9cqw}.lvr.lv-baccarat{--rong:8cqw}.lvr .lvb-ba .lvo{height:calc(var(--u)*20)}.lvr .lvb-bac{grid-template-rows:repeat(6,calc(var(--u)*3.7));gap:3px}#dlg .lvr .lv-chip button{width:38px;height:38px}
+  .lvr.lv-longho{--rong:9cqw}.lvr.lv-baccarat{--rong:8cqw}.lvr .lvb-ba .lvo{height:calc(var(--u)*20)}.lvr .lvb-bac{grid-template-rows:repeat(6,calc(var(--u)*3.7));gap:3px}#dlg .lvr .lv-chip button{width:40px;height:40px}
   .lvr .lv-nut{flex-direction:row;gap:6px}.lvr .lv-nut button{min-width:56px} /* man thap: hai nut nam ngang de van cao 40px */
   .lvr:is(.lv-roulette,.lv-sicbo,.lv-xocdia).dien .lv-dien{height:calc(var(--u)*56)}.lvr:is(.lv-sicbo,.lv-xocdia).dien .lvdia{--d:calc(var(--u)*52)}
   .lvr .lvtab button{line-height:22px}.lvr:is(.lv-roulette,.lv-sicbo):not(.dien) .lv-dien{display:none}
@@ -429,7 +429,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr.lv-baccarat{--rong:10cqw}.lvr.lv-baccarat .lv-dien{gap:19cqw}.lvr.lv-baccarat .lvt{flex:0 0 40cqw}
   .lvr.lv-baccarat .lvt>b{display:none}
   .lvr.lv-baccarat .lv-tin{bottom:50%;max-width:19cqw}.lvr.lv-baccarat .lv-tin:is(.kq,.an){padding:3px 8px;font-size:10.5px}.lvr.lv-baccarat .lv-tin>b{font-size:15px;letter-spacing:0}
-  #dlg .lvr.lv-baccarat .lv-chip button{width:34px;height:34px}.lvr.lv-baccarat .lv-chip{padding:8px 8px 4px}
+  #dlg .lvr.lv-baccarat .lv-chip button{width:40px;height:40px}.lvr.lv-baccarat .lv-chip{padding:8px 8px 4px}
   .lvr.lv-baccarat .lv-vi img{width:32px;height:32px}
 }
 /* Dien thoai xoay ngang: o Roulette cao 40px de cham. Nhuong cho bang cach an hang nguoi chia va ghe (nut nguoi xem van con), ep
@@ -444,3 +444,22 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr.lv-roulette .lv-dai{display:flex;position:absolute;z-index:3;top:3px;left:22%;max-width:36%;pointer-events:none}
   .lvr.lv-roulette.dien .lv-dai{visibility:hidden}
 }
+
+/* Vung cham o cuoc cao tu 40px (Sicbo, Baccarat, Xoc Dia). Cho thieu thi nguoi chia nho lai truoc, sau do o cuoc tu cuon
+   (le 4px de phieu cuoc khong bi cat) */
+.lvr .lvb-sb,.lvr .lvb-sb .lvn{grid-auto-rows:minmax(40px,auto)}
+@media(max-aspect-ratio:1/1){.lvr .lvb-bac{grid-template-rows:calc(var(--u)*22) repeat(2,max(40px,calc(var(--u)*13)))}}
+@media(min-aspect-ratio:1/1){
+  .lvr .lvb-xd .lvo{height:max(40px,calc(var(--u)*11))}
+  /* Baccarat: cua giua chiem hai hang nen moi hang 19px + khe 2px = 40px */
+  .lvr .lvb-bac{grid-template-rows:repeat(6,max(19px,calc(var(--u)*4.4)))}
+  .lvr:is(.lv-sicbo,.lv-baccarat) .lv-san{min-height:48px}
+  .lvr:is(.lv-sicbo,.lv-baccarat) .lv-o{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+  .lvr.lv-baccarat .lv-o{display:block;overflow:hidden auto;overscroll-behavior:contain;padding:4px 4px 2px}
+  /* Sicbo cuon rieng luoi cua, hang the dung yen; vung cham cua the noi len phia san (san khong co gi de bam) */
+  .lvr.lv-sicbo .lvb-sb{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:4px 4px 2px}
+  .lvr.lv-sicbo .lv-san{pointer-events:none}.lvr.lv-sicbo .lvtab button:before{top:auto;bottom:0;translate:none}
+}
+@media(min-aspect-ratio:1/1) and (max-height:520px){.lvr.lv-baccarat .lvb-bac{grid-template-rows:repeat(6,max(19px,calc(var(--u)*3.3)))}}
+/* San Sicbo thap (nhuong cho cho o cuoc): dong ho chi con so giay, so van sang phai de khong bi dong ho che */
+@container(max-height:64px){.lvr.lv-sicbo .lv-ma{left:auto;right:10px}.lvr.lv-sicbo .lv-gio[data-pha=dat] small{display:none}.lvr.lv-sicbo .lv-gio[data-pha=dat] b{margin:0;font-size:18px}}
