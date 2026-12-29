@@ -47,7 +47,7 @@ function lgDi(g, nuoc) {
   if (nuoc === 'up') return g.back = 0;
   const vao = g.theo.filter(Boolean).length, ga = g.bet * (1 + vao) + g.muc * (3 - vao);
   g.win = [g.me, ...g.tay].reduce((n, h, i, a) => (!i || g.theo[i - 1]) && lgXet(h).v > lgXet(a[n]).v ? i : n, 0);
-  return g.back = g.win ? 0 : Math.floor(ga * LG_HE[0] / LG_HE[1]);
+  return g.back = g.win ? 0 : /*{DEV*/g.tile !== undefined ? Math.floor(ga * g.tile / 100) : /*LIVE:}*/Math.floor(ga * LG_HE[0] / LG_HE[1]);
 }
 
 const LG_TEN = ['Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'];

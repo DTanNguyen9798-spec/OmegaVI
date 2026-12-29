@@ -11,6 +11,13 @@ const MOC = { // sha256 cua tep sau dong-goi tren nhanh goc (52df068), truoc tin
   "g/tile.js": "01d53cd7dc6ee64d59caf184cc37ef970de49d44657c5fb5c485c0c638d86294",
   "maychoi.js": "18c73e19dd14fd0c143db57335a144e4d4110ef17b3622dcd394811fb5b03554",
   "quantri.js": "b00e707a10002ad6092e0db0bde182a598a4eaad3494f1416a74532dc3827292",
+  "g/tienlen.js": "3fc3b47bc1d3620ccdd597f5b57e6f4c16c052abccb042b4353eeefdd9b58180",
+  "g/demla.js": "9a354b2f843410dc94e11e81c2d496de5c3b9664678532cded62c5d670ed133e",
+  "g/phom.js": "a8785aaa6e6b2a618aec9f4606a9d10caff69d4b93075b8f93cfc4cd02da9cc9",
+  "g/lieng.js": "17e2cd619d61b83535de660f1c54242f6fb578518beef9d56b9b45354842f55c",
+  "g/maubinh.js": "4b37978bf4c87b74398d2662522e869aee2c390916eefd4a7a0ffa1deead96d2",
+  "games.js": "a3845a8e4501a985be521fc3b2c0181310c9b5847badf206b860eb39a82e71b7",
+  "g/live.js": "b84ec65605ee143ea6bd4fcc94c4485f8de4464d69dae6b299b8d46479ed67c4",
 };
 
 test('LIVE: cac tep lien quan giu nguyen sau dong-goi; khong con ma khuyen mai hay ti le rieng', t => {
@@ -18,8 +25,8 @@ test('LIVE: cac tep lien quan giu nguyen sau dong-goi; khong con ma khuyen mai h
   dongGoi(dir);
   const bam = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, f))).digest('hex');
   for (const [f, h] of Object.entries(MOC)) assert.equal(bam(f), h, `${f} trong goi LIVE doi so với mốc`);
-  const chu = ['kmTile', 'kmCho', 'mucNguoi', 'macDinhKm', 'kmCfg', 'vietKm', 'nr_tile_tk', 'dev/kmtile', 'tkHtml', 'kmHtml'];
-  for (const f of ['choi.js', 'server.js', 'live.js', 'g/tile.js', 'admin-qt.js']) {
+  const chu = ['kmTile', 'kmCho', 'mucNguoi', 'macDinhKm', 'kmCfg', 'vietKm', 'nr_tile_tk', 'dev/kmtile', 'tkHtml', 'kmHtml', 'cfgCa', 'KM_BAI', 'xdHeMuc', 'mucLive', 'mucNguoi'];
+  for (const f of ['choi.js', 'server.js', 'live.js', 'g/tile.js', 'admin-qt.js', 'games.js', 'g/tienlen.js', 'g/phom.js', 'g/maubinh.js']) {
     const s = fs.readFileSync(path.join(dir, f), 'utf8');
     for (const w of chu) assert.ok(!s.includes(w), `${f} trong LIVE con "${w}"`);
   }

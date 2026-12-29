@@ -4,7 +4,7 @@ const pmV = c => c[0] === 14 ? 1 : c[0];
 const pmKey = c => c[0] * 4 + c[1];
 const pmName = c => face(c[0]) + '♠♣♦♥'[c[1]];
 const pmSum = h => h.reduce((s, c) => s + pmV(c), 0);
-const pmPrize = bet => Math.floor(bet * 4 * 95 / 100);
+const pmPrize = /*{DEV*/(bet, muc) => Math.floor(bet * 4 * (muc >= 85 ? muc : 95) / 100) /* muc >= 85: goi qua map() thi tham so hai la chi so *//*LIVE:bet => Math.floor(bet * 4 * 95 / 100)}*/;
 
 // Moi phom co the co trong tay, dang bitmask theo vi tri la
 function pmMelds(h) {
@@ -253,7 +253,7 @@ function pmHandView(g) {
 }
 
 function pmMessage(g, fx) {
-  if (g.done) return `${g.u !== undefined ? `${PM_WHO[g.u][0]} ù! ` : `${PM_WHO[g.winner][0]} về nhất. `}${outcome(g.winner === 0 ? pmPrize(g.bet) - g.bet : -g.bet)}`;
+  if (g.done) return `${g.u !== undefined ? `${PM_WHO[g.u][0]} ù! ` : `${PM_WHO[g.winner][0]} về nhất. `}${outcome(g.winner === 0 ? pmPrize(g.bet/*{DEV*/, g.tile/*LIVE:}*/) - g.bet : -g.bet)}`;
   const said = fx?.p && fx.type ? `${PM_WHO[fx.p][0]} ${fx.type === 'eat' ? `ăn ${pmName(fx.c)}` : fx.type === 'draw' ? 'bốc nọc' : `đánh ${pmName(fx.c)}${fx.lay ? ' và hạ bài' : ''}`}` : '';
   if (g.nghi) return 'Máy đang nghĩ nước, đợi một chút.'; // trang tai lai giua luc may chu nghi (g/choi.js)
   if (g.turn !== 0) return said || `${PM_WHO[g.turn][0]} đang tính…`;
@@ -287,7 +287,7 @@ function pmDraw(fx, msg) {
     <p class="msg" aria-live="polite">${msg || (g ? pmMessage(g, fx) : '')}</p>
     ${g && !g.done ? `<div class="pm-hand">${hand}</div><p class="pm-info">${window.anhToi?.() ?? ''}Điểm lẻ của bạn: <b>${view.pts}</b> · Đang đặt ${fmt(g.bet)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4</p>` : ''}
     ${g && !g.done ? `<div class="acts pm-acts"><button class="go" id="pm-draw" ${mine && g.phase === 'take' ? '' : 'disabled'}>Bốc</button><button class="go alt" id="pm-eat" ${eatable ? '' : 'disabled'}>Ăn</button><button class="go" id="pm-out" ${can && legal.has(pmSel) ? '' : 'disabled'}>Đánh</button><button class="go alt" id="pm-sort">Xếp bài</button></div>`
-      : `${chipsSanh('phom')}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake))} chip</p>`}${PM_RULE}`;
+      : `${chipsSanh('phom')}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake/*{DEV*/, typeof TILE === 'object' ? TILE.nay.phom : undefined/*LIVE:}*/))} chip</p>`}${PM_RULE}`;
 
   onLeave = () => { clearTimeout(pmTimer); pmPhat = null; hdDon(); };
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {
@@ -385,7 +385,7 @@ function pmBay(g, fx, cu) {
 // Luu van; het van thi tra chip dung mot lan roi moi dien. Tra ve true neu van da xong
 function pmAfter(fx) {
   const g = pmState(), may = pmPhat || g.may, end = g.done && (may || !g.paid); // may: may chu da chot chip
-  const back = g.winner === 0 ? pmPrize(g.bet) : 0;
+  const back = g.winner === 0 ? pmPrize(g.bet/*{DEV*/, g.tile/*LIVE:}*/) : 0;
   pmDue = 0;
   if (may) { /* chi dien */ } else if (end) { g.paid = true; settle('phom', g.bet, back); } else save();
   const cu = pmDo();

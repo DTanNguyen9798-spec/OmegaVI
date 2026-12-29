@@ -348,7 +348,7 @@
     const uid = nguoi()?.id, l = s.bay = { ma: crypto.getRandomValues(new Uint32Array(4)).join('-').slice(0, 40), van: s.van, cua: s.cho }; s.cho = {};
     let r;
     for (let i = 0; ; i++) {
-      r = await goi('/dat', { uid, ban: s.id, tile: TILE.nay[s.id] ?? null, ...l });
+      r = await goi('/dat', { uid, ban: s.id, tile: TILE.nay[/*{DEV*/s.id.replace(/-vip$/, '')/*LIVE:s.id}*/] ?? null, ...l });
       if (r.status || S !== s || i >= 5) break;
       await new Promise(f => setTimeout(f, 400 * (i + 1)));
     }

@@ -66,7 +66,7 @@ function mbLung(chi) {
   const [d, g, c] = chi.map(mbXet);
   return g > c ? 'Binh lủng: chi giữa mạnh hơn chi cuối' : d > g ? 'Binh lủng: chi đầu mạnh hơn chi giữa' : '';
 }
-const mbTra = (muc, n) => Math.floor(muc * MB_TRA[n] / 100);
+const mbTra = /*{DEV*/(muc, n, tile) => Math.floor(muc * MB_TRA[n] * (tile ?? 97) / 97 / 100)/*LIVE:(muc, n) => Math.floor(muc * MB_TRA[n] / 100)}*/;
 // bo: chia xen ke tu cuoi, ban truoc. Bai nha cai nam o g.cai, may chu khong gui khi van chua xong
 function mbMoi(muc, bo) {
   const g = { bet: muc, me: [], cai: [], xep: [...Array(13).keys()], done: false };
@@ -80,13 +80,13 @@ function mbChot(g, xep) {
   g.xep = [...xep]; g.caiChi = mbGoiY(g.cai);
   g.an = mbChi(g.me, xep).map((c, i) => mbXet(c) > mbXet(g.caiChi[i]) ? 1 : 0);
   g.done = true;
-  return g.back = mbTra(g.bet, g.an[0] + g.an[1] + g.an[2]);
+  return g.back = mbTra(g.bet, g.an[0] + g.an[1] + g.an[2]/*{DEV*/, g.tile/*LIVE:}*/);
 }
 
 const MB_CHI = ['Chi đầu', 'Chi giữa', 'Chi cuối'];
 const mbMat = c => !c ? '<b class="mb-lung"></b>' : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c);
 const mbTen = c => MB_LOAI[mbXet(c) >> 20];
-const mbSo = n => String(MB_TRA[n] / 100).replace('.', ',');
+const mbSo = /*{DEV*/(n, muc) => String(+(MB_TRA[n] * (muc ?? 97) / 97 / 100).toFixed(2)).replace('.', ',')/*LIVE:n => String(MB_TRA[n] / 100).replace('.', ',')}*/;
 const mbDat = xep => { const g = w.live.maubinh; if (!g || g.done) return; g.xep = xep; save(); tieng('card'); mbLuc = Math.min(mbLuc, performance.now() - 650); PLAY.maubinh(); }; // da xep tay: la het bay, chi con cho 350 ms
 let mbChon = -1; // vi tri la dang cam (cham la thu hai thi doi cho)
 let mbLuc = -1e9; // cham dup, hay cham cho nhanh luc bai con dang chia (13 la, khoang 1 giay), khong duoc roi trung nut Chot vua hien ra
@@ -105,7 +105,7 @@ PLAY.maubinh = msg => {
   $('body').innerHTML = `<h2>Mậu Binh</h2>${balance()}<div class="mb-trai"><div class="mb-ban${lung ? ' lung' : ''}">${hopBai}${[0, 1, 2].map(hang).join('')}</div></div>
     <div class="mb-phai"><p class="msg" role="status">${msg || (lung ? `${lung}. Đổi lại rồi mới chốt được` : on ? 'Xếp xong thì bấm Chốt bài' : 'Chọn mức rồi chia bài')}</p>
     ${on ? `<p class="mb-coc"><img src="${chipAnh(g.bet)}" alt=""> Đã đặt <b>${fmt(g.bet)}</b> chip</p><div class="mb-nut"><button class="go alt" id="mbGoi">Xếp gợi ý</button><button class="go" id="mbChot" ${lung ? 'disabled' : ''}>Chốt bài</button></div>` : `${chipsSanh('maubinh')}<button class="go" id="deal">Chia bài</button>`}
-    <div class="mb-bang">${[1, 2, 3].map(n => `<span class="${n === an ? 'got' : ''}">Ăn ${n} chi<b>x${mbSo(n)}</b></span>`).join('')}</div>
+    <div class="mb-bang">${[1, 2, 3].map(n => `<span class="${n === an ? 'got' : ''}">Ăn ${n} chi<b>x${mbSo(n/*{DEV*/, on || xong ? g.tile : typeof TILE === 'object' ? TILE.nay.maubinh : undefined/*LIVE:}*/)}</b></span>`).join('')}</div>
     <p class="rule">Bạn và nhà cái mỗi bên 13 lá, xếp thành chi đầu 3 lá, chi giữa 5 lá, chi cuối 5 lá. Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.</p>
     <p class="rule">Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu. Xếp sai là binh lủng: trò báo ngay và không cho chốt.</p>
     <p class="rule">So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó. Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống. Không ăn chi nào thì mất tiền đặt.</p>

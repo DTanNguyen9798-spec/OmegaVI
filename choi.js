@@ -274,7 +274,7 @@ const tienLen = (id, dat, lam, tra) => doiKhang({
   viec: { danh: (g, c) => Array.isArray(c.la) && c.la.length <= 13 && c.la.every(Number.isInteger) ? tlDanh(g, 0, [...c.la]) : null, bo: g => tlDanh(g, 0, null) },
   xem: g => ({ bet: g.bet, ...(g.gia && { gia: g.gia }), hands: cheTay(g), turn: g.turn, must: g.must, table: g.table, by: g.by, prev: g.prev, passed: g.passed, say: g.say, done: g.done, ...(g.done && { win: g.win, white: g.white }) }),
 });
-NHIEU.tienlen = tienLen('tienlen', mucHop, (c, bai, truoc) => tlNew(c.muc, truoc, bai), g => g.win === 0 ? tlPrize(g.bet) : 0);
+NHIEU.tienlen = tienLen('tienlen', mucHop, (c, bai, truoc) => tlNew(c.muc, truoc, bai), g => g.win === 0 ? tlPrize(g.bet/*{DEV*/, g.tile/*LIVE:}*/) : 0);
 // Dem La: muc la gia mot la, giu truoc 26 la la so thua nhieu nhat nen vi khong bao gio am; bo ngang thi chip giu truoc van nam trong van do
 NHIEU.demla = tienLen('demla', c => mucHop(c) && DL_TOIDA * c.muc <= 1e7 ? DL_TOIDA * c.muc : 0, (c, bai, truoc) => Object.assign(tlNew(DL_TOIDA * c.muc, truoc, bai), { gia: c.muc }), dlTra);
 // Sam Loc: nguoi di truoc rut bang so cua van. Tra loi bao Sam cung la mot nuoc: nguoi choi (turn 0) truoc, roi tung may. he: he so luc chia. muoi (so rieng cho may nghi) khong gui ra
@@ -292,7 +292,7 @@ function phomDi(g, viec, la) {
   return pmTake(g, viec === 'an') && (p ? { p, type: viec === 'an' ? 'eat' : 'draw', c: viec === 'an' ? c : null } : { p, type: viec === 'an' ? 'eat' : 'draw', got: pmKey(c) });
 }
 NHIEU.phom = doiKhang({
-  mo: { dat: mucHop, lam: (c, bai, truoc) => pmDeal(c.muc, truoc ?? 0, bai) }, may: g => MAY_BAI.phom(g), thay: (g, l) => phomDi(g, l.viec, l.la && pmKey(l.la[0])), tra: g => g.winner === 0 ? pmPrize(g.bet) : 0, nho: g => g.winner,
+  mo: { dat: mucHop, lam: (c, bai, truoc) => pmDeal(c.muc, truoc ?? 0, bai) }, may: g => MAY_BAI.phom(g), thay: (g, l) => phomDi(g, l.viec, l.la && pmKey(l.la[0])), tra: g => g.winner === 0 ? pmPrize(g.bet/*{DEV*/, g.tile/*LIVE:}*/) : 0, nho: g => g.winner,
   viec: { boc: g => phomDi(g, 'boc'), an: g => phomDi(g, 'an'), danh: (g, c) => phomDi(g, 'danh', c.la) },
   xem: g => ({ bet: g.bet, first: g.first, turn: g.turn, phase: g.phase, stock: up(g.stock), hands: cheTay(g), eaten: g.eaten, discards: g.discards, melds: g.melds, sent: g.sent, order: g.order, turns: g.turns, last: g.last, done: g.done, ...(g.done && { winner: g.winner, ...(g.u !== undefined && { u: g.u }) }) }),
 });
@@ -321,7 +321,7 @@ const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1,
 const rutHu = (tro, h, dat, tra, r) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
 
 // Phan tren ham taoChoi la luat: tinhlai.js gui nguyen van cho trang /toi tinh lai van. Dung de bi mat hay viec cua may chu o tren do
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, /*{DEV*/cuDev = null, /*LIVE:}*//*{DEV*/mucNguoi = null, /*LIVE:}*/chot = () => {}, onHu = () => {}, lim = null, cb = null, chan = () => {}, traVe = () => {}, ghiNghi = () => {}, nghi = null, rnd = n => crypto.randomInt(n) }) { // nghi: maynghi.js, may nghi nuoc o luong phu; khong truyen thi may nghi ngay trong giao dich. cb: congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, /*{DEV*/cuDev = null, /*LIVE:}*//*{DEV*/mucNguoi = null, cfgCa = null, /*LIVE:}*/chot = () => {}, onHu = () => {}, lim = null, cb = null, chan = () => {}, traVe = () => {}, ghiNghi = () => {}, nghi = null, rnd = n => crypto.randomInt(n) }) { // nghi: maynghi.js, may nghi nuoc o luong phu; khong truyen thi may nghi ngay trong giao dich. cb: congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
 /*{DEV*/  // cuDev { sap, tay, epSo, xong }: cong cu ep bai, chi dev.js va dev/may-gia.js truyen. Khong truyen thi khong co duong nao ep duoc ket qua: van nao cung rut ngau nhien, kb luon null
   //   epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
   //   tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
@@ -569,7 +569,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const viec = cuoc?.viec;
     if (!['ban', 'phao', 'keo'].includes(viec)) loi(400, 'Nước đi không hợp lệ.');
     lim?.take(`ban:${p.id}`, 600, 60000); // ca keo luoi: moi lan goi ghi mot dong choi_van
-    const cfg = publicCfg(), w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), cu = w.live[tro];
+    const cfg = /*{DEV*/cfgCa?.(store, publicCfg(), p.id, tro) ?? /*LIVE:}*/publicCfg(), w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), cu = w.live[tro];
     const hang = q('SELECT g FROM choi_do WHERE pid = ? AND tro = ? AND tao = ?').get(p.id, tro, p.created), g = hang ? JSON.parse(hang.g) : {};
     let dat = 0, tra = 0, hu = 0, s = null/*{DEV*/, vien1, cbv = null/*LIVE:, cbv = null}*/, van = null, kq = { nhieu: 1, tong: 0 };/*{DEV*/ // vien1: [dat, tra] cua vien sap san; moi me/*LIVE: // moi me}*/ mot hat cam ket (g.cb)
     const luuDo = () => { if (g.me || g.phao) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(g)); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro); };
@@ -596,7 +596,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         // Hu rut tren tong dat cua ca me: muc hu doi giua me thi phai keo luoi truoc, khong cho van cu huong muc moi
         if (g.me && JSON.stringify(g.me.hu ?? null) !== JSON.stringify(muc)) loi(400, 'Nổ hũ vừa đổi. Kéo lưới, đóng trò rồi mở lại.');
         const me = g.me || caMe();
-        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc); }
+        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc/*{DEV*/, cfg.tile?.[tro] !== publicCfg().tile?.[tro] ? { tile: cfg.tile[tro], hu: null, rieng: true } : undefined/*LIVE:}*/); }
         const goc = soCua(g.cb);
         if (viec === 'phao') {
           const { gia, bat, phi } = L('luPhaoSo()'), x = cuoc.phao, lan = cuoc.lan;

@@ -208,14 +208,14 @@ test('kep dung tran cua tro (Sam Loc 98), diem ve luoi 0,5; bang cho quan tri gh
   assert.equal(k.tile.taixiu, 85); assert.equal(k.giam.taixiu, 5, 'cham san: giam that 5 diem'); assert.equal(k.tile.baucua, undefined);
   const qt = KT.gan({ store: { q: app.q, audit() {} }, Err: ErrTest, admin: f => c => f(c), reason: () => 'thử' }).routes['GET /api/admin/qt/kmtile'], r = qt({ query: new URLSearchParams() }), dong = id => r.bang.find(x => x.tro === id);
   assert.deepEqual(dong('taixiu'), { tro: 'taixiu', chung: 90, moi: 85, giam: 5 }); assert.equal(dong('baucua').giam, 0); assert.equal(dong('baccarat').moi, 85, 'quan tri dat muc chung thi co muc de giam');
-  for (const id of ['keno', 'tienlen', 'xidach', 'luoi', 'longho']) assert.ok(r.khong.includes(id), id);
+  assert.deepEqual(r.khong, [], 'tro nao cung co muc de giam');
   assert.equal(r.bang.length + r.khong.length, require('../server.js').GAMES.length, 'khong sot tro nao');
   for (const x of r.bang) assert.equal(k.tile[x.tro] ?? x.chung, x.moi, `${x.tro}: bang khop muc may chu tinh`);
   assert.equal(qt({ query: new URLSearchParams('diem=2') }).bang.find(x => x.tro === 'taixiu').giam, 2, 'xem truoc so diem chua luu');
 });
 
 // Cau chu duoi luat (g/tile.js) theo muc cua van dang do
-test('chu duoi luat: van dang do ghi muc luc mo; khac muc chung thi khong con cau "nhu nhau cho moi nguoi"; ban Live theo muc chung', () => {
+test('chu duoi luat: van dang do ghi muc luc mo; khac muc chung thi khong con cau "nhu nhau cho moi nguoi"; ban Live theo muc rieng', () => {
   const L = require('../maychoi.js').nap();
   L("var ghi = [], luatP = { innerHTML: '', after: x => ghi.push(x) }, than = { querySelectorAll: s => s.startsWith('.rule') ? [luatP] : [], querySelector: s => ghi.find(x => x.className.includes(s.slice(1))) ?? null }; document.createElement = () => ({});");
   // Hop khong co leave/applyCfg nen nap lai g/tile.js sau khi co hai ham do, nhu tren trang
@@ -230,7 +230,7 @@ test('chu duoi luat: van dang do ghi muc luc mo; khac muc chung thi khong con ca
   s = chu('taixiu', {}, null, true); assert.match(s, /vừa đổi/, 'khuyen mai het luc dang mo tro: bang con theo muc cu'); assert.doesNotMatch(s, CHUNG);
   s = chu('taixiu', { tile: { taixiu: 90 } }); assert.match(s, CHUNG); assert.doesNotMatch(s, /của bạn/);
   assert.equal(chu('caothap', {}, van()), ''); s = chu('caothap', { tile: { caothap: 90 } }, van(90)); assert.match(s, CHUNG);
-  // Casino Live: bang va muc gui kem la muc chung
+  // Casino Live: moi nguoi tra theo muc rieng cua minh nen ban Live hien muc rieng va ghi ro la cua ban
   L(`applyCfg({ off: [], kmTile: ${JSON.stringify({ ...km, tile: { roulette: 87.5 } })} })`); assert.equal(L('TILE_MOI.nay.roulette'), 87.5);
-  assert.equal(L("TILE_MOI.luatLive('roulette', 'Luật.')"), 'Luật.'); assert.equal(L('TILE_MOI.nay.roulette'), undefined); L('leave()'); assert.equal(L('TILE_MOI.nay.roulette'), 87.5);
+  assert.match(L("TILE_MOI.luatLive('roulette', 'Luật.')"), /Tỉ lệ trả thật của bạn ở trò này: khoảng 87,5%/); assert.equal(L('TILE_MOI.nay.roulette'), 87.5);
 });

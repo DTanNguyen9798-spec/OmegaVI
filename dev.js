@@ -176,6 +176,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     },
     nha: (pid, so, tu) => nhaDat(pid, so, tu), traVe: (pid, so, luc) => traDat(pid, so, luc),
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
+    mucLive: (store, cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro), // Casino Live: muc rieng cua cuoc (live.js)
     kmCho: (store, pid) => require('./dev/kmtile.js').kmCho(store, pid), // khuyen mai nap giam ti le tra: server.js gui kem cho nguoi dang nhan
     them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => dk?.dong(),
@@ -205,7 +206,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
       const capPhom = () => JSON.parse(store.q("SELECT ghe FROM dev_maycap WHERE tro = 'phom'").get()?.ghe ?? '[]');
       const nghiDev = nghi && { ...nghi, cap: () => ({ ghe: store.q('SELECT tro, ghe FROM dev_maycap').all(), hoc: store.q('SELECT tro, cap, th FROM dev_mayhoc WHERE th IS NOT NULL').all() }),
         can: (tro, g) => nghi.can(tro, g) || (tro === 'phom' && !g?.cap && (g?.capMay ?? capPhom()).some(c => c >= 4)) };
-      const choi = taoChoi({ nghi: nghiDev, cb, ghiNghi, mucNguoi: (store, cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro), // ti le rieng va khuyen mai giam ti le tra (dev/kmtile.js)
+      const choi = taoChoi({ nghi: nghiDev, cb, ghiNghi, cfgCa: (store, cfg, pid, tro) => require('./dev/kmtile.js').cfgCa(store, cfg, pid, tro), mucNguoi: (store, cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro), // ti le rieng va khuyen mai giam ti le tra (dev/kmtile.js)
         chan: (...a) => chanDat(...a), traVe: (...a) => traDat(...a), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
         onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         cuDev: { // cong cu ep bai, chi co o DEV

@@ -106,6 +106,13 @@ Chờ bạn: hạn mức tự đặt cũ đang quy 1 xu = 100.000 đ rồi kẹp
 
 Cần review độc lập (agent khác) trước khi gộp main, cùng bốn commit của `ca-2812-0415`.
 
+## Giảm tỉ lệ trả khi nhận khuyến mãi: áp thêm trò (agent, 28-29/12) — XONG DEV, CHƯA GỘP, CHƯA REVIEW
+Theo lời chủ dự án "có áp thêm luôn" (trả lời câu 1 của mục "Sửa lỗi nạp sau review"). Mặc định vẫn TẮT, LIVE không đổi hành vi (`test/kmtile-live.test.js`).
+- Áp thêm: Xóc Đĩa, Thả Bi, Thuyền, Rồng Hổ, Sicbo, Keno, Đua Thú, Sâm Lốc, sáu bàn cá, Tiến Lên, Đếm Lá, Phỏm, Liêng, Xì Dách, Mậu Binh, Casino Live (cả bàn VIP). Không đụng cách chia bài, xáo, rút số, cách máy đánh, hoạt cảnh lắc.
+- Đã tự chọn, cần chủ dự án xem lại: (a) trò nhiều cửa lấy mức thấp nhất giữa các cửa làm gốc (bảng `GOC` trong `dev/kmtile.js`) nên có cửa giảm hơn số điểm đặt; (b) bài đối kháng giảm phần người thắng nhận (95% trừ số điểm); Xì Dách, Mậu Binh nhân hệ số trả theo mức/gốc; (c) bàn cá giảm cơ hội bắt (thông số tỉ lệ sẵn có, như Diều).
+- Chưa áp: Baccarat khi quản trị chưa đặt mức chung (các cửa lệch nhau 13 điểm, một mức chung sẽ cắt cửa Con, Cái khoảng 14 điểm). Đặt mức chung cho Baccarat thì khuyến mãi giảm được.
+- Còn thiếu: cược Casino Live theo mức riêng không nằm trong số đo công bố và cầu dao tự ngừng (`minhbach.js`, `dev/caudao.js`).
+
 ## Việc của phiên `dem-2712` (không còn chạy từ 28/12 03:22 UTC)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
 - Đã hết (kiểm 28/12): Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.

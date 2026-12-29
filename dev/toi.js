@@ -111,7 +111,7 @@
       them(c.thay ? 'Bạn nhận cam kết trước khi đặt: có.' : 'Bạn nhận cam kết trước khi đặt: không.', 'mo');
     }
     if (c.ap) {
-      them(c.ap.tile === null ? 'Mức trả lúc mở ván: mặc định của trò.' : `Mức trả lúc mở ván: quản trị đặt ${vi(c.ap.tile)}%.`, 'mo');
+      them(c.ap.tile === null ? 'Mức trả lúc mở ván: mặc định của trò.' : c.ap.rieng ? `Mức trả lúc mở ván: mức riêng của bạn ${vi(c.ap.tile)}%.` : `Mức trả lúc mở ván: quản trị đặt ${vi(c.ap.tile)}%.`, 'mo');
       them(c.ap.hu ? `Nổ hũ lúc mở ván: cơ hội 1/${vi(c.ap.hu.n)}, thưởng ${vi(c.ap.hu.x)} lần tiền đặt.` : 'Nổ hũ lúc mở ván: tắt.', 'mo');
     }
     if (c.huThu && c.rut?.[c.huThu - 1]) them(`Lượt rút nổ hũ của bạn là số thứ ${c.huThu} trong dãy, ra ${c.rut[c.huThu - 1][1]} trong ${vi(c.rut[c.huThu - 1][0])} số tính từ 0. Ra 0 là trúng.`, 'mo');

@@ -380,7 +380,9 @@ const xdDuDan = g => !g.luat || xdDiem(g.me) >= XD_DAN;
 // Van tu ket thuc, khong cho nguoi choi: hai la dau dac biet, du 21, quac, du nam la
 const xdHet = g => xdSo(g, g.me) >= 21 || !!g.luat && (g.me.length === 5 || xdBac(g.me) > 1 || xdBac(g.b) > 1);
 // Nha cai rut cho xong roi so bai, tra ve tong nhan. lam: ham lam tron chip le (choi.js dua ham lay so cua van)
-function xdKet(g, lam = tron) {
+/*{DEV*/// He so cua nguoi co muc tra rieng (dev/kmtile.js): nhan theo ti le muc/96, lam tron hai so le. Khong co muc thi dung bang chung
+const xdHeMuc = (x, muc) => muc === undefined ? XD_HE[x] : Math.round(XD_HE[x] * muc / 96 * 100) / 100;
+/*LIVE:}*/function xdKet(g, lam = tron) {
   const me = xdSo(g, g.me);
   if (!g.luat) {
     const nat = h => h.length === 2 && score(h) === 21;
@@ -391,7 +393,7 @@ function xdKet(g, lam = tron) {
   if (me > 21) return 0;
   if (xdBac(g.me) < 2 && xdBac(g.b) < 2) while (g.b.length < 5 && xdDiem(g.b) < XD_CAI) g.b.push(g.d.pop());
   const b = xdDiem(g.b), x = xdBac(g.me), y = xdBac(g.b), hon = b > 21 ? 1 : x - y || (x ? 0 : me - b);
-  return hon > 0 ? lam(g.bet * XD_HE[x]) : hon ? 0 : g.bet;
+  return hon > 0 ? lam(g.bet * /*{DEV*/xdHeMuc(x, g.tile)/*LIVE:XD_HE[x]}*/) : hon ? 0 : g.bet;
 }
 // Van dang do luu trong w.live nen dong cua so hay tai lai trang van choi tiep
 // La bo moi (bnLa) va lung chung; khi test khong nap g/ thi la SVG cu
@@ -409,7 +411,7 @@ PLAY.xidach = (msg = '', moi = {}) => {
   $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : diem(g.b)}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
     <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn${diem(g.me)}` : 'Bạn')}</div>
     <p class="msg">${msg || (khoa ? 'Đủ 16 điểm mới được dằn' : on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? `<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand" ${khoa ? 'disabled title="Đủ 16 điểm mới được dằn"' : ''}>${cu ? 'Dừng' : 'Dằn'}</button></div>` : chipsSanh('xidach') + '<button class="go" id="deal">Chia bài</button>'}
-    ${cu ? '<p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>' : `<ul class="xd-an">${[['Xì bàng', 3], ['Xì dách', 2], ['Ngũ linh', 1], ['Thắng thường', 0]].map(([t, i]) => `<li><span>${t}</span> <b>x${String(XD_HE[i]).replace('.', ',')}</b></li>`).join('')}</ul>
+    ${cu ? '<p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>' : `<ul class="xd-an">${[['Xì bàng', 3], ['Xì dách', 2], ['Ngũ linh', 1], ['Thắng thường', 0]].map(([t, i]) => `<li><span>${t}</span> <b>x${String(/*{DEV*/xdHeMuc(i, g && !g.done ? g.tile : typeof TILE === 'object' ? TILE.nay.xidach : undefined)/*LIVE:XD_HE[i]}*/).replace('.', ',')}</b></li>`).join('')}</ul>
     <p class="rule">Hệ số là số chip nhận lại, gồm cả tiền đặt. Cùng bậc hoặc bằng điểm thì hoàn chip.</p>
     <p class="rule">Xì bàng là hai lá A, xì dách là A với 10, J, Q hoặc K, ngũ linh là 5 lá không quá 21. Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.</p>
     <p class="rule">Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.</p>
