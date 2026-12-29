@@ -8,7 +8,7 @@ const MOC = { // sha256 cua tep sau dong-goi tren nhanh goc (52df068), truoc tin
   "server.js": "d3b702c157c20e70ce3b7749cf6b5204530913b64aa68a7f5b2b8a79c033fdfb", // 29/12: trang-thai chi tra cho chinh may chu, kem ma cua thu muc du lieu; them doan tu choi mo khi khoi phuc con do (openDb)
   "congbang.js": "29459c891f538076c74f0ff37aaf1a0f03d6c393bfc9bb2178be718b0032dd97",
   "tinhlai.js": "540e57f87083360935f331a44361a3713b251eedc9c5d2bc5b8f4a9acf91a368",
-  "g/tile.js": "ed03a95d1f9d9d62bccfee397bcf326c4f4d6d7ae5726d759d48795c13461eb6", // 29/12: anHu goi them man no hu lon window.huLon (chi giao dien, ca LIVE)
+  "g/tile.js": "9dfed1e5e94bcbe4bb1c5dc5c87d63ffcd299b346c8eb46d451345b9ccbdd0d0", // 29/12: anHu goi them man no hu lon window.huLon, doi theo window.huDien (chi giao dien, ca LIVE)
   "maychoi.js": "18c73e19dd14fd0c143db57335a144e4d4110ef17b3622dcd394811fb5b03554",
   "quantri.js": "b00e707a10002ad6092e0db0bde182a598a4eaad3494f1416a74532dc3827292",
   "g/tienlen.js": "3fc3b47bc1d3620ccdd597f5b57e6f4c16c052abccb042b4353eeefdd9b58180",

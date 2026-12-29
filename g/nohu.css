@@ -20,12 +20,13 @@
 body>#noHu{top:calc(68px + env(safe-area-inset-top));max-width:calc(100vw - 16px)}
 /* ban Baccarat, Rong Ho man doc: hang dau co nut Luat choi, bien xuong duoi no */
 @media(orientation:portrait) and (max-width:699px){#dlg:is(.g-baccarat,.g-longho)>#noHu{top:calc(52px + env(safe-area-inset-top))}}
-/* Man no hu cua chinh minh (huLon, g/nohu.js) */
+/* Man no hu cua chinh minh (huLon, g/nohu.js). Bien bao dang hien thi an di, khong chong hai man */
+:is(body,#dlg):has(>#huLon)>#noHu{visibility:hidden}
 #huLon{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;pointer-events:none;margin:0;background:radial-gradient(circle,#5a2400b0 0,#14040ad8 60%,#05010cee);animation:hl-loe .5s ease-out}
 #huLon>i{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffd83a55 0 6deg,#0000 6deg 15deg);-webkit-mask:radial-gradient(#000 8%,#0000 55%);mask:radial-gradient(#000 8%,#0000 55%);animation:hl-quay 9s linear infinite}
 #huLon>canvas{position:absolute;inset:0;width:100%;height:100%}
 #huLon .hl-hop{position:relative;display:grid;justify-items:center;gap:4px;text-align:center;animation:hl-bat .7s cubic-bezier(.2,1.6,.35,1)}
-#huLon .hl-hop b{font:400 clamp(46px,min(15vw,19vh),132px)/1.15 'Paytone One','Baloo 2',sans-serif;background:linear-gradient(#fffbe0,#ffd83a 45%,#c86a00 60%,#ffe98a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6a1800) drop-shadow(0 0 22px #ffae3a);animation:hl-dap .9s ease-in-out .7s 5 alternate}
+#huLon .hl-hop b{font:400 clamp(46px,min(15vw,19vh),132px)/1.15 'Paytone One','Baloo 2',sans-serif;padding-top:.22em;background:linear-gradient(#fffbe0,#ffd83a 45%,#c86a00 60%,#ffe98a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6a1800) drop-shadow(0 0 22px #ffae3a);animation:hl-dap .9s ease-in-out .7s 5 alternate}
 #huLon .hl-hop strong{font:400 clamp(34px,min(11vw,14vh),96px)/1.1 'Paytone One','Baloo 2',sans-serif;color:#fff;text-shadow:0 3px 0 #a0001e,0 0 18px #ff3a5a,0 0 40px #ffae3a;font-variant-numeric:tabular-nums}
 #huLon .hl-hop small{font:800 18px 'Baloo 2',sans-serif;color:#ffe9b0;letter-spacing:4px;text-transform:uppercase}
 #huLon.nhe>i,#huLon.nhe .hl-hop b{animation:none}

@@ -293,8 +293,8 @@ const TILE = (() => {
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua
   function anHu(chip, bet) {
-    const phat = () => $('body')?.inert || !!document.querySelector?.('#body [aria-busy=true]') || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
-    const dien = lan => phat() && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => { window.celebrate?.(chip, bet); window.huLon?.(chip); }, 1600); // huLon (g/nohu.js): man no hu toan khung
+    const phat = () => $('body')?.inert || !!document.querySelector?.('#body [aria-busy=true]') || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat) || window.huDien?.(); // phat: may chu da tinh, man choi con dang dien lai
+    const dien = lan => phat() && lan < 240 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => { window.celebrate?.(chip, bet); window.huLon?.(chip); }, 1600); // huLon (g/nohu.js): man no hu toan khung
     dien(0);
   }
   function baoHu(id, chip, bet) {

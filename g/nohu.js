@@ -2,14 +2,17 @@
 // Moi tin hien mot lan, xep hang, bo cham (pointer-events: none) nen khong che nut choi. noHu(tin) dua tin vao hang tu trong trang.
 (() => {
   const NHIP = 2000, HIEN = 6500, DAI = 8, hang = [], thay = new Set();
-  let moc = '', dang = false, cho = 0;
+  let moc = '', dang = false, cho = 0, doi = 0, huXoa = null;
   const thanh = document.createElement('div');
   thanh.id = 'noHu'; thanh.setAttribute('role', 'status');
   document.body.append(thanh);
   const anh = typeof NGU !== 'undefined' && NGU === 'en';
   const chu = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; }; // textContent: ten nguoi choi khong thanh HTML
-  // Tro dang dien thi doi, de tin khong lo ket qua van cua chinh minh
-  const dien = () => $('body').inert || !!document.querySelector('#body .chay, #body [aria-busy=true]');
+  // Tro dang dien thi doi, de tin va man no hu khong lo ket qua van cua chinh minh (TILE.anHu cung hoi ham nay).
+  // Quay hu, quay so, vuon trai, nan bat, the cao chua cao khong khoa #body nen phai hoi rieng
+  const dien = window.huDien = () => !!$('body')?.inert || !!document.querySelector('#body .chay, #body [aria-busy=true], #body.nan')
+    || (typeof slBusy !== 'undefined' && slBusy) || (typeof qyBusy !== 'undefined' && qyBusy) || (typeof vtBusy !== 'undefined' && vtBusy)
+    || (typeof ctCho === 'function' && !!$('dlg')?.classList.contains('g-caothe') && ctCho(w.live.caothe));
 
   // Ten rut gon tren bien: ten dai chi giu 6 ky tu dau
   const gon = t => t.length > 8 ? t.slice(0, 6) + '***' : t;
@@ -25,8 +28,9 @@
     thanh.replaceChildren(hinh, cau, chu('strong', fmt(x.chip)), ...xu);
   }
   function hien() {
-    if (dang || !hang.length || document.hidden) return;
-    if (dien() && cho++ < 60) return void setTimeout(hien, 500);
+    if (dang || doi || !hang.length || document.hidden) return;
+    // Mot hen doi duy nhat: nhieu tin den cung luc khong lam het gio doi som. Man no hu cua minh dang hien thi bien cho
+    if (huXoa || (dien() && cho++ < 240)) return void (doi = setTimeout(() => { doi = 0; hien(); }, 500));
     cho = 0; dang = true;
     ve(hang.shift());
     // Hop thoai tro choi o lop tren cung, nen thanh phai nam trong no khi dang mo
@@ -47,7 +51,6 @@
 
   // Man no hu cua chinh minh: loe sang, tia quay, mua chip, so dem len, tieng. Giam chuyen dong: the dung yen; muc Nhe: it chip, tia khong quay.
   // Khong bat cu cham (pointer-events: none) nen nut choi van bam duoc; tu tat
-  let huXoa = null;
   window.huLon = chip => {
     if (!Number.isSafeInteger(chip) || chip <= 0) return;
     huXoa?.();
@@ -57,13 +60,13 @@
     hop.append(chu('b', anh ? 'JACKPOT' : 'NỔ HŨ'), so, chu('small', 'chip'));
     const cv = document.createElement('canvas'); e.append(chu('i', ''), cv, hop);
     ($('dlg').open ? $('dlg') : document.body).append(e);
-    document.querySelectorAll('.win').forEach(x => x.remove()); // chu thang thuong nhuong cho
+    document.querySelectorAll('.win, .hd-toi').forEach(x => x.remove()); // chu thang thuong nhuong cho
     let raf = 0; const hen = [], keu = (t, ...a) => hen.push(setTimeout(() => window.sfx?.(...a), t));
     huXoa = () => { cancelAnimationFrame(raf); hen.forEach(clearTimeout); e.remove(); huXoa = null; };
     keu(0, 'bigwin'); hen.push(setTimeout(huXoa, tinh ? 4000 : 6500));
     if (tinh) return;
     keu(900, 'gift'); keu(2600, 'bigwin'); for (let t = 150; t < 2600; t += 130) keu(t, 'chip');
-    window.navigator?.vibrate?.([80, 60, 80, 60, 200]);
+    if (w.sound) window.navigator?.vibrate?.([80, 60, 80, 60, 200]); // tat tieng thi khong rung, nhu rung() (fx.js)
     const d = Math.min(window.devicePixelRatio || 1, nhe ? 1 : 2), W = e.clientWidth || innerWidth, H = e.clientHeight || innerHeight, c = cv.getContext('2d');
     cv.width = W * d; cv.height = H * d;
     const MAU = ['#ffd83a', '#ff5a5a', '#4fd8ff', '#7dff8a', '#c88aff'], r = Math.random;
@@ -88,6 +91,9 @@
     };
     raf = requestAnimationFrame(ve);
   };
+
+  // Dong hop tro choi: go man no hu, khong de tieng va hen gio chay tiep o sanh
+  $('dlg')?.addEventListener?.('close', () => { if (!$('dlg').open) huXoa?.(); });
 
   if (!('api' in (document.documentElement?.dataset || {}))) return; // chay khong co may chu
   async function hoi() {
