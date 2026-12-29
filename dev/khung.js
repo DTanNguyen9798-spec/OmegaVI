@@ -80,7 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const tuoi = document.getElementById('tuoi');
   const chaoKhach = async () => {
     if (sessionStorage.getItem('ov_dn') || navigator.webdriver) return;
-    if ((await fetch('/api/ht/toi').catch(() => null))?.status !== 401) return;
+    // api/state trả 200 cho cả khách (user trống), không làm console báo 401
+    const s = await fetch('/api/state?ver=').then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!s || s.user) return;
     for (let i = 0; i < 40; i++) { // cho khung tai khoan cua g/net.js san sang
       if (tuoi?.open || dlg.open) return;
       if (moDangNhap()) { sessionStorage.setItem('ov_dn', '1'); return; }

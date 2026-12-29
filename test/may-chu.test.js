@@ -231,3 +231,54 @@ test('khôi phục, chuyển máy, quay về, đổi máy đang dùng đều đ�
   await assert.rejects(dh.quayVe()); await dh.dungMayNay(m.ma); assert.deepEqual(doc().slice(6).map(x => [x.viec, x.tt]), [['Quay về máy cũ', 'bat-dau'], ['Quay về máy cũ', 'loi'], ['Đổi máy đang dùng', 'bat-dau'], ['Đổi máy đang dùng', 'xong']]);
   assert.ok(fs.readFileSync(tep, 'utf8').startsWith(dau)); if (process.platform !== 'win32') assert.equal(fs.statSync(tep).mode & 0o777, 0o600);
 });
+
+test('khôi phục bị ngắt lúc cơ sở dữ liệu cũ đã dời đi, rồi ai đó mở tay máy chủ làm nảy tệp rỗng: vẫn trả lại đúng dữ liệu cũ', async t => {
+  const { d } = dung(t, { nguoi: false }), DO = 'dang-khoi-phuc.json', L = 'giu-lai-2026-01-01T00-00-00-000Z';
+  const tao = (f, chu, wal) => { const b = new DatabaseSync(f); if (wal) b.exec('PRAGMA journal_mode=WAL; PRAGMA wal_autocheckpoint=0'); b.exec(`CREATE TABLE players(id INTEGER PRIMARY KEY, name TEXT, w TEXT); INSERT INTO players VALUES(1, '${chu}', '{}')`); return b; };
+  const ten = x => { const b = new DatabaseSync(path.join(x, kho.DB)); try { return b.prepare('SELECT name FROM players').get().name; } finally { b.close(); } };
+  for (const coCu of [true, false]) {
+    const x = path.join(d, `mo-tay-${coCu}`), tam = path.join(x, 'tam-nap-abc123'); fs.mkdirSync(tam, { recursive: true }); tao(path.join(tam, kho.DB), 'moi').close();
+    if (coCu) { fs.mkdirSync(path.join(x, L)); tao(path.join(x, L, kho.DB), 'cu').close(); fs.writeFileSync(path.join(x, L, kho.KHOA), 'khoa-cu'); }
+    CH.ghiJson(path.join(x, DO), { giuLai: L, tam: 'tam-nap-abc123', truoc: coCu ? [kho.DB, kho.KHOA] : [] });
+    const b = tao(path.join(x, kho.DB), 'rong', true); fs.writeFileSync(path.join(x, kho.KHOA), 'khoa-rong');
+    assert.throws(() => kho.donDo(x), /đang được một máy chủ mở/, 'máy chủ mở tay còn chạy thì không đổi tệp dưới chân nó'); assert.ok(fs.existsSync(path.join(x, DO)));
+    // May chu mo tay bi giet: con lai nhat ky -wal cua tep rong, khong duoc de no dinh vao co so du lieu cu
+    const wal = fs.readFileSync(path.join(x, kho.DB + '-wal')); assert.ok(wal.length); b.close(); fs.writeFileSync(path.join(x, kho.DB + '-wal'), wal);
+    kho.donDo(x); assert.equal(fs.existsSync(path.join(x, DO)), false); assert.equal(fs.existsSync(path.join(x, kho.DB + '-wal')), false);
+    if (coCu) { assert.equal(ten(x), 'cu'); assert.equal(fs.readFileSync(path.join(x, kho.KHOA), 'utf8'), 'khoa-cu'); } else for (const f of [kho.DB, kho.KHOA]) assert.equal(fs.existsSync(path.join(x, f)), false);
+    assert.ok(fs.readdirSync(x).some(f => f.startsWith(`${kho.DB}.do-dang-`)), 'tệp rỗng chỉ đổi tên, không xóa');
+  }
+  // Da dat xong co so du lieu moi, chi chua kip xoa tep dau; may chu mo tay da ghi them vao do: giu ban moi
+  const y = path.join(d, 'da-xong'); fs.mkdirSync(path.join(y, 'tam-nap-abc123'), { recursive: true }); fs.mkdirSync(path.join(y, L)); tao(path.join(y, L, kho.DB), 'cu').close();
+  CH.ghiJson(path.join(y, DO), { giuLai: L, tam: 'tam-nap-abc123', truoc: [kho.DB] }); tao(path.join(y, kho.DB), 'moi').close(); kho.donDo(y); assert.equal(ten(y), 'moi'); assert.equal(fs.existsSync(path.join(y, DO)), false);
+});
+
+test('bản thường: chuyển về thư mục có sẵn mã thì mang cả HTTPS, PROXY của máy cũ; TEN_MIEN sai dạng thì báo trước khi tắt máy cũ', { timeout: 300000 }, async t => {
+  const { d, dh, m } = dung(t, { nguoi: false, cheDo: 'thuong' }), tc = require('../may-chu/trinh-chuyen.js').taoTrinhChuyen('cung-may', dh), ds = (await tc.demMa(ROOT)).ds, A = path.join(d, 'a'), B = path.join(d, 'b');
+  for (const x of [A, B]) await tc.chepMa(ROOT, x, ds); m.goc = A; const env = path.join(A, 'may-chu.env');
+  const b = { ...m, ma: 'may-b', ten: 'B', goc: B, duLieu: path.join(B, 'data'), cauHinh: path.join(B, 'data', 'may-chu.json') };
+  fs.writeFileSync(env, 'TEN_MIEN=https://choi.vn\nHTTPS=1\nPROXY=1\n'); const { pid } = await dh.bat(m.ma); dh.tt.may.push(b);
+  await assert.rejects(dh.chuyen({ ten: 'B', thuMuc: B, cong: 8172 }), /TEN_MIEN.*Máy cũ/s); assert.ok(TT.song(pid), 'máy cũ không bị tắt'); assert.equal(dh.tt.chuyen, null); assert.equal(CH.doc(m.cauHinh).baoTri, undefined);
+  // Co ten mien moi thi ten cu khong dung toi; HTTPS, PROXY van phai mang sang
+  const r = await dh.chuyen({ ten: 'B', diaChi: 'moi.vn', thuMuc: B, cong: 8172 }); assert.equal(r.giuMa, true); assert.deepEqual(CH.doc(b.cauHinh), { cong: 8172, tenMien: 'moi.vn', https: true, proxy: true });
+  // May dang dung khong bat, may-chu.json ghi ro la tat: khong lay lai tu may-chu.env
+  CH.sua(b.cauHinh, { https: false, proxy: null }, 'thuong'); fs.writeFileSync(path.join(B, 'may-chu.env'), 'HTTPS=1\nPROXY=1\n'); fs.writeFileSync(env, '');
+  await dh.chuyen({ ten: 'A', thuMuc: A, cong: 8171 }); assert.deepEqual(CH.doc(m.cauHinh), { cong: 8171, tenMien: 'moi.vn', https: false, proxy: true });
+});
+
+test('chuyển lại vào máy đích đang có lần nạp bị tắt ngang: dữ liệu và khóa cũ của nó còn nguyên, bị tắt ngang lần nữa cũng không lẫn', { timeout: 200000 }, async t => {
+  const { d, dh, m, duLieu } = dung(t), thuMuc = path.join(d, 'sao-luu'), DO = 'dang-khoi-phuc.json', khoa = x => fs.readFileSync(path.join(x, kho.KHOA), 'utf8');
+  const khoaMoi = khoa(duLieu), moi = chip(duLieu), ban = await dh.saoLuuNgay(m.ma), goc = path.join(d, 'goc-cu'); fs.mkdirSync(goc);
+  fs.copyFileSync(path.join(duLieu, kho.DB), path.join(goc, kho.DB)); fs.writeFileSync(path.join(goc, kho.KHOA), 'khoa-cu'); sua(goc, 999); const cu = chip(goc); assert.notEqual(cu, moi);
+  const chan = path.join(d, 'chan.js'); fs.writeFileSync(chan, `const fs = require('node:fs'), path = require('node:path'), r = fs.renameSync; let n = Number(process.env.THU_BUOC);
+fs.renameSync = (a, b) => { if (/^tam-nap-/.test(path.basename(path.dirname(a))) || /^giu-lai-/.test(path.basename(path.dirname(b)))) if (n-- === 0) process.kill(process.pid, 'SIGKILL'); return r(a, b); };`);
+  const nap = (x, n) => { const r = spawnSync(process.execPath, ['-r', chan, '-e', 'require(process.argv[1]).phu("khoiPhuc", JSON.parse(process.argv[2]))', path.join(ROOT, 'may-chu', 'kho.js'), JSON.stringify({ duLieu: x, thuMuc, ten: ban.ten, cheDo: 'dev' })], { encoding: 'utf8', timeout: 30000, env: { ...process.env, THU_BUOC: String(n) } }); assert.equal(r.signal, 'SIGKILL', r.stderr); assert.ok(fs.existsSync(path.join(x, DO))); };
+  // Buoc 0: truoc khi doi co so du lieu cu di; 1: truoc khi doi khoa cu di; 2, 3: truoc khi dat khoa, co so du lieu moi
+  for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) {
+    const x = path.join(d, `hai-lan-${a}-${b}`); fs.cpSync(goc, x, { recursive: true }); nap(x, a); nap(x, b); kho.donDo(x); assert.deepEqual([chip(x), khoa(x)], [cu, 'khoa-cu'], `tắt ngang ở bước ${a} rồi ${b}`);
+  }
+  // Chuyen that, may dich la thu muc co san ma (chi nap du lieu)
+  const dl = path.join(d, 'phu'); fs.cpSync(goc, dl, { recursive: true }); nap(dl, 3); dh.tt.may.push({ ...m, ma: 'may-phu', ten: 'Phụ', duLieu: dl, cauHinh: path.join(dl, 'may-chu.json') });
+  const r = await dh.chuyen({ ten: 'Phụ', thuMuc: ROOT, cong: 8172 }); assert.equal(r.giuMa, true); assert.equal(r.chip, moi); assert.equal(khoa(dl), khoaMoi);
+  assert.ok(r.giuLaiDuLieu, 'phải giữ lại dữ liệu cũ'); assert.deepEqual([chip(r.giuLaiDuLieu), khoa(r.giuLaiDuLieu)], [cu, 'khoa-cu']); assert.equal(fs.existsSync(path.join(dl, DO)), false);
+});

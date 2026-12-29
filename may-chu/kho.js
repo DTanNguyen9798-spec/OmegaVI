@@ -109,6 +109,7 @@ function kiemBan({ thuMuc, ten, cheDo }) {
 function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
   const { f, k, tin } = kiemBan({ thuMuc, ten, cheDo }), t = luc();
   if (dangMo(duLieu)) throw new Error('Dữ liệu đang được một máy chủ mở. Tắt máy chủ rồi khôi phục.');
+  donDo(duLieu); // lan truoc bi tat ngang: tra du lieu cu ve cho truoc, khong thi tep DO ben duoi ghi de mat duong ve
   fs.mkdirSync(duLieu, { recursive: true, mode: 0o700 }); duCho(duLieu, tin.co);
   const tam = fs.mkdtempSync(path.join(duLieu, 'tam-nap-')), giuLai = path.join(duLieu, `giu-lai-${t}`), daDoi = [], daDat = [];
   try {
@@ -120,7 +121,7 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
     const cu = [DB, ...PHU.map(x => DB + x), ...(k ? [KHOA] : [])].filter(x => fs.existsSync(path.join(duLieu, x)));
     if (cu.length) fs.mkdirSync(giuLai, { mode: 0o700 });
     const truoc = [DB, ...PHU.map(x => DB + x), KHOA].filter(x => fs.existsSync(path.join(duLieu, x)));
-    ghiJson(path.join(duLieu, DO), { giuLai: path.basename(giuLai), truoc }); // mat dien giua luc doi ten thi lan mo sau biet duong ma don (donDo)
+    ghiJson(path.join(duLieu, DO), { giuLai: path.basename(giuLai), tam: path.basename(tam), truoc }); // mat dien giua luc doi ten thi lan mo sau biet duong ma don (donDo)
     try {
       for (const x of cu) { fs.renameSync(path.join(duLieu, x), path.join(giuLai, x)); daDoi.push(x); }
       for (const x of k ? [KHOA, DB] : [DB]) { fs.renameSync(path.join(tam, x), path.join(duLieu, x)); daDat.push(x); }
@@ -136,13 +137,16 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
   } finally { fs.rmSync(tam, { recursive: true, force: true }); }
 }
 // Lan khoi phuc truoc bi tat ngang luc doi ten. Co so du lieu luon doi di dau tien va dat vao sau cung.
+// tam: thu muc tam. Co so du lieu moi con nam trong do nghia la chua dat vao: tep dang o cho cua no la do may chu mo tay luc do tao ra (rong), khong phai ban moi.
 // truoc: cac tep co truoc khi khoi phuc. Co no moi biet tep dang nam do la cu hay moi; tep DO cua ban cong cu cu khong co muc nay
 function donDo(duLieu) {
   const j = path.join(duLieu, DO); if (!fs.existsSync(j)) return;
-  const { giuLai: ten, truoc } = JSON.parse(fs.readFileSync(j, 'utf8')); if (!/^giu-lai-[\dTZ-]+$/.test(ten) || truoc !== undefined && !Array.isArray(truoc)) throw new Error(`Tệp ${j} không đúng dạng, xem lại bằng tay.`);
+  const { giuLai: ten, tam, truoc } = JSON.parse(fs.readFileSync(j, 'utf8')); if (!/^giu-lai-[\dTZ-]+$/.test(ten) || tam !== undefined && !/^tam-nap-[A-Za-z0-9]+$/.test(tam) || truoc !== undefined && !Array.isArray(truoc)) throw new Error(`Tệp ${j} không đúng dạng, xem lại bằng tay.`);
+  if (dangMo(duLieu)) throw new Error('Lần khôi phục trước bị ngắt giữa chừng và dữ liệu đang được một máy chủ mở. Tắt máy chủ đó rồi thử lại.');
   const g = path.join(duLieu, ten), cu = fs.existsSync(g) ? fs.readdirSync(g) : [];
-  const xong = fs.existsSync(path.join(duLieu, DB)) && (cu.includes(DB) || (truoc ? !truoc.includes(DB) : !cu.length)), gat = f => { if (fs.existsSync(f)) fs.renameSync(f, `${f}.do-dang-${luc()}`); };
+  const coDb = fs.existsSync(path.join(duLieu, DB)), xong = coDb && !(tam && fs.existsSync(path.join(duLieu, tam, DB))) && (cu.includes(DB) || (truoc ? !truoc.includes(DB) : !cu.length)), gat = f => { if (fs.existsSync(f)) fs.renameSync(f, `${f}.do-dang-${luc()}`); };
   if (!xong) {
+    if (coDb && (cu.includes(DB) || truoc && !truoc.includes(DB))) for (const x of ['', ...PHU]) gat(path.join(duLieu, DB + x)); // tep rong va nhat ky cua no: de lai thi dinh vao co so du lieu cu
     if (truoc && !truoc.includes(KHOA)) gat(path.join(duLieu, KHOA)); // khoa cua ban sao luu, chua kip dat co so du lieu di kem
     for (const x of cu) { const den = path.join(duLieu, x); gat(den); fs.renameSync(path.join(g, x), den); }
   }

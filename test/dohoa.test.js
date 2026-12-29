@@ -78,3 +78,9 @@ test('bố cục 26/12: chấm bảng ảnh, Lô Tô, Thuyền Vượt Sóng, Ph
   assert.match(doc('g/ngang.css'), /@media\(max-width:560px\)\{\n#dlg:is\(\.g-khobau,\.g-leothap,\.g-phom\):has\(>#devBang:not\(:empty\)\)\{--db:0px\}/, 'Phỏm 375x667 bản DEV: hàng nút Bốc, Ăn, Đánh nằm trong màn');
   assert.match(doc('g/sicbo.css'), /#dlg\.g-sicbo>#devBang:not\(:empty\)\{margin-bottom:-6px\}/, 'Sicbo 740x360 bản DEV: Ba bất kỳ không chui dưới hàng chip');
 });
+test('bản DEV 360px: nút Thử kết quả thu hẹp, khách không gọi đường trả 401, hàng lọc Live chừa bong bóng chat', () => {
+  assert.match(doc('dev/sanh.js'), /@media\(max-width:560px\)\{#dlg:is\(\.g-tienlen[^{]*>#devBang>button\{width:62px!important/);
+  assert.match(doc('dev/khung.js'), /fetch\('\/api\/state\?ver='\)/);
+  assert.doesNotMatch(doc('dev/khung.js'), /fetch\('\/api\/ht\/toi'\)/);
+  assert.match(doc('dev/khung.css'), /\.lvs \.lvc-loc\{margin-right:44px\}/);
+});

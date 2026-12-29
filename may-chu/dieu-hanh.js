@@ -186,7 +186,6 @@ class DieuHanh {
       const chay = this.dangChay(m) || kho.dangMo(m.duLieu); let r;
       await this.buoc('Tắt máy chủ', () => this.tatMay(m, tuy));
       try {
-        kho.donDo(m.duLieu);
         r = await this.buoc('Nạp bản sao lưu, giữ lại dữ liệu cũ', () => kho.phu('khoiPhuc', { duLieu: m.duLieu, thuMuc: this.tt.saoLuu.thuMuc, ten, cheDo: m.cheDo }));
       } catch (e) { if (chay) await this.moMay(m).catch(x => loi(`${e.message} Và chưa bật lại được máy chủ: ${x.message}`)); throw e; }
       if (chay) await this.buoc('Bật lại máy chủ', () => this.moMay(m));
@@ -250,6 +249,13 @@ class DieuHanh {
       if (!await TT.congTrong(cong, '127.0.0.1')) loi(`Cổng ${cong} đang có chương trình dùng. Chọn cổng khác.`);
       const giuMa = daCo && !cuaTa; // thu muc nguoi dung tu them (vd. thu muc goc co .git): khong dung toi ma, chi nap du lieu
       if (giuMa && cu.cheDo === 'thuong' && this.envCu(moi).giuChip !== this.envCu(cu).giuChip) loi('Máy đích đặt MAY_CHU_GIU_CHIP khác máy đang dùng. Sửa may-chu.env cho giống rồi chuyển.');
+      // May dich giu may-chu.env rieng cua no: ten mien, HTTPS, PROXY dang dung ma chi nam trong may-chu.env cua may cu thi ghi vao may-chu.json cua may dich. Mat ten mien thi khach bi tu choi, mat HTTPS thi tat hai lop,
+      // mat PROXY thi moi khach thanh mot dia chi. Doc va kiem ngay o day, khi may cu con chay
+      const theoEnv = {};
+      if (giuMa && cu.cheDo === 'thuong') {
+        const e = this.envCu(cu); for (const k of ['https', 'proxy']) if (e[k]) theoEnv[k] = true;
+        if (e.hosts.length && !tenMien && !CH.doc(cu.cauHinh).tenMien) try { theoEnv.tenMien = CH.kiemSua({ tenMien: e.hosts.join(',') }, cu.cheDo).tenMien; } catch (x) { loi(`TEN_MIEN trong ${path.join(cu.goc, 'may-chu.env')} sai dạng. ${x.message} Sửa rồi chuyển lại. Máy cũ chưa bị đụng tới.`); }
+      }
       const soCu = await this.buoc('Đối chiếu sổ chip ở máy cũ', () => kho.phu('soChip', { tep: nguon }));
       if (soCu && (soCu.lech || soCu.dut) && o.chapNhanLech !== true) loi(`Sổ chip ở máy cũ đã lệch từ trước: ${soCu.lech} ví lệch, ${soCu.dut} chỗ đứt. Xem lại bằng "node dev.js doichieu", hoặc đánh dấu chấp nhận rồi chuyển.`);
 
@@ -288,8 +294,7 @@ class DieuHanh {
         });
         // Doc lai sau khi may cu da tat: trang quan tri co the vua sua cau hinh trong luc chep ma
         const dich = { ...this.boBaoTri(CH.doc(cu.cauHinh)), cong, ...(tenMien && { tenMien }) };
-        // May dich giu may-chu.env rieng cua no: ten mien dang dung ma chi nam trong may-chu.env cua may cu thi ghi vao may-chu.json, khong thi khach vao bang ten do bi tu choi
-        if (!giuMa) chepEnv(dich); else if (!dich.tenMien) { const ds = this.envCu(cu)?.hosts ?? []; if (ds.length) dich.tenMien = CH.kiemSua({ tenMien: ds.join(',') }, cu.cheDo).tenMien; }
+        if (!giuMa) chepEnv(dich); for (const k in theoEnv) if (dich[k] == null || dich[k] === '') dich[k] = theoEnv[k]; // muc da ghi trong may-chu.json thi giu
         await this.buoc('Bật máy mới (còn bảo trì)', async () => {
           if (fs.existsSync(moi.cauHinh)) fs.renameSync(moi.cauHinh, `${moi.cauHinh}.giu-lai-${Date.now()}`);
           CH.ghiJson(moi.cauHinh, { ...dich, baoTri: true, thongBaoBaoTri: 'Máy chủ đang chuyển sang máy khác.' });

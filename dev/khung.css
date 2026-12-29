@@ -35,3 +35,5 @@ dialog#dlg.k-dangnhap{width:100vw;max-width:100vw;height:100dvh;max-height:100dv
 .k-thu{display:block;margin:14px auto 0;background:none;border:0;color:#d9ccff;text-decoration:underline;font:inherit;cursor:pointer}
 @media(max-width:560px){.khung .k-nut{font-size:11.5px}.k-dautu small{display:none}.k-dautu b{font-size:14px}.k-dola{width:26px;height:26px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.k-dautu,.k-dautu::after,.k-dola{animation:none}}
+/* Điện thoại: hàng lọc Casino Live chừa mép phải, chip không nằm dưới bong bóng chat */
+@media(max-width:400px){body .lvs .lvc-loc{margin-right:44px}}

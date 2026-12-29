@@ -105,7 +105,9 @@
 :is(.g-baccarat,.g-longho)[open]:has(#devBang:not(:empty)) #body{height:calc(100dvh - 58px)}
 #devBang button{min-height:44px;margin:3px;padding:6px 12px;border-radius:12px;border:2px solid #ffd23e;background:#1a0745;color:#ffe27a;font:inherit;cursor:pointer}
 #devBang button.chon{background:#ffd23e;color:#2a0a4a}#devBang div{max-height:46vh;overflow:auto;margin-top:4px;padding:8px;border-radius:14px;background:#0d0326f2;border:2px dashed #ffd23e;text-align:left}
-#devBang div button{display:block;width:100%;margin:0 0 6px;text-align:left}#devBang small{display:block;font-weight:500;color:#e9dcff}`;
+#devBang div button{display:block;width:100%;margin:0 0 6px;text-align:left}#devBang small{display:block;font-weight:500;color:#e9dcff}
+/* 360px: nút thu gọn (g/ngang.css) hẹp và cao hơn một chút, không đè chữ đầu tên trò hay dòng Chip */
+@media(max-width:560px){#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang>button{width:62px!important;margin-top:-6px!important;font-size:12px!important}}`;
   document.head.append(css);
   const nhan = document.createElement('div'); nhan.id = 'devNhan'; nhan.setAttribute('role', 'status');
   $('dlg').prepend(nhan);

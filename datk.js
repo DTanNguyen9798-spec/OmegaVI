@@ -39,15 +39,29 @@ function luatSoi(q, run, tu) {
   for (const x of q('SELECT khoa, truoc, sau FROM them_so WHERE at >= ?').all(tu)) them(x.khoa, json(x.truoc)), them(x.khoa, json(x.sau));
   for (const x of q("SELECT tro, truoc, sau FROM sanh_so WHERE tro LIKE 'phao:%' AND at >= ?").all(tu)) them(x.tro, json(x.truoc)), them(x.tro, json(x.sau));
   run('TILE.ap({})'); const goc = J('TILE.bang()'), ca = J('TILE.bangThem({}).ca'), phao = J('PHAO_GOC');
+  // Ban ca: muc cao nhat giua cac loai, vien thuong lan vien phao (moi muc phao tung ap trong cua so). ds: [{ m, c: [co hoi bat phan trieu, ...] }]
+  const caoCa = (id, ds) => Math.max(...ds.flatMap(f => f.c.flatMap(c => [c * f.m / 1e6, ...[{}, ...su['phao:' + id] ?? []].map(p => { const { gia, bat } = { ...phao, ...p }; return Math.min(1, c / 1e6 * bat) * f.m / gia; })])));
   for (const id in goc) {
     let r = Math.max(...goc[id].map(c => c[1]));
     for (const v of su[id] ?? []) if (v !== null) r = Math.max(r, ...J(`(TILE.ap(${JSON.stringify({ [id]: v })}, ${JSON.stringify(id)}), TILE.TRO[${JSON.stringify(id)}].cua())`).map(c => c[1]));
-    if (ca[id]) r = Math.max(...ca[id].ds.flatMap(f => [r * 1e6 / f.m, ...su[`ca:${id}:${f.id}`] ?? []].flatMap(c => [c * f.m / 1e6, ...[{}, ...su['phao:' + id] ?? []].map(p => { const { gia, bat } = { ...phao, ...p }; return Math.min(1, c / 1e6 * bat) * f.m / gia; })])));
+    if (ca[id]) r = caoCa(id, ca[id].ds.map(f => ({ m: f.m, c: [r * 1e6 / f.m, ...su[`ca:${id}:${f.id}`] ?? []] })));
     them_[id] = .001 + Math.max(0, ...(su['hu:' + id] ?? []).map(h => h?.bat ? h.x / h.n : 0)); R[id] = r + them_[id]; // .001: bang mo phong va lam tron
   }
   run('TILE.ap({})');
   // Van mo o muc rieng cao hon muc chung (dev/kmtile.js): so voi muc cua chinh van do, khong thi nguoi duoc dat ti le cao bi bao oan
-  const rMuc = (id, v) => {
+  // Ban ca: loai: cb.ap.ca (JSON, choi.js banCa), co hoi bat cua cac loai chinh rieng; loai khac theo muc v, khong co v thi muc mac dinh.
+  // Me ghi truoc khi co cb.ap.ca: loai tung chinh rieng trong cua so tinh muc cao nhat duoc phep (99%), nhu minhbach.js
+  const rCa = (id, v, loai) => {
+    const k = `${id}:${v ?? ''}:${loai ?? ''}`;
+    if (!nho.has(k)) {
+      const l = loai ? JSON.parse(loai) : Object.fromEntries(ca[id].ds.filter(f => su[`ca:${id}:${f.id}`]?.some(c => c !== null)).map(f => [f.id, f.max]));
+      const ds = J(`TILE.bangThem(${JSON.stringify(typeof v === 'number' ? { [id]: v } : {})}).ca[${JSON.stringify(id)}].ds`);
+      nho.set(k, Math.max(R[id], them_[id] + caoCa(id, ds.map(f => ({ m: f.m, c: [l[f.id] ?? f.chung] })))));
+    }
+    return nho.get(k);
+  };
+  const rMuc = (id, v, loai) => {
+    if (ca[id]) return rCa(id, v, loai);
     if (R[id] === undefined || typeof v !== 'number') return R[id];
     const k = id + ':' + v, i = JSON.stringify(id);
     if (!nho.has(k)) { nho.set(k, Math.max(R[id], them_[id] + Math.max(...J(`(TILE.ap(${JSON.stringify({ [id]: v })}, ${i}), TILE.TRO[${i}].cua())`).map(c => c[1])))); run(`TILE.ap({}, ${i})`); }
@@ -70,7 +84,7 @@ function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set(), rieng = new Map
   let v = null;
   const xong = () => { if (!v) return; if (!v.ep && !ep.has(v.van)) tinh(v.tro, v.dat, v.tra, rieng.get(v.van)); if (!tuDong.has(v.tro)) van.push(v); v = null; };
   for (const x of dong) {
-    if (ca.has(x.tro)) { if (x.kb === null && !ep.has(x.van)) tinh(x.tro, x.dat, x.tra); continue; } // ban ca: tung loat dan la mot lan dat
+    if (ca.has(x.tro)) { if (x.kb === null && !ep.has(x.van)) tinh(x.tro, x.dat, x.tra, rieng.get(x.van)); continue; } // ban ca: tung loat dan la mot lan dat
     if (!tuDong.has(x.tro)) luc.push(x.luc);
     if (v?.van !== x.van) { xong(); v = { van: x.van, tro: x.tro, a: x.luc, b: x.luc, dat: 0, tra: 0, ep: false }; }
     v.a = Math.min(v.a, x.luc); v.b = Math.max(v.b, x.luc); v.dat += x.dat; v.tra += x.tra; if (x.kb !== null) v.ep = true;
@@ -106,7 +120,7 @@ function soiHet(db, run, luc = Date.now()) {
   const cau = new Map(), q = sql => cau.get(sql) ?? cau.set(sql, db.prepare(sql)).get(sql), tu = luc - CUA_SO * NGAY, luat = luatSoi(q, run, tu), ep = new Map(), rieng = new Map(), may = [], hen = [];
   const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), coLive = co('lv_cuoc');
   for (const x of q(`SELECT pid, van FROM choi_van INDEXED BY choi_van_ep WHERE instr(cb, '"ep":true') > 0`).iterate()) (ep.get(x.pid) ?? ep.set(x.pid, new Set()).get(x.pid)).add(x.van);
-  for (const x of q(`SELECT pid, van, tro, json_extract(cb, '$.ap.tile') tile FROM choi_van INDEXED BY choi_van_rieng WHERE instr(cb, '"rieng":true') > 0`).iterate()) { const r = luat.rMuc(x.tro, x.tile); if (r > luat.R[x.tro]) (rieng.get(x.pid) ?? rieng.set(x.pid, new Map()).get(x.pid)).set(x.van, r); }
+  for (const x of q(`SELECT pid, van, tro, json_extract(cb, '$.ap.tile') tile, json_extract(cb, '$.ap.ca') ca FROM choi_van INDEXED BY choi_van_rieng WHERE instr(cb, '"rieng":true') > 0`).iterate()) { const r = luat.rMuc(x.tro, x.tile, x.ca); if (r > luat.R[x.tro]) (rieng.get(x.pid) ?? rieng.set(x.pid, new Map()).get(x.pid)).set(x.van, r); }
   // Chi muc choi_van_mb (minhbach.js) du cot: khong mo dong choi_van nang vai KB. Moi nguoi mot cau doc ngan, khong giu anh chup lau
   const doc = q('SELECT van, tro, luc, dat * 1.0 dat, tra * 1.0 tra, kb FROM choi_van INDEXED BY choi_van_mb WHERE pid = ? AND van IS NOT NULL AND luc >= ? ORDER BY van');
   // Cuoc Live theo muc rieng (cot tile, live.js) so voi muc cua chinh cuoc do nhu van choi mot minh; NULL hay kho cu chua co cot: muc chung
