@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|Kamu duduk di kursi #.
 Biên lai không ghi tên người chơi khác.|Tanda terima tidak mencatat nama pemain lain.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|Di ruang bersama, hanya ronde dengan tepat satu pemain asli yang dihitung.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Pada ronde dengan dua pemain asli atau lebih, chip berpindah di antara mereka, jadi tidak dihitung.
+vừa đánh @|memainkan @
+vừa đánh @ và hạ bài|memainkan @ dan menurunkan
+vừa bỏ lượt|lewat
+vừa bốc nọc|mengambil kartu
+vừa bốc nọc và ù|mengambil kartu dan mengombinasikan semua
+vừa ăn @|memakan @
+vừa ăn @ và ù|memakan @ dan mengombinasikan semua
+ù!|sudah mengombinasikan semua!
+về nhất|keluar pertama
+vừa đánh|bermain
+vào ván sau|ikut ronde berikutnya
+Tới lượt|Giliran
+Đang xét báo Sâm|Sedang mempertimbangkan menyatakan Sam
+Không báo thì bạn đi trước|Kalau tidak menyatakan Sam, kamu jalan dulu
+Không báo thì người đi trước là|Kalau tidak menyatakan Sam, yang jalan dulu
+Chặn được Sâm|Yang menggagalkan Sam
+Người báo Sâm|Yang menyatakan Sam
+Báo Sâm thành công|Sam berhasil
 `);

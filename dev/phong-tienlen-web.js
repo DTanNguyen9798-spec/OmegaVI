@@ -2,6 +2,7 @@
 // cua tung tro (TL_THUONG, TL_DEMLA, TL_SAMLOC). Trang chi co bai cua minh.
 (() => {
   if (!window.phongChung || typeof PLAY !== 'object' || !PLAY.tienlen) return;
+  const { ten: goc_, nuoc } = window.phongChung;
   let rieng = '', T = null, chon = new Set(), goiY = 0, loiBam = '';
   const MUC = () => (window.mucSanh?.(T.tro) ?? SANH[T.tro]).flatMap(s => s.muc);
   const thuong = muc => tlPrize(muc, typeof TILE === 'object' ? TILE.nay.tienlen : undefined);
@@ -12,10 +13,10 @@
   const KIEU = {
     tienlen: { K: TL_THUONG, hu: d => `Bàn ${gonMuc(d.muc)} · ${fmt(thuong(d.muc))}`, title: 'Về nhất nhận', cuoc: () => `Mỗi ván bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(thuong(stake))} chip.`, ket: () => '', luat: () => TL_THUONG.luat + CHI_MOT },
     demla: MO_DEMLA && typeof TL_DEMLA === 'object' && { K: TL_DEMLA, hu: d => `Mỗi lá ${fmt(d.muc)}`, title: 'Giá một lá', cuoc: () => TL_DEMLA.cuoc(), luat: () => TL_DEMLA.luat + CHI_MOT,
-      ket: d => ` ${[0, 1, 2, 3].filter(k => k !== d.g.win).map(k => `${tenGhe(d, k)} ${dlLa(d.g, k)} lá`).join(', ')}.` },
-    samloc: MO_SAMLOC && typeof TL_SAMLOC === 'object' && { K: TL_SAMLOC, hu: d => d.g?.sam == null ? `Bàn ${gonMuc(d.muc)} · ${heSam(0)(d.muc)}` : `${esc(tenGhe(d, d.g.sam))} báo Sâm`, title: 'Về nhất nhận', cuoc: () => TL_SAMLOC.cuoc(),
+      ket: d => ` ${[0, 1, 2, 3].filter(k => k !== d.g.win).map(k => `${nguoi(d, k)} <span>${dlLa(d.g, k)} lá</span>`).join(', ')}.` },
+    samloc: MO_SAMLOC && typeof TL_SAMLOC === 'object' && { K: TL_SAMLOC, hu: d => d.g?.sam == null ? `Bàn ${gonMuc(d.muc)} · ${heSam(0)(d.muc)}` : `<span>Người báo Sâm:</span> ${nguoi(d, d.g.sam)}`, title: 'Về nhất nhận', cuoc: () => TL_SAMLOC.cuoc(),
       ket: d => { const g = d.g, hoan = d.choi && g.win !== d.toi ? d.ket.find(x => x.ghe === d.toi).lai + d.muc : 0; // so may chu da tra
-        return (hoan ? ` Hoàn ${fmt(hoan)} chip cho ${SM_LA - g.hands[d.toi].length} lá bạn đã ra.` : '') + (g.sam == null ? '' : g.chan ? ` ${tenGhe(d, g.win)} chặn được Sâm của ${tenGhe(d, g.sam)}.` : ` ${tenGhe(d, g.sam)} báo Sâm thành công.`); },
+        return (hoan ? ` Hoàn ${fmt(hoan)} chip cho ${SM_LA - g.hands[d.toi].length} lá bạn đã ra.` : '') + (g.sam == null ? '' : g.chan ? ` <span>Chặn được Sâm:</span> ${nguoi(d, g.win)}. <span>Người báo Sâm:</span> ${nguoi(d, g.sam)}.` : ` <span>Báo Sâm thành công:</span> ${nguoi(d, g.sam)}.`); },
       luat: () => `${TL_SAMLOC.luat.replace('bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết', 'hỏi lần lượt từng người thật tính từ ghế đi đầu, rồi tới các ghế tự động, ghế nào cũng chỉ nhìn bài của mình mà quyết')}
       <li>Các con số trên đo khi đấu với ba ghế tự động. Hết giờ hay mất mạng lúc đang hỏi thì tính là không báo Sâm.</li>
       ${CHI_MOT}` },
@@ -34,7 +35,7 @@
     const r = (k - d.toi + 4) % 4, x = d.ghe[k], g = d.g, choi = d.pha === 'choi';
     if (!r) return '';
     const n = g ? g.left[k] : T.K.soLa, ten = esc(x.ten);
-    const em = g?.done && g.win === k ? 'Nhất!' : x.roi ? 'Đánh tự động' : choi && g.sam === k ? 'Báo Sâm' : choi && g.passed[k] ? 'Bỏ lượt' : choi && g.turn === k ? 'Đang đi…' : x.san ? 'Sẵn sàng' : x.vao ? `${esc(x.vao)} vào ván sau` : choi && n === 1 ? 'Báo 1' : '';
+    const em = g?.done && g.win === k ? 'Nhất!' : x.roi ? 'Đánh tự động' : choi && g.sam === k ? 'Báo Sâm' : choi && g.passed[k] ? 'Bỏ lượt' : choi && g.turn === k ? 'Đang đi…' : x.san ? 'Sẵn sàng' : x.vao ? `${goc_(x.vao)} <span>vào ván sau</span>` : choi && n === 1 ? 'Báo 1' : '';
     return `<div class="tl-seat tl-s${r}${choi && g.turn === k ? ' tl-on' : ''}${choi && g.passed[k] ? ' tl-out' : ''}${g?.done && g.win === k ? ' tl-won' : ''}">
       <span class="tl-face">${mat(x)}${g ? `<i aria-label="Còn ${n} lá">${n}</i>` : ''}</span><span class="tl-info"><b data-goc>${ten}</b><em>${em}</em></span>
       ${g ? `<span class="tl-fan" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2}"></i>`).join('')}</span>` : ''}</div>`;
@@ -42,11 +43,12 @@
   function bangKet(d) {
     const g = d.g, dong = k => {
       const nhat = k === g.win, la = !nhat || g.white ? g.hands[k] : g.table || [], lai = d.ket?.find(x => x.ghe === k)?.lai;
-      return `<li${nhat ? ' class="tl-nhat"' : ''}><b data-goc>${k === d.toi && d.choi ? 'Bạn' : esc(d.ghe[k].ten)}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${lai === undefined ? '' : (lai > 0 ? '+' : lai < 0 ? '-' : '') + gonMuc(Math.abs(lai))}</em></li>`;
+      return `<li${nhat ? ' class="tl-nhat"' : ''}><b${k === d.toi && d.choi ? '>Bạn' : ` data-goc>${esc(d.ghe[k].ten)}`}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${lai === undefined ? '' : (lai > 0 ? '+' : lai < 0 ? '-' : '') + gonMuc(Math.abs(lai))}</em></li>`;
     };
     return `<div class="tl-ket">${g.white ? `<h3>${g.white}</h3>` : ''}<ol>${[g.win, ...[0, 1, 2, 3].filter(k => k !== g.win)].map(dong).join('')}</ol></div>`;
   }
-  const tenGhe = (d, k) => k === d.toi && d.choi ? 'Bạn' : d.ghe[k].ten;
+  // HTML: minh thi la chu 'Bạn' (duoc dich), nguoi khac thi ten giu nguyen
+  const nguoi = (d, k) => k === d.toi && d.choi ? '<span>Bạn</span>' : goc_(d.ghe[k].ten);
 
   // Van nhin tu ghe minh (minh la 0), dang ma cac ham goi y o g/*.js doc. Bai nguoi khac chi co so la
   function xoay(d) {
@@ -67,19 +69,21 @@
     const toiLuot = trongVan && !g.done && g.turn === d.toi, K = T.K;
     const giua = !g ? `${tlPile([48, 49, 50, 51], 'tl-khoe')}<p class="tl-logo">${K.logo}<small>${K.phu}</small></p>`
       : g.white ? tlPile(tlSort([...g.hands[g.win]]), 'tl-now')
-        : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, 'tl-now') + `<p class="tl-tag" data-goc>${esc(tenGhe(d, g.by))}: ${tlLabel(g.table)}</p>`
+        : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, 'tl-now') + `<p class="tl-tag">${nguoi(d, g.by)}: <span>${tlLabel(g.table)}</span></p>`
           : `<p class="tl-tag">${choi && !g.hoi ? 'Vòng mới' : ''}</p>`;
-    const nhac = loiBam || loi || d.thongBao || (choi
-      ? !d.choi ? 'Bạn vào ván sau, đang xem bàn này.' : g.hoi ? toiLuot ? 'Xem bài rồi chọn: báo Sâm hay không?' : `Đợi ${d.ghe[g.turn].ten} xét báo Sâm` : toiLuot ? g.must ? 'Bạn giữ 3♠, hãy đánh trước' : `${d.say ? d.say + '. ' : ''}${g.table ? 'Tới bạn chặn' : 'Bạn được đánh tự do'}` : d.say || `Tới lượt ${d.ghe[g.turn].ten}`
-      : d.pha === 'ket' ? `${g.white ? `${g.white}! ` : ''}${tenGhe(d, g.win)} về nhất.${T.ket(d)}${d.choi ? ` ${outcome(d.ket.find(x => x.ghe === d.toi).lai)}` : ''}` : d.san ? 'Đợi chia bài' : 'Bấm Ván mới để chơi tiếp');
+    // nhac la HTML: chi ten nguoi nam trong data-goc
+    const bao = loiBam || loi || d.thongBao, say = nuoc(d);
+    const nhac = bao ? esc(bao) : choi
+      ? !d.choi ? 'Bạn vào ván sau, đang xem bàn này.' : g.hoi ? toiLuot ? 'Xem bài rồi chọn: báo Sâm hay không?' : `Đang xét báo Sâm: ${goc_(d.ghe[g.turn].ten)}` : toiLuot ? g.must ? 'Bạn giữ 3♠, hãy đánh trước' : `${say ? say + '. ' : ''}${g.table ? 'Tới bạn chặn' : 'Bạn được đánh tự do'}` : say || `Tới lượt: ${goc_(d.ghe[g.turn].ten)}`
+      : d.pha === 'ket' ? `${g.white ? `${esc(g.white)}! ` : ''}${g.win === d.toi && d.choi ? 'Bạn về nhất.' : `${goc_(d.ghe[g.win].ten)} <span>về nhất.</span>`}${T.ket(d)}${d.choi ? ` ${outcome(d.ket.find(x => x.ghe === d.toi).lai)}` : ''}` : d.san ? 'Đợi chia bài' : 'Bấm Ván mới để chơi tiếp';
     const duoi = trongVan
       ? `<div class="tl-hand${toiLuot ? ' tl-turn' : ''}">${tlOrder(tay).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${chon.has(c)}" aria-label="${tlName(c)}">${tlCard(c)}</button>`).join('')}</div>
          ${g.hoi ? `<div class="tl-acts sm-hoi"><button class="go" id="pb-bao"${toiLuot ? '' : ' disabled'}>Báo Sâm</button><button class="go alt" id="pb-khong"${toiLuot ? '' : ' disabled'}>Không báo</button></div>
-         <p class="rule">Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x${smX(SM_HE[1])}, bị chặn là thua. Không báo thì <span data-goc>${g.dau === d.toi ? 'bạn' : esc(d.ghe[g.dau].ten)}</span> đi trước.</p>` : `<div class="tl-acts"><button class="go" id="pb-danh">Đánh</button><button class="go alt" id="pb-bo">Bỏ lượt</button><button class="go alt" id="pb-xep" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="pb-goiy">Gợi ý</button></div>`}`
+         <p class="rule">Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x${smX(SM_HE[1])}, bị chặn là thua. ${g.dau === d.toi ? 'Không báo thì bạn đi trước.' : `Không báo thì người đi trước là: ${goc_(d.ghe[g.dau].ten)}.`}</p>` : `<div class="tl-acts"><button class="go" id="pb-danh">Đánh</button><button class="go alt" id="pb-bo">Bỏ lượt</button><button class="go alt" id="pb-xep" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="pb-goiy">Gợi ý</button></div>`}`
       : choi ? '' : `<button class="go" id="pb-san" data-chu="${d.san ? 'Đã sẵn sàng' : 'Ván mới'}"${d.san ? ' disabled' : ''}>${d.san ? 'Đã sẵn sàng' : 'Ván mới'}</button>`;
     $('body').innerHTML = `<h2>${K.ten}</h2>${balance(d.chip)}      <div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">${K.logo}<small>♠ ♣ ♦ ♥</small></span>${[0, 1, 2, 3].map(k => ghe(d, k)).join('')}<div class="tl-mid">${giua}</div>
-      <span class="tl-pot" title="${T.title}"${g?.sam == null ? '' : ' data-goc'}>${T.hu(d)}</span><button class="pb-roi" id="pb-roi" type="button">Rời bàn</button>${window.anhToi?.() ?? ''}<span class="tl-me">${choi && d.choi && g.passed[d.toi] ? 'Bạn đã bỏ lượt' : ''}</span>${d.pha === 'ket' ? bangKet(d) : ''}</div>
-      <p class="msg${toiLuot ? ' tl-luot' : ''}" id="tl-msg" aria-live="polite" data-goc>${esc(nhac)}</p>${duoi}${LUAT()}`;
+      <span class="tl-pot" title="${T.title}">${T.hu(d)}</span><button class="pb-roi" id="pb-roi" type="button">Rời bàn</button>${window.anhToi?.() ?? ''}<span class="tl-me">${choi && d.choi && g.passed[d.toi] ? 'Bạn đã bỏ lượt' : ''}</span>${d.pha === 'ket' ? bangKet(d) : ''}</div>
+      <p class="msg${toiLuot ? ' tl-luot' : ''}" id="tl-msg" aria-live="polite">${nhac}</p>${duoi}${LUAT()}`;
     loiBam = '';
     window.kmGhi?.(T.tro);
     gan(d, toiLuot);
@@ -132,7 +136,7 @@
     const ds = d.muc ?? MUC();
     if (!ds.includes(stake)) stake = ds.filter(m => m <= stake).at(-1) ?? ds[0];
     $('body').innerHTML = `<h2>${T.K.ten}</h2>${balance(d.chip)}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><div class="tl-mid">${tlPile([48, 49, 50, 51], 'tl-khoe')}<p class="tl-logo">${T.K.logo}<small>Bàn chung nhiều người</small></p></div></div>
-      <p class="msg" id="tl-msg" aria-live="polite" data-goc>${esc(loiBam || loi || d.tin || 'Chọn mức rồi vào bàn')}</p>
+      <p class="msg" id="tl-msg" aria-live="polite">${esc(loiBam || loi || d.tin || 'Chọn mức rồi vào bàn')}</p>
       <div class="chips">${ds.map(s => `<button data-stake="${s}" aria-pressed="${s === stake}">${gonMuc(s)}</button>`).join('')}</div>
       <button class="go" id="pb-vao">Vào bàn</button><p class="rule">${T.cuoc()}</p>
       <button class="pb-roi" id="pb-rieng" type="button">Chơi bàn riêng</button>${LUAT()}`;

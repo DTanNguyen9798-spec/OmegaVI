@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|Bo a sinta na stul #.
 Biên lai không ghi tên người chơi khác.|E resibu no ta registrá nòmber di otro hungadónan.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|Den salanan kompartí ta konta solamente ronda ku eksaktamente un hungadó real.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Den ronda ku dos hungadó real òf mas e chipnan ta bai entre nan, p'esei nan no ta konta.
+vừa đánh @|ta hunga @
+vừa đánh @ và hạ bài|ta hunga @ i baha
+vừa bỏ lượt|ta pasa
+vừa bốc nọc|ta tuma karta
+vừa bốc nọc và ù|ta tuma karta i a kombiná tur
+vừa ăn @|ta tuma @
+vừa ăn @ và ù|ta tuma @ i a kombiná tur
+ù!|a kombiná tur!
+về nhất|ta sali promé
+vừa đánh|ta hunga
+vào ván sau|ta drenta den e siguiente ronda
+Tới lượt|Turno di
+Đang xét báo Sâm|Ta disidí si yama Sam
+Không báo thì bạn đi trước|Si bo no yama Sam, abo ta kuminsá
+Không báo thì người đi trước là|Si bo no yama Sam, esun ku ta kuminsá ta
+Chặn được Sâm|Esun ku a stòp Sam
+Người báo Sâm|Esun ku a yama Sam
+Báo Sâm thành công|Sam a pasa
 `);

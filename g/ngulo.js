@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|ທ່ານນັ່ງບ່ອນທີ #.
 Biên lai không ghi tên người chơi khác.|ໃບບິນບໍ່ບັນທຶກຊື່ຜູ້ຫຼິ້ນອື່ນ.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|ໃນຫ້ອງລວມ, ນັບສະເພາະຮອບທີ່ມີຜູ້ຫຼິ້ນຈິງຄົນດຽວເທົ່ານັ້ນ.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|ຮອບທີ່ມີຜູ້ຫຼິ້ນຈິງສອງຄົນຂຶ້ນໄປ chip ໝູນວຽນລະຫວ່າງກັນ ຈຶ່ງບໍ່ນັບ.
+vừa đánh @|ຫຼິ້ນ @
+vừa đánh @ và hạ bài|ຫຼິ້ນ @ ແລະ ວາງຊຸດ
+vừa bỏ lượt|ຜ່ານ
+vừa bốc nọc|ດຶງ
+vừa bốc nọc và ù|ດຶງ ແລະ ມີຊຸດເຕັມ
+vừa ăn @|ເອົາ @
+vừa ăn @ và ù|ເອົາ @ ແລະ ມີຊຸດເຕັມ
+ù!|ມີຊຸດເຕັມ!
+về nhất|ມາເປັນອັນດັບໜຶ່ງ
+vừa đánh|ຫຼິ້ນ
+vào ván sau|ຈະເຂົ້າຮອບຕໍ່ໄປ
+Tới lượt|ເທີນຂອງ
+Đang xét báo Sâm|ກຳລັງຕັດສິນໃຈເອີ້ນ Sam
+Không báo thì bạn đi trước|ຖ້າບໍ່ເອີ້ນ Sam ທ່ານລົງກ່ອນ
+Không báo thì người đi trước là|ຖ້າບໍ່ເອີ້ນ Sam ຜູ້ທີ່ລົງກ່ອນແມ່ນ
+Chặn được Sâm|ຜູ້ກັ້ນ Sam
+Người báo Sâm|ຜູ້ເອີ້ນ Sam
+Báo Sâm thành công|ການເອີ້ນ Sam ສຳເລັດ
 `);

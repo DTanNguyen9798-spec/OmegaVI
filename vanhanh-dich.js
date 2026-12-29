@@ -924,8 +924,31 @@ Bạn ngồi ghế #.|You sat in seat #.
 Biên lai không ghi tên người chơi khác.|The receipt does not list other players' names.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|In shared rooms, only rounds with exactly one real player are counted.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|Rounds with two or more real players move chips between those players, so they are not counted.
+vừa đánh @|plays @
+vừa đánh @ và hạ bài|plays @ and melds
+vừa bỏ lượt|passes
+vừa bốc nọc|draws
+vừa bốc nọc và ù|draws and has a full meld
+vừa ăn @|takes @
+vừa ăn @ và ù|takes @ and has a full meld
+ù!|has a full meld!
+về nhất|comes first
+vừa đánh|plays
+vào ván sau|joins next round
+Tới lượt|Turn
+Đang xét báo Sâm|Deciding whether to call Sam
+Không báo thì bạn đi trước|If you do not call, you play first
+Không báo thì người đi trước là|If you do not call, the first to play is
+Chặn được Sâm|Beat the Sam call
+Người báo Sâm|Sam caller
+Báo Sâm thành công|Sam call went through
 `;
 // Cau co ten nguoi (chat, phong chung, ban chung): tieng Anh khong dung khoa @ nen them mau, dat truoc mau "bao Sam" cua g/en.js
+// La bai, nuoc di dung sau ten nguoi (ten nam rieng trong data-goc, dev/phong-web.js): chi nhan dung ten la bai
+const LA_BAI = '(?:(?:đôi|ba con|tứ quý|sảnh) [2-9AJQK0-9♠♣♦♥-]+|\\d+ đôi thông|đôi thông|(?:10|[2-9AJQK])[♠♣♦♥])';
+EN_MAU.unshift([new RegExp(`^vừa đánh (${LA_BAI})( và hạ bài)?(\\.?)$`), (_, a, h, c) => `plays ${enBai(a)}${h ? ' and melds' : ''}${c}`],
+  [new RegExp(`^vừa ăn (${LA_BAI})( và ù)?(\\.?)$`), (_, a, u, c) => `takes ${a}${u ? ' and has a full meld' : ''}${c}`],
+  [new RegExp(`^${LA_BAI}$`), a => enBai(a)]);
 EN_MAU.unshift([/^Đợi (.+) xét báo Sâm$/, (_, a) => `Waiting for ${enDich(a)} to decide on calling Sam`], [/^Bàn của (.+)$/, (_, a) => `${a}'s tables`]);
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

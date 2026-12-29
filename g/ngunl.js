@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|Je zat op plaats #.
 Biên lai không ghi tên người chơi khác.|De bon vermeldt geen namen van andere spelers.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|In gedeelde kamers tellen alleen rondes met precies één echte speler.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|In rondes met twee of meer echte spelers gaan de chips tussen hen onderling, dus die tellen niet.
+vừa đánh @|speelt @
+vừa đánh @ và hạ bài|speelt @ en legt uit
+vừa bỏ lượt|past
+vừa bốc nọc|trekt
+vừa bốc nọc và ù|trekt en heeft alles gecombineerd
+vừa ăn @|pakt @
+vừa ăn @ và ù|pakt @ en heeft alles gecombineerd
+ù!|heeft alles gecombineerd!
+về nhất|wordt eerste
+vừa đánh|speelt
+vào ván sau|doet vanaf de volgende ronde mee
+Tới lượt|Aan de beurt
+Đang xét báo Sâm|Twijfelt over Sam roepen
+Không báo thì bạn đi trước|Als je niet roept, begin jij
+Không báo thì người đi trước là|Als je niet roept, begint
+Chặn được Sâm|Sam geblokkeerd door
+Người báo Sâm|Sam geroepen door
+Báo Sâm thành công|De Sam-roep is gelukt
 `);

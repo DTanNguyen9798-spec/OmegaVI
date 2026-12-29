@@ -75,5 +75,9 @@
     onLeave = dong;
   }
   addEventListener('pagehide', dong);
-  window.phongChung = { coPhong, mo, gui, dong, ve: () => { if (S) S.ve(S.d, S.d, S.loi); }, dang: () => !!S };
+  // Chi ten nguoi nam trong data-goc (bo dich khong dung toi); phan chu nam ngoai de duoc dich
+  const ten = s => `<span data-goc>${esc(s)}</span>`;
+  // Cau bao nuoc vua di (d.say cua may chu dinh ten vao chu nen khong dich duoc): lay tu nhat ky. Them 'vừa' de khoa dich khong trung cau cua LIVE
+  const nuoc = d => { const n = d.nk?.at(-1); return n ? `${ten(d.ghe[n.ghe].ten)} <span>${esc(n.say.startsWith('CHẶT') ? n.say : `vừa ${n.say}`)}</span>` : ''; };
+  window.phongChung = { ten, nuoc, coPhong, mo, gui, dong, ve: () => { if (S) S.ve(S.d, S.d, S.loi); }, dang: () => !!S };
 })();

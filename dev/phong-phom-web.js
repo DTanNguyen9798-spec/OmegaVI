@@ -3,6 +3,7 @@
 (() => {
   const MO_PHOM = false; // bat lai cung dong phong-phom.js o dev.js
   if (!MO_PHOM || !window.phongChung || typeof PLAY !== 'object' || !PLAY.phom) return;
+  const { ten: tenGoc, nuoc: nuocVua } = window.phongChung;
   const goc = PLAY.phom, BON = [0, 1, 2, 3], TEN_MAT = Object.fromEntries(PM_WHO.slice(1));
   let rieng = false, chon = null, loiBam = '';
   const mucDs = () => (window.mucSanh?.('phom') ?? SANH.phom).flatMap(s => s.muc);
@@ -20,24 +21,31 @@
       eaten: theo(g.eaten), discards: theo(g.discards), melds: theo(g.melds), turns: theo(g.turns), sent: g.sent.map(s => ({ ...s, by: doi(s.by) })), order: g.order.map(doi),
       turn: doi(g.turn), last: g.last && { ...g.last, p: doi(g.last.p) }, ...(g.done && { winner: doi(g.winner) }), ...(g.u !== undefined && { u: doi(g.u) }) };
   }
-  const oGhe = (d, r) => d.ghe[(d.toi + r) % 4], ten = (d, r) => !r && d.choi ? 'Bạn' : oGhe(d, r).ten;
+  const oGhe = (d, r) => d.ghe[(d.toi + r) % 4], laToi = (d, r) => !r && d.choi;
+  // HTML: minh thi la chu 'Bạn' (duoc dich), nguoi khac thi ten giu nguyen
+  const ten = (d, r) => laToi(d, r) ? '<span>Bạn</span>' : tenGoc(oGhe(d, r).ten);
 
   function ghe(d, g, r) {
     const x = oGhe(d, r), on = g && !g.done && g.turn === r;
     const phu = g?.done ? pmScoreText(g, pmRank(g).find(y => y.p === r)) : g ? `${g.hands[r].length} lá${g.turns[r] === 4 ? ' · đã hạ' : ''}` : x.san ? 'Sẵn sàng' : '';
-    const them = x.vao ? `${esc(x.vao)} vào ván sau` : x.roi && !g?.done ? 'Đánh tự động' : '';
+    const them = x.vao ? `${tenGoc(x.vao)} <span>vào ván sau</span>` : x.roi && !g?.done ? 'Đánh tự động' : '';
     return `<div class="pm-seat ${on ? 'on' : ''} ${g?.done && g.winner === r ? 'win1' : ''}" data-ghe="${r}">${mat(x.ten)}<b data-goc>${esc(x.ten)}</b>
-      ${phu ? `<small${g && !g.done ? ' class="con"' : ''}>${phu}</small>` : ''}${them ? `<small class="pb-them" data-goc>${them}</small>` : ''}
+      ${phu ? `<small${g && !g.done ? ' class="con"' : ''}>${phu}</small>` : ''}${them ? `<small class="pb-them">${them}</small>` : ''}
       ${g?.done && g.hands[r].length ? `<div class="pm-left">${[...g.hands[r]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}${g ? pmMeldHtml(g, r) + pmPile(g, r) : ''}</div>`;
   }
+  // Tra ve HTML: chi ten nguoi nam trong data-goc
   function nhac(d, g, loi) {
-    if (loiBam || loi || d.thongBao) return loiBam || loi || d.thongBao;
-    if (d.pha === 'ket') return `${g.u !== undefined ? `${ten(d, g.u)} ù!` : `${ten(d, g.winner)} về nhất.`}${d.choi ? ` ${outcome(d.ket.find(x => x.ghe === d.toi).lai)}` : ''}`;
+    if (loiBam || loi || d.thongBao) return esc(loiBam || loi || d.thongBao);
+    const say = nuocVua(d);
+    if (d.pha === 'ket') {
+      const r = g.u ?? g.winner, u = g.u !== undefined;
+      return `${laToi(d, r) ? u ? 'Bạn ù!' : 'Bạn về nhất.' : `${ten(d, r)} <span>${u ? 'ù!' : 'về nhất.'}</span>`}${d.choi ? ` ${outcome(d.ket.find(x => x.ghe === d.toi).lai)}` : ''}`;
+    }
     if (d.pha !== 'choi') return d.san ? 'Đợi chia bài' : 'Bấm Ván mới để chơi tiếp';
     if (!d.choi) return 'Bạn vào ván sau, đang xem bàn này.';
-    if (g.done) return d.say ?? '';
-    if (g.turn) return d.say || `Tới lượt ${ten(d, g.turn)}`;
-    if (g.phase === 'take') return `${d.say ? d.say + '. ' : ''}Đến lượt bạn: ${pmEatable(g) ? 'ăn được đấy!' : 'bốc nọc'}`;
+    if (g.done) return say;
+    if (g.turn) return say || `Tới lượt: ${ten(d, g.turn)}`;
+    if (g.phase === 'take') return `${say ? say + '. ' : ''}Đến lượt bạn: ${pmEatable(g) ? 'ăn được đấy!' : 'bốc nọc'}`;
     return g.turns[0] === 3 ? 'Lượt cuối: đánh 1 lá, phỏm tự hạ và gửi' : 'Chọn 1 lá rồi bấm Đánh';
   }
 
@@ -54,15 +62,15 @@
       return `<button class="pm-card ${m === undefined ? '' : `meld m${m}`} ${chon === k ? 'sel' : ''} ${an.has(k) ? 'ate' : ''} ${can && !duoc.has(k) ? 'lock' : ''}" data-pm="${k}" aria-pressed="${chon === k}" aria-label="${pmName(c)}">${pmLa(c)}</button>`;
     }).join('');
     const giua = !g ? `<p class="pm-hello">Bàn chung mức ${gonMuc(d.muc)}<br>Về nhất nhận ${fmt(thuong(d.muc))}</p>`
-      : g.done ? `<ol class="pm-res">${pmRank(g).map(r => `<li class="${r.p === g.winner ? 'first' : ''}"><span data-goc>${esc(ten(d, r.p))}</span><b>${pmScoreText(g, r)}</b></li>`).join('')}</ol>`
+      : g.done ? `<ol class="pm-res">${pmRank(g).map(r => `<li class="${r.p === g.winner ? 'first' : ''}">${ten(d, r.p)}<b>${pmScoreText(g, r)}</b></li>`).join('')}</ol>`
         : `<div class="pm-mid"><button class="pb-roi" type="button">Rời bàn</button><span class="pm-stock" style="--d:${(g.stock.length / 10).toFixed(2)}px">${pmLa(null)}<small>Nọc ${g.stock.length}</small></span>
-      <span class="pm-last ${anDuoc ? 'hot' : ''}">${g.last ? pmLa(g.last.c) : '<i></i>'}<small data-goc>${g.last ? esc(ten(d, g.last.p)) + ' đánh' : 'Chưa có lá'}</small></span></div>`;
+      <span class="pm-last ${anDuoc ? 'hot' : ''}">${g.last ? pmLa(g.last.c) : '<i></i>'}<small>${!g.last ? 'Chưa có lá' : laToi(d, g.last.p) ? 'Bạn đánh' : `${ten(d, g.last.p)} <span>vừa đánh</span>`}</small></span></div>`;
     const minh = !g ? '' : `<div class="pm-me ${toiLuot ? 'on' : ''}">${d.choi ? '' : `<small class="pb-them" data-goc>${esc(oGhe(d, 0).ten)}</small>`}${pmPile(g, 0)}${pmMeldHtml(g, 0)}${g.done && g.hands[0].length ? `<div class="pm-left">${[...g.hands[0]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}</div>`;
     const duoi = trongVan ? `<div class="pm-hand">${tay}</div><p class="pm-info">${window.anhToi?.() ?? ''}Điểm lẻ: <b>${view.pts}</b> · Đặt ${gonMuc(d.muc)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4<span id="pb-gio"></span></p>
       <div class="acts pm-acts"><button class="go" id="pb-boc" ${toiLuot && g.phase === 'take' ? '' : 'disabled'}>Bốc</button><button class="go alt" id="pb-an" ${anDuoc ? '' : 'disabled'}>Ăn</button><button class="go" id="pb-danh" ${can && duoc.has(chon) ? '' : 'disabled'}>Đánh</button><button class="go alt" id="pb-xep">Xếp bài</button></div>`
       : choi ? '' : `<div class="acts pb-hang"><button class="go" id="pb-san" data-chu="${d.san ? 'Đã sẵn sàng' : 'Ván mới'}"${d.san ? ' disabled' : ''}>${d.san ? 'Đã sẵn sàng' : 'Ván mới'}</button><button class="pb-roi" type="button">Rời bàn</button></div>`;
     $('body').innerHTML = `<h2>Phỏm</h2>${balance(d.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(r => ghe(d, g, r)).join('')}</div>${giua}${minh}</div>
-      <p class="msg" id="pb-msg" aria-live="polite" data-goc>${esc(nhac(d, g, loi))}</p>${duoi}${LUAT()}`;
+      <p class="msg" id="pb-msg" aria-live="polite">${nhac(d, g, loi)}</p>${duoi}${LUAT()}`;
     loiBam = '';
     window.kmGhi?.('phom');
     gan(d, g, can, duoc, an);
@@ -99,7 +107,7 @@
     const ds = d.muc ?? mucDs();
     if (!ds.includes(stake)) stake = ds.filter(m => m <= stake).at(-1) ?? ds[0];
     $('body').innerHTML = `<h2>Phỏm</h2>${balance(d.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(r => `<div class="pm-seat">${mat(PM_WHO[r][0])}<b data-goc>${PM_WHO[r][0]}</b></div>`).join('')}</div><p class="pm-hello">Bàn chung nhiều người</p></div>
-      <p class="msg" aria-live="polite" data-goc>${esc(loiBam || loi || d.tin || 'Chọn mức rồi vào bàn')}</p>
+      <p class="msg" aria-live="polite">${esc(loiBam || loi || d.tin || 'Chọn mức rồi vào bàn')}</p>
       <div class="chips">${ds.map(s => `<button data-stake="${s}" aria-pressed="${s === stake}">${gonMuc(s)}</button>`).join('')}</div>
       <button class="go" id="pb-vao">Vào bàn</button><p class="rule">Mỗi ván bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(thuong(stake))} chip.</p>
       <button class="pb-roi" id="pb-rieng" type="button">Chơi bàn riêng</button>${LUAT()}`;

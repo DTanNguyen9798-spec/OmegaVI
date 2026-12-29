@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|あなたは # 番の席に座りました。
 Biên lai không ghi tên người chơi khác.|レシートには他のプレイヤーの名前は記録されません。
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|共有ルームでは、本物のプレイヤーがちょうど1人の勝負だけを数えます。
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|本物のプレイヤーが2人以上の勝負は、チップがその間で移動するため数えません。
+vừa đánh @|が @ を出す
+vừa đánh @ và hạ bài|が @ を出して役を公開
+vừa bỏ lượt|はパス
+vừa bốc nọc|は引く
+vừa bốc nọc và ù|は引いて全部そろった
+vừa ăn @|が @ を取る
+vừa ăn @ và ù|が @ を取って全部そろった
+ù!|は全部そろった!
+về nhất|が1着
+vừa đánh|が出す
+vào ván sau|は次の勝負から参加
+Tới lượt|手番
+Đang xét báo Sâm|サム宣言を検討中
+Không báo thì bạn đi trước|宣言しなければあなたが先に出します
+Không báo thì người đi trước là|宣言しなければ先に出すのは
+Chặn được Sâm|サムを阻止した人
+Người báo Sâm|サム宣言した人
+Báo Sâm thành công|サム宣言が成功
 `);

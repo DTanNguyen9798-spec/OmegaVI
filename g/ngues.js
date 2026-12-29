@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|Ocupaste el asiento #.
 Biên lai không ghi tên người chơi khác.|El recibo no registra los nombres de otros jugadores.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|En las salas compartidas solo se cuentan las rondas con exactamente un jugador real.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|En las rondas con dos o más jugadores reales las fichas pasan de unos a otros, así que no se cuentan.
+vừa đánh @|juega @
+vừa đánh @ và hạ bài|juega @ y baja
+vừa bỏ lượt|pasa
+vừa bốc nọc|roba
+vừa bốc nọc và ù|roba y ha combinado todo
+vừa ăn @|toma @
+vừa ăn @ và ù|toma @ y ha combinado todo
+ù!|¡ha combinado todo!
+về nhất|termina primero
+vừa đánh|juega
+vào ván sau|entra en la siguiente ronda
+Tới lượt|Turno de
+Đang xét báo Sâm|Decidiendo si canta Sam
+Không báo thì bạn đi trước|Si no cantas, sales tú
+Không báo thì người đi trước là|Si no cantas, sale primero
+Chặn được Sâm|Frenó el Sam
+Người báo Sâm|Quien cantó Sam
+Báo Sâm thành công|El Sam se cumplió
 `);

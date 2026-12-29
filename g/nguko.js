@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|#번 자리에 앉았습니다.
 Biên lai không ghi tên người chơi khác.|영수증에는 다른 플레이어의 이름이 기록되지 않습니다.
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|공용 방에서는 실제 플레이어가 정확히 한 명인 판만 셉니다.
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|실제 플레이어가 2명 이상인 판은 칩이 그들 사이에서 오가므로 세지 않습니다.
+vừa đánh @|님이 @ 냄
+vừa đánh @ và hạ bài|님이 @ 내고 조합 공개
+vừa bỏ lượt|패스
+vừa bốc nọc|뽑기
+vừa bốc nọc và ù|뽑고 모두 완성
+vừa ăn @|님이 @ 가져옴
+vừa ăn @ và ù|님이 @ 가져와 모두 완성
+ù!|모두 완성!
+về nhất|1등
+vừa đánh|내는 중
+vào ván sau|다음 판부터 참여
+Tới lượt|차례
+Đang xét báo Sâm|삼 선언 여부 결정 중
+Không báo thì bạn đi trước|선언하지 않으면 당신이 먼저 냅니다
+Không báo thì người đi trước là|선언하지 않으면 먼저 내는 사람
+Chặn được Sâm|삼을 막은 사람
+Người báo Sâm|삼 선언한 사람
+Báo Sâm thành công|삼 선언 성공
 `);

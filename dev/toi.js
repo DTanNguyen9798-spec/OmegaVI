@@ -142,7 +142,10 @@
     for (const v of ds) {
       const li = tao('li'), o = tao('div'), nut = tao('button', 'Xem biên lai');
       nut.onclick = () => chiTiet(v.van, o).catch(loi);
-      li.append(tho('div', `${v.live ? 'Casino Live · ' : v.phong ? 'Bàn chung · ' : ''}${v.tro} · ${gio(v.luc)}`), tao('div', v.trangThai === 'dang_choi' ? `Đặt ${vi(v.dat)}.` : v.lai >= 0 ? `Đặt ${vi(v.dat)}, lãi ${vi(v.lai)}.` : `Đặt ${vi(v.dat)}, lỗ ${vi(-v.lai)}.`), nhan(v.trangThai, v.live, v.phong), nut, o);
+      const loai = v.live ? 'Casino Live' : v.phong ? 'Bàn chung' : '', dau = tao('div'); // chu loai ban duoc dich, con lai giu nguyen
+      if (loai) dau.append(tao('span', loai), ' · ');
+      dau.append(tho('span', `${v.tro} · ${gio(v.luc)}`));
+      li.append(dau, tao('div', v.trangThai === 'dang_choi' ? `Đặt ${vi(v.dat)}.` : v.lai >= 0 ? `Đặt ${vi(v.dat)}, lãi ${vi(v.lai)}.` : `Đặt ${vi(v.dat)}, lỗ ${vi(-v.lai)}.`), nhan(v.trangThai, v.live, v.phong), nut, o);
       $('ds').append(li);
       moc = v.luc;
     }

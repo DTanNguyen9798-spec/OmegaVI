@@ -3031,4 +3031,22 @@ Bạn ngồi ghế #.|您坐在 # 號座位。
 Biên lai không ghi tên người chơi khác.|收據不記錄其他玩家的姓名。
 Ở phòng chơi chung, chỉ tính ván có đúng một người chơi thật.|在共享房間中，只統計恰好有一名真人玩家的牌局。
 Ván có từ hai người thật thì chip chạy giữa họ với nhau nên không tính.|有兩名以上真人的牌局，籌碼在他們之間流動，因此不計入。
+vừa đánh @|打出 @
+vừa đánh @ và hạ bài|打出 @ 並亮牌組
+vừa bỏ lượt|不出
+vừa bốc nọc|摸牌
+vừa bốc nọc và ù|摸牌並胡牌了
+vừa ăn @|吃了 @
+vừa ăn @ và ù|吃了 @ 並胡牌了
+ù!|胡牌了！
+về nhất|第一個出完
+vừa đánh|出牌
+vào ván sau|將在下一局加入
+Tới lượt|輪到
+Đang xét báo Sâm|正在考慮是否宣告 Sam
+Không báo thì bạn đi trước|若不宣告，您先出牌
+Không báo thì người đi trước là|若不宣告，先出牌的是
+Chặn được Sâm|攔下 Sam 的玩家
+Người báo Sâm|宣告 Sam 的玩家
+Báo Sâm thành công|宣告 Sam 成功
 `);
