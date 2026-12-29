@@ -13,6 +13,23 @@
       return { ...(await r.json().catch(() => ({ error: 'Không nối được máy chủ' }))), ok: r.ok, status: r.status };
     } catch { return { ok: false, status: 0, error: 'Không nối được máy chủ' }; }
   }
+  // Cam ket cua van ke: luu vao may nay (kho cua g/choi.js, khoa kem uid) roi gop mot hat. Trang /toi doi chieu voi bien lai sau van.
+  // x: 1 = may chu chua xac nhan da giu dung hat nay. Gui lai thi dung hat cu; cam ket cua cung van bi doi thi de nguyen ban luu dau de /toi bao khong khop
+  async function gopHat(s, cb) {
+    if (!cb) return;
+    try {
+      const uid = window.taiKhoan.nguoi().id, khoa = `${cb.van}:${uid}`;
+      let kho; try { kho = JSON.parse(localStorage.getItem('ov_camket')); } catch { }
+      const { [khoa]: cu, ...con } = kho ?? {}, luu = m => localStorage.setItem('ov_camket', JSON.stringify(Object.fromEntries([...Object.entries(con), [khoa, m]].slice(-300))));
+      if (cu && cu.c !== cb.camKet) return;
+      if (cb.hat) { if (cu?.x && cu.h === cb.hat) luu({ c: cu.c, h: cu.h }); return; }
+      if (s.gop) return;
+      const h = cu?.h ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+      luu({ c: cb.camKet, h, x: 1 }); s.gop = true;
+      const d = await goi('hat', { tro: s.tro, van: cb.van, camKet: cb.camKet, hatKhach: h }).finally(() => { s.gop = false; });
+      if (d.ok && d.cb?.van === cb.van && d.cb.hat) gopHat(s, d.cb);
+    } catch { } // het cho luu hay bi chan: van choi binh thuong, /toi bao khong doi chieu duoc
+  }
   // Cau tra loi den muon hon cau da ve thi bo
   function nhan(s, so, d) {
     if (S !== s || so < s.daNhan) return;
@@ -22,9 +39,10 @@
       // Vi doi o may chu (chia bai, tra thuong): nap lai vi qua net.js
       if (d.ver !== s.ver) { s.ver = d.ver; window.taiKhoan?.napViMay?.().then(ok => { if (!ok) s.ver = null; }); }
       const cu = s.d; s.d = d; s.den = performance.now() + (d.con || 0);
-      const { con: _, ok: __, status: ___, ...phan } = d, ky = JSON.stringify(phan);
+      const { con: _, ok: __, status: ___, cb: ____, ...phan } = d, ky = JSON.stringify(phan);
       if (ky !== s.ky) { s.ky = ky; s.ve(d, cu, s.loi); }
       s.gio?.(Math.ceil((s.den - performance.now()) / 1000));
+      gopHat(s, d.cb);
     } else {
       if (d.status === 401) return dong();
       s.loi = loi; if (s.d) s.ve(s.d, s.d, loi); else s.ve(null, null, loi);

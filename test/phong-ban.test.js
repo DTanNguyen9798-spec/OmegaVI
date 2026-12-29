@@ -207,5 +207,5 @@ test('LIVE: không có đường phòng chung, bảng cọc hay tệp nào của
   const ra = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-goi-')); t.after(() => fs.rmSync(ra, { recursive: true, force: true }));
   const { ds } = dongGoi(path.join(ra, 'live'));
   assert.deepEqual(ds.filter(f => /phong-(tienlen|web)|^dev\//.test(f)), []);
-  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, 'live', f), 'utf8'), /phongChung|taoPhong|pb_coc|napViMay|kmGhi|api\/phong/, f);
+  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, 'live', f), 'utf8'), /phongChung|taoPhong|phongTienlen|pb_coc|pb_van|napViMay|kmGhi|api\/phong/, f);
 });

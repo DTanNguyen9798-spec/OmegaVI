@@ -4,8 +4,8 @@ const { tlNew, tlApply, tlMayDi, tlPrize, tlLabel, tlCode } = hopLuat('({ tlNew,
 const MAY = ['Bảy Phong', 'Út Diễm', 'Năm Khôi']; // trung ten voi chan dung TL_MAT; moi van nhieu nhat ba may
 const MAU = 60; // so van choi thu moi nuoc cua may: du manh, nhanh tren luong chinh
 
-function boBai(rnd) {
-  const d = []; for (let c = 0; c < 52; c++) d.push(c);
+function boBai(rnd) { // cung thu tu xep ban dau va cach xao voi xaoBai() cua choi.js: trang /toi dung lai bo bai theo do
+  const d = []; for (let v = 2; v < 15; v++) for (let s = 0; s < 4; s++) d.push(tlCode([v, s]));
   for (let i = 51; i; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; }
   return d;
 }

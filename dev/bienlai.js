@@ -8,6 +8,7 @@ const MA_LIVE = /^live:([a-z-]+):([1-9]\d{0,15})$/; // moi van dung MOT cach vie
 const phienCua = cbv => cbv?.luat ?? cbv?.ap?.luat ?? null;
 // Chu van con bien lai: hotro.js dung de chi nhan khieu nai van cua chinh nguoi gui
 function vanCua(q, pid, van) {
+  if (van.startsWith('phong:')) return !!q('SELECT 1 FROM pb_van_ng WHERE pid = ? AND van = ?').get(pid, van);
   const l = MA_LIVE.exec(van);
   return !!(l ? q('SELECT 1 FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').get(Number(l[2]), l[1], pid) : q('SELECT 1 FROM choi_van WHERE pid = ? AND van = ? LIMIT 1').get(pid, van));
 }
@@ -29,6 +30,18 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
       buoc: [{ ma: van, luc: c.van, cuoc: { cua: JSON.parse(c.cua) }, dat: c.dat, tra }], kq: doc(t?.kq),
     };
   }
+  // Phong choi chung (dev/phong.js): ma 'phong:<uuid>'. Chi dong cua chinh nguoi hoi; ghe khac chi co so ghe. Van chua xong thi pb_van chua co hat, day so, ket qua
+  function phong(pid, van) {
+    const c = q('SELECT n.*, v.tro, v.muc, v.camKet, v.luat, v.hat hatMay, v.hatKhach, v.rut, v.kq FROM pb_van_ng n JOIN pb_van v ON v.van = n.van WHERE n.pid = ? AND n.van = ?').get(pid, van);
+    if (!c) return null;
+    const dong = q("SELECT id, at, so, lydo, ma, sau FROM so_cai WHERE pid = ? AND ma = ? AND dv = 'chip' ORDER BY id").all(pid, van), tra = c.tra ?? 0, lai = dong.reduce((s, d) => s + d.so, 0);
+    return {
+      van, tro: c.tro, phong: true, phien: c.luat, luc: c.luc, dat: c.dat, tra, hu: 0, lai, khop: lai === tra - c.dat, soSau: dong.at(-1)?.sau ?? null, dong,
+      congBang: { trangThai: c.hoan ? 'hoan' : c.hatMay ? 'kiem_duoc' : 'dang_choi', camKet: c.camKet, hatCuaBan: c.hat ?? '', thay: !!c.hat, ap: { tile: c.tile, hu: null, luat: c.luat },
+        ...(c.hatMay && { hat: c.hatMay, hatKhach: c.hatKhach, rut: JSON.parse(c.rut) }) },
+      buoc: [{ ma: van, luc: c.luc, cuoc: { muc: c.muc, ghe: c.ghe }, dat: c.dat, tra }], soBuoc: 1, cat: false, kq: doc(c.kq),
+    };
+  }
   // Tien va trang thai cua nhieu van mot luc: me ca dai co hang chuc nghin dong nen chi cong tren chi muc choi_van_vl, roi doc dung dong cuoi cua van.
   // Co ep giu tu buoc bi ep toi het van (choi.js: g.sap, g.canThiep, me.dev) nen xem kb cua moi dong va cb cua dong cuoi la du. CROSS JOIN: tu van sang so cai, khong quet ca so cua nguoi choi
   function tong(pid, vans) {
@@ -44,6 +57,7 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
   }
   function mot(pid, van) {
     if (van.startsWith('live:')) return live(pid, van);
+    if (van.startsWith('phong:')) return phong(pid, van);
     const v = tong(pid, [van]).get(van);
     if (!v) return null;
     // Tien o tren tinh du ca van; chi phan liet ke bi cat. Buoc dau luon co: trang /toi doi chieu cam ket theo ma cua no
@@ -64,11 +78,12 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
         lim?.take(`bl:${pid}`, 30, 60000);
         const l = q('SELECT van, MAX(luc) luc FROM choi_van WHERE pid = ? AND van IS NOT NULL GROUP BY van HAVING MAX(luc) < ? ORDER BY luc DESC LIMIT 30').all(pid, truoc);
         l.push(...q("SELECT 'live:' || ban || ':' || van van, van luc, 1 live FROM lv_cuoc WHERE pid = ? AND van < ? ORDER BY van DESC LIMIT 30").all(pid, truoc));
+        l.push(...q('SELECT van, luc, 1 phong FROM pb_van_ng WHERE pid = ? AND luc < ? ORDER BY luc DESC LIMIT 30').all(pid, truoc));
         l.sort((a, b) => b.luc - a.luc).splice(30);
-        const t = tong(pid, l.filter(x => !x.live).map(x => x.van));
+        const t = tong(pid, l.filter(x => !x.live && !x.phong).map(x => x.van));
         return { ds: l.map(x => {
-          if (!x.live) { const { ra, congBang } = t.get(x.van); return { ...ra, trangThai: congBang.trangThai }; }
-          const { dong: _, buoc: __, kq: ___, congBang, ...v } = live(pid, x.van); return { ...v, trangThai: congBang.trangThai }; // van Live chi co mot dong cuoc
+          if (!x.live && !x.phong) { const { ra, congBang } = t.get(x.van); return { ...ra, trangThai: congBang.trangThai }; }
+          const { dong: _, buoc: __, kq: ___, congBang, ...v } = (x.live ? live : phong)(pid, x.van); return { ...v, trangThai: congBang.trangThai }; // van Live chi co mot dong cuoc
         }) };
       }),
       'GET /api/bienlai/mot': player(0, c => {

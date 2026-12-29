@@ -21,9 +21,9 @@
     throw new Error('Chưa hiểu biểu thức luật: ' + s);
   }
   const khong = () => { throw new Lech('day'); }; // moi so cua van phai lay tu day so da cam ket
-  const can = ten => ten === 'node:crypto' ? { randomInt: khong } : ten === './maychoi.js' ? { nap: () => L } : ten === '../choi.js' ? C : { hopCuoc }; // con lai la soi.js: hopCuoc cua games.js cung khoang
+  const can = ten => ten === 'node:crypto' ? { randomInt: khong } : ten === './maychoi.js' ? { nap: () => L } : ten === '../choi.js' ? { ...C, L } : { hopCuoc }; // con lai la soi.js: hopCuoc cua games.js cung khoang
   const nap = ten => { const m = { exports: {} }; cjs[ten](m, can); return m.exports; };
-  const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG };
+  const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG }, PHONG = { tienlen: nap('phongTienlen') };
 
   // ----- Tinh lai -----
   class Lech extends Error { constructor(k) { super(k); this.k = k; } }
@@ -87,9 +87,20 @@
     return { kq, dat, tra: thap, traMax: cao, hu, ...(cao > thap && { kieu: 'live' }) };
   }
 
+  // Phong choi chung: chia lai tu day so, di lai tung nuoc cua ca bon ghe theo luat, roi so nguoi thang va tien cua ghe minh
+  function phong(b, ap, r) {
+    const noi = PHONG[b.tro], { muc, ghe } = b.buoc[0].cuoc, { truoc, nuoc } = b.kq;
+    if (!(Number.isSafeInteger(muc) && muc > 0 && [0, 1, 2, 3].includes(ghe) && [null, 0, 1, 2, 3].includes(truoc))) throw new Lech('lenh');
+    const g = noi.chia(muc, truoc, r);
+    for (const [i, lenh] of nuoc) if (noi.di(g, i, lenh) === null) throw new Lech('lenh');
+    if (!noi.xong(g)) throw new Lech('lenh');
+    const { hand: _, ...kq } = noi.xem(g, null);
+    return { kq: { ...kq, truoc, nuoc }, dat: noi.coc(muc), tra: noi.tra(g, ghe, muc, ap.tile ?? undefined), hu: 0, kieu: 'phong' };
+  }
+
   function tinh(b) {
-    const c = b.congBang, { ap, rut } = c, co = b.live ? LIVE : { ...C.LUAT, ...C.NHIEU };
-    if (!Object.hasOwn(co, b.tro) || (!b.live && Object.hasOwn(C.MAY_BAI, b.tro))) return { tt: 'chua' }; // ba ghe may tu nghi, ban ca
+    const c = b.congBang, { ap, rut } = c, co = b.phong ? PHONG : b.live ? LIVE : { ...C.LUAT, ...C.NHIEU };
+    if (!Object.hasOwn(co, b.tro) || (!b.live && !b.phong && Object.hasOwn(C.MAY_BAI, b.tro))) return { tt: 'chua' }; // ba ghe may tu nghi, ban ca
     if (!ap) return { tt: 'thieu', vi: 'muc' };
     if (c.cat || b.cat) return { tt: 'thieu', vi: 'cat' };
     const chung = { luatDoi: ap.luat !== phien }, lech = [];
@@ -99,7 +110,7 @@
       chung.bang = C.theoTile(b.tro, ap.tile ?? undefined, () => TILE.TRO[b.tro]?.cua() ?? []);
       // Muc tra man choi da gui kem luc dat
       if (('tile' in cuoc && cuoc.tile !== ap.tile) || ('hu' in cuoc && !giong(cuoc.hu, ap.hu))) lech.push({ k: 'muc' });
-      const m = (b.live ? live : Object.hasOwn(C.LUAT, b.tro) ? motBuoc : nhieuBuoc)(b, ap, r);
+      const m = (b.phong ? phong : b.live ? live : Object.hasOwn(C.LUAT, b.tro) ? motBuoc : nhieuBuoc)(b, ap, r);
       if (r.i !== rut.length) lech.push({ k: 'day' });
       m.kq = chep(m.kq);
       if (!giong(m.kq, b.kq)) lech.push({ k: 'kq', may: m.kq });

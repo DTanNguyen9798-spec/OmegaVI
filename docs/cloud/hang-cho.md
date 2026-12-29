@@ -20,7 +20,10 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Đã viết Đếm Lá, Sâm Lốc, Phỏm (`dev/phong-demla.js`, `dev/phong-samloc.js`, `dev/phong-phom.js`). Cả ba TẮT SẴN vì người thật ngồi cùng bàn nhường nhau thì tạo chip từ nhà (câu 18). Liêng nhiều người phải đặt luật mới, chưa viết (câu 19).
 - Phòng Tiến Lên vẫn BẬT, cùng lỗ hổng đó (câu 18). Đã sửa: ván từ hai người thật không còn tính điều kiện cược, nhiệm vụ.
 - Đã tự chọn: hết giờ hay rớt mạng lúc hỏi báo Sâm thì tính không báo; hỏi người thật trước rồi tới máy; Phỏm ván đầu rút ngẫu nhiên người đi đầu; đối thủ tự động trong phòng nghĩ mẫu 60.
-- Còn thiếu: biên lai, lịch sử ván, dịch câu mới.
+- Sau đó đã thêm biên lai, cam kết, kiểm lại và lịch sử ván ở `/toi` cho phòng chung (bảng `pb_van`, `pb_van_ng`, giữ 30 ngày), đã có agent khác review. Trang minh bạch và dò bất thường chưa đọc ván phòng chung.
+- Còn việc (ca sau làm được): dịch các câu DEV mới (chat, bàn chung, phòng, biên lai) sang các thứ tiếng; cho trang minh bạch và dò bất thường đọc ván phòng chung.
+- Chờ câu 18 rồi mới làm: phòng Bài Cào, Poker, Mậu Binh, Xì Dách (cùng kiểu ghế máy thì dễ cùng lỗ hổng).
+- Năm bước của luật sau phần này: (1) `node --test` 2010/2010, không có nhánh bàn giao mới; (2) làm đợt 2 mục 1 và 2; (3) phòng mới thử ở 360x800, 844x390; (4) review độc lập từng phần; (5) test cho từng lỗi. Ca tạm dừng vì đã chạy hơn 7 giờ, hai việc ở dòng trên để ca sau.
 
 ## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
 - Người đã đăng nhập chọn mức rồi "Vào bàn": cùng mức ngồi chung bàn, thấy nhau, đối thủ tự động có biệt danh lấp ghế và nhường khi có người vào. Rời bàn, mất mạng, hết giờ thì đánh tự động. Máy chủ chia bài, giữ chip (bảng `pb_coc`); mỗi trang chỉ nhận bài của mình. Tắt máy giữa ván thì mở lại hoàn cọc.
