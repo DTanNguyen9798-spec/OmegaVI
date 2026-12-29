@@ -23,13 +23,15 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
   const NOI = Object.fromEntries(ds.map(x => [x.tro, x]));
   db.exec('CREATE TABLE IF NOT EXISTS pb_coc(van TEXT NOT NULL, pid INTEGER NOT NULL, tro TEXT NOT NULL, muc INTEGER NOT NULL, coc INTEGER NOT NULL, luc INTEGER NOT NULL, PRIMARY KEY(van, pid)) WITHOUT ROWID');
   // pb_van: phan chung cua van (khong ten, khong ma so nguoi). pb_van_ng: phan rieng cua tung nguoi. Bang rieng, khong ghi vao choi_van: noi do con nuoi thong ke, dieu kien cuoc
-  db.exec(`CREATE TABLE IF NOT EXISTS pb_van(van TEXT PRIMARY KEY, tro TEXT NOT NULL, muc INTEGER NOT NULL, luc INTEGER NOT NULL, camKet TEXT NOT NULL, luat TEXT NOT NULL, hat TEXT, hatKhach TEXT, rut TEXT, kq TEXT) WITHOUT ROWID;
+  db.exec(`CREATE TABLE IF NOT EXISTS pb_van(van TEXT PRIMARY KEY, tro TEXT NOT NULL, muc INTEGER NOT NULL, luc INTEGER NOT NULL, camKet TEXT NOT NULL, luat TEXT NOT NULL, hat TEXT, hatKhach TEXT, rut TEXT, kq TEXT, nguoi INTEGER) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS pb_van_luc ON pb_van(luc);
     CREATE TABLE IF NOT EXISTS pb_van_ng(pid INTEGER NOT NULL, van TEXT NOT NULL, luc INTEGER NOT NULL, ghe INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, hoan INTEGER NOT NULL DEFAULT 0, tile REAL, hat TEXT, PRIMARY KEY(pid, van)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS pb_van_ng_luc ON pb_van_ng(pid, luc); CREATE INDEX IF NOT EXISTS pb_van_ng_cu ON pb_van_ng(luc);
     -- xoa tai khoan (tu xoa thanh da_xoa_, hay xoa han): bo phan rieng, ke ca hat; pb_van khong co ma so nguoi nen de het han 30 ngay
     CREATE TRIGGER IF NOT EXISTS pb_van_andanh AFTER UPDATE OF name ON players WHEN NEW.locked = 1 AND NEW.name LIKE 'da\\_xoa\\_%' ESCAPE '\\' BEGIN DELETE FROM pb_van_ng WHERE pid = NEW.id; END;
     CREATE TRIGGER IF NOT EXISTS pb_van_xoatk AFTER DELETE ON players BEGIN DELETE FROM pb_van_ng WHERE pid = OLD.id; END;`);
+  // nguoi: so ghe nguoi that luc chia (khong phai ma so). minhbach.js va cansoi-phong.js can no: dong pb_van_ng cua tai khoan da xoa khong con de dem
+  if (!q("SELECT 1 FROM pragma_table_info('pb_van') WHERE name = 'nguoi'").get()) db.exec('ALTER TABLE pb_van ADD COLUMN nguoi INTEGER');
   // rnd: chi test truyen, de hat (va bai) co dinh
   const moiSau = () => { const hat = rnd ? Array.from({ length: 64 }, () => rnd(16).toString(16)).join('') : crypto.randomBytes(32).toString('hex'); return { van: `phong:${crypto.randomUUID()}`, hat, camKet: bam(hat) }; };
   let donLuc = 0;
@@ -134,7 +136,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
         if (ly) dungDay(P, i, ly);
       }
       hatKhach = ai.filter(a => a?.hat).map(a => a.hat).join('.');
-      if (ai.some(Boolean)) q('INSERT INTO pb_van(van, tro, muc, luc, camKet, luat) VALUES(?, ?, ?, ?, ?, ?)').run(id, P.tro, P.muc, t, camKet, PHIEN);
+      if (ai.some(Boolean)) q('INSERT INTO pb_van(van, tro, muc, luc, camKet, luat, nguoi) VALUES(?, ?, ?, ?, ?, ?, ?)').run(id, P.tro, P.muc, t, camKet, PHIEN, ai.filter(Boolean).length);
     });
     P.sau = moiSau(); P.ghe.forEach(s => { if (s) s.hat = null; }); // moi hat mot van
     if (!coNguoi(P)) return;

@@ -1,7 +1,7 @@
 // Trang minh bach cho nguoi choi (chi DEV, dev.js THEM): moi tro co ti le tra dang cong bo, ti le do duoc, so van, sai so 95% va lich su doi ti le.
 // CHI TRA SO GOP: khong ten quan tri, ly do, gio doi (chi ngay), ma hay so chip cua nguoi choi. Duoi VAN_IT van, duoi NGUOI_IT nguoi, hay mot nguoi chiem qua nua thi khong dua so nao;
 // so van lam tron xuong tram, ti le do 0,1% de khong tru hai lan xem ra duoc mot van cua ai.
-// Do tu tung van that o may chu (choi_van, lv_cuoc giu 30 ngay), khong tu tro_ngay: so ngay chi co tong nen khong tinh duoc phuong sai.
+// Do tu tung van that o may chu (choi_van, lv_cuoc, pb_van_ng giu 30 ngay), khong tu tro_ngay: so ngay chi co tong nen khong tinh duoc phuong sai.
 // Tinh o luong phu, ket noi chi doc, giu ket qua vai phut: goi don dap cung chi doc co so du lieu mot lan.
 const { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads');
 const NGAY = 864e5, CUA_SO = 28; // ngay; ngan hon 30 ngay luu de khong dinh van da bi don mat mot phan
@@ -46,6 +46,15 @@ function doVan(q, moc, banThem) {
   if (coLive) {
     for (const x of q(`WITH ${LIVE}, v AS (SELECT tro, tile, SUM(dat) d, SUM(tra) t FROM h GROUP BY tro, tile, ban, van) SELECT tro, tile, ${TONG} FROM v GROUP BY tro, tile`).all(ds, ban)) cong(khoaLive(x), x);
     for (const x of q(`WITH ${LIVE} SELECT tro, tile, pid, COUNT(*) n, TOTAL(dat) d FROM h GROUP BY tro, tile, pid`).all(ds, ban)) gop(cua(khoaLive(x)), x);
+  }
+  // Phong choi chung (dev/phong.js): chi van co MOT nguoi that, con lai la ghe may, moi la an thua voi nha nhu ban mot nguoi. Van tu hai nguoi that
+  // thi chip chay giua ho voi nhau (bon nguoi thi ca ban luc nao cung thu ve dung 95%), gop vao se sai ti le voi nha. nguoi ghi luc chia: xoa tai khoan khong bien van hai nguoi thanh van mot nguoi
+  if (q("SELECT 1 FROM pragma_table_info('pb_van') WHERE name = 'nguoi'").get()) {
+    const chung = JSON.parse(q('SELECT json FROM config').get().json).tile || {};
+    for (const x of q(`WITH ${M}, v AS (SELECT p.tro, n.tile, n.pid, n.dat d, n.tra t FROM pb_van_ng n JOIN pb_van p ON p.van = n.van JOIN m ON m.tro = p.tro
+        WHERE p.nguoi = 1 AND n.hoan = 0 AND n.tra IS NOT NULL AND n.luc >= m.luc AND n.${AI}) SELECT tro, tile, pid, ${TONG} FROM v GROUP BY tro, tile, pid`).all(ds)) {
+      gop(cong(x.tile === null || x.tile === chung[x.tro] ? x.tro : `${x.tro}:${x.tile}`, x), x); // muc rieng: nhom rieng, cung khoa voi van mot nguoi
+    }
   }
   return ra;
 }
