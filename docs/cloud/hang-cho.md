@@ -6,6 +6,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 
 ## Nổ hũ bật sẵn ở bản DEV (chủ dự án giao 29/12) — XONG DEV, ĐÃ REVIEW (agent khác, 30/12)
 - `node dev.js` bật hũ cho 40 trò chưa ai chỉnh (`dev/nohu-macdinh.js`); mức quản trị đã lưu được giữ; LIVE không đổi. Năm trò không bật (chưa đo được dưới 100% khi thêm hũ): Tiến Lên, Đếm Lá, Liêng, Sâm Lốc, Mậu Binh.
+- Còn nhỏ (chỉ DEV, đọc code, chưa dựng lại): `PHIEN` không đổi nên ván Casino Live cũ, nơi người mức cao đã ăn hũ vượt trần, sẽ hiện "KHÔNG KHỚP" và "Nổ hũ: tắt" ở `/toi`. Không ảnh hưởng chip.
 - Đã tự chọn (chủ dự án review): 1/200 nhận thêm 3 lần cược; Baccarat 1/2000 nhận thêm 1 lần vì cửa cao nhất đã 98,94%. Không đổi tỉ lệ trả của trò.
 - Review 30/12: tính lại từng cửa, từng điểm dừng của 40 trò, cao nhất 98,99% (Baccarat). Đã sửa hai lỗi: (1) Casino Live, người có mức riêng cao (vd. 99%) vẫn ăn thêm hũ nên thu trên 100%, nay cược đó không ăn hũ như ở bàn một người; (2) bật sẵn không ghi lịch sử nên trang minh bạch không báo và đo lẫn ván trước khi có hũ, nay ghi một dòng lịch sử mỗi trò.
 - Để ý: hũ đang bật thì nâng mức trả của trò lên quá 97,5% sẽ bị từ chối tới khi hạ hoặc tắt hũ (câu báo có nói). `soi.js` bỏ phép so hệ số cho trò có khóa `hu:` đã lưu, kể cả đã tắt; ở DEV không ảnh hưởng vì `vi.js` không nhận chip từ trình duyệt, ở LIVE chỉ xảy ra khi chủ dự án tự lưu hũ.
