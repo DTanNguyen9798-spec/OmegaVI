@@ -55,7 +55,7 @@
 | 26/12 | DEV: trần rút 2 triệu chip mỗi tuần, 5 triệu mỗi tháng (thêm vào trần ngày) | Giữ trần ngày 500 nghìn không bị cộng dồn không giới hạn | Được: đặt 0 để bỏ |
 | 28/12 | DEV: trần rút còn 80.000 chip mỗi tuần, 200.000 mỗi tháng (thay dòng 26/12) | Đổi đơn vị 1 chip = 1.000 đ, trần cũ không còn chặn được gì; hạ cùng tỉ lệ 1/25 với trần ngày | Được: chỉnh ở trang quản trị |
 
-## Ca `ca-3012-0350` (30/12): 4 việc chủ dự án giao — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
+## Ca `ca-3012-0350` (30/12): 4 việc chủ dự án giao — XONG DEV, ĐÃ REVIEW, ĐÃ GỘP main
 - Chống bắt tay ở phòng chung: cùng thiết bị, cùng mạng hoặc cặp đã bị dò thì xếp khác bàn (`dev/phong-chan.js`), không chọn được bàn. Dò thêm Phỏm, Liêng.
 - Hiệu ứng thắng chung 3 bậc (`dev/thangvan.js`). Bắn cá: ảnh nét rồng trùm, súng, đạn, xu. Phòng Texas Hold'em (`dev/phong-texas.js`). LIVE: chỉ đổi hình và mã bắn cá; bốn phần còn lại chỉ ở DEV.
 - Đã tự chọn (chủ dự án review): Texas một người thật là bàn tập hoàn đủ chip (ăn chip thật thì cách đánh đơn giản thu 130,4% ± 2,7); từ hai người thật ghế tự động ngồi ngoài; xong ván lật hết bài để kiểm ván; phế 5%. Thắng lớn từ 8 lần, cực lớn từ 25 lần. Rồng nét 20 khung (bản 40 khung tốn khoảng 78 MB); súng là phù điêu dựng từ hình cũ. Liêng chỉ dò dịp chưa ai tố và đối tác chưa đi.
