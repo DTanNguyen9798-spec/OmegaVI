@@ -43,6 +43,9 @@
       if (ky !== s.ky) { s.ky = ky; s.ve(d, cu, s.loi); }
       const no = d.choi && d.ket && cu && !(cu.van === d.van && cu.ket) && d.ket.find(x => x.ghe === d.toi); // van vua xong: minh no hu thi dien nhu ban mot nguoi
       if (no?.hu) TILE.anHu(no.hu, no.dat);
+      // Ban chung khong di qua reveal(): bao ket qua mot lan khi van vua xong (lai <= 0 thi chi co tieng, khong dien thang). Doi nuoc cuoi bay toi ban,
+      // va doi nap xong vi: celebrate cua Lieng (games.js, TRO_DIEN) ghi lai so du bang w.chip. Vi chua nap duoc thi thoi, khong ghi de so cu
+      else if (no) Promise.all([window.taiKhoan?.napViMay?.(), new Promise(r => setTimeout(r, 650))]).then(([ok]) => { if (ok && S === s && s.d?.van === d.van) window.celebrate?.(no.lai, no.dat); });
       s.gio?.(Math.ceil((s.den - performance.now()) / 1000));
       gopHat(s, d.cb);
     } else {

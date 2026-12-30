@@ -12,6 +12,7 @@ const soNguoi = nguoi => nguoi?.filter(Boolean).length ?? 0;
 // nguoi: [ghe nao la nguoi that luc chia]. Tra ve { dat, tra, so: [dat, tra] ghi vao so dem, hoan }
 function tinhTien(noi, g, ghe, muc, tile, nguoi) {
   const coc = noi.coc(muc);
+  if (noi.tap?.(g)) return { dat: g.vao[ghe], tra: g.vao[ghe], so: [0, 0], hoan: true }; // van tap (Texas mot nguoi): tra lai dung so mang vao
   if (soNguoi(nguoi) < 2 || noi.tuGop) { const dat = noi.dat ? noi.dat(g, ghe, muc) : coc, tra = noi.tra(g, ghe, muc, tile); return { dat, tra, so: [dat, tra], hoan: false }; }
   const nhat = noi.thang(g), pt = tile ?? 95, mat = i => noi.mat ? noi.mat(g, i, muc) : coc - noi.tra(g, i, muc);
   if (!nguoi[nhat] || !nguoi[ghe]) return { dat: coc, tra: coc, so: [0, 0], hoan: !nguoi[nhat] }; // ghe may khong an thua, nhung chi goi la hoan chip khi ghe may ve nhat

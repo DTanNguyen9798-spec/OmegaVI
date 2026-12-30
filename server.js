@@ -615,7 +615,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return voiDau(k);
     }),
     'POST /api/admin/game': admin(c => {
-      const k = cfg(), g = GAMES.find(x => x.id === c.body.id);
+      const k = cfg(), g = /*{DEV*/[...GAMES, ...(dev?.troThem ?? [])] /* tro chi co o DEV */ /*LIVE:GAMES}*/.find(x => x.id === c.body.id);
       if (!g || typeof c.body.off !== 'boolean') bad();
       k.off = k.off.filter(x => x !== g.id); if (c.body.off) k.off.push(g.id);
       setCfg(k); audit(c.admin.name, c.body.off ? 'Tạm đóng trò chơi' : 'Mở lại trò chơi', g.name);

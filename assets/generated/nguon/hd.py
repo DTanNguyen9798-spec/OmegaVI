@@ -11,7 +11,7 @@ JS = open(os.path.join(A, '..', '..', 'g', 'luoi.js'), encoding='utf8').read()
 ANH = {m[1]: [float(v) for v in m[2].split(',')] for m in re.finditer(r'^  (\w+): \[([-\d., ]+)\],$', JS.split('const LU_ANH')[1].split('\n};')[0], re.M)}
 VUNG = ('ca', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai')
 BAICAT = {'duoi': ('bcduoi', 520), 'rua': ('bcrua', 500), 'cua': ('bcghe', 500), 'muc': ('bcmuc', 520), 'cuadong': ('bccua', 500)}
-BO = ('rong',)  # trum rong dung bang linhthu.py, chi 40 khung o rat to: ban net se ngon qua nhieu bo nho
+BO = ('rong',)  # trum rong: ban net canhd/lop/rong.webp do rong_moi_xuat.py xuat tu 40 khung cua rong_moi.py
 vung_cua = lambda g: next(d for d in VUNG if os.path.exists(f'{A}/{d}/lop/{g}.webp'))
 
 def thong_so(g):

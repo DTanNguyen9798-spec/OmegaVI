@@ -17,7 +17,7 @@ from scipy.spatial import cKDTree
 S=bpy.context.scene; C=S.collection
 exec(open(_D+'/rong_moi_khoi.py',encoding='utf8').read())
 GOC,NGUA=24,5                       # may anh lech ve phia truoc 24 do, nhin xuong 5 do
-HOP=(-5.88,6.02,-3.93,4.32) if A_.dai else (-5.62,5.70,-3.36,4.19)  # khung hinh theo don vi mo hinh: ban dong (chung cho moi khung) rong hon ban tinh
+HOP=(-5.88,6.02,-4.15,4.32) if A_.dai else (-5.62,5.70,-3.36,4.19)  # khung hinh theo don vi mo hinh: ban dong (chung cho moi khung) rong hon ban tinh
 NGOC=V(.003,.060,.044); NGOC2=V(.008,.120,.062); VG=V(1.,.60,.15); NGA=V(.74,.58,.37)
 # xuong song tu chop duoi den gay: x,y,z,ban kinh,goc lat bung ve may anh (do)
 XUONG=[(-4.78,.0,1.72,.05,-20),(-4.64,.0,1.25,.10,-24),(-5.0,.0,.70,.155,-28),(-5.32,.0,.08,.21,-32),(-5.05,.05,-.60,.27,-36),(-4.3,.1,-1.02,.33,-38),(-3.4,.1,-1.10,.41,-34),(-2.62,.05,-.70,.50,-30),(-2.12,.0,.05,.54,-30),(-1.55,.0,.88,.55,-32),(-.72,.0,1.24,.55,-34),(.05,.0,.76,.56,-32),(.62,.0,-.18,.59,-24),(1.3,.0,-.82,.66,-14),(2.12,.0,-.80,.75,-8),(2.72,.0,-.12,.72,-6),(2.72,.0,.66,.57,-6),(2.50,.0,1.3,.47,-6),(2.70,.0,1.86,.43,-6),(3.12,.0,2.14,.40,-6)]
@@ -25,6 +25,7 @@ def _xuong(pha,n=260):  # pha None: the nghi (anh tinh da duyet); tra ve diem, b
     Q,dai=catmull(XUONG,n); s=np.linspace(0,1,n); r=Q[:,3]*(1+.07*np.sin(np.pi*s)); g=np.radians(Q[:,4]); Q=Q[:,:3].copy()
     if pha is not None:  # song chay tu co ve duoi, bien do lon dan ve duoi
         T=dv(np.gradient(Q,axis=0)); N0=dv(np.stack([-T[:,2],np.zeros(n),T[:,0]],1)); a=.045+.120*(1-muot(.12,.9,s)); Q+=N0*(a*np.sin(TAU*(s*1.3+pha)))[:,None]; Q[:,1]+=a*.6*np.sin(TAU*(s*1.1+pha)+1)
+        duoi=(1-muot(.02,.30,s))**1.5; Q+=N0*(.30*duoi*np.sin(TAU*(pha+s*2.6)+2.2))[:,None]; Q[:,0]+=.16*duoi*np.cos(TAU*(pha+s*1.5)+.6)  # duoi quat rieng, lech nhip voi than
     T=dv(np.gradient(Q,axis=0)); N0=dv(np.stack([-T[:,2],np.zeros(n),T[:,0]],1)); Sd=np.cross(T,N0); N=N0*np.cos(g)[:,None]+Sd*np.sin(g)[:,None]; return Q,r,T,N,np.cross(T,N),dai
 # chan: vai, khuyu, co, ban, huong ngon, ban kinh vai/khuyu/co, xoe, co phai chan truoc
 CHAN=[dict(v=(1.95,-.52,-.55),k=(1.12,-.98,-1.2),c=(1.70,-1.02,-2.08),b=(1.98,-1.05,-2.42),h=(1,-.25,-.05),r=(.50,.33,.215),truoc=1,gan=1),
@@ -65,7 +66,8 @@ class Buoc:  # gan dinh cua the nghi vao xuong song va chan; keo(pha) dua dinh s
             P=s.song(P,np.full(len(m),X['neo'][k]),X); w=s.w[m][:,None]; ra[m]=ra[m]*(1-w)+P*w
         return ra
 def goc_chan(pha):  # goc xoay (rad) vai, khuyu, co, ngon cua tung chan: boi trong may, khop sau tre hon khop truoc
-    f=lambda A,lech,k:math.radians(A)*math.sin(TAU*(pha-lech)+(0,2.6,3.4,.7)[k]); return [(f((4.5,5,5,3.5)[k],0,k),f((7,7,8,6)[k],.10,k),f(9,.20,k),f(10,.28,k)) for k in range(4)]
+    f=lambda A,lech,k:math.radians(A)*math.sin(TAU*(pha-lech)+(0,2.6,3.4,.7)[k]); g=lambda k:math.radians(22)*math.sin(TAU*(2*pha-.3)+(0,2.6,3.4,.7)[k])  # vuot bam mo rieng, nhanh gap doi nhip chan
+    return [(f((8,7,8,6)[k],0,k),f((12,11,13,9)[k],.10,k),f(14,.20,k),f(8,.28,k)+g(k)) for k in range(4)]
 def vat_():
     g=dict(vay=vl_('vay',.09,1.7,(.002,.006,.005),.25),bung=vl_('bung',.10,1.5,(.05,.018,.006),.2,.35,.3),lua=vl_('lua',.13,1.7,(.014,.0,.001),.22,.12,.25,.02),vang=vl_('vang',.10,1.6,(.05,.014,.002),.4,.1,.22),da=vl_('da',.12,1.5,(.002,.004,.004),0.))
     NS['RM'][0]=tuple(NGOC*1.05); NS['RM'][1]=tuple(NGOC2); cu=set(C.objects); ham=NS['c_rong'](); ds=[o for o in C.objects if o not in cu and o.type=='MESH']; NS['nuong'](ds); giu=[]
@@ -166,7 +168,7 @@ def rong(pha,g,X):
         e=i/29; l=.02+.95*(1-e)**1.3; c,t,nn,sd,rr=lay(l); q=i*2.4; o=nn*math.cos(q)+sd*math.sin(q)*.5; d=-t*(1.0+.5*e)+o*(.75-.5*e); lon(GL,day_lua(c+t*.05,d,(.60+.90*e)*(.8+.4*r_.rand()),V(.42,0,.18)+o*.12,np.cross(d,(0,1,0)),.20,pm-.12,r_.rand()*1.6+i*.35-TAU*.12,vong=.95),(.085+.05*e)*(.75+.5*r_.rand()),.45,(.3,-1,.1),(LUA,DO_,LUA,LUA,CAM_)[i%5],rn=r_.rand())
     dau_rong(pha,g,Q,lay,dai,GL,GK); GL.ra('lua',g['lua']); GK.ra('vang',g['vang'])
 def dau_rong(pha,g,Q,lay,dai,GL,GK):
-    k=.95; nghi=pha is None; w=0. if nghi else math.sin(TAU*(pha-.05)); ngam=0. if nghi else .5-.5*math.cos(TAU*pha); pha=0. if nghi else pha; M=Matrix.Translation(Vector(Q[-1]+V(.10,0,.06)))@Matrix.Rotation(math.radians(4+2.5*w),4,'Y')@Matrix.Rotation(math.radians(90-12),4,'Z')@Matrix.Scale(k,4)@Matrix.Translation((0,-.24,-.12)); J=M@Matrix.Translation((0,.15,-.2))@Matrix.Rotation(math.radians(20-9*ngam),4,'X')@Matrix.Translation((0,-.15,.2))
+    k=.95; nghi=pha is None; w=0. if nghi else math.sin(TAU*(pha-.05)); ngam=0. if nghi else .5-.5*math.cos(TAU*pha); pha=0. if nghi else pha; M=Matrix.Translation(Vector(Q[-1]+V(.10,0,.06)))@Matrix.Rotation(math.radians(4+7.5*w),4,'Y')@Matrix.Rotation(math.radians(90-12+(0. if nghi else 9*math.sin(TAU*(pha+.2)))),4,'Z')@Matrix.Scale(k,4)@Matrix.Translation((0,-.24,-.12)); J=M@Matrix.Translation((0,.15,-.2))@Matrix.Rotation(math.radians(21-17*ngam),4,'X')@Matrix.Translation((0,-.15,.2))
     for o,h in g['dau']: C.objects.link(o); o.matrix_world=J if h else M
     def bien(X): X=np.array(X); return (lambda p:np.asarray(p,float)@X[:3,:3].T+X[:3,3]),(lambda d:dv(np.asarray(d,float)@X[:3,:3].T))
     P,D=bien(M); PJ,DJ=bien(J); r_=np.random.RandomState(9); mat=V(.35,-1,.1)

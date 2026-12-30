@@ -24,7 +24,7 @@
   const can = ten => ten === 'node:crypto' ? { randomInt: khong } : ten === './maychoi.js' ? { nap: () => L } : ten === '../choi.js' ? { ...C, L } : ten === './phong-chung.js' ? CHUNG : ten === './phong-tienlen.js' ? PHONG.tienlen : { hopCuoc }; // con lai la soi.js: hopCuoc cua games.js cung khoang
   const nap = ten => { const m = { exports: {} }; cjs[ten](m, can); return m.exports; };
   const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG }, CHUNG = nap('phongChung'), PHONG = {};
-  for (const x of ['Tienlen', 'Demla', 'Samloc', 'Phom', 'Lieng']) PHONG[x.toLowerCase()] = nap('phong' + x); // Dem La dung lai Tien Len nen di sau
+  for (const x of ['Tienlen', 'Demla', 'Samloc', 'Phom', 'Lieng', 'Texas']) PHONG[x.toLowerCase()] = nap('phong' + x); // Dem La dung lai Tien Len nen di sau
 
   // ----- Tinh lai -----
   class Lech extends Error { constructor(k) { super(k); this.k = k; } }
@@ -95,7 +95,7 @@
     const noi = PHONG[b.tro], { muc, ghe } = b.buoc[0].cuoc, { truoc, nuoc, nguoi } = b.kq, { rut, huThu } = b.congBang; // nguoi: ghe nao la nguoi that; bien lai truoc 30/12 khong co, tinh nhu van mot nguoi
     if (!(Number.isSafeInteger(muc) && muc > 0 && [0, 1, 2, 3].includes(ghe) && [null, 0, 1, 2, 3].includes(truoc))) throw new Lech('lenh');
     if (nguoi && !(nguoi.length === 4 && nguoi.every(x => typeof x === 'boolean') && nguoi[ghe])) throw new Lech('lenh');
-    const g = noi.chia(muc, truoc, r, nguoi);
+    const g = noi.chia(muc, truoc, r, nguoi, b.kq.vao); // vao: chi Texas co (chip moi nguoi mang vao van)
     for (const [i, lenh] of nuoc) if (noi.di(g, i, lenh) === null) throw new Lech('lenh');
     if (!noi.xong(g)) throw new Lech('lenh');
     const { hand: _, ...kq } = noi.xem(g, null);

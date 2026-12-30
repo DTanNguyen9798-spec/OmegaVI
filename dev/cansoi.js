@@ -2,7 +2,7 @@
 // Lech la: vi khac tong so cai, so dut dong, chip doi ma khong duong nao nhan ('khong_ro'), hoac so Casino Live khong khop.
 // Kiem nhanh ngay truoc moi lan dat (dong so moi, vi bi sua ngoai may chu dang cho ghi), kiem het ca so theo nhip.
 // Da ngung thi chi quan tri mo lai duoc, kem ly do. Mo lai chap nhan cac dong 'khong_ro' va dong dut cu (toi moc ack); vi van khac tong so thi khong mo duoc.
-const { soiNhuong, cauNhuong } = require('./cansoi-phong.js');
+const { soiNhuong, cauNhuong } = require('./cansoi-phong.js'), { taoBang, ghiCap } = require('./phong-chan.js');
 function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000, nhipBan = 6 * 36e5, dauBan = 3 * 60000 }) {
   const { db, q, tx, audit } = store;
   db.exec('CREATE TABLE IF NOT EXISTS dung_cuoc(id INTEGER PRIMARY KEY CHECK(id = 1), ack INTEGER NOT NULL, co TEXT, luc INTEGER); INSERT OR IGNORE INTO dung_cuoc VALUES(1, 0, NULL, NULL)');
@@ -57,12 +57,15 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000, nh
   // Mot lan soi hong (luong phu loi, o dia ban) thi nhip sau soi lai: khong duoc tu tat viec canh so
   const hen = setInterval(() => soi().catch(e => { if (db.isOpen === false) clearInterval(hen); else console.error(e); }), nhip);
   hen.unref();
-  // Phong choi chung: dau hieu nguoi that cung ban nhuong nhau (dev/cansoi-phong.js). Chi bao quan tri xem lai: khong ngung cuoc, khong ghi nghi vao tai khoan, khong dung chip
+  // Phong choi chung: dau hieu nguoi that cung ban nhuong nhau (dev/cansoi-phong.js). Bao quan tri xem lai va xep hai nguoi do khac ban: khong ngung cuoc, khong ghi nghi vao tai khoan, khong dung chip
+  taoBang(db);
   async function soiBan() {
     const l = await soiNhuong(q); if (db.isOpen === false) return l;
+    if (l.length) tx(() => { for (const x of l) ghiCap(q, x.a, x.b, x.moi); }); // tu nay hai nguoi nay xep khac ban (dev/phong-chan.js)
     // (pb_van.luc la gio chia bai, van dang do luc bao thi chua duoc xet: chua mot gio). Cua so 30 ngay xet lai nguyen: cap da bao ma chua co van moi thi khong bao lai (khoa canh bao gan theo ngay nen se thanh dong moi)
-    const moi = l.filter(x => !(q('SELECT MAX(luc) m FROM canh_bao WHERE khoa LIKE ?').get(`%|nhuong_ban:${x.a}:${x.b}`).m >= x.moi + 36e5));
-    if (moi.length) tx(() => { for (const x of moi) bao(`nhuong_ban:${x.a}:${x.b}`, false, cauNhuong(q, x)); });
+    const khoa = x => `nhuong_ban:${x.a}:${x.b}${x.loai === 'bo' ? '' : `:${x.loai}`}`;
+    const moi = l.filter(x => !(q('SELECT MAX(luc) m FROM canh_bao WHERE khoa LIKE ?').get(`%|${khoa(x)}`).m >= x.moi + 36e5));
+    if (moi.length) tx(() => { for (const x of moi) bao(khoa(x), false, cauNhuong(q, x)); });
     return l;
   }
   const chayBan = () => soiBan().catch(e => { if (db.isOpen !== false) console.error(e); });

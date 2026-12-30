@@ -37,7 +37,7 @@ function dongGoi(ra) {
   let dai = 0;
   for (const d of fs.readdirSync(goc).sort()) {
     const lop = path.join(goc, d, 'lop');
-    if (!fs.existsSync(lop) || d === 'canhd') continue; // anh net chi cho may chu that: goi tinh nhung anh vao JS, qua nang; thieu thi game dung ban thuong
+    if (!fs.existsSync(lop) || d === 'canhd' || d === 'bansung') continue; // anh net chi cho may chu that: goi tinh nhung anh vao JS, qua nang; thieu thi game dung ban thuong
     for (const f of fs.readdirSync(lop).filter(f => f.endsWith('.webp')).sort()) {
       const u = 'data:image/webp;base64,' + fs.readFileSync(path.join(lop, f)).toString('base64');
       if (dai && dai + u.length > MANH) { manh.push({}); dai = 0; }
@@ -65,11 +65,12 @@ function dongGoi(ra) {
   const dev = ['khongmaychu', 'kichban', 'thu', 'sanh', 'cuaso-gialap', 'tenban'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
   for (const f of [...dev, ...may, 'may-gia', 'bc-gialap']) chep(`dev/${f}.js`);
   ghi('dev/choi.js', doc('g/choi.js')); // giu duong dan cu trong goi
+  chep('dev/thangvan.js'); chep('dev/thangvan.css'); // hieu ung thang van chung, nap sau cung
   ghi('dev/luat-goi.js', luatGoi());
 
   trang = sua(trang, '<script src="g/en.js">', anh + '<script src="g/en.js">');
   trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
-  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '</body>');
+  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '</body>');
   ghi('index.html', trang);
   qt = sua(qt, '<html lang="vi">', '<html lang="vi" data-api data-moi="DEV">');
   qt = sua(qt, '<script src="admin.js">', anh + ['may', 'bc-gialap', 'quantri-tinh', 'kichban', 'thu'].map(f => the(`dev/${f}.js`)).join('') + '<script src="admin.js">');
