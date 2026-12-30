@@ -490,7 +490,7 @@ function luTai() {
 // Man may tinh, hoac dien thoai day diem; do hoa Cao, khong bat tiet kiem du lieu: ban thuong hien ra roi doi dan tung loai sang ban net canhd/lop (assets/generated/nguon/hd.py).
 // Anh net hong, thieu hay vuot tran bo nho thi giu ban nhe
 const luDayDiem = () => (window.devicePixelRatio >= 2 || !luNho()) && !luTiet() && !window.navigator?.connection?.saveData;
-const luTranHD = () => (window.navigator?.deviceMemory <= 4 ? 110e6 : luNho() ? 200e6 : 400e6); // man may tinh: ca ve to, du bo nho cho ca vung // byte anh da giai ma cua ban net
+const luTranHD = () => (window.navigator?.deviceMemory <= 4 ? 110e6 : luNho() ? 200e6 : 400e6); // tran byte anh da giai ma cua ban net (may tinh ve ca to nen cao hon)
 const LU_HD = {}; // ten -> { b: byte dang giu (0: khong doi duoc), cu: anh nhe }
 let luHDDang = null; // moi lan tai mot anh
 function luHD() {
