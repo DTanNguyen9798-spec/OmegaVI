@@ -392,3 +392,24 @@ test('Casino Live: so rut tu chuoi hat bam san mot lan giong het soThu (ca van d
     for (let i = 0; i < 40; i++) { const n = [2, 6, 37, 1000, 2 ** 47 + 1][i % 5]; assert.equal(so(i, n), soThu(hat, hatKhach, i, n), `${hatKhach.length}/${hat.length}/${i}`); } // 2^47 + 1: gan nua so lan roi vao phan du, k phai tang
   }
 });
+
+test('Casino Live nổ hũ: mức riêng cộng hũ vượt 99% thì cược đó không ăn hũ, người khác vẫn ăn đúng lượt của mình; biên lai ghi rõ', async t => {
+  const { app, nguoi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 250, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), KT = require('../dev/kmtile.js'), ds = [], b = app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms));
+  const cfg = JSON.parse(app.q('SELECT json FROM config').get().json); app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...cfg, tile: { longho: 85, 'hu:longho': { bat: true, n: 10, x: 1 } } }));
+  for (const ten of ['hur_1', 'hur_2']) { const x = await nguoi(ten); assert.equal((await x.goi('POST', 'live/nap', { uid: x.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(x.id).ver, so: 50000 })).status, 200); ds.push(x); }
+  KT.tkMuc({ q: app.q }, ds[0].id, 'longho'); app.q("INSERT INTO nr_tile_tk VALUES(?, 'longho', 99)").run(ds[0].id);
+  const tab = http.get({ host: '127.0.0.1', port: app.server.address().port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: ds[0].ck } }, s => { s.on('error', () => {}); s.resume(); }); tab.on('error', () => {}); t.after(() => tab.destroy());
+  let rieng = 0, khac = 0, cuoi = 0;
+  for (let i = 0; i < 120 && !(rieng && khac); i++) {
+    for (let k = 0; k < 400 && !(b.pha === 'dat' && b.van !== cuoi && b.den - Date.now() > 100); k++) await cho(5); const v = cuoi = b.van;
+    const r = await Promise.all(ds.map((x, k) => x.goi('POST', 'live/dat', { uid: x.id, ban: 'longho', van: v, ma: crypto.randomUUID(), cua: { d: 100 }, tile: k ? 85 : 99 }))); if (r.some(x => x.status !== 200)) continue;
+    assert.deepEqual(r.map(x => x.json.khongHu), [1, undefined]);
+    for (let k = 0; k < 400 && !app.q('SELECT 1 FROM lv_van WHERE van = ?').get(v); k++) await cho(5);
+    const rut = JSON.parse(app.q('SELECT rut FROM cb_live WHERE van = ?').get(v).rut);
+    for (const [k, x] of ds.entries()) {
+      const d = app.q('SELECT * FROM lv_cuoc WHERE van = ? AND pid = ?').get(v, x.id), trung = rut.at(k - 2)[1] === 0, bl = (await x.goi('GET', `bienlai/mot?van=live:longho:${v}`)).json;
+      assert.equal(d.hu, k && trung ? 100 : 0); assert.equal(d.huThu, rut.length - 1 + k); assert.equal(bl.congBang.khongHu, k ? undefined : true); if (trung) k ? khac++ : rieng++;
+    }
+  }
+  assert.ok(rieng && khac); assert.deepEqual(app.casino.kiem(), []);
+});

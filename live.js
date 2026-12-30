@@ -50,7 +50,7 @@ const BANG = `
 const TEN_MAY = ['Tuấn Phố', 'Hải Râu', 'Lan Chi', 'Quốc Bảo', 'Mỹ Duyên', 'Anh Ba Gác', 'Cô Út Miệt Vườn', 'Minh Khang', 'Thảo Nhi', 'Đại Ka 68', 'Ngọc Trinh', 'Phúc Lộc', 'Bảy Đô', 'Kim Ngân', 'Sơn Tùng', 'Hương Giang', 'Tám Lúa', 'Vĩnh Phát', 'Diễm My', 'Gia Huy', 'Thầy Ba', 'Yến Sào', 'Trọng Nghĩa', 'Bé Na'];
 // Cua ghe may hay dat (chi de ban co nguoi)
 const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', 'b', 't'], roulette: ['red', 'black', 'odd', 'even', 'low', 'high', 'd1', 'd2', 'c1', 'n7', 'n17'], sicbo: ['tai', 'xiu', 'tai', 'xiu', 'chan', 'le'], xocdia: ['chan', 'le', 'chan', 'le', 'do3', 'trang3'] };
-/*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, thu = null, vong = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
+/*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, huHop = () => true, thu = null, vong = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
 /*{DEV*/  // vong: { ma tro: luat } cua dev/banchung-luat.js (Tai Xiu, Bau Cua, Dua Thu, Lo To). Ca ban mot muc tra: muc rieng tung tai khoan khong ap o cac tro nay
@@ -63,6 +63,8 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
   if (coHu) for (const k of ['hu', 'huThu']) if (!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = ?").get(k)) db.exec(`ALTER TABLE lv_cuoc ADD COLUMN ${k} INTEGER NOT NULL DEFAULT 0`);
 
 /*{DEV*/  // Muc tra rieng cua tung nguoi (dev/kmtile.js): chot o lan dat dau cua van, ghi vao lv_cuoc.tile; NULL la theo muc chung cua van
+  // Muc rieng cong hu ra ngoai 85..99% (vd. 99% + hu 1,5%) thi cuoc do khong an hu, nhu mucHu() cua choi.js o ban mot nguoi. huHop(ma tro, muc rieng, hu)
+  const boHu = (b, rieng, h) => !!h && rieng != null && !huHop(b.goc, rieng, h);
   if (mucNguoi && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN tile REAL');
   // Van bi ep ket qua (dev_cho): danh dau tung cuoc. Bien lai goi dung ten; thong ke ti le tra, doanh so, dieu kien cuoc bo qua, nhu choi_van.kb o tro choi don
   if (thu && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN ep INTEGER NOT NULL DEFAULT 0');
@@ -95,7 +97,8 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
   const goi = (ten, o) => `event:${ten}\ndata:${JSON.stringify(o)}\n\n`;
   const toi = (b, pid) => {
     const c = b.cuoc.get(pid), cu = q(`SELECT van, dat, tra, hoan${coHu ? ', hu' : ''} FROM lv_cuoc WHERE pid = ? AND ban = ? AND tra IS NOT NULL ORDER BY van DESC LIMIT 1`).get(pid, b.id);
-    return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu/*{DEV*/, ...(mucNguoi && b.id !== b.goc && mucAp(b, c ? c.tile : mucNguoi(pid, b.goc)))/*LIVE:}*/ };
+/*{DEV*/    const rieng = mucNguoi && (c ? c.tile : mucNguoi(pid, b.goc));
+/*LIVE:}*/    return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu/*{DEV*/, ...(boHu(b, rieng, b.pha === 'nghi' ? hu(b.goc) : b.hu) && { khongHu: 1 }), ...(mucNguoi && b.id !== b.goc && mucAp(b, rieng))/*LIVE:}*/ };
   };
 /*{DEV*/  // Trang ban VIP khong co cau hinh cua sanh: gui kem muc dang ap (tile, trang gui lai dung so nay khi dat) va muc rieng (rieng, null la theo muc chung)
   const mucAp = (b, rieng) => ({ rieng: rieng ?? null, tile: rieng ?? (b.pha === 'nghi' ? tile(b.goc) : b.tile) ?? null });
@@ -186,7 +189,7 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
 /*{DEV*/        if (ep) q('UPDATE lv_cuoc SET ep = 1 WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, c.pid); // truoc khi ghi tra: trigger chot van doc cot nay
 /*LIVE:}*/        if (c.tra) traVe(c.pid, c.tra, b.van); // gioi han thua khong tinh no hu
         // Moi nguoi mot luot, rut sau ket qua, theo thu tu ma tai khoan; muc hu chot luc mo van
-        if (b.hu/*{DEV*/ && !ep/*LIVE:}*/) { c.hu = st.so(b.hu.n) === 0 ? c.dat * b.hu.x : 0; c.tra += c.hu; if (!Number.isSafeInteger(c.tra)) throw new Error(`Số trả sai: ${c.tra}`); q('UPDATE lv_cuoc SET tra = ?, hu = ?, huThu = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, c.hu, st.thu(), b.van, b.id, c.pid); }
+        if (b.hu/*{DEV*/ && !ep/*LIVE:}*/) { c.hu = st.so(b.hu.n) === 0/*{DEV*/ && !boHu(b, c.tile, b.hu) /* van rut, de luot cua nguoi sau khong doi *//*LIVE:}*/ ? c.dat * b.hu.x : 0; c.tra += c.hu; if (!Number.isSafeInteger(c.tra)) throw new Error(`Số trả sai: ${c.tra}`); q('UPDATE lv_cuoc SET tra = ?, hu = ?, huThu = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, c.hu, st.thu(), b.van, b.id, c.pid); }
         else q('UPDATE lv_cuoc SET tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, b.van, b.id, c.pid);
         if (c.tra) cong(c.pid, c.tra);
 /*{DEV*/        if (ep) thu.xong?.(c.pid, c.tra - c.dat); // lai lo vao so nguon 'epbai', khong vao so cua tro

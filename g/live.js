@@ -401,7 +401,8 @@
     s.toiCho = null; const lan0 = !s.coToi; s.coToi = true;
     if (t.dat) s.datVan = t.van;
     s.toi = { ...s.toi, ...t }; chu('#lvChip', fmt(t.chip));
-    // Ket qua cua van da dat ma minh khong xem duoc (rot mang, may chu khoi dong lai)
+/*{DEV*/    if (t.khongHu) veHu(null); // muc rieng cua minh cong hu vuot 99%: cuoc cua minh khong an hu
+/*LIVE:}*/    // Ket qua cua van da dat ma minh khong xem duoc (rot mang, may chu khoi dong lai)
     if (t.cu && t.cu.van === s.datVan && s.daBao !== t.cu.van && !(s.pha === 'mo' && s.van === t.cu.van)) { s.daBao = t.cu.van; const net = t.cu.tra - t.cu.dat; tinNhan(t.cu.hoan ? `Ván trước bị ngắt, đã hoàn ${fmt(t.cu.dat)} chip` : `Ván trước: ${outcome(net)}${chuHu(t.cu.hu)}`, '', true); }
     veO(); if (lan0 && !t.chip && !t.treo) moNap(true);
   }

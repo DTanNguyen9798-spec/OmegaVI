@@ -23,7 +23,12 @@ test('bat san moi tro duoc phep, tong ti le trong 85% den 99%, khong doi ti le t
     assert.deepEqual(h, id === 'baccarat' ? { n: 2000, x: 1, bat: true } : { n: 200, x: 3, bat: true }, id);
   }
   assert.equal(hopLuat(`TILE.kiem(${JSON.stringify(tile)})`), '', 'quan tri luu muc khac khong bi vuong');
+  const so = () => app.q('SELECT ai, khoa, truoc, sau FROM them_so ORDER BY id').all().map(x => ({ ...x }));
+  assert.deepEqual(so().map(x => x.khoa), bat.map(id => `hu:${id}`), 'moi tro mot dong lich su'); assert.deepEqual({ ...so()[0], khoa: 0 }, { ai: '(tự động)', khoa: 0, truoc: 'null', sau: JSON.stringify(tile[so()[0].khoa]) });
   assert.deepEqual(batHuMacDinh(app), [], 'mo lai khong ghi them');
+  assert.equal(so().length, bat.length);
+  // Trang minh bach: hien lan bat hu, va chi do van tu luc do (van truoc chua co hu)
+  const x = require('../minhbach.js').tinh(app.q, hopLuat).tro.find(y => y.id === 'taixiu'); assert.deepEqual([x.su[0].cu, x.su[0].moi], [null, { n: 200, x: 3 }]);
 });
 
 test('muc quan tri da luu duoc giu, ti le cao thi khong bat', t => {

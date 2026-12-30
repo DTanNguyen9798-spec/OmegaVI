@@ -180,6 +180,7 @@ function gan(captcha, canSoi, hanNghi, thoiPhong) { // canSoi: tu ngung nhan cuo
     },
     nha: (pid, so, tu) => nhaDat(pid, so, tu), traVe: (pid, so, luc) => traDat(pid, so, luc),
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
+    huHop: (id, tile, h) => !!mucHu(id, { tile: { [`hu:${id}`]: { ...h, bat: true } } }, tile), // muc rieng cua mot nguoi cong hu con trong khoang cho phep khong (live.js)
     mucLive: (store, cfg, pid, tro) => require('./dev/kmtile.js').mucNguoi(store, cfg, pid, tro), // Casino Live: muc rieng cua cuoc (live.js)
     kmCho: (store, pid) => require('./dev/kmtile.js').kmCho(store, pid), // khuyen mai nap giam ti le tra: server.js gui kem cho nguoi dang nhan
     them: [...THEM.map(m => require(m)), { gan: () => ({ routes: {}, file: () => null, html: (f, s) => s, dong() {}, chanXoa: pid => phong.chanXoa(pid) }) }], mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu

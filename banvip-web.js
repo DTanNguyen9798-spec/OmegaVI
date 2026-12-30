@@ -81,7 +81,7 @@ function noi() {
   const quanSat = n => { $('qsNhan').hidden = !n; }; // dev/quansat.js: nhan "quan tri dang xem", nhu trang ban chung
   nghe('quansat', g => quanSat(g.n));
   nghe('chup', g => { quanSat(0); apKhoang(g.muc); hu(g.hu); pha(g.pha, g); S.kq = g.kq; S.cau = g.cau; layCamKet(S.van); });
-  nghe('toi', t => { S.toi = t; uid = t.uid ?? uid; nhanTyLe(t); if (t.cu?.hu && daBao !== undefined && daBao !== t.cu.van) bao(`Nổ hũ: bạn nhận thêm ${fmt(t.cu.hu)} chip.`); daBao = t.cu?.van ?? 0; });
+  nghe('toi', t => { S.toi = t; uid = t.uid ?? uid; nhanTyLe(t); if (t.khongHu) hu(null); if (t.cu?.hu && daBao !== undefined && daBao !== t.cu.van) bao(`Nổ hũ: bạn nhận thêm ${fmt(t.cu.hu)} chip.`); daBao = t.cu?.van ?? 0; });
   nghe('van', g => { apKhoang(g.muc); hu(g.hu); pha('dat', g); S.kq = null; layCamKet(S.van); });
   nghe('khoa', g => pha('khoa', g)); nghe('mo', g => { pha('mo', g); S.kq = g.kq; S.cau = g.cau; });
   nghe('nghi', g => { apKhoang(g.muc); pha('nghi', g); }); nghe('ngat', () => bao('Ván này bị ngắt, chip đặt đã được hoàn.'));

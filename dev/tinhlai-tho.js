@@ -82,7 +82,9 @@
     const thap = tra(2 ** 32 - 1), cao = tra(0); let hu = 0;
     if (ap.hu) { // moi nguoi dat mot luot sau ket qua
       if (!(huThu > r.i && huThu <= rut.length) || rut.slice(r.i).some(([n]) => n !== ap.hu.n)) throw new Lech('day');
-      hu = rut[huThu - 1][1] === 0 ? dat * ap.hu.x : 0; r.i = rut.length;
+      // Muc rieng cong hu ra ngoai khoang thi cuoc do khong an hu (live.js), luot rut van nam trong day
+      let an = true; if (ap.rieng) { TILE.ap({ [i]: ap.tile, [`hu:${i}`]: { ...ap.hu, bat: true } }, i); an = !!TILE.hu[i]; TILE.ap({}, i); }
+      hu = an && rut[huThu - 1][1] === 0 ? dat * ap.hu.x : 0; r.i = rut.length;
     }
     return { kq, dat, tra: thap, traMax: cao, hu, ...(cao > thap && { kieu: 'live' }) };
   }

@@ -295,6 +295,10 @@ test('Casino Live: tinh lai tung ban theo muc luc mo van; chip le lam tron ngoai
     for (const f of [x => { x.tra += 5; }, x => { x.tra -= 5; }, x => { x.hu += 10; x.tra += 10; }, x => { x.kq.la = 1; }, x => { x.congBang.rut.shift(); }, ...(hu ? [x => { delete x.congBang.huThu; }, x => { x.congBang.ap.hu = null; }] : [])]) { const x = structuredClone(b); f(x); assert.equal(tinhLai(x).tt, 'lech', `${ban}: ${f}`); }
   }
   assert.ok(le > 0);
+  // Muc rieng cong hu vuot 99%: luot rut van nam trong day nhung cuoc do khong an hu. Van khong trung thi rieng hay chung deu khop
+  const rut = [[13, 5], [4, 0], [13, 2], [4, 1], [10, 0]], thu = (rieng, tile, hu) => { V.xepLaiShoe(); let i = 0; const kq = V.LUAT.longho.rut(n => { rut[i][0] = n; return rut[i++][1] % n; }), day = [...rut.slice(0, i), [10, 0]].map(([n, v]) => [n, v % n]);
+    const tra = V.traTheo('longho', tile, { d: 100 }, kq); return tinhLai({ van: 'live:longho:1', tro: 'longho', live: true, dat: 100, tra: tra + hu, hu, kq, buoc: [{ cuoc: { cua: { d: 100 } } }], congBang: { rut: day, huThu: day.length, ap: { tile, hu: { n: 10, x: 1 }, luat: PHIEN, ...(rieng && { rieng }) } } }).tt; };
+  assert.equal(thu(true, 99, 0), 'khop'); assert.equal(thu(true, 99, 100), 'lech'); assert.equal(thu(true, 85, 100), 'khop'); assert.equal(thu(true, 85, 0), 'lech');
 });
 
 test('may chu dua du tep cho luong tinh lai; phan luat gui di khong co viec cua may chu', async t => {

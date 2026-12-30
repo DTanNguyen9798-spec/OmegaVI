@@ -1,7 +1,7 @@
 // Chi ban DEV (dev.js): bien lai tung van cua chinh nguoi choi. Tien lay tu so cai (socai.js, chi them), phan con lai cua van tu choi_van (choi.js, giu 30 ngay).
 // banThem: { ma ban: ma tro } cua ban rieng (live.js).
 // Trang thai cong bang: 'ep' van bi sap san (kich ban, ep bai, quan tri ngoi ghe may), 'kiem_duoc' da lo hat, 'dang_choi' chua lo, 'khong_co' van cu.
-const { GOI } = require('../tinhlai.js');
+const { GOI } = require('../tinhlai.js'), { mucHu } = require('../choi.js');
 const DONG = 200; // so buoc nhieu nhat liet ke trong mot bien lai
 const MA_LIVE = /^live:([a-z-]+):([1-9]\d{0,15})$/; // moi van dung MOT cach viet: nhan so 0 dung dau thi mot van khieu nai duoc nhieu lan
 // phien: phien ban ma luat luc mo van (PHIEN cua tinhlai.js), null voi van khong ghi. Doc tu cb ke ca van bi ep
@@ -22,11 +22,13 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
     const t = q('SELECT * FROM lv_van WHERE van = ? AND ban = ?').get(c.van, ban), s = q('SELECT SUM(dat) dat, SUM(tra) tra, COUNT(*) n FROM lv_cuoc WHERE van = ? AND ban = ?').get(c.van, ban);
     const cbv = cbLive?.bienLai(c.van, ban, pid), tra = c.tra ?? 0, ep = !!c.ep && !c.hoan; // ep: ket qua do quan tri sap, khong dua hat ra de kiem
     if (cbv?.ap && c.tile != null) cbv.ap = { ...cbv.ap, tile: c.tile, rieng: true }; // cuoc nay tra theo muc rieng cua nguoi do (live.js)
+    // Muc rieng cong hu ra ngoai khoang: cuoc nay khong an hu (live.js)
+    const tro = banThem[ban] ?? ban, khongHu = !!cbv?.ap?.hu && c.tile != null && !mucHu(tro, { tile: { [`hu:${tro}`]: { ...cbv.ap.hu, bat: true } } }, c.tile);
     return {
-      van, tro: banThem[ban] ?? ban, live: true, phien: phienCua(cbv), luc: c.van, dat: c.dat, tra, hu: c.hu ?? 0, lai: c.tra === null ? 0 : tra - c.dat,
+      van, tro, live: true, phien: phienCua(cbv), luc: c.van, dat: c.dat, tra, hu: c.hu ?? 0, lai: c.tra === null ? 0 : tra - c.dat,
       khop: c.hoan ? tra === c.dat : c.tra === null || !!t && t.dat === s.dat && t.tra === s.tra && t.nguoi === s.n,
       soSau: null, dong: [],
-      congBang: { trangThai: c.hoan ? 'hoan' : ep ? 'ep' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...(!ep && cbv), ...(c.huThu && cbv?.hat && { huThu: c.huThu }) },
+      congBang: { trangThai: c.hoan ? 'hoan' : ep ? 'ep' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...(!ep && cbv), ...(c.huThu && cbv?.hat && { huThu: c.huThu }), ...(khongHu && { khongHu }) },
       buoc: [{ ma: van, luc: c.van, cuoc: { cua: JSON.parse(c.cua) }, dat: c.dat, tra }], kq: doc(t?.kq),
     };
   }

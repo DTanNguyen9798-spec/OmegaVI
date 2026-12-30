@@ -4,9 +4,12 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
-## Nổ hũ bật sẵn ở bản DEV (chủ dự án giao 29/12) — XONG DEV, CHƯA REVIEW
+## Nổ hũ bật sẵn ở bản DEV (chủ dự án giao 29/12) — XONG DEV, ĐÃ REVIEW (agent khác, 30/12)
 - `node dev.js` bật hũ cho 40 trò chưa ai chỉnh (`dev/nohu-macdinh.js`); mức quản trị đã lưu được giữ; LIVE không đổi. Năm trò không bật (chưa đo được dưới 100% khi thêm hũ): Tiến Lên, Đếm Lá, Liêng, Sâm Lốc, Mậu Binh.
 - Đã tự chọn (chủ dự án review): 1/200 nhận thêm 3 lần cược; Baccarat 1/2000 nhận thêm 1 lần vì cửa cao nhất đã 98,94%. Không đổi tỉ lệ trả của trò.
+- Review 30/12: tính lại từng cửa, từng điểm dừng của 40 trò, cao nhất 98,99% (Baccarat). Đã sửa hai lỗi: (1) Casino Live, người có mức riêng cao (vd. 99%) vẫn ăn thêm hũ nên thu trên 100%, nay cược đó không ăn hũ như ở bàn một người; (2) bật sẵn không ghi lịch sử nên trang minh bạch không báo và đo lẫn ván trước khi có hũ, nay ghi một dòng lịch sử mỗi trò.
+- Để ý: hũ đang bật thì nâng mức trả của trò lên quá 97,5% sẽ bị từ chối tới khi hạ hoặc tắt hũ (câu báo có nói). `soi.js` bỏ phép so hệ số cho trò có khóa `hu:` đã lưu, kể cả đã tắt; ở DEV không ảnh hưởng vì `vi.js` không nhận chip từ trình duyệt, ở LIVE chỉ xảy ra khi chủ dự án tự lưu hũ.
+- Review 14b9855, 46d9235, 267cb02, ee0662c và các bản dịch, bố cục cùng ca (3c37bbb..9c6ffba): không thấy lộ bài, lộ dữ liệu người khác hay lệch chip; gói LIVE không thêm tính năng DEV.
 
 ## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): đang làm
 Đã nhận: (a) dịch câu DEV mới (chat, bàn chung, phòng, biên lai); (b) trang minh bạch và dò bất thường đọc ván phòng chung; (c) lỗi bố cục còn treo (Tài Xỉu, Keno, Baccarat, Tiến Lên ngang); (d) trang Chuyển giả lập báo sai "Đã chuyển"; (e) ô số Roulette Live ở màn dọc 360px. Mục 3 của bàn chung đợt 2 không làm (xem ca `ca-2912-1315`).
