@@ -125,6 +125,16 @@ test('nổ hũ ở phòng chung: chỉ trò được phép, rút từ dãy số 
   assert.equal(require('../choi.js').mucHu('phom', { tile: { 'hu:phom': { n: 20, x: 1, bat: true } } }), null);
 });
 
+test('nổ hũ ở phòng chung: một người có mức riêng mà cộng hũ vượt 99% thì cả ván không rút hũ, kẻo nhóm nhường người đó về nhất thu trên 100%', async t => {
+  const m = await mo(t, undefined, undefined, 'phom'), a = await m.nguoi('lan_1'), b = await m.nguoi('binh_2');
+  m.app.q('UPDATE config SET json = json_set(json, ?, json(?))').run('$.tile."hu:phom"', JSON.stringify({ n: 200, x: 3, bat: true }));
+  await b.vao(); await m.chia(); assert.deepEqual(J(m.phong()[0].van.ai.find(x => x.pid).hu), { n: 200, x: 3 }, 'một mình thì hũ theo mức của mình'); await m.xong();
+  m.app.q("INSERT INTO nr_tile_tk(pid, tro, muc) VALUES(?, 'phom', 99)").run(a.uid); await a.vao(); await m.chay(() => m.phong()[0].pha === 'cho'); await a.san(); await b.san();
+  await m.chia(); const V = m.phong()[0].van; assert.equal(V.nguoi.filter(Boolean).length, 2); assert.ok(V.ai.every(x => !x.hu)); await m.xong();
+  assert.ok(V.rut.every(([n]) => n !== 200)); assert.equal(m.app.q('SELECT COUNT(*) n FROM pb_van_ng WHERE van = ? AND huMuc IS NOT NULL').get(V.id).n, 0);
+  for (const x of [a, b]) { const l = await blai(x, V.id); assert.equal(l.congBang.ap.hu, null); assert.equal(tinhLai(l).tt, 'khop'); }
+});
+
 test('LIVE: gói đóng không có tiền phòng chung, Liêng nhiều người', async t => {
   const m = await mo(t, undefined, create); assert.deepEqual(Object.keys(m.app.routes).filter(k => k.includes('/phong')), []);
   const goi = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-goi-')); t.after(() => fs.rmSync(goi, { recursive: true, force: true }));

@@ -12,7 +12,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Để ý: hũ đang bật thì nâng mức trả của trò lên quá 97,5% sẽ bị từ chối tới khi hạ hoặc tắt hũ (câu báo có nói). `soi.js` bỏ phép so hệ số cho trò có khóa `hu:` đã lưu, kể cả đã tắt; ở DEV không ảnh hưởng vì `vi.js` không nhận chip từ trình duyệt, ở LIVE chỉ xảy ra khi chủ dự án tự lưu hũ.
 - Review 14b9855, 46d9235, 267cb02, ee0662c và các bản dịch, bố cục cùng ca (3c37bbb..9c6ffba): không thấy lộ bài, lộ dữ liệu người khác hay lệch chip; gói LIVE không thêm tính năng DEV.
 
-## Phòng chung: tiền ván, Liêng nhiều người, nổ hũ (30/12, câu 18 và 19) — XONG DEV, CHƯA REVIEW, CHƯA GỘP main
+## Phòng chung: tiền ván, Liêng nhiều người, nổ hũ (30/12, câu 18 và 19) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
 - Từ hai người thật: người thật chỉ ăn chip của nhau; ghế tự động về nhất thì hoàn chip (`dev/phong-chung.js`). Một người thật giữ như cũ. Đã bật đủ năm phòng: Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng. LIVE không đổi (có test).
 - Đo nhóm biết bài nhau, cùng các ván tính theo hai luật (`test/phong-thongdong-do.js` 400 ván mẫu 60 hạt 1, `test/phong-phom-do.js` 6.000 ván). Thu về theo luật cũ, rồi luật đang dùng:
   - Tiến Lên: hai người 118,3-125,9% còn 96,7-96,9%; ba người 111,5% còn 95,6%.
@@ -22,6 +22,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
   - Một người thật: Tiến Lên 91,2% ± 18,4, Đếm Lá 99,5% ± 4,9, Phỏm 94,9% ± 4,2. Sai số còn lớn, chưa khẳng định được Đếm Lá một người dưới 100%.
 - Cả nhóm không quá 100% là do cách tính (người thật nhất: 95%; máy nhất: hoàn đúng 100%), test thử mọi nhóm ghế của năm trò.
 - Phòng Liêng: `dev/phong-lieng.js`, `dev/phong-lieng-web.js`; luật và lý do ở `docs/nhat-ky-quyet-dinh.md`. Nổ hũ ở phòng chỉ có Phỏm (bốn trò kia trong `CAM_HU`). Thử hai tài khoản ở 360x800 và 844x390.
+- Review 04112d0, f613708 (30/12, agent khác người viết): một lỗi đã sửa kèm test. Phòng Phỏm: một người có mức trả riêng 99% (không rút hũ) nhưng người khác vẫn rút hũ thì cả nhóm nhường người đó về nhất thu được tới 100,1% (hũ 1/200 x3). Nay một người thật không hợp với hũ thì cả ván không rút hũ.
 - Test dịch bàn Tiến Lên nay chia bài theo hạt cố định (trước đó thỉnh thoảng gặp ván tới trắng thì hỏng).
 - Còn để ý: hai người vẫn có thể hợp nhau ăn chip của người thứ ba (không lấy được của nhà); `dev/cansoi-phong.js` dò nhường nhau ở Tiến Lên, Đếm Lá, Sâm Lốc, chưa dò Phỏm, Liêng. Bản dịch là máy dịch. Phòng Bài Cào, Poker, Mậu Binh, Xì Dách làm được theo cùng luật.
 

@@ -145,6 +145,9 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
         }
         if (ly) dungDay(P, i, ly);
       }
+      // No hu khi co tu hai nguoi that: nguoi ve nhat an theo muc cua minh con ai cung rut hu, nen hu phai hop voi muc cua MOI nguoi. Mot nguoi muc rieng cao
+      // (99%) ma nguoi khac van rut hu thi nhom nhuong nguoi do ve nhat thu tren 100%
+      if (ai.some(a => a && !a.hu)) for (const a of ai) if (a?.hu) { a.hu = null; q('UPDATE pb_van_ng SET huMuc = NULL WHERE pid = ? AND van = ?').run(a.pid, id); }
       hatKhach = ai.filter(a => a?.hat).map(a => a.hat).join('.');
       if (ai.some(Boolean)) q('INSERT INTO pb_van(van, tro, muc, luc, camKet, luat, nguoi) VALUES(?, ?, ?, ?, ?, ?, ?)').run(id, P.tro, P.muc, t, camKet, PHIEN, ai.filter(Boolean).length);
     });
