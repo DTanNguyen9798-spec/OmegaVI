@@ -864,3 +864,9 @@ Gợi ý ngoại lệ (chơi một mình, không cần bàn chung): các máy qu
 ## Nổ hũ bắn cá và màn nổ hũ lớn (agent, 29/12) — XONG, CHƯA GỘP, CHƯA REVIEW
 - Đã kiểm: bắn súng thường vẫn nổ hũ ở cả 6 bàn, đủ 8 mức, khi quản trị bật `hu:<trò>` (mặc định không bật trò nào; không đổi mức hay mặc định). Máy chủ rút một lần mỗi mẻ lúc Kéo lưới hoặc rời bàn, không rút theo từng viên; hũ / xác suất cộng tỉ lệ trả không quá 99%.
 - `TILE.anHu` (mọi trò, cả Live) thêm `window.huLon` (g/nohu.js): loé sáng, tia quay, mưa chip, số đếm lên, tiếng. Giảm chuyển động: thẻ đứng yên; Nhẹ: ít chip, tia không quay.
+
+## Bắn cá: ảnh nét cho điện thoại màn dày điểm (agent, 30/12) — XONG, CHƯA GỘP, CHƯA REVIEW
+- 61 loài và nền 6 vùng dựng lại bằng chính script cũ (`assets/generated/nguon/hd.py`): cá to gấp 2 (loài nhỏ) hoặc 1,75 (loài to) so với bản nhẹ, nền 1,5 lần. Ảnh mới ở `assets/generated/canhd/lop`, thêm 20 MB vào kho.
+- Chỉ tải khi điện thoại có mật độ điểm từ 2, đồ họa Cao, không bật tiết kiệm dữ liệu: bản nhẹ hiện trước, rồi đổi từng loài. Một bàn tải thêm 2,4-4,6 MB.
+- Đã tự chọn: trần bộ nhớ ảnh đã giải mã 200 MB (máy 4 GB trở xuống: 110 MB). Loài vượt trần giữ bản nhẹ, thường là mấy con to nhất (nhiều nhất ở Săn Thủy Quái).
+- Chưa làm: trùm rồng, súng, đạn, xu; máy tính bảng; máy tính màn dày điểm (chỉ được nền nét). Gói DEV tĩnh không kèm ảnh nét. Chưa đo trên điện thoại thật.
