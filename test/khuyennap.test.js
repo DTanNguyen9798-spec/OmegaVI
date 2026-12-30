@@ -246,7 +246,7 @@ test('review: còn ván ở phòng chơi chung thì chưa nhận được', asyn
 });
 
 for (const [tro, pt] of [['demla', 0], ['samloc', 10]]) test(`phòng chung ${tro}: ván vào trước khi nhận khuyến mãi không được tính, ván sau tính đúng tỉ lệ của trò, trần mỗi ván vẫn chặn`, async t => {
-  let gio = Date.now(); const m = await mo(t, { app: { phong: { demla: true, samloc: true, tick: 0, nay: () => gio, gom: 100, luot: 100, mayIt: 1, mayNhieu: 1, mat: 1e9, ket: 100, ngoi: 1e9 } } }), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_that'), gd = (await a.nap(p, 100000), await a.nap(p, 100000)); // khoan dau: thua van dau van con du chip de nhan
+  let gio = Date.now(); const m = await mo(t, { app: { phong: { tick: 0, nay: () => gio, gom: 100, luot: 100, mayIt: 1, mayNhieu: 1, mat: 1e9, ket: 100, ngoi: 1e9 } } }), a = await m.quan(), id = await a.ct(), p = await m.nguoi('phong_that'), gd = (await a.nap(p, 100000), await a.nap(p, 100000)); // khoan dau: thua van dau van con du chip de nhan
   const P = () => [...m.app.phong.phong.values()][0], toi = async pha => { for (let i = 0; i < 2000; i++) { if (P()?.pha === pha) return; gio += 200; m.app.phong.nhip(); } assert.fail('chờ quá lâu'); }, dat = tro === 'demla' ? 2600 : 100;
   assert.equal((await p.post('phong/vao', { uid: p.id, tro, muc: 100 })).status, 200); await toi('choi');
   assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/);
@@ -257,7 +257,7 @@ for (const [tro, pt] of [['demla', 0], ['samloc', 10]]) test(`phòng chung ${tro
   if (tro === 'samloc') {
     const b = await m.nguoi('ban_thu_hai'), gd2 = await a.nap(b, 100000), da = p.dong()[0].da; assert.equal((await b.nhan(gd2, [id])).status, 200); m.q('INSERT OR REPLACE INTO nr_dk VALUES(?, 5000, 7)').run(p.id);
     await toi('cho'); assert.equal((await b.post('phong/vao', { uid: b.id, tro, muc: 100 })).status, 200); await p.post('phong/san', { uid: p.id, tro }); await toi('choi'); assert.equal(P().van.ai.filter(x => x.pid).length, 2); await toi('ket'); await m.xong();
-    assert.equal(p.dong()[0].da, da); assert.equal(b.dong()[0].da, 0); assert.equal(m.q('SELECT da FROM nr_dk WHERE pid = ?').get(p.id).da, 7); assert.equal(m.q("SELECT TOTAL(van) n FROM tro_nguoi WHERE tro = 'samloc'").get().n, 4);
+    assert.equal(p.dong()[0].da, da); assert.equal(b.dong()[0].da, 0); assert.equal(m.q('SELECT da FROM nr_dk WHERE pid = ?').get(p.id).da, 7); assert.equal(m.q("SELECT TOTAL(van) n FROM tro_nguoi WHERE tro = 'samloc'").get().n, P().van.ai[P().van.g.win].pid ? 4 : 2, 'ghế tự động nhất thì ván hoàn chip, không ghi sổ');
   }
   // Tran moi van khi con khuyen mai tinh tren ca phan giu truoc (Dem La: 26 la)
   await p.post('phong/roi', { uid: p.id, tro }); m.q('UPDATE nr_km SET can = 2000').run(); const sau = p.chip();

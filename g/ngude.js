@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|Ohne Ansage beginnt
 Chặn được Sâm|Sam gestoppt von
 Người báo Sâm|Sam angesagt von
 Báo Sâm thành công|Sam-Ansage gelungen
+Ghế tự động về nhất: hoàn chip|Ein automatischer Platz war Erster: Chips erstattet
+vừa úp bài|passt
+vừa theo gà|geht mit
+vừa xem bài|schiebt
+vừa tố|erhöht
+Xem bài|Schieben
+Ngồi ngoài|Setzt aus
+thắng ván|gewinnt die Runde
+Đến lượt bạn|Du bist dran
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Tische mit zwei oder mehr echten Spielern: Echte Spieler gewinnen Chips nur voneinander; automatische Plätze zahlen nichts ein und kassieren nichts.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|Wird ein automatischer Platz Erster, bekommen alle ihre Chips zurück.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|Wird ein echter Spieler Erster, erhält er die Einsätze der echten Spieler abzüglich #% Gebühr.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|Wird ein echter Spieler Erster, erhält er die Verluste der anderen echten Spieler abzüglich #% Gebühr.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Jede übrige Karte kostet #/# des Einsatzes; gelingt einem anderen die Sam-Ansage oder scheitert deine eigene, verlierst du den ganzen Einsatz.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Sam ansagen: Du beginnst; wirst du alle Karten los, ohne geschlagen zu werden, gewinnst du den vollen Einsatz der anderen echten Spieler, sonst verlierst du.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Tische mit zwei oder mehr echten Spielern: Nur echte Spieler bekommen Karten, automatische Plätze setzen aus.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|Es geht reihum ab dem letzten Gewinner: passen, die aktuelle Erhöhung mitgehen (ohne Erhöhung kostenlos schieben) oder um # Einsatz erhöhen.
+Mỗi người đặt nhiều nhất # mức một ván.|Jeder Spieler setzt höchstens # Einsätze pro Runde.
+Chỉ còn một người chưa úp thì người đó ăn gà.|Hat nur noch ein Spieler nicht gepasst, erhält er den Pot.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|Ein Tisch mit einem echten Spieler läuft wie der private Tisch: Du wählst zuerst (Mitgehen kostet # Einsatz, Erhöhen # Einsätze), dann gehen die drei automatischen Plätze mit oder passen.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# Einsätze werden vorab reserviert; nur dein tatsächlicher Einsatz zählt, der Rest kommt nach der Runde zurück.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|Bei Zeitablauf oder Verbindungsabbruch wird geschoben, wenn keine Chips nötig sind, sonst gepasst.
 `);

@@ -280,7 +280,7 @@ const TILE = (() => {
     const x = document.createElement('p'); x.className = 'rule km-chu'; x.textContent = cau.join(' ');
     const r = [...body.querySelectorAll('.rule')].at(-1); if (r) r.after(x); else body.append(x);
   }
-  window.kmGhi = vietKm; // man phong chung (dev) ve khong qua PLAY goc
+  window.kmGhi = id => { vietHu(id); vietKm(id); }; // man phong chung (dev) ve khong qua PLAY goc
   // Tien Len, Dem La, Sam Loc, Phom tu ve lai (doi muc cuoc, chon bai, tung nuoc) khong qua PLAY: ghi lai cac dong nay sau moi lan ve. Ham nao cung tu bo qua khi dong cua no da co
   const vietLai = (ve, tro) => (...a) => { const r = ve(...a), id = tro(); if (TRO[id]) vietLuat(id); vietHu(id); vietKm(id); return r; };
   if (typeof tlRender === 'function') tlRender = vietLai(tlRender, () => tlKieu.khoa);

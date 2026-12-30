@@ -14,3 +14,10 @@
 #dlg.pb .pb-them{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#ffe9b0}
 /* Sanh ban chung Tien Len, Phom tren dien thoai ngang: nut Choi ban rieng len goc phai duoi, khong nam duoi mep */
 @media(max-height:500px) and (orientation:landscape){#dlg.pb #body>#pb-rieng{position:fixed;right:12px;bottom:8px;z-index:5}}
+/* Lieng: nut Roi ban o goc tren ban ni, o dang den luot vien vang */
+#dlg.pb.g-lieng .lg-ban>.pb-roi{align-self:flex-end;margin-right:8px}
+#dlg.pb.g-lieng .lg-luot{box-shadow:0 0 0 2px #ffd76a}
+#dlg.pb.g-lieng .lg-may{flex:1 1 0;overflow:hidden}
+#dlg.pb.g-lieng .lg-may .diem{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#dlg.pb.g-lieng #pb-san,#dlg.pb.g-lieng #pb-vao{display:block;min-width:220px;min-height:48px;margin:0 auto}
+@media (max-height:500px){#dlg.pb.g-lieng .lg-may .hang .la+.la{margin-left:-14px}}

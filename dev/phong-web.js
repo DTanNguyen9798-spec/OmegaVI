@@ -41,6 +41,8 @@
       const cu = s.d; s.d = d; s.den = performance.now() + (d.con || 0);
       const { con: _, ok: __, status: ___, cb: ____, ...phan } = d, ky = JSON.stringify(phan);
       if (ky !== s.ky) { s.ky = ky; s.ve(d, cu, s.loi); }
+      const no = d.choi && d.ket && cu && !(cu.van === d.van && cu.ket) && d.ket.find(x => x.ghe === d.toi); // van vua xong: minh no hu thi dien nhu ban mot nguoi
+      if (no?.hu) TILE.anHu(no.hu, no.dat);
       s.gio?.(Math.ceil((s.den - performance.now()) / 1000));
       gopHat(s, d.cb);
     } else {
@@ -77,7 +79,13 @@
   addEventListener('pagehide', dong);
   // Chi ten nguoi nam trong data-goc (bo dich khong dung toi); phan chu nam ngoai de duoc dich
   const ten = s => `<span data-goc>${esc(s)}</span>`;
+  // Ban co tu hai nguoi that (dev/phong-chung.js): so nguoi that, phan nguoi that ve nhat nhan o tro gop chung, va cac cau luat, cau bao dung chung
+  const soNguoi = d => d.ghe.filter(x => !x.may).length;
+  const gopNguoi = (tro, muc, n) => Math.floor(muc * n * (100 - +phePt(tro).replace(',', '.')) / 100);
+  const luatHai = (tro, rieng) => [`Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu. ${rieng.replace('%PHE%', `${phePt(tro)}% phế`)}`, 'Ghế tự động về nhất thì hoàn chip cho mọi người.'];
+  const hoan = d => !!d.ket?.some(x => x.hoan);
+  const HOAN = '<span>Ghế tự động về nhất: hoàn chip</span>';
   // Cau bao nuoc vua di (d.say cua may chu dinh ten vao chu nen khong dich duoc): lay tu nhat ky. Them 'vừa' de khoa dich khong trung cau cua LIVE
   const nuoc = d => { const n = d.nk?.at(-1); return n ? `${ten(d.ghe[n.ghe].ten)} <span>${esc(n.say.startsWith('CHẶT') ? n.say : `vừa ${n.say}`)}</span>` : ''; };
-  window.phongChung = { ten, nuoc, coPhong, mo, gui, dong, ve: () => { if (S) S.ve(S.d, S.d, S.loi); }, dang: () => !!S };
+  window.phongChung = { ten, nuoc, soNguoi, gopNguoi, luatHai, hoan, HOAN, coPhong, mo, gui, dong, ve: () => { if (S) S.ve(S.d, S.d, S.loi); }, dang: () => !!S };
 })();

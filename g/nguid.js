@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|Kalau tidak menyatakan Sam, yang jala
 Chặn được Sâm|Yang menggagalkan Sam
 Người báo Sâm|Yang menyatakan Sam
 Báo Sâm thành công|Sam berhasil
+Ghế tự động về nhất: hoàn chip|Kursi otomatis menang: chip dikembalikan
+vừa úp bài|lipat
+vừa theo gà|ikut
+vừa xem bài|cek
+vừa tố|menaikkan
+Xem bài|Cek
+Ngồi ngoài|Tidak ikut
+thắng ván|memenangkan ronde
+Đến lượt bạn|Giliran Anda
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Meja dengan dua pemain asli atau lebih: pemain asli hanya memenangkan chip satu sama lain; kursi otomatis tidak menyetor dan tidak menerima.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|Jika kursi otomatis menjadi yang pertama, chip semua orang dikembalikan.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|Pemain asli yang pertama menerima setoran para pemain asli, dikurangi komisi #%.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|Pemain asli yang pertama menerima kekalahan pemain asli lain, dikurangi komisi #%.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Setiap kartu tersisa kehilangan #/# taruhan; jika Sam pemain lain berhasil atau Sam Anda gagal, seluruh taruhan hilang.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Menyatakan Sam: Anda mulai dulu; jika kartu habis tanpa dikalahkan, Anda memenangkan seluruh taruhan pemain asli lain, jika dikalahkan Anda kalah.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Meja dengan dua pemain asli atau lebih: hanya pemain asli yang dibagi kartu, kursi otomatis tidak ikut.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|Giliran berputar dari pemenang sebelumnya: lipat, ikut kenaikan saat ini (jika belum ada yang menaikkan, cek gratis), atau naikkan # taruhan.
+Mỗi người đặt nhiều nhất # mức một ván.|Setiap pemain bertaruh paling banyak # taruhan per ronde.
+Chỉ còn một người chưa úp thì người đó ăn gà.|Jika hanya satu pemain yang belum lipat, pemain itu mengambil pot.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|Meja dengan satu pemain asli dimainkan seperti meja pribadi: Anda memilih dulu (ikut menambah # taruhan, naikkan menambah # taruhan), lalu tiga kursi otomatis ikut atau lipat.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# taruhan ditahan di muka; hanya yang Anda pertaruhkan yang dihitung, sisanya dikembalikan setelah ronde.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|Waktu habis atau koneksi putus: cek jika tidak perlu menambah chip, jika perlu maka lipat.
 `);

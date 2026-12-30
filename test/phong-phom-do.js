@@ -1,9 +1,10 @@
 // Do Phom o phong chung khi nhieu nguoi that thong dong: biet bai nhau, tha la cho nguoi ngoi sau an, giu lai la ghe may an duoc. Moi van bon nha gop, nhat nhan 3,8.
 // Cach choi duoi day chi la mot cach thong dong don gian nen so do la muc THAP NHAT ho dat duoc. Chay: node test/phong-phom-do.js [so van]
-const { hopLuat } = require('../choi.js');
+// moi: thu ve theo luat dang dung (dev/phong-chung.js: tu hai nguoi that thi chi an phan gop cua nhau); thu: ghe may gop nhu ban mot nguoi
+const { hopLuat } = require('../choi.js'), { tinhTien } = require('../dev/phong-chung.js'), noi = require('../dev/phong-phom.js');
 const L = hopLuat('({ pmDeal, pmTake, pmDiscard, pmDiscards, pmBotStep, pmBotEat, pmBotPick, pmView, pmEatable, pmCanEat, pmBest, pmDrop, pmHope, pmU, pmV, pmKey, pmPrize })');
 function do_(doi, van, hat = 1, { mo = 2, chan = 14 } = {}) {
-  let x = hat; const rnd = n => (x = (x * 48271) % 2147483647) % n, T = p => doi.includes(p); let thang = 0, truoc = 0;
+  let x = hat; const rnd = n => (x = (x * 48271) % 2147483647) % n, T = p => doi.includes(p); let thang = 0, truoc = 0, moi = 0;
   const kem = (h, e, table) => { const b = L.pmBest(h, e, table); return b.pts + (b.mom ? 30 : 0); };
   // Loi cho nguoi sau (cung nhom) neu an c: diem le giam bao nhieu
   const loi = (g, p, c) => {
@@ -33,10 +34,10 @@ function do_(doi, van, hat = 1, { mo = 2, chan = 14 } = {}) {
     const la = []; for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) la.push([r, s]);
     for (let i = 51; i; i--) { const j = rnd(i + 1); [la[i], la[j]] = [la[j], la[i]]; }
     const g = L.pmDeal(100, truoc, la); while (!g.done) T(g.turn) && doi.length > 1 ? nuoc(g) : L.pmBotStep(g);
-    thang += T(g.winner); truoc = g.winner;
+    thang += T(g.winner); for (const p of doi) moi += tinhTien(noi, g, p, 100, undefined, [0, 1, 2, 3].map(T)).tra; truoc = g.winner;
   }
-  const p = thang / van, he = L.pmPrize(100) / 100 / doi.length; return { doi, van, thang: p, thu: p * he, saiSo: 2 * he * Math.sqrt(p * (1 - p) / van) };
+  const p = thang / van, he = L.pmPrize(100) / 100 / doi.length; return { doi, van, thang: p, thu: p * he, moi: moi / van / 100 / doi.length, saiSo: 2 * he * Math.sqrt(p * (1 - p) / van) };
 }
 module.exports = { do_ };
 if (require.main === module && !process.env.NODE_TEST_CONTEXT) for (const doi of [[0], [0, 1], [0, 2], [0, 1, 2], [0, 1, 2, 3]]) { const r = do_(doi, +process.argv[2] || 3000);
-  console.log(`${doi.length} người thật (ghế ${doi.join(', ')}): cả nhóm thu về ${(r.thu * 100).toFixed(1)}% ± ${(r.saiSo * 100).toFixed(1)}`); }
+  console.log(`${doi.length} người thật (ghế ${doi.join(', ')}): đang dùng ${(r.moi * 100).toFixed(1)}%, luật cũ ${(r.thu * 100).toFixed(1)}% ± ${(r.saiSo * 100).toFixed(1)}`); }

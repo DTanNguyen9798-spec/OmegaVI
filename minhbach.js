@@ -48,7 +48,7 @@ function doVan(q, moc, banThem) {
     for (const x of q(`WITH ${LIVE} SELECT tro, tile, pid, COUNT(*) n, TOTAL(dat) d FROM h GROUP BY tro, tile, pid`).all(ds, ban)) gop(cua(khoaLive(x)), x);
   }
   // Phong choi chung (dev/phong.js): chi van co MOT nguoi that, con lai la ghe may, moi la an thua voi nha nhu ban mot nguoi. Van tu hai nguoi that
-  // thi chip chay giua ho voi nhau (bon nguoi thi ca ban luc nao cung thu ve dung 95%), gop vao se sai ti le voi nha. nguoi ghi luc chia: xoa tai khoan khong bien van hai nguoi thanh van mot nguoi
+  // thi chip chay giua ho voi nhau (dev/phong-chung.js), gop vao se sai ti le voi nha. nguoi ghi luc chia: xoa tai khoan khong bien van hai nguoi thanh van mot nguoi
   if (q("SELECT 1 FROM pragma_table_info('pb_van') WHERE name = 'nguoi'").get()) {
     const chung = JSON.parse(q('SELECT json FROM config').get().json).tile || {};
     for (const x of q(`WITH ${M}, v AS (SELECT p.tro, n.tile, n.pid, n.dat d, n.tra t FROM pb_van_ng n JOIN pb_van p ON p.van = n.van JOIN m ON m.tro = p.tro

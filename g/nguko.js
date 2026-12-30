@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|선언하지 않으면 먼저 내는 
 Chặn được Sâm|삼을 막은 사람
 Người báo Sâm|삼 선언한 사람
 Báo Sâm thành công|삼 선언 성공
+Ghế tự động về nhất: hoàn chip|자동 좌석이 1등: 칩 환불
+vừa úp bài|폴드
+vừa theo gà|콜
+vừa xem bài|체크
+vừa tố|레이즈
+Xem bài|체크
+Ngồi ngoài|불참
+thắng ván|승리
+Đến lượt bạn|내 차례
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|실제 플레이어가 2명 이상인 테이블: 실제 플레이어끼리만 칩을 주고받으며, 자동 좌석은 내지도 받지도 않습니다.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|자동 좌석이 1등이면 모두에게 칩을 환불합니다.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|1등한 실제 플레이어는 실제 플레이어들이 낸 칩에서 수수료 #%를 뺀 만큼 받습니다.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|1등한 실제 플레이어는 다른 실제 플레이어가 잃은 칩에서 수수료 #%를 뺀 만큼 받습니다.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|남은 카드 한 장마다 베팅의 #/#을 잃으며, 다른 사람의 삼이 성공하거나 내 삼이 실패하면 전액을 잃습니다.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|삼 선언: 먼저 내기 시작해 아무에게도 막히지 않고 카드를 다 내면 다른 실제 플레이어의 베팅 전액을 얻고, 막히면 집니다.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|실제 플레이어가 2명 이상인 테이블: 실제 플레이어에게만 카드를 돌리고 자동 좌석은 빠집니다.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|지난 판 승자부터 돌아가며 폴드, 현재 레이즈에 콜(레이즈가 없으면 무료 체크), 또는 # 단위 레이즈를 합니다.
+Mỗi người đặt nhiều nhất # mức một ván.|한 사람은 한 판에 최대 # 단위까지 베팅합니다.
+Chỉ còn một người chưa úp thì người đó ăn gà.|폴드하지 않은 사람이 한 명뿐이면 그 사람이 팟을 가져갑니다.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|실제 플레이어가 1명인 테이블은 개인 테이블과 같습니다: 먼저 선택하면(콜은 # 단위, 레이즈는 # 단위 추가) 자동 세 자리가 콜하거나 폴드합니다.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# 단위를 미리 보관하며, 실제 베팅한 만큼만 계산하고 나머지는 판이 끝나면 돌려줍니다.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|시간 초과나 연결 끊김: 추가 칩이 필요 없으면 체크, 필요하면 폴드합니다.
 `);

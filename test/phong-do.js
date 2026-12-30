@@ -8,7 +8,7 @@ const gieo = x => n => (x = (x * 48271) % 2147483647) % n;
 
 async function mo(t, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-')), tao = taoDev, tro = 'tienlen') {
   let gio = Date.now(), dong = false;
-  const app = tao({ dir, limits: { register: 1000, login: 1000, loginIp: 1000, loginName: 1000 }, phong: { demla: true, samloc: true, phom: true, tick: 0, nay: () => gio, gom: 200, cho: 2000, luot: 1000, mayIt: 100, mayNhieu: 100, mat: 3000, ket: 300, ngoi: 20000, rnd: gieo(7) } });
+  const app = tao({ dir, limits: { register: 1000, login: 1000, loginIp: 1000, loginName: 1000 }, phong: { tick: 0, nay: () => gio, gom: 200, cho: 2000, luot: 1000, mayIt: 100, mayNhieu: 100, mat: 3000, ket: 300, ngoi: 20000, rnd: gieo(7) } });
   const tat = async () => { if (!dong) { dong = true; app.server.closeAllConnections(); await app.close(); } };
   t.after(async () => { await tat(); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {} });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const g = `http://127.0.0.1:${app.server.address().port}`;

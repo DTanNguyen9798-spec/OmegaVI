@@ -3,6 +3,7 @@
 //
 // Bo noi: { tro, soGhe, may: [biet danh], coc(muc) chip giu moi nguoi moi van, tra(g, ghe, muc, tile) chip tra lai khi xong, chia(muc, gheTruoc|null, rnd, [ghe co nguoi that]) -> g,
 //   luot(g) -> ghe, xong(g), thang(g) -> ghe di truoc van sau, di(g, ghe, lenh) -> cau thong bao | null neu sai, tuDong(g, ghe) -> lenh, xem(g, ghe|null),
+//   dat(g, ghe, muc) chip cuoc that neu it hon chip giu truoc (phan du tra lai), theoLa, tuGop, mat: xem dev/phong-chung.js (tien cua van tu hai nguoi that),
 //   kmMotNguoi: van co tu hai nguoi that thi khong tinh vao dieu kien cuoc cua khuyen mai (khongTinhKm) va nhiem vu }
 //
 // Pha cua phong: 'cho' (doi nguoi bam San sang), 'choi', 'ket' (xem ket qua). Van dang choi giu danh sach nguoi RIENG (van.ai): roi ban hay nguoi moi vao
@@ -13,12 +14,12 @@
 // (duong 'hat'), noi theo thu tu ghe. Van dang choi: hat va day so chi nam trong bo nho, khong nam trong co so du lieu hay cau tra loi nao, vi biet hat la biet bai ca ban.
 // Hat chi ghi ra cung giao dich tra chip, luc ban da lat bai; van bi ngat thi khong mo hat. Bien lai chi co so ghe, khong co ten hay ma so nguoi khac.
 const crypto = require('node:crypto');
-const { bam, soDan } = require('../congbang.js'), { PHIEN } = require('../tinhlai.js');
+const { bam, soDan } = require('../congbang.js'), { PHIEN } = require('../tinhlai.js'), { tinhTien, soNguoi } = require('./phong-chung.js');
 
 const N = { tick: 200, gom: 3000, cho: 20000, luot: 25000, mayIt: 900, mayNhieu: 1700, mat: 10000, ket: 5000, ngoi: 90000 };
 const TOI_DA_PHONG = 200, GIU = 30 * 864e5; // bien lai giu 30 ngay nhu choi_van
 
-function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = () => undefined, chan = () => {}, nha = () => {}, traVe = () => {}, baoTri = () => {}, skTien = () => {}, countPlays = () => {}, noi: ds, lim = null, khongTinhKm = (pid, lam) => lam(), thoi = {}, rnd = null, nay = Date.now }) {
+function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = () => undefined, chan = () => {}, nha = () => {}, traVe = () => {}, baoTri = () => {}, skTien = () => {}, countPlays = () => {}, noi: ds, lim = null, khongTinhKm = (pid, lam) => lam(), huCua = () => null, rutHu = () => 0, onHu = () => {}, thoi = {}, rnd = null, nay = Date.now }) {
   const T = { ...N, ...thoi }, { db, q, tx } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   const NOI = Object.fromEntries(ds.map(x => [x.tro, x]));
   db.exec('CREATE TABLE IF NOT EXISTS pb_coc(van TEXT NOT NULL, pid INTEGER NOT NULL, tro TEXT NOT NULL, muc INTEGER NOT NULL, coc INTEGER NOT NULL, luc INTEGER NOT NULL, PRIMARY KEY(van, pid)) WITHOUT ROWID');
@@ -32,6 +33,8 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     CREATE TRIGGER IF NOT EXISTS pb_van_xoatk AFTER DELETE ON players BEGIN DELETE FROM pb_van_ng WHERE pid = OLD.id; END;`);
   // nguoi: so ghe nguoi that luc chia (khong phai ma so). minhbach.js va cansoi-phong.js can no: dong pb_van_ng cua tai khoan da xoa khong con de dem
   if (!q("SELECT 1 FROM pragma_table_info('pb_van') WHERE name = 'nguoi'").get()) db.exec('ALTER TABLE pb_van ADD COLUMN nguoi INTEGER');
+  // hu: phan no hu (nam trong tra), huThu: so thu may trong day so cua van la luot rut hu cua nguoi do, huMuc: muc hu luc chia
+  if (!q("SELECT 1 FROM pragma_table_info('pb_van_ng') WHERE name = 'hu'").get()) db.exec('ALTER TABLE pb_van_ng ADD COLUMN hu INTEGER NOT NULL DEFAULT 0; ALTER TABLE pb_van_ng ADD COLUMN huThu INTEGER; ALTER TABLE pb_van_ng ADD COLUMN huMuc TEXT');
   // rnd: chi test truyen, de hat (va bai) co dinh
   const moiSau = () => { const hat = rnd ? Array.from({ length: 64 }, () => rnd(16).toString(16)).join('') : crypto.randomBytes(32).toString('hex'); return { van: `phong:${crypto.randomUUID()}`, hat, camKet: bam(hat) }; };
   let donLuc = 0;
@@ -44,11 +47,11 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
   const live = (pid, so) => q('UPDATE so_du SET live = live + ? WHERE pid = ?').run(so, pid);
 
   // ---- Chip ----
-  function giu(p, x, van, tro, muc, ghe, tile, hat) { // goi trong giao dich
+  function giu(p, x, van, tro, muc, ghe, tile, hat, hu) { // goi trong giao dich
     const cu = JSON.parse(p.w), w = structuredClone(cu), coc = NOI[tro].coc(muc);
     w.chip -= coc;
     q('INSERT INTO pb_coc VALUES(?, ?, ?, ?, ?, ?)').run(van, p.id, tro, muc, coc, x);
-    q('INSERT INTO pb_van_ng(pid, van, luc, ghe, dat, tile, hat) VALUES(?, ?, ?, ?, ?, ?, ?)').run(p.id, van, x, ghe, coc, tile ?? null, hat ?? null);
+    q('INSERT INTO pb_van_ng(pid, van, luc, ghe, dat, tile, hat, huMuc) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, van, x, ghe, coc, tile ?? null, hat ?? null, hu ? JSON.stringify(hu) : null);
     live(p.id, coc); store.lyDo?.(p.id, 'chip', -coc, `van:${tro}`, van); chot(p, cu, w); putW(p, w);
   }
   // Hoan coc cua mot van (null: moi van dang treo, luc mo may). Tai khoan da xoa thi chi don dong coc
@@ -70,27 +73,34 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
 
   function chotVan(P) {
     const v = P.van, noi = NOI[P.tro], cfg = publicCfg(), ket = [];
-    const boKm = noi.kmMotNguoi && v.ai.filter(a => a.pid).length > 1;
+    const boKm = noi.kmMotNguoi && soNguoi(v.nguoi) > 1, coc = noi.coc(P.muc), tin = [];
     tx(() => { v.ai.forEach((a, i) => {
-      const tra = a.pid ? noi.tra(v.g, i, P.muc, a.tile) : 0, coc = noi.coc(P.muc);
-      ket.push({ ghe: i, lai: a.pid ? tra - coc : noi.tra(v.g, i, P.muc) - coc });
+      const { dat, tra, so: ghiSo, hoan } = tinhTien(noi, v.g, i, P.muc, a.tile, v.nguoi);
+      // Hu rut sau ket qua, tu day so da cam ket; van hoan chip khong co cuoc nen khong rut
+      const huThu = a.hu && ghiSo[0] > 0 ? v.rut.length + 1 : null, hu = huThu ? rutHu(P.tro, a.hu, ghiSo[0], tra, v.r) : 0;
+      ket.push({ ghe: i, lai: tra - dat, ...(hu && { hu, dat }), ...(hoan && { hoan }) });
       if (!a.pid) return;
       const p = nguoiRow(a.pid);
       if (p && q('SELECT 1 FROM pb_coc WHERE van = ? AND pid = ?').get(v.id, a.pid)) {
-        const cu = JSON.parse(p.w), w = structuredClone(cu), truoc = w.played, them = Math.min(tra, Number.MAX_SAFE_INTEGER - w.chip);
-        w.chip += them; w.played++; w.log = [[P.tro, tra - coc], ...(w.log || [])].slice(0, 20);
-        const so = w.so?.[P.tro] || [0, 0, 0]; w.so = { ...w.so, [P.tro]: [so[0] + coc, so[1] + them, so[2] + 1] };
+        const cu = JSON.parse(p.w), w = structuredClone(cu), truoc = w.played, them = Math.min(coc - dat + tra + hu, Number.MAX_SAFE_INTEGER - w.chip);
+        w.chip += them;
+        if (!hoan) { w.played++; w.log = [[P.tro, tra + hu - dat], ...(w.log || [])].slice(0, 20); }
+        const so = w.so?.[P.tro] || [0, 0, 0]; if (!hoan) w.so = { ...w.so, [P.tro]: [so[0] + ghiSo[0], so[1] + ghiSo[1] + hu, so[2] + 1] };
         w.prog ||= {}; if (!boKm) skTien(w.prog, cfg.promos, P.tro); countPlays(truoc, w);
-        live(a.pid, -coc); if (them) { store.lyDo?.(a.pid, 'chip', them, `van:${P.tro}`, v.id); traVe(a.pid, them, v.luc); }
+        live(a.pid, -coc); if (them) store.lyDo?.(a.pid, 'chip', them, `van:${P.tro}`, v.id);
+        // Gioi han tu dat: phan giu truoc ma khong cuoc thi go khoi tong cuoc trong ngay; no hu khong tinh la thang
+        const du = hoan ? coc : coc - dat; if (du) nha(a.pid, du, v.luc);
+        if (!hoan && tra) traVe(a.pid, tra, v.luc);
         const ghi = () => { chot(p, cu, w); putW(p, w); }; boKm ? khongTinhKm(a.pid, ghi) : ghi();
-        q('UPDATE pb_van_ng SET tra = ? WHERE pid = ? AND van = ?').run(them, a.pid, v.id);
+        q('UPDATE pb_van_ng SET dat = ?, tra = ?, hu = ?, huThu = ? WHERE pid = ? AND van = ?').run(dat, tra + hu, hu, huThu, a.pid, v.id);
+        if (hu) tin.push([a.ten, P.tro, hu]);
       }
       q('DELETE FROM pb_coc WHERE van = ? AND pid = ?').run(v.id, a.pid);
     });
       const { hand: _, ...kq } = noi.xem(v.g, null); // dung nhung gi ca ban vua thay luc lat bai, kem cac nuoc da di
-      q('UPDATE pb_van SET hat = ?, hatKhach = ?, rut = ?, kq = ? WHERE van = ?').run(v.hat, v.hatKhach, JSON.stringify(v.rut), JSON.stringify({ ...kq, truoc: v.truoc, nuoc: v.nuoc }), v.id);
+      q('UPDATE pb_van SET hat = ?, hatKhach = ?, rut = ?, kq = ? WHERE van = ?').run(v.hat, v.hatKhach, JSON.stringify(v.rut), JSON.stringify({ ...kq, truoc: v.truoc, nuoc: v.nuoc, nguoi: v.nguoi }), v.id);
     });
-    v.ket = ket;
+    v.ket = ket; tin.forEach(x => onHu(...x));
   }
 
   // ---- Ghe ----
@@ -130,7 +140,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
         let ly = !p || p.locked ? 'Tài khoản đang bị khóa.' : JSON.parse(p.w).chip < coc ? 'Không đủ chip cho mức bàn này.' : '';
         if (!ly) {
           db.exec('SAVEPOINT pb');
-          try { const tile = tileCua(cfg, s.pid, P.tro); chan(s.pid, coc, coc); giu(p, t, id, P.tro, P.muc, i, tile, s.hat); db.exec('RELEASE pb'); ai[i] = { pid: s.pid, ten: s.ten, tile, hat: s.hat }; }
+          try { const tile = tileCua(cfg, s.pid, P.tro), hu = huCua(cfg, P.tro, tile); chan(s.pid, coc, coc); giu(p, t, id, P.tro, P.muc, i, tile, s.hat, hu); db.exec('RELEASE pb'); ai[i] = { pid: s.pid, ten: s.ten, tile, hu, hat: s.hat }; }
           catch (e) { db.exec('ROLLBACK TO pb; RELEASE pb'); if (!(e instanceof Err)) throw e; ly = e.message; }
         }
         if (ly) dungDay(P, i, ly);
@@ -146,7 +156,7 @@ function taoPhong({ store, Err, player, publicCfg, chot, putW, mucDs, tileCua = 
     P.thongBao = '';
     const so = soDan(hat, hatKhach), rut = [], r = n => { const v = so(rut.length, n); rut.push([n, v]); return v; };
     let g; try { g = noi.chia(P.muc, truoc < 0 ? null : truoc, r, ai.map(a => !!a.pid)); } catch (e) { hoan(id); throw e; } // da tru chip ma chua co van: tra lai ngay
-    P.van = { id, luc: t, ai, g, hat, hatKhach, rut, truoc: truoc < 0 ? null : truoc, nuoc: [], buoc: 0, nk: [], han: 0, may: 0 };
+    P.van = { id, luc: t, ai, nguoi: ai.map(a => !!a.pid), g, hat, hatKhach, rut, r, truoc: truoc < 0 ? null : truoc, nuoc: [], buoc: 0, nk: [], han: 0, may: 0 };
     P.pha = 'choi'; tatCa();
     henLuot(P, t);
   }

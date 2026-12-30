@@ -1,6 +1,6 @@
 // Phong choi chung Phom (chi DEV, dev/phong-phom.js): luat va tien y het ban mot nguoi (NHIEU.phom o choi.js), giau bai, chip vao ra dung mot lan, khong day dieu kien khuyen mai
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { NHIEU, hopLuat } = require('../choi.js'), { dongGoi } = require('../dong-goi.js'), { mo, gieo } = require('./phong-do.js'), { do_ } = require('./phong-phom-do.js');
+const { create } = require('../server.js'), { NHIEU, hopLuat } = require('../choi.js'), { dongGoi } = require('../dong-goi.js'), { mo, gieo } = require('./phong-do.js'), { do_ } = require('./phong-phom-do.js');
 const noi = require('../dev/phong-phom.js'), J = x => JSON.parse(JSON.stringify(x)), key = c => c[0] * 4 + c[1], { pmDiscards, pmEatable } = hopLuat('({ pmDiscards, pmEatable })');
 const LENH = { draw: { viec: 'boc' }, eat: { viec: 'an' } };
 
@@ -62,8 +62,8 @@ test('Phỏm: hai người chơi trọn ván ở máy chủ, chỉ thấy bài m
   await m.xong(); assert.equal(m.coc(), 0);
   const kiem = () => { for (const [i, x] of ds.entries()) {
     const k = v.ai.findIndex(y => y.pid === x.uid), lai = v.ket.find(y => y.ghe === k).lai, w = JSON.parse(m.app.q('SELECT w FROM players WHERE id = ?').get(x.uid).w);
-    assert.equal(lai, v.g.winner === k ? 280 : -100); assert.equal(x.chip(), truoc[i] + lai); assert.equal(x.live(), 0); assert.equal(x.lech(), lech[i]); assert.deepEqual(w.log[0], ['phom', lai]); assert.equal(w.played, 1);
-    assert.deepEqual(J(m.app.q("SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = 'phom'").get(x.uid)), { dat: 100, tra: 100 + lai, van: 1 });
+    const hoan = !v.ai[v.g.winner].pid; assert.equal(lai, hoan ? 0 : v.g.winner === k ? 90 : -100); assert.equal(x.chip(), truoc[i] + lai); assert.equal(x.live(), 0); assert.equal(x.lech(), lech[i]); assert.equal(w.played, hoan ? 0 : 1); if (!hoan) assert.deepEqual(w.log[0], ['phom', lai]);
+    assert.deepEqual(J(m.app.q("SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = 'phom'").get(x.uid)), hoan ? { dat: 0, tra: 0, van: 0 } : { dat: 100, tra: 100 + lai, van: 1 });
   } };
   kiem(); for (let i = 0; i < 30; i++) await m.buoc(); kiem();
 });
@@ -83,11 +83,11 @@ test('Phỏm: thiếu chip, mức lạ, trò đóng thì không vào; mức tr�
   m.app.q("UPDATE config SET json = json_set(json, '$.off', json('[\"phom\"]'))").run(); assert.equal((await a.vao()).st, 403); m.app.q("UPDATE config SET json = json_set(json, '$.off', json('[]'))").run();
   m.app.q("INSERT INTO nr_tile_tk(pid, tro, muc) VALUES(?, 'phom', 85)").run(b.uid);
   await a.vao(); await b.vao(); await m.chia(); const v = m.phong()[0].van, k = x => v.ai.findIndex(y => y.pid === x.uid); assert.equal(v.ai[k(a)].tile, undefined); assert.equal(v.ai[k(b)].tile, 85); await m.xong();
-  for (const [x, thuong] of [[a, 380], [b, 340]]) assert.equal(v.ket.find(y => y.ghe === k(x)).lai, (v.g.winner === k(x) ? thuong : 0) - 100);
+  for (const [x, thuong] of [[a, 190], [b, 170]]) assert.equal(v.ket.find(y => y.ghe === k(x)).lai, !v.ai[v.g.winner].pid ? 0 : (v.g.winner === k(x) ? thuong : 0) - 100);
 });
 
 test('Phòng chung theo lượt: ván từ hai người thật không cộng điều kiện cược hay nhiệm vụ; một người với ghế tự động thì cộng như bản một người', async t => {
-  for (const tro of ['phom', 'samloc', 'tienlen', 'demla']) {
+  for (const tro of ['phom', 'samloc', 'tienlen', 'demla', 'lieng']) {
     const m = await mo(t, undefined, undefined, tro), a = await m.nguoi('lan_1'), b = await m.nguoi('binh_2'), c = await m.nguoi('cuc_3');
     m.app.q("UPDATE config SET json = json_set(json, '$.promos', json(?))").run(JSON.stringify([{ id: 'nv1', type: 'mission', name: 'Thử', on: true, target: 5, amount: 1, reward: 'chip' }]));
     for (const x of [a, b, c]) m.app.q('INSERT INTO nr_dk(pid, can, da) VALUES(?, 1000000, 0) ON CONFLICT(pid) DO UPDATE SET can = 1000000, da = 0').run(x.uid);
@@ -97,14 +97,8 @@ test('Phòng chung theo lượt: ván từ hai người thật không cộng đi
   }
 });
 
-test('Phỏm: ba người biết bài nhau thu về trên 100%, bốn người thì đúng 95% (vì vậy phòng chung Phỏm tắt sẵn)', () => {
-  const ba = do_([0, 1, 2], 700), bon = do_([0, 1, 2, 3], 30); assert.ok(ba.thu - ba.saiSo > 1, JSON.stringify(ba)); assert.equal(Math.round(bon.thu * 1000), 950);
-});
-
-test('Phỏm phòng chung tắt sẵn ở máy chủ và ở trang; Liêng chưa có', async t => {
-  const m = await mo(t, undefined, o => taoDev({ ...o, phong: { ...o.phong, phom: undefined } }), 'phom'), a = await m.nguoi('lan_1'); assert.equal((await a.vao()).st, 404); assert.equal((await a.c('POST', 'phong/vao', { uid: a.uid, tro: 'lieng', muc: 100 })).st, 404);
-  const web = fs.readFileSync(path.join(__dirname, '../dev/phong-phom-web.js'), 'utf8'); assert.match(web, /const MO_PHOM = false;/);
-  const html = await (await fetch(`http://127.0.0.1:${m.app.server.address().port}/`)).text(); assert.match(html, /dev\/phong-phom-web\.js/);
+test('Phỏm: ba người biết bài nhau, theo cách góp của ghế máy thì trên 100%, theo luật đang dùng thì không quá 100%; bốn người đúng 95%', () => {
+  const ba = do_([0, 1, 2], 700), bon = do_([0, 1, 2, 3], 30); assert.ok(ba.thu - ba.saiSo > 1, JSON.stringify(ba)); assert.ok(ba.moi <= 1, JSON.stringify(ba)); assert.equal(Math.round(bon.moi * 1000), 950);
 });
 
 test('LIVE: gói đóng không có phòng chung Phỏm', async t => {

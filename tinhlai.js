@@ -12,10 +12,11 @@ function tepLuat() { // [ten, ma] cua moi tep nap() dua vao hop luat, tru cach c
 // Phan dau tep, tu dau toi truoc moc: chi co luat, khong co viec cua may chu
 function phanDau(f, moc) { const s = doc(f), i = s.indexOf(moc); if (i < 0) throw new Error(`${f}: không thấy mốc ${JSON.stringify(moc)}`); return s.slice(0, i); }
 const CJS = {
-  choi: `${phanDau('choi.js', '\nfunction taoChoi(')}\nmodule.exports = { LUAT, NHIEU, MAY_BAI, voiNguon, theoTile, tongDat, xemVan, rutHu };`,
+  choi: `${phanDau('choi.js', '\nfunction taoChoi(')}\nmodule.exports = { LUAT, NHIEU, MAY_BAI, voiNguon, theoTile, tongDat, xemVan, rutHu/*{DEV*/, tron/*LIVE:}*/ };`,
   live: `${phanDau('live.js', '\nconst BANG = `')}\nmodule.exports = { LUAT, xepLaiShoe };`,
 /*{DEV*/  vong: doc('dev/banchung-luat.js'), // vong chung cua Tai Xiu, Bau Cua, Dua Thu, Lo To
-  phongTienlen: doc('dev/phong-tienlen.js').replace(/\bhopLuat\b/g, 'L'), // phong choi chung: chia bai va tung nuoc
+  phongChung: doc('dev/phong-chung.js'), // phong choi chung: tien cua van, roi chia bai va tung nuoc cua moi tro
+  ...Object.fromEntries([['phongTienlen', 'tienlen'], ['phongDemla', 'demla'], ['phongSamloc', 'samloc'], ['phongPhom', 'phom'], ['phongLieng', 'lieng']].map(([k, f]) => [k, doc(`dev/phong-${f}.js`).replace(/\bhopLuat\b/g, 'L')])),
 /*LIVE:}*/};
 // choi.js, live.js doc luat bang L('bieu thuc'). Trang cam eval (CSP) nen moi bieu thuc viet san thanh mot ham
 const BIEU = [...new Set(['VT', 'tnVan', 'ncVan', ...Object.values(CJS).flatMap(s => [...s.matchAll(/\bL\((['"])((?:(?!\1)[^\\\n])+)\1\)/g)].map(m => m[2]))])];

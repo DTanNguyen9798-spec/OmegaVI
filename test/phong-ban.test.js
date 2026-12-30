@@ -1,17 +1,17 @@
 // Phong choi chung theo luot (chi DEV, dev/phong*.js): ghep ban, giau bai, chip bao toan qua roi ban, mat mang, tat may giua van, khoa, bao tri. LIVE khong co gi.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create, blank } = require('../server.js'), { dongGoi } = require('../dong-goi.js'), { mo, MK, CHIP } = require('./phong-do.js');
-const thuong = muc => muc * 4 - Math.floor(muc * 4 * 5 / 100);
 
 // Sau mot van: tong tien doi dung bang so sach, khong ai lech so, khong con coc
 function kiem(m, ds, truoc, lechCu, muc = 100) {
   const P = m.phong()[0] , v = P.van;
   assert.equal(m.coc(), 0);
   for (const [i, x] of ds.entries()) {
-    const k = v.ai.findIndex(a => a.pid === x.uid), tra = v.g.win === k ? thuong(muc) : 0;
+    // Mot nguoi: ga bon nha. Tu hai nguoi that: chi phan gop cua nguoi that; ghe may ve nhat thi hoan chip, khong ghi so dem
+    const k = v.ai.findIndex(a => a.pid === x.uid), hoan = ds.length > 1 && !v.ai[v.g.win].pid, tra = hoan ? muc : v.g.win === k ? muc * (ds.length > 1 ? ds.length : 4) * .95 : 0;
     assert.equal(x.chip(), truoc[i] - muc + tra, x.ten);
     assert.equal(x.live(), 0); assert.equal(x.lech(), lechCu[i], 'so du lệch');
-    assert.deepEqual({ ...m.app.q("SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = 'tienlen'").get(x.uid) }, { dat: muc, tra, van: 1 });
+    assert.deepEqual({ ...m.app.q("SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = 'tienlen'").get(x.uid) }, hoan ? { dat: 0, tra: 0, van: 0 } : { dat: muc, tra, van: 1 });
   }
 }
 
@@ -73,7 +73,7 @@ test('rời bàn giữa ván và mất kết nối: lượt được đánh tự
   await m.chay(() => m.coc() === 0);
   const g = m.coc(); assert.equal(g, 0);
   const tong = a.chip() + b.chip();
-  assert.ok(tong === truoc[0] + truoc[1] - 200 || tong === truoc[0] + truoc[1] - 200 + thuong(100));
+  assert.ok([0, -10].includes(tong - truoc[0] - truoc[1]), 'máy nhất thì hoàn, người nhất thì chỉ mất phế 5% của 200');
   for (const [i, x] of [a, b].entries()) { assert.equal(x.live(), 0); assert.equal(x.lech(), lech[i]); }
   await m.chay(() => !m.phong().length); // khong con ai thi dep ban
 });

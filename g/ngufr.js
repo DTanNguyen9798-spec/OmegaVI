@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|Sans annonce, le premier à jouer est
 Chặn được Sâm|Sam contré par
 Người báo Sâm|Annonceur du Sam
 Báo Sâm thành công|Sam réussi
+Ghế tự động về nhất: hoàn chip|Une place automatique est première : jetons remboursés
+vừa úp bài|se couche
+vừa theo gà|suit
+vừa xem bài|parole
+vừa tố|relance
+Xem bài|Parole
+Ngồi ngoài|Ne joue pas
+thắng ván|gagne la main
+Đến lượt bạn|À votre tour
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Tables avec au moins deux joueurs réels : les joueurs réels ne gagnent des jetons qu'entre eux ; les places automatiques ne misent pas et n'encaissent rien.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|Si une place automatique termine première, tout le monde est remboursé.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|Le joueur réel premier reçoit les mises des joueurs réels, moins #% de commission.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|Le joueur réel premier encaisse les pertes des autres joueurs réels, moins #% de commission.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Chaque carte restante coûte #/# de la mise ; si l'annonce Sam d'un autre réussit ou si la vôtre échoue, vous perdez toute la mise.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Annoncer Sam : vous commencez ; si vous posez toutes vos cartes sans être battu, vous gagnez la mise entière des autres joueurs réels, sinon vous perdez.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Tables avec au moins deux joueurs réels : seuls les joueurs réels reçoivent des cartes, les places automatiques ne jouent pas.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|Le tour part du dernier gagnant : se coucher, suivre la relance en cours (sans relance, parole gratuite) ou relancer de # mise.
+Mỗi người đặt nhiều nhất # mức một ván.|Chaque joueur mise au plus # mises par main.
+Chỉ còn một người chưa úp thì người đó ăn gà.|S'il ne reste qu'un joueur non couché, il prend le pot.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|Une table avec un seul joueur réel se joue comme la table privée : vous choisissez d'abord (suivre ajoute # mise, relancer ajoute # mises), puis les trois places automatiques suivent ou se couchent.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# mises sont bloquées d'avance ; seul ce que vous misez compte, le reste est rendu après la main.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|Temps écoulé ou déconnexion : parole si aucun jeton n'est requis, sinon vous vous couchez.
 `);

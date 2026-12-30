@@ -6,6 +6,10 @@
 
 | Ngày | Quyết định | Lý do | Đổi lại |
 |---|---|---|---|
+| 30/12 | DEV, câu 18: bàn phòng từ hai người thật thì người thật chỉ ăn chip của nhau. Người thật nhất thì nhận phần góp (Đếm Lá, Sâm Lốc: phần thua) của người thật, trừ phế; ghế tự động nhất thì hoàn chip, ván đó không tính cược, hoa hồng, hũ. Bàn một người thật giữ như cũ | Trước đó 2-3 người biết bài nhau thu về 106-129% tiền cọc; nay cả nhóm không thể quá 100% ở mọi kết quả ván | Được |
+| 30/12 | DEV: bật phòng Đếm Lá, Sâm Lốc, Phỏm | Đo lại sau khi đổi luật: không nhóm nào quá 100% (số ở `docs/cloud/hang-cho.md`) | Được |
+| 30/12 | DEV, câu 19: phòng Liêng nhiều người. Gà 1 mức, đi vòng từ người thắng ván trước; úp, theo hoặc tố thêm 1 mức, mỗi người nhiều nhất 4 mức một ván; giữ trước 4 mức, tính đúng số đã cược, trả phần dư; người thắng nhận 95% gà. Từ hai người thật thì ghế tự động không được chia bài; một người thật thì y như bàn riêng | Dễ hiểu, có trần nên biết trước mất tối đa bao nhiêu. Đã thử cho máy tố nhiều vòng: người chơi giỏi thu 103-118%, nên không dùng | Được |
+| 30/12 | DEV: nổ hũ ở phòng chung chỉ có ở Phỏm, cùng mức và cùng trần 99% với bàn riêng, rút từ dãy số đã cam kết; ván hoàn chip không rút | Bốn trò phòng còn lại nằm trong `CAM_HU`; ván hoàn trả đúng 100% nên thêm hũ là vượt 100% | Được |
 | 24/12 | DEV: duyệt "tài khoản bị chiếm" thì khóa mật khẩu cũ và mã khôi phục tới khi đặt lại bằng phiếu; phiếu vẫn chờ 24 giờ, trừ khi khai đúng số điện thoại đã lưu từ 7 ngày trước | Kẻ biết mật khẩu không vào lại được; chống báo giả | Được |
 | 24/12 | Lịch cloud kiểm 30 phút một lần (OmegaVI: phút 15 và 45 mỗi giờ). Phiên đang làm ghi trạng thái ít nhất 10 phút một lần; im quá 25 phút thì ca khác vào thay | Chủ dự án yêu cầu: không để trống quá 20-30 phút | Được |
 | 24/12 | Số agent phụ: đến hết 03/01/2027 càng nhiều càng tốt (từ 12 trở lên khi đủ việc không đụng cùng file); từ 04/01 tối đa 4 | Chủ dự án chốt: chạy kịp hạn 03/01 | Được |

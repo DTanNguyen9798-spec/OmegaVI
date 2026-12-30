@@ -942,6 +942,28 @@ Không báo thì người đi trước là|If you do not call, the first to play
 Chặn được Sâm|Beat the Sam call
 Người báo Sâm|Sam caller
 Báo Sâm thành công|Sam call went through
+Ghế tự động về nhất: hoàn chip|An automated seat came first: chips refunded
+vừa úp bài|folds
+vừa theo gà|calls
+vừa xem bài|checks
+vừa tố|raises
+Xem bài|Check
+Ngồi ngoài|Sitting out
+thắng ván|wins the hand
+Đến lượt bạn|Your turn
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Tables with two or more real players: real players win chips only from each other; automated seats neither pay in nor collect.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|If an automated seat comes first, everyone's chips are refunded.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|A real player who comes first takes what the real players put in, less a #% rake.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|A real player who comes first collects what the other real players lose, less a #% rake.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Each card left costs #/# of the stake; if another player's Sam call goes through or your own call fails, you lose the whole stake.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Calling Sam: you lead, and if nobody beats you before you run out of cards you win the full stake of the other real players; if you are beaten, you lose.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Tables with two or more real players: only real players are dealt in; automated seats sit out.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|Play goes round from the last winner: fold, call the current raise (if nobody has raised you check for free), or raise by # stake.
+Mỗi người đặt nhiều nhất # mức một ván.|Each player bets at most # stakes per hand.
+Chỉ còn một người chưa úp thì người đó ăn gà.|If only one player has not folded, that player takes the pot.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|A table with one real player plays like the private table: you choose first (call adds # stake, raise adds # stakes), then the three automated seats call or fold.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# stakes are held in advance; only what you bet counts, and the rest is returned after the hand.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|If time runs out or you disconnect, you check when no more chips are needed, otherwise you fold.
 `;
 // Cau co ten nguoi (chat, phong chung, ban chung): tieng Anh khong dung khoa @ nen them mau, dat truoc mau "bao Sam" cua g/en.js
 // La bai, nuoc di dung sau ten nguoi (ten nam rieng trong data-goc, dev/phong-web.js): chi nhan dung ten la bai

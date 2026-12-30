@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|Se não anunciar, quem começa é
 Chặn được Sâm|Quem barrou o Sam
 Người báo Sâm|Quem anunciou Sam
 Báo Sâm thành công|O Sam deu certo
+Ghế tự động về nhất: hoàn chip|Um lugar automático ficou em primeiro: fichas devolvidas
+vừa úp bài|desiste
+vừa theo gà|paga
+vừa xem bài|passa
+vừa tố|aumenta
+Xem bài|Passar
+Ngồi ngoài|Fora da mão
+thắng ván|ganha a mão
+Đến lượt bạn|Sua vez
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Mesas com dois ou mais jogadores reais: jogadores reais só ganham fichas uns dos outros; lugares automáticos não pagam nem recebem.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|Se um lugar automático ficar em primeiro, as fichas são devolvidas a todos.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|O jogador real que fica em primeiro recebe o que os jogadores reais colocaram, menos #% de comissão.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|O jogador real que fica em primeiro recebe o que os outros jogadores reais perderam, menos #% de comissão.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Cada carta restante custa #/# da aposta; se o Sam de outro der certo ou o seu falhar, você perde a aposta inteira.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Anunciar Sam: você começa e, se acabar as cartas sem ser batido, ganha a aposta inteira dos outros jogadores reais; se for batido, perde.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Mesas com dois ou mais jogadores reais: só jogadores reais recebem cartas; os lugares automáticos ficam de fora.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|A vez gira a partir do último vencedor: desistir, pagar o aumento atual (se ninguém aumentou, passe de graça) ou aumentar # aposta.
+Mỗi người đặt nhiều nhất # mức một ván.|Cada jogador aposta no máximo # apostas por mão.
+Chỉ còn một người chưa úp thì người đó ăn gà.|Se só um jogador não desistiu, ele leva o pote.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|Uma mesa com um jogador real funciona como a mesa privada: você escolhe primeiro (pagar soma # aposta, aumentar soma # apostas) e depois os três lugares automáticos pagam ou desistem.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# apostas ficam reservadas antes; só conta o que você apostar, e o resto volta depois da mão.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|Tempo esgotado ou sem conexão: você passa se não precisar de mais fichas; caso contrário, desiste.
 `);

@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|Als je niet roept, begint
 Chặn được Sâm|Sam geblokkeerd door
 Người báo Sâm|Sam geroepen door
 Báo Sâm thành công|De Sam-roep is gelukt
+Ghế tự động về nhất: hoàn chip|Een automatische plaats werd eerste: chips terugbetaald
+vừa úp bài|past
+vừa theo gà|gaat mee
+vừa xem bài|checkt
+vừa tố|verhoogt
+Xem bài|Checken
+Ngồi ngoài|Doet niet mee
+thắng ván|wint de ronde
+Đến lượt bạn|Jij bent aan de beurt
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Tafels met twee of meer echte spelers: echte spelers winnen alleen chips van elkaar; automatische plaatsen betalen niets in en innen niets.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|Wordt een automatische plaats eerste, dan krijgt iedereen zijn chips terug.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|Een echte speler die eerste wordt, krijgt de inleg van de echte spelers, min #% commissie.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|Een echte speler die eerste wordt, krijgt het verlies van de andere echte spelers, min #% commissie.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Elke overgebleven kaart kost #/# van de inzet; lukt de Sam van een ander of mislukt die van jou, dan verlies je de hele inzet.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Sam roepen: jij begint; speel je alles uit zonder geslagen te worden, dan win je de volledige inzet van de andere echte spelers, anders verlies je.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Tafels met twee of meer echte spelers: alleen echte spelers krijgen kaarten, automatische plaatsen doen niet mee.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|De beurt gaat rond vanaf de vorige winnaar: passen, meegaan met de huidige verhoging (zonder verhoging check je gratis) of # inzet verhogen.
+Mỗi người đặt nhiều nhất # mức một ván.|Elke speler zet hoogstens # inzetten per ronde in.
+Chỉ còn một người chưa úp thì người đó ăn gà.|Heeft nog maar één speler niet gepast, dan krijgt die de pot.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|Een tafel met één echte speler werkt als de privétafel: jij kiest eerst (meegaan kost # inzet, verhogen # inzetten), daarna gaan de drie automatische plaatsen mee of passen ze.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# inzetten worden vooraf vastgehouden; alleen wat je inzet telt, de rest krijg je na de ronde terug.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|Tijd om of verbinding weg: je checkt als er geen chips bij hoeven, anders pas je.
 `);

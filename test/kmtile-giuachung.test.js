@@ -114,7 +114,7 @@ test('Chromium: bàn Live: khuyến mãi bắt đầu lúc đang mở bàn thì 
 
 test('Chromium: Đếm Lá: vẽ lại bàn sau khi chia và đánh vẫn ghi mức phế của người đó, không quay về 5%', MO, async t => {
   const m = await moSanh(t), { c } = m; m.batDau(); await c.chay("dispatchEvent(new Event('online'))"); await c.toiKhi('!!CFG.kmTile', 'chưa có mức riêng');
-  await c.chay("play('demla'); stake = 10");
+  await c.chay("play('demla'); document.querySelector('#pb-rieng').click(); stake = 10"); // ban mot nguoi, khong phai phong chung
   const ghi = "[[...document.querySelectorAll('#body .tl-rules li')].map(x => x.textContent).find(x => x.includes('phế')), document.querySelectorAll('#body .km-chu').length, /Mức phế của bạn ở trò này: 15%/.test(document.querySelector('#body .km-chu')?.textContent)]";
   const dung = async () => { const [li, n, co] = await c.chay(ghi); assert.match(li, /trừ 15% phế/); assert.deepEqual([n, co], [1, true]); };
   await dung();
@@ -126,7 +126,7 @@ test('Chromium: Phỏm, Liêng, Mậu Binh: chia, đánh, xong ván rồi vẽ l
   const m = await moSanh(t), { c } = m; m.batDau(); await c.chay("dispatchEvent(new Event('online'))"); await c.toiKhi('!!CFG.kmTile', 'chưa có mức riêng');
   // [tro, nut chia, cac nut de di het van]
   for (const [tro, chia, di] of [['lieng', '#deal', ['#lgTheo']], ['maubinh', '#deal', ['#mbGoi', '#mbChot']], ['phom', '#pm-deal', ['#pm-draw', '#pm-out']]]) {
-    await c.chay(`play('${tro}'); stake = 10`);
+    await c.chay(`play('${tro}'); document.querySelector('#pb-rieng')?.click(); stake = 10`);
     const dung = async buoc => (x => assert.ok(x.length === 1 && /thật của bạn ở trò này/.test(x[0]), `${tro}: ${buoc}: ${JSON.stringify(x)}`))(await c.chay("[...document.querySelectorAll('#body .km-chu')].map(x => x.textContent)"));
     await dung('mở trò');
     await bam(c, chia); await c.toiKhi(`!!w.live.${tro} && !!document.querySelector('#body ${di[0]}')`, `${tro}: chưa chia bài`); await dung('vừa chia');

@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|若不宣告，先出牌的是
 Chặn được Sâm|拦下 Sam 的玩家
 Người báo Sâm|宣告 Sam 的玩家
 Báo Sâm thành công|宣告 Sam 成功
+Ghế tự động về nhất: hoàn chip|自动座位第一：退还筹码
+vừa úp bài|弃牌
+vừa theo gà|跟注
+vừa xem bài|过牌
+vừa tố|加注
+Xem bài|过牌
+Ngồi ngoài|不参与
+thắng ván|赢得本局
+Đến lượt bạn|轮到你了
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|有两名及以上真人的牌桌：真人之间只赢彼此的筹码，自动座位不出也不收。
+Ghế tự động về nhất thì hoàn chip cho mọi người.|自动座位第一时，筹码退还给所有人。
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|真人第一可获得真人投入的筹码，扣除 #% 抽水。
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|真人第一可获得其他真人输掉的筹码，扣除 #% 抽水。
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|每剩一张牌输 #/# 注；他人宣告 Sam 成功或自己宣告失败则输掉整注。
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|宣告 Sam：你先出，出完手牌且无人能压则赢得其他真人的整注，被压则输。
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|有两名及以上真人的牌桌：只给真人发牌，自动座位不参与。
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|从上局赢家开始轮流：弃牌、跟到当前加注（无人加注则免费过牌）或再加 # 注。
+Mỗi người đặt nhiều nhất # mức một ván.|每人每局最多下 # 注。
+Chỉ còn một người chưa úp thì người đó ăn gà.|只剩一人未弃牌时，由该人赢得底池。
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|只有一名真人的牌桌与私人桌相同：你先选择（跟注加 # 注，加注加 # 注），然后三个自动座位跟注或弃牌。
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|预先冻结 # 注，只计算实际下注部分，其余在本局结束后退还。
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|超时或断线：无需补筹码则过牌，需要则弃牌。
 `);

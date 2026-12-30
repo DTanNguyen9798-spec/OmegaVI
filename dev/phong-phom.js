@@ -1,5 +1,6 @@
 // Chi ban DEV: noi Phom vao khung phong chung (dev/phong.js). Luat, cach danh cua may, tien thuong lay nguyen tu g/phom.js (choi.js).
-// Bon nha gop, nguoi nhat nhan 4 phan tru phe: bon nguoi that nhuong nhau van mat phe. Hai, ba nguoi thong dong (biet bai nhau) thi an phan cua ghe may.
+// Bon nha gop, nguoi nhat nhan 4 phan tru phe: bon nguoi that nhuong nhau van mat phe. Hai, ba nguoi thong dong (biet bai nhau) thi an phan cua ghe may,
+// nen van tu hai nguoi that chi an phan gop cua nhau (dev/phong-chung.js).
 const { hopLuat } = require('../choi.js');
 const { pmDeal, pmTake, pmDiscard, pmBotEat, pmBotPick, pmView, pmKey, pmName, pmPrize } = hopLuat('({ pmDeal, pmTake, pmDiscard, pmBotEat, pmBotPick, pmView, pmKey, pmName, pmPrize })');
 const MAY = ['Tuyết Lan', 'Tám Nghĩa', 'Hai Thành']; // trung ten voi chan dung PM_MAT

@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|Si bo no yama Sam, esun ku ta kumins�
 Chặn được Sâm|Esun ku a stòp Sam
 Người báo Sâm|Esun ku a yama Sam
 Báo Sâm thành công|Sam a pasa
+Ghế tự động về nhất: hoàn chip|Un stul automátiko a sali promé: chip a wòrdu debolbé
+vừa úp bài|a pasa
+vừa theo gà|a sigui
+vừa xem bài|a chèk
+vừa tố|a subi
+Xem bài|Chèk
+Ngồi ngoài|No ta partisipá
+thắng ván|a gana e wega
+Đến lượt bạn|Bo turno
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|Mesa ku dos hungadó real òf mas: hungadónan real ta gana chip solamente for di otro; stul automátiko no ta pone ni kobra nada.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|Si un stul automátiko sali promé, tur hende ta haña nan chip bèk.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|E hungadó real ku sali promé ta haña loke e hungadónan real a pone, ménos #% komishon.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|E hungadó real ku sali promé ta kobra loke e otro hungadónan real a pèrdè, ménos #% komishon.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|Kada karta ku a keda ta kosta #/# di e apuesta; si Sam di un otro logra òf di bo faya, bo ta pèrdè henter e apuesta.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|Anunsiá Sam: bo ta kuminsá; si bo kaba tur karta sin ku niun hende gana bo, bo ta gana henter e apuesta di e otro hungadónan real, si nan stòp bo, bo ta pèrdè.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|Mesa ku dos hungadó real òf mas: solamente hungadó real ta haña karta, stul automátiko no ta partisipá.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|E turno ta bai rònt for di e último ganadó: pasa, sigui e subida aktual (si niun hende no a subi, chèk grátis) òf subi # apuesta mas.
+Mỗi người đặt nhiều nhất # mức một ván.|Kada hungadó ta pone máksimo # apuesta pa wega.
+Chỉ còn một người chưa úp thì người đó ăn gà.|Si ta keda un hungadó so ku no a pasa, e ta haña e pòt.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|Un mesa ku un hungadó real ta manera e mesa privá: bo ta skohe promé (sigui ta pone # apuesta mas, subi ta pone # apuesta mas), despues e tres stulnan automátiko ta sigui òf pasa.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|Ta tene # apuesta di antemano; solamente loke bo apostá ta konta, i e resto ta bini bèk despues di e wega.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|Si tempu kaba òf koneksion kai: bo ta chèk si no tin mester di mas chip, sino bo ta pasa.
 `);

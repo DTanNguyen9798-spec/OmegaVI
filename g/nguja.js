@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|宣言しなければ先に出すの�
 Chặn được Sâm|サムを阻止した人
 Người báo Sâm|サム宣言した人
 Báo Sâm thành công|サム宣言が成功
+Ghế tự động về nhất: hoàn chip|自動席が1位：チップ返却
+vừa úp bài|がフォールド
+vừa theo gà|がコール
+vừa xem bài|がチェック
+vừa tố|がレイズ
+Xem bài|チェック
+Ngồi ngoài|不参加
+thắng ván|の勝ち
+Đến lượt bạn|あなたの番
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|本物のプレイヤーが2人以上の卓：プレイヤー同士だけでチップをやり取りし、自動席は出しも受け取りもしません。
+Ghế tự động về nhất thì hoàn chip cho mọi người.|自動席が1位なら全員にチップを返します。
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|1位のプレイヤーは本物のプレイヤーの出した分を、手数料 #% を引いて受け取ります。
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|1位のプレイヤーは他の本物のプレイヤーの負け分を、手数料 #% を引いて受け取ります。
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|残り1枚につき賭けの #/# を失います。他の人のサムが成功するか自分のサムが失敗すると全額を失います。
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|サム宣言：先に出し、誰にも止められず出し切れば他の本物のプレイヤーの賭け全額を獲得、止められたら負けです。
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|本物のプレイヤーが2人以上の卓：カードは本物のプレイヤーだけに配られ、自動席は参加しません。
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|前回の勝者から順番に、フォールド、現在のレイズにコール（レイズがなければ無料でチェック）、または # 口レイズします。
+Mỗi người đặt nhiều nhất # mức một ván.|1人が賭けられるのは1勝負で最大 # 口です。
+Chỉ còn một người chưa úp thì người đó ăn gà.|フォールドしていない人が1人だけなら、その人がポットを獲得します。
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|本物のプレイヤーが1人の卓は個人卓と同じ：先に選び（コールは # 口、レイズは # 口追加）、自動の3席がコールかフォールドします。
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|# 口を先に預かり、実際に賭けた分だけ計算し、残りは勝負の後に返します。
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|時間切れや切断時は、追加チップが不要ならチェック、必要ならフォールドになります。
 `);

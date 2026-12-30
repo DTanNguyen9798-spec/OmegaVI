@@ -1,6 +1,6 @@
 // Phong choi chung Dem La, Sam Loc (chi DEV, dev/phong-demla.js, dev/phong-samloc.js): luat va tien y het ban mot nguoi (NHIEU o choi.js), giau bai, chip vao ra dung mot lan
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { create } = require('../server.js'), { NHIEU, hopLuat } = require('../choi.js'), { dongGoi } = require('../dong-goi.js'), { mo, gieo } = require('./phong-do.js');
+const { create } = require('../server.js'), { NHIEU, hopLuat } = require('../choi.js'), { dongGoi } = require('../dong-goi.js'), { mo, gieo } = require('./phong-do.js'), { tinhTien } = require('../dev/phong-chung.js');
 const NOI = { demla: require('../dev/phong-demla.js'), samloc: require('../dev/phong-samloc.js') };
 const J = x => JSON.parse(JSON.stringify(x)), xoay = (a, k) => a.map((_, i) => a[(i + k) % 4]);
 const COC = { demla: 2600, samloc: 100 }, doiLa = c => [c >> 2 === 12 ? 2 : (c >> 2) + 3, c & 3];
@@ -82,9 +82,9 @@ for (const tro of ['demla', 'samloc']) {
     await m.xong(); assert.equal(m.coc(), 0);
     for (const [i, x] of ds.entries()) {
       const k = v.ai.findIndex(y => y.pid === x.uid), lai = v.ket.find(y => y.ghe === k).lai, w = JSON.parse(m.app.q('SELECT w FROM players WHERE id = ?').get(x.uid).w);
-      assert.equal(lai + COC[tro], NOI[tro].tra(v.g, k, 100)); assert.equal(x.chip(), truoc[i] + lai); assert.equal(x.live(), 0); assert.equal(x.lech(), lech[i]);
-      assert.deepEqual(J(m.app.q('SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = ?').get(x.uid, tro)), { dat: COC[tro], tra: COC[tro] + lai, van: 1 });
-      assert.deepEqual(w.log[0], [tro, lai]); assert.equal(w.played, 1);
+      const x2 = tinhTien(NOI[tro], v.g, k, 100, undefined, v.nguoi); assert.equal(lai, x2.tra - COC[tro]); assert.equal(x.chip(), truoc[i] + lai); assert.equal(x.live(), 0); assert.equal(x.lech(), lech[i]);
+      assert.deepEqual(J(m.app.q('SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND tro = ?').get(x.uid, tro)), { dat: x2.so[0], tra: x2.so[1], van: x2.hoan ? 0 : 1 });
+      assert.equal(x2.so[1] - x2.so[0], lai); if (x2.hoan) assert.equal(w.played, 0); else { assert.deepEqual(w.log[0], [tro, lai]); assert.equal(w.played, 1); }
     }
     for (let i = 0; i < 30; i++) await m.buoc(); ds.forEach((x, i) => assert.equal(x.chip(), truoc[i] + v.ket.find(y => v.ai[y.ghe].pid === x.uid).lai, 'không trả thêm, không trừ thêm'));
   });
@@ -104,7 +104,7 @@ for (const tro of ['demla', 'samloc']) {
     m.app.q("UPDATE config SET json = json_set(json, '$.off', json(?))").run(JSON.stringify([tro])); assert.equal((await a.vao()).st, 403); m.app.q("UPDATE config SET json = json_set(json, '$.off', json('[]'))").run();
     m.app.q('INSERT INTO nr_tile_tk(pid, tro, muc) VALUES(?, ?, 85)').run(b.uid, tro);
     await a.vao(); await b.vao(); await m.chia(); const v = m.phong()[0].van, k = x => v.ai.findIndex(y => y.pid === x.uid); assert.equal(v.ai[k(a)].tile, undefined); assert.equal(v.ai[k(b)].tile, 85); await m.xong();
-    for (const x of [a, b]) assert.equal(v.ket.find(y => y.ghe === k(x)).lai + COC[tro], NOI[tro].tra(v.g, k(x), 100, v.ai[k(x)].tile));
+    for (const x of [a, b]) assert.equal(v.ket.find(y => y.ghe === k(x)).lai + COC[tro], tinhTien(NOI[tro], v.g, k(x), 100, v.ai[k(x)].tile, v.nguoi).tra);
   });
 }
 

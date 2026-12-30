@@ -38,8 +38,8 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
     if (!c) return null;
     const dong = q("SELECT id, at, so, lydo, ma, sau FROM so_cai WHERE pid = ? AND ma = ? AND dv = 'chip' ORDER BY id").all(pid, van), tra = c.tra ?? 0, lai = dong.reduce((s, d) => s + d.so, 0);
     return {
-      van, tro: c.tro, phong: true, phien: c.luat, luc: c.luc, dat: c.dat, tra, hu: 0, lai, khop: lai === tra - c.dat, soSau: dong.at(-1)?.sau ?? null, dong,
-      congBang: { trangThai: c.hoan ? 'hoan' : c.hatMay ? 'kiem_duoc' : 'dang_choi', camKet: c.camKet, hatCuaBan: c.hat ?? '', thay: !!c.hat, ap: { tile: c.tile, hu: null, luat: c.luat },
+      van, tro: c.tro, phong: true, phien: c.luat, luc: c.luc, dat: c.dat, tra, hu: c.hu, lai, khop: lai === tra - c.dat, soSau: dong.at(-1)?.sau ?? null, dong,
+      congBang: { trangThai: c.hoan ? 'hoan' : c.hatMay ? 'kiem_duoc' : 'dang_choi', camKet: c.camKet, hatCuaBan: c.hat ?? '', thay: !!c.hat, ap: { tile: c.tile, hu: doc(c.huMuc), luat: c.luat }, ...(c.huThu && c.hatMay && { huThu: c.huThu }),
         ...(c.hatMay && { hat: c.hatMay, hatKhach: c.hatKhach, rut: JSON.parse(c.rut) }) },
       buoc: [{ ma: van, luc: c.luc, cuoc: { muc: c.muc, ghe: c.ghe }, dat: c.dat, tra }], soBuoc: 1, cat: false, kq: doc(c.kq),
     };

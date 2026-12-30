@@ -21,9 +21,10 @@
     throw new Error('Chưa hiểu biểu thức luật: ' + s);
   }
   const khong = () => { throw new Lech('day'); }; // moi so cua van phai lay tu day so da cam ket
-  const can = ten => ten === 'node:crypto' ? { randomInt: khong } : ten === './maychoi.js' ? { nap: () => L } : ten === '../choi.js' ? { ...C, L } : { hopCuoc }; // con lai la soi.js: hopCuoc cua games.js cung khoang
+  const can = ten => ten === 'node:crypto' ? { randomInt: khong } : ten === './maychoi.js' ? { nap: () => L } : ten === '../choi.js' ? { ...C, L } : ten === './phong-chung.js' ? CHUNG : ten === './phong-tienlen.js' ? PHONG.tienlen : { hopCuoc }; // con lai la soi.js: hopCuoc cua games.js cung khoang
   const nap = ten => { const m = { exports: {} }; cjs[ten](m, can); return m.exports; };
-  const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG }, PHONG = { tienlen: nap('phongTienlen') };
+  const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG }, CHUNG = nap('phongChung'), PHONG = {};
+  for (const x of ['Tienlen', 'Demla', 'Samloc', 'Phom', 'Lieng']) PHONG[x.toLowerCase()] = nap('phong' + x); // Dem La dung lai Tien Len nen di sau
 
   // ----- Tinh lai -----
   class Lech extends Error { constructor(k) { super(k); this.k = k; } }
@@ -91,13 +92,19 @@
 
   // Phong choi chung: chia lai tu day so, di lai tung nuoc cua ca bon ghe theo luat, roi so nguoi thang va tien cua ghe minh
   function phong(b, ap, r) {
-    const noi = PHONG[b.tro], { muc, ghe } = b.buoc[0].cuoc, { truoc, nuoc } = b.kq;
+    const noi = PHONG[b.tro], { muc, ghe } = b.buoc[0].cuoc, { truoc, nuoc, nguoi } = b.kq, { rut, huThu } = b.congBang; // nguoi: ghe nao la nguoi that; bien lai truoc 30/12 khong co, tinh nhu van mot nguoi
     if (!(Number.isSafeInteger(muc) && muc > 0 && [0, 1, 2, 3].includes(ghe) && [null, 0, 1, 2, 3].includes(truoc))) throw new Lech('lenh');
-    const g = noi.chia(muc, truoc, r);
+    if (nguoi && !(nguoi.length === 4 && nguoi.every(x => typeof x === 'boolean') && nguoi[ghe])) throw new Lech('lenh');
+    const g = noi.chia(muc, truoc, r, nguoi);
     for (const [i, lenh] of nuoc) if (noi.di(g, i, lenh) === null) throw new Lech('lenh');
     if (!noi.xong(g)) throw new Lech('lenh');
     const { hand: _, ...kq } = noi.xem(g, null);
-    return { kq: { ...kq, truoc, nuoc }, dat: noi.coc(muc), tra: noi.tra(g, ghe, muc, ap.tile ?? undefined), hu: 0, kieu: 'phong' };
+    // Sam Loc muc le: chip le lam tron bang so rieng cua may chu, nen tien tra chi biet trong khoang [thap, cao]
+    const tien = so => C.voiNguon(n => so ? n - 1 : 0, () => CHUNG.tinhTien(noi, g, ghe, muc, ap.tile ?? undefined, nguoi)), x = tien(1), cao = tien(0).tra; let hu = 0;
+    // No hu: moi nguoi co cuoc mot luot sau ket qua, may chu ghi so thu tu luot cua ghe minh
+    if (ap.hu && x.so[0] > 0) { if (!(huThu > r.i && huThu <= rut.length) || rut[huThu - 1][0] !== ap.hu.n) throw new Lech('day'); hu = rut[huThu - 1][1] === 0 ? x.so[0] * ap.hu.x : 0; }
+    if (rut.length - r.i > (nguoi ? CHUNG.soNguoi(nguoi) : 0)) throw new Lech('day'); r.i = rut.length;
+    return { kq: { ...kq, truoc, nuoc, ...(nguoi && { nguoi }) }, dat: x.dat, tra: x.tra, traMax: cao, hu, kieu: 'phong' };
   }
 
   function tinh(b) {

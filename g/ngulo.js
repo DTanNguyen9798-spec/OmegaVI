@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|ຖ້າບໍ່ເອີ້ນ Sam
 Chặn được Sâm|ຜູ້ກັ້ນ Sam
 Người báo Sâm|ຜູ້ເອີ້ນ Sam
 Báo Sâm thành công|ການເອີ້ນ Sam ສຳເລັດ
+Ghế tự động về nhất: hoàn chip|ບ່ອນນັ່ງອັດຕະໂນມັດໄດ້ທີໜຶ່ງ: ຄືນຊິບ
+vừa úp bài|ພັບ
+vừa theo gà|ໂທ
+vừa xem bài|ເຊັກ
+vừa tố|ເພີ່ມ
+Xem bài|ເຊັກ
+Ngồi ngoài|ບໍ່ເຂົ້າຫຼິ້ນ
+thắng ván|ຊະນະມືນີ້
+Đến lượt bạn|ຮອດຕາທ່ານ
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|ໂຕະທີ່ມີຜູ້ຫຼິ້ນຈິງສອງຄົນຂຶ້ນໄປ: ຜູ້ຫຼິ້ນຈິງຊະນະຊິບຈາກກັນເທົ່ານັ້ນ, ບ່ອນນັ່ງອັດຕະໂນມັດບໍ່ຈ່າຍ ແລະ ບໍ່ຮັບ.
+Ghế tự động về nhất thì hoàn chip cho mọi người.|ຖ້າບ່ອນນັ່ງອັດຕະໂນມັດໄດ້ທີໜຶ່ງ ຈະຄືນຊິບໃຫ້ທຸກຄົນ.
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|ຜູ້ຫຼິ້ນຈິງທີ່ໄດ້ທີໜຶ່ງ ຮັບສ່ວນທີ່ຜູ້ຫຼິ້ນຈິງວາງ, ຫັກຄ່າທຳນຽມ #%.
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|ຜູ້ຫຼິ້ນຈິງທີ່ໄດ້ທີໜຶ່ງ ຮັບສ່ວນເສຍຂອງຜູ້ຫຼິ້ນຈິງຄົນອື່ນ, ຫັກຄ່າທຳນຽມ #%.
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|ແຕ່ລະໃບທີ່ເຫຼືອເສຍ #/# ຂອງເດີມພັນ; ຖ້າຄົນອື່ນເອີ້ນ Sam ສຳເລັດ ຫຼື ທ່ານເອີ້ນບໍ່ສຳເລັດ ຈະເສຍໝົດ.
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|ເອີ້ນ Sam: ທ່ານລົງກ່ອນ, ຖ້າລົງໝົດໂດຍບໍ່ມີໃຜກັນໄດ້ ຈະຊະນະເດີມພັນທັງໝົດຂອງຜູ້ຫຼິ້ນຈິງຄົນອື່ນ, ຖ້າຖືກກັນແມ່ນເສຍ.
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|ໂຕະທີ່ມີຜູ້ຫຼິ້ນຈິງສອງຄົນຂຶ້ນໄປ: ແຈກໄພ້ໃຫ້ຜູ້ຫຼິ້ນຈິງເທົ່ານັ້ນ, ບ່ອນນັ່ງອັດຕະໂນມັດບໍ່ເຂົ້າຫຼິ້ນ.
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|ວຽນຈາກຜູ້ຊະນະມືກ່ອນ: ພັບ, ໂທຕາມການເພີ່ມປັດຈຸບັນ (ຖ້າບໍ່ມີໃຜເພີ່ມ ເຊັກໄດ້ຟຣີ) ຫຼື ເພີ່ມອີກ # ເທົ່າ.
+Mỗi người đặt nhiều nhất # mức một ván.|ແຕ່ລະຄົນວາງໄດ້ສູງສຸດ # ເທົ່າຕໍ່ມື.
+Chỉ còn một người chưa úp thì người đó ăn gà.|ຖ້າເຫຼືອຄົນດຽວທີ່ບໍ່ພັບ ຄົນນັ້ນໄດ້ກອງ.
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|ໂຕະທີ່ມີຜູ້ຫຼິ້ນຈິງຄົນດຽວຫຼິ້ນຄືໂຕະສ່ວນຕົວ: ທ່ານເລືອກກ່ອນ (ໂທເພີ່ມ # ເທົ່າ, ເພີ່ມອີກ # ເທົ່າ), ແລ້ວບ່ອນນັ່ງອັດຕະໂນມັດສາມບ່ອນໂທ ຫຼື ພັບ.
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|ກັນໄວ້ກ່ອນ # ເທົ່າ, ນັບສະເພາະທີ່ວາງຈິງ, ສ່ວນເຫຼືອຄືນໃຫ້ຫຼັງຈົບມື.
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|ໝົດເວລາ ຫຼື ຂາດການເຊື່ອມຕໍ່: ຖ້າບໍ່ຕ້ອງເພີ່ມຊິບແມ່ນເຊັກ, ຖ້າຕ້ອງເພີ່ມແມ່ນພັບ.
 `);

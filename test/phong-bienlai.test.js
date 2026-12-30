@@ -39,13 +39,13 @@ test('cam kết trước khi chia, hạt chỉ mở sau ván; mỗi người m�
     assert.equal(dong.length, 1); assert.equal(dong[0].van, van); assert.equal(dong[0].trangThai, 'kiem_duoc'); assert.equal(dong[0].lai, v.lai);
     assert.equal(cb.trangThai, 'kiem_duoc'); assert.equal(cb.camKet, camKet); assert.equal(bam(cb.hat), camKet); assert.equal(cb.hatKhach, gheHat); assert.equal(cb.hatCuaBan, h); assert.equal(cb.thay, true);
     cb.rut.forEach(([n, so], i) => assert.equal(soThu(cb.hat, cb.hatKhach, i, n), so)); assert.equal(cb.rut.length, 51);
-    assert.equal(v.khop, true); assert.equal(v.dong[0].so, -100); assert.equal(v.tra, v.kq.win === v.buoc[0].cuoc.ghe ? 380 : 0); assert.equal(v.lai, v.tra - 100);
+    assert.equal(v.khop, true); assert.equal(v.dong[0].so, -100); assert.deepEqual(v.kq.nguoi, P.van.ai.map(y => !!y.pid)); assert.equal(v.tra, !v.kq.nguoi[v.kq.win] ? 100 : v.kq.win === v.buoc[0].cuoc.ghe ? 190 : 0); assert.equal(v.lai, v.tra - 100);
     assert.deepEqual(v.kq.hands, lat.g.hands, 'chỉ những gì bàn đã lật'); assert.equal(v.kq.nuoc.length, P.van.buoc);
     assert.equal(T.doiChieu({ c: camKet, h }, { ...v, live: true }), 'khop');
     const chu = JSON.stringify([v, dong]); for (const ten of ['lan_1', 'binh_2', '"pid"', ...P.van.ai.filter(y => !y.pid).map(y => y.ten)]) assert.ok(!chu.includes(ten), ten);
     const r = tinhLai(v); assert.equal(r.tt, 'khop', JSON.stringify(r)); assert.equal(r.luatDoi, false);
     // Sua bien lai thi phai lo ra (toi trang: van khong co nuoc nao, khong co gi de bo)
-    for (const sua of [y => { y.kq.win = (y.kq.win + 1) % 4; }, y => { y.tra += 1; }, ...(v.kq.nuoc.length ? [y => { y.kq.nuoc.pop(); }] : []), y => { y.congBang.rut[3][1] ^= 1; }, y => { y.buoc[0].cuoc.ghe = (y.kq.win + (y.tra ? 1 : 0)) % 4; }]) { const y = J(v); sua(y); assert.equal(tinhLai(y).tt, 'lech', sua.toString()); }
+    for (const sua of [y => { y.kq.win = (y.kq.win + 1) % 4; }, y => { y.tra += 1; }, ...(v.kq.nuoc.length ? [y => { y.kq.nuoc.pop(); }] : []), y => { y.congBang.rut[3][0] ^= 1; }, y => { y.buoc[0].cuoc.ghe = y.kq.nguoi.indexOf(false); }]) { const y = J(v); sua(y); assert.equal(tinhLai(y).tt, 'lech', sua.toString()); }
   }
   assert.equal((await bl(c, van)).st, 404, 'người ngoài không xem được'); assert.deepEqual(await ds(c), []);
   assert.equal((await m.khach()('GET', 'bienlai/mot?van=' + van)).st, 401);

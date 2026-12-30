@@ -12,6 +12,18 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Để ý: hũ đang bật thì nâng mức trả của trò lên quá 97,5% sẽ bị từ chối tới khi hạ hoặc tắt hũ (câu báo có nói). `soi.js` bỏ phép so hệ số cho trò có khóa `hu:` đã lưu, kể cả đã tắt; ở DEV không ảnh hưởng vì `vi.js` không nhận chip từ trình duyệt, ở LIVE chỉ xảy ra khi chủ dự án tự lưu hũ.
 - Review 14b9855, 46d9235, 267cb02, ee0662c và các bản dịch, bố cục cùng ca (3c37bbb..9c6ffba): không thấy lộ bài, lộ dữ liệu người khác hay lệch chip; gói LIVE không thêm tính năng DEV.
 
+## Phòng chung: tiền ván, Liêng nhiều người, nổ hũ (30/12, câu 18 và 19) — XONG DEV, CHƯA REVIEW, CHƯA GỘP main
+- Từ hai người thật: người thật chỉ ăn chip của nhau; ghế tự động về nhất thì hoàn chip (`dev/phong-chung.js`). Một người thật giữ như cũ. Đã bật đủ năm phòng: Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng. LIVE không đổi (có test).
+- Đo nhóm biết bài nhau, cùng các ván tính theo hai luật (`test/phong-thongdong-do.js` 400 ván mẫu 60 hạt 1, `test/phong-phom-do.js` 6.000 ván). Thu về theo luật cũ, rồi luật đang dùng:
+  - Tiến Lên: hai người 118,3-125,9% còn 96,7-96,9%; ba người 111,5% còn 95,6%.
+  - Đếm Lá: hai người 107,1-108,1% còn 99,4-99,5%; ba người 106,5% còn 99,2%.
+  - Phỏm: hai người 95,3-111,3% còn 97,1-97,5%; ba người 112,2% còn 95,6%; bốn người 95,0%.
+  - Sâm Lốc (150 ván, cả bàn đánh theo nước mặc định khi hết giờ, chưa phải nhóm chơi giỏi): hai, ba, bốn người 99,1%, 98,4%, 97,8%.
+  - Một người thật: Tiến Lên 91,2% ± 18,4, Đếm Lá 99,5% ± 4,9, Phỏm 94,9% ± 4,2. Sai số còn lớn, chưa khẳng định được Đếm Lá một người dưới 100%.
+- Cả nhóm không quá 100% là do cách tính (người thật nhất: 95%; máy nhất: hoàn đúng 100%), test thử mọi nhóm ghế của năm trò.
+- Phòng Liêng: `dev/phong-lieng.js`, `dev/phong-lieng-web.js`; luật và lý do ở `docs/nhat-ky-quyet-dinh.md`. Nổ hũ ở phòng chỉ có Phỏm (bốn trò kia trong `CAM_HU`). Thử hai tài khoản ở 360x800 và 844x390.
+- Còn để ý: hai người vẫn có thể hợp nhau ăn chip của người thứ ba (không lấy được của nhà); `dev/cansoi-phong.js` dò nhường nhau ở Tiến Lên, Đếm Lá, Sâm Lốc, chưa dò Phỏm, Liêng. Bản dịch là máy dịch. Phòng Bài Cào, Poker, Mậu Binh, Xì Dách làm được theo cùng luật.
+
 ## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): đang làm
 Đã nhận: (a) dịch câu DEV mới (chat, bàn chung, phòng, biên lai); (b) trang minh bạch và dò bất thường đọc ván phòng chung; (c) lỗi bố cục còn treo (Tài Xỉu, Keno, Baccarat, Tiến Lên ngang); (d) trang Chuyển giả lập báo sai "Đã chuyển"; (e) ô số Roulette Live ở màn dọc 360px. Mục 3 của bàn chung đợt 2 không làm (xem ca `ca-2912-1315`).
 
@@ -28,12 +40,12 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Còn để ý: Tài Xỉu ở 375x740 nút "Đặt cược" nằm dưới mép màn (chạm ô Tài/Xỉu vẫn đặt được); Keno 360x740 biển nổ hũ đè nút vài giây.
 
 ## Phòng chung theo lượt (29/12, ca `ca-2912-1315`) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
-- Đã viết Đếm Lá, Sâm Lốc, Phỏm (`dev/phong-demla.js`, `dev/phong-samloc.js`, `dev/phong-phom.js`). Cả ba TẮT SẴN vì người thật ngồi cùng bàn nhường nhau thì tạo chip từ nhà (câu 18). Liêng nhiều người phải đặt luật mới, chưa viết (câu 19).
-- Phòng Tiến Lên vẫn BẬT, cùng lỗ hổng đó (câu 18). Đã sửa: ván từ hai người thật không còn tính điều kiện cược, nhiệm vụ.
+- Đã viết Đếm Lá, Sâm Lốc, Phỏm (`dev/phong-demla.js`, `dev/phong-samloc.js`, `dev/phong-phom.js`). Lúc đó tắt sẵn (câu 18), đã bật 30/12 sau khi đổi cách tính tiền.
+- Phòng Tiến Lên cùng lỗ hổng đó, đã hết từ 30/12 (câu 18). Đã sửa: ván từ hai người thật không còn tính điều kiện cược, nhiệm vụ.
 - Đã tự chọn: hết giờ hay rớt mạng lúc hỏi báo Sâm thì tính không báo; hỏi người thật trước rồi tới máy; Phỏm ván đầu rút ngẫu nhiên người đi đầu; đối thủ tự động trong phòng nghĩ mẫu 60.
 - Sau đó đã thêm biên lai, cam kết, kiểm lại và lịch sử ván ở `/toi` cho phòng chung (bảng `pb_van`, `pb_van_ng`, giữ 30 ngày), đã có agent khác review. Trang minh bạch và dò bất thường chưa đọc ván phòng chung.
 - Còn việc (ca sau làm được): dịch các câu DEV mới (chat, bàn chung, phòng, biên lai) sang các thứ tiếng; cho trang minh bạch và dò bất thường đọc ván phòng chung.
-- Chờ câu 18 rồi mới làm: phòng Bài Cào, Poker, Mậu Binh, Xì Dách (cùng kiểu ghế máy thì dễ cùng lỗ hổng).
+- Câu 18 đã xong, làm được: phòng Bài Cào, Poker, Mậu Binh, Xì Dách (cùng kiểu ghế máy thì dễ cùng lỗ hổng).
 - Năm bước của luật sau phần này: (1) `node --test` 2010/2010, không có nhánh bàn giao mới; (2) làm đợt 2 mục 1 và 2; (3) phòng mới thử ở 360x800, 844x390; (4) review độc lập từng phần; (5) test cho từng lỗi. Ca tạm dừng vì đã chạy hơn 7 giờ, hai việc ở dòng trên để ca sau.
 
 ## Phòng chơi chung theo lượt, Tiến Lên (29/12, giai đoạn 2) — XONG DEV, ĐÃ REVIEW, CHƯA GỘP main
@@ -532,8 +544,8 @@ Câu mới hoặc còn mở (27/12):
 15. Người đang dở khuyến mãi (hay còn điều kiện hệ số 5) mà tự khóa đặt cược thì tiền nạp kẹt tới hết hạn khóa; khóa vĩnh viễn thì kẹt luôn, quản trị cũng chưa có nút gỡ. Đề xuất: cho họ bấm "Bỏ khuyến mãi để rút", chỉ mất phần thưởng chưa trả. Đồng ý không?
 16. Khách chuyển khoản trong ngày cuối của khuyến mãi, nhân viên cộng sau nửa đêm thì mất khuyến mãi. Đề xuất tính theo giờ khách chuyển. Đồng ý không?
 17. Bốn bàn chung mới (Tài Xỉu, Bầu Cua, Đua Thú, Lô Tô) trả theo mức chung cho cả người đang bị giảm tỉ lệ vì khuyến mãi nạp, trong khi 5 bàn đợt 1 có áp mức giảm: người đó sang bốn bàn này là tránh được. Áp mức giảm như đợt 1, hay không cho tính điều kiện cược ở bốn bàn này?
-18. Phòng chung mà còn ghế máy: 2-3 người thật biết bài nhau thì thu về trên 100% tiền cọc. Đo được (test/phong-thongdong-do.js, test/phong-phom-do.js): Tiến Lên 113-129%, Đếm Lá 106-108%, Phỏm khoảng 112%, Sâm Lốc khoảng 106% (bốn người). Đề xuất: bàn có từ hai người thật thì người thật chỉ ăn chip của nhau (ghế máy không góp), hoặc mỗi bàn một người thật. Chọn cách nào? Tiến Lên đang bật, có tắt tạm không?
-19. Liêng nhiều người thật: cần luật mới (thứ tự nói, tố chồng) và cọc theo số cược thật. Có làm không?
+18. (Đã làm 30/12, chủ dự án giao) Phòng chung còn ghế máy: từ hai người thật thì chỉ ăn chip của nhau. Xem mục "Phòng chung: tiền ván" ở đầu tệp.
+19. (Đã làm 30/12, chủ dự án giao) Phòng Liêng nhiều người, tính theo số cược thật.
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 

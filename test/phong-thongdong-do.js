@@ -2,10 +2,12 @@
 //   node test/phong-thongdong-do.js [so van moi dong] [mau] [hat] [tienlen|demla]
 // Nhom biet bai nhau (ba nguoi thi suy ra dung bai ghe may con lai), moi nuoc choi thu tiep nhieu lan tren bai kha di cua ghe may roi chon nuoc
 // co loi nhat cho CA NHOM: nhuong nhau, moi la cho nhau ve, chan ghe may. Luat, cach danh ghe may, tien tra lay thang tu bo noi cua phong (muc tra mac dinh).
+// Tien tinh hai cach tren cung cac van: 'luat cu' (ghe may gop nhu ban mot nguoi) va 'dang dung' (dev/phong-chung.js: tu hai nguoi that thi chi an chip cua nhau).
 // Thu ve = tong chip tra lai / tong chip coc cua nhom. Tren 100% la nhom lay duoc chip cua nha. Day la CAN DUOI cua nguoi thong dong gioi nhat.
 const { hopLuat } = require('../choi.js');
 const wt = require('node:worker_threads');
 const L = hopLuat('({ tlLegal, tlSort, tlRank, tlCost, tlBo, tlChiaBo, tlDuoc, tlNhanh, tlDi, dlPhat })');
+const { tinhTien } = require('../dev/phong-chung.js');
 const NOI = { tienlen: require('../dev/phong-tienlen.js'), demla: require('../dev/phong-demla.js') };
 const gieo = a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
@@ -77,13 +79,13 @@ const KHOI = 20;
 function do_(tro, doi, khoi, hat, mau) {
   const noi = NOI[tro], rd = gieo(hat), rnd = n => rd() * n | 0, T = [0, 1, 2, 3].map(i => doi.includes(i)), ra = [];
   for (let k = 0; k < khoi; k++) {
-    let truoc = null, thu = 0, thang = 0;
+    let truoc = null, thu = 0, thang = 0, moi = 0;
     for (let v = 0; v < KHOI; v++) {
       const g = noi.chia(100, truoc, rnd);
       while (!noi.xong(g)) { const p = noi.luot(g), lenh = mau && T[p] ? { la: nghi(g, T, mau, rd) } : noi.tuDong(g, p); if (noi.di(g, p, lenh) === null) throw new Error('nuoc sai'); }
-      truoc = noi.thang(g); thang += T[truoc]; for (const p of doi) thu += noi.tra(g, p, 100);
+      truoc = noi.thang(g); thang += T[truoc]; for (const p of doi) { thu += noi.tra(g, p, 100); moi += tinhTien(noi, g, p, 100, undefined, T).tra; }
     }
-    ra.push([thu / KHOI / noi.coc(100) / doi.length, thang / KHOI]);
+    ra.push([thu / KHOI / noi.coc(100) / doi.length, thang / KHOI, moi / KHOI / noi.coc(100) / doi.length]);
   }
   return ra;
 }
@@ -98,6 +100,6 @@ else if (require.main === module && !process.env.NODE_TEST_CONTEXT) (async () =>
       const w = new wt.Worker(__filename, { workerData: { doThongDong: true, tro, doi, khoi, hat: Math.imul(hat * 1000 + i + 1, 2654435761), mau } }); w.on('message', x => { ok(x); w.terminate(); }); w.on('error', loi);
     })))).flat();
     const tb = j => r.reduce((s, x) => s + x[j], 0) / r.length, ss = j => 2 * Math.sqrt(r.reduce((s, x) => s + (x[j] - tb(j)) ** 2, 0) / (r.length - 1) / r.length), pt = x => (x * 100).toFixed(1);
-    console.log(`${tro} ${doi.length} người thật (ghế ${doi.join(', ')}): thu về ${pt(tb(0))}% ± ${pt(ss(0))}, nhóm về nhất ${pt(tb(1))}% ± ${pt(ss(1))}, ${r.length * KHOI} ván, ${((Date.now() - t) / 1000).toFixed(0)} giây`);
+    console.log(`${tro} ${doi.length} người thật (ghế ${doi.join(', ')}): đang dùng ${pt(tb(2))}% ± ${pt(ss(2))}, luật cũ ${pt(tb(0))}% ± ${pt(ss(0))}, nhóm về nhất ${pt(tb(1))}% ± ${pt(ss(1))}, ${r.length * KHOI} ván, ${((Date.now() - t) / 1000).toFixed(0)} giây`);
   }
 })();

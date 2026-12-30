@@ -3049,4 +3049,26 @@ Không báo thì người đi trước là|បើមិនហៅសាម អ្
 Chặn được Sâm|អ្នកទប់សាម
 Người báo Sâm|អ្នកហៅសាម
 Báo Sâm thành công|ការហៅសាមជោគជ័យ
+Ghế tự động về nhất: hoàn chip|កៅអីស្វ័យប្រវត្តិបានលេខមួយ៖ សងឈីបវិញ
+vừa úp bài|ផុល
+vừa theo gà|ហៅ
+vừa xem bài|ឆែក
+vừa tố|បង្កើន
+Xem bài|ឆែក
+Ngồi ngoài|មិនចូលលេង
+thắng ván|ឈ្នះដៃ
+Đến lượt bạn|វេនរបស់អ្នក
+Bàn có từ hai người thật: người thật chỉ ăn chip của nhau, ghế tự động không góp cũng không thu.|តុដែលមានអ្នកលេងពិតពីរនាក់ឡើងទៅ៖ អ្នកលេងពិតឈ្នះឈីបតែពីគ្នាទៅវិញទៅមក កៅអីស្វ័យប្រវត្តិមិនដាក់ និងមិនយកទេ។
+Ghế tự động về nhất thì hoàn chip cho mọi người.|បើកៅអីស្វ័យប្រវត្តិបានលេខមួយ ឈីបត្រូវសងវិញដល់គ្រប់គ្នា។
+Người thật về nhất nhận phần góp của người thật, trừ #% phế.|អ្នកលេងពិតដែលបានលេខមួយទទួលចំណែកដាក់របស់អ្នកលេងពិត ដកកម្រៃ #%។
+Người thật về nhất thu phần thua của người thật khác, trừ #% phế.|អ្នកលេងពិតដែលបានលេខមួយទទួលចំណែកចាញ់របស់អ្នកលេងពិតផ្សេង ដកកម្រៃ #%។
+Mỗi lá chưa ra mất #/# mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.|សន្លឹកនៅសល់នីមួយៗបាត់ #/# នៃប្រាក់ភ្នាល់; បើអ្នកផ្សេងហៅសាមជោគជ័យ ឬអ្នកហៅបរាជ័យ អ្នកបាត់ទាំងអស់។
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì ăn cả mức của người thật khác, bị chặn là thua.|ហៅសាម៖ អ្នកចេញមុន បើអស់បៀដោយគ្មានអ្នកទប់ អ្នកឈ្នះប្រាក់ភ្នាល់ទាំងអស់របស់អ្នកលេងពិតផ្សេង បើត្រូវទប់ អ្នកចាញ់។
+Bàn có từ hai người thật: chỉ người thật được chia bài, ghế tự động ngồi ngoài.|តុដែលមានអ្នកលេងពិតពីរនាក់ឡើងទៅ៖ ចែកបៀតែឱ្យអ្នកលេងពិត កៅអីស្វ័យប្រវត្តិមិនចូលលេង។
+Đi vòng từ người thắng ván trước: úp, theo bằng mức đang tố (chưa ai tố thì xem bài, không mất thêm) hoặc tố thêm # mức.|វេនចាប់ពីអ្នកឈ្នះមុន៖ ផុល ហៅតាមការបង្កើនបច្ចុប្បន្ន (បើគ្មានអ្នកបង្កើន ឆែកឥតគិតថ្លៃ) ឬបង្កើនថែម # ដង។
+Mỗi người đặt nhiều nhất # mức một ván.|អ្នកលេងម្នាក់ភ្នាល់ច្រើនបំផុត # ដងក្នុងមួយដៃ។
+Chỉ còn một người chưa úp thì người đó ăn gà.|បើនៅសល់តែម្នាក់ដែលមិនទាន់ផុល អ្នកនោះយកផត។
+Bàn một người thật chơi như bàn riêng: bạn chọn trước (theo thêm # mức, tố thêm # mức), ba ghế tự động theo hoặc úp.|តុដែលមានអ្នកលេងពិតម្នាក់លេងដូចតុឯកជន៖ អ្នកជ្រើសមុន (ហៅថែម # ដង បង្កើនថែម # ដង) រួចកៅអីស្វ័យប្រវត្តិបីហៅ ឬផុល។
+Giữ trước # mức, cược bao nhiêu tính bấy nhiêu, phần dư trả lại khi xong ván.|ទុកមុន # ដង គិតតែចំនួនដែលអ្នកភ្នាល់ពិត នៅសល់សងវិញក្រោយចប់ដៃ។
+Hết giờ hay mất mạng: không phải thêm chip thì xem bài, phải thêm thì úp.|អស់ម៉ោង ឬដាច់បណ្តាញ៖ បើមិនត្រូវថែមឈីបគឺឆែក បើត្រូវថែមគឺផុល។
 `);

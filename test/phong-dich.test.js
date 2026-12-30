@@ -6,7 +6,8 @@ for (const m of ['playwright', '/opt/node-tools/node_modules/playwright']) try {
 const ROOT = path.join(__dirname, '..');
 
 const MANH = ['vừa đánh @', 'vừa đánh @ và hạ bài', 'vừa bỏ lượt', 'vừa bốc nọc', 'vừa bốc nọc và ù', 'vừa ăn @', 'vừa ăn @ và ù', 'ù!', 'về nhất', 'vừa đánh', 'vào ván sau', 'Tới lượt', 'Đang xét báo Sâm',
-  'Không báo thì bạn đi trước', 'Không báo thì người đi trước là', 'Chặn được Sâm', 'Người báo Sâm', 'Báo Sâm thành công'];
+  'Không báo thì bạn đi trước', 'Không báo thì người đi trước là', 'Chặn được Sâm', 'Người báo Sâm', 'Báo Sâm thành công',
+  'vừa úp bài', 'vừa theo gà', 'vừa xem bài', 'vừa tố', 'thắng ván', 'Ghế tự động về nhất: hoàn chip'];
 test('mảnh câu đứng cạnh tên người có đủ ở mọi ngôn ngữ', () => {
   const tep = ['vanhanh-dich.js', ...fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^ngu[a-z]+\.js$/.test(f)).map(f => 'g/' + f)]; assert.equal(tep.length, 19);
   for (const f of tep) { const co = new Set(fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n').map(l => l.slice(0, l.indexOf('|')))); assert.deepEqual(MANH.filter(k => !co.has(k)), [], f); }
