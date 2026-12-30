@@ -5,7 +5,7 @@ const ANH = new Function(doc('g/anh.js').split('const anh3d')[0] + ';return ANH'
 const IDS = [...doc('config.js').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1]);
 const webp = f => { const b = fs.readFileSync(path.join(R, f)); assert.equal(b.toString('latin1', 8, 12), 'WEBP', f); return b.length; };
 test('moi tro trong config co hinh 3D, lop dau la nen', () => {
-  assert.equal(IDS.length, 45);
+  assert.equal(IDS.length, 47);
   for (const id of IDS) { assert.ok(ANH[id], id); assert.equal(ANH[id][0][0], 'nen', id); }
 });
 test('moi lop co tep webp, moi tro khong qua 250 KB', () => {
@@ -33,7 +33,7 @@ test('hinh ben trong tro co tep that', () => {
   for (const [, n] of doc('g/trong.css').matchAll(/trong\/lop\/(\w+)\.webp/g)) co(n);
 });
 // ---- Hinh nho cho sanh: assets/generated/nguon/sanhnho.py dung, g/anh.js va g/sanhsong.js goi ----
-const NHO = 'assets/generated/sanh/lop/', dsNho = () => [...new Function(doc('g/sanhsong.js').match(/const SS_NHO = .*;/)[0] + ';return SS_NHO')()];
+const NHO = 'assets/generated/sanh/lop/', dsNho = () => [...new Function(doc('g/sanhsong.js').match(/const SS_NHO = .*;[^]*?SS_NHO\.add.*/)[0] + '\n;return SS_NHO')()];
 test('hinh nho: moi tro co mot tam ghep san duoi 40 KB, moi hinh SS_NHO co ban nho nhe hon hinh goc, khong thua tep', () => {
   const can = ['dealer_nguoi'];
   for (const id of IDS) { assert.ok(webp(`${NHO}o_${id}.webp`) < 40e3, id); can.push('o_' + id); }

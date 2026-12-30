@@ -23,9 +23,10 @@
       ${hai('samloc', 'Người thật về nhất thu phần thua của người thật khác, trừ %PHE%. Mỗi lá chưa ra mất 1/10 mức; người khác báo Sâm trọn lọt hay mình báo hỏng thì mất cả mức.')}` },
   };
   const chuDau = t => esc([...t][0]?.toUpperCase() ?? '?');
-  const mat = x => {
-    const b = TL_BOTS.findIndex(a => a?.[0] === x.ten);
-    return b > 0 ? tlBadge(b) : `<span class="pb-chu" aria-hidden="true">${chuDau(x.ten)}</span>`;
+  // Ghe tu dong dung mot trong ba chan dung hop voi ten, moi chan dung mot ghe; con lai la chu cai dau nhu nguoi that
+  const mat = (d, k) => {
+    const b = window.BIETDANH.chanDung(d.ghe.map((x, i) => x.may && i !== d.toi ? x.ten : null), [[1, 'nam'], [2, 'nu'], [3, 'nam']])[k];
+    return b ? tlBadge(b) : `<span class="pb-chu" aria-hidden="true">${chuDau(d.ghe[k].ten)}</span>`;
   };
   const LUAT = () => `<details class="tl-rules"><summary>Luật chơi</summary><ul>${T.K.luatChung}
       <li>Người thật cùng mức ngồi chung bàn. Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào.</li>
@@ -38,7 +39,7 @@
     const n = g ? g.left[k] : T.K.soLa, ten = esc(x.ten);
     const em = g?.done && g.win === k ? 'Nhất!' : x.roi ? 'Đánh tự động' : choi && g.sam === k ? 'Báo Sâm' : choi && g.passed[k] ? 'Bỏ lượt' : choi && g.turn === k ? 'Đang đi…' : x.san ? 'Sẵn sàng' : x.vao ? `${goc_(x.vao)} <span>vào ván sau</span>` : choi && n === 1 ? 'Báo 1' : '';
     return `<div class="tl-seat tl-s${r}${choi && g.turn === k ? ' tl-on' : ''}${choi && g.passed[k] ? ' tl-out' : ''}${g?.done && g.win === k ? ' tl-won' : ''}">
-      <span class="tl-face">${mat(x)}${g ? `<i aria-label="Còn ${n} lá">${n}</i>` : ''}</span><span class="tl-info"><b data-goc>${ten}</b><em>${em}</em></span>
+      <span class="tl-face">${mat(d, k)}${g ? `<i aria-label="Còn ${n} lá">${n}</i>` : ''}</span><span class="tl-info"><b data-goc>${ten}</b><em>${em}</em></span>
       ${g ? `<span class="tl-fan" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2}"></i>`).join('')}</span>` : ''}</div>`;
   }
   function bangKet(d) {

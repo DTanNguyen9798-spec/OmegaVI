@@ -6,7 +6,7 @@ const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = 
 const XM = require('./xacminhkm.js'), NGAY = 864e5, GIU = 30; // cookie may song mot nam (XM.cookieMay) de xoa tai khoan roi cho qua thang van nhan ra; dau trong dtk_dau van chi 30 ngay
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
-const DOI = { taixiu: [['tai', 'xiu']], baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
+const DOI = { taixiu: [['tai', 'xiu']], baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['t_tai', 't_xiu'], ['t_do', 't_den']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
 const MUC = { cao: 3, vua: 2, thap: 1 };
 const ngayCua = t => new Date(t).toLocaleDateString('sv');
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);
@@ -215,16 +215,19 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
       const cap = new Map();
       for (const x of q('SELECT a.ban, a.pid x, b.pid y, a.cua ca, b.cua cb, MIN(a.dat, b.dat) dat FROM lv_cuoc a JOIN lv_cuoc b ON b.van = a.van AND b.ban = a.ban AND b.pid > a.pid WHERE a.van >= ? AND a.tra IS NOT NULL AND b.tra IS NOT NULL AND a.hoan = 0 AND b.hoan = 0').all(Date.now() - GIU * NGAY)) {
         if (!nguoi.has(x.x) || !nguoi.has(x.y)) continue;
-        const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0, chip: 0, chipDoi: 0 }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
+        const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0, chip: 0, chipDoi: 0, phu: { doi: 0, chip: 0, chipDoi: 0 } }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
         o.chung++; o.chip += x.dat;
         // So phan LECH giua hai cua: dat them vai chip o cua ben kia khong che duoc
         const n = (DOI[BAN[x.ban] ?? x.ban] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
         if (n) { o.doi++; o.chipDoi += n; }
+        // Van co cua phu Rong Ho (khoa d_*, t_*): nhieu cap cua nen nguoi dat ngau nhien cung hay trung mot cap nguoc, dem them rieng de xet theo chip
+        if ((BAN[x.ban] ?? x.ban) === 'longho' && Object.keys({ ...a, ...b }).some(c => c[1] === '_')) { o.phu.chip += x.dat; o.phu.chipDoi += n; if (n) o.phu.doi++; }
       }
       for (const [k, o] of cap) {
         const quen = chungDau.has(k) || dayChuyen(...o.ids);
         // Nguoi quen ngoi cung ban, dat tu do thi khoang nua so chip nam doi nhau: phai tu 70% moi la co y. Tinh theo chip, chen van nho cung cua khong che duoc
-        if (quen ? o.doi >= 3 && o.chipDoi >= o.chip * 0.7 : o.doi >= 10 && o.doi >= o.chung * 0.8) them(o.ids, 'cao', [`Đặt hai cửa đối nhau ${o.doi} trên ${o.chung} ván chung`]);
+        const doiLa = o.doi - (o.phu.chipDoi >= o.phu.chip * 0.7 ? 0 : o.phu.doi); // nguoi khong quen: van co cua phu chi duoc dem khi chip nam doi nhau tu 70%
+        if (quen ? o.doi >= 3 && o.chipDoi >= o.chip * 0.7 : doiLa >= 10 && doiLa >= o.chung * 0.8) them(o.ids, 'cao', [`Đặt hai cửa đối nhau ${o.doi} trên ${o.chung} ván chung`]);
       }
     }
     // Cay qua: doi mang, xoa cookie van lo o cho nhieu nguoi duoc gioi thieu chi nhan qua ma khong choi

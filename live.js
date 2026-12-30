@@ -46,11 +46,9 @@ const BANG = `
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
 /*{DEV*/const BN_WHEEL = L('BN_WHEEL');
-// Biet danh cua ghe may (chi DEV; ban LIVE khong co ghe may o ban nay)
-const TEN_MAY = ['Tuấn Phố', 'Hải Râu', 'Lan Chi', 'Quốc Bảo', 'Mỹ Duyên', 'Anh Ba Gác', 'Cô Út Miệt Vườn', 'Minh Khang', 'Thảo Nhi', 'Đại Ka 68', 'Ngọc Trinh', 'Phúc Lộc', 'Bảy Đô', 'Kim Ngân', 'Sơn Tùng', 'Hương Giang', 'Tám Lúa', 'Vĩnh Phát', 'Diễm My', 'Gia Huy', 'Thầy Ba', 'Yến Sào', 'Trọng Nghĩa', 'Bé Na'];
 // Cua ghe may hay dat (chi de ban co nguoi)
 const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', 'b', 't'], roulette: ['red', 'black', 'odd', 'even', 'low', 'high', 'd1', 'd2', 'c1', 'n7', 'n17'], sicbo: ['tai', 'xiu', 'tai', 'xiu', 'chan', 'le'], xocdia: ['chan', 'le', 'chan', 'le', 'do3', 'trang3'] };
-/*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, huHop = () => true, thu = null, vong = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
+/*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, huHop = () => true, thu = null, vong = null, phu = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
 /*{DEV*/  // vong: { ma tro: luat } cua dev/banchung-luat.js (Tai Xiu, Bau Cua, Dua Thu, Lo To). Ca ban mot muc tra: muc rieng tung tai khoan khong ap o cac tro nay
@@ -68,6 +66,7 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
   if (mucNguoi && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'tile'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN tile REAL');
   // Van bi ep ket qua (dev_cho): danh dau tung cuoc. Bien lai goi dung ten; thong ke ti le tra, doanh so, dieu kien cuoc bo qua, nhu choi_van.kb o tro choi don
   if (thu && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN ep INTEGER NOT NULL DEFAULT 0');
+  if (phu) for (const k of ['phu_dat', 'phu_tra']) if (!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = ?").get(k)) db.exec(`ALTER TABLE lv_cuoc ADD COLUMN ${k} INTEGER NOT NULL DEFAULT 0`);
 /*LIVE:}*/  // ---- Vi Live ----
   const vi = pid => q('SELECT chip FROM lv_vi WHERE pid = ?').get(pid)?.chip ?? 0;
   const cong = (pid, so) => { const r = q('UPDATE lv_vi SET chip = chip + ?, tra = tra + ? WHERE pid = ?').run(so, so, pid); if (!r.changes) throw new Error(`Không có ví Live của #${pid}`); };
@@ -88,9 +87,12 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
   tx(don);
 
   // ---- Ban ----
-  let dung = false, noi = 0, vanCuoi = q('SELECT MAX(van) m FROM lv_cuoc').get().m ?? 0, donLuc = Date.now();
+/*{DEV*/  // Biet danh ghe may: kho chung voi phong chung. Chi nap khi co ghe may (thu), may chu LIVE khong nap gi trong dev/
+  const BD = thu && require('./dev/biet-danh.js'), boNguon = BD && BD.dangKy(() => Object.values(ban).flatMap(b => b.tenMay ?? [])); // ten dang ngoi, de phong chung it trung
+/*LIVE:}*/  let dung = false, noi = 0, vanCuoi = q('SELECT MAX(van) m FROM lv_cuoc').get().m ?? 0, donLuc = Date.now();
   // ngoi: pid -> { ten, noi: Set ket noi }; cuoc: pid -> { ten, cua, dat }, chi de hien, so that o lv_cuoc
-  const ban = Object.fromEntries([...Object.keys(LUAT).map(id => [id, id]), /*{DEV*/...Object.keys(vong ?? {}).map(id => [id, id]), /*LIVE:}*/...Object.entries(banThem)].map(([id, goc]) => [id, { id, goc, luat: /*{DEV*/vong?.[goc] ?? /*LIVE:}*/LUAT[goc], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
+/*{DEV*/  const luatPhu = Object.fromEntries(Object.keys(phu ?? {}).filter(k => LUAT[k]).map(k => [k, Object.assign(Object.create(LUAT[k]), { cua: new Set([...LUAT[k].cua, ...phu[k].CUA]) })])); // ke thua LUAT (rut, dien, tra van la cua LUAT), chi them cua; ban VIP dung chung mot luat voi ban goc
+/*LIVE:}*/  const ban = Object.fromEntries([...Object.keys(LUAT).map(id => [id, id]), /*{DEV*/...Object.keys(vong ?? {}).map(id => [id, id]), /*LIVE:}*/...Object.entries(banThem)].map(([id, goc]) => [id, { id, goc, luat: /*{DEV*/vong?.[goc] ?? luatPhu[goc] ?? /*LIVE:}*/LUAT[goc], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
   const layBan = id => typeof id === 'string' && Object.hasOwn(ban, id) ? ban[id] : loi(404, 'Không có bàn này');
   const banVao = (id, pid) => { const b = layBan(id); return b.id === b.goc || vaoBan(b.id, pid) ? b : loi(403, 'Bàn này dành riêng.'); };
   const con = b => Math.max(0, b.den - Date.now());
@@ -137,7 +139,7 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
     const chon = l => l[Math.floor(Math.random() * l.length)], [it, nhieu] = b.muc ?? [IT_NHAT, TOI_DA], so = thu.may(b.goc), van = b.van;
     // Ghe giu biet danh qua cac van, thinh thoang mot nguoi doi ghe. Khong trung ten nguoi dang ngoi
     const thatTen = new Set([...b.ngoi.values()].map(g => g.ten)), l = (b.tenMay ?? []).filter(t => !thatTen.has(t) && Math.random() > .1).slice(0, so);
-    while (l.length < so) { const t = chon(TEN_MAY); if (!l.includes(t) && !thatTen.has(t)) l.push(t); }
+    while (l.length < so) l.push(BD.lay([...l, ...thatTen]));
     b.tenMay = l;
     for (const ten of l) {
       const v = { dat: 0, cua: {} }; b.may.set(ten, v);
@@ -185,11 +187,15 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
       const l = q(/*{DEV*/`SELECT pid, cua, dat${mucNguoi ? ', tile' : ''} FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL ORDER BY pid`/*LIVE:'SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL ORDER BY pid'}*/).all(b.van, b.id);
       for (const c of l) {
         c.tra = /*{DEV*/b.luat.vong ? b.luat.tra(JSON.parse(c.cua), kq, b.tile) : (c.tile ?? b.tile) === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, c.tile ?? b.tile, JSON.parse(c.cua), kq)/*LIVE:b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, b.tile, JSON.parse(c.cua), kq)}*/;
-        if (!Number.isSafeInteger(c.tra) || c.tra < 0) throw new Error(`Số trả sai: ${c.tra}`);
+/*{DEV*/        if (phu?.[b.goc]) { // cua phu Rong Ho (dev/rongho-luat.js): muc tra co dinh, khong theo tile. Ghi rieng de so do ti le tra (minhbach.js) tru ra
+          const o = JSON.parse(c.cua), dp = phu[b.goc].dat(o), tp = phu[b.goc].tra(o, kq); c.tra += tp;
+          if (dp) q('UPDATE lv_cuoc SET phu_dat = ?, phu_tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(dp, tp, b.van, b.id, c.pid);
+        }
+/*LIVE:}*/        if (!Number.isSafeInteger(c.tra) || c.tra < 0) throw new Error(`Số trả sai: ${c.tra}`);
 /*{DEV*/        if (ep) q('UPDATE lv_cuoc SET ep = 1 WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, c.pid); // truoc khi ghi tra: trigger chot van doc cot nay
 /*LIVE:}*/        if (c.tra) traVe(c.pid, c.tra, b.van); // gioi han thua khong tinh no hu
         // Moi nguoi mot luot, rut sau ket qua, theo thu tu ma tai khoan; muc hu chot luc mo van
-        if (b.hu/*{DEV*/ && !ep/*LIVE:}*/) { c.hu = st.so(b.hu.n) === 0/*{DEV*/ && !boHu(b, c.tile, b.hu) /* van rut, de luot cua nguoi sau khong doi *//*LIVE:}*/ ? c.dat * b.hu.x : 0; c.tra += c.hu; if (!Number.isSafeInteger(c.tra)) throw new Error(`Số trả sai: ${c.tra}`); q('UPDATE lv_cuoc SET tra = ?, hu = ?, huThu = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, c.hu, st.thu(), b.van, b.id, c.pid); }
+        if (b.hu/*{DEV*/ && !ep/*LIVE:}*/) { c.hu = st.so(b.hu.n) === 0/*{DEV*/ && !boHu(b, c.tile, b.hu) /* van rut, de luot cua nguoi sau khong doi *//*LIVE:}*/ ? /*{DEV*/(c.dat - (phu?.[b.goc]?.dat(JSON.parse(c.cua)) ?? 0)) * b.hu.x/*LIVE:c.dat * b.hu.x}*/ : 0; c.tra += c.hu; if (!Number.isSafeInteger(c.tra)) throw new Error(`Số trả sai: ${c.tra}`); q('UPDATE lv_cuoc SET tra = ?, hu = ?, huThu = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, c.hu, st.thu(), b.van, b.id, c.pid); }
         else q('UPDATE lv_cuoc SET tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, b.van, b.id, c.pid);
         if (c.tra) cong(c.pid, c.tra);
 /*{DEV*/        if (ep) thu.xong?.(c.pid, c.tra - c.dat); // lai lo vao so nguon 'epbai', khong vao so cua tro
@@ -329,7 +335,7 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
       ...q('SELECT pid, chip, nap - rut - dat + tra AS phai FROM lv_vi WHERE chip <> nap - rut - dat + tra').all(),
       ...q(`SELECT v.van, v.ban, v.dat, v.tra FROM lv_van v JOIN lv_cuoc c ON c.van = v.van AND c.ban = v.ban GROUP BY v.van, v.ban HAVING SUM(c.dat) <> v.dat OR SUM(c.tra) <> v.tra OR COUNT(*) <> v.nguoi`).all(),
     ],
-    dong() { dung = true; for (const b of Object.values(ban)) { clearTimeout(b.hen); clearTimeout(b.gom); /*{DEV*/b.henMay?.forEach(clearTimeout); /*LIVE:}*/for (const g of b.ngoi.values()) for (const k of g.noi) { clearInterval(k.nhip); k.res.end(); } } },
+    dong() { dung = true; /*{DEV*/boNguon?.(); /*LIVE:}*/for (const b of Object.values(ban)) { clearTimeout(b.hen); clearTimeout(b.gom); /*{DEV*/b.henMay?.forEach(clearTimeout); /*LIVE:}*/for (const g of b.ngoi.values()) for (const k of g.noi) { clearInterval(k.nhip); k.res.end(); } } },
   };
 }
 

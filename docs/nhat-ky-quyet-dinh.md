@@ -6,6 +6,7 @@
 
 | Ngày | Quyết định | Lý do | Đổi lại |
 |---|---|---|---|
+| 30/12 | DEV: Rồng Hổ hai kiểu bàn (tối, nỉ xanh); thêm cửa phụ Tài/Xỉu (lá 7 thua cả hai, x2 = 92,31%), chất (x3,8 = 95%), Đỏ/Đen (x1,9 = 95%), thắng Đỏ/Đen (x4 = 92,53%); mức trả cố định, không theo tỉ lệ riêng của quản trị, chip cửa phụ không tính nổ hũ. Hình rồng, hổ, màn VS (`dev/rongho/`) là ảnh do chủ dự án tự làm bằng công cụ tạo ảnh, xem lại bản quyền/điều khoản trước khi lên LIVE | Chủ dự án yêu cầu làm giống mẫu; luật ở `dev/rongho-luat.js`, LIVE không đổi | Được |
 | 30/12 | DEV, câu 18: bàn phòng từ hai người thật thì người thật chỉ ăn chip của nhau. Người thật nhất thì nhận phần góp (Đếm Lá, Sâm Lốc: phần thua) của người thật, trừ phế; ghế tự động nhất thì hoàn chip, ván đó không tính cược, hoa hồng, hũ. Bàn một người thật giữ như cũ | Trước đó 2-3 người biết bài nhau thu về 106-129% tiền cọc; nay cả nhóm không thể quá 100% ở mọi kết quả ván | Được |
 | 30/12 | DEV: bật phòng Đếm Lá, Sâm Lốc, Phỏm | Đo lại sau khi đổi luật: không nhóm nào quá 100% (số ở `docs/cloud/hang-cho.md`) | Được |
 | 30/12 | DEV, câu 19: phòng Liêng nhiều người. Gà 1 mức, đi vòng từ người thắng ván trước; úp, theo hoặc tố thêm 1 mức, mỗi người nhiều nhất 4 mức một ván; giữ trước 4 mức, tính đúng số đã cược, trả phần dư; người thắng nhận 95% gà. Từ hai người thật thì ghế tự động không được chia bài; một người thật thì y như bàn riêng | Dễ hiểu, có trần nên biết trước mất tối đa bao nhiêu. Đã thử cho máy tố nhiều vòng: người chơi giỏi thu 103-118%, nên không dùng | Được |
@@ -55,9 +56,44 @@
 | 26/12 | DEV: trần rút 2 triệu chip mỗi tuần, 5 triệu mỗi tháng (thêm vào trần ngày) | Giữ trần ngày 500 nghìn không bị cộng dồn không giới hạn | Được: đặt 0 để bỏ |
 | 28/12 | DEV: trần rút còn 80.000 chip mỗi tuần, 200.000 mỗi tháng (thay dòng 26/12) | Đổi đơn vị 1 chip = 1.000 đ, trần cũ không còn chặn được gì; hạ cùng tỉ lệ 1/25 với trần ngày | Được: chỉnh ở trang quản trị |
 
+## Trước khi lên LIVE: gắn lại nhãn máy (và ghi rõ đám đông cược mô phỏng nếu đưa lên)
+Chủ dự án chốt 30/12: bản DEV không gắn nhãn máy; LIVE phải có nhãn. Chỗ DEV đã bỏ hoặc chưa hề gắn:
+- `dev/tenban.js`: ẩn `.nhan-may` (nhãn "Máy" của `g/tienlen.js`, `g/phom.js`, `g/lieng.js`; Đếm Lá, Sâm Lốc dùng chung) và đổi chữ "máy" ở bàn bài thành "đối thủ". Không đưa tệp này lên.
+- `dev/phong-texas-web.js`: đã bỏ dòng `<p class="tx-may">Tự động</p>` dưới tên ghế tự động; `dev/phong.css`: đã bỏ ba dòng `.tx-may`.
+- Chưa có nhãn, đưa lên thì phải thêm: ghế tự động ở phòng Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng (`dev/phong*-web.js`); danh sách "Bàn đang chạy" toàn máy (`dev/phong-web.js`); tên đám đông cược mô phỏng ở bàn chung (`dev/banchung.js`, ghế `may`); người bắn mô phỏng ở bắn cá (`g/luoi.js` bản LIVE đang ghi "Máy 1..3").
+- Biệt danh giống người thật (`dev/biet-danh.js`) không đóng vào gói LIVE. Câu luật "đối thủ tự động", "ghế tự động" ở DEV vẫn giữ vì nói cách tính chip.
+
 ## Ca `ca-3012-0350` (30/12): 4 việc chủ dự án giao — XONG DEV, ĐÃ REVIEW, ĐÃ GỘP main
 - Chống bắt tay ở phòng chung: cùng thiết bị, cùng mạng hoặc cặp đã bị dò thì xếp khác bàn (`dev/phong-chan.js`), không chọn được bàn. Dò thêm Phỏm, Liêng.
 - Hiệu ứng thắng chung 3 bậc (`dev/thangvan.js`). Bắn cá: ảnh nét rồng trùm, súng, đạn, xu. Phòng Texas Hold'em (`dev/phong-texas.js`). LIVE: chỉ đổi hình và mã bắn cá; bốn phần còn lại chỉ ở DEV.
 - Đã tự chọn (chủ dự án review): Texas một người thật là bàn tập hoàn đủ chip (ăn chip thật thì cách đánh đơn giản thu 130,4% ± 2,7); từ hai người thật ghế tự động ngồi ngoài; xong ván lật hết bài để kiểm ván; phế 5%. Thắng lớn từ 8 lần, cực lớn từ 25 lần. Rồng nét 20 khung (bản 40 khung tốn khoảng 78 MB); súng là phù điêu dựng từ hình cũ. Liêng chỉ dò dịp chưa ai tố và đối tác chưa đi.
 - Còn hở: hai máy, hai mạng khác nhau vẫn ngồi chung tới khi bị dò; Liêng cần khoảng 1.000 ván cùng bàn mới bắt được; bộ dò chưa soi Texas; người chung 4G, wifi bị tách bàn; chữ Texas chưa dịch; chưa thử trên điện thoại thật.
 
+## 30/12: đám đông mô phỏng ở bàn chung DEV — PHẢI XỬ LÝ TRƯỚC KHI LÊN LIVE
+- Chủ dự án yêu cầu: tổng cược mỗi cửa và số người ở bàn chung DEV cộng thêm đám đông mô phỏng (chỉ là hình ở trình duyệt, không vào máy chủ, sổ chip, lịch sử, tỉ lệ hay hũ). Bản DEV không gắn nhãn (chủ dự án: "Làm ở bản DEV thì cần gì nhãn, bỏ nhãn ra đi. Ghi vào note là lên LIVE thì gắn nhãn vào là xong.").
+- **Trước khi lên LIVE:** bỏ đám đông mô phỏng, hoặc ghi rõ nhãn là số ảo ngay cạnh số. Không đưa nguyên như DEV: người chơi sẽ tưởng là người thật.
+- Tệp: `dev/cuocao.js` (số mô phỏng), `dev/banchung.js` (cộng vào tổng cửa, dòng "+N khách"), `dev/banchung-hieuung.js` (dòng "N người" và chip chất đống).
+- Gói LIVE hiện không chứa; `test/cuochay.test.js` giữ điều đó, không được gỡ.
+
+## Hũ nhảy số mô phỏng và suýt trúng (30/12, chỉ DEV, chủ dự án quyết để nghiên cứu và test)
+
+**Trước khi lên LIVE: hũ nhảy số mô phỏng và suýt trúng phải bỏ.** Tệp: `dev/mophong.js`, `dev/mophong-web.js`, `dev/mophong-quantri.js` (kèm dòng `./dev/mophong.js` trong `dev.js`, mục `mophong` trong `dev/phanquyen-dev.js`). Gói LIVE (`dong-goi.js`) không chép các tệp này; `test/mophong.test.js` canh bằng chuỗi `MOPHONG_CHI_DEV`.
+
+- Hũ số lớn ở sảnh và trong 11 trò quay chỉ là hình tính theo đồng hồ, ghi "MÔ PHỎNG": không vào sổ chip, hũ thật, biên lai, tỉ lệ.
+- Suýt trúng chỉ diễn khi ván không trả chip nào (khoảng một nửa số ván đó): cột cuối dừng chậm, hình lớn trượt sát dòng; Vòng Quay Lộc thì kim bò qua ô bên cạnh. Kết quả, số trả, mã băm kiểm công bằng không đổi.
+- Hai công tắc ở quản trị DEV, mục "Hũ số, suýt trúng (DEV)", mặc định bật, chỉ Chủ đổi.
+
+## Hai trò bắn máy bay, xe tăng (30/12, chỉ DEV)
+
+- `khongchien` Vùng Trời Thép, `thietgiap` Chiến Trường Thép: chung bộ máy, bảng hệ số và tỉ lệ trả với Mẻ Lưới Đầy (`g/luoi.js`), chỉ khác hình và tên. Chủ dự án chốt: làm DEV trước, lên LIVE sau.
+- **LIVE hiện không có hai trò này.** Phần khai trò nằm giữa dấu `/*{DEV*/ ... /*LIVE:}*/` ở `config.js`, `g/luoi.js`, `g/choi.js`, `g/anh.js`, `g/sanhsong.js`, `soi.js`; màu riêng ở `dev/xeban.css`; tên tiếng Anh ở `vanhanh-dich.js`; `dong-goi.js` (`TRO_DEV`) không chép hình. `test/xeban.test.js` canh.
+- **Khi đưa lên LIVE:** bỏ các dấu đó và `chiDev: 1`, chuyển `dev/xeban.css` vào `g/luoi.css`, hai dòng tên từ `vanhanh-dich.js` sang `g/en.js`, bỏ `TRO_DEV` trong `dong-goi.js`.
+- Chọn sảnh: hai trò dùng màn chọn sảnh sẵn có của bắn cá (mức theo `SANH`, máy chủ từ chối mức ngoài bảng), nên không thêm vào màn chọn phòng DEV (`dev/phongcuoc-luat.js`).
+
+## Hình chủ dự án gửi (30/12, chỉ DEV) — RÀ QUYỀN DÙNG TRƯỚC KHI LÊN LIVE
+
+- Nguồn: hình do **công cụ AI của chủ dự án** tạo, lưu nguyên ở `assets/generated/chuga/` (dấu sao nhỏ ở góc ảnh giữ nguyên). **Trước khi lên LIVE phải rà quyền dùng** (điều khoản công cụ tạo hình, dấu ở góc, hình người, chữ JACKPOT). Gói LIVE (`dong-goi.js`) chưa chép hình nào; `test/chuga.test.js` canh.
+- `dev/chuga.js`, `dev/chuga.css`: màn mở Mẻ Lưới Đầy (`logo-me-luoi`) và ba cửa chọn sảnh với trùm `coc-vang`, `bach-tuoc`, `ca-nha-tang`; người chia bài Xóc Đĩa (`chia-aodai`), Rồng Hổ bàn nỉ (`chia-do`); khung biển hũ mô phỏng (`khung-hu`, số in sẵn đã tô nền che ở bản `dev/chuga/khung-hu.webp`).
+- Ba cửa sảnh không thêm mức: bắn cá có hai sảnh, cửa ba là nửa mức đạn cao của Sảnh Lớn. Luật, hệ số, tỉ lệ, trùm trong trận của bắn cá không đổi.
+- `phao-dai-bay`, `phao-dai-xich` thay hình trùm của `khongchien`, `thietgiap` qua `assets/generated/nguon/chuga.py` (dùng lại cho xe, máy bay sau): dải xích cuộn lúc vẽ, cánh quạt trong ảnh xóa đi để game vẽ quay. `xe.py` chạy lại cho hai loại này sẽ ghi đè, phải chạy `chuga.py` sau.
+- Chủ dự án yêu cầu chuyển động tối thiểu 25 đến 30 khung: trùm mới cuộn liên tục theo màn hình; các xe dựng 3D còn lại lưu 8 khung mỗi mắt xích và hòa hai khung kề nhau, chưa phải 30 khung riêng.

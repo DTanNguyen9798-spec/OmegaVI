@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { load } = require('./load.js');
 const A = path.join(__dirname, '../assets/generated'), plain = v => JSON.parse(JSON.stringify(v));
 const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('latin1', 12, 16); return k === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : k === 'VP8L' ? [(b.readUInt32LE(21) & 0x3fff) + 1, (b.readUInt32LE(21) >> 14 & 0x3fff) + 1] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
-const CA = plain(load('g/luoi.js').run('Object.entries(LU_VUNG).flatMap(([id, v]) => luLoai(id).map(f => [v.thu, f.id, f.len, LU_ANH[f.id], LU_QUANG.includes(f.id)]))')).filter(c => c[1] !== 'rong');
+const CA = plain(load('g/luoi.js').run('Object.entries(LU_VUNG).filter(([, v]) => !v.xe).flatMap(([id, v]) => luLoai(id).map(f => [v.thu, f.id, f.len, LU_ANH[f.id], LU_QUANG.includes(f.id)]))')).filter(c => c[1] !== 'rong');
 
 test('mọi loài đủ bản nhẹ, nửa số khung, khung không nhỏ hơn cỡ vẽ ở màn 375px, mỗi vùng nhẹ hơn 45% hình gốc', () => {
   const cang = [], nang = {};

@@ -1,5 +1,5 @@
 // Chi ban DEV (dev/phong.js): phan chung o trinh duyet cua phong choi chung. Moi tro dang ky mot ham ve(d, moi); tep nay lo vao ban, hoi trang thai theo nhip,
-// gui nuoc di, roi ban khi dong tro va dong bo vi. Khach chua dang nhap van choi mot minh nhu cu.
+// gui nuoc di, roi ban khi dong tro va dong bo vi. Khach chua dang nhap van choi mot minh nhu cu. Sanh cho ban co them danh sach ban dang chay (chi de xem).
 (() => {
   if (document.documentElement?.dataset?.api === undefined) return;
   const NHIP = 900;
@@ -39,8 +39,9 @@
       // Vi doi o may chu (chia bai, tra thuong): nap lai vi qua net.js
       if (d.ver !== s.ver) { s.ver = d.ver; window.taiKhoan?.napViMay?.().then(ok => { if (!ok) s.ver = null; }); }
       const cu = s.d; s.d = d; s.den = performance.now() + (d.con || 0);
-      const { con: _, ok: __, status: ___, cb: ____, ...phan } = d, ky = JSON.stringify(phan);
+      const { con: _, ok: __, status: ___, cb: ____, ban: _____, ...phan } = d, ky = JSON.stringify(phan);
       if (ky !== s.ky) { s.ky = ky; s.ve(d, cu, s.loi); }
+      veDs(s);
       const no = d.choi && d.ket && cu && !(cu.van === d.van && cu.ket) && d.ket.find(x => x.ghe === d.toi); // van vua xong: minh no hu thi dien nhu ban mot nguoi
       if (no?.hu) TILE.anHu(no.hu, no.dat);
       // Ban chung khong di qua reveal(): bao ket qua mot lan khi van vua xong (lai <= 0 thi chi co tieng, khong dien thang). Doi nuoc cuoi bay toi ban,
@@ -52,6 +53,15 @@
       if (d.status === 401) return dong();
       s.loi = loi; if (s.d) s.ve(s.d, s.d, loi); else s.ve(null, null, loi);
     }
+  }
+  // Ban toan ghe tu dong dang chay o may chu: ve rieng, khong ve lai ca man (muc Luat dang mo, muc chip dang chon giu nguyen). Khong bam chon duoc
+  function veDs(s) {
+    const body = typeof document.getElementById === 'function' && document.getElementById('body');
+    if (!body || S !== s || !s.d?.ngoai || !s.d.ban?.length || !body.querySelector('#pb-vao')) return;
+    let o = body.querySelector('.pb-ds');
+    if (!o) { o = document.createElement('div'); o.className = 'pb-ds'; body.querySelector('#pb-vao').after(o); }
+    const moi = `<h3>Bàn đang chạy</h3><ul>${s.d.ban.map(b => `<li><b>${gonMuc(b.muc)}</b><em>${b.choi ? 'Đang chơi' : 'Sắp chia'}</em><span data-goc>${b.ten.map(esc).join(' · ')}</span></li>`).join('')}</ul>`;
+    if (o.dataset.ky !== moi) { o.dataset.ky = moi; o.innerHTML = moi; }
   }
   async function hoi() {
     const s = S; if (!s) return;
@@ -76,7 +86,7 @@
   }
   function mo(tro, ve, gio) {
     if (S?.tro !== tro) { dong(); S = { tro, ve, gio, d: null, so: 0, daNhan: 0, ver: null, ky: '', loi: '', den: 0 }; const s = S; s.dem = setInterval(() => { if (S === s && s.d) s.gio?.(Math.max(0, Math.ceil((s.den - performance.now()) / 1000))); }, 250); ve(null, null, ''); hoi(); }
-    else { S.ky = ''; if (S.d) S.ve(S.d, S.d, ''); }
+    else { S.ky = ''; if (S.d) S.ve(S.d, S.d, ''); veDs(S); }
     onLeave = dong;
   }
   addEventListener('pagehide', dong);
@@ -90,5 +100,5 @@
   const HOAN = '<span>Ghế tự động về nhất: hoàn chip</span>';
   // Cau bao nuoc vua di (d.say cua may chu dinh ten vao chu nen khong dich duoc): lay tu nhat ky. Them 'vừa' de khoa dich khong trung cau cua LIVE
   const nuoc = d => { const n = d.nk?.at(-1); return n ? `${ten(d.ghe[n.ghe].ten)} <span>${esc(n.say.startsWith('CHẶT') ? n.say : `vừa ${n.say}`)}</span>` : ''; };
-  window.phongChung = { ten, nuoc, soNguoi, gopNguoi, luatHai, hoan, HOAN, coPhong, mo, gui, dong, ve: () => { if (S) S.ve(S.d, S.d, S.loi); }, dang: () => !!S };
+  window.phongChung = { ten, nuoc, soNguoi, gopNguoi, luatHai, hoan, HOAN, coPhong, mo, gui, dong, ve: () => { if (!S) return; S.ve(S.d, S.d, S.loi); veDs(S); }, dang: () => !!S };
 })();

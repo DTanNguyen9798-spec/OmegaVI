@@ -15,6 +15,7 @@ const CJS = {
   choi: `${phanDau('choi.js', '\nfunction taoChoi(')}\nmodule.exports = { LUAT, NHIEU, MAY_BAI, voiNguon, theoTile, tongDat, xemVan, rutHu/*{DEV*/, tron/*LIVE:}*/ };`,
   live: `${phanDau('live.js', '\nconst BANG = `')}\nmodule.exports = { LUAT, xepLaiShoe };`,
 /*{DEV*/  vong: doc('dev/banchung-luat.js'), // vong chung cua Tai Xiu, Bau Cua, Dua Thu, Lo To
+  rongho: doc('dev/rongho-luat.js'), // cua phu Rong Ho (tinh vao PHIEN: doi luat thi doi phien)
   phongChung: doc('dev/phong-chung.js'), // phong choi chung: tien cua van, roi chia bai va tung nuoc cua moi tro
   ...Object.fromEntries([['phongTienlen', 'tienlen'], ['phongDemla', 'demla'], ['phongSamloc', 'samloc'], ['phongPhom', 'phom'], ['phongLieng', 'lieng'], ['phongTexas', 'texas']].map(([k, f]) => [k, doc(`dev/phong-${f}.js`).replace(/\bhopLuat\b/g, 'L')])),
 /*LIVE:}*/};

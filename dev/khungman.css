@@ -1,0 +1,148 @@
+/* Khung màn ban DEV (so với ảnh tham khảo, 30/12): một màn, không đè, không hộp hẹp. LIVE không nạp tệp này.
+   Nạp sau cùng; :not(#_) để thắng luật riêng của từng trò. */
+
+/* ===== Biển nổ hũ ở bốn trò bàn chung theo vòng (thanh Thử kết quả ẩn, tên trò nằm sát mép trên): không che tên trò, số Chip.
+   Trò khác đã có luật riêng trong dev/dev.css hoặc g/ngang.css cho lúc có thanh Thử kết quả ===== */
+html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px;top:calc(8px + env(safe-area-inset-top));bottom:auto;translate:none;flex-direction:row;max-width:min(380px,28vw)}
+@media(max-width:599px),(max-height:500px){
+  html body #dlg.bc-vong:not(#_)>#noHu:not(#_){right:50px;top:calc(3px + env(safe-area-inset-top));width:auto;max-width:none;height:24px;min-height:0;gap:0;padding:0 4px;border-width:1px;border-radius:12px}
+  html body #dlg.bc-vong:not(#_)>#noHu:not(#_) :is(.nh-hinh,p,u){display:none}
+  html body #dlg.bc-vong:not(#_)>#noHu:not(#_) strong{font-size:11px;line-height:20px}
+}
+
+/* ===== Máy tính: phủ kín màn ===== */
+@media(min-width:900px) and (min-height:501px){
+  #dlg:is(.g-poker,.g-pokerdoi,.g-vongquay,.g-caothe,.g-leothap,.g-baicao,.g-texas,.g-maubinh):not(#_){width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border-width:0}
+  /* #body mặc định rộng tối đa 760px */
+  #dlg:is(.g-pokerdoi,.g-vongquay,.g-caothe,.g-leothap,.g-baicao,.g-texas,.g-maubinh,.g-poker):not(#_) #body{width:100%;max-width:none}
+
+  /* Poker Năm Lá: bảng thưởng trái, khay bài to giữa, chip và nút sát đáy */
+  #dlg.g-poker:not(#_) #body{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,900px);grid-template-rows:auto auto 1fr auto auto auto auto;justify-content:center;column-gap:36px;min-height:calc(100dvh - 100px)}
+  #dlg.g-poker:not(#_) #body>.pays{grid-column:1;grid-row:3/span 5;align-self:center;font-size:15px}
+  #dlg.g-poker:not(#_) #body>.table{grid-column:2;grid-row:3;align-self:center;width:100%;margin:0}
+  #dlg.g-poker:not(#_) #deal{font-size:22px;min-height:56px;padding-inline:64px}
+
+  /* Poker Đổi Bài */
+  html #dlg.g-pokerdoi:not(#_) #body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:36px;max-width:1280px!important;margin-inline:auto;min-height:calc(100dvh - 100px)}
+  html #dlg.g-pokerdoi:not(#_) .pd-trai{grid-row:3;justify-content:center}
+  html #dlg.g-pokerdoi:not(#_) .pd-phai{grid-row:3;align-self:end}
+  html #dlg.g-pokerdoi:not(#_) .pd-ban{--w:clamp(64px,min(8.4vw,19dvh),132px);padding-block:40px 32px}
+
+  /* Vòng Quay: bánh lớn, cột điều khiển bên phải */
+  #dlg.g-vongquay:not(#_) #body{display:grid;grid-template-columns:auto minmax(0,480px);grid-auto-rows:min-content;justify-content:center;align-content:center;column-gap:56px;min-height:calc(100dvh - 100px)}
+  #dlg.g-vongquay:not(#_) #body>*{grid-column:2;min-width:0}
+  #dlg.g-vongquay:not(#_) #body>.vq-khung{grid-column:1;grid-row:1/span 12;align-self:center}
+  #dlg.g-vongquay:not(#_) .vq-banh{--w:min(calc(100dvh - 165px),46vw,820px);margin:0}
+
+  /* Cào Thẻ: thẻ to bên trái */
+  #dlg.g-caothe:not(#_) #body{display:grid;grid-template-columns:auto minmax(0,500px);grid-auto-rows:min-content;justify-content:center;align-content:center;column-gap:48px;min-height:calc(100dvh - 100px)}
+  #dlg.g-caothe:not(#_) #body>*{grid-column:2;min-width:0}
+  #dlg.g-caothe:not(#_) #body>.ct-khung{grid-column:1;grid-row:1/span 16;align-self:center;margin:0;width:min(calc(100dvh - 130px),46vw,760px)}
+  #dlg.g-caothe:not(#_) #body>p.rule{margin:1px 0;font-size:12px;line-height:1.3}
+  #dlg.g-caothe:not(#_) .ct-bang{margin:6px 0 2px}
+  #dlg.g-caothe:not(#_) .ct-bang :is(td,th){padding-block:0}
+  #dlg.g-caothe:not(#_) .ct-the .trong{font-size:min(8dvh,64px)}
+
+  /* Leo Tháp */
+  #dlg.g-leothap:not(#_) #body{grid-template-columns:minmax(0,560px) minmax(0,460px);grid-template-rows:auto auto auto;justify-content:center;align-content:center;column-gap:48px;min-height:calc(100dvh - 90px)}
+  #dlg.g-leothap:not(#_) #body>.lt-thap{--h:clamp(40px,calc((100dvh - 150px)/9),104px);align-self:center}
+
+  /* Bài Cào: bàn to trái, điều khiển phải */
+  #dlg.g-baicao:not(#_) #body{display:grid;grid-template-columns:minmax(0,720px) minmax(0,440px);grid-auto-rows:min-content;justify-content:center;align-content:center;column-gap:40px;min-height:calc(100dvh - 100px)}
+  #dlg.g-baicao:not(#_) #body>*{grid-column:2;min-width:0}
+  #dlg.g-baicao:not(#_) #body>.bc-ban{grid-column:1;grid-row:1/span 14;align-self:center;margin:0;--w:clamp(60px,min(10vw,21dvh),180px);min-height:calc(100dvh - 130px);justify-content:space-evenly}
+
+  /* Texas: bàn bầu dục rộng, điều khiển dưới */
+  #dlg.g-texas:not(#_) #body{display:flex;flex-direction:column;max-width:1180px!important;margin-inline:auto;min-height:calc(100dvh - 40px)}
+  #dlg.g-texas:not(#_) .tx-ban{--w:clamp(48px,min(6vw,11dvh),96px);flex:1 0 auto;justify-content:space-evenly;min-height:min(340px,44dvh);border-radius:50% / 42%;border-width:12px}
+  #dlg.g-texas:not(#_) .tx-duoi{width:min(100%,760px);margin-inline:auto}
+
+  /* Mậu Binh: bàn trái, điều khiển phải */
+  #dlg.g-maubinh:not(#_) #body{display:grid;grid-template-columns:minmax(0,680px) minmax(0,460px);grid-auto-rows:min-content;justify-content:center;align-content:center;column-gap:36px;min-height:calc(100dvh - 100px)}
+  #dlg.g-maubinh:not(#_) #body>*{grid-column:2;min-width:0}
+  #dlg.g-maubinh:not(#_) #body>.mb-trai{grid-column:1;grid-row:1/span 10;align-self:center}
+  #dlg.g-maubinh:not(#_) .mb-ban{max-width:min(100%,calc((100dvh - 190px) * 1.25));width:100%}
+
+  /* Sicbo (bàn chung): cả bàn một màn; bảng người và cam kết ván ra hai góc, chip cùng hàng với nút */
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;justify-content:center;column-gap:18px}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>*{grid-column:1/-1;grid-row:auto;justify-self:center;order:0}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>h2{grid-row:1}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>p:not(.msg,.rule){grid-row:2}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.table.sbtable{grid-row:3}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.msg{grid-row:4}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.sbpanel{grid-row:5}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.bc-ban{position:absolute;left:18px;top:74px;width:min(280px,21vw);margin:0}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) .table.sbtable{--k:clamp(.5,calc((100dvh - var(--db,0px) - 650px)/204px),1.8)}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) .msg{margin:10px 0 2px}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) .sbpanel{justify-self:stretch;width:min(1720px,100%);margin-inline:auto}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) .sbfoot{grid-row:6;grid-column:2;justify-self:start;position:static}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.bc-chip{grid-row:6;grid-column:1;justify-self:end;align-self:center;margin:6px 0 0}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.rule{display:none}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) #body>.cs-cam{position:absolute;right:14px;top:66px;width:min(280px,21vw);margin:0}
+  #dlg.g-sicbo.sbrong.bc-chung:not(#_) .sbhist{top:126px}
+}
+
+/* ===== Sicbo điện thoại dọc: một màn, nút không đè ô ===== */
+@media(max-width:699px) and (orientation:portrait){
+  #dlg.g-sicbo.bc-chung:not(#_) #body{display:flex;flex-direction:column}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>*{flex:none;min-width:0}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>h2{margin-block:0;font-size:22px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>p:not(.msg,.rule){margin:0}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.bc-ban{margin:2px 0;padding:3px 8px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.bc-ban ul{display:none}
+  #dlg.g-sicbo.bc-chung:not(#_) .table.sbtable{--k:clamp(.36,calc((100dvh - var(--db,0px) - 640px)/204px),1.2);height:calc(var(--k)*204px + 30px);min-height:0;margin-block:2px}
+  #dlg.g-sicbo.bc-chung:not(#_) .msg{margin:2px 0;font-size:14px;min-height:20px}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbhist{display:none}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbpanel .rule{display:none}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbtabs{margin-block:2px}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbpanel{margin-block:2px}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbgrid .sbdoor{min-height:clamp(44px,5.4dvh,90px)}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.bc-chip{order:1;margin:4px 0 0}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbfoot{order:2;position:static;margin:4px 0 0;padding-block:2px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>:is(.rule,.cs-cam){order:3}
+}
+
+/* ===== Điện thoại nằm ngang ===== */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  /* Sicbo: trái là bảng người, đĩa; phải là ô cược, chip, nút */
+  #dlg.g-sicbo.bc-chung:not(#_) #body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(348px,1.2fr);grid-template-rows:auto auto auto auto auto;column-gap:10px;row-gap:3px;align-content:start}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>*{min-width:0;margin:0;order:0}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>h2,#dlg.g-sicbo.bc-chung:not(#_) .sbhist{display:none}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.bc-ban{grid-area:1/1;position:static;padding:2px 8px;font-size:12px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.bc-ban ul{display:none}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>p:not(.msg,.rule){grid-area:2/1;line-height:18px;font-size:13px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.table.sbtable{grid-area:3/1;--k:clamp(.45,calc((100dvh - 236px)/204px),1.3);height:calc(100dvh - 206px);min-height:0}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.msg{grid-area:4/1;align-self:center;font-size:13px;min-height:18px;line-height:18px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.sbtabs{grid-area:1/2/3/3}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.sbpanel{grid-area:3/2;height:calc(100dvh - 206px);max-height:none;min-height:0;overflow:auto}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbdoor{min-height:40px}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.bc-chip{grid-area:4/2;flex-wrap:nowrap;align-self:center}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.sbfoot{grid-area:5/1/6/3;position:static;padding:0}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbfoot .acts{margin:0}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbfoot .go{min-height:36px}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbpanel .rule{display:none}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.rule{grid-area:6/1/7/3}
+  #dlg.g-sicbo.bc-chung:not(#_) #body>.cs-cam{grid-area:7/1/8/3}
+
+  /* Bầu Cua: hàng đầu Chip + bảng người, rồi đĩa | sáu ô, chip | nút, một màn đủ đầu đủ đáy */
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_){padding:4px 8px}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body{gap:4px 10px}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>p:not(.msg,.rule){grid-area:1/1;margin:0;align-self:center;justify-self:end}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body .bc-ban{grid-area:1/2;position:static;width:auto;margin:0 56px 0 0;padding:3px 8px;min-height:40px}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.table{grid-area:2/1;--k:min(1.3,calc((100dvh - var(--db,0px) - 150px)/214px),calc(34vw/224px));min-height:calc(var(--k)*214px)}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.bc{grid-area:2/2}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) .bc button svg{width:min(52px,11dvh);height:min(52px,11dvh)}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.msg{grid-area:2/1!important;align-self:end;justify-self:center;z-index:5;margin:0;font-size:13px;pointer-events:none}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.bc-chip{grid-area:3/1!important;margin:0}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.acts{grid-area:3/2!important;margin:0}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.vls{grid-area:4/1/5/3;margin:0;flex-wrap:nowrap}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) .vls label{min-height:28px}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) .vls .tk{display:none}
+  #dlg.g-baucua.bc-chung.bc-vong:not(#_) #body>.rule{margin:0;padding:0 8px;font-size:10px;line-height:12px}
+
+  /* Đua Thú, Lô Tô: bảng người nằm trong dòng chảy, không đè tên trò và Chip */
+  #dlg:is(.g-duathu,.g-loto).bc-chung.bc-vong:not(#_) #body .bc-ban{position:static;width:auto;max-width:430px;margin:2px 0;padding:2px 8px}
+  #dlg.g-duathu.bc-vong:not(#_) .dt-san{height:calc(100dvh - 156px)}
+  /* Lô Tô: bảng người lên đầu cột phải, chừa nút chat và đóng */
+  #dlg.g-loto.bc-vong:not(#_) #body .bc-ban{grid-area:1/2;align-self:start;margin:0 92px 0 0}
+}

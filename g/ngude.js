@@ -756,6 +756,8 @@ Tàu ngầm vàng|Goldenes U-Boot
 Thủy quái|Seeungeheuer
 Thủy quái vực sâu trỗi dậy!|Das Tiefseemonster erhebt sich!
 Săn Thủy Quái|Monsterjagd
+Vùng Trời Thép|Stahlhimmel
+Chiến Trường Thép|Stahlfront
 Cá quỷ răng|Fangzahnfisch
 Lươn điện|Zitteraal
 Cá mao quỷ|Dämonen-Feuerfisch

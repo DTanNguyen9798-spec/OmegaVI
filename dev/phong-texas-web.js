@@ -43,7 +43,7 @@
     const k = (d.toi + r) % 4, x = d.ghe[k], g = d.g, trong = g && !g.trong[k];
     const bai = !g || trong ? oTrong + oTrong : g.done && g.hands[k] ? g.hands[k].map(la).join('') : g.up[k] ? oTrong + oTrong : la() + la();
     return `<div class="tx-ghe${thang(g, k) ? ' an' : ''}${g && (trong || g.up[k]) ? ' kem' : ''}${d.pha === 'choi' && g.turn === k ? ' luot' : ''}">
-      <p class="tx-ten"><span data-goc>${esc(x.ten)}</span></p>${x.may ? '<p class="tx-may">Tự động</p>' : ''}
+      <p class="tx-ten"><span data-goc>${esc(x.ten)}</span></p>
       <div class="tx-tay">${bai}</div>
       <p class="tx-tt">${g && !trong ? `${nhan(g, k)}<span>${gonMuc(g.con[k])}</span>` : ''}</p>
       <p class="tx-tt">${g?.dat[k] && !g.done ? `<b>Đặt ${gonMuc(g.dat[k])}</b>` : trangThai(d, k)}</p></div>`;

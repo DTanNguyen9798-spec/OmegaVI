@@ -17,7 +17,8 @@ const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot v
 
 const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY } = JSON.parse(vm.runInNewContext(
   fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY })', { structuredClone }));
-const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';({ promoLive, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK })', { structuredClone, localStorage: { getItem: () => null } });
+/*{DEV*/const TRO_DU = GAMES; // GAMES kem tro chi co o DEV (chiDev)
+/*LIVE:}*/const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';({ promoLive, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK })', { structuredClone, localStorage: { getItem: () => null } });
 
 // LIVE chi phuc vu tep co ten trong tep-live.js; so khop nguyen van, khong giai ma duong dan. DEV them moi tep trong g/ de thu nhanh
 const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
@@ -309,7 +310,8 @@ function limiter() {
 }
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0, giuChip = false, captcha = false, mayChu = taoMayChu({ dir, laDev: !!dev }) } = {}) { // mayChu: may-chu.json trong thu muc du lieu (cauhinh-may.js).
-  // dev: chi dev.js truyen vao. captcha: LIVE hoi captcha luc dang ky khi can (CAPTCHA_DANG_KY); ban DEV co cong tac rieng o dev.js. giuChip: LIVE may chu giu chip (MAY_CHU_GIU_CHIP), mac dinh tat
+/*{DEV*/  const GAMES = dev ? TRO_DU : TRO_DU.filter(g => !g.chiDev); // chay thang tu kho ma khong co dev: an tro chi co o DEV
+/*LIVE:}*/  // dev: chi dev.js truyen vao. captcha: LIVE hoi captcha luc dang ky khi can (CAPTCHA_DANG_KY); ban DEV co cong tac rieng o dev.js. giuChip: LIVE may chu giu chip (MAY_CHU_GIU_CHIP), mac dinh tat
   if (giuChip && dev) throw new Err(400, 'giuChip chỉ dành cho bản LIVE: bản DEV đã giữ chip ở máy chủ.');
   const store = openDb(dir, dev ? { laDev: true } : { giuChip: !!giuChip, ...(giuChip && { soCai: require('./socai.js').moSoCai }) }), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: mayChu.mo.dangKyMoiGio, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
@@ -686,7 +688,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], /*{DEV*/mucNguoi: dev && ((pid, id) => dev.mucLive(store, cfg(), pid, id)), huHop: dev?.huHop, thu: dev?.banThu?.(store), vong: dev?.vong, /*LIVE:}*/chan: (...x) => { baoTri(); dev?.chan(...x); }, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], /*{DEV*/mucNguoi: dev && ((pid, id) => dev.mucLive(store, cfg(), pid, id)), huHop: dev?.huHop, thu: dev?.banThu?.(store), vong: dev?.vong, phu: dev?.phu, /*LIVE:}*/chan: (...x) => { baoTri(); dev?.chan(...x); }, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro });
   Object.assign(routes, qt.routes);
@@ -700,7 +702,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const V = require('./vi.js'), chung = { store, Err, player, mine, putW, chot: qt.luu, ghiNghi }; khoaVi = { cai: V.CAI, ve: V.VE };
     Object.assign(routes, V.gan({ ...chung, admin, getPlayer, day, phat: qt.phat, tuChoi: full }).routes,
       require('./choi.js').taoChoi({ ...chung, skTien, countPlays, publicCfg, lim, nghi, baoTri, cb: require('./congbang.js').taoCongBang({ store, Err }), onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }) }).routes);
-  }
+/*{DEV*/    const choiCu = routes['POST /api/choi']; routes['POST /api/choi'] = { ...choiCu, fn: c => { if (TRO_DU.some(g => g.chiDev && g.id === c.body.tro)) throw new Err(404, 'Trò này chưa chạy ở máy chủ.'); return choiCu.fn(c); } };
+/*LIVE:}*/  }
   // Phan them: LIVE chi co ma khoi phuc. DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [], canhDk = canhDangKy({ lim, LIM, bao: pt.bao }), capLive = dev ? null : taoCaptcha({ lim, LIM, Err, pub, can: c => captcha && canhDk.can(c) });
   // Goi truoc khi noi ten con hay het. Tra ve ham nha cho khi dang ky khong thanh. LIVE dem ngay luc nay nen gui song song khong lot

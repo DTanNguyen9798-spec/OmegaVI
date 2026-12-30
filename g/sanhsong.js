@@ -4,7 +4,8 @@
 const SS_GOC = 'assets/generated/', SS_IMG = {};
 // Hinh co ban nho sanh/lop/<thumuc>_<ten>.webp cho dien thoai doc (assets/generated/nguon/sanhnho.py). Moi nhom: thu muc roi cac ten
 const SS_NHO = new Set('baicao j k nen q; bangcuc o_canh o_chu; baucua o_bau o_canh; ca rong xu; caoboi o_canh o_chu; caothap nen nut_cao nut_thap; caothe nen the xu; demla l1 l2 l3 l4 nen; denlong nen; dieu dv_lang dv_may0 dv_may1 dv_may2; duathu o_canh o_chu; hainhip nen; keno nen; khobau nen; khongoc do lam mat nen; leothap nen nguoi thap; lieng b4 b6 nen; maubinh chi1 chi2 chi3 nen; linhthu phuong; longcung o_canh o_chu; longho dauho daurong hodong jden jdo kden nen qden qdo rongdong; loto bi to; luoi o_canh o_chu; mientay o_canh o_chu; movang o_canh o_chu; poker go khay; pokerdoi moi nen; rongbien nen nv2; roulette nen; ruong nen ruong; samloc l1 l2 l3 nen; sicbo nen; taixiu o_canh o_x1 o_x2 o_x3; thabi bang nen; thantai o_canh o_chu; thuyen nen thuyen; tienlen ban_doc ban_ngang den nen; trong dongdo rvoc rvsanho rvsao rvsong rvtrai slbanh slbanhtt slbuoi slca slcuoi slhang sllixi slquat slsao sltim sltrang slxanh; trungthu nen; vongquay nen vong; vucsau o_canh o_chu; sanquai o_canh o_chu; vuontrai cay nen trai; xidach ban_doc ban_ngang nen; xocdia o_bat o_canh o_dia; xuongkeo o_canh o_chu'.split('; ').flatMap(n => { const [d, ...ten] = n.split(' '); return ten.map(x => d + '/' + x); }));
-let ssNho = false; // man hep: ve bang ban nho (ssVe dat)
+/*{DEV*/for (const x of ['khongchien', 'thietgiap']) for (const y of ['o_canh', 'o_chu']) SS_NHO.add(`${x}/${y}`); // hai tro chi co o DEV
+/*LIVE:}*/let ssNho = false; // man hep: ve bang ban nho (ssVe dat)
 let ssMoi = 0; // tang moi khi co hinh tai xong
 let ssThieu = 0; // so hinh khung dang ve con cho tai; hinh hong thi khong cho
 const ssTen = p => 'sanh/' + p.replace('/', '_');
@@ -445,7 +446,7 @@ function ssVinh(s) { ssCanh(s, 'ruong/nen', .1); ssMua(s, s.rong ? 22 : 8, s.u *
 // ---- Vat chu de: nen mau rieng va mot vat that to (assets/generated/nguon/osanh.py) ----
 // vien: mau phu quanh nen; lop: ten -> tam lop trong khung vuong (khop CHO trong osanh.py); mat: mat sang (x, y, r) theo khung
 const SS_HOP = { taixiu: [.05, .06, .93, .71], baucua: [.03, .05, .97, .73], xocdia: [.04, .08, .96, .79], luoi: [.01, 0, .99, .86], longcung: [.03, .07, .97, .73],
-  mientay: [.04, 0, .96, .82], vucsau: [.03, 0, .97, .89], bangcuc: [.05, 0, .95, .9], caoboi: [.08, .05, .92, .75], movang: [.13, 0, .87, .86], xuongkeo: [.11, 0, .89, .86], duathu: [.08, .04, .92, .76], thantai: [.07, 0, .93, .85], sanquai: [.07, .12, .86, 1] };
+  mientay: [.04, 0, .96, .82], vucsau: [.03, 0, .97, .89], bangcuc: [.05, 0, .95, .9], caoboi: [.08, .05, .92, .75], movang: [.13, 0, .87, .86], xuongkeo: [.11, 0, .89, .86], duathu: [.08, .04, .92, .76], thantai: [.07, 0, .93, .85], /*{DEV*/khongchien: [.02, .02, .98, .98], thietgiap: [.02, .02, .98, .98], /*LIVE:}*/sanquai: [.07, .12, .86, 1] };
 // Cho trong con lai cua o, chua ten tro va dai so: tren, duoi (px), tam ngang, be ngang
 function ssCho_o(s) {
   if (s.cho && s.cho.W === s.W && s.t - s.cho.t < .5 && s.t >= s.cho.t) return s.cho;
@@ -464,7 +465,9 @@ const SS_VAT = {
   mientay: { vien: '#0c3a12', hat: '#fff7a0', lop: { chu: [.5, .4] }, mat: [[.63, .19, .07]], mau: '#ffd21c', bot: 1 },
   vucsau: { vien: '#05010f', hat: '#ff8aea', lop: { chu: [.5, .41] }, mat: [[.11, .485, .06], [.43, .475, .065], [.11, .31, .13]], mau: '#9aff4a', bot: 1 },
   sanquai: { vien: '#12040c', hat: '#ffb070', lop: { chu: [.5, .5] }, mat: [], mau: '#ffb01a', bot: 1 },
-  bangcuc: { vien: '#063a78', hat: '#ffffff', lop: { chu: [.5, .41] }, mat: [], mau: '#5ae8ff', bot: 1 },
+/*{DEV*/  khongchien: { vien: '#04102c', hat: '#d8ecff', lop: { chu: [.5, .5] }, mat: [], mau: '#5ac8ff' },
+  thietgiap: { vien: '#1c0c02', hat: '#ffc070', lop: { chu: [.5, .5] }, mat: [], mau: '#ff8a1a' },
+/*LIVE:}*/  bangcuc: { vien: '#063a78', hat: '#ffffff', lop: { chu: [.5, .41] }, mat: [], mau: '#5ae8ff', bot: 1 },
   caoboi: { vien: '#4a0d04', hat: '#ffe9a0', lop: { chu: [.5, .4] } },
   movang: { vien: '#1d0c02', hat: '#fff2b0', lop: { chu: [.5, .41] } },
   xuongkeo: { vien: '#3c0650', hat: '#ffd9f2', lop: { chu: [.5, .41] } },

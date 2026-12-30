@@ -3,11 +3,12 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
 const { TRANG, G, MAYCHU } = require('./tep-live.js');
 const ROOT = __dirname, KIEM = 'kiem-tra.txt';
-const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-(dev|them|kytinh)|(^|\/)(qt-|khoiphuc|dong-goi)|minhbach|datk|phat-|khuyenmai|khuyennap|xacminhkm|guima|giuchu|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|lehoi|vungtuoi|maychu-qt|may-chu|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
+const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-(dev|them|kytinh)|(^|\/)(qt-|khoiphuc|dong-goi)|minhbach|datk|phat-|khuyenmai|khuyennap|xacminhkm|guima|giuchu|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|lehoi|vungtuoi|maychu-qt|may-chu|mophong|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
+const TRO_DEV = /khongchien|thietgiap/; // hai tro ban may bay, xe tang chi co o DEV: khong chep hinh
 
 function hinh() {
   const goc = path.join(ROOT, 'assets/generated');
-  return fs.readdirSync(goc).filter(d => /^[a-z0-9]+$/.test(d) && fs.existsSync(path.join(goc, d, 'lop'))).flatMap(d => fs.readdirSync(path.join(goc, d, 'lop')).filter(f => /^[a-z0-9_]+\.webp$/.test(f)).map(f => `assets/generated/${d}/lop/${f}`));
+  return fs.readdirSync(goc).filter(d => /^[a-z0-9]+$/.test(d) && fs.existsSync(path.join(goc, d, 'lop'))).flatMap(d => fs.readdirSync(path.join(goc, d, 'lop')).filter(f => /^[a-z0-9_]+\.webp$/.test(f) && !TRO_DEV.test(`${d}/${f}`)).map(f => `assets/generated/${d}/lop/${f}`));
 }
 // Tu dien g/ngu<ma>.js dung chung voi trang DEV. Trong goi LIVE bo cau chi trang DEV co: khoa cua vanhanh-dich.js ma g/en.js khong co.
 // Cau nao trang LIVE can thi phai nam trong g/en.js (test/tep-live.test.js canh). g/en.js theo dinh nghia khong co cau nao phai bo

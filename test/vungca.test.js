@@ -2,13 +2,13 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), { load } = require('./load.js');
 const R = path.join(__dirname, '..'), fresh = () => load('g/luoi.js'), plain = v => JSON.parse(JSON.stringify(v));
 const VUNG = plain(fresh().run('Object.keys(LU_VUNG)'));
-test('sau vung nuoc, moi vung mo duoc nhu mot tro rieng', () => {
-  assert.deepEqual(VUNG, ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai']);
+test('tam vung (sau vung nuoc, vung troi, chien truong), moi vung mo duoc nhu mot tro rieng', () => {
+  assert.deepEqual(VUNG, ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai', 'khongchien', 'thietgiap']);
   assert.ok(fresh().run('Object.keys(LU_VUNG).every(id => typeof PLAY[id] === "function" && typeof ART[id] === "function")'));
 });
 test('moi vung giu dung he so, toc do, mat do cua bang goc', () => {
   const g = fresh(), goc = plain(g.run('LU_FISH'));
-  for (const id of VUNG.slice(1)) {
+  for (const id of VUNG.slice(1, 6)) { // khongchien, thietgiap chia 12 loai nhu luoi: test/xeban.test.js
     const l = plain(g.run(`luLoai('${id}')`)); assert.equal(l.length, 10, id);
     l.forEach((f, i) => { for (const k of id === 'sanquai' ? ['m', 'spd'] : ['m', 'spd', 'n', 'max', 'wt']) assert.equal(f[k], goc[i][k], `${id} ${f.id} ${k}`); });
   }
@@ -58,9 +58,9 @@ const trong = (vg, than) => plain(fresh().run(`(() => { luVg = '${vg}'; ${MAN} l
 test('moi tro mot bo rieng: ten ky nang, kieu danh, sung va dan khong trung nhau', () => {
   const g = fresh(), bo = plain(g.run('Object.values(LU_BO)'));
   assert.equal(bo.length, VUNG.length);
-  for (const k of ['sung', 'dan']) assert.equal(new Set(bo.map(b => b[k])).size, 6, k);
-  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.ten))).size, 18);
-  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.d))).size, 18);
+  for (const k of ['sung', 'dan']) assert.equal(new Set(bo.map(b => b[k])).size, 8, k);
+  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.ten))).size, 24);
+  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.d))).size, 24);
   assert.equal(new Set(bo.map(b => b.kn.bom.kieu)).size, 6);
   assert.ok(g.run('Object.keys(LU_VUNG).every(id => LU_BO[id] && LU_SUNGVE[id] && LU_DEMAU[id])'));
 });

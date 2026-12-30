@@ -49,6 +49,8 @@ trungthu nen:.63
 vongquay nen:.63 vong:.51
 vucsau o_canh:.62 o_chu:.62
 sanquai o_canh:.62 o_chu:.62
+khongchien o_canh:.62 o_chu:.62
+thietgiap o_canh:.62 o_chu:.62
 vuontrai cay:.51 nen:.63 trai:.51
 xidach ban_doc:.59 ban_ngang:.45 nen:.63
 xocdia o_bat:.62 o_canh:.62 o_dia:.62

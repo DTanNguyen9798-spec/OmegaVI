@@ -70,7 +70,7 @@ Mỗi mục trò bên dưới ghi "**TD / MC**": rút ở trình duyệt hoặc 
 | 21 | Rồng Biển Mây (`rongbien`) | 95,031% | CX |
 | 22 | Xưởng Kẹo Trái Cây (`xuongkeo`) | 95,194% | CX |
 | 23 | Rương Vịnh Biếc (`ruong`) | 95,833% | CX |
-| 24–29 | Sáu trò bắn cá | 95,5% mỗi viên trúng | CX |
+| 24–29 | Tám trò bắn (cá, máy bay, xe tăng) | 95,5% mỗi viên trúng | CX |
 | 30 | Diều Gặp Gió (`dieu`) | ≤ 96% | CX |
 | 31 | Thả Bi (`thabi`) | 96,25 / 94,92 / 94,14% | CX |
 | 32 | Tài Xỉu Hai Nhịp (`hainhip`) | 96,67% đến 97% | CX |
@@ -367,15 +367,15 @@ Mỗi ô rút độc lập theo trọng số. Cả ván (kể cả nổ, lượt
 
 ## 7. Giải trí
 
-### 7.1. Sáu trò bắn cá
-`luoi` Mẻ Lưới Đầy · `mientay` Sông Nước Miền Tây · `vucsau` Vực Sâu · `sanquai` Săn Thủy Quái · `longcung` Long Cung · `bangcuc` Biển Băng. Sáu trò dùng **chung một bảng toán**, chỉ khác hình, tên và mức hay ra của từng loài.
+### 7.1. Tám trò bắn (cá, máy bay, xe tăng)
+`luoi` Mẻ Lưới Đầy · `mientay` Sông Nước Miền Tây · `vucsau` Vực Sâu · `sanquai` Săn Thủy Quái · `longcung` Long Cung · `bangcuc` Biển Băng · `khongchien` Vùng Trời Thép · `thietgiap` Chiến Trường Thép. Tám trò dùng **chung một bảng toán**, chỉ khác hình, tên và mức hay ra của từng loại (hai trò máy bay, xe tăng: 12 loại, độ hay ra đúng như Mẻ Lưới Đầy).
 
 - **Luật:** mỗi viên súng tốn mức đạn; viên trượt không chạm cá được hoàn. Viên trúng cá hệ số m được bắt với xác suất 955/(1000·m), bắt được nhận m × mức đạn. Không phụ thuộc viên trước.
 - **Hệ số m:** 2, 3, 5, 8, 12, 20, 30, 45, 70, 150.
 - **Pháo:** tốn 2 × mức, xác suất bắt x2, thắng vẫn m × mức đạn; phí đổi 5.000 chip, không hoàn. Quản trị chỉnh được giá, xác suất, nhịp, phí.
 - **Tỉ lệ:** 95,5% mỗi viên trúng cá (CX), pháo mặc định cũng 95,5% **chưa tính phí đổi** (tính cả phí thì thấp hơn, tùy số viên). Test còn mô phỏng 100.000 viên.
 - **Ngẫu nhiên, chip:** TD / MC, rút từng viên. Ở chế độ máy chủ, **trình duyệt khai viên nào trúng con nào**; máy chủ trừ tiền và rút bắt hay không.
-- **Mã:** `g/luoi.js`, `choi.js`. **Test:** `luoi.test.js`, `luoi-nhieuca.test.js`, `vungca.test.js`.
+- **Mã:** `g/luoi.js`, `choi.js`. **Test:** `luoi.test.js`, `luoi-nhieuca.test.js`, `vungca.test.js`, `xeban.test.js`. **Hình máy bay, xe:** `assets/generated/nguon/xe.py`, `xe_nen.py`.
 
 ### 7.2. Diều Gặp Gió (`dieu`)
 - **Luật:** hệ số tăng từ 1,00 theo e^(0,08 × giây); thu dây trước khi đứt. Thu được từ 1,01, trần 1.000. Đặt trước mức tự thu được. Có ván đứt ngay.

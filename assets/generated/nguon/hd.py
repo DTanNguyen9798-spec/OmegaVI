@@ -6,7 +6,9 @@
 import os, sys, re, json, math, glob, shutil, subprocess, hashlib
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-N = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(N); RA = os.path.join(A, 'canhd', 'lop')
+N = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(N); DU = os.environ.get('DU') == '1'  # DU=1: bo cho man may tinh, du khung (40), o to gap 1,5 (canhd40/lop)
+BUOC = 1 if DU else 2
+RA = os.path.join(A, 'canhd40' if DU else 'canhd', 'lop')
 JS = open(os.path.join(A, '..', '..', 'g', 'luoi.js'), encoding='utf8').read()
 ANH = {m[1]: [float(v) for v in m[2].split(',')] for m in re.finditer(r'^  (\w+): \[([-\d., ]+)\],$', JS.split('const LU_ANH')[1].split('\n};')[0], re.M)}
 VUNG = ('ca', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai')
@@ -17,6 +19,7 @@ vung_cua = lambda g: next(d for d in VUNG if os.path.exists(f'{A}/{d}/lop/{g}.we
 def thong_so(g):
     n, cot = int(ANH[g][0]), int(ANH[g][1]); d = vung_cua(g); im = Image.open(f'{A}/{d}/lop/{g}.webp'); cw, ch = im.width // cot, im.height // -(-n // cot)
     f = 2 if cw * ch * 4 * (n // 2) < 2.5e6 else 1.75
+    if DU: f = 1.5
     W = cw * 160 / ANH[g][4]  # be ngang ca khung dung cua bo thuong (diem anh)
     return d, n, cot, cw, ch, f, W
 
@@ -25,7 +28,7 @@ def dung(g, T):
     LG = os.environ.get('LUONG', '2'); E = dict(os.environ, OMP_NUM_THREADS=LG, LUONG=LG, PYTHONUTF8='1', MAU=os.environ.get('MAU', '8'))
     if g in BAICAT: ten, goc = BAICAT[g]; E['NHANH'] = str(px / goc); o = f'{T}/{ten}'
     if g == 'map': o = f'{T}/map/khung'
-    thieu = [k for k in range(0, n, 2) if not os.path.exists(f'{o}/{k:02d}.png') or os.path.getsize(f'{o}/{k:02d}.png') < 200]
+    thieu = [k for k in range(0, n, BUOC) if not os.path.exists(f'{o}/{k:02d}.png') or os.path.getsize(f'{o}/{k:02d}.png') < 200]
     if thieu:
         le = ','.join(map(str, thieu))
         if g in BAICAT: lenh = ['baicat.py', T, BAICAT[g][0], n, le]
@@ -33,8 +36,8 @@ def dung(g, T):
         elif d == 'sanquai': lenh = ['sanquai.py', 1, o, g, n, px, le]
         else: lenh = ['cathuc.py', 1, o, g, n, px, le]
         r = subprocess.run(['nice', sys.executable, os.path.join(N, lenh[0]), *map(str, lenh[1:])], env=E, capture_output=True, text=True)
-        if any(not os.path.exists(f'{o}/{k:02d}.png') for k in range(0, n, 2)): raise RuntimeError(f'{g}: thieu khung\n{r.stderr[-1500:]}')
-    return [f'{o}/{k:02d}.png' for k in range(0, n, 2)]
+        if any(not os.path.exists(f'{o}/{k:02d}.png') for k in range(0, n, BUOC)): raise RuntimeError(f'{g}: thieu khung\n{r.stderr[-1500:]}')
+    return [f'{o}/{k:02d}.png' for k in range(0, n, BUOC)]
 
 def hau_ky(g, khung):  # tra ve cac o (cw*f, ch*f) da them vien nhu ghep.py, cat dung hop LU_ANH
     d, n, cot, cw, ch, f, W = thong_so(g); m = ANH[g]; o = (round(cw * f), round(ch * f)); ra = []
@@ -67,8 +70,8 @@ def ghep(g, T):
 
 def soi(g):  # so voi bo thuong: (trung khop vien ngoai, lech mau trung binh 0..255). Lech nhieu la script khong con dung ra dung con do
     import numpy as np
-    d, n, cot, cw, ch, f, W = thong_so(g); s = Image.open(f'{A}/canho/lop/{g}.webp').convert('RGBA'); h = Image.open(f'{RA}/{g}.webp').convert('RGBA')
-    rows = -(-(n // 2) // cot); h = h.convert('RGBa').resize((cot * cw, rows * ch), Image.LANCZOS).convert('RGBA')
+    d, n, cot, cw, ch, f, W = thong_so(g); s = Image.open(f'{A}/{d}/lop/{g}.webp' if DU else f'{A}/canho/lop/{g}.webp').convert('RGBA'); h = Image.open(f'{RA}/{g}.webp').convert('RGBA')
+    rows = -(-(n // BUOC) // cot); h = h.convert('RGBa').resize((cot * cw, rows * ch), Image.LANCZOS).convert('RGBA')
     a, b = np.asarray(s, np.float32), np.asarray(h, np.float32); x, y = a[..., 3] > 128, b[..., 3] > 128; c = x & y
     return round(float((x & y).sum() / max(1, (x | y).sum())), 3), round(float(np.abs(a[..., :3][c] - b[..., :3][c]).mean()), 1)
 

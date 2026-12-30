@@ -54,7 +54,7 @@ test('chơi được mọi trò, không ai ép được kết quả; ví, sổ c
     const k = await choi(tro, await buocMau(tro, v)); assert.equal(k.st, 200, tro + k.s); assert.ok(!k.j.kq.lai, `${tro}: bước hai không được tính`); const s = k.j.kq.live; assert.equal(s.van, v.van); assert.ok(s.done || s.buoc === v.buoc + 1, tro); assert.equal(k.j.chip, p.w().chip); khop(m.app);
     if (['maubinh', 'pokerdoi', 'lieng', 'hainhip', 'dieu'].includes(tro)) assert.equal(s.done, true, tro);
   }
-  for (const tro of CA_TRO) { const c = J(theoCa(tro, {}, () => ({ ti: L('luLoai().map(luChet)'), hu: L(`TILE.hu.${tro} ?? null`) }))); assert.equal((await choi(tro, { viec: 'ban', ...c, dan: Array.from({ length: 20 }, () => [100, L(`luVg = '${tro}'; luLoai()[0].id`), 0]) })).st, 200, tro); assert.equal((await choi(tro, { viec: 'keo' })).st, 200); }
+  for (const tro of CA_TRO.filter(x => !['khongchien', 'thietgiap'].includes(x))) { /* hai tro chi co o DEV: test/xeban.test.js */ const c = J(theoCa(tro, {}, () => ({ ti: L('luLoai().map(luChet)'), hu: L(`TILE.hu.${tro} ?? null`) }))); assert.equal((await choi(tro, { viec: 'ban', ...c, dan: Array.from({ length: 20 }, () => [100, L(`luVg = '${tro}'; luLoai()[0].id`), 0]) })).st, 200, tro); assert.equal((await choi(tro, { viec: 'keo' })).st, 200); }
   khop(m.app); assert.equal(m.app.q('SELECT COUNT(*) n FROM choi_van WHERE kb IS NOT NULL').get().n, 0);
 });
 test('ván đã chốt mà ví chưa chứa nổi: LIVE không có bảng gh_ngay, bấm lại vẫn nhận đủ chip một lần', async t => {

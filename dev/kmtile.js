@@ -19,7 +19,7 @@ const troSanh = () => moiTro ??= JSON.parse(nap()('JSON.stringify(GAMES.filter(g
 // Goc cua tro khong co mot muc mac dinh: [muc thap nhat, muc cao nhat] giua cac cua, tren luoi 0,5. Giam tu muc thap (khong cua nao duoc tra
 // cao hon truoc), tang (diem am) tu muc cao. Bai doi khang: phan tram nguoi thang nhan (95), rieng Xi Dach, Mau Binh la muc uoc tinh ma he so tra
 // nhan theo ti le muc/goc (g/tile.js KM_BAI). Sam Loc: muc la ti le cua nguoi gioi nhat. test/kmtile-moi.test.js doi voi bang tra that
-const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'];
+const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'khongchien', 'thietgiap'];
 const GOC = { xocdia: [93.5, 95], thabi: [94, 96.5], thuyen: [96, 96], longho: [96, 97.5], sicbo: [96, 97.5], keno: [94.5, 96.5], duathu: [95, 96], samloc: [95, 95.5],
   tienlen: [95, 95], demla: [95, 95], phom: [95, 95], lieng: [95, 95], xidach: [96, 96], maubinh: [97, 97], ...Object.fromEntries(CA.map(t => [t, [95.5, 95.5]])) };
 // Muc chung cua tro luc chua giam: quan tri dat, khong thi mac dinh, khong thi goc theo chieu cua diem

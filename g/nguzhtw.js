@@ -756,6 +756,8 @@ Tàu ngầm vàng|黃金潛艇
 Thủy quái|海怪
 Thủy quái vực sâu trỗi dậy!|深海巨獸浮現!
 Săn Thủy Quái|獵殺海怪
+Vùng Trời Thép|鋼鐵天空
+Chiến Trường Thép|鋼鐵戰場
 Cá quỷ răng|尖牙魚
 Lươn điện|電鰻
 Cá mao quỷ|惡魔獅子魚

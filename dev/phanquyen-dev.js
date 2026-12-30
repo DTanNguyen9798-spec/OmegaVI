@@ -17,6 +17,7 @@ const MUC = [
   m('mucban', 'Bản DEV', 'Mức cược Casino Live', { xem: ['Mức cược từng bàn Casino Live.', 'GET mucban'] }, { chu: 'Đổi mức cược từng bàn' }),
   m('banmay', 'Bản DEV', 'Máy ở bàn chung', { xem: ['Số máy ngồi ở từng bàn chung.', 'GET banmay'] }, { chu: 'Bật tắt, đổi số máy ở bàn chung' }),
   m('kmtile', 'Bản DEV', 'Tỉ lệ trả riêng và khuyến mãi giảm tỉ lệ trả (giả lập)', { xem: ['Bật tắt và điểm khuyến mãi giảm tỉ lệ trả; tỉ lệ trả riêng từng tài khoản.', 'GET qt/kmtile', 'GET qt/tk'] }, { chu: 'Đổi khuyến mãi giảm tỉ lệ trả, tỉ lệ trả riêng từng tài khoản' }),
+  m('mophong', 'Bản DEV', 'Hũ số mô phỏng, suýt trúng', { xem: ['Hai công tắc hiệu ứng nghiên cứu của bản DEV.', 'GET mophong'] }, { chu: 'Bật tắt hũ số mô phỏng, suýt trúng' }),
   // Mac dinh chi Chu
   m('quansat', 'Bản DEV', 'Người chơi đang ở đâu, xem phòng', { xem: ['Người chơi có online không, đang mở trò nào; vào xem công khai phòng Casino Live họ đang ngồi.', 'GET quansat', 'GET quansat/nghe'] }, { can: ['nguoi.xem'] }),
   m('chatbn', 'Bản DEV', 'Chat trong trò', { xem: ['Tin chat gần đây trong các trò.', 'GET chatbn'], sua: ['Xóa tin, cấm hoặc gỡ cấm chat.', 'POST chatbn/xoa', 'POST chatbn/cam'] }),
@@ -28,6 +29,7 @@ const CHI_CHU = [
   ['Trần dung lượng tệp quảng cáo của trang', 'POST qct/tran'],
   ['Đổi mức cược bàn Casino Live', 'POST mucban'],
   ['Đổi số máy ở bàn chung', 'POST banmay'],
+  ['Bật tắt hũ số mô phỏng, suýt trúng', 'POST mophong'],
   ['Bật tắt khuyến mãi giảm tỉ lệ trả, đổi điểm', 'POST qt/kmtile'],
   ['Đổi tỉ lệ trả riêng của từng tài khoản', 'POST qt/tk'],
   ['Đầu tư mô phỏng', 'GET dt', 'POST dt/cau', 'POST dt/day', 'POST dt/goi', 'POST dt/xem'],
@@ -50,7 +52,7 @@ const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói 
   'Tạm tắt bộ mã khuyến mãi', 'Sửa bộ mã khuyến mãi', 'Tạo bộ mã khuyến mãi', 'Tạo mã khuyến mãi', 'Khóa mã khuyến mãi', 'Mở mã khuyến mãi', 'Đổi quyền đại lý',
   'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
   'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)', 'Đổi cấp nghĩ của máy (DEV)',
-  'Quan sát phòng (DEV)', 'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
+  'Đổi hiệu ứng mô phỏng (DEV)', 'Quan sát phòng (DEV)', 'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
   'Tạo khuyến mãi nạp', 'Sửa khuyến mãi nạp', 'Đổi luật khuyến mãi nạp', 'Nghi bào khuyến mãi', 'Xác nhận bào khuyến mãi', 'Bỏ nghi bào khuyến mãi',
   'Nghi lạm dụng khuyến mãi', 'Cảnh cáo lạm dụng khuyến mãi', 'Tự khóa tài khoản', 'Gỡ cảnh cáo khuyến mãi', 'Đổi cấu hình máy chủ'];
 const MAC_DINH = {

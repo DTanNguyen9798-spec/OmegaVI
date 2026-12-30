@@ -9,13 +9,12 @@
 const { hopLuat } = require('../choi.js');
 const { lgXet, lgMayTheo, LG_CAP_GOC, LG_THEM } = hopLuat('({ lgXet, lgMayTheo, LG_CAP_GOC, LG_THEM })');
 const { soNguoi } = require('./phong-chung.js');
-const MAY = ['Tuyết Lan', 'Tám Nghĩa', 'Hai Thành']; // trung ten voi LG_TEN
 const TRAN = 4, BON = [0, 1, 2, 3];
 
 function chia(muc, truoc, rnd, nguoi = [true]) {
   const bo = []; for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) bo.push([r, s]);
   for (let i = 51; i; i--) { const j = rnd(i + 1); [bo[i], bo[j]] = [bo[j], bo[i]]; }
-  const mot = soNguoi(nguoi) < 2, dau = truoc ?? rnd(4), trong = BON.map(i => mot || !!nguoi[i]);
+  const n = soNguoi(nguoi), mot = n === 1, dau = truoc ?? rnd(4), trong = BON.map(i => n < 2 || !!nguoi[i]); // n = 0: ban toan may, di vong nhu nhieu nguoi
   const g = { muc, mot, dau, trong, nguoi: BON.map(i => !!nguoi[i]), tay: BON.map(() => []), up: trong.map(x => !x), cuoc: trong.map(Number), cao: 1, can: trong.slice(), nuoc: null, turn: 0, done: false, win: -1 };
   for (let v = 0; v < 3; v++) for (const i of BON) if (trong[i]) g.tay[i].push(bo.pop());
   g.turn = mot ? g.nguoi.indexOf(true) : BON.map(k => (dau + k) % 4).find(i => trong[i]);
@@ -43,7 +42,7 @@ const xem = (g, ghe) => ({
 const ga = g => g.cuoc.reduce((s, x) => s + x, 0) * g.muc;
 
 module.exports = {
-  tro: 'lieng', soGhe: 4, kmMotNguoi: true, tuGop: true, may: MAY, chia, di, xem, TRAN,
+  tro: 'lieng', soGhe: 4, kmMotNguoi: true, tuGop: true, chia, di, xem, TRAN,
   coc: muc => TRAN * muc, dat: (g, ghe, muc) => g.cuoc[ghe] * muc, tra: (g, ghe, muc, tile) => g.win === ghe ? Math.floor(ga(g) * (tile ?? 95) / 100) : 0,
   luot: g => g.turn, xong: g => g.done, thang: g => g.win,
   // Nguoi that het gio hay rot mang: khong phai them chip thi xem bai, phai them thi up. Ghe may chi nhin bai cua no va nuoc cua nguoi that

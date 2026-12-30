@@ -756,6 +756,8 @@ Tàu ngầm vàng|황금 잠수함
 Thủy quái|바다 괴물
 Thủy quái vực sâu trỗi dậy!|심해 괴물이 솟아오른다!
 Săn Thủy Quái|바다 괴물 사냥
+Vùng Trời Thép|강철 하늘
+Chiến Trường Thép|강철 전장
 Cá quỷ răng|송곳니물고기
 Lươn điện|전기뱀장어
 Cá mao quỷ|악마 쏠배감펭

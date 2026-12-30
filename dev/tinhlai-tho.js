@@ -23,7 +23,7 @@
   const khong = () => { throw new Lech('day'); }; // moi so cua van phai lay tu day so da cam ket
   const can = ten => ten === 'node:crypto' ? { randomInt: khong } : ten === './maychoi.js' ? { nap: () => L } : ten === '../choi.js' ? { ...C, L } : ten === './phong-chung.js' ? CHUNG : ten === './phong-tienlen.js' ? PHONG.tienlen : { hopCuoc }; // con lai la soi.js: hopCuoc cua games.js cung khoang
   const nap = ten => { const m = { exports: {} }; cjs[ten](m, can); return m.exports; };
-  const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG }, CHUNG = nap('phongChung'), PHONG = {};
+  const C = nap('choi'), V = nap('live'), LIVE = { ...V.LUAT, ...nap('vong').VONG }, CHUNG = nap('phongChung'), PHONG = {}, RH = cjs.rongho ? nap('rongho') : null; // RH: cua phu Rong Ho
   for (const x of ['Tienlen', 'Demla', 'Samloc', 'Phom', 'Lieng', 'Texas']) PHONG[x.toLowerCase()] = nap('phong' + x); // Dem La dung lai Tien Len nen di sau
 
   // ----- Tinh lai -----
@@ -75,17 +75,17 @@
   }
   // Casino Live: chip le lam tron bang so rieng cua may chu, khong nam trong day so, nen tien tra chi biet trong khoang [tra, traMax]
   function live(b, ap, r) {
-    const luat = LIVE[b.tro], [{ cuoc: { cua } }] = b.buoc, i = b.tro, vao = Object.entries(cua);
-    if (!vao.length || !vao.every(([k, v]) => luat.cua.has(k) && Number.isSafeInteger(v) && v > 0)) throw new Lech('lenh');
+    const luat = LIVE[b.tro], [{ cuoc: { cua } }] = b.buoc, i = b.tro, vao = Object.entries(cua), phu = i === 'longho' ? RH : null;
+    if (!vao.length || !vao.every(([k, v]) => (luat.cua.has(k) || phu?.CUA.includes(k)) && Number.isSafeInteger(v) && v > 0)) throw new Lech('lenh');
     V.xepLaiShoe();
     const kq = luat.rut(r), dat = vao.reduce((s, [, v]) => s + v, 0), rut = b.congBang.rut, huThu = b.congBang.huThu;
     const tra = so => { if (luat.vong) return C.voiNguon(n => so ? n - 1 : 0, () => luat.tra(cua, kq, ap.tile ?? undefined), true); G.crypto = { getRandomValues: a => a.fill(so) }; try { return ap.tile === null ? luat.tra(cua, kq) : C.theoTile(i, ap.tile, () => TILE.ban(i, cua, kq)); } finally { G.crypto = that; } };
-    const thap = tra(2 ** 32 - 1), cao = tra(0); let hu = 0;
+    const them = phu?.tra(cua, kq) ?? 0, thap = tra(2 ** 32 - 1) + them, cao = tra(0) + them; let hu = 0;
     if (ap.hu) { // moi nguoi dat mot luot sau ket qua
       if (!(huThu > r.i && huThu <= rut.length) || rut.slice(r.i).some(([n]) => n !== ap.hu.n)) throw new Lech('day');
       // Muc rieng cong hu ra ngoai khoang thi cuoc do khong an hu (live.js), luot rut van nam trong day
       let an = true; if (ap.rieng) { TILE.ap({ [i]: ap.tile, [`hu:${i}`]: { ...ap.hu, bat: true } }, i); an = !!TILE.hu[i]; TILE.ap({}, i); }
-      hu = an && rut[huThu - 1][1] === 0 ? dat * ap.hu.x : 0; r.i = rut.length;
+      hu = an && rut[huThu - 1][1] === 0 ? (dat - (phu?.dat(cua) ?? 0)) * ap.hu.x : 0; r.i = rut.length;
     }
     return { kq, dat, tra: thap, traMax: cao, hu, ...(cao > thap && { kieu: 'live' }) };
   }

@@ -34,7 +34,6 @@ dialog.g-texas{width:min(96vw,640px);padding:12px 12px;border:2px solid #c99a4e;
 .g-texas .tx-ghe.an{border-color:#ffd76a;box-shadow:0 0 16px #ffd76a99;background:#ffd76a22}
 .g-texas .tx-ghe.kem{opacity:.55}
 .g-texas .tx-ten{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#ffdf94;background:#0a0504d0;box-shadow:0 0 0 1px #c99a4e;padding:1px 8px;border-radius:9px}
-.g-texas .tx-may{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#9fd8c4}
 .g-texas .tx-tay{display:flex;justify-content:center;gap:2px}
 .g-texas .tx-tt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;min-height:17px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
 .g-texas .tx-nut,.g-texas .tx-mu{font-style:normal;font-weight:800;font-size:10px;border-radius:9px;padding:0 5px;background:#f6e3b6;color:#2a1503}
@@ -76,7 +75,6 @@ dialog.g-texas{width:min(96vw,640px);padding:12px 12px;border:2px solid #c99a4e;
   #dlg.g-texas #body>h2+p{margin:0}
   .g-texas .tx-ban{--w:clamp(34px,min(12vw,7dvh),56px);gap:3px;padding:4px 2px;margin:2px 0}
   .g-texas .tx-tt{min-height:15px}
-  .g-texas .tx-may{line-height:12px}
   .g-texas .tx-ghe{gap:1px;padding-block:1px}
   .g-texas .tx-nhanh button{min-height:36px}
   .g-texas .tx-to input{min-height:26px}
@@ -88,7 +86,6 @@ dialog.g-texas{width:min(96vw,640px);padding:12px 12px;border:2px solid #c99a4e;
   #dlg.g-texas #body{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:12px;align-content:start}
   #dlg.g-texas #body>h2,#dlg.g-texas #body>h2+p{grid-column:1/-1;margin:0;text-align:center}
   .g-texas .tx-ban{--w:clamp(28px,9.2dvh,42px);grid-column:1;align-self:start;margin:2px 0;padding:2px;gap:1px;border-width:4px}
-  .g-texas .tx-may{line-height:11px}
   .g-texas .tx-doi .tx-ghe{gap:0;padding:0}
   .g-texas .tx-tt{min-height:15px;font-size:11px}
   .g-texas .tx-ten{font-size:11.5px}
@@ -98,3 +95,12 @@ dialog.g-texas{width:min(96vw,640px);padding:12px 12px;border:2px solid #c99a4e;
   #dlg.pb.g-texas .tx-ban>.pb-roi{right:4px;bottom:4px;min-height:36px}
   .g-texas .tx-duoi{grid-column:2;align-self:start;min-width:0}
 }
+/* Sanh ban chung: cac ban dang chay, chi de xem */
+#dlg.pb .pb-ds{margin:8px 0 2px;text-align:left}
+#dlg.pb .pb-ds h3{margin:0 0 4px;font-size:13px;color:#f6d58d;text-align:center}
+#dlg.pb .pb-ds ul{list-style:none;margin:0;padding:0;max-height:78px;overflow:auto;display:grid;gap:3px}
+#dlg.pb .pb-ds li{display:flex;gap:8px;align-items:baseline;padding:2px 8px;border-radius:8px;background:#0a050499;box-shadow:0 0 0 1px #c99a4e55;font-size:12px;color:#fff3d0}
+#dlg.pb .pb-ds b{flex:none;min-width:38px;color:#ffdf94;font-variant-numeric:tabular-nums}
+#dlg.pb .pb-ds em{flex:none;font-style:normal;font-size:11px;color:#9fd8c4}
+#dlg.pb .pb-ds span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-height:500px) and (orientation:landscape){#dlg.g-texas #body>.pb-ds{grid-column:1/-1}}

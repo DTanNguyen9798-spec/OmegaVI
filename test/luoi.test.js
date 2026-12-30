@@ -123,7 +123,7 @@ test('phao: phi tru dung mot lan, ghi vao me va lich su, thieu chip thi khong do
 test('moi muc dan cung nhip, phao cham gap nhip; ky nang danh khong doi gia', () => {
   const g = b => ban(`w.chip = 1e7; luBet = ${b}; luFire(); return [lu.cool, Math.round(Math.hypot(lu.shots[0].vx, lu.shots[0].vy))];`);
   for (const b of [500, 1000, 5000]) assert.deepEqual(g(b), g(100));
-  assert.equal(ban(`w.chip = 1e7; lu.phao = luPhaoSo(); luFire(); return Math.round(lu.cool * 1000);`), 72);
+  assert.equal(ban(`w.chip = 1e7; lu.phao = luPhaoSo(); luFire(); return Math.round(lu.cool * 1000);`), 90);
   assert.deepEqual(ban(`w.chip = 1e6; lu.phao = luPhaoSo(); const x = []; luHit = (b, f) => { x.push([b, f.tra]); return 0; }; lu.fish = [ca()]; luPlace(lu.fish[0]); const n = luBom(lu.fish[0].x, lu.fish[0].y); return [n, w.chip, x.map(v => v[0])];`), [1, 1e6 - 100, [100]]);
 });
 test('sanh: lay tu mucSanh, hong thi mac dinh; muc dan nam trong sanh dang chon', () => {
@@ -179,7 +179,7 @@ test('bat nhieu con cung luc: chip cong du ngay, hinh no lech nhip duoi 2 giay; 
 });
 test('kinh nut: trum o ca sau vung, con thuong chi o Mien Tay, giam chuyen dong thi khong co', () => {
   const than = `return Object.keys(LU_VUNG).map(id => { luVg = id; const co = m => { w.chip = 1e6; lu.kinh = null; lu.vong = []; w.live[id] = { ...luFresh(), bet: 100, back: 1e6, shots: 1 }; const f = ca(); f.sp = luLoai(id).find(x => x.m === m); luPlace(f); luCatch(f, { bet: 100 }, 100 * m); return !!lu.kinh; }; return [id, co(150), co(70)]; });`;
-  assert.deepEqual(dong(than), [['luoi', true, false], ['longcung', true, false], ['bangcuc', true, false], ['mientay', true, true], ['vucsau', true, false], ['sanquai', true, false]]);
+  assert.deepEqual(dong(than), [['luoi', true, false], ['longcung', true, false], ['bangcuc', true, false], ['mientay', true, true], ['vucsau', true, false], ['sanquai', true, false], ['khongchien', true, false], ['thietgiap', true, false]]);
   assert.ok(ban(than).every(x => !x[1] && !x[2]));
 });
 test('nhan he so: con dang khoa, con duoi con tro, con tren duong dan khi ngam bang phim; ngam bom thi khong', () => {

@@ -756,6 +756,8 @@ Tàu ngầm vàng|Gouden onderzeeër
 Thủy quái|Zeemonster
 Thủy quái vực sâu trỗi dậy!|Het diepzeemonster rijst op!
 Săn Thủy Quái|Monsterjacht
+Vùng Trời Thép|Stalen Luchtruim
+Chiến Trường Thép|Stalen Slagveld
 Cá quỷ răng|Slagtandvis
 Lươn điện|Sidderaal
 Cá mao quỷ|Demonische koraalduivel

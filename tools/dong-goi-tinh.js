@@ -37,7 +37,7 @@ function dongGoi(ra) {
   let dai = 0;
   for (const d of fs.readdirSync(goc).sort()) {
     const lop = path.join(goc, d, 'lop');
-    if (!fs.existsSync(lop) || d === 'canhd' || d === 'bansung') continue; // anh net chi cho may chu that: goi tinh nhung anh vao JS, qua nang; thieu thi game dung ban thuong
+    if (!fs.existsSync(lop) || d === 'canhd' || d === 'canhd40' || d === 'bansung') continue; // anh net chi cho may chu that: goi tinh nhung anh vao JS, qua nang; thieu thi game dung ban thuong
     for (const f of fs.readdirSync(lop).filter(f => f.endsWith('.webp')).sort()) {
       const u = 'data:image/webp;base64,' + fs.readFileSync(path.join(lop, f)).toString('base64');
       if (dai && dai + u.length > MANH) { manh.push({}); dai = 0; }
@@ -62,15 +62,19 @@ function dongGoi(ra) {
   for (const f of ['dieukhoan.html', 'riengtu.html', 'dieukhoan.css', 'vanban.js']) ghi(f, doc(f)); // lien ket o chan sanh
   for (const f of fs.readdirSync(path.join(ROOT, 'g'))) if (/^vb\w+\.js$/.test(f)) chep('g/' + f);
   for (const f of fs.readdirSync(path.join(ROOT, 'assets/phong'))) ghi('assets/phong/' + f, fs.readFileSync(path.join(ROOT, 'assets/phong', f))); // phong.js goi
-  const dev = ['khongmaychu', 'kichban', 'thu', 'sanh', 'cuaso-gialap', 'tenban'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
+  const dev = ['khongmaychu', 'kichban', 'thu', 'sanh', 'cuaso-gialap', 'tenban', 'biet-danh', 'phongcuoc-luat', 'phongcuoc-web'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
   for (const f of [...dev, ...may, 'may-gia', 'bc-gialap']) chep(`dev/${f}.js`);
   ghi('dev/choi.js', doc('g/choi.js')); // giu duong dan cu trong goi
   chep('dev/thangvan.js'); chep('dev/thangvan.css'); // hieu ung thang van chung, nap sau cung
+  chep('dev/slotkhung.js'); chep('dev/slotkhung.css'); // khung tro quay man ngang
+  chep('dev/xeban.css'); // mau rieng cua khongchien, thietgiap
+  chep('dev/chuga.js'); chep('dev/chuga.css'); ghi('dev/chuga/khung-hu.webp', fs.readFileSync(path.join(ROOT, 'dev/chuga/khung-hu.webp'))); for (const f of ['bach-tuoc', 'ca-nha-tang', 'chia-aodai', 'chia-do', 'coc-vang', 'logo-me-luoi']) ghi(`dev/chuga/${f}.webp`, fs.readFileSync(path.join(ROOT, `assets/generated/chuga/${f}.webp`))); // hinh chu du an gui
+  chep('dev/khungman.css'); // khung man: phu kin man may tinh, khong de; nap sau cung
   ghi('dev/luat-goi.js', luatGoi());
 
   trang = sua(trang, '<script src="g/en.js">', anh + '<script src="g/en.js">');
   trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
-  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '</body>');
+  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '<link rel="stylesheet" href="dev/slotkhung.css">' + the('dev/slotkhung.js') + '<link rel="stylesheet" href="dev/xeban.css"><link rel="stylesheet" href="dev/khungman.css"><link rel="stylesheet" href="dev/chuga.css">' + the('dev/chuga.js') + '</body>');
   ghi('index.html', trang);
   qt = sua(qt, '<html lang="vi">', '<html lang="vi" data-api data-moi="DEV">');
   qt = sua(qt, '<script src="admin.js">', anh + ['may', 'bc-gialap', 'quantri-tinh', 'kichban', 'thu'].map(f => the(`dev/${f}.js`)).join('') + '<script src="admin.js">');

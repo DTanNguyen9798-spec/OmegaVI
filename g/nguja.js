@@ -756,6 +756,8 @@ Tàu ngầm vàng|黄金の潜水艦
 Thủy quái|海の怪物
 Thủy quái vực sâu trỗi dậy!|深海の怪物が浮上!
 Săn Thủy Quái|海獣ハント
+Vùng Trời Thép|鋼鉄の空
+Chiến Trường Thép|鋼鉄の戦場
 Cá quỷ răng|オニキンメ
 Lươn điện|電気ウナギ
 Cá mao quỷ|鬼ミノカサゴ

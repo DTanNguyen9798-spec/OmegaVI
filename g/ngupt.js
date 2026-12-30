@@ -756,6 +756,8 @@ Tàu ngầm vàng|Submarino dourado
 Thủy quái|Monstro marinho
 Thủy quái vực sâu trỗi dậy!|O monstro das profundezas surgiu!
 Săn Thủy Quái|Caça aos monstros
+Vùng Trời Thép|Céus de Aço
+Chiến Trường Thép|Campo de Aço
 Cá quỷ răng|Peixe-presa
 Lươn điện|Enguia elétrica
 Cá mao quỷ|Peixe-leão demônio

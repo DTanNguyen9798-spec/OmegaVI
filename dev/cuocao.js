@@ -1,0 +1,42 @@
+// Chi ban DEV: dam dong MO PHONG o ban chung (chu du an yeu cau 30/12). CHI LA HINH tren trinh duyet: khong gui may chu, khong vao so chip,
+// bien lai, lich su, ti le hay hu; khong dung toi cuoc that. So cong them chi tinh tu (ban, so van, cua, so nhip da troi): khong co ket qua hay
+// lich su trong do nen khong lo, khong goi y cua nao. Ban DEV khong gan nhan (chu du an bao 30/12);
+// TRUOC KHI LEN LIVE phai bo dam dong nay hoac ghi ro nhan (docs/nhat-ky-quyet-dinh.md).
+(() => {
+  const NHIP = 350; // ms mot nhip nguoi vao
+  // Cua co dam dong va do dong tuong doi (co dinh theo luat cua tro, khong theo van)
+  const CUA = {
+    longho: { d: 1, t: 1, h: .08 }, baccarat: { p: 1, b: 1, t: .12, pp: .05, bp: .05 }, taixiu: { tai: 1, xiu: 1 },
+    sicbo: { tai: 1, xiu: 1, chan: .4, le: .4 }, xocdia: { chan: 1, le: 1 },
+    roulette: { red: 1, black: 1, even: .5, odd: .5, low: .5, high: .5, d1: .25, d2: .25, d3: .25 },
+    baucua: null, duathu: null, loto: { to: 1 }, // null: moi cua nhu nhau, lay theo cac cua cua tro
+  };
+  const bam = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const dsCua = tro => CUA[tro] ?? Object.fromEntries((tro === 'baucua' ? Object.keys(typeof BC === 'object' ? BC : {}) : tro === 'duathu' ? (typeof DT === 'object' ? DT.map(x => x[0]) : []) : []).map(k => [k, .7]));
+  // Tang dan theo n: nhip nguyen + phan le, moi nhip nguoi vao nhieu it khac nhau
+  const doLon = (khoa, n) => { const x = n + .9 * bam(`${khoa}|${n}`); return (x + .4) / (x + 40); };
+  function so(tro, van, k, n) {
+    const he = dsCua(tro)[k]; if (!he) return 0;
+    const khoa = `${tro}|${van}|${k}`, dinh = 2e6 * 150 ** bam(khoa) * he; // 2 trieu .. 300 trieu
+    return Math.round(dinh * doLon(khoa, n) / 100) * 100;
+  }
+  const nguoi = (tro, van, n) => Math.floor((150 + 500 * bam(`${tro}|${van}|nguoi`)) * (.2 + .8 * doLon(`${tro}|${van}|n`, n)));
+
+  // Dong ho: chi chay khi con nhan cuoc; khoa roi thi dung yen. Vao giua chung (khong thay pha dat) thi coi nhu da dong
+  let khoa = '', tu = 0, n = 45;
+  function nhip(tro, van, pha, nay = performance.now()) {
+    const k = `${tro}|${van}`;
+    if (k !== khoa) { khoa = k; tu = pha === 'dat' ? nay : 0; n = tu ? 0 : 45; }
+    if (pha === 'dat') { if (!tu) tu = nay - n * NHIP; n = Math.floor((nay - tu) / NHIP); }
+    return n;
+  }
+  // Cong dam dong vao tong that cua tung cua (khong sua doi tuong goc)
+  function cong(tro, van, pha, that) {
+    const m = nhip(tro, van, pha), r = { ...that };
+    for (const k in dsCua(tro)) r[k] = (r[k] || 0) + so(tro, van, k, m);
+    return r;
+  }
+  // So nguoi o mot cua, chia tu dam dong theo do dong cua cua do (cung khong dung toi ket qua)
+  const nguoiCua = (tro, van, k) => { const d = dsCua(tro), t = Object.values(d).reduce((a, b) => a + b, 0); return d[k] ? Math.max(1, Math.round(nguoi(tro, van, n) * d[k] / t)) : 0; };
+  window.cuocAo = { so, nguoi, nguoiCua, nhip, cong, cua: dsCua };
+})();

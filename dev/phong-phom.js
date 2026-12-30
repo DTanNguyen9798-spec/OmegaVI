@@ -3,7 +3,6 @@
 // nen van tu hai nguoi that chi an phan gop cua nhau (dev/phong-chung.js).
 const { hopLuat } = require('../choi.js');
 const { pmDeal, pmTake, pmDiscard, pmBotEat, pmBotPick, pmView, pmKey, pmName, pmPrize } = hopLuat('({ pmDeal, pmTake, pmDiscard, pmBotEat, pmBotPick, pmView, pmKey, pmName, pmPrize })');
-const MAY = ['Tuyết Lan', 'Tám Nghĩa', 'Hai Thành']; // trung ten voi chan dung PM_MAT
 
 function boBai(rnd) {
   const d = []; for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) d.push([r, s]);
@@ -32,7 +31,7 @@ const xem = (g, ghe) => ({
 });
 
 module.exports = {
-  tro: 'phom', soGhe: 4, kmMotNguoi: true, may: MAY, chia, di, xem,
+  tro: 'phom', soGhe: 4, kmMotNguoi: true, chia, di, xem,
   coc: muc => muc, tra: (g, ghe, muc, tile) => g.winner === ghe ? pmPrize(muc, tile) : 0,
   luot: g => g.turn, xong: g => g.done, thang: g => g.winner,
   tuDong: g => { const v = pmView(g); return g.phase === 'take' ? { viec: pmBotEat(v) ? 'an' : 'boc' } : { viec: 'danh', la: pmKey(v.hand[pmBotPick(v)]) }; },

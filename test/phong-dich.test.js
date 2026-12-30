@@ -30,7 +30,7 @@ test('hai tài khoản, tiếng Anh: câu ở bàn Tiến Lên và lịch sử v
     return p;
   };
   const A = await nguoi('Đỗ_đánh'), B = await nguoi('nguoi_hai', '<img src=x>Bạn');
-  await A.click('#pb-vao'); await B.click('#pb-vao');
+  for (const p of [A, B]) await p.click('#pcVao'); // man chon muc cuoc (dev/phongcuoc-web.js) mo truoc, chon xong thi tu vao ban
   // Chu con dau tieng Viet ma khong nam trong data-goc (bo qua chu cai dau ten o huy hieu va phan Luat choi)
   const soat = p => p.evaluate(() => {
     const sot = [], d = document.createTreeWalker(document.getElementById('body'), NodeFilter.SHOW_TEXT);

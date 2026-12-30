@@ -9,6 +9,7 @@ const { chromium } = require('playwright'), fs = require('fs');
     const o = [];
     lu = { d: 2 };
     for (const vg in LU_VUNG) {
+      if (LU_VUNG[vg].xe) continue; // may bay, xe tang: sung dan dung 3D rieng (xe.py)
       luVg = vg; o.push([`${vg}_b0`, luDeVe(true).toDataURL()], [`${vg}_b1`, luDeVe(false).toDataURL()]);
       for (let bac = 0; bac < 8; bac++) o.push([`${vg}_s${bac}`, luSungVe(bac).toDataURL()], [`${vg}_d${bac}`, luDanVeSan(LU_BETS[bac]).toDataURL()]);
     }

@@ -23,6 +23,7 @@ async function mo(t) {
 
 // Gan van do may chu giu vao may chu LIVE that, qua HTTP; moi lenh rut so tu hat dat truoc (may.hat)
 const EP_LA = { kb: 'thang', sap: { q: [0, 0, 0, 0, 0, 0], kb: 'thang', id: 1, bai: Array.from({ length: 52 }, (_, i) => [2 + i % 13, i >> 2 & 3]) }, bai: Array.from({ length: 52 }, (_, i) => [14 - (i >> 2), i & 3]), q: [0, 0, 0], tay: 1, epSo: 1, cuDev: { sap: 1 }, truoc: 2, cap: 1, dev: { kb: 'thang' }, ep: 1, treo: { back: 1e6 } };
+const CA_LIVE = CA_TRO.filter(id => !['khongchien', 'thietgiap'].includes(id)); // hai tro chi co o DEV: test/xeban.test.js
 async function khongCuDev(t, them = {}, tao = taoChoi) {
   const m = await mo(t), { app } = m, may = { hat: 1 }; let h = 1;
   const rnd = n => { h = h + 0x6D2B79F5 | 0; let x = Math.imul(h ^ h >>> 15, 1 | h); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return Math.floor(((x ^ x >>> 14) >>> 0) / 2 ** 32 * n); };
@@ -53,7 +54,7 @@ test('khong truyen cuDev: moi tro deu khong ep duoc, gui them kb, sap, bai khong
     else { const chia = p => { const g = JSON.parse(app.q('SELECT g FROM choi_do WHERE pid = ? AND tro = ?').get(p.id, tro).g); return [g.hands[0], g.deal]; }; assert.deepEqual(chia(b), chia(a), tro); }
     if (BUOC_THU[tro] && !x.json.kq.live.done) { const nay = r => ({ ...BUOC_THU[tro], van: r.json.kq.live.van, buoc: r.json.kq.live.buoc }); [x, y] = await haiBen(tro, nay(x), nay(y)); assert.deepEqual(gon(y), gon(x), tro + ' buoc 2'); }
   }
-  for (const tro of CA_TRO) {
+  for (const tro of CA_LIVE) {
     const cuoc = theoCa(tro, {}, () => JSON.parse(hopLuat("JSON.stringify({ viec: 'ban', ti: luLoai().map(luChet), hu: null, dan: Array.from({ length: 5 }, () => [luSanhDs()[0].muc[0], luLoai()[0].id, 0]) })")));
     for (const c of [cuoc, { viec: 'keo' }]) { const [x, y] = await haiBen(tro, c); assert.deepEqual(gon(y), gon(x), tro); }
   }
@@ -81,7 +82,7 @@ test('goi LIVE: choi.js khong con ma ep bai, truyen cuDev cung khong ai goi; moi
   const gon = r => { const { ver, ...v } = JSON.parse(JSON.stringify(r.json)); for (const k of ['van', 't0', 'ms']) delete v.kq?.live?.[k]; return v; };
   const ca = async (tro, c, d = c) => { x.may.hat = y.may.hat = ++hat; const r = await a.dat({ tro, cuoc: c }), s = await b.dat({ tro, cuoc: d }); a.ver = r.json.ver ?? a.ver; b.ver = s.json.ver ?? b.ver; assert.equal(r.status, 200, `${tro} ${r.json.error}`); assert.equal(s.status, 200, `${tro} ${s.json.error}`); return [r, s]; };
   for (const [tro, cuoc] of Object.entries(mot)) for (let i = 0; i < 3; i++) { const [r, s] = await ca(tro, cuoc); assert.deepEqual(gon(s), gon(r), tro); }
-  for (const tro of CA_TRO) {
+  for (const tro of CA_LIVE) {
     const cuoc = theoCa(tro, {}, () => JSON.parse(hopLuat("JSON.stringify({ viec: 'ban', ti: luLoai().map(luChet), hu: null, dan: Array.from({ length: 5 }, () => [luSanhDs()[0].muc[0], luLoai()[0].id, 0]) })")));
     for (const c of [cuoc, { viec: 'keo' }]) { const [r, s] = await ca(tro, c); assert.deepEqual(gon(s), gon(r), tro); }
   }

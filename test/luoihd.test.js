@@ -2,8 +2,8 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { load } = require('./load.js');
 const A = path.join(__dirname, '../assets/generated'), plain = v => JSON.parse(JSON.stringify(v));
 const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('latin1', 12, 16); return k === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : k === 'VP8L' ? [(b.readUInt32LE(21) & 0x3fff) + 1, (b.readUInt32LE(21) >> 14 & 0x3fff) + 1] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
-const VUNG = plain(load('g/luoi.js').run('Object.values(LU_VUNG).map(v => v.thu)'));
-const CA = plain(load('g/luoi.js').run('Object.entries(LU_VUNG).flatMap(([id, v]) => luLoai(id).map(f => [v.thu, f.id, LU_ANH[f.id]]))')).filter(c => c[1] !== 'rong');
+const VUNG = plain(load('g/luoi.js').run('Object.values(LU_VUNG).filter(v => !v.xe).map(v => v.thu)'));
+const CA = plain(load('g/luoi.js').run('Object.entries(LU_VUNG).filter(([, v]) => !v.xe).flatMap(([id, v]) => luLoai(id).map(f => [v.thu, f.id, LU_ANH[f.id]]))')).filter(c => c[1] !== 'rong');
 
 test('mọi loài (trừ rồng) và mọi vùng đủ ảnh nét, cùng bố cục khung với bản nhẹ, to hơn ít nhất 1,7 lần', () => {
   for (const [, t, m] of CA) {
@@ -25,7 +25,7 @@ function man({ dpr = 3, tiet = 0, navigator = {}, rong = 375, cao = 667, to = 80
   g.ctx.Image = class { constructor() { tao.push(this); this.naturalWidth = 0; } };
   Object.assign(g.ctx, { innerWidth: rong, innerHeight: cao, devicePixelRatio: dpr, navigator, DH: { cfg: () => ({ tiet: g.ctx.tiet ?? tiet }), dpr: () => 1 } });
   g.run('lu = {}; luTai()');
-  const tai = (i, loi) => { if (loi) return i.onerror(); i.naturalWidth = i.naturalHeight = i.src.includes('canhd') ? to * 1.75 : to; i.onload?.(); };
+  const tai = (i, loi) => { if (loi) return i.onerror(); i.naturalWidth = i.naturalHeight = i.src.includes('canhd40') ? to * 1.5 : i.src.includes('canhd') ? to * 1.75 : to; i.onload?.(); };
   return { g, tao, tai, nhe: () => tao.filter(i => i.src.includes('canho/')), net: () => tao.filter(i => /canhd\/lop\/[a-z]+\.webp$/.test(i.src)), ca: n => g.run(`LU_CA.${n}.src`), ids: () => plain(g.run('luLoai().map(f => f.id)')) };
 }
 const chayHet = m => { for (const i of m.nhe()) m.tai(i); for (let k = 0; k < m.net().length; k++) if (!m.net()[k].naturalWidth) m.tai(m.net()[k]); };
@@ -41,8 +41,8 @@ test('ảnh nét hỏng thì giữ bản nhẹ và đi tiếp', () => {
   m.tai(m.net()[0], 1); assert.match(m.ca(dau), /canho/); assert.equal(m.net().length, 2);
   m.g.run('luTai()'); assert.equal(m.net().length, 2);
 });
-test('không tải ảnh nét: màn 1x, đồ họa thấp, tiết kiệm dữ liệu, máy tính', () => {
-  for (const o of [{ dpr: 1 }, { tiet: 1 }, { navigator: { connection: { saveData: true } } }, { rong: 1280, cao: 720 }]) { const m = man(o); chayHet(m); assert.equal(m.net().length, 0, JSON.stringify(o)); }
+test('điện thoại không tải ảnh nét khi màn 1x, đồ họa thấp, tiết kiệm dữ liệu', () => {
+  for (const o of [{ dpr: 1 }, { tiet: 1 }, { navigator: { connection: { saveData: true } } }]) { const m = man(o); chayHet(m); assert.equal(m.net().length, 0, JSON.stringify(o)); }
 });
 test('có trần bộ nhớ, máy ít RAM trần thấp hơn', () => {
   const nang = m => m.g.run('Object.values(LU_HD).reduce((a, x) => a + x.b, 0)');
@@ -59,4 +59,21 @@ test('đổi vùng hoặc hạ đồ họa thì thả ảnh nét, dùng lại b�
   const m = man(); chayHet(m); const dau = m.ids()[0]; assert.match(m.ca(dau), /canhd/);
   m.g.ctx.tiet = 1; m.g.run('luTai()'); assert.match(m.ca(dau), /canho/); assert.equal(m.g.run('Object.keys(LU_HD).length'), 0);
   m.g.ctx.tiet = 0; chayHet(m); m.g.run("luVg = 'longcung'; luTai()"); assert.match(m.ca(dau), /canho/);
+});
+
+const net40 = m => m.tao.filter(i => /canhd40\/lop\/[a-z]+\.webp$/.test(i.src));
+const chayMayTinh = m => { for (const i of m.tao.filter(x => !x.src.includes('canhd'))) m.tai(i); for (let k = 0; k < net40(m).length; k++) if (!net40(m)[k].naturalWidth) m.tai(net40(m)[k]); };
+test('máy tính màn 1x: đổi sang bản nét đủ khung, trùm rồng giữ dải gốc, không quá trần', () => {
+  const m = man({ dpr: 1, rong: 1280, cao: 720 }); chayMayTinh(m); const dau = m.ids()[0];
+  assert.match(m.ca(dau), /canhd40/); assert.equal(m.g.run(`LU_CA.${dau}.nua`), 0); assert.ok(!net40(m).some(i => i.src.includes('rong'))); assert.equal(m.net().length, 0);
+  assert.ok(m.g.run('Object.values(LU_HD).reduce((a, x) => a + x.b, 0)') <= 400e6);
+});
+test('máy tính: ảnh nét tới trước dải gốc thì dải gốc về sau không đè lên', () => {
+  const m = man({ dpr: 1, rong: 1280, cao: 720 }); chayMayTinh(m); const dau = m.ids()[0];
+  m.g.ctx.tiet = 1; m.g.run('luTai()'); m.g.ctx.tiet = 0; // ha roi nang do hoa: dang dung ban nhe, dai goc va ban net tai cung luc
+  const truoc = net40(m).length; m.g.run('luTai()'); for (const i of m.tao.filter(x => x.src.endsWith(`canho/lop/${dau}.webp`))) m.tai(i);
+  m.g.run(`luTai(); luHD()`); for (let k = truoc; k < net40(m).length; k++) if (!net40(m)[k].naturalWidth) m.tai(net40(m)[k]);
+  assert.match(m.ca(dau), /canhd40/);
+  for (const i of m.tao.filter(x => x.src.endsWith(`ca/lop/${dau}.webp`) && !x.naturalWidth)) m.tai(i);
+  assert.match(m.ca(dau), /canhd40/);
 });

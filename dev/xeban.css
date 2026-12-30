@@ -1,0 +1,5 @@
+/* Chi ban DEV: mau rieng cua tro ban may bay, xe tang (khongchien, thietgiap trong g/luoi.js). LIVE khong co hai tro nay */
+.lu-tro[data-vung=khongchien]{--nen:url(../assets/generated/khongchien/lop/nen.webp);--nc:#12325e;--ng:#5ac8ff}
+.lu-tro[data-vung=thietgiap]{--nen:url(../assets/generated/thietgiap/lop/nen.webp);--nc:#3c2a12;--ng:#ff9a2a}
+.lu-tro[data-vung=khongchien] .lu-stage{border-color:#eef6ff #5a7a9c #24384e #5a7a9c;box-shadow:0 0 0 2px #06101e,0 6px 18px #0009}
+.lu-tro[data-vung=thietgiap] .lu-stage{border-color:#ffe6c0 #8a7040 #3a2c14 #8a7040;box-shadow:0 0 0 2px #140e04,0 6px 18px #0009}

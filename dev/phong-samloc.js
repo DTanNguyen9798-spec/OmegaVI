@@ -1,7 +1,7 @@
 // Chi ban DEV: noi Sam Loc vao khung phong chung. Luat, he so, cach danh cua may lay nguyen tu g/samloc.js (choi.js). Moi ghe an thua voi nha nhu ban mot nguoi:
 // ve nhat x2,1, bao Sam tron lot x2,3, thua thi hoan 1/10 muc dat moi la da ra. He so do voi MOT nguoi va ba may: bon nguoi thong dong cung ban
 // (nhuong nhau ra het la) thu ve khoang 106% (do 29/12), nen van tu hai nguoi that chi an thua voi nhau (dev/phong-chung.js, mat o duoi).
-const { hopLuat, tron } = require('../choi.js'), { MAY, boBai } = require('./phong-tienlen.js');
+const { hopLuat, tron } = require('../choi.js'), { boBai } = require('./phong-tienlen.js');
 const { smNew, smBao, smDanh, smMayDi, smNenBao, smView, smTra, tlLabel } = hopLuat('({ smNew, smBao, smDanh, smMayDi, smNenBao, smView, smTra, tlLabel })');
 
 // He so theo muc cua nguoi do, nhu theoTile() o choi.js: dat bang g/tile.js, doc roi tra ve mac dinh
@@ -46,7 +46,7 @@ const tra = (g, ghe, muc, tile) => smTra({ bet: muc, he: heCua(tile), win: (g.wi
 const mat = (g, ghe, muc) => g.sam !== null && (g.sam === ghe || g.sam === g.win) ? muc : Math.ceil(muc * g.hands[ghe].length / 10);
 
 module.exports = {
-  tro: 'samloc', theoLa: true, mat, soGhe: 4, kmMotNguoi: true, may: MAY, chia, di, xem, tra, coc: muc => muc,
+  tro: 'samloc', theoLa: true, mat, soGhe: 4, kmMotNguoi: true, chia, di, xem, tra, coc: muc => muc,
   luot: g => g.turn, xong: g => g.done, thang: g => g.win,
   // Nguoi that het gio hay rot mang thi khong bao gio tu bao Sam (bao hong la mat ca muc dat)
   tuDong: (g, ghe) => g.hoi ? { bao: !g.nguoi[ghe] && smNenBao(smView(g, ghe)) } : { la: smMayDi(g, ghe) },

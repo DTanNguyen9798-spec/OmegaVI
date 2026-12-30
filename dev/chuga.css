@@ -1,0 +1,56 @@
+/* Chi ban DEV: hinh chu du an gui (dev/chuga.js). Cu dong chi dung transform, opacity nen trinh duyet noi suy o tung khung man hinh */
+.cg-sanh{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5dvh;padding:44px 12px 12px;box-sizing:border-box;overflow:hidden;background:radial-gradient(90% 70% at 50% 25%,#0f7f9e,#063a66 55%,#021327)}
+.cg-logo{position:relative;flex:0 1 auto;height:min(40dvh,86vw);aspect-ratio:890/867;min-height:0}
+.cg-logo img{position:relative;width:100%;height:100%;object-fit:contain;animation:cg-vao .75s cubic-bezier(.2,1.5,.4,1) both,cg-tha 4.5s .8s ease-in-out infinite}
+.cg-loe{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,#fff,#ffe58acc 18%,#ffb0284d 42%,#0000 68%);animation:cg-loe 1.1s .3s ease-out both}
+.cg-logo u{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd23e 55%,#ff9a0000);animation:cg-hat 1.3s var(--t) ease-out both}
+@keyframes cg-vao{from{transform:scale(2.6);opacity:0}}
+@keyframes cg-tha{50%{transform:translateY(-1.6%) scale(1.012)}}
+@keyframes cg-loe{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes cg-hat{0%{transform:rotate(var(--g)) translateX(4vmin) scale(1.6);opacity:0}15%{opacity:1}100%{transform:rotate(var(--g)) translateX(var(--x)) scale(.2);opacity:0}}
+.cg-cua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);width:min(1040px,100%);flex:0 1 44dvh;min-height:0}
+.cg-cua button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;min-height:120px;max-height:44dvh;padding:8px 6px 12px;border:2px solid #ffd66b;border-radius:18px;background:linear-gradient(#0b5c8066,#03182ee6);color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 24px #000a,inset 0 0 26px #2fd8ff33;animation:cg-len .5s calc(.55s + var(--i)*.1s) ease-out both}
+.cg-cua button:is(:hover,:focus-visible){border-color:#fff3b0;box-shadow:0 0 26px #ffd23e99,inset 0 0 26px #2fd8ff66;outline:none}
+.cg-cua b{font-size:clamp(13px,2.3vmin,22px);color:#ffe27a;line-height:1.2;text-align:center}.cg-cua small{font-size:clamp(11px,1.7vmin,15px);line-height:1.25;text-align:center}
+@keyframes cg-len{from{transform:translateY(40px);opacity:0}}
+.cg-trum{position:relative;flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center}
+.cg-trum:before{content:"";position:absolute;inset:-6% -4%;border-radius:50%;background:radial-gradient(closest-side,var(--h),#0000);animation:cg-quang 3.2s ease-in-out infinite}
+.cg-trum img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #000a)}
+.cg-trum.t0{--h:#ffc93ab3}.cg-trum.t1{--h:#c04dffb3}.cg-trum.t2{--h:#2fe0ffcc}
+.cg-trum.t0 img{transform-origin:50% 95%;animation:cg-coc 2.6s ease-in-out infinite}
+.cg-trum.t1 img{transform-origin:50% 40%;animation:cg-tuoc 4s ease-in-out infinite}
+.cg-trum.t2 img{animation:cg-boi 5s ease-in-out infinite}
+@keyframes cg-quang{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes cg-coc{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.965)}}
+@keyframes cg-tuoc{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(-4%) rotate(2.5deg)}}
+@keyframes cg-boi{0%,100%{transform:translate(3%,2%) rotate(2.5deg)}25%{transform:translate(0,-3%) rotate(0)}50%{transform:translate(-3%,1%) rotate(-3deg)}75%{transform:translate(0,3%) rotate(1deg)}}
+@media(orientation:portrait) and (max-width:699px){.cg-cua{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);flex:1 1 0;gap:8px}.cg-cua button{display:grid;grid-template:'h t' 1fr 'h s' 1fr/46% 1fr;min-height:0;max-height:none;padding:6px 10px}.cg-cua button b{align-self:end;font-size:19px}.cg-cua button small{align-self:start;font-size:13px}.cg-trum{grid-area:h;height:100%}.cg-logo{height:min(34dvh,80vw)}}
+@media(orientation:landscape) and (max-height:500px){.cg-sanh{flex-direction:row;padding:44px 10px 8px;gap:14px}.cg-logo{height:min(66dvh,30vw)}.cg-cua{flex:1 1 0;height:100%;gap:8px}.cg-cua button{max-height:none}.cg-cua b{font-size:14px}}
+.cg-yen *,.cg-yen .cg-trum:before{animation:none!important}.cg-yen :is(.cg-loe,u){display:none}
+/* An o chon sanh va thanh dan khi man chon sanh dang mo: khong lot phim Tab xuong duoi */
+#body:has(>.cg-sanh)>:not(.cg-sanh){visibility:hidden}
+#dlg:has(.cg-sanh)>.x{z-index:31}#dlg:has(.cg-sanh)>#noHu{display:none!important}
+
+/* Xoc Dia: nguoi chia bai dung ben dia, tho nhe */
+#dlg.g-xocdia #body>.table{position:relative}
+.cg-chia{position:absolute;left:3%;bottom:0;height:112%;aspect-ratio:.69;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+.cg-chia img{position:absolute;left:0;top:1%;width:100%;height:auto;transform-origin:50% 100%;animation:cg-tho 4.2s ease-in-out infinite;filter:drop-shadow(0 4px 8px #000a)}
+@keyframes cg-tho{0%,100%{transform:none}50%{transform:translateY(-.5%) scale(1.006,1.014)}}
+@media(orientation:portrait){#dlg.g-xocdia #body .cg-chia{left:auto;right:calc(100% - 6px);height:104%;aspect-ratio:.69}}
+/* Rong Ho ban ni: tay dat tren mep ban, phan ho giua than va tay thay mat ni ngay sau nen ban phai nam duoi hinh tu ngang hong */
+#dlg #body .rh-nguoichia.cg-do{position:relative;z-index:2;overflow:visible;height:clamp(64px,19vh,190px);margin-top:calc(-1*clamp(20px,7vh,70px));margin-bottom:-4px}
+.rh-nguoichia.cg-do img{transform-origin:50% 100%;animation:cg-tho 4.2s ease-in-out infinite;filter:drop-shadow(0 5px 6px #0009)}
+@media(max-width:899px){#dlg #body .rh-nguoichia.cg-do{height:clamp(56px,12vh,130px);margin-top:-14px}}
+@media(max-height:520px) and (orientation:landscape),(max-height:690px) and (orientation:portrait){#dlg #body .rh-nguoichia.cg-do{display:none}}
+@media(prefers-reduced-motion:reduce){.cg-chia img,.rh-nguoichia.cg-do img{animation:none}}
+
+/* Bien hu mo phong (dev/mophong-web.js): khung hinh cua chu du an, so in san da to nen che (assets/generated/nguon/chuga.py), so chay cua game dat len tren */
+html .mp-hu,html #dlg>.mp-hu,html #skfHu>.mp-hu{border:0;border-radius:0;background:url(chuga/khung-hu.webp) 50% 54%/100% auto no-repeat;box-shadow:none;box-sizing:border-box;justify-content:center;padding:0;aspect-ratio:4;height:auto}
+html .mp-hu b{font-variant-numeric:tabular-nums;line-height:1}
+html main .mp-hu,html .mp-hu:not(#dlg .mp-hu){width:min(440px,92vw);aspect-ratio:1000/400;margin:0 auto 4px;background-position:50% 0;padding-top:min(18px,3.6vw)}
+html .mp-hu:not(#dlg .mp-hu) b{font-size:min(38px,8vw)}
+html #dlg>.mp-hu{width:min(300px,76vw);margin:0 auto 4px}html #dlg>.mp-hu b{font-size:min(26px,6.4vw)}html #dlg>.mp-hu small{font-size:9px;order:2}
+html #skfHu>.mp-hu{width:clamp(190px,17.5vw,250px)}html #skfHu>.mp-hu b{font-size:clamp(17px,1.65vw,23px)}html #skfHu>.mp-hu small{font-size:8.5px;order:2;letter-spacing:.04em}
+html .mp-hu[hidden]{display:none}
+@media(orientation:landscape) and (max-height:500px){html #dlg>.mp-hu{width:160px;min-width:0}html #dlg>.mp-hu b{font-size:14px}html #dlg>.mp-hu small{font-size:7.5px}html #skfHu>.mp-hu{width:150px}html #skfHu>.mp-hu b{font-size:13px}html #skfHu>.mp-hu small{font-size:7px}}
+@media(min-width:900px) and (min-height:521px){#dlg #body .rh:has(.cg-do) .bc-ban .bc-dau{justify-self:start;padding-left:max(8px,14%)}}

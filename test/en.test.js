@@ -31,7 +31,7 @@ test('cột quay, Cao Thấp, Keno: câu ghép không sót tiếng Việt', () =
     assert.doesNotMatch(c.enDich(vi), /[ăâđêôơưàáạảãìíịỉĩùúụủũ]/i, vi);
 });
 test('tên mọi trò và khuyến mãi mẫu đều có tiếng Anh', () => {
-  for (const [, t] of doc('config.js').matchAll(/(?:name|title|sub|desc): ?'([^']+)'/g)) assert.doesNotMatch(c.enDich(t), /[ăâđêôơưạ-ỹ]/i, t);
+  for (const [, t] of doc('config.js').replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, x) => x) /* tro chi co o DEV dich o vanhanh-dich.js */.matchAll(/(?:name|title|sub|desc): ?'([^']+)'/g)) assert.doesNotMatch(c.enDich(t), /[ăâđêôơưạ-ỹ]/i, t);
 });
 test('khóa không dấu, tên người kèm số lá, tên bàn Live: không bị bỏ qua', () => {
   const thu = { 'Casino Live': 'Live Casino', Heo: 'Pig', Voi: 'Elephant', 'Xung EMP': 'EMP pulse', 'Ra 1, 2, 3 con': '1, 2 or 3 matches', '10tr': '10M', '1,5tr': '1.5M', '20.000 chip': '20,000 chips', '1 chip': '1 chip', 'Rồng Hổ Live': `${c.enDich('Rồng Hổ')} Live`, 'Xóc Đĩa Live': `${c.enDich('Xóc Đĩa')} Live`,

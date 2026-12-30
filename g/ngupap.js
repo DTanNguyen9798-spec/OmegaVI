@@ -756,6 +756,8 @@ Tàu ngầm vàng|Submarino di oro
 Thủy quái|Monster di laman
 Thủy quái vực sâu trỗi dậy!|E monster di laman hundu ta lanta!
 Săn Thủy Quái|Yag di Monster
+Vùng Trời Thép|Shelu di Staal
+Chiến Trường Thép|Kampo di Staal
 Cá quỷ răng|Piská djente largu
 Lươn điện|Palu eléktriko
 Cá mao quỷ|Piská leon demoño

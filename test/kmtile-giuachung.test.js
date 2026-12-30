@@ -48,13 +48,15 @@ for (const [tro, truoc, nut, muc, buoc] of [['taixiu', '', '#tai', 87], ['baucua
   test(`Chromium: ${tro}: khuyến mãi bắt đầu lúc đang mở trò thì trò tự mở lại, báo mức mới, không trừ chip; bấm lại là chơi được`, MO, async t => {
     const m = await moSanh(t), { c } = m; const cho = n => c.toiKhi(`ds.length >= ${n}`, 'chưa gửi lệnh');
     await c.chay(`play('${tro}'); stake = 100; ${truoc || `PLAY.${tro}()`}`);
+    // Cham dup: bam ngay trong trang luc cau bao vua hien. Bam tu ngoai vao thi may nang tai de qua 800 ms chan cham dup (g/choi.js) va thanh mot cu bam that
+    await c.chay(`new MutationObserver((_, o) => { if (!document.querySelector('#body .msg')?.textContent.startsWith('Tỉ lệ trả vừa đổi')) return; o.disconnect(); document.querySelector('#body ${nut}').click(); window.daDup = 1; }).observe(document.body, { childList: true, subtree: true, characterData: true })`);
     m.batDau(); await bam(c, nut); await cho(1);
     await c.toiKhi("/^Tỉ lệ trả vừa đổi\\. Tỉ lệ trả thật của bạn/.test(document.querySelector('#body .msg')?.textContent)", 'không báo mức mới');
     const e = await c.chay(`CFG.kmTile.tile.${tro}`), s = await m.tin();
     assert.equal(s, `Tỉ lệ trả vừa đổi. Tỉ lệ trả thật của bạn ở trò này: khoảng ${String(e).replace('.', ',')}%${buoc ? ' mỗi bước' : ''}.`);
     assert.deepEqual(await c.chay(`[TILE.nay.${tro}, $('dlg').open, stake, !!document.querySelector('#body .km-chu')]`), [e, true, 100, true], 'bảng trả đang hiện đúng mức mới');
     // Cu cham dup tu man cu khong duoc tinh la dong y muc moi
-    await bam(c, nut); await nghi(200); assert.deepEqual([(await c.chay('ds')).map(x => x[0]), m.chip(), m.muc()], [[400], 1e6, []]);
+    await c.toiKhi('window.daDup', 'chưa chạm đúp'); await nghi(200); assert.deepEqual([(await c.chay('ds')).map(x => x[0]), m.chip(), m.muc()], [[400], 1e6, []]);
     // Bau Cua: dong ho tu lac nen mo lai tro thi cua dat da duoc cat, khong tu lac o muc moi; nguoi choi dat lai
     await nghi(800); if (truoc) { assert.deepEqual(await c.chay('bets'), {}); await c.chay(truoc); } await bam(c, nut); await cho(2);
     assert.deepEqual(await c.chay('ds'), [[400, null], [200, e]]); assert.deepEqual(m.muc(), [[tro, e]]); assert.deepEqual(c.loi, []);

@@ -3,11 +3,13 @@
 (() => {
   if (!window.phongChung || typeof PLAY !== 'object' || !PLAY.phom) return;
   const { ten: tenGoc, nuoc: nuocVua, soNguoi, gopNguoi, luatHai, hoan, HOAN } = window.phongChung;
-  const goc = PLAY.phom, BON = [0, 1, 2, 3], TEN_MAT = Object.fromEntries(PM_WHO.slice(1));
+  const goc = PLAY.phom, BON = [0, 1, 2, 3];
   let rieng = false, chon = null, loiBam = '';
   const mucDs = () => (window.mucSanh?.('phom') ?? SANH.phom).flatMap(s => s.muc);
   const thuong = (muc, n = 1) => n > 1 ? gopNguoi('phom', muc, n) : pmPrize(muc, typeof TILE === 'object' ? TILE.nay.phom : undefined);
-  const mat = ten => `<span class="pm-ava">${Object.hasOwn(TEN_MAT, ten) ? `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(TEN_MAT[ten])}</svg>` : `<span class="pb-chu" aria-hidden="true">${esc([...ten][0]?.toUpperCase() ?? '?')}</span>`}</span>`;
+  const mat = (ten, k) => `<span class="pm-ava">${k ? `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(k)}</svg>` : `<span class="pb-chu" aria-hidden="true">${esc([...ten][0]?.toUpperCase() ?? '?')}</span>`}</span>`;
+  // Ghe tu dong dung chan dung hop voi ten (dev/biet-danh.js), nguoi that la chu cai dau
+  const chanMay = d => window.BIETDANH.chanDung(d.ghe.map((x, i) => x.may && i !== d.toi ? x.ten : null), [['lan', 'nu'], ['nghia', 'nam'], ['thanh', 'nam']]);
   const LUAT = () => PM_RULE.replace('5% phế', `${phePt('phom')}% phế`).replace('</details>', `
     <p class="rule">Người thật cùng mức ngồi chung bàn. Ghế trống có đối thủ tự động ngồi, nhường chỗ khi có người vào. Ván đầu của bàn thì rút ngẫu nhiên người đi đầu, các ván sau người nhất đi đầu.</p>
     <p class="rule">Rời bàn, mất mạng hay hết giờ thì lượt được đánh tự động, chip của ván vẫn tính như thường.</p>
@@ -29,7 +31,7 @@
     const x = oGhe(d, r), on = g && !g.done && g.turn === r;
     const phu = g?.done ? pmScoreText(g, pmRank(g).find(y => y.p === r)) : g ? `${g.hands[r].length} lá${g.turns[r] === 4 ? ' · đã hạ' : ''}` : x.san ? 'Sẵn sàng' : '';
     const them = x.vao ? `${tenGoc(x.vao)} <span>vào ván sau</span>` : x.roi && !g?.done ? 'Đánh tự động' : '';
-    return `<div class="pm-seat ${on ? 'on' : ''} ${g?.done && g.winner === r ? 'win1' : ''}" data-ghe="${r}">${mat(x.ten)}<b data-goc>${esc(x.ten)}</b>
+    return `<div class="pm-seat ${on ? 'on' : ''} ${g?.done && g.winner === r ? 'win1' : ''}" data-ghe="${r}">${mat(x.ten, chanMay(d)[(d.toi + r) % 4])}<b data-goc>${esc(x.ten)}</b>
       ${phu ? `<small${g && !g.done ? ' class="con"' : ''}>${phu}</small>` : ''}${them ? `<small class="pb-them">${them}</small>` : ''}
       ${g?.done && g.hands[r].length ? `<div class="pm-left">${[...g.hands[r]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}${g ? pmMeldHtml(g, r) + pmPile(g, r) : ''}</div>`;
   }
@@ -106,7 +108,7 @@
   function veSanh(d, loi) {
     const ds = d.muc ?? mucDs();
     if (!ds.includes(stake)) stake = ds.filter(m => m <= stake).at(-1) ?? ds[0];
-    $('body').innerHTML = `<h2>Phỏm</h2>${balance(d.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(r => `<div class="pm-seat">${mat(PM_WHO[r][0])}<b data-goc>${PM_WHO[r][0]}</b></div>`).join('')}</div><p class="pm-hello">Bàn chung nhiều người</p></div>
+    $('body').innerHTML = `<h2>Phỏm</h2>${balance(d.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(r => `<div class="pm-seat">${mat(PM_WHO[r][0], PM_WHO[r][1])}<b data-goc>${PM_WHO[r][0]}</b></div>`).join('')}</div><p class="pm-hello">Bàn chung nhiều người</p></div>
       <p class="msg" aria-live="polite">${esc(loiBam || loi || d.tin || 'Chọn mức rồi vào bàn')}</p>
       <div class="chips">${ds.map(s => `<button data-stake="${s}" aria-pressed="${s === stake}">${gonMuc(s)}</button>`).join('')}</div>
       <button class="go" id="pb-vao">Vào bàn</button><p class="rule">Mỗi ván bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(thuong(stake))} chip. ${luatHai('phom', '')[0]}</p>

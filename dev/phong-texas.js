@@ -9,7 +9,6 @@
 // voi doi thu co dinh thi nguoi choi gioi nao cung khai thac duoc (test/phong-texas-do.js do so that), nen khong cho an chip cua nha.
 const { soNguoi } = require('./phong-chung.js');
 
-const MAY = ['Quốc Bảo', 'Diễm My', 'Gia Huy'];
 const BON = [0, 1, 2, 3], MUA = 100, IT = 10, PHE = 95;
 const TEN = ['Mậu thầu', 'Một đôi', 'Hai đôi', 'Sám cô', 'Sảnh', 'Thùng', 'Cù lũ', 'Tứ quý', 'Thùng phá sảnh'];
 
@@ -190,7 +189,7 @@ function xem(g, ghe) {
 }
 
 module.exports = {
-  tro: 'texas', soGhe: 4, kmMotNguoi: true, tuGop: true, may: MAY, mucDs: [10, 20, 50, 100, 200, 500, 1000, 5000], MUA, IT,
+  tro: 'texas', soGhe: 4, kmMotNguoi: true, tuGop: true, mucDs: [10, 20, 50, 100, 200, 500, 1000, 5000], MUA, IT,
   chia, di, xem, chon, tuDong, tra, manhNhat, chiaPot, sucBai,
   coc: muc => MUA * muc, toiThieu: muc => IT * muc, tap: g => g.mot, dat,
   luot: g => g.turn, xong: g => g.done, thang: g => g.nut, // nut chuyen sang ghe ke o van sau

@@ -1,0 +1,87 @@
+/* Chi ban DEV: lop hieu ung cuoc (dev/cuochay.js). Vang kim tren nen toi. Chi chuyen dong transform/translate/scale/opacity; nhip sang cham hon 3 lan/giay.
+   Lop phu khong nhan cu cham nen nut va o cua ben duoi van bam duoc nguyen ca vung */
+.ch-lop{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;contain:strict}
+.ch-lop *{pointer-events:none}
+#dlg:has(>.win,>.tvan,>.cuoc-hop)>.ch-lop .ch-ban{opacity:0}
+.ch-o{position:fixed;box-sizing:border-box}
+.ch-cat,.ch-tho,.ch-no{position:absolute;inset:0;border-radius:inherit}
+.ch-cat{overflow:hidden}
+.ch-den{position:absolute;left:-28px;right:-28px;height:3px;background:repeating-linear-gradient(90deg,#fff6c8 0 5px,#ffb52e 5px 8px,#0000 8px 14px);animation:chChay .7s linear infinite}
+.ch-den.tren{top:1px}
+.ch-den.duoi{bottom:1px;animation-direction:reverse}
+.ch-quet{position:absolute;top:-30%;bottom:-30%;left:0;width:30%;rotate:16deg;background:linear-gradient(90deg,#fff0,#ffe9a644 40%,#fffbe8aa 52%,#fff0);translate:-200% 0;animation:chQuet 2.4s ease-in-out var(--tre) infinite}
+.ch-tho{box-shadow:0 0 0 1px #ffd76a,0 0 0 3px #5c3606,0 0 0 4px #ffe9a6,0 0 14px 4px #ffae2a88,inset 0 0 0 2px #7a4a08,inset 0 0 0 3px #ffd76a99,inset 0 0 18px #ffc24a55;animation:chTho 1.5s ease-in-out var(--tre) infinite alternate}
+/* Cua minh dat: sang ruc toi khi mo */
+.ch-minh .ch-tho{box-shadow:0 0 0 3px #ffe27a,0 0 22px 7px #ffb000cc,inset 0 0 34px 6px #ffc73a77;animation-duration:.8s}
+.ch-minh .ch-den{height:5px}
+.ch-nut .ch-tho{box-shadow:0 0 12px 2px #ffd76a99}
+.ch-nut .ch-den{display:none}
+.ch-nut .ch-quet{width:38%;animation-duration:1.6s}
+.ch-gap1 .ch-tho{animation-duration:.6s}
+.ch-gap1 .ch-den{animation-duration:.4s}
+.ch-gap2 .ch-tho{animation-duration:.36s;box-shadow:0 0 0 3px #ff8a3a,0 0 24px 7px #ff4a1acc,inset 0 0 30px #ff6a2a66}
+.ch-gap2 .ch-den{animation-duration:.28s}
+/* Cua thang */
+.ch-an .ch-tho{box-shadow:0 0 0 4px #fff3b0,0 0 34px 14px #ffc400,inset 0 0 44px 12px #ffdf6acc;animation:chTho .4s ease-in-out 6 alternate}
+.ch-no{background:repeating-conic-gradient(#fff4b0cc 0 7deg,#0000 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 20%,#0000);mask:radial-gradient(closest-side,#000 20%,#0000);animation:chNo 1.1s ease-out 2 both}
+/* "Ban dat": to, vang kim nen do tham, khac han tong ca ban (xanh bac) */
+.ch-ban{position:fixed;left:0;top:0;z-index:2;display:flex;align-items:center;gap:5px;padding:2px 10px 3px 7px;border-radius:999px;white-space:nowrap;border:2px solid transparent;
+  background:linear-gradient(#8d0d1f,#3a020a) padding-box,linear-gradient(135deg,#fff7cf,#d99b25 35%,#7a4a08 55%,#ffd76a 80%,#fff3b8) border-box;box-shadow:0 0 0 1px #000,0 0 16px 4px #ffbe2e99,0 5px 10px #000c}
+.ch-so{display:flex;flex-direction:column;align-items:center;line-height:1}
+.ch-so small{font:800 9px/1.1 'Baloo 2',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe9b0}
+.ch-so b{font:400 20px/1.1 'Paytone One','Baloo 2',sans-serif;color:#ffe680;text-shadow:0 1px 0 #7a4200,0 2px 3px #000,0 0 10px #ffae00;font-variant-numeric:tabular-nums}
+.ch-chong{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;min-width:26px}
+.ch-chong img{width:26px;height:auto;margin-top:-20px;filter:drop-shadow(0 2px 1px #000b)}
+.ch-chong img:last-child{margin-top:0}
+.ch-ban.nho{gap:2px;padding:0 5px 1px 3px;border-width:2px}
+.ch-ban.nho .ch-so small{font-size:7px;letter-spacing:.04em}
+.ch-ban.nho .ch-chong{min-width:14px}
+.ch-ban.nho .ch-chong img{width:14px;margin-top:-11px}
+.ch-ban.nho .ch-chong img:last-child{margin-top:0}
+.ch-chip{position:fixed;left:0;top:0;width:36px;height:auto;margin:-14px 0 0 -18px;filter:drop-shadow(0 3px 4px #000a);will-change:transform}
+.ch-dat{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:0 10px;border-radius:999px;vertical-align:middle;white-space:nowrap;border:2px solid #ffd76a;background:linear-gradient(#8d0d1f,#3a020a);box-shadow:0 0 12px 2px #ffbe2e88}
+.ch-dat img{width:22px}
+.ch-dat small{font:800 10px 'Baloo 2',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffe9b0}
+#body .ch-dat b{font:400 19px/1.4 'Paytone One','Baloo 2',sans-serif;color:#ffe680;text-shadow:0 2px 3px #000,0 0 8px #ffae00}
+/* Chip dang chon: nay va toa sang (dung translate/scale de khong dung transform rieng cua tung tro; vung bam khong nho di) */
+#dlg.cuochay :is(.chips,.bc-chip) button[aria-pressed=true]{animation:chNay .9s ease-in-out infinite;box-shadow:0 0 0 2px #fff3b0,0 0 16px 5px #ffb52ecc}
+#dlg.cuochay :is(.chips,.bc-chip) button{font-weight:900}
+@keyframes chChay{to{transform:translateX(14px)}}
+@keyframes chQuet{0%{translate:-200% 0}55%,100%{translate:480% 0}}
+@keyframes chTho{from{opacity:.4}to{opacity:1}}
+@keyframes chNay{0%,100%{translate:0 0;scale:1.06}45%{translate:0 -4px;scale:1.14}}
+@keyframes chNo{from{opacity:1;transform:scale(.4) rotate(0)}to{opacity:0;transform:scale(1.7) rotate(40deg)}}
+/* Do hoa thap va giam chuyen dong: chi con vien sang dung yen */
+.ch-nhe :is(.ch-den,.ch-quet,.ch-no),.ch-tinh :is(.ch-den,.ch-quet,.ch-no){display:none}
+.ch-nhe .ch-tho,.ch-tinh .ch-tho,#dlg.cuochay.ch-yen :is(.chips,.bc-chip) button[aria-pressed=true]{animation:none}
+@media(prefers-reduced-motion:reduce){.ch-lop *,#dlg.cuochay :is(.chips,.bc-chip) button[aria-pressed=true]{animation:none!important}.ch-den,.ch-quet,.ch-no{display:none}}
+/* Cua thua toi di khi mo */
+.ch-tat .ch-cat,.ch-tat .ch-tho{display:none}
+.ch-tat{background:#000a;animation:chHien .35s ease-out both}
+/* Dong ho giua ban va chu bao pha (ban chung) */
+.ch-gio{position:fixed;left:0;top:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 20px/1 'Paytone One','Baloo 2',sans-serif;color:#fff3c4;background:radial-gradient(#1c1206 55%,#3a2608);border:3px solid #ffd76a;box-shadow:0 0 0 2px #000,0 0 14px 3px #ffb52e88;font-variant-numeric:tabular-nums}
+.ch-gio[hidden]{display:none}
+.ch-gio.do{color:#fff;background:radial-gradient(#a30b14 55%,#4a0306);border-color:#ff8a6a;box-shadow:0 0 0 2px #000,0 0 22px 8px #ff2a1acc}
+.ch-pha{position:fixed;left:50%;translate:-50% 0;white-space:nowrap;padding:4px 26px;font:400 30px/1.3 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffe680;text-shadow:0 2px 2px #000,0 0 12px #ffae00;background:linear-gradient(90deg,#0000,#140a02ee 18% 82%,#0000);border-block:2px solid #ffd76a88;animation:chPha 1.3s ease-out both}
+.ch-pha.khoa{color:#ffc2b0;text-shadow:0 2px 2px #000,0 0 14px #ff3a1a;border-color:#ff6a4a88}
+@keyframes chHien{from{opacity:0}}
+@keyframes chPha{0%{opacity:0;scale:1.5}18%{opacity:1;scale:1}80%{opacity:1}100%{opacity:0;scale:.95}}
+.ch-tinh .ch-pha,.ch-tinh .ch-tat{animation:none}
+@media(prefers-reduced-motion:reduce){.ch-pha,.ch-tat{animation:none!important}}
+/* Dong ho ban chung thay so dem to giua man */
+#dlg.ch-cogio .hu-dem{display:none}
+.ch-gio.to{width:82px;height:82px;font-size:40px;border-width:5px}
+.ch-thang{position:absolute;left:50%;top:40%;translate:-50% -50%;padding:0 14px;font:400 24px/1.5 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;color:#5a2400;background:linear-gradient(#fff7cf,#ffc53a);border-radius:999px;box-shadow:0 0 0 2px #7a4a08,0 0 20px 6px #ffbe2e;animation:chThang .9s ease-in-out 3}
+@keyframes chThang{45%{scale:1.18}}
+.ch-gio i{font-style:normal;display:block}
+/* "Ban dat" da to tren o: an nhan cuoc nho san co cua tro de khoi trung (giu dong tien trung .tra). An bang visibility: cho chip bay van do duoc */
+#dlg.cuochay.bc-chung .txben small,#dlg.cuochay [data-bc].ch-coban>small:not(.tra),#dlg.cuochay [data-xd].ch-coban>small,#dlg.cuochay [data-dt].ch-coban>small{visibility:hidden}
+/* Hang chip ban chung: chip nhieu mau ghi menh gia */
+#dlg.cuochay #body .bc-chip button[data-bcchip]{--m:#c4182c;width:48px;height:48px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;color:#fff;font-size:14px;text-shadow:0 1px 2px #000,0 0 4px #000;
+  background:radial-gradient(circle,var(--m) 0 48%,#ffe9a6 49% 54%,#0000 55%),repeating-conic-gradient(#fff 0 14deg,var(--m) 14deg 45deg);box-shadow:0 0 0 1px #000,0 3px 6px #000b}
+#dlg.cuochay #body .bc-chip button[data-bcchip]:nth-child(2){--m:#1668c4}
+#dlg.cuochay #body .bc-chip button[data-bcchip]:nth-child(3){--m:#14904c}
+#dlg.cuochay #body .bc-chip button[data-bcchip]:nth-child(4){--m:#2a2430}
+#dlg.cuochay #body .bc-chip button[data-bcchip]:nth-child(5){--m:#7a2ab8}
+#dlg.cuochay #body .bc-chip button[data-bcchip][aria-pressed=true]{box-shadow:0 0 0 3px #fff3b0,0 0 18px 7px #ffb52e}
+@media(max-height:500px) and (orientation:landscape){#dlg.cuochay #body .bc-chip button[data-bcchip]{width:40px;height:40px;min-width:40px;min-height:40px;font-size:12px}}

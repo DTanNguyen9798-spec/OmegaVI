@@ -1,7 +1,6 @@
 // Chi ban DEV: noi Tien Len mien Nam vao khung phong chung (dev/phong.js). Luat, cach danh cua may lay nguyen tu g/tienlen.js (choi.js).
 const { hopLuat } = require('../choi.js');
 const { tlNew, tlApply, tlMayDi, tlPrize, tlLabel, tlCode } = hopLuat('({ tlNew, tlApply, tlMayDi, tlPrize, tlLabel, tlCode })');
-const MAY = ['Bảy Phong', 'Út Diễm', 'Năm Khôi']; // trung ten voi chan dung TL_MAT; moi van nhieu nhat ba may
 const MAU = 60; // so van choi thu moi nuoc cua may: du manh, nhanh tren luong chinh
 
 function boBai(rnd) { // cung thu tu xep ban dau va cach xao voi xaoBai() cua choi.js: trang /toi dung lai bo bai theo do
@@ -27,8 +26,8 @@ function xem(g, ghe) {
 }
 
 module.exports = {
-  tro: 'tienlen', soGhe: 4, kmMotNguoi: true, may: MAY, chia, di, xem,
+  tro: 'tienlen', soGhe: 4, kmMotNguoi: true, chia, di, xem,
   coc: muc => muc, tra: (g, ghe, muc, tile) => g.win === ghe ? tlPrize(muc, tile) : 0,
   luot: g => g.turn, xong: g => g.done, thang: g => g.win,
-  tuDong: (g, ghe) => ({ la: tlMayDi(g, ghe, MAU) }), MAY, boBai,
+  tuDong: (g, ghe) => ({ la: tlMayDi(g, ghe, MAU) }), boBai,
 };
