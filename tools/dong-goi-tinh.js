@@ -37,7 +37,7 @@ function dongGoi(ra) {
   let dai = 0;
   for (const d of fs.readdirSync(goc).sort()) {
     const lop = path.join(goc, d, 'lop');
-    if (!fs.existsSync(lop)) continue;
+    if (!fs.existsSync(lop) || d === 'canhd') continue; // anh net chi cho may chu that: goi tinh nhung anh vao JS, qua nang; thieu thi game dung ban thuong
     for (const f of fs.readdirSync(lop).filter(f => f.endsWith('.webp')).sort()) {
       const u = 'data:image/webp;base64,' + fs.readFileSync(path.join(lop, f)).toString('base64');
       if (dai && dai + u.length > MANH) { manh.push({}); dai = 0; }

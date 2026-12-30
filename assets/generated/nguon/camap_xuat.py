@@ -4,15 +4,9 @@
 import os, sys, glob
 import numpy as np
 from PIL import Image, ImageFilter
+from camap_vien import nang, vien
 T = sys.argv[1]; VIEC = (sys.argv[2] if len(sys.argv) > 2 else 'tinh,khung').split(',')
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-def nang(a, bh, tp):  # bao hoa, tuong phan
-    y = (a @ np.array([.3, .59, .11], np.float32))[..., None]; a = np.clip(y + (a - y) * bh, 0, 1); return a * (1 - tp) + a * a * (3 - 2 * a) * tp
-def vien(im, mau, r, manh, chinh):  # lop vien mem sau vat
-    a = np.asarray(im, np.float32) / 255; al = a[..., 3]; c = nang(a[..., :3], *chinh)
-    b = np.clip(np.asarray(im.getchannel('A').filter(ImageFilter.GaussianBlur(r)), np.float32) / 255 * manh[0], 0, 1) * manh[1] * (1 - al)
-    t = al + b; c = (c * al[..., None] + np.array(mau, np.float32) / 255 * b[..., None]) / np.maximum(t, 1e-4)[..., None]
-    return Image.fromarray((np.clip(np.dstack([c, t]), 0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
 def luu(im, f, **k): im.save(f, method=6, **k); print(os.path.relpath(f, A), im.size, os.path.getsize(f) // 1024, 'KB', flush=True)
 if 'tinh' in VIEC:
     n = round(480 * .97); im = Image.open(T + '/tinh.png').convert('RGBa').resize((n, n), Image.LANCZOS).convert('RGBA')

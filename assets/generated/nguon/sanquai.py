@@ -292,7 +292,7 @@ RONG = 2.1 if TEN == 'mucma' else 1.85 if TEN == 'badau' else 1.8 if TEN == 'luo
 
 # ---------------- nen: nghia dia thuy quai (nhin tu tren) ----------------
 def san_nen(huong):  # python sanquai.py 1 <thu muc> nenngang | nendoc
-    ng = huong == 'nenngang'; W, H = (10, 6) if ng else (10 * 860 / 1806 * 1.26, 12.6); px = (1500, 900) if ng else (860, 1806); rs2 = np.random.RandomState(8)
+    ng = huong == 'nenngang'; W, H = (10, 6) if ng else (10 * 860 / 1806 * 1.26, 12.6); px = tuple(round(v * float(os.environ.get('NEN_K', '1'))) for v in ((1500, 900) if ng else (860, 1806))); rs2 = np.random.RandomState(8)
     w, h = int(W * 130), int(H * 130); X, Y = np.meshgrid(np.linspace(-W / 2, W / 2, w), np.linspace(-H / 2, H / 2, h)); n1 = nhieu2(w, h, 5, int(5 * H / W) + 1, 1) * .5 + nhieu2(w, h, 16, int(16 * H / W) + 1, 2) * .3 + nhieu2(w, h, 70, int(70 * H / W), 3) * .2
     mep = np.minimum(W / 2 - np.abs(X), H / 2 - np.abs(Y)); c = nen([(.2, '#0a1c20'), (.5, '#1c4444'), (.82, '#3c6e64')], n1); gon = .5 + .5 * np.sin((X * .6 + Y + nhieu2(w, h, 4, 5, 9) * 3) * 11); c = c * (.86 + .2 * gon)[..., None]
     P = np.stack([rs2.uniform(-W / 2, W / 2, 34), rs2.uniform(-H / 2, H / 2, 34)], 1); u = X + n1 * .6 + .1 * np.sin(Y * 7); v = Y + n1 * .5 + .1 * np.sin(X * 8); d = np.sort(np.stack([np.hypot(u - a, v - b) for a, b in P]), 0); ke = (1 - mem(d[1] - d[0], .0, .06)) * (1 - mem(mep, .5, 1.5)) * mem(nhieu2(w, h, 6, 6, 12), .35, .6)

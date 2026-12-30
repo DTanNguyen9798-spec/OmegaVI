@@ -405,10 +405,56 @@ function luTai() {
     if (cu && (nho || !cu.nua || cu.doi)) continue;
     const i = new Image(), goc = `assets/generated/${v.thu}/lop/${n}.webp`;
     if (cu) { cu.doi = 1; i.onload = () => { LU_CA[n] = i; delete LU_DO[n]; }; } else LU_CA[n] = i; // man rong ra: ban nhe van ve cho toi khi hinh goc toi
-    if (nho) { i.nua = 2; i.onerror = () => { i.onerror = null; i.nua = 0; i.src = goc; }; } // ban nhe hong: dung hinh goc
+    if (nho) { i.nua = 2; i.onload = luHD; i.onerror = () => { i.onerror = null; i.nua = 0; i.src = goc; }; } // ban nhe hong: dung hinh goc
     i.src = nho ? `assets/generated/canho/lop/${n}.webp` : goc;
   }
   luNen('xu');
+  luHD();
+}
+// Dien thoai man hinh day diem, do hoa Cao, khong bat tiet kiem du lieu: ban nhe hien ra roi doi dan tung loai sang ban net canhd/lop (assets/generated/nguon/hd.py).
+// Anh net hong, thieu hay vuot tran bo nho thi giu ban nhe
+const luDayDiem = () => window.devicePixelRatio >= 2 && !luTiet() && !window.navigator?.connection?.saveData;
+const luTranHD = () => (window.navigator?.deviceMemory <= 4 ? 110e6 : 200e6); // byte anh da giai ma cua ban net
+const LU_HD = {}; // ten -> { b: byte dang giu (0: khong doi duoc), cu: anh nhe }
+let luHDDang = null; // moi lan tai mot anh
+function luHD() {
+  if (!lu || typeof Image === 'undefined') return;
+  const ids = luLoai().map(f => f.id), dung = luNho() && luDayDiem();
+  for (const n in LU_HD) if (!dung || !ids.includes(n)) { if (LU_CA[n]?.hd) { LU_CA[n] = LU_HD[n].cu; delete LU_DO[n]; } delete LU_HD[n]; } // doi vung, ha do hoa: tha anh net
+  if (!dung || luHDDang) return;
+  let tong = Object.values(LU_HD).reduce((a, x) => a + x.b, 0);
+  for (const n of ids) {
+    const cu = LU_CA[n];
+    if (n === 'rong' || n in LU_HD || cu?.nua !== 2 || !cu.naturalWidth) continue;
+    const std = cu.naturalWidth * cu.naturalHeight * 4; // loai nho gap 2, loai to gap 1,75 (hd.py)
+    if (tong + std * (std < 2.5e6 ? 4 : 3.1) > luTranHD()) { LU_HD[n] = { b: 0, cu }; continue; }
+    const i = luHDDang = new Image();
+    const xong = duoc => {
+      if (luHDDang !== i) return;
+      luHDDang = null;
+      if (LU_CA[n] === cu) {
+        LU_HD[n] = { b: duoc ? i.naturalWidth * i.naturalHeight * 4 : 0, cu };
+        if (duoc) { i.nua = 2; i.hd = true; LU_CA[n] = i; delete LU_DO[n]; }
+      }
+      luHD();
+    };
+    i.onload = () => { i.decode ? i.decode().then(() => xong(true), () => xong(false)) : xong(true); }; // giai ma truoc de khung doi anh khong bi khung
+    i.onerror = () => xong(false);
+    i.src = `assets/generated/canhd/lop/${n}.webp`;
+    return;
+  }
+}
+// Nen: man hinh day diem thi ve nen thuong truoc, nen net toi thi ve lai; chi giu mot nen net
+function luNenVung(huong, thu) {
+  const thuong = luNen(huong, thu);
+  if (typeof Image === 'undefined' || !luDayDiem()) return thuong;
+  const k = `${thu}/hd/${huong}`;
+  let i = LU_NEN[k];
+  if (!i) {
+    for (const x in LU_NEN) if (x.includes('/hd/')) delete LU_NEN[x];
+    i = LU_NEN[k] = new Image(); i.onload = () => { if (lu && lu.W) lu.bg = luBackdrop(); }; i.src = `assets/generated/canhd/lop/${thu}_${huong}.webp`;
+  }
+  return i.naturalWidth ? i : thuong;
 }
 const LU_QUANG = ['badau', 'giapco', 'langbien', 'mapbua', 'map', 'kiem', 'muc', 'quy', 'nghe', 'carong', 'lunggu', 'satthu', 'cuatuyet', 'casau', 'baba', 'ran', 'thuyquai', 'taungam', 'kiemvang', 'muclua', 'ruapha'];
 const LU_NEN = {}; // nen, xu
@@ -988,7 +1034,7 @@ function luBackdrop() {
   const e = document.createElement('canvas'), { W, H, d, s } = lu;
   e.width = W * d; e.height = H * d;
   const c = e.getContext('2d'); c.scale(d, d); c.imageSmoothingQuality = 'high';
-  const v = LU_VUNG[luVg], anh = luNen(W > H ? 'nenngang' : 'nendoc', v.thu);
+  const v = LU_VUNG[luVg], anh = luNenVung(W > H ? 'nenngang' : 'nendoc', v.thu);
   lu.anhNen = !!anh;
   if (anh) { // nhin tu tren xuong: phu kin, them mot lop nuoc mau rieng cua vung va toi dan ra mep cho ca noi len
     const k = Math.max(W / anh.naturalWidth, H / anh.naturalHeight), w2 = anh.naturalWidth * k, h2 = anh.naturalHeight * k;
