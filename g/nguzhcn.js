@@ -3050,6 +3050,8 @@ Chặn được Sâm|拦下 Sam 的玩家
 Người báo Sâm|宣告 Sam 的玩家
 Báo Sâm thành công|宣告 Sam 成功
 Ghế tự động về nhất: hoàn chip|自动座位第一：退还筹码
+vừa báo Sâm|宣告 Sam
+vừa không báo Sâm|不宣告 Sam
 vừa úp bài|弃牌
 vừa theo gà|跟注
 vừa xem bài|过牌

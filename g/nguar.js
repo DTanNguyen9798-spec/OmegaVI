@@ -3050,6 +3050,8 @@ Chặn được Sâm|أحبط سام
 Người báo Sâm|صاحب إعلان سام
 Báo Sâm thành công|نجح إعلان سام
 Ghế tự động về nhất: hoàn chip|جاء مقعد آلي أولاً: أُعيدت الرقائق
+vừa báo Sâm|يعلن سام
+vừa không báo Sâm|لا يعلن سام
 vừa úp bài|ينسحب
 vừa theo gà|يجاري
 vừa xem bài|يمرّر

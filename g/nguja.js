@@ -3050,6 +3050,8 @@ Chặn được Sâm|サムを阻止した人
 Người báo Sâm|サム宣言した人
 Báo Sâm thành công|サム宣言が成功
 Ghế tự động về nhất: hoàn chip|自動席が1位：チップ返却
+vừa báo Sâm|がサム宣言
+vừa không báo Sâm|はサム宣言しない
 vừa úp bài|がフォールド
 vừa theo gà|がコール
 vừa xem bài|がチェック

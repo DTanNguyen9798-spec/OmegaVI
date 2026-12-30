@@ -88,6 +88,7 @@ for (const tro of Object.keys(NOI)) test(`${tro}: phòng chung bật sẵn; ván
       const l = await blai(x, V.id), r = tinhLai(l), lai = x.chip() - truoc[i]; tong += lai; assert.equal(r.tt, 'khop', JSON.stringify([r, l.kq])); assert.equal(l.khop, true); assert.equal(l.lai, lai); assert.equal(x.live(), 0); assert.equal(x.lech(), lech);
       const y = J(l); y.tra += 1; assert.equal(tinhLai(y).tt, 'lech'); const z = J(l); z.kq.nguoi = z.kq.nguoi.map(k => !k); assert.equal(tinhLai(z).tt, 'lech');
     }
+    assert.equal(V.ket.some(x => x.hoan), ds.length > 1 && !V.nguoi[NOI[tro].thang(V.g)], 'trang chỉ ghi hoàn chip khi ghế tự động về nhất');
     if (ds.length > 1) assert.ok(tong <= 0, 'hai người gộp lại không ăn được chip của nhà');
     await m.chay(() => m.phong()[0].pha === 'cho');
   }

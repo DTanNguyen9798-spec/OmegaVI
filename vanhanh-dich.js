@@ -943,6 +943,8 @@ Chặn được Sâm|Beat the Sam call
 Người báo Sâm|Sam caller
 Báo Sâm thành công|Sam call went through
 Ghế tự động về nhất: hoàn chip|An automated seat came first: chips refunded
+vừa báo Sâm|calls Sam
+vừa không báo Sâm|does not call Sam
 vừa úp bài|folds
 vừa theo gà|calls
 vừa xem bài|checks

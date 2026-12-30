@@ -3050,6 +3050,8 @@ Chặn được Sâm|Sam contré par
 Người báo Sâm|Annonceur du Sam
 Báo Sâm thành công|Sam réussi
 Ghế tự động về nhất: hoàn chip|Une place automatique est première : jetons remboursés
+vừa báo Sâm|annonce Sam
+vừa không báo Sâm|n'annonce pas Sam
 vừa úp bài|se couche
 vừa theo gà|suit
 vừa xem bài|parole

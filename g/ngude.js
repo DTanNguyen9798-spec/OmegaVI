@@ -3050,6 +3050,8 @@ Chặn được Sâm|Sam gestoppt von
 Người báo Sâm|Sam angesagt von
 Báo Sâm thành công|Sam-Ansage gelungen
 Ghế tự động về nhất: hoàn chip|Ein automatischer Platz war Erster: Chips erstattet
+vừa báo Sâm|sagt Sam an
+vừa không báo Sâm|sagt Sam nicht an
 vừa úp bài|passt
 vừa theo gà|geht mit
 vừa xem bài|schiebt

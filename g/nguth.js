@@ -3050,6 +3050,8 @@ Chặn được Sâm|ผู้กินซาม
 Người báo Sâm|ผู้ประกาศซาม
 Báo Sâm thành công|ประกาศซามสำเร็จ
 Ghế tự động về nhất: hoàn chip|ที่นั่งอัตโนมัติได้ที่หนึ่ง: คืนชิป
+vừa báo Sâm|ประกาศซาม
+vừa không báo Sâm|ไม่ประกาศซาม
 vừa úp bài|หมอบ
 vừa theo gà|ตาม
 vừa xem bài|เช็ค

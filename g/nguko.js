@@ -3050,6 +3050,8 @@ Chặn được Sâm|삼을 막은 사람
 Người báo Sâm|삼 선언한 사람
 Báo Sâm thành công|삼 선언 성공
 Ghế tự động về nhất: hoàn chip|자동 좌석이 1등: 칩 환불
+vừa báo Sâm|삼 선언
+vừa không báo Sâm|삼 선언 안 함
 vừa úp bài|폴드
 vừa theo gà|콜
 vừa xem bài|체크

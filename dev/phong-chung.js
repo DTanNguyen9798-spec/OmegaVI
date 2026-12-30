@@ -14,7 +14,7 @@ function tinhTien(noi, g, ghe, muc, tile, nguoi) {
   const coc = noi.coc(muc);
   if (soNguoi(nguoi) < 2 || noi.tuGop) { const dat = noi.dat ? noi.dat(g, ghe, muc) : coc, tra = noi.tra(g, ghe, muc, tile); return { dat, tra, so: [dat, tra], hoan: false }; }
   const nhat = noi.thang(g), pt = tile ?? 95, mat = i => noi.mat ? noi.mat(g, i, muc) : coc - noi.tra(g, i, muc);
-  if (!nguoi[nhat] || !nguoi[ghe]) return { dat: coc, tra: coc, so: [0, 0], hoan: true };
+  if (!nguoi[nhat] || !nguoi[ghe]) return { dat: coc, tra: coc, so: [0, 0], hoan: !nguoi[nhat] }; // ghe may khong an thua, nhung chi goi la hoan chip khi ghe may ve nhat
   if (ghe !== nhat) return { dat: coc, tra: coc - mat(ghe), so: [noi.theoLa ? mat(ghe) : coc, 0], hoan: false };
   if (!noi.theoLa) { const tra = Math.floor(coc * soNguoi(nguoi) * pt / 100); return { dat: coc, tra, so: [coc, tra], hoan: false }; }
   const lai = Math.floor(nguoi.reduce((s, x, i) => s + (x && i !== ghe ? mat(i) : 0), 0) * pt / 100);

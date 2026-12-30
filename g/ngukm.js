@@ -3050,6 +3050,8 @@ Chặn được Sâm|អ្នកទប់សាម
 Người báo Sâm|អ្នកហៅសាម
 Báo Sâm thành công|ការហៅសាមជោគជ័យ
 Ghế tự động về nhất: hoàn chip|កៅអីស្វ័យប្រវត្តិបានលេខមួយ៖ សងឈីបវិញ
+vừa báo Sâm|ហៅសាម
+vừa không báo Sâm|មិនហៅសាម
 vừa úp bài|ផុល
 vừa theo gà|ហៅ
 vừa xem bài|ឆែក

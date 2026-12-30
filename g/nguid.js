@@ -3050,6 +3050,8 @@ Chặn được Sâm|Yang menggagalkan Sam
 Người báo Sâm|Yang menyatakan Sam
 Báo Sâm thành công|Sam berhasil
 Ghế tự động về nhất: hoàn chip|Kursi otomatis menang: chip dikembalikan
+vừa báo Sâm|menyatakan Sam
+vừa không báo Sâm|tidak menyatakan Sam
 vừa úp bài|lipat
 vừa theo gà|ikut
 vừa xem bài|cek

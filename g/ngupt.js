@@ -3050,6 +3050,8 @@ Chặn được Sâm|Quem barrou o Sam
 Người báo Sâm|Quem anunciou Sam
 Báo Sâm thành công|O Sam deu certo
 Ghế tự động về nhất: hoàn chip|Um lugar automático ficou em primeiro: fichas devolvidas
+vừa báo Sâm|anuncia Sam
+vừa không báo Sâm|não anuncia Sam
 vừa úp bài|desiste
 vừa theo gà|paga
 vừa xem bài|passa

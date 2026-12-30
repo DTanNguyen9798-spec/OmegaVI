@@ -3050,6 +3050,8 @@ Chặn được Sâm|Sam geblokkeerd door
 Người báo Sâm|Sam geroepen door
 Báo Sâm thành công|De Sam-roep is gelukt
 Ghế tự động về nhất: hoàn chip|Een automatische plaats werd eerste: chips terugbetaald
+vừa báo Sâm|roept Sam
+vừa không báo Sâm|roept geen Sam
 vừa úp bài|past
 vừa theo gà|gaat mee
 vừa xem bài|checkt

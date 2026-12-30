@@ -22,6 +22,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
   - Một người thật: Tiến Lên 91,2% ± 18,4, Đếm Lá 99,5% ± 4,9, Phỏm 94,9% ± 4,2. Sai số còn lớn, chưa khẳng định được Đếm Lá một người dưới 100%.
 - Cả nhóm không quá 100% là do cách tính (người thật nhất: 95%; máy nhất: hoàn đúng 100%), test thử mọi nhóm ghế của năm trò.
 - Phòng Liêng: `dev/phong-lieng.js`, `dev/phong-lieng-web.js`; luật và lý do ở `docs/nhat-ky-quyet-dinh.md`. Nổ hũ ở phòng chỉ có Phỏm (bốn trò kia trong `CAM_HU`). Thử hai tài khoản ở 360x800 và 844x390.
+- Test dịch bàn Tiến Lên nay chia bài theo hạt cố định (trước đó thỉnh thoảng gặp ván tới trắng thì hỏng).
 - Còn để ý: hai người vẫn có thể hợp nhau ăn chip của người thứ ba (không lấy được của nhà); `dev/cansoi-phong.js` dò nhường nhau ở Tiến Lên, Đếm Lá, Sâm Lốc, chưa dò Phỏm, Liêng. Bản dịch là máy dịch. Phòng Bài Cào, Poker, Mậu Binh, Xì Dách làm được theo cùng luật.
 
 ## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): đang làm

@@ -1,13 +1,13 @@
 // Phong choi chung (chi DEV) khi chon tieng khac: chi ten nguoi nam trong data-goc, phan chu quanh ten duoc dich
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { taoDev } = require('../dev.js'), { blank } = require('../server.js');
+const { taoDev } = require('../dev.js'), { blank } = require('../server.js'), { gieo } = require('./phong-do.js'); // bai co dinh: van toi trang thi khong co nuoc nao de xem
 let chromium;
 for (const m of ['playwright', '/opt/node-tools/node_modules/playwright']) try { ({ chromium } = require(m)); break; } catch {}
 const ROOT = path.join(__dirname, '..');
 
 const MANH = ['vừa đánh @', 'vừa đánh @ và hạ bài', 'vừa bỏ lượt', 'vừa bốc nọc', 'vừa bốc nọc và ù', 'vừa ăn @', 'vừa ăn @ và ù', 'ù!', 'về nhất', 'vừa đánh', 'vào ván sau', 'Tới lượt', 'Đang xét báo Sâm',
   'Không báo thì bạn đi trước', 'Không báo thì người đi trước là', 'Chặn được Sâm', 'Người báo Sâm', 'Báo Sâm thành công',
-  'vừa úp bài', 'vừa theo gà', 'vừa xem bài', 'vừa tố', 'thắng ván', 'Ghế tự động về nhất: hoàn chip'];
+  'vừa báo Sâm', 'vừa không báo Sâm', 'vừa úp bài', 'vừa theo gà', 'vừa xem bài', 'vừa tố', 'thắng ván', 'Ghế tự động về nhất: hoàn chip'];
 test('mảnh câu đứng cạnh tên người có đủ ở mọi ngôn ngữ', () => {
   const tep = ['vanhanh-dich.js', ...fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^ngu[a-z]+\.js$/.test(f)).map(f => 'g/' + f)]; assert.equal(tep.length, 19);
   for (const f of tep) { const co = new Set(fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n').map(l => l.slice(0, l.indexOf('|')))); assert.deepEqual(MANH.filter(k => !co.has(k)), [], f); }
@@ -15,7 +15,7 @@ test('mảnh câu đứng cạnh tên người có đủ ở mọi ngôn ngữ',
 
 test('hai tài khoản, tiếng Anh: câu ở bàn Tiến Lên và lịch sử ván được dịch, tên người giữ nguyên và không thành HTML', { skip: !chromium && 'không có Playwright', timeout: 120000 }, async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-dich-'));
-  const app = taoDev({ dir, limits: { register: 100, login: 100, loginIp: 100, loginName: 100 }, phong: { tick: 100, gom: 300, luot: 1500, mayIt: 200, mayNhieu: 300, ket: 60000, mat: 60000 } });
+  const app = taoDev({ dir, limits: { register: 100, login: 100, loginIp: 100, loginName: 100 }, phong: { rnd: gieo(7), tick: 100, gom: 300, luot: 1500, mayIt: 200, mayNhieu: 300, ket: 60000, mat: 60000 } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const g = `http://127.0.0.1:${app.server.address().port}`;
   let b; t.after(async () => { await b?.close(); app.server.closeAllConnections(); await app.close(); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {} });
   b = await chromium.launch(); const loi = [];

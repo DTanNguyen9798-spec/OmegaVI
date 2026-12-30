@@ -3050,6 +3050,8 @@ Chặn được Sâm|ຜູ້ກັ້ນ Sam
 Người báo Sâm|ຜູ້ເອີ້ນ Sam
 Báo Sâm thành công|ການເອີ້ນ Sam ສຳເລັດ
 Ghế tự động về nhất: hoàn chip|ບ່ອນນັ່ງອັດຕະໂນມັດໄດ້ທີໜຶ່ງ: ຄືນຊິບ
+vừa báo Sâm|ເອີ້ນ Sam
+vừa không báo Sâm|ບໍ່ເອີ້ນ Sam
 vừa úp bài|ພັບ
 vừa theo gà|ໂທ
 vừa xem bài|ເຊັກ

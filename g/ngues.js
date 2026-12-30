@@ -3050,6 +3050,8 @@ Chặn được Sâm|Frenó el Sam
 Người báo Sâm|Quien cantó Sam
 Báo Sâm thành công|El Sam se cumplió
 Ghế tự động về nhất: hoàn chip|Un asiento automático quedó primero: fichas devueltas
+vừa báo Sâm|canta Sam
+vừa không báo Sâm|no canta Sam
 vừa úp bài|se retira
 vừa theo gà|iguala
 vừa xem bài|pasa

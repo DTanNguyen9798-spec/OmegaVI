@@ -3050,6 +3050,8 @@ Chặn được Sâm|Esun ku a stòp Sam
 Người báo Sâm|Esun ku a yama Sam
 Báo Sâm thành công|Sam a pasa
 Ghế tự động về nhất: hoàn chip|Un stul automátiko a sali promé: chip a wòrdu debolbé
+vừa báo Sâm|ta yama Sam
+vừa không báo Sâm|no ta yama Sam
 vừa úp bài|a pasa
 vừa theo gà|a sigui
 vừa xem bài|a chèk
