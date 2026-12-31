@@ -16,6 +16,13 @@
     { id: 'bossphuong', ten: 'Phượng hoàng lửa', m: 300, wt: 24, max: 2, len: 220, hinh: 'phuong-hoang-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null },
     { id: 'bosstauxanh', ten: 'Tàu xanh chiến hạm', m: 400, wt: 17, max: 2, len: 110, hinh: 'tau-xanh-01.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: 'tau-xanh-hu-hong-01.webp', luoiHu: [2, 4] },
     { id: 'bossxetang', ten: 'Xe tăng hạng nặng', m: 600, wt: 9, max: 1, len: 260, hinh: 'xe-tang-sheet.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: 'xe-tang-hu-hong-sheet.webp', luoiHu: [4, 2] },
+    { id: 'bosstauxanh2', ten: 'Chiến hạm đuôi đỏ', m: 700, wt: 12, max: 2, len: 110, hinh: 'tau-xanh-02.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: null, luoiHu: null },
+    { id: 'bossrongbien', ten: 'Rồng biển', m: 800, wt: 8, max: 1, len: 240, hinh: 'rong-bien.webp', luoi: [1, 1], o: [224, 672], nen: null, hu: null, luoiHu: null },
+    { id: 'bosshuyenquy', ten: 'Huyền Quy', m: 1000, wt: 7, max: 1, len: 240, hinh: 'huyen-quy.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null },
+    { id: 'bossnganho', ten: 'Ngân Hổ', m: 1200, wt: 6, max: 1, len: 240, hinh: 'ngan-ho.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null },
+    { id: 'bosscocvang', ten: 'Cóc Vàng', m: 1500, wt: 5, max: 1, len: 240, hinh: 'coc-vang.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null },
+    { id: 'bosshoanglong', ten: 'Hoàng Long', m: 2000, wt: 4, max: 1, len: 260, hinh: 'hoang-long.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null },
+    { id: 'bosscanhatang', ten: 'Cá Nhà Táng', m: 3000, wt: 2, max: 1, len: 200, hinh: 'ca-nha-tang.webp', luoi: [1, 1], o: [1200, 587], nen: null, hu: null, luoiHu: null },
   ];
   // Hieu ung: [tep, cot, hang], nen den (cong sang 'lighter'). Dung khi: nhay = phat trung; no = boss bi ha; laser = tia tu nong sung; tim = trung nhung chua ha; dien = phat truot
   const HIEU = {
@@ -29,7 +36,7 @@
   const tile = () => window.tile?.(ID) ?? BOSS_LU_RTP; // cung bieu thuc voi luChet o may chu
   // ti gui len may chu: luChet tung loai, tinh voi luVg = ID nhu may chu (theoCa), de hai ben khop tung so
   const tiGui = () => { const was = luVg; luVg = ID; try { return luLoai(ID).map(f => luChet(f)); } finally { luVg = was; } };
-  // Ghi de luLoai chi cho vung nay, dung 4 loai boss; cac vung khac di qua ham cu. Chi chen mot lan.
+  // Ghi de luLoai chi cho vung nay, dung moi loai trong bang boss; cac vung khac di qua ham cu. Chi chen mot lan.
   if (!window.__bossLuLoai) {
     window.__bossLuLoai = 1;
     const goc = luLoai;

@@ -4,8 +4,8 @@ const { BOSS_LU_RTP, BOSS_LOAI, bossXacSuat, bossRtp } = require('../dev/boss-lo
 const R = path.join(__dirname, '..');
 const LUOI_CAO_NHAT = 150; // rong trong g/luoi.js (m: 150)
 
-test('bốn loài boss mới, RTP đúng 95,5% như Mẻ Lưới Đầy', () => {
-  assert.equal(BOSS_LOAI.length, 4);
+test('mười một loài boss, RTP đúng 95,5% như Mẻ Lưới Đầy', () => {
+  assert.equal(BOSS_LOAI.length, 11);
   for (const f of BOSS_LOAI) assert.ok(Math.abs(bossRtp(f.m) - 0.955) < 1e-12, f.id);
   assert.equal(BOSS_LU_RTP, 955);
 });
@@ -18,11 +18,13 @@ test('thưởng cao hơn loài cao nhất cũ, xác suất bắt thấp hơn', (
   assert.deepEqual(BOSS_LOAI.map(f => f.m), [...BOSS_LOAI.map(f => f.m)].sort((a, b) => a - b)); // xếp tăng dần theo thưởng
 });
 
-test('mã loài không trùng loài cũ; hình có trong assets/generated/boss', () => {
+test('mã loài không trùng loài cũ; hình có thật (nguon trong assets/generated; khung hỏng trong boss/)', () => {
   const cu = fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8');
+  assert.equal(new Set(BOSS_LOAI.map(f => f.id)).size, BOSS_LOAI.length);
+  assert.equal(new Set(BOSS_LOAI.map(f => f.hinh)).size, BOSS_LOAI.length);
   for (const f of BOSS_LOAI) {
     assert.doesNotMatch(cu, new RegExp(`'${f.id}'`), f.id);
-    assert.ok(fs.existsSync(path.join(R, 'assets/generated/boss', f.hinh)), f.hinh);
+    assert.ok(fs.existsSync(path.join(R, 'assets/generated', f.nguon)), f.nguon);
     if (f.hu) assert.ok(fs.existsSync(path.join(R, 'assets/generated/boss', f.hu)), f.hu);
   }
 });

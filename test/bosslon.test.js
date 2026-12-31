@@ -31,32 +31,36 @@ test('DEV có trò Boss Lớn và hình; máy chủ LIVE và gói LIVE không c�
   const dev = (await mo(t, taoDev)).goi, live = (await mo(t, create)).goi;
   const trang = (await dev('')).chu;
   assert.match(trang, /dev\/bosslon\.js/); assert.match(trang, /dev\/bosslon\.css/); assert.doesNotMatch((await live('')).chu, /bosslon|Boss Lớn/);
-  for (const f of Object.keys(BM.TEP)) { const u = f.slice(1); assert.equal((await dev(u)).st, 200, u); assert.equal((await live(u)).st, 404, u); assert.equal((await live(BM.TEP[f])).st, 404, BM.TEP[f]); }
+  for (const f of Object.keys(BM.TEP)) {
+    const u = f.slice(1); assert.equal((await dev(u)).st, 200, u); assert.equal((await live(u)).st, 404, u);
+    // Tep trong thu muc boss/ chi co o DEV; tep dung chung voi tro khac (rongbien/, xathan/, chuga/) da co san o LIVE qua tro do, nen chi kiem tra cai thu muc boss/
+    if (BM.TEP[f].startsWith('assets/generated/boss/')) assert.equal((await live(BM.TEP[f])).st, 404, BM.TEP[f]);
+  }
   assert.doesNotMatch((await live('config.js')).chu, /bosslon|Boss Lớn/);
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'bl-goi-')), ra = path.join(tam, 'goi'); t.after(() => fs.rmSync(tam, { recursive: true, force: true })); dongGoi(ra);
   for (const f of fs.readdirSync(ra, { recursive: true })) {
     assert.doesNotMatch(f, /bosslon|boss-lon|boss/, f);
-    if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /bosslon|Boss Lớn|boss-lon|bossbachtuoc|bossphuong|bosstauxanh|bossxetang/, f);
+    if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), new RegExp(`bosslon|Boss Lớn|boss-lon|${BOSS_LOAI.map(q => q.id).join('|')}`), f);
   }
 });
 
 test('bảng loài trên client y hệt dev/boss-lon.js; hệ số, trọng số, RTP 95,5%', () => {
   const { win } = taiClient(), bang = win.BOSSLON.BOSS_BANG;
-  assert.equal(bang.length, 4);
+  assert.equal(bang.length, BOSS_LOAI.length);
   const chot = f => ({ id: f.id, m: f.m, wt: f.wt, max: f.max, len: f.len, hinh: f.hinh, luoi: f.luoi, o: f.o, nen: f.nen, hu: f.hu, luoiHu: f.luoiHu });
   assert.deepEqual(bang.map(chot), BOSS_LOAI.map(chot));
   for (const f of BOSS_LOAI) assert.ok(Math.abs(bossRtp(f.m) - 0.955) < 1e-12, f.id);
   assert.equal(BOSS_LU_RTP, 955);
-  assert.deepEqual(BOSS_LOAI.map(f => f.m), [200, 300, 400, 600]); // thưởng cao hơn loài cao nhất của Mẻ Lưới (150)
+  assert.deepEqual(BOSS_LOAI.map(f => f.m), [200, 300, 400, 600, 700, 800, 1000, 1200, 1500, 2000, 3000]); // thưởng cao hơn loài cao nhất của Mẻ Lưới (150), tăng dần
   for (const f of BOSS_LOAI) assert.ok(bossXacSuat(f.m) < bossXacSuat(150), f.id);
 });
 
 test('bảng boss đúng hình: lưới chia hết kích thước tệp; mọi tệp trong bảng có trong assets', () => {
-  const co = n => { const b = fs.readFileSync(path.join(R, `assets/generated/boss/${n}`)); return b.toString('ascii', 12, 16) === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
+  const co = n => { const b = fs.readFileSync(path.join(R, n.startsWith('assets/') ? n : `assets/generated/boss/${n}`)); return b.toString('ascii', 12, 16) === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
   for (const f of BOSS_LOAI) {
-    const [w, h] = co(f.hinh), [cot, hang] = f.luoi;
-    assert.equal(w % cot, 0, f.hinh); assert.equal(h % hang, 0, f.hinh);
-    assert.deepEqual([w / cot, h / hang], f.o, f.hinh); // o do dung kich thuoc tep chia luoi
+    const [w, h] = co(`assets/generated/${f.nguon}`), [cot, hang] = f.luoi;
+    assert.equal(w % cot, 0, f.nguon); assert.equal(h % hang, 0, f.nguon);
+    assert.deepEqual([w / cot, h / hang], f.o, f.nguon); // o do dung kich thuoc tep chia luoi
     if (f.hu) { const [hw, hh] = co(f.hu), [hc, hr] = f.luoiHu; assert.equal(hw % hc, 0, f.hu); assert.equal(hh % hr, 0, f.hu); assert.deepEqual([hw / hc, hh / hr], f.o, f.hu); }
   }
   assert.deepEqual(co('phuong-hoang-khung-hinh.webp').map((v, i) => v / [4, 2][i]), [336, 378]);
@@ -80,7 +84,7 @@ test('máy chủ: bảng boss thay vùng Boss Lớn, vùng khác và Mẻ Lướ
     assert.equal(L(`(() => { luVg = "bosslon"; try { return luRoll(${f.m}, () => 954); } finally { luVg = "luoi"; } })()`), true, f.id);
     assert.equal(L(`(() => { luVg = "bosslon"; try { return luRoll(${f.m}, () => 955); } finally { luVg = "luoi"; } })()`), false, f.id);
   }
-  assert.equal(require('../soi.js').LUAT.bosslon[0], 600);
+  assert.equal(require('../soi.js').LUAT.bosslon[0], 3000);
 });
 
 test('máy chủ rút: trừ đúng tiền phát trúng, trả đúng hệ số, từ chối lệnh sai', async t => {
@@ -93,7 +97,7 @@ test('máy chủ rút: trừ đúng tiền phát trúng, trả đúng hệ số,
   const ti = JSON.parse(L('(() => { luVg = "bosslon"; try { return JSON.stringify(luLoai().map(luChet)); } finally { luVg = "luoi"; } })()'));
   const he = Object.fromEntries(BOSS_LOAI.map(f => [f.id, f.m]));
   const choi = async cuoc => { const r = await goi('api/choi', { uid: st.user.id, ver, ma: `bosslon-test-${String(++so).padStart(8, '0')}`, tro: 'bosslon', cuoc }); if (r.st === 200) ver = r.json.ver; return r; };
-  const dan = Array.from({ length: 30 }, (_, k) => [100, BOSS_LOAI[k % 4].id, 0]);
+  const dan = Array.from({ length: 30 }, (_, k) => [100, BOSS_LOAI[k % BOSS_LOAI.length].id, 0]);
   const r = await choi({ viec: 'ban', ti, hu: null, dan });
   assert.equal(r.st, 200, r.chu);
   for (const [j, win] of r.json.kq.trung) assert.equal(win, 100 * he[dan[j][1]]);
