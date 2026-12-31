@@ -98,6 +98,22 @@ Chủ dự án chốt 30/12: bản DEV không gắn nhãn máy; LIVE phải có 
 - `phao-dai-bay`, `phao-dai-xich` thay hình trùm của `khongchien`, `thietgiap` qua `assets/generated/nguon/chuga.py` (dùng lại cho xe, máy bay sau): dải xích cuộn lúc vẽ, cánh quạt trong ảnh xóa đi để game vẽ quay. `xe.py` chạy lại cho hai loại này sẽ ghi đè, phải chạy `chuga.py` sau.
 - Chủ dự án yêu cầu chuyển động tối thiểu 25 đến 30 khung: trùm mới cuộn liên tục theo màn hình; các xe dựng 3D còn lại lưu 8 khung mỗi mắt xích và hòa hai khung kề nhau, chưa phải 30 khung riêng.
 
+## Hình xe tăng, máy bay chủ dự án tự tạo (31/12, chỉ DEV)
+
+- 38 hình ở `assets/generated/chuga/xe/` (ảnh gốc giữ nguyên); `nguon/chuga.py` cắt, thu nhỏ, giữ dấu sao ở góc. Gói LIVE không chép hình nào.
+- `thietgiap`: xe1 Tăng hạng nhẹ, xe3 Tăng chủ lực, xe2 Pháo tự hành, xe4 thay Xe phóng tên lửa (đổi tên thành **Tăng nòng đôi** cho đúng hình), xe5 Tăng hạng nặng; `trum-xe-do` làm hình ô sảnh. `khongchien`: `mb-tiem-kich` là Tiêm kích phản lực, `mb-nem-bom` là Oanh tạc cơ hạng nặng.
+- Vùng trúng đạn (`cao`) chỉnh theo hình mới; hệ số, tỉ lệ trả, luật giữ nguyên.
+- Chưa dùng: `trum-xe-chinh` (nhìn chính diện), `trum-xe-den` (nhìn chéo), các bảng linh kiện trừ `bang-03` và `bang-08`, `mau-*` (ảnh nhiều góc; `mau-01` là tháp xe4).
+- `xe.py` chạy lại sẽ ghi đè các loại này, phải chạy `chuga.py` sau.
+
+## Loài mục tiêu mới ở ba trò bắn (31/12, chỉ DEV)
+
+- Loài mới là biến thể hình (`g/luoi.js`, `LU_BIENTHE`): giữ id, hệ số, tỉ lệ bắt, số con tối đa và cách thả của loài gốc; mỗi lần thả chia đều giữa loài gốc và các biến thể. Máy chủ không đổi.
+- Mẻ Lưới Đầy 10 loài cá từ hình chủ dự án (`chuga/ca/` 8 loài, thêm bạch tuộc và cá nhà táng gửi trước), mỗi con 30 khung bẻ lưới đuôi, vây, râu, tua từ một tư thế, khung kề nhau được hoà khi vẽ. Không nội suy giữa 4 tư thế vì chúng lệch nhau nhiều, hoà vào nhau sẽ thành bóng đôi.
+- Vùng Trời Thép 6 loại, Chiến Trường Thép 7 loại (`nguon/bienthe.py` dựng 11 loại; `nguon/chuga.py` ghép 2 tăng và 1 phi cơ từ `bang-03`, `bang-08`).
+- Ô sảnh DEV của Mẻ Lưới Đầy, Biển Băng, Vực Sâu, Săn Thủy Quái có thêm biểu tượng cá (`*-to.webp`).
+- Hình cá ở `assets/generated/cadev/`; `dong-goi.js` không chép thư mục này.
+
 ## Điện thoại cùng wifi vào bản DEV (31/12, chỉ DEV)
 
 - `node dev.js --dienthoai` mở thêm một cửa ở địa chỉ mạng nội bộ (`dev/dienthoai.js`): chỉ đường có tên trong danh sách, chỉ tài khoản thử, có mã đổi mỗi lần chạy. Máy chủ DEV vẫn chỉ nghe 127.0.0.1; gói LIVE không có gì của chế độ này.

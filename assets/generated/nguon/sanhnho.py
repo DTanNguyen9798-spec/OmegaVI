@@ -85,7 +85,7 @@ im, cu = mo('dealer/nguoi'); print('dealer', cu // 1024, '->', ghi(thu(im, (420,
 
 # O sanh: xep lop nhu CSS trong o (.tile .anh img): phu kin, bo hoat canh; nv phong 1,42 va ha 13% (g/quay.css); la bai .k-xoe co bong; .k-bung nam tren cung
 tong = [0, 0]
-for m in re.finditer(r"^  (\w+): (\[\[.*\]\]),$", doc('anh.js'), re.M):
+for m in re.finditer(r"^(?:/\*(?:\{DEV|LIVE:\})\*/)?  (\w+): (\[\[.*\]\]),$", doc('anh.js'), re.M):
     nen = None; tren = []; tro = m[1]
     if tro == 'vinhkb': continue # chi dung o bang quang cao
     for f, kieu, tam in re.findall(r"\['(\w+)', '(\w+)'(?:, '([^']+)')?", m[2]):

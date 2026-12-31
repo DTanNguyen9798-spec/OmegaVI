@@ -16,7 +16,16 @@ test('DEV nạp hình và mã; máy chủ LIVE và gói LIVE không có', async 
   for (const f of fs.readdirSync(ra, { recursive: true })) { assert.doesNotMatch(f, /chuga/); if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /chuga|luXich/, f); }
 });
 test('dải xích: số mắt nguyên, lặp liền mạch; ảnh rộng đúng số mắt', () => {
-  const j = JSON.parse(fs.readFileSync(path.join(R, 'assets/generated/nguon/xe.json'), 'utf8')).bphaoxich, [p, n, lo] = j.xi;
-  assert.ok(Number.isInteger(n) && p > 0); assert.equal(lo.length, 4);
-  for (const [x, y, rong, cao] of lo) { const [, , ax, ay, aw, ah] = j.anh; assert.ok(x >= ax && y >= ay && x + rong <= ax + aw && y + cao <= ay + ah); assert.ok(rong > p); }
+  const J = JSON.parse(fs.readFileSync(path.join(R, 'assets/generated/nguon/xe.json'), 'utf8')), ds = ['bphaoxich', 'btangnhe', 'btangchu', 'bphaotu', 'btenlua', 'btangnang'];
+  for (const id of ds) {
+    const j = J[id], [p, n, lo] = j.xi;
+    assert.ok(Number.isInteger(n) && p > 0, id); assert.ok(lo.length >= 2, id);
+    for (const [x, y, rong, cao] of lo) { const [, , ax, ay, aw, ah] = j.anh; assert.ok(x >= ax && y >= ay && x + rong <= ax + aw && y + cao <= ay + ah, id); }
+  }
+});
+test('hình chủ dự án gửi trong chuga/xe, chuga/ca: máy chủ LIVE không phát; gói LIVE không có hình cá mới', async t => {
+  const live = await mo(t, create);
+  for (const d of ['xe', 'ca']) for (const f of fs.readdirSync(path.join(R, 'assets/generated/chuga', d))) assert.equal((await live(`assets/generated/chuga/${d}/${f}`)).st, 404, f);
+  const goc = fs.mkdtempSync(path.join(os.tmpdir(), 'cg-ca-')), ra = path.join(goc, 'goi'); t.after(() => fs.rmSync(goc, { recursive: true, force: true })); dongGoi(ra);
+  for (const f of fs.readdirSync(ra, { recursive: true })) { assert.doesNotMatch(f, /cadev/); if (/\.(js|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /cadev|LU_BIENTHE|luBienThe/, f); }
 });

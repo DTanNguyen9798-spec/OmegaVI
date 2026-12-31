@@ -4,7 +4,7 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const { TRANG, G, MAYCHU } = require('./tep-live.js');
 const ROOT = __dirname, KIEM = 'kiem-tra.txt';
 const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-(dev|them|kytinh)|(^|\/)(qt-|khoiphuc|dong-goi)|minhbach|datk|phat-|khuyenmai|khuyennap|xacminhkm|guima|giuchu|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|lehoi|vungtuoi|maychu-qt|may-chu|mophong|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
-const TRO_DEV = /khongchien|thietgiap/; // hai tro ban may bay, xe tang chi co o DEV: khong chep hinh
+const TRO_DEV = /khongchien|thietgiap|cadev/; // hai tro ban may bay, xe tang va hinh ca moi (cadev) chi co o DEV: khong chep hinh
 
 function hinh() {
   const goc = path.join(ROOT, 'assets/generated');
