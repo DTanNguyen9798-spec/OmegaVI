@@ -56,4 +56,23 @@ html .mp-hu[hidden]{display:none}
 @media(min-width:900px) and (min-height:521px){#dlg #body .rh:has(.cg-do) .bc-ban .bc-dau{justify-self:start;padding-left:max(8px,14%)}}
 /* Chu du an 31/12: bo hinh cu (ao dai xanh va nguoi chia Casino Live), dung hinh moi o Xoc Dia, Rong Ho. Anh vuong 1024 nen canh theo chieu cao */
 .cg-chia img{width:auto;height:100%;left:50%;translate:-50% 0}
-#dlg .lv-nguoi,#dlg .lvc-ng,.lvc .lvc-ng{display:none!important}
+#dlg .lv-nguoi:not(.cg-ghe),#dlg .lvc-ng:not(.cg-ghe),.lvc .lvc-ng:not(.cg-ghe){display:none!important}
+/* Co gai ghe do: ban bai Live (anh vuong, ngoi sau ban ni). The o sanh Live canh giua */
+.lvc [class].lvc-ng.cg-ghe{width:108%;left:-4%;top:12%}
+
+/* Man no hu cua minh (g/nohu.js): khung JACKPOT chu du an gui, so in san da to nen (nguon/chuga.py), so chip that chay trong o khung. Chu "NO HU" giu cho trinh doc man hinh */
+#huLon .hl-hop{display:block;width:min(96vw,900px,150dvh);aspect-ratio:1208/460;container-type:inline-size;background:url(chuga/khung-jackpot.webp) 50%/100% 100% no-repeat}
+#huLon .hl-hop b{position:absolute;opacity:0;pointer-events:none;font-size:12px;animation:none}
+#huLon .hl-hop strong{position:absolute;left:12%;right:12%;top:61%;translate:0 -50%;font-size:7.4cqw;line-height:1.3;white-space:nowrap}
+#huLon .hl-hop small{position:absolute;left:0;right:0;top:100%}
+/* Thang Lon, Dai Thang (dev/thangvan.js): Coc Vang om tien ngoi tren khung */
+.tvan:is(.tv2,.tv3) .tv-bang:before{content:"";position:absolute;left:50%;bottom:calc(100% - 14px);width:min(230px,56vw,25dvh);aspect-ratio:1;translate:-50% 0;background:url(chuga/coc-vang-lon.webp) 50% 100%/contain no-repeat;animation:tv-vao .4s cubic-bezier(.2,1.3,.4,1) both,tv-ra .22s ease-in 1.88s forwards}
+.tvan.tv3 .tv-bang:before{width:min(300px,70vw,28dvh);animation-delay:0s,2.98s}
+.tvan.tv-cham .tv-bang:before{animation:tv-vao .4s both}
+.tvan.tinh .tv-bang:before{animation:none}
+/* Man ngang thap: khong du cho phia tren, Coc ngoi ben trai khung */
+@media(orientation:landscape) and (max-height:500px){.tvan:is(.tv2,.tv3) .tv-bang:before{left:auto;right:calc(50% + 180px);bottom:0;translate:none;width:min(170px,40dvh)}}
+/* Ban ni Den/Do (ti le in san da xoa): hinh trang tri o man chon ban cua cac tro bai */
+#pcHop.pc-bai header{flex-wrap:wrap}
+#pcHop.pc-bai header:after{content:"";display:block;flex:0 0 100%;grid-column:1/-1;width:100%;height:clamp(80px,20vh,200px);margin-top:6px;background:url(chuga/ban-ni.webp) 50%/contain no-repeat}
+@media(max-height:620px){#pcHop.pc-bai header:after{display:none}}
