@@ -58,14 +58,16 @@
       e.innerHTML = '<span class="ch-chong"></span><span class="ch-so"><small>Bạn đặt</small><b></b></span>';
       lop.append(e); ban.set(k, v = { e, so: 0, hien: 0 });
     }
-    const svg = !!el.ownerSVGElement, nhoO = r.width < 90 || r.height < 64;
+    const svg = !!el.ownerSVGElement, hep = innerHeight <= 500 || innerWidth <= 560, nhoO = hep || r.width < 90 || r.height < 64;
     v.e.classList.toggle('nho', nhoO);
     const to = Math.min(nhoO ? 15 : 30, 15 + 3 * Math.max(0, Math.log10(so) - 1)), rong = Math.max(46, r.width) - (nhoO ? 8 : 40);
     const chu = fmt(so).length * to * .6 <= rong ? fmt : gon;
     v.e.lastChild.lastChild.style.fontSize = Math.max(11, Math.min(to, rong / (chu(so).length * .6))) + 'px';
     // O cao: "Ban dat" nam trong day o (tong ca ban o dau o). O thap: vat mep tren (tong ca ban vat mep duoi)
-    const cao = r.height >= 150, y = svg ? r.top + r.height * .72 : cao ? r.bottom - 8 : r.top;
-    v.e.style.transform = `translate(${Math.round(Math.min(innerWidth - 30, Math.max(30, r.left + r.width / 2)))}px,${Math.round(y)}px) translate(-50%,${svg ? -50 : cao ? -100 : -40}%)`;
+    const cao = r.height >= 150, y = svg ? r.top + r.height * .72 : cao ? r.bottom + (hep ? 4 : -8) : r.top;
+    // Dien thoai, o thap ma rong: the nam vat goc trai tren, khong de len ten cua o giua
+    v.e.style.transform = hep && !svg && !cao && r.width >= 130 ? `translate(${Math.round(r.left + 1)}px,${Math.round(r.top)}px) translate(0,-60%)`
+      : `translate(${Math.round(Math.min(innerWidth - 30, Math.max(30, r.left + r.width / 2)))}px,${Math.round(y)}px) translate(-50%,${svg ? -50 : cao ? -100 : r.height < 70 ? -75 : -40}%)`;
     if (so !== v.so) {
       const tang = so > v.so, tu = v.so; v.so = so;
       v.e.firstChild.innerHTML = `<img src="${chipAnh(so)}" alt="">`.repeat(Math.max(2, Math.min(6, Math.floor(Math.log10(so)) + 1)));
@@ -122,9 +124,10 @@
       }
     }
     const rs = pha === 'dat' ? dsCua.map(e => thay(e, khung)).filter(Boolean) : [];
-    gio.hidden = !rs.length; dlg.classList.toggle('ch-cogio', !!rs.length); if (!rs.length) return;
+    gio.hidden = !rs.length || t2 === 'longho' || t2 === 'baccarat'; // Rong Ho, Baccarat da co dong ho rieng giua ban
+    dlg.classList.toggle('ch-cogio', !!rs.length); if (gio.hidden) return;
     // Tai Xiu: dong ho to giua hai cua (tren dia). Tro co dia xuc xac: nam o mep tren dia. Con lai: mep tren cum o cua
-    const dia = t2 === 'taixiu' ? null : body.querySelector('.table:has(.cube), .table.xd, .sbtable, .dt-san, .lo-bi'), rd = dia && thay(dia, khung);
+    const dia = t2 === 'taixiu' ? null : body.querySelector('.table:has(.cube), .table:has(.plate), .table.xd, .sbtable, .dt-san, .lo-bi, .bn-wheelbox'), rd = dia && thay(dia, khung);
     const trai = Math.min(...rs.map(r => r.left)), phai = Math.max(...rs.map(r => r.right)), tren = Math.min(...rs.map(r => r.top)), duoi = Math.max(...rs.map(r => r.bottom));
     // Dien thoai: hai cua sat nhau, dong ho nam ngay tren mep cua de khong che chu trong o
     const sat = t2 === 'taixiu' && rs.length === 2 && Math.abs(rs[1].left - rs[0].right) < 100;
