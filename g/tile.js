@@ -133,7 +133,7 @@ const TILE = (() => {
     const c = ca[id], ds = c && luLoai(id);
     if (!c) return [['Mỗi viên trúng cá', L]];
     return [...(ds.some(f => c[f.id] === undefined) ? [['Con không chỉnh riêng', L]] : []), ...ds.filter(f => c[f.id] !== undefined).map(f => [f.name, f.m * c[f.id] / 1e6])];
-  }
+  }/*{DEV*/ /* Vung ca them ngoai GAMES (Xa Than, dev/xathan-may-chu.js, dev/xathan.js): dang ky muc nhu cac vung ca khac de TILE.ap ap muc rieng. Chi DEV */ function caThem(id) { buoc(id, 95.5, p => Math.round(p * 10), L => caCua(id, L)); }/*LIVE:}*/
   window.caChet = (id, f) => ca[id]?.[f];
 
   const hop = p => typeof p === 'number' && p >= 85 && p <= 99 && Number.isInteger(p * 2);
@@ -337,5 +337,5 @@ const TILE = (() => {
     const a = TRO[id].cua().map(c => c[1]), lo = Math.min(...a), hi = Math.max(...a);
     return [id, !(hi - lo <= .005) ? null : Math.round((lo + hi) / 2 * 1e4) / 100];
   })));
-/*LIVE:}*/return { anHu, ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, hu, thu, /*{DEV*/macDinhKm, mucBai, /*LIVE:}*/kiem, bangThem, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
+/*LIVE:}*/return { anHu, ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, hu, thu, /*{DEV*/macDinhKm, mucBai, caThem, /*LIVE:}*/kiem, bangThem, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
 })();

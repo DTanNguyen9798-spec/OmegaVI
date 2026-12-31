@@ -19,7 +19,8 @@ const troSanh = () => moiTro ??= JSON.parse(nap()('JSON.stringify(GAMES.filter(g
 // Goc cua tro khong co mot muc mac dinh: [muc thap nhat, muc cao nhat] giua cac cua, tren luoi 0,5. Giam tu muc thap (khong cua nao duoc tra
 // cao hon truoc), tang (diem am) tu muc cao. Bai doi khang: phan tram nguoi thang nhan (95), rieng Xi Dach, Mau Binh la muc uoc tinh ma he so tra
 // nhan theo ti le muc/goc (g/tile.js KM_BAI). Sam Loc: muc la ti le cua nguoi gioi nhat. test/kmtile-moi.test.js doi voi bang tra that
-const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'khongchien', 'thietgiap'];
+// xathan (Xa Than, dev/xathan-may-chu.js): ban ca nhu cac vung kia; GOC lay tu CA nen co muc 95,5 luon
+const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'khongchien', 'thietgiap', 'xathan'];
 const GOC = { xocdia: [93.5, 95], thabi: [94, 96.5], thuyen: [96, 96], longho: [96, 97.5], sicbo: [96, 97.5], keno: [94.5, 96.5], duathu: [95, 96], samloc: [95, 95.5],
   tienlen: [95, 95], demla: [95, 95], phom: [95, 95], lieng: [95, 95], xidach: [96, 96], maubinh: [97, 97], ...Object.fromEntries(CA.map(t => [t, [95.5, 95.5]])) };
 // Muc chung cua tro luc chua giam: quan tri dat, khong thi mac dinh, khong thi goc theo chieu cua diem
@@ -70,7 +71,9 @@ function mucNguoi(store, cfg, pid, tro) {
 // Ban ca co loai quan tri chinh rieng ('ca:<tro>:<ca>', co hoi bat tren 1 trieu): moi loai giam tu chinh muc cua no (he so x co hoi), kep trong 85..99%.
 // null: khong co loai nao chinh rieng hay khong co diem. tile: muc moi cua cac loai do; truoc, sau: khoang muc giua moi loai (ca loai theo muc chung); doi: co loai nao doi that khong
 const heCa = {}; // { tro: { ca: he so } }
-const heSoCa = tro => heCa[tro] ??= JSON.parse(nap()(`JSON.stringify(Object.fromEntries(luLoai(${JSON.stringify(tro)}).map(f => [f.id, f.m])))`));
+// Xa Than dung dung bang he so cua Me Luoi Day (test/xathan.test.js): tra bang do. Sandbox moi (nap()) khong co LU_VUNG.xathan, nen goi luoi thay vi xathan
+const BANG_CA = { xathan: 'luoi' };
+const heSoCa = tro => heCa[tro] ??= JSON.parse(nap()(`JSON.stringify(Object.fromEntries(luLoai(${JSON.stringify(BANG_CA[tro] ?? tro)}).map(f => [f.id, f.m])))`));
 function caRieng(cfg, tro, s) {
   if (!s || !Object.keys(cfg.tile || {}).some(k => k.startsWith(`ca:${tro}:`))) return null;
   const chung = chungCua(cfg, tro, s), tile = {}, truoc = [], sau = [], giam = [];

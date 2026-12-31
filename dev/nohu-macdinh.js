@@ -15,6 +15,7 @@ function batHuMacDinh(store) {
     const ghiSo = (khoa, h) => q("INSERT INTO them_so(at, ai, khoa, truoc, sau, lydo) VALUES(?, '(tự động)', ?, 'null', ?, 'Bản DEV bật sẵn nổ hũ')").run(Date.now(), khoa, JSON.stringify(h));
     for (const id of JSON.parse(hopLuat('JSON.stringify(Object.keys(TILE.bangThem({}).hu))'))) {
       const khoa = `hu:${id}`;
+      if (id === 'xathan') continue; // Xa Than duoc dang ky muc tra (caThem) nhung khong bat no hu mac dinh: khong them thuong ma chua co quyet dinh
       if (daLuu.has(khoa)) continue;
       if (khoa in t) { if (MUC.some(m => t[khoa]?.bat === true && t[khoa].n === m.n && t[khoa].x === m.x)) ghiSo(khoa, t[khoa]); continue; } // ban dau cua tep nay bat ma chua ghi so
       const rieng = Object.fromEntries(Object.entries(t).filter(([k]) => k === id || k.startsWith(`ca:${id}:`)));

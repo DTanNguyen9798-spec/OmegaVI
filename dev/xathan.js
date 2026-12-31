@@ -5,6 +5,8 @@
   const ID = 'xathan', TEN = 'Xạ Thần', A = n => `dev/xathan/${n}.webp`;
   GAMES.splice(GAMES.findIndex(g => g.id === 'luoi') + 1, 0, { id: ID, name: TEN, cat: 'fun', sec: 1, ready: 1, chiDev: 1, fresh: 1, bg: '#ff7a1a,#24043c' });
   ART[ID] = () => `<image href="${A('o')}" x="0" y="0" width="160" height="160"/>`;
+  // Dang ky muc tra cho window.tile(ID) (g/tile.js): muc rieng cua nguoi choi (kmCho) moi ap len duoc; khong co thi tile() van la 95,5
+  if (typeof TILE === 'object' && TILE.caThem) TILE.caThem(ID);
 
   // Khoa la id cho cua Me Luoi Day (he so). to: chieu cao so voi san. v: toc do (san/giay). ds: cac loai chim cung mot cho.
   // Moi loai: hinh (dai khung), no (hang mau trong no.webp), nhin: hinh quay mat sang dau (1 phai, -1 trai, 0 chinh dien)

@@ -8,6 +8,7 @@ function dangKy() {
   const { CA_THEM, hopLuat } = require('../choi.js'), { LUAT } = require('../soi.js');
   if (CA_THEM.has(TRO.id)) return;
   hopLuat(`LU_VUNG.xathan = { ten: 'Xạ Thần', thu: 'xathan' }`);
+  hopLuat(`TILE.caThem('xathan')`); // dang ky muc tra cho TILE.ap (g/tile.js): khong co thi muc rieng cua nguoi choi bi bo qua, ban van 95,5
   CA_THEM.add(TRO.id);
   LUAT.xathan = [150]; // soi.js: thang cao nhat mot van, nhu cac tro ban ca
 }
