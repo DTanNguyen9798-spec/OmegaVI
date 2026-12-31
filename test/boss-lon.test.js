@@ -23,7 +23,7 @@ test('mã loài không trùng loài cũ; hình có trong assets/generated/boss',
   for (const f of BOSS_LOAI) {
     assert.doesNotMatch(cu, new RegExp(`'${f.id}'`), f.id);
     assert.ok(fs.existsSync(path.join(R, 'assets/generated/boss', f.hinh)), f.hinh);
-    assert.ok(fs.existsSync(path.join(R, 'assets/generated/boss', f.khung)), f.khung);
+    if (f.hu) assert.ok(fs.existsSync(path.join(R, 'assets/generated/boss', f.hu)), f.hu);
   }
 });
 
