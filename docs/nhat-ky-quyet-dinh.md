@@ -97,3 +97,8 @@ Chủ dự án chốt 30/12: bản DEV không gắn nhãn máy; LIVE phải có 
 - Ba cửa sảnh không thêm mức: bắn cá có hai sảnh, cửa ba là nửa mức đạn cao của Sảnh Lớn. Luật, hệ số, tỉ lệ, trùm trong trận của bắn cá không đổi.
 - `phao-dai-bay`, `phao-dai-xich` thay hình trùm của `khongchien`, `thietgiap` qua `assets/generated/nguon/chuga.py` (dùng lại cho xe, máy bay sau): dải xích cuộn lúc vẽ, cánh quạt trong ảnh xóa đi để game vẽ quay. `xe.py` chạy lại cho hai loại này sẽ ghi đè, phải chạy `chuga.py` sau.
 - Chủ dự án yêu cầu chuyển động tối thiểu 25 đến 30 khung: trùm mới cuộn liên tục theo màn hình; các xe dựng 3D còn lại lưu 8 khung mỗi mắt xích và hòa hai khung kề nhau, chưa phải 30 khung riêng.
+
+## Điện thoại cùng wifi vào bản DEV (31/12, chỉ DEV)
+
+- `node dev.js --dienthoai` mở thêm một cửa ở địa chỉ mạng nội bộ (`dev/dienthoai.js`): chỉ đường có tên trong danh sách, chỉ tài khoản thử, có mã đổi mỗi lần chạy. Máy chủ DEV vẫn chỉ nghe 127.0.0.1; gói LIVE không có gì của chế độ này.
+- Sau review: mỗi máy tối đa 40 kết nối, đổi tài khoản và đăng xuất tính vào giới hạn tốc độ, bỏ qua card NordLynx.

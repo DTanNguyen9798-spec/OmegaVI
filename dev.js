@@ -279,6 +279,8 @@ const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ l
 node dev.js                                  Mở sảnh và trang Dev (http://localhost:8130/dev, đổi cổng bằng biến PORT)
                                              Tự sao lưu vào data/dev/sao-luu mỗi 24 giờ, giữ 5 bản. Đổi bằng biến
                                              DEV_SAO_LUU_GIO (0 là tắt) và DEV_SAO_LUU_GIU
+node dev.js --dienthoai [địa chỉ]           Như trên, mở thêm cho điện thoại cùng wifi: chỉ tài khoản thử, có mã đổi mỗi lần chạy.
+                                             Địa chỉ: chọn một mạng khi máy có nhiều mạng, ví dụ 192.168.1.5
 node dev.js tao-admin <tên>                 Tạo hoặc đặt lại mật khẩu quản trị của bản Dev (mật khẩu được hỏi sau)
 
 Tài khoản thử
@@ -365,7 +367,15 @@ async function main(args) {
     try { console.log(await setAdmin(s, args[1], pass) ? 'Đã tạo tài khoản quản trị Dev.' : 'Đã đặt lại mật khẩu và đăng xuất các phiên cũ.'); } finally { s.db.close(); }
     return;
   }
-  if (args.length) {
+  // Dien thoai cung wifi (dev/dienthoai.js): cua rieng, bat tay tung lan chay. May chu duoi day van chi nghe may nay
+  let mang = null, cuaDt = null;
+  if (args[0] === '--dienthoai') {
+    if (args.length > 2) bad('Dùng: node dev.js --dienthoai [địa chỉ của máy này]');
+    mang = require('./dev/dienthoai.js').mangNha();
+    if (args[1]) { mang = mang.filter(m => m.ip === args[1]); if (!mang.length) bad(`${args[1]} không phải địa chỉ mạng nội bộ của máy này.`); }
+    if (!mang.length) bad('Không thấy mạng nội bộ nào. Nối wifi hoặc dây mạng rồi chạy lại.');
+  }
+  if (args.length && !mang) {
     const s = openDb(thuMuc(), true);
     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }
     return;
@@ -380,8 +390,9 @@ async function main(args) {
     if (new Date().getTimezoneOffset() !== -420) console.warn('CẢNH BÁO: máy không chạy theo giờ Việt Nam, ngày mới (điểm danh, sự kiện lễ) sẽ sai giờ. Đặt biến TZ=Asia/Ho_Chi_Minh rồi chạy lại.');
     console.log(gio ? `Sao lưu tự động mỗi ${gio} giờ, giữ ${giu} bản trong ${path.join(dir, 'sao-luu')}. Tắt bằng biến DEV_SAO_LUU_GIO=0.` : 'Sao lưu tự động đang tắt (DEV_SAO_LUU_GIO=0).');
     dungLich = SL.lenLich({ store: app, openDb, dir, gio, giu, bao: app.pt.bao, lam: x => require('./lehoi-tep.js').kemTep(SL.saoLuuPhu({ ...x, laDev: true }), x.dir) }); // kem tep quang cao trong le-tep/
+    if (mang) require('./dev/dienthoai.js').moCua({ app, mang }).then(c => { cuaDt = c; }, e => console.error(e));
   });
-  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
+  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); Promise.resolve(cuaDt?.dong()).then(() => app.close()).then(() => process.exit(0)); });
 }
 module.exports = { taoDev, congCu, hangRao, lichDev, KICHBAN };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

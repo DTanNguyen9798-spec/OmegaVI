@@ -157,6 +157,24 @@ Bản Dev mới đổi cấu trúc bảng sự kiện lễ hay quảng cáo thì
 - Giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, cược và thua theo tuần, tháng, thời gian chơi mỗi ngày (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
 - Sổ chip lệch (ví khác sổ, chip không rõ nguồn, sổ đứt, Casino Live không khớp) thì máy chủ tự ngừng nhận cược, ghi nhật ký và cảnh báo; trang quản trị hiện bảng đỏ, mở lại phải nhập lý do. Sửa chip bằng tay trong cơ sở dữ liệu cũng làm ngừng: dùng công cụ Dev để cộng trừ chip.
 
+### Điện thoại cùng wifi vào chơi bản Dev
+Bình thường `node dev.js` chỉ mở trên máy tính. Muốn điện thoại cùng wifi nhà vào chơi, tắt bản đang chạy (Ctrl+C) rồi chạy:
+```
+node dev.js --dienthoai
+```
+1. Cửa sổ lệnh in ra đường link dạng `http://192.168.1.5:8130/?ma=...`. Điện thoại nối cùng wifi, mở đúng link đó, chọn một tài khoản thử (`thu_001`...) rồi chơi. Chưa có tài khoản thử nào thì máy tự tạo 5 tài khoản.
+2. In ra nhiều link (máy có cả wifi và dây mạng) thì thử từng link, hoặc chọn một mạng: `node dev.js --dienthoai 192.168.1.5`.
+3. Mã đổi mỗi lần chạy, nên lần sau phải mở link mới. Gõ sai mã 5 lần thì máy đó phải chờ 10 phút.
+
+Điện thoại chỉ chơi được bằng tài khoản thử. Trang Dev, quản trị, "Ván của tôi", nạp rút, cửa hàng, đầu tư, cộng chip và chọn kết quả vẫn chỉ mở trên máy tính. Điện thoại hết chip thì cộng ở http://localhost:8130/dev trên máy tính.
+
+**Tường lửa Windows.** Lần đầu chạy, Windows hỏi cho Node.js qua tường lửa: chỉ đánh dấu **Private networks** (mạng riêng), **bỏ dấu Public networks**, rồi bấm Allow. Điện thoại vẫn không mở được thì:
+- Mở Settings > Network & internet > chọn wifi nhà > đặt loại mạng là **Private**. Chỉ làm với wifi nhà, không làm ở quán hay nơi công cộng.
+- Trước đó lỡ bấm Cancel: mở Windows Security > Firewall & network protection > Allow an app through firewall > Change settings, tìm **Node.js**, đánh dấu cột **Private** và để trống cột **Public**.
+- Vẫn không được: điện thoại có đang dùng 4G hay VPN không, wifi có phải mạng khách (guest) không. Mạng khách thường chặn các máy thấy nhau.
+
+Link là `http`, không mã hóa: chỉ dùng ở wifi nhà có mật khẩu, đừng gửi link cho người lạ. Không mở cổng trên modem và không đưa qua ngrok hay cloudflared; máy chủ từ chối các đường đó. Chơi xong bấm Ctrl+C, lần sau chạy `node dev.js` thường là đóng lại như cũ.
+
 ### Bàn bài trên trang quản trị Dev
 Chỉ bản Dev có. Cách thử:
 1. Chạy `node dev.js`. Mỗi người quản trị một tài khoản: `node dev.js tao-admin <tên>`.
