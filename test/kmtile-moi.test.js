@@ -1,8 +1,8 @@
 // Khuyen mai giam ti le tra o cac tro khong co mot muc mac dinh: nhieu cua, bai doi khang, ban ca, Casino Live (dev/kmtile.js GOC). Chi DEV
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { taoDev } = require('../dev.js'), KT = require('../dev/kmtile.js'), { nap } = require('../maychoi.js'), { bam, soThu } = require('../congbang.js'), { LUAT } = require('../choi.js'), LIVE = require('../live.js');
-// xathan: sandbox moi (nap()) khong co vung Xa Than, nen kiem o test/kmtile-xathan.test.js; phai khop CA trong dev/kmtile.js
-const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'khongchien', 'thietgiap', 'xathan'], BAI = ['tienlen', 'demla', 'phom', 'lieng', 'xidach', 'maubinh'];
+// xathan, bosslon: sandbox moi (nap()) khong co vung cua hai tro nay, nen kiem o test/kmtile-xathan.test.js va test/bosslon-sua-review.test.js; phai khop CA trong dev/kmtile.js
+const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'khongchien', 'thietgiap', 'xathan', 'bosslon'], BAI = ['tienlen', 'demla', 'phom', 'lieng', 'xidach', 'maubinh'];
 const CO_BANG = Object.keys(KT.GOC).filter(t => !CA.includes(t) && !BAI.includes(t));
 
 test('goc khop bang tra that: giam diem thi khong cua nao duoc tra cao hon truoc, tang thi khong cua nao thap di', () => {
