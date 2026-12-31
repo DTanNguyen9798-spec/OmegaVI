@@ -8,13 +8,15 @@
 // Ghi so: trigger trong dkcuoc.js chep van vua xong vao nr_km_cho trong CUNG giao dich voi vi (tat may giua chung khong mat, khong lap). O day doc hang do, tinh roi xoa trong mot giao dich.
 // Nghi bao khuyen mai: ngung doc hang (van nam nguyen), chan duyet lenh rut, bao quan tri. Bo nghi thi tinh lai du cac van da giu. Khong tu tich thu.
 const DC = require('./doicua.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js');
-const XM = require('./xacminhkm.js'), { LUAT, NHIEU, CA_TRO } = require('./choi.js'), crypto = require('node:crypto');
+const XM = require('./xacminhkm.js'), { LUAT, NHIEU, CA_TRO, CA_THEM } = require('./choi.js'), crypto = require('node:crypto');
 Object.assign(NGUON, { kmnap: 'Khuyến mãi nạp (giả lập)' });
 const NGAY = 864e5, HAN_NHAN = NGAY, CUA_SO = 30 * NGAY, VAN_MAX = 400, TRAN_MAX = 1e10;
 // Rut giua chung o he so sat 1 gan nhu khong mat gi: chi tinh phan thang thua that, thua sach thi tinh du ca cuoc.
 // Hai Nhip cung vay: thay vien dau roi dat them cua nguoc lai la om ca hai ben
 const RUT_SOM = ['hainhip', 'caothap', 'thuyen', 'khobau', 'leothap', 'dieu', 'ngoai'];
 const TRO = [...Object.keys(LUAT), ...Object.keys(NHIEU), ...CA_TRO, 'ngoai'];
+// Tro ban ca them (Xa Than) chi dang ky khi mo may DEV, sau khi nap tep nay: gan() them vao TRO; laCa() xet luc chay
+const laCa = tro => CA_TRO.includes(tro) || CA_THEM.has(tro);
 // Ti le tinh cuoc tung tro (%), tro khong co ten la 100. Tien Len, Dem La: choi gioi thi khong mat gi nen mac dinh khong tinh; cac tro bai con lai tinh thap
 const TY_LE = { tienlen: 0, demla: 0, phom: 10, samloc: 10, lieng: 10, maubinh: 10, xidach: 50, pokerdoi: 50 };
 // tranPt: moi van dat nhieu nhat bao nhieu % muc cuoc phai dat cua khuyen mai dang do lon nhat; tranChip: tran bang chip, 0 la khong dat rieng
@@ -33,6 +35,7 @@ function tinhCan(ds, nap, congDon) {
 }
 
 function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung, congChip, viec, dk, doiCu }) {
+  for (const t of CA_THEM) if (!TRO.includes(t)) TRO.splice(TRO.length - 1, 0, t); // truoc 'ngoai'
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, so = n => n.toLocaleString('vi-VN'), ngayCua = t => new Date(t).toLocaleDateString('sv');
   const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), nguyen = (v, a, b) => Number.isSafeInteger(v) && v >= a && v <= b;
   if (!q('SELECT 1 FROM nr_km_cau').get()) q('INSERT INTO nr_km_cau VALUES(1, ?)').run(JSON.stringify(CAU));
@@ -51,7 +54,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   // ===== Tien cuoc duoc tinh cua mot van =====
   function tinhVan(r, k) {
     const tro = DC.gocTro(r.tro), cua = r.cua && JSON.parse(r.cua); let v;
-    if (r.tra === r.dat && !CA_TRO.includes(tro)) return 0; // hoa
+    if (r.tra === r.dat && !laCa(tro)) return 0; // hoa
     if (cua && DC.CUA_TRO.includes(tro)) v = DC.ruiRo(tro, cua, r.dat);
     else v = RUT_SOM.includes(tro) ? Math.min(r.dat, Math.abs(r.tra - r.dat)) : r.dat;
     return Math.floor(Math.max(0, v) * (k.tyLe[tro] ?? 100) / 100);
@@ -61,7 +64,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   store.kmChan = (pid, van) => { // dev.js goi truoc moi lan dat cuoc
     const t = tranVan(dangCua(pid)); if (t !== null && van > t) loi(403, `Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất ${so(t)} chip.`, { gioiHan: true });
   };
-  const cuTinh = (r, phan) => { const n = CA_TRO.includes(r.tro) ? r.dat : Math.min(r.dat, Math.abs(r.tra - r.dat)); dk.congDa(r.pid, Math.floor(Math.max(0, n) * phan)); };
+  const cuTinh = (r, phan) => { const n = laCa(r.tro) ? r.dat : Math.min(r.dat, Math.abs(r.tra - r.dat)); dk.congDa(r.pid, Math.floor(Math.max(0, n) * phan)); };
 
   // Doc cac van dang cho cua mot nguoi. Goi trong giao dich. Tra ve true neu vi doi
   function xuLy(pid) {

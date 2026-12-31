@@ -8,7 +8,7 @@
 // Dang co khuyen mai nap (khuyennap.js) thi van vua xong khong tinh o day ma chep vao nr_km_cho, tinh cho khuyen mai nap truoc: mot chip cuoc khong tinh hai lan.
 //   Van nhieu cua lay tu choi_van (co cua dat), Casino Live tu lv_cuoc; hai cho do khong tinh them lan nao vao nr_dk.
 // Rieng ban ca tinh ca tien dan: tro_nguoi chi nhan tong ca me, lay phan chenh thi me dai gan nhu khong tinh.
-const { CA_TRO } = require('./choi.js'), { dauKy } = require('./dev/gioihan.js'), KN = require('./khuyennap.js'), { CUA_TRO } = require('./doicua.js');
+const { CA_TRO, CA_THEM } = require('./choi.js'), { dauKy } = require('./dev/gioihan.js'), KN = require('./khuyennap.js'), { CUA_TRO } = require('./doicua.js');
 // Loai thuong -> ten hien o trang quan tri. 'chuyen' (quan tri chuyen chip giua tai khoan) dung he so cua 'quantri'
 const LOAI = { qua: 'Quà sự kiện', ma: 'Mã quà', khuyenmai: 'Mã khuyến mãi theo cấp', doidiem: 'Đổi điểm lấy chip (điểm danh, vòng quay)', doithuong: 'Đổi thưởng ra chip', gioithieu: 'Hoa hồng giới thiệu', quantri: 'Quản trị cộng hoặc chuyển chip' };
 const HE_MAX = 100, TRAN_MAX = 1e12;
@@ -21,15 +21,16 @@ const CAU = { bat: true, he: Object.fromEntries(Object.keys(LOAI).map(k => [k, k
 function gan({ db, q, tx }) {
   KN.taoBang(db);
   const ds = a => a.map(x => `'${x}'`).join(', ');
+  const CA = [...CA_TRO, ...CA_THEM]; // ca tro dung may ban ca ngoai g/luoi.js (Xa Than); dev.js dang ky truoc khi mo may
   const themCan = n => `INSERT INTO nr_dk(pid, can, da) SELECT NEW.pid, MIN(9000000000000000, he * (${n})), 0 FROM (SELECT CASE WHEN json_extract(json, '$.bat') THEN json_extract(json, '$.he.' || CASE NEW.nguon WHEN 'chuyen' THEN 'quantri' ELSE NEW.nguon END) END he FROM nr_dk_cau) WHERE he > 0
     ON CONFLICT(pid) DO UPDATE SET can = CASE WHEN da >= can THEN excluded.can ELSE MIN(9000000000000000, can + excluded.can) END, da = CASE WHEN da >= can THEN 0 ELSE da END;`;
-  const troTinh = (dat, tra) => `UPDATE nr_dk SET da = MIN(can, da + MAX(0, CASE WHEN NEW.tro IN (${ds(CA_TRO)}) THEN ${dat} ELSE MIN(${dat}, ABS((${tra}) - (${dat}))) END)) WHERE pid = NEW.pid AND da < can;`;
+  const troTinh = (dat, tra) => `UPDATE nr_dk SET da = MIN(can, da + MAX(0, CASE WHEN NEW.tro IN (${ds(CA)}) THEN ${dat} ELSE MIN(${dat}, ABS((${tra}) - (${dat}))) END)) WHERE pid = NEW.pid AND da < can;`;
   const THUONG = `NEW.dv = 'chip' AND NEW.nguon IN (${ds([...Object.keys(LOAI), 'chuyen'])})`;
   const DANG = "EXISTS (SELECT 1 FROM nr_km WHERE pid = NEW.pid AND tt = 'dang')", CUA = ds([...CUA_TRO, ...Object.keys(require('./naprut.js').BAN)]);
   const vaoHang = (tro, van, cua, dat, tra) => `INSERT INTO nr_km_cho(pid, tro, van, cua, dat, tra) VALUES(NEW.pid, ${tro}, ${van}, ${cua}, ${dat}, ${tra});`;
   const NHAN = "NEW.dv = 'chip' AND NEW.nguon NOT IN ('napgia', 'rutgia', 'kmnap', 'dautu', 'epbai', 'lech', 'dau')"; // nap, rut bi tra, thuong da xong: khuyennap.js tu cong vao duoc; dautu la chip cua minh quay ve
   // Dan da ban trong me ca chua keo luoi: vi da tru ma so_chip chua, phai tru them
-  const meCa = `COALESCE((SELECT SUM(json_extract(g, '$.me.bet') - json_extract(g, '$.me.back')) FROM choi_do d JOIN players p ON p.id = d.pid AND p.created = d.tao WHERE d.pid = NEW.pid AND d.tro IN (${ds(CA_TRO)})), 0)`;
+  const meCa = `COALESCE((SELECT SUM(json_extract(g, '$.me.bet') - json_extract(g, '$.me.back')) FROM choi_do d JOIN players p ON p.id = d.pid AND p.created = d.tao WHERE d.pid = NEW.pid AND d.tro IN (${ds(CA)})), 0)`;
   const giuLai = `UPDATE nr_km_dot SET duoc = MIN(duoc, MAX(0, (SELECT so_chip FROM so_du WHERE pid = NEW.pid) - ${meCa}) + ${KN.vonGoi('NEW.pid')}) WHERE pid = NEW.pid;`; // von dang nam trong goi dau tu van la chip cua minh
   const coEp = q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get(); // van Live bi ep ket qua (live.js)
   // Vong chung mot cua (Tai Xiu, Lo To) vao hang qua tro_nguoi, noi khong co luc mo van. nr_dk_km_lv ghi ma van truoc khi trigger so_lv_c2 cong tro_nguoi, hai trigger do doc roi xoa

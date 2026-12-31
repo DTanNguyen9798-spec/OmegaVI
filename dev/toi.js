@@ -145,7 +145,7 @@
       const loai = v.live ? 'Casino Live' : v.phong ? 'Bàn chung' : '', dau = tao('div'); // chu loai ban duoc dich, con lai giu nguyen
       if (loai) dau.append(tao('span', loai), ' · ');
       const g = GAMES.find(x => x.id === v.tro); // ten nhu o sanh (config.js), duoc dich; ma la giu nguyen
-      dau.append(g ? tao('span', g.name) : tho('span', v.tro === 'texas' ? "Texas Hold'em" : v.tro), tho('span', ` · ${gio(v.luc)}`));
+      dau.append(g ? tao('span', g.name) : tho('span', { texas: "Texas Hold'em", xathan: 'Xạ Thần' }[v.tro] ?? v.tro), tho('span', ` · ${gio(v.luc)}`));
       li.append(dau, tao('div', v.trangThai === 'dang_choi' ? `Đặt ${vi(v.dat)}.` : v.lai >= 0 ? `Đặt ${vi(v.dat)}, lãi ${vi(v.lai)}.` : `Đặt ${vi(v.dat)}, lỗ ${vi(-v.lai)}.`), nhan(v.trangThai, v.live, v.phong), nut, o);
       $('ds').append(li);
       moc = v.luc;

@@ -10,11 +10,11 @@
   const tuMa = s => s.split('.').map(Number);
   const bo52 = [0, 1, 2, 3].flatMap(s => [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map(r => [r, s]));
 
-  // Texas chi co o phong choi chung cua DEV (khong nam trong GAMES cua trang nay): them dong dong / mo vao muc Tro choi
-  window.TEN_BAN = { ...window.TEN_BAN, texas: "Texas Hold'em" };
+  // Texas (phong choi chung cua DEV) va Xa Than khong nam trong GAMES cua trang nay: them dong dong / mo vao muc Tro choi
+  window.TEN_BAN = { ...window.TEN_BAN, texas: "Texas Hold'em", xathan: 'Xạ Thần' };
   const veTro = pages.games;
-  pages.games = async () => { const h = await veTro(), off = CFG.off.includes('texas');
-    return `${h}<h3>Phòng chơi chung (chỉ DEV)</h3><p><b>Texas Hold'em</b> <span class="st ${off ? '' : 'live'}">${off ? 'Tạm đóng' : 'Đang mở'}</span> <button data-game="texas">${off ? 'Mở lại' : 'Tạm đóng'}</button></p>`; };
+  const dongTro = (id, nhom) => { const off = CFG.off.includes(id); return `<h3>${nhom}</h3><p><b>${window.TEN_BAN[id]}</b> <span class="st ${off ? '' : 'live'}">${off ? 'Tạm đóng' : 'Đang mở'}</span> <button data-game="${id}">${off ? 'Mở lại' : 'Tạm đóng'}</button></p>`; };
+  pages.games = async () => `${await veTro()}${dongTro('texas', 'Phòng chơi chung (chỉ DEV)')}${dongTro('xathan', 'Trò bắn chỉ DEV')}`;
 
   const nav = document.createElement('button'); nav.dataset.page = 'ban'; nav.textContent = 'Bàn bài (DEV)';
   document.querySelector('nav').append(nav);

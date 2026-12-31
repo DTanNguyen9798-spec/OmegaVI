@@ -3,7 +3,7 @@
 // Moi thay doi vi nam trong MOT giao dich cung dong trang thai: chet giua chung thi du lieu con nguyen che do cu, mo lai lam lai tu dau, khong hoan hai lan.
 // Giu nguyen chip nguoi choi dang co (chu du an chua chon dat lai hay giu). Chip khai gia luc tat thi so cai khong go duoc: xem docs/live-may-chu-giu-chip.md
 const fs = require('node:fs'), path = require('node:path'), { DatabaseSync } = require('node:sqlite');
-const { moSoCai } = require('./socai.js'), { dongVanDo } = require('./vi.js'), { NHIEU, CA_TRO, tongDat } = require('./choi.js');
+const { moSoCai } = require('./socai.js'), { dongVanDo } = require('./vi.js'), { NHIEU, CA_TRO, tongDat/*{DEV*/, CA_THEM/*LIVE:}*/ } = require('./choi.js');
 
 // May chu cu con chay tren cung du lieu thi no van nhan vi do trinh duyet khai trong luc va sau khi chuyen. SQLite chi cho bo WAL khi khong con ket noi nao khac
 function motMinh(dir, Err) {
@@ -41,7 +41,7 @@ function tatDi(app, ghiNghi) {
     const ghi = (tro, dat, tra) => { const s = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [s[0] + dat, s[1] + tra, s[2] + 1] }; w.played = (w.played || 0) + 1; w.log = [[tro, tra - dat], ...(w.log || [])].slice(0, 20); };
     for (const x of q('SELECT tro, g FROM choi_do WHERE pid = ? AND tao = ?').all(p.id, p.created)) {
       const g = JSON.parse(x.g);
-      if (CA_TRO.includes(x.tro)) { if (g.me) { ghi(x.tro, g.me.bet, g.me.back); kq.van++; } continue; }
+      if (/*{DEV*/CA_TRO.includes(x.tro) || CA_THEM.has(x.tro)/*LIVE:CA_TRO.includes(x.tro)}*/) { if (g.me) { ghi(x.tro, g.me.bet, g.me.back); kq.van++; } continue; }
       if ('nho' in g) continue; // khong co van do, chi nho ai di truoc
       const luat = NHIEU[x.tro], t = g.treo, thang = t && t.back + t.hu - t.them; kq.van++;
       if (t && Number.isSafeInteger(w.chip + thang)) { w.chip += thang; app.lyDo(p.id, 'chip', thang, `van:${x.tro}`); ghi(x.tro, tongDat(luat, t.g), t.back + t.hu); continue; }

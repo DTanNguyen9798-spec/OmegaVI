@@ -63,7 +63,7 @@ function tinh(q, { tu, den, loai }) {
 
 function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro }) {
   const { db, q, tx, audit } = store, bad = m => { throw new Err(400, m); }, vi = n => n.toLocaleString('vi-VN');
-  const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
+  const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']/*{DEV*/, ['xathan', 'Xạ Thần']/*LIVE:}*/])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   const J = (r, k) => `COALESCE(json_extract(${r}.w, '$.${k}'), 0)`, diem = r => `${J(r, 'free')} + ${J(r, 'paid')} + ${J(r, 'locked')}`;
   const moLive = []; // chip da nam o ban Live truoc khi co so
@@ -186,7 +186,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // Moi lan luu vi: so dem dat/tra cua tung tro (w.so) chi tang, phan tang them ghi vao so theo ngay
   function luu(p, cu, w) {
     const a = cu.so || {}, b = w.so && typeof w.so === 'object' && !Array.isArray(w.so) ? w.so : {}, moi = {}; let lai = 0;
-    for (const { id } of /*{DEV*/[...GAMES, { id: 'texas' }] /* tro chi co o phong choi chung cua DEV (dev/phong-texas.js) *//*LIVE:GAMES}*/) {
+    for (const { id } of /*{DEV*/[...GAMES, { id: 'texas' }, { id: 'xathan' }] /* tro chi co o phong choi chung cua DEV (dev/phong-texas.js) va Xa Than *//*LIVE:GAMES}*/) {
       const x = so3(a[id]) ? a[id] : [0, 0, 0], y = so3(b[id]) && b[id].every((n, i) => n >= x[i]) ? b[id] : x;
       if (y.some(Boolean)) moi[id] = y;
       const [d, t, v] = y.map((n, i) => n - x[i]);

@@ -231,7 +231,9 @@ NHIEU.dieu = {
 };
 // Ban ca: trinh duyet gui tung loat vien DA TRUNG ca (vien truot khong gui, khong tru); may chu tru gia tung vien va rut bat hay khong.
 // Vi tri ca van o trinh duyet: khai trung con nao cung vay, vi moi loai deu co ti le tra rieng cua no va moi vien deu tra tien
-const CA_TRO = L('Object.keys(LU_VUNG)').map(String), CA_LOAT = 40; // so vien nhieu nhat mot loat
+const CA_TRO = L('Object.keys(LU_VUNG)').map(String), CA_LOAT = 40; // so vien nhieu nhat mot loat/*{DEV*/
+// CA_THEM: tro dung may ban ca nhung khong phai vung cua g/luoi.js (dev/xathan-may-chu.js). Khong dua vao CA_TRO: danh sach do phai khop g/choi.js
+const CA_THEM = new Set(), laCa = tro => CA_TRO.includes(tro) || CA_THEM.has(tro);/*LIVE:}*/
 const caMe = () => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {}, may: 1 }); // cung hinh voi luFresh (g/luoi.js); air luon 0: vien dang bay chua tru chip
 // Chay tinh() duoi dung cau hinh dang ap cua tro (muc tra, tung loai ca, hu, sanh, phao) roi tra hop ve mac dinh
 function theoCa(tro, cfg, tinh) {
@@ -374,7 +376,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const v = { tro, kq: JSON.stringify(kq), dat, tra: tra + hu, hu, chip: w.chip, ver: putW(p, w), kb, cb: cbv && JSON.stringify(cbv) };
     q('INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, ma, tro, Date.now(), JSON.stringify(cuoc), dat, v.tra, v.chip, v.ver, v.kq, v.kb, hu, v.cb, van);
     // Tien tra tinh vao ngay mo van; ban ca thi moi loat tu dat tu tra nen tinh ngay luc ban
-    if (tra) traVe(p.id, tra, CA_TRO.includes(tro) || van === null || van === ma ? Date.now() : q('SELECT luc FROM choi_van WHERE pid = ? AND van = ? ORDER BY luc LIMIT 1').get(p.id, van).luc);
+    if (tra) traVe(p.id, tra, /*{DEV*/laCa(tro)/*LIVE:CA_TRO.includes(tro)}*/ || van === null || van === ma ? Date.now() : q('SELECT luc FROM choi_van WHERE pid = ? AND van = ? ORDER BY luc LIMIT 1').get(p.id, van).luc);
     if (hu) onHu(p.name, tro, hu); // sau khi ghi van: loi truoc do thi giao dich huy va khong phat tin
     return ra(v, false);
   };
@@ -667,7 +669,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       if (nghi.can(tro)) nghi.xem(p.id); // het cho thi tu choi truoc khi chia bai hay nhan nuoc
     }
     if (typeof tro === 'string' && Object.hasOwn(NHIEU, tro)) return nhieuBuoc(c, p, ma, tro, cuoc);
-    if (CA_TRO.includes(tro)) return banCa(c, p, ma, tro, cuoc);
+    if (/*{DEV*/laCa(tro)/*LIVE:CA_TRO.includes(tro)}*/) return banCa(c, p, ma, tro, cuoc);
     const luat = typeof tro === 'string' && Object.hasOwn(LUAT, tro) ? LUAT[tro] : loi(404, 'Trò này chưa chạy ở máy chủ.');
     const cfg = publicCfg(); if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
     baoTri();
@@ -710,11 +712,11 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   // Cam ket cua van ke: trinh duyet hoi truoc khi dat
   const hoiCamKet = c => {
     const tro = c.query.get('tro');
-    if (!Object.hasOwn(LUAT, tro) && !Object.hasOwn(NHIEU, tro) && !CA_TRO.includes(tro)) loi(404, 'Trò này chưa chạy ở máy chủ.');
+    if (!Object.hasOwn(LUAT, tro) && !Object.hasOwn(NHIEU, tro) && !/*{DEV*/laCa(tro)/*LIVE:CA_TRO.includes(tro)}*/) loi(404, 'Trò này chưa chạy ở máy chủ.');
     return { camKet: cb.camKet(c.player.id, tro) };
   };
 /*{DEV*/  // Bai quan tri xep va la da chon nam trong bo nho (dev/ban-may-chu.js), khong theo giao dich: lenh bi tu choi thi tra lai nhu truoc. Rieng buoc da chot vao treo (e.chot) la da dung bai: tra lai thi van sau bi ep
   const choiGiuBai = c => { const tra = tay?.chup?.(c.player.id, c.body.tro); try { return choi(c); } catch (e) { if (!e.chot) tra?.(); throw e; } };
 /*LIVE:}*/  return { routes: { 'POST /api/choi': /*{DEV*/player(4096, choiGiuBai)/*LIVE:player(4096, choi)}*/, 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
 }
-module.exports = { taoChoi, LUAT, NHIEU, tongDat, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L, mucHu/*{DEV*/, rutHu/*LIVE:}*/ };
+module.exports = { taoChoi, LUAT, NHIEU, tongDat, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L, mucHu/*{DEV*/, rutHu, CA_THEM/*LIVE:}*/ };
