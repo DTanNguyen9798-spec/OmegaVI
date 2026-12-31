@@ -39,9 +39,9 @@
   const LOAT = 40, CHO = 60, TU = 100;
   const tile = () => window.tile?.(ID) ?? LU_RTP; // cung bieu thuc voi luChet o may chu (g/luoi.js)
   // 13 loai theo dung thu tu may chu (luLoai('xathan') trong dev/xathan-may-chu.js): 12 cho cua Me Luoi Day roi boss phuong hoang.
-  // Moi muc = luChet cua may chu: muc rieng cua loai (caChet) neu co, khong thi tile() * 1000 / he so. Sai thu tu hay thieu loai la may chu tra 400.
+  // Moi muc = tile() * 1000 / he so. Khong doc caChet: may chu khong nhan muc rieng cho Xa Than (quantri.js tu choi ca:xathan:*), nen hai ben khop. Sai thu tu hay thieu loai la may chu tra 400.
   const THU = [...luLoai('luoi').map(f => f.id), 'ldphuong'];
-  const tiGui = () => THU.map(id => window.caChet?.(ID, id) ?? tile() * 1000 / HE[id].m);
+  const tiGui = () => THU.map(id => tile() * 1000 / HE[id].m);
   window.XATHAN_TI = { tiGui, THU }; // de test/xathan-sua-review.test.js kiem tiGui so voi may chu
   const giamDong = () => still() || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dh = () => window.DH?.cfg() ?? { hat: 1, tiet: 0, tro: 60 };

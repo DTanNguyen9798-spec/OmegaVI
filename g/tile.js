@@ -186,7 +186,7 @@ const TILE = (() => {
     khoang: KHOANG,
     ca: Object.fromEntries(Object.keys(TRO).filter(laCa).map(id => [id, { ten: LU_VUNG[id].ten, ds: luLoai(id).map(f => {
       const h = luHinh(f.id), [khung, cot, , , rong, cao] = LU_ANH[h];
-      return { id: f.id, ten: f.name, m: f.m, chung: (nay[id] ?? 95.5) * 1e4 / f.m, min: chetMin(f.m), max: chetMax(f.m), anh: /*{DEV*/h === 'ldphuong' ? `assets/generated/xathan/${h}.webp` : /*LIVE:}*/`assets/generated/${/*{DEV*/(h.startsWith('ld') ? 'cadev' : id === 'xathan' ? 'ca' : LU_VUNG[id].thu)/*LIVE:LU_VUNG[id].thu}*/}/lop/${h}.webp`, cot, hang: Math.ceil(khung / cot), rong, cao };
+      return { id: f.id, ten: f.name, m: f.m, chung: (nay[id] ?? 95.5) * 1e4 / f.m, min: chetMin(f.m), max: chetMax(f.m), anh: /*{DEV*/h === 'ldphuong' ? `/dev/xathan/${h}.webp` : /*LIVE:}*/`assets/generated/${/*{DEV*/(h.startsWith('ld') ? 'cadev' : id === 'xathan' ? 'ca' : LU_VUNG[id].thu)/*LIVE:LU_VUNG[id].thu}*/}/lop/${h}.webp`, cot, hang: Math.ceil(khung / cot), rong, cao };
     }) }])),
     hu: Object.fromEntries(moiTro().map(id => [id, { goc: traGoc(id), uoc: !TRO[id] }])),
   }));

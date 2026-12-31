@@ -218,7 +218,7 @@
   const xemThem = () => { const t = cfg().tile || {}; return { muc: t, lichsu: doc(TS, []).slice(0, 200), ...TI().bangThem(t) }; };
   const luuThem = b => {
     const lydo = lyDo(b.reason), k = cfg(), cu = k.tile || {}, t = { ...cu };
-    const doi = Object.entries(b.doi || {}).filter(([x, v]) => /^(ca:\w+:\w+|hu:\w+)$/.test(x) && JSON.stringify(cu[x] ?? null) !== JSON.stringify(v));
+    const doi = Object.entries(b.doi || {}).filter(([x, v]) => /^(ca:(?!(xathan|bosslon):)\w+:\w+|hu:\w+)$/.test(x) && JSON.stringify(cu[x] ?? null) !== JSON.stringify(v));
     if (!doi.length) bad('Mức mới giống mức đang chạy.');
     for (const [x, v] of doi) if (v === null) delete t[x]; else t[x] = v;
     const loi = TI().kiem(t); if (loi) bad(loi); kiemPhaoVuot(cu, t);

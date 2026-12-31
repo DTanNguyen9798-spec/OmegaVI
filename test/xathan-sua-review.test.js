@@ -34,10 +34,9 @@ test('tiGui trình duyệt: 13 mức đúng thứ tự và trị số như luLoa
   const ids = JSON.parse(L(`(() => { luVg = 'xathan'; try { return JSON.stringify(luLoai().map(f => f.id)); } finally { luVg = 'luoi'; } })()`));
   assert.equal(may.length, 13); assert.deepEqual(win.XATHAN_TI.THU, ids, 'thu tu loai');
   assert.deepEqual(win.XATHAN_TI.tiGui(), may, 'ti gui = luChet may chu');
-  // Muc rieng cua mot loai (caChet) cung phai khop may chu: may chu doc window.caChet(luVg, id)
+  // Khong doc muc rieng (caChet): may chu tu choi ca:xathan:* (quantri.js, dev/quantri-tinh.js), nen ca hai ben van cung tile() * 1000 / he so
   const rieng = taiClientXathan(luLoaiLuoi, (id, f) => id === 'xathan' && f === 'ldphuong' ? 5000 : undefined);
-  assert.equal(rieng.XATHAN_TI.tiGui()[12], 5000);
-  assert.deepEqual(rieng.XATHAN_TI.tiGui().slice(0, 12), may.slice(0, 12));
+  assert.deepEqual(rieng.XATHAN_TI.tiGui(), may, 'co caChet van khong doi tiGui');
 });
 
 test('may chu nhan ti gui 13 muc va ban Xa Than co phuong hoang (200); thieu hay thua muc thi 400', async t => {
@@ -93,6 +92,6 @@ test('tep khung ld* co that: cadev/lop cho cac hinh ld*, xathan/ldphuong.webp; c
   for (const n of ['ldbachtuoc', 'ldbachtuocb', 'ldtauxanh', 'ldtauxanhb', 'ldtauxanhh', 'ldxetang', 'ldxetangb', 'ldxetangh']) assert.ok(fs.existsSync(path.join(A, 'cadev/lop', n + '.webp')), n);
   assert.ok(fs.existsSync(path.join(A, 'xathan/ldphuong.webp')));
   const tile = fs.readFileSync(path.join(R, 'g/tile.js'), 'utf8');
-  assert.match(tile, /h === 'ldphuong' \? `assets\/generated\/xathan\/\$\{h\}\.webp`/);
+  assert.match(tile, /h === 'ldphuong' \? `\/dev\/xathan\/\$\{h\}\.webp`/);
   assert.doesNotMatch(fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8'), /ldbachtuoch|canho\/lop\/ldbachtuoc/);
 });
