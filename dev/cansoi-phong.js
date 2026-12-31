@@ -5,9 +5,13 @@
 //   - Lieng (loai 'to', can tu ba nguoi that): A tay yeu ma to truoc tien khi B (chua di nuoc nao) cam tay manh. Moc: chinh A cung tinh huong do luc B khong manh.
 //     Chi tinh dip CHUA AI TO va B CHUA DI: nuoc da thay khi do khong phu thuoc bai B, nguoi choi that co kieu danh nao thi hai ti le van nhu nhau. Tinh ca dip da co
 //     nguoi to thi bao oan nguoi hay to lai, va nguoi ngoai ngoi cung cap bat tay (cu to cua nguoi trong cap lo bai cua nguoi kia).
+//   - Texas, hai cach do rieng:
+//     'up' (can tu ba nguoi that): A cam bai manh ma van up truoc cu cuoc khong qua co pot cua B. Moc: A cung tinh huong truoc NGUOI KHAC, va nguoi khac truoc B.
+//       Cu cuoc lon hon pot khong tinh: nguoi than trong up truoc nguoi hay tat tay la chuyen thuong.
+//     'day' (hai nguoi that cung do duoc): nhu Lieng, chi o vong dau, A tay yeu ma to luc chua ai to va B (chua di) cam tay manh. Moc: chinh A luc B khong manh.
 // Chi bao khi ti le do cao hon HAN moi moc. Cac so deu lay tu van co tu hai nguoi that.
 // Day la DAU HIEU: quan tri xem lai cac van, va hai nguoi do tu nay xep khac ban (dev/phong-chan.js). Khong tru chip, khong khoa, khong ghi nghi.
-// Khong thay duoc: nhom chi choi it van; Tien Len, Dem La, Sam Loc nhuong bang cach khac bo luot (la nho); Phom giu bai, an ho, chan may; Lieng up nhuong ban, hay chi co
+// Khong thay duoc: nhom chi choi it van; Texas nhuong bang cach cu theo bai rac, up truoc cu cuoc lon hon pot, hay ban chi hai nguoi ma khong to day chip; Tien Len, Dem La, Sam Loc nhuong bang cach khac bo luot (la nho); Phom giu bai, an ho, chan may; Lieng up nhuong ban, hay chi co
 // hai nguoi that.
 const { hopLuat } = require('../choi.js');
 const L = hopLuat('({ tlLegal, smDem, smSo, smChanDuoc })');
@@ -73,14 +77,55 @@ function demLieng(v, nguoi, cong) {
   }
 }
 
+// ---- Texas ----
+// TX_MANH_UP: bai tu doi cao nhat tro len (vong dau: doi 6 tro len, A-K dong chat). TX_YEU, TX_MANH: muc yeu va manh cua hai la dau (TX.sucBai)
+const TX_MANH_UP = .65, TX_YEU = .35, TX_MANH = .55;
+let TX;
+// Dung lai van tu day so da rut; xem(g, ghe, lenh, chon, to) goi truoc moi nuoc, to: ghe to gan nhat cua vong. Tra ve false neu khong dung lai duoc (luat da doi)
+function choiTexas(v, xem) {
+  TX ??= require('./phong-texas.js');
+  let i = 0, to = null;
+  const g = TX.chia(v.muc, v.kq.truoc, () => v.rut[i++][1], v.kq.nguoi, v.kq.vao);
+  for (const [s, l] of v.kq.nuoc) {
+    const { vong, cao } = g;
+    xem(g, s, l, TX.chon(g, s), to);
+    if (TX.di(g, s, l) === null) return false;
+    // Tat tay ma khong vuot muc dang co chi la theo
+    if (g.vong !== vong) to = null; else if (g.cao > cao) to = s;
+  }
+  return true;
+}
+function demTexasUp(v, nguoi, cong) {
+  const ra = [];
+  const ok = choiTexas(v, (g, s, l, c, to) => {
+    const a = nguoi.get(s), b = nguoi.get(to);
+    // theo <= nua pot (da gom cu cuoc): cu cuoc khong qua co pot truoc no
+    if (a !== undefined && b !== undefined && c.theo > 0 && c.theo * 2 <= g.tong.reduce((x, y) => x + y) && TX.sucBai(g, s) >= TX_MANH_UP) ra.push([`n:${a}:${b}`, l.viec === 'up']);
+  });
+  if (ok) ra.forEach(x => cong(...x));
+}
+function demTexasDay(v, nguoi, cong) {
+  const ra = [], daDi = new Set();
+  const ok = choiTexas(v, (g, s, l, c, to) => {
+    const a = nguoi.get(s);
+    // Chi vong dau: tu vong sau nuoc cua B o cac vong truoc da lo bai
+    if (a !== undefined && g.vong === 0 && to === null && c.toMax !== null && TX.sucBai(g, s) < TX_YEU)
+      for (const [k, b] of nguoi) if (k !== s && !daDi.has(k)) ra.push([TX.sucBai(g, k) >= TX_MANH ? `n:${a}:${b}` : `a:${a}:${b}`, l.viec === 'to' || l.viec === 'het']);
+    daDi.add(s);
+  });
+  if (ok) ra.forEach(x => cong(...x));
+}
+
 // ---- Cac cach do ----
 // loai: cac tro cung loai cong chung so. moc: so moc phai vuot (2: chinh A, va nguoi khac truoc B; 1: chi chinh A). dem(v, nguoi, cong): v = { tro, muc, rut, kq },
 // nguoi: Map ghe -> ma so, cong(khoa, co): khoa 'n:a:b' dip A lam loi cho B; 'a:a' hay 'a:a:b' dip cua A de lam moc; 'b:b' dip cua ghe may truoc B
 const DO = {};
-function dangKy(tro, cach) { DO[tro] = { loai: tro, moc: 2, ...cach }; }
+// Mot tro co the co nhieu cach do (mang), moi cach mot loai rieng
+function dangKy(tro, cach) { DO[tro] = [cach].flat().map(c => ({ loai: tro, moc: 2, ...c })); }
 for (const tro of Object.keys(chan)) dangKy(tro, { loai: 'bo', dem: (v, nguoi, cong) => demVan(v.kq, nguoi, chan[tro], cong) });
 dangKy('phom', { loai: 'tha', dem: demPhom });
 dangKy('lieng', { loai: 'to', moc: 1, dem: demLieng });
+dangKy('texas', [{ loai: 'up', dem: demTexasUp }, { loai: 'day', moc: 1, dem: demTexasDay }]);
 
 // Kiem dinh hai ti le: p1 = k1/n1 cao hon p0 = k0/n0 bao nhieu sai so chuan
 function z(k1, n1, k0, n0) { const p = (k1 + k0) / (n1 + n0), se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n0)); return se > 0 ? (k1 / n1 - k0 / n0) / se : 0; }
@@ -96,15 +141,17 @@ async function soiNhuong(q, { luc = Date.now(), nguong = NGUONG } = {}) {
   let nghi = Date.now();
   for (const v of ds) {
     if (Date.now() - nghi >= 20) { await new Promise(r => setImmediate(r)); nghi = Date.now(); } // khong giu luong chinh lau (Phom phai dung lai van)
-    const nguoi = ghe.get(v.van), cach = Object.hasOwn(DO, v.tro) && DO[v.tro];
+    const nguoi = ghe.get(v.van), cacCach = Object.hasOwn(DO, v.tro) && DO[v.tro];
     // Thieu dong (tai khoan da xoa): khong biet ghe nao la may, bo ca van
-    if (!cach || nguoi?.size !== v.nguoi) continue;
-    const cong = (khoa, co) => {
-      const k = `${cach.loai}|${khoa}`, o = dem.get(k) ?? { n: 0, k: 0, cach, khoa }; o.n++; o.k += co; dem.set(k, o);
-      if (khoa[0] === 'n') { if (!vanCap.has(k)) vanCap.set(k, new Map()); vanCap.get(k).set(v.van, v.luc); }
-    };
-    try { cach.dem({ tro: v.tro, muc: v.muc, rut: JSON.parse(v.rut ?? '[]'), kq: JSON.parse(v.kq) }, nguoi, cong); }
-    catch (e) { console.error('Dò nhường nhau', v.tro, e.message); } // mot van hong khong lam dung ca lan soi
+    if (!cacCach || nguoi?.size !== v.nguoi) continue;
+    for (const cach of cacCach) {
+      const cong = (khoa, co) => {
+        const k = `${cach.loai}|${khoa}`, o = dem.get(k) ?? { n: 0, k: 0, cach, khoa }; o.n++; o.k += co; dem.set(k, o);
+        if (khoa[0] === 'n') { if (!vanCap.has(k)) vanCap.set(k, new Map()); vanCap.get(k).set(v.van, v.luc); }
+      };
+      try { cach.dem({ tro: v.tro, muc: v.muc, rut: JSON.parse(v.rut ?? '[]'), kq: JSON.parse(v.kq) }, nguoi, cong); }
+      catch (e) { console.error('Dò nhường nhau', v.tro, e.message); } // mot van hong khong lam dung ca lan soi
+    }
   }
   // Tong dip cua moi nguoi voi nguoi that khac, cong mot luot (khong quet lai ca bang cho tung cap: nhieu nguoi thi so cap len toi hang tram nghin)
   const truoc = new Map(), sau = new Map(), them = (m, k, o) => { const t = m.get(k) ?? { n: 0, k: 0 }; t.n += o.n; t.k += o.k; m.set(k, t); };
@@ -139,7 +186,9 @@ const CAU = {
   bo: (A, B, so, x, pt) => `${A} bỏ lượt ${so} dù chặn được bài của ${B}, qua ${x.van} ván. ${haiMoc(B, x, pt)}`,
   tha: (A, B, so, x, pt) => `${A} thả lá ${B} ăn được ${so} dù còn lá khác, qua ${x.van} ván. ${haiMoc(B, x, pt)}`,
   to: (A, B, so, x, pt) => `${A} tố khi bài yếu ${so} lúc chưa ai tố và ${B} (chưa đi) cầm bài mạnh, qua ${x.van} ván; lúc ${B} không mạnh: ${pt(x.rieng)}.`,
+  up: (A, B, so, x, pt) => `${A} úp bài mạnh ${so} khi ${B} cược không quá cỡ pot, qua ${x.van} ván. ${haiMoc(B, x, pt)}`,
 };
+CAU.day = CAU.to; // Texas vong dau: cung mot cau voi Lieng
 function cauNhuong(q, x) {
   const ten = id => `${q('SELECT name FROM players WHERE id = ?').get(id)?.name ?? '?'} (#${id})`, pt = v => `${Math.round(v * 100)}%`;
   const loai = x.loai ?? 'bo', so = `${x.k}/${x.n} lần (${pt(x.k / x.n)})`;
