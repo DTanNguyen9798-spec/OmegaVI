@@ -1,10 +1,13 @@
 # Việc cần làm
 
-Cập nhật tối 24/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`. Bản cloud là bản chính; `D:\Code\OMEGAVI` trên máy chủ dự án là bản cũ, không sửa.
+Cập nhật 31/12/2026. Hạn dự án: 3/1/2027. Nhánh đang dùng: `claude/dazzling-euler-cddpgz`. Bản cloud là bản chính; `D:\Code\OMEGAVI` trên máy chủ dự án là bản cũ, không sửa.
 
-## Hiện trạng (tối 24/12/2026) — đọc mục này trước
-- **Việc đang làm và việc kế tiếp** ghi ở `docs/cloud/hang-cho.md`. Phiên nào đang chạy: nhánh `claude/trang-thai`. Luật: `docs/cloud/LUAT.md`.
-- **Đã gộp vào nhánh làm việc:** `claude/may-chu-giu-chip`, `claude/dung-hinh-local` (tới `4d666f0`), `ban-giao/ca-ngay-2312-bo-cuc`. Nhánh làm việc đang đi trước `main`; gộp vào `main` do chủ dự án quyết.
+## Hiện trạng (31/12/2026) — đọc mục này trước
+- **Việc đang làm và việc kế tiếp** ghi ở `docs/cloud/hang-cho.md` (mục "Hiện trạng 31/12"). Phiên nào đang chạy: nhánh `claude/trang-thai`. Luật: `docs/cloud/LUAT.md`.
+- **Nhánh:** `claude/omegavi-ban-local-kiayj2` là nhánh cũ, đã nằm trọn trong `main`. Nhánh đang dùng đi trước `main`, chưa gộp.
+- **Số trò** (`config.js`): 47 mục; bản LIVE 45, còn Vùng Trời Thép và Chiến Trường Thép chỉ có ở DEV. DEV còn có phòng chung Texas Hold'em (không nằm trong 47). Đang làm thêm Xạ Thần (chỉ DEV, chưa commit).
+- **Đã làm trên nhánh, chỉ DEV:** điện thoại cùng wifi (`node dev.js --dienthoai`), cược ảo mô phỏng dày hơn và nút "Máy đoán", hình mới chủ dự án gửi, bàn bầu dục cho 9 trò bài, sảnh chính mới.
+- **Phong cách hiện tại:** cho người lớn, tả thực, sang, ngầu; hình chủ dự án tự tạo đang thay dần hình vẽ SVG cũ. Trước khi lên LIVE phải rà quyền dùng hình (`docs/nhat-ky-quyet-dinh.md`).
 - **DEV:** mọi trò (45 tính tới 25/12) do máy chủ rút kết quả và giữ chip khi đã đăng nhập; ví đã khóa, có sổ cái. `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT.
 - **LIVE:** đã có mã máy chủ giữ chip sau cờ `MAY_CHU_GIU_CHIP`, mặc định tắt (`live-may-chu-giu-chip.md`). Cờ tắt thì tài khoản vẫn tự ghi được chip qua `PUT /api/save` (thử 24/12: 9 tỷ). Chưa mở cho người lạ.
 - **Chờ chủ dự án:** mục "Chờ bạn" trong hàng chờ.

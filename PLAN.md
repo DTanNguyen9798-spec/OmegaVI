@@ -2,7 +2,7 @@
 
 Mục tiêu: mọi trò, trang quản trị và máy chủ chạy ổn trên máy local, vừa cả điện thoại (375px) lẫn desktop. Đóng gói Android/iOS/desktop và đưa lên store làm sau.
 
-Không đổi: chỉ dùng chip/điểm, không nạp, không rút, không đổi thưởng, không đặt cược thể thao thật. Hình, tên, âm thanh tự làm; không lấy tài nguyên của trang khác.
+Không đổi: chỉ dùng chip/điểm, không nạp, không rút, không đổi thưởng, không đặt cược thể thao thật (các trang nạp, rút ở bản DEV chỉ là giả lập, gói LIVE không có). Hình, tên, âm thanh tự làm; không lấy tài nguyên của trang khác.
 
 ## Các đợt
 1. Song song: 12 trò mới, âm thanh, máy chủ + đăng nhập quản trị.
@@ -35,7 +35,7 @@ File chung (`app.js`, `config.js`, `art.js`, `sym.js`, `fx.js`, `games.js`, `min
 - Trò với nhà cái: tổng trả về lý thuyết 94-97%, tính chính xác được thì tính, không dựng "suýt trúng", không đổi tỉ lệ theo người chơi. Ghi luật và hệ số ngay trong trò.
   - Ngoại lệ chủ dự án duyệt 25/12 ("đúng y hệ số trong ảnh"), chỉ các cửa Baccarat sau, giày 8 bộ: Hòa 8:1 trả về 85,64% · Con đôi, Cái đôi 11:1 trả 89,64% · Đôi hoàn hảo 25:1 trả 86,97% (trả một lần khi hai lá đầu của Con hoặc Cái cùng bậc, cùng chất) · Một bên đôi 5:1 trả 86,29%. Cùng bàn: Con 98,76% · Cái 98,94% · Tài 0,54:1 trả 95,65% · Xỉu 1,5:1 trả 94,72%.
 - Dùng lại: `chipsRow()`, `onStake(fn)`, `stake`, `balance()`, `outcome(net)`, `deck()`, `cardSvg([bậc 2-14, chất 0-3])`, `dieCube`, `cube`, `pcard`, `coin`, `iso`, `halo`, `spark`, `puff`, `rg(sáng, tối)`, `OL`, `eye`, `smile`, `blush`, `mascot(tên,x,y,k)`, `rain(n)`, class `.go`, `.go.alt`, `.acts`, `.table`, `.pays`, `.lv`, `.msg`, `.rule`.
-- Phong cách: hoạt hình viền đậm `OL`, màu no, vàng kim, nền tối tím; chữ tiếng Việt đủ dấu, câu ngắn. Chạm được trên màn 375px, nút cao từ 40px, không tràn ngang.
+- Phong cách (hiện tại, thay cho "hoạt hình viền đậm" trước đây): cho người lớn, tả thực, sang, ngầu, kỹ xảo điện ảnh, chuyển động nhanh; không hoạt hình con nít. Một số hình SVG cũ còn viền `OL`. Chữ tiếng Việt đủ dấu, câu ngắn. Chạm được trên màn 375px, nút cao từ 40px, không tràn ngang.
 - Kiểm thử logic: `test/<file>.test.js` dùng `node:test` và `test/load.js`; chạy `node --test`.
 
 ## Hàng đợi tự chạy (xong việc trước thì làm ngay việc sau, không chờ hỏi)
@@ -43,7 +43,7 @@ File chung (`app.js`, `config.js`, `art.js`, `sym.js`, `fx.js`, `games.js`, `min
 2. Âm thanh xong: nối vào các trò mới.
 3. Máy chủ xong: rà bảo mật, áp thay đổi cần ở file chung.
 4. Sau máy chủ: công cụ Dev riêng cho OmegaVI, chỉ chạy local (tài khoản thử, cộng/trừ chip chống trùng, sắp sẵn ván kế).
-5. Đủ các phần: chạy thử mọi trò (nay 42) từ đầu tới cuối, tinh chỉnh hình, viết hướng dẫn chạy.
+5. Đủ các phần: chạy thử mọi trò (31/12: 47 mục trong `config.js`, LIVE 45; DEV thêm phòng Texas Hold'em; Xạ Thần đang làm) từ đầu tới cuối, tinh chỉnh hình, viết hướng dẫn chạy.
 
 Dừng lại hỏi khi: tốn tiền, tạo tài khoản dịch vụ, đưa trang lên mạng, gộp vào `main`, xóa dữ liệu, hoặc đụng dự án khác.
 
@@ -54,4 +54,4 @@ Dừng lại hỏi khi: tốn tiền, tạo tài khoản dịch vụ, đưa tran
 4. Tiếng Anh cho khách nước ngoài: công tắc ngôn ngữ, mặc định vẫn là tiếng Việt.
 5. Chạy thử toàn bộ lần cuối trên cỡ điện thoại dọc, ngang và desktop; viết `HUONG-DAN.md`.
 
-Làm trên nhánh `claude/omegavi-ban-local-kiayj2` (nhánh cũ `claude/omegavi-ban-local` không dùng nữa), commit và push nhánh này được. Để lại chờ người dùng: gộp vào `main`, đưa trang lên mạng, tạo tài khoản quản trị.
+Ca đó làm trên nhánh `claude/omegavi-ban-local-kiayj2`; từ 31/12 nhánh đang dùng là `claude/dazzling-euler-cddpgz`, commit và push nhánh này được. Để lại chờ người dùng: gộp vào `main`, đưa trang lên mạng, tạo tài khoản quản trị.

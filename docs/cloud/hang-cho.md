@@ -1,8 +1,19 @@
 # Hàng chờ OmegaVI
 
-Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`.
+Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh đang dùng (31/12): `claude/dazzling-euler-cddpgz`; `claude/omegavi-ban-local-kiayj2` là nhánh cũ, đã nằm trọn trong `main`.
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
+
+## Hiện trạng 31/12 (đối chiếu mã và `git log origin/main..HEAD`)
+Trên `claude/dazzling-euler-cddpgz`, CHƯA GỘP `main`, chỉ DEV:
+- Điện thoại cùng wifi vào chơi thử: `node dev.js --dienthoai` (`dev/dienthoai.js`, hướng dẫn trong `HUONG-DAN.md`).
+- Cược ảo dày hơn (chip đám đông vẽ canvas) và nút "Máy đoán" (chọn cửa ngẫu nhiên, không đặt cược) ở bàn chung: `dev/banchung-hieuung.js`, `dev/cuocao.js`. Đám đông là MÔ PHỎNG, không gắn nhãn trên DEV; trước khi lên LIVE phải bỏ hoặc ghi rõ nhãn (ghi ở đầu `dev/cuocao.js`).
+- Hình chủ dự án gửi 31/12: xe tăng, máy bay, cá, linh thú, người chia; loài mục tiêu mới ở ba trò bắn (`g/luoi.js`, `LU_BIENTHE`); đã bỏ dấu sao ở góc hình linh thú và người chia. Đợt 2 (`assets/generated/chuga/dot2/`) đã commit, mã trên nhánh chưa dùng.
+- Bàn bầu dục có ghế quanh bàn cho 9 trò bài (`dev/banbau.js`).
+- Sảnh chính mới (`dev/sanhmoi.js`).
+- ĐANG LÀM, chưa commit vào nhánh: Xạ Thần, bắn phượng hoàng (`dev/xathan*.js`).
+
+Các mục ghi "CHƯA GỘP main" ở dưới (28/12 đến 30/12) viết tại thời điểm đó: tệp mã của chúng nay đã có trên `origin/main`. Ghi chú "CHƯA REVIEW" và "Chờ bạn" giữ nguyên.
 
 ## Ca `ca-3012-0350` (30/12): 4 việc chủ dự án giao — XONG DEV, ĐÃ REVIEW, ĐÃ GỘP main
 - Chống bắt tay ở phòng chung: cùng thiết bị, cùng mạng hoặc cặp đã bị dò thì xếp khác bàn (`dev/phong-chan.js`), không chọn được bàn. Dò thêm Phỏm, Liêng.
@@ -32,7 +43,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 - Test dịch bàn Tiến Lên nay chia bài theo hạt cố định (trước đó thỉnh thoảng gặp ván tới trắng thì hỏng).
 - Còn để ý: hai người vẫn có thể hợp nhau ăn chip của người thứ ba (không lấy được của nhà); `dev/cansoi-phong.js` dò nhường nhau ở Tiến Lên, Đếm Lá, Sâm Lốc, chưa dò Phỏm, Liêng. Bản dịch là máy dịch. Phòng Bài Cào, Poker, Mậu Binh, Xì Dách làm được theo cùng luật.
 
-## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): đang làm
+## Ca `ca-2912-2115` (29/12, từ 21:15 UTC): ghi lúc nhận việc
 Đã nhận: (a) dịch câu DEV mới (chat, bàn chung, phòng, biên lai); (b) trang minh bạch và dò bất thường đọc ván phòng chung; (c) lỗi bố cục còn treo (Tài Xỉu, Keno, Baccarat, Tiến Lên ngang); (d) trang Chuyển giả lập báo sai "Đã chuyển"; (e) ô số Roulette Live ở màn dọc 360px. Mục 3 của bàn chung đợt 2 không làm (xem ca `ca-2912-1315`).
 
 ## ƯU TIÊN: nạp giả lập mới (chủ dự án giao 28/12/2026)
