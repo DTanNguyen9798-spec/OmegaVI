@@ -56,7 +56,7 @@ const anh3d = id => ANH[id] && `<span class="anh" data-anh="${id}" aria-hidden="
 // o tro choi: mot tam ghep san (sanh/lop/o_<tro>.webp, assets/generated/nguon/sanhnho.py) khi o sap vao man hinh; canh song (g/sanhsong.js) thay ngay sau do
 // bang quang cao: du lop, chi bang dang hien va bang ke tiep; cho khac (man xem thu, tro tam dong): du lop ngay
 const anhCo = new Set(); // o da tung hien: sanh ve lai thi gan hinh ngay cho khoi nhay
-/*{DEV*/const ANH_BIEU = { luoi: 'bieu_luoi', vucsau: 'bieu_vucsau', sanquai: 'bieu_sanquai', bangcuc: 'bieu_bangcuc' }; // bieu tuong ca chu du an gui, chi o sanh ban DEV (g/anh.css)
+/*{DEV*/const ANH_BIEU = { luoi: 'bieu_luoi', vucsau: 'bieu_vucsau', sanquai: 'bieu_sanquai', bangcuc: 'bieu_bangcuc', longcung: 'bieu_longcung' }; // bieu tuong ca chu du an gui, chi o sanh ban DEV (g/anh.css)
 /*LIVE:}*/function anhGan(a, sau) { // sau: chua toi man hinh, nhuong mang cho hinh dang thay
   const id = a.dataset.anh, o = a.closest('.tile'); delete a.dataset.anh;
   if (o) anhCo.add(id);
