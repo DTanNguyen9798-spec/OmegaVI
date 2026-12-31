@@ -1,8 +1,9 @@
 // Chi ban DEV: hinh chu du an gui (assets/generated/chuga/, xem NGUON trong docs/nhat-ky-quyet-dinh.md). Chi la hinh: khong doi luat, muc dan, he so, ti le.
 // 1) Man mo Me Luoi Day: logo phong vao, loe sang, hat; ba cua chon sanh voi ba con trum. 2) Nguoi chia bai Xoc Dia. 3) Nguoi chia bai Rong Ho ban ni.
+// 4) Co gai ghe do chia bai o hai ban bai Live (Baccarat, Rong Ho). Khung JACKPOT, ban ni, Coc Vang lon chi can chuga.css.
 (() => {
   if (typeof PLAY !== 'object' || !PLAY.luoi) return;
-  const A = n => `dev/chuga/${n}.webp`, TRUM = ['coc-vang', 'bach-tuoc', 'ca-nha-tang'], TEN = ['Cóc Vàng', 'Bạch Tuộc', 'Cá Nhà Táng'];
+  const A = n => `dev/chuga/${n}.webp`, TRUM = ['coc-vang', 'bach-tuoc-lon', 'ca-nha-tang'], TEN = ['Cóc Vàng', 'Bạch Tuộc', 'Cá Nhà Táng'];
   const yen = () => (typeof still === 'function' && still()) || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   // Ba cua tu cac sanh dang co. It hon ba sanh thi tach doi muc dan cua sanh cuoi (van la sanh do, chi chon san muc dan)
   function cua(ds) {
@@ -26,6 +27,8 @@
   const chia = document.createElement('div'); chia.className = 'cg-chia'; chia.setAttribute('aria-hidden', 'true'); chia.innerHTML = `<img src="" alt="">`;
   const nhip = e => { if (e.style) e.style.animationDelay = `-${Math.round(performance.now() % 4200)}ms`; };
   function gan() {
+    for (const i of document.querySelectorAll('[data-live=baccarat] .lvc-ng, [data-live=longho] .lvc-ng, .lvr:is(.lv-baccarat, .lv-longho) .lv-nguoi'))
+      if (!i.classList.contains('cg-ghe')) { i.classList.add('cg-ghe'); i.src = A('chia-ghe-do'); }
     const ban = document.querySelector('#dlg.g-xocdia #body .table');
     if (ban && chia.parentNode !== ban) { const i = chia.firstChild; if (!i.src.endsWith('.webp')) i.src = A('chia-ao-do'); nhip(i); ban.append(chia); }
     const rh = document.querySelector('#body .rh-nguoichia'), i = rh?.querySelector('img');

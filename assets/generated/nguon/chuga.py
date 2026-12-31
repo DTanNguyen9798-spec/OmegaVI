@@ -70,6 +70,28 @@ def khung(tep, ra, o):
     t[y0:y1, x0:x1, :3] = a[:, None] * (1 - s) + b[:, None] * s + hat
     Image.fromarray(t.round().clip(0, 255).astype(np.uint8)).save(ra, quality=90, method=6)
 
+def xoa_chu(t, o):
+    """xoa chu sang trong o [x0,y0,x1,y1]: diem sang hon nen quanh no thi lan mau tu cac diem ben canh vao"""
+    x0, y0, x1, y1 = o; l = 12; v = t[y0 - l:y1 + l, x0 - l:x1 + l, :3].copy(); g = v[..., 1]
+    nen = np.percentile(g[l:-l, l:-l], 30); m = np.zeros(g.shape, bool); m[l:-l, l:-l] = g[l:-l, l:-l] > nen + 14
+    m = np.array(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(7))) > 0
+    m[:l] = m[-l:] = m[:, :l] = m[:, -l:] = False
+    v[m] = np.median(v[~m], 0)
+    for _ in range(400):
+        tb = (np.roll(v, 1, 0) + np.roll(v, -1, 0) + np.roll(v, 1, 1) + np.roll(v, -1, 1)) / 4; v[m] = tb[m]
+    t[y0 - l:y1 + l, x0 - l:x1 + l, :3] = v
+
+def linh_tho():
+    """hai anh trong chuga/linh co so in san (dau sao o goc da xoa tren anh): khung JACKPOT (game ve so that len), ban ni Den/Do (bo ti le in san, khac luat game)"""
+    R = os.path.join(os.path.dirname(os.path.dirname(A)), 'dev/chuga'); ra = os.path.join(R, 'khung-jackpot.webp')
+    khung('linh/khung-jackpot.webp', ra, (366, 360, 978, 490))
+    Image.open(ra).crop((70, 132, 1278, 592)).save(ra, quality=90, method=6)
+    t = np.array(Image.open(os.path.join(G, 'linh/ban-ni.webp')).convert('RGBA')).astype(float)
+    for o in [(219, 321, 273, 345), (1081, 321, 1133, 345), (475, 373, 537, 394), (643, 373, 712, 394), (821, 373, 884, 394),
+              (419, 500, 503, 526), (562, 500, 646, 526), (719, 500, 793, 526), (862, 500, 938, 526), (704, 497, 726, 517), (848, 497, 868, 517)]:
+        xoa_chu(t, o)
+    Image.fromarray(t.round().clip(0, 255).astype(np.uint8)).crop((0, 155, 1344, 660)).save(os.path.join(R, 'ban-ni.webp'), quality=90, method=6)
+
 # ---------- hinh chu du an gui 31/12 (chuga/xe/): da tach nen san (kenh alpha), chi cat, co lai; dau sao nho o goc anh giu nguyen ----------
 def mo(ten):
     return Image.open(os.path.join(G, 'xe', ten + '.webp')).convert('RGBA')
@@ -331,5 +353,6 @@ if __name__ == '__main__':
     bay('phao-dai-bay.webp', 'khongchien', 'bphaodai', 124,
         [[430, 73.5, 36, 4], [469, 136.5, 49, 4], [510, 234.5, 49, 4], [510, 463, 49, 4], [469, 562, 49, 4], [430, 629, 36, 4]])
     khung('khung-hu.webp', os.path.join(os.path.dirname(os.path.dirname(A)), 'dev/chuga/khung-hu.webp'), (236, 172, 762, 292))
+    linh_tho()
     chu_du_an()
     bien_the()
