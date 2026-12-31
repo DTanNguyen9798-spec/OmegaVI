@@ -42,7 +42,8 @@
     const goc = luLoai;
     luLoai = function (id = luVg) { return id === ID ? BOSS_BANG.map(f => ({ ...f, name: f.ten })) : goc(id); };
   }
-  const chance = m => tile() / (1000 * m) * 100; // %: xac suat trung mot phat = muc tra (tile, nhu may chu) / (1000 * he so); khong co khuyen mai thi tile() = 955
+  // %: xac suat trung mot phat, tinh nhu may chu (luChet = muc rieng cua loai, neu co, khong thi tile() * 1000 / he so): luChet / 1e4 = tile / (10 * he so)
+  const chance = f => (window.caChet?.(ID, f.id) ?? tile() * 1000 / f.m) / 1e4;
 
   // ===== Hinh =====
   const anh = {};
@@ -144,10 +145,11 @@
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       for (const b of bos) {
         // Chua trung: khung dong (bo o cuoi). Trung roi: hinh hong dan, moi lan trung them mot muc hong (dung khung do cua tep hong)
-        const hong = b.hong > 0 && b.f.hu, tep = hong ? b.f.hu : b.f.hinh, [cot, hang] = hong ? b.f.luoiHu : b.f.luoi, im = co_(tep, b.f.nen);
+        // Bi ha (co tep hong): chay het dai no tren tep hong trong 0,8 giay roi mo dan 0,3 giay. Khong co tep hong: mo dan nhu cu, dai no nam o hieu ung 'no'
+        const hong = (b.hong > 0 || b.chet) && b.f.hu, tep = hong ? b.f.hu : b.f.hinh, [cot, hang] = hong ? b.f.luoiHu : b.f.luoi, im = co_(tep, b.f.nen);
         if (!im) continue;
-        const k = hong ? Math.min(b.hong - 1, soKhung(cot, hang) - 1) : giamDong() ? 0 : Math.floor((b.t0 + t) * 10) % soKhung(cot, hang);
-        c.save(); c.globalAlpha = b.chet ? kep(1 - b.het / 1.1, 0, 1) : 1;
+        const n = soKhung(cot, hang), k = b.chet && hong ? Math.min(n - 1, Math.floor(kep(b.het / .8, 0, .999) * n)) : hong ? Math.min(b.hong - 1, n - 1) : giamDong() ? 0 : Math.floor((b.t0 + t) * 10) % n;
+        c.save(); c.globalAlpha = !b.chet ? 1 : hong ? kep(1 - (b.het - .8) / .3, 0, 1) : kep(1 - b.het / 1.1, 0, 1);
         b.w = veLuoi(c, im, cot, hang, k, b.x, b.y, b.h);
         c.restore();
       }
@@ -216,7 +218,7 @@
       <div class="bsl-hud"><span>Chip <b id="bsl-chip">0</b></span><span>Lãi lỗ <b id="bsl-net">0</b></span><span>Phát <b id="bsl-shots">0</b></span><span>Đã hạ <b id="bsl-ha">0</b></span></div>
       <div class="bsl-san"><canvas id="bsl-cv" tabindex="0" role="img" aria-label="Sân boss lớn. Chạm vào boss để bắn; trượt không mất chip."></canvas><div id="bsl-msg" role="status" aria-live="polite"></div>
         <div id="bsl-bang" hidden><h3>Bảng boss</h3><p>Mỗi phát trúng boss nào thì tốn mức đạn đã chọn, và nếu thắng thì nhận hệ số của boss đó. Trượt không mất chip. Tỉ lệ trả lý thuyết ${(tile() / 10).toLocaleString('vi-VN')}%.</p>
-          <ul>${BOSS_BANG.map(f => `<li><span>${f.ten}</span><span>mỗi phát ${chance(f.m).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%</span><b>×${f.m}</b></li>`).join('')}</ul><button type="button" id="bsl-dong" class="go">Đóng bảng</button></div></div>
+          <ul>${BOSS_BANG.map(f => `<li><span>${f.ten}</span><span>mỗi phát ${chance(f).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%</span><b>×${f.m}</b></li>`).join('')}</ul><button type="button" id="bsl-dong" class="go">Đóng bảng</button></div></div>
       <div class="bsl-thanh"><div class="bsl-mucs" role="group" aria-label="Mức mỗi phát">${ds.map(m => `<button type="button" data-muc="${m}" aria-pressed="${m === bet}">${m >= 1000 ? `${String(m / 1000).replace('.', ',')}K` : m}</button>`).join('')}</div>
         <button type="button" id="bsl-thu" class="go" disabled>Thu thưởng</button><button type="button" id="bsl-xem">Bảng boss</button></div></div>`;
     const msg = $('bsl-msg'); let henMsg = 0, daHa = 0;

@@ -146,7 +146,8 @@ test('bảng boss theo tile(): mức chung 95,5 và khuyến mãi 90 đều hi�
   assert.match(chung, /Tỉ lệ trả lý thuyết 95,5%\./); assert.doesNotMatch(chung, /Tỉ lệ trả lý thuyết 90%/);
   assert.match(km, /Tỉ lệ trả lý thuyết 90%\./); assert.doesNotMatch(km, /95,5%/);
   for (const f of BOSS_LOAI) {
-    assert.ok(km.includes(`mỗi phát ${vi(900 / (1000 * f.m) * 100)}%`), `${f.id} khuyến mãi`);
-    assert.ok(chung.includes(`mỗi phát ${vi(955 / (1000 * f.m) * 100)}%`), `${f.id} chung`);
+    // Cong thuc nhu may chu: luChet = tile * 1000 / he so, hien theo luChet / 1e4
+    assert.ok(km.includes(`mỗi phát ${vi(900 * 1000 / f.m / 1e4)}%`), `${f.id} khuyến mãi`);
+    assert.ok(chung.includes(`mỗi phát ${vi(955 * 1000 / f.m / 1e4)}%`), `${f.id} chung`);
   }
 });

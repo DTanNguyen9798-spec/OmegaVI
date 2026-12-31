@@ -74,7 +74,9 @@ function mucNguoi(store, cfg, pid, tro) {
 const heCa = {}; // { tro: { ca: he so } }
 // Xa Than dung dung bang he so cua Me Luoi Day (test/xathan.test.js): tra bang do. Sandbox moi (nap()) khong co LU_VUNG.xathan, nen goi luoi thay vi xathan
 const BANG_CA = { xathan: 'luoi' };
-const heSoCa = tro => heCa[tro] ??= tro === 'bosslon' ? Object.fromEntries(BOSS_LOAI.map(f => [f.id, f.m])) : JSON.parse(nap()(`JSON.stringify(Object.fromEntries(luLoai(${JSON.stringify(BANG_CA[tro] ?? tro)}).map(f => [f.id, f.m])))`));
+// Loai them ngoai bang goc cua BANG_CA: phuong hoang lua la boss cua Xa Than (dev/xathan-may-chu.js, he so 300), khong co trong Me Luoi Day
+const THEM_CA = { xathan: { ldphuong: 300 } };
+const heSoCa = tro => heCa[tro] ??= tro === 'bosslon' ? Object.fromEntries(BOSS_LOAI.map(f => [f.id, f.m])) : { ...JSON.parse(nap()(`JSON.stringify(Object.fromEntries(luLoai(${JSON.stringify(BANG_CA[tro] ?? tro)}).map(f => [f.id, f.m])))`)), ...THEM_CA[tro] };
 function caRieng(cfg, tro, s) {
   if (!s || !Object.keys(cfg.tile || {}).some(k => k.startsWith(`ca:${tro}:`))) return null;
   const chung = chungCua(cfg, tro, s), tile = {}, truoc = [], sau = [], giam = [];
@@ -165,4 +167,4 @@ function gan({ store, Err, admin, reason }) {
   return { routes, file: () => null, html: (f, s) => s, dong: () => {} }; // module nay khong co tep giao dien rieng: muc tro vao trang Ti le tra (admin-qt.js)
 }
 
-module.exports = { KM_TOI_DA, KM_BUOC, kmDiem, kmCau, luoi, diemNguoi, tkMuc, mucNguoi, cfgCa, kmCho, kmBang, macDinh, GOC, gan };
+module.exports = { KM_TOI_DA, KM_BUOC, kmDiem, kmCau, luoi, diemNguoi, tkMuc, mucNguoi, cfgCa, kmCho, kmBang, macDinh, GOC, gan, heSoCa };

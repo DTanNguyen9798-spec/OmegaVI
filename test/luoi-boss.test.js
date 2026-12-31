@@ -69,7 +69,7 @@ test('hinh boss: tep ton tai o cadev (DEV) voi ban bong, ban hong khi co; khung 
 test('tro Xa Than: phuong hoang la boss, he so 300, mot con, tach khoi cac loai chim thuong', () => {
   const ma = fs.readFileSync(path.join(__dirname, '../dev/xathan.js'), 'utf8');
   assert.match(ma, /ldphuong: V\(/); assert.match(ma, /ldphuong: \{ m: 300, max: 1, wt: 2 \}/);
-  assert.match(ma, /h === 'ldphuong'/); assert.match(ma, /ldphuong: \[4, 8, 12, 336, 378/);
+  assert.match(ma, /h === 'ldphuong'/); assert.match(ma, /ldphuong: \[4, 7, 12, 336, 378/); // 7 khung: o thu 8 co dau sao
 });
 
 // ----- Goi LIVE: khong co boss o bat ky dau, tru khi la tep chung -----
@@ -84,6 +84,19 @@ test('goi LIVE khong co boss: khong ten tep, khong chuoi boss trong js/css/html;
   const luoi = fs.readFileSync(path.join(ra, 'g/luoi.js'), 'utf8');
   assert.match(luoi, /function luLoai\(id = luVg\) \{\n  const \{ loai: l, day \} = LU_VUNG\[id\];/, 'luLoai LIVE nguyen ban');
   assert.doesNotMatch(luoi, /muoiHai|\.boss\b/);
+});
+
+// Goi LIVE: khong ld*, cadev, bosslon, boss-lon, dev/boss o ten tep, noi dung, ke ca bien nap o g/luoi.js (review: test chi tim boss(...) truoc day)
+test('goi LIVE khong co hinh boss ld*, thu muc cadev, Boss Lon hay bien moi cua ban DEV', async t => {
+  const { dongGoi } = require('../dong-goi.js');
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-ld-')); t.after(() => fs.rmSync(tam, { recursive: true, force: true, maxRetries: 5 }));
+  const ra = path.join(tam, 'goi'); dongGoi(ra);
+  const cam = /\bld(bachtuoc|tauxanh|xetang|phuong)|cadev|bosslon|boss-lon|dev\/boss|BOSS_LOAI|bossphuong|bossxetang/;
+  for (const f of fs.readdirSync(ra, { recursive: true })) {
+    assert.doesNotMatch(String(f), cam, String(f));
+    const duong = path.join(ra, String(f));
+    if (fs.statSync(duong).isFile() && /\.(js|css|html|json|svg|txt)$/.test(f)) assert.doesNotMatch(fs.readFileSync(duong, 'utf8'), cam, String(f));
+  }
 });
 
 // ----- May chu: DEV nhan boss voi ti le dung, tu choi ti le sai; LIVE khong nhan -----

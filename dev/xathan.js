@@ -24,7 +24,7 @@
     muc: V(.29, .085, ['#ffb01a', '#ff5a1a', '#ffe27a'], [B('Phượng Ô', 'c-20', 3), B('Hỏa Ô', 'c-46', 3), B('Cóc Vàng', 'coc', 9, { to: .32, v: .065 })]),
     kiem: V(.34, .09, ['#ff7a2a', '#ff2a3a', '#ffd23c'], [B('Phượng Đỏ', 'c-04', 0), B('Chu Tước', 'c-ca12', 7), B('Ngân Hổ', 'ho', 8, { nhin: -1, to: .36, v: .12, mau: ['#c8ecff', '#4ab0ff', '#ffffff'] })]),
     map: V(.4, .07, ['#ffe86a', '#ff9a00', '#ffffff'], [B('Phượng Vàng', 'c-01', 2), B('Kim Phượng', 'c-05', 9), B('Hoàng Long', 'rong', 2, { to: .43 })]),
-    ldphuong: V(.5, .05, ['#ff7a1a', '#ffd23c', '#fff0b0'], [B('Phượng Hoàng Lửa', 'ldphuong', 4)]),
+    ldphuong: V(.5, .05, ['#ff7a1a', '#ffd23c', '#fff0b0'], [B('Phượng Hoàng Lửa', 'ldphuong', 4, { nhin: -1 })]), // hinh quay dau sang trai
     rong: V(.68, .055, ['#fff0a0', '#ffb01a', '#ff3a1a', '#ff4ab0'], [B('Phượng Hoàng Chúa', 'phuong', 6)], { trum: 1 }),
   };
   const chim = h => h === 'phuong' || h.startsWith('c-') || h === 'ldphuong';
@@ -35,10 +35,14 @@
   const MAY_TROI = [['may1', .12, .12, .15, 9, 0], ['may2', .6, .24, .1, 14, 0], ['may3', .3, .55, .2, -11, 0], ['may1', .85, .46, .11, -7, 0], ['may3', .05, .72, .3, 24, 1], ['may2', .55, .66, .17, -19, 1]];
   const HE = { ...Object.fromEntries(luLoai('luoi').map(f => [f.id, { m: f.m, max: f.max, wt: f.wt }])), ldphuong: { m: 300, max: 1, wt: 2 } }; // boss: he so 300 nhu bang boss trong dev, trong so va max rieng cua tro nay (dong bo voi dev/xathan-may-chu.js)
   // Hinh: [so cot, so khung, khung/giay, o rong, o cao, phan o ma con vat chiem theo rong va cao]
-  const DAI = { ...window.XATHAN_DAI, phuong: [6, 36, 22, 270, 372, .94, .86], rua: [4, 16, 12, 424, 424, .88, .76], ho: [4, 16, 12, 424, 424, .86, .84], rong: [4, 16, 11, 424, 424, .88, .86], ldphuong: [4, 8, 12, 336, 378, .9, .86], tuoc: [4, 16, 12, 424, 328, .9, .86], coc: [4, 16, 10, 424, 424, .86, .84] };
+  const DAI = { ...window.XATHAN_DAI, phuong: [6, 36, 22, 270, 372, .94, .86], rua: [4, 16, 12, 424, 424, .88, .76], ho: [4, 16, 12, 424, 424, .86, .84], rong: [4, 16, 11, 424, 424, .88, .86], ldphuong: [4, 7, 12, 336, 378, .9, .86], tuoc: [4, 16, 12, 424, 328, .9, .86], coc: [4, 16, 10, 424, 424, .86, .84] };
   const LOAT = 40, CHO = 60, TU = 100;
   const tile = () => window.tile?.(ID) ?? LU_RTP; // cung bieu thuc voi luChet o may chu (g/luoi.js)
-  const tiGui = () => luLoai('luoi').map(f => tile() * 1000 / f.m);
+  // 13 loai theo dung thu tu may chu (luLoai('xathan') trong dev/xathan-may-chu.js): 12 cho cua Me Luoi Day roi boss phuong hoang.
+  // Moi muc = luChet cua may chu: muc rieng cua loai (caChet) neu co, khong thi tile() * 1000 / he so. Sai thu tu hay thieu loai la may chu tra 400.
+  const THU = [...luLoai('luoi').map(f => f.id), 'ldphuong'];
+  const tiGui = () => THU.map(id => window.caChet?.(ID, id) ?? tile() * 1000 / HE[id].m);
+  window.XATHAN_TI = { tiGui, THU }; // de test/xathan-sua-review.test.js kiem tiGui so voi may chu
   const giamDong = () => still() || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dh = () => window.DH?.cfg() ?? { hat: 1, tiet: 0, tro: 60 };
   const ngau = (a, b) => a + Math.random() * (b - a), kep = (v, a, b) => Math.max(a, Math.min(b, v));

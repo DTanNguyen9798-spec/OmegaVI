@@ -13,6 +13,6 @@ function dangKy() {
   hopLuat(`LU_VUNG.xathan = { ten: 'Xạ Thần', thu: 'xathan', muoiHai: 1, loai: ${JSON.stringify([...LOAI_XA_GOC, ['ldphuong', 'Phượng hoàng lửa', 220, { m: 300, wt: 2, max: 1, spd: 30, n: 1 }]])} }`);
   hopLuat(`TILE.caThem('xathan')`); // dang ky muc tra cho TILE.ap (g/tile.js): khong co thi muc rieng cua nguoi choi bi bo qua, ban van 95,5
   CA_THEM.add(TRO.id);
-  LUAT.xathan = [150]; // soi.js: thang cao nhat mot van, nhu cac tro ban ca
+  LUAT.xathan = [300]; // soi.js: thang cao nhat mot van, nhu cac tro ban ca
 }
 module.exports = { TEP, TRO, dangKy };
