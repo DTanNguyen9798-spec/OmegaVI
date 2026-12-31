@@ -44,6 +44,9 @@ function dongGoi(ra) {
       manh.at(-1)[`assets/generated/${d}/lop/${f}`] = u; dai += u.length;
     }
   }
+  for (const d of fs.readdirSync(path.join(goc, 'hieuung')).sort()) for (const f of fs.readdirSync(path.join(goc, 'hieuung', d)).sort()) { // hinh hieu ung dung chung (dev/hieuung-ban.js)
+    const k = `assets/generated/hieuung/${d}/${f}`; manh.at(-1)[k] = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, k)).toString('base64');
+  }
   const tepAnh = manh.map((m, i) => { const f = `goi-anh${i + 1}.js`; ghi(f, `Object.assign(GOI, ${JSON.stringify(m)});\n`); return f; });
   ghi('goi.js', `const GOI = {};
 (() => {
@@ -67,6 +70,7 @@ function dongGoi(ra) {
   ghi('dev/choi.js', doc('g/choi.js')); // giu duong dan cu trong goi
   chep('dev/thangvan.js'); chep('dev/thangvan.css'); // hieu ung thang van chung, nap sau cung
   chep('dev/slotkhung.js'); chep('dev/slotkhung.css'); // khung tro quay man ngang
+  chep('dev/hieuung-ban.js'); // hieu ung ban sung dung chung
   chep('dev/xeban.css'); // mau rieng cua khongchien, thietgiap
   chep('dev/chuga.js'); chep('dev/chuga.css'); ghi('dev/chuga/khung-hu.webp', fs.readFileSync(path.join(ROOT, 'dev/chuga/khung-hu.webp'))); for (const f of ['bach-tuoc', 'ca-nha-tang', 'chia-aodai', 'chia-do', 'coc-vang', 'logo-me-luoi']) ghi(`dev/chuga/${f}.webp`, fs.readFileSync(path.join(ROOT, `assets/generated/chuga/${f}.webp`))); // hinh chu du an gui
 for (const [dich, nguon] of [['chia-ao-do', 'co-gai-ao-do'], ['chia-vay-do', 'co-gai-vay-do'], ['linh-quy', 'huyen-quy'], ['linh-ho', 'ngan-ho'], ['linh-rong', 'hoang-long'], ['linh-phuong', 'phuong-bay'], ['linh-phuong-dung', 'phuong-dung']]) ghi(`dev/chuga/${dich}.webp`, fs.readFileSync(path.join(ROOT, `assets/generated/chuga/linh/${nguon}.webp`))); // hinh linh thu, nguoi chia moi
@@ -76,7 +80,7 @@ for (const [dich, nguon] of [['chia-ao-do', 'co-gai-ao-do'], ['chia-vay-do', 'co
 
   trang = sua(trang, '<script src="g/en.js">', anh + '<script src="g/en.js">');
   trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
-  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '<link rel="stylesheet" href="dev/slotkhung.css">' + the('dev/slotkhung.js') + '<link rel="stylesheet" href="dev/xeban.css"><link rel="stylesheet" href="dev/khungman.css"><link rel="stylesheet" href="dev/chuga.css">' + the('dev/chuga.js') + '<link rel="stylesheet" href="dev/sanhmoi.css">' + the('dev/sanhmoi.js') + '</body>');
+  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/hieuung-ban.js', 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '<link rel="stylesheet" href="dev/slotkhung.css">' + the('dev/slotkhung.js') + '<link rel="stylesheet" href="dev/xeban.css"><link rel="stylesheet" href="dev/khungman.css"><link rel="stylesheet" href="dev/chuga.css">' + the('dev/chuga.js') + '<link rel="stylesheet" href="dev/sanhmoi.css">' + the('dev/sanhmoi.js') + '</body>');
   ghi('index.html', trang);
   qt = sua(qt, '<html lang="vi">', '<html lang="vi" data-api data-moi="DEV">');
   qt = sua(qt, '<script src="admin.js">', anh + ['may', 'bc-gialap', 'quantri-tinh', 'kichban', 'thu'].map(f => the(`dev/${f}.js`)).join('') + '<script src="admin.js">');

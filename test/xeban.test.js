@@ -44,15 +44,17 @@ test('số liệu trong g/luoi.js khớp nguon/xe.json; đủ ảnh, đủ khung
 });
 test('loài mới (biến thể hình): mỗi trò ít nhất năm, đủ ảnh, giữ nguyên id, hệ số, tỉ lệ và số con của loài gốc', () => {
   const g = fresh(), J = JSON.parse(fs.readFileSync(path.join(A, 'nguon/bienthe.json'), 'utf8')), bt = plain(g.run('LU_BIENTHE')), ten = [];
-  assert.deepEqual(Object.keys(bt), ['luoi', ...XE]);
+  const CA = ['luoi', 'vucsau', 'sanquai', 'bangcuc'];
+  assert.deepEqual(Object.keys(bt).sort(), [...CA, ...XE].sort());
   for (const [vung, m] of Object.entries(bt)) {
     const goc = plain(g.run(`luLoai('${vung}').map(f => f.id)`)), ds = Object.values(m).flat();
     assert.ok(ds.length >= 5, vung);
     for (const k of Object.keys(m)) assert.ok(goc.includes(k), `${vung} ${k}`);
     for (const [h, name, len] of ds) {
       ten.push(h, name); assert.ok(len > 0 && !goc.includes(h), h);
-      const tr = vung === 'luoi' ? false : g.run(`!!LU_XE.${h}.tr`), xi = vung === 'luoi' ? false : g.run(`!!LU_XE.${h}.xi`), thu = vung === 'luoi' ? 'cadev' : vung, a = plain(g.run(`LU_ANH.${h}`));
-      assert.deepEqual(a, J[h].anh, h); if (vung === 'luoi') assert.ok(a[0] >= 30, h);
+      const ca = CA.includes(vung), tr = ca ? false : g.run(`!!LU_XE.${h}.tr`), xi = ca ? false : g.run(`!!LU_XE.${h}.xi`), thu = ca ? 'cadev' : vung, a = plain(g.run(`LU_ANH.${h}`));
+      assert.deepEqual(a, J[h].anh, h); if (ca) assert.ok(a[0] >= 30, h);
+      if (ca) for (const u of ['n', 'h']) if (J[h + u]) { assert.deepEqual(plain(g.run(`LU_ANH.${h + u}`)), J[h + u].anh, h + u); assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u); assert.deepEqual(J[h + u].anh.slice(2), a.slice(2), h + u); }
       for (const u of ['', 'b', ...(tr ? ['t'] : []), ...(xi ? ['x'] : [])]) assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u);
       const [w, cao] = co(`${thu}/lop/${h}.webp`); assert.equal(w % a[1] + cao % Math.ceil(a[0] / a[1]), 0, h);
     }
