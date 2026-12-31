@@ -3,10 +3,10 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const A = path.join(__dirname, '../assets/generated'), fresh = () => load('g/luoi.js'), plain = v => JSON.parse(JSON.stringify(v));
 const XE = ['khongchien', 'thietgiap'];
 
-test('mười hai loại mỗi trò, cùng hệ số, tốc độ, mật độ, độ hay ra với Mẻ Lưới Đầy', () => {
+test('mười hai loại đầu mỗi trò, cùng hệ số, tốc độ, mật độ, độ hay ra với Mẻ Lưới Đầy; loài thứ mười ba trở đi là boss (test/luoi-boss.test.js)', () => {
   const g = fresh(), goc = plain(g.run("luLoai('luoi').map(f => [f.m, f.spd, f.n, f.max, f.wt])"));
   assert.equal(goc.length, 12);
-  for (const id of XE) assert.deepEqual(plain(g.run(`luLoai('${id}').map(f => [f.m, f.spd, f.n, f.max, f.wt])`)), goc, id);
+  for (const id of XE) assert.deepEqual(plain(g.run(`luLoai('${id}').slice(0, 12).map(f => [f.m, f.spd, f.n, f.max, f.wt])`)), goc, id);
   const ten = plain(g.run('Object.keys(LU_VUNG).flatMap(id => luLoai(id).map(f => [f.id, f.name]))'));
   assert.equal(new Set(ten.map(t => t[0])).size, ten.length); assert.equal(new Set(ten.map(t => t[1])).size, ten.length);
 });
@@ -14,12 +14,12 @@ test('tỉ lệ trả bằng trò cá: quét hết số rút, mỗi loại đún
   const g = fresh(), dem = (id, bat) => plain(g.run(`(luVg = '${id}', luLoai().map(f => { let n = 0; for (let i = 0; i < 1000 * f.m; i++) n += luRoll(f.m, () => i, f.id, ${bat}); return [f.m, luChet(f), n]; }))`));
   for (const bat of [1, 2]) {
     const goc = dem('luoi', bat);
-    for (const id of XE) assert.deepEqual(dem(id, bat), goc, `${id} ${bat}`);
+    for (const id of XE) { const d = dem(id, bat); assert.deepEqual(d.slice(0, 12), goc, `${id} ${bat}`); if (bat === 1) assert.ok(d.every(x => x[2] === 955), `${id} boss`); }
   }
   assert.ok(dem('luoi', 1).every(x => x[2] === 955));
 });
 test('cùng một chuỗi viên bắn, cùng số rút: chip của trò xe và trò cá đi y như nhau', () => {
-  const choi = id => plain(fresh().run(`luVg = '${id}'; let k = 0; const r = n => (k += 7919) % n, ds = luLoai();
+  const choi = id => plain(fresh().run(`luVg = '${id}'; let k = 0; const r = n => (k += 7919) % n, ds = luLoai().slice(0, 12);
     const ra = []; for (let i = 0; i < 600; i++) { const b = LU_BETS[i % 8]; luShoot(b); ra.push(i % 11 ? luHit(b, ds[i % ds.length], r) : (luRefund(b), -1), w.chip); }
     ra.push(luCur().bet, luCur().back, w.live.luoi === undefined || '${id}' === 'luoi'); ra;`));
   const goc = choi('luoi');
@@ -30,7 +30,7 @@ const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('la
 test('số liệu trong g/luoi.js khớp nguon/xe.json; đủ ảnh, đủ khung, đủ điểm ảnh cho màn máy tính', () => {
   const g = fresh(), J = JSON.parse(fs.readFileSync(path.join(A, 'nguon/xe.json'), 'utf8'));
   let nang = 0;
-  for (const id of XE) for (const f of plain(g.run(`luLoai('${id}')`))) {
+  for (const id of XE) for (const f of plain(g.run(`luLoai('${id}')`)).filter(f => !f.id.startsWith('ld'))) {
     const j = J[f.id], m = plain(g.run(`LU_ANH.${f.id}`)), x = plain(g.run(`LU_XE.${f.id}`));
     assert.deepEqual(m, j.anh, f.id);
     for (const k of ['q', 'l', 's', 'bui', 't', 'tr', 'xi']) assert.deepEqual(x[k], j[k], `${f.id} ${k}`);

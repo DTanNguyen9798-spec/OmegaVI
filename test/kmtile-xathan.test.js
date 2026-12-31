@@ -30,10 +30,10 @@ async function mo(t) {
   return { goi, app, store: { q: app.q }, cau, congKm };
 }
 
-test('bang tra Xa Than: 12 cho he so cua Me Luoi Day, va ban chung 95,5 (khong tu dat)', async t => {
+test('bang tra Xa Than: 12 cho he so cua Me Luoi Day cong boss phuong hoang, va ban chung 95,5 (khong tu dat)', async t => {
   await mo(t);
   const he = HE(), { KHONG_DOI, MUC90 } = TIS();
-  assert.equal(he.length, 12);
+  assert.equal(he.length, 13); assert.equal(he[12], 300); // 12 cho nhu Me Luoi Day, cong boss phuong hoang he so 300 (test/luoi-boss.test.js)
   assert.equal(JSON.parse(L(`JSON.stringify(TILE.TRO.xathan ? 'co' : 'thieu')`)), 'co');
   assert.deepEqual(KHONG_DOI, he.map(m => 955 * 1000 / m));
   assert.deepEqual(MUC90, he.map(m => 900 * 1000 / m));

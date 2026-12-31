@@ -47,7 +47,7 @@ test('bang chon sung: di qua moi muc dan cua cac sanh, doi sanh khi can, khong d
 });
 
 test('bang he so moi vung giu nguyen: lam dong ca chi doi so con moi dan', () => {
-  const r = chay(`return Object.fromEntries(Object.keys(LU_VUNG).map(v => [v, luLoai(v).map(f => [f.m, luChet(f)])]));`);
+  const r = chay(`return Object.fromEntries(Object.keys(LU_VUNG).map(v => [v, luLoai(v).filter(f => !f.boss).map(f => [f.m, luChet(f)])]));`); // boss: test/luoi-boss.test.js
   const he = { luoi: [2, 2, 3, 3, 5, 8, 12, 20, 30, 45, 70, 150] };
   for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai']) {
     assert.deepEqual(r[v].map(x => x[0]).sort((a, b) => a - b), he[v] || [2, 3, 5, 8, 12, 20, 30, 45, 70, 150], v);

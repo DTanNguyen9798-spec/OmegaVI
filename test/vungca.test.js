@@ -9,16 +9,16 @@ test('tam vung (sau vung nuoc, vung troi, chien truong), moi vung mo duoc nhu mo
 test('moi vung giu dung he so, toc do, mat do cua bang goc', () => {
   const g = fresh(), goc = plain(g.run('LU_FISH'));
   for (const id of VUNG.slice(1, 6)) { // khongchien, thietgiap chia 12 loai nhu luoi: test/xeban.test.js
-    const l = plain(g.run(`luLoai('${id}')`)); assert.equal(l.length, 10, id);
+    const l = plain(g.run(`luLoai('${id}').filter(f => !f.boss)`)); assert.equal(l.length, 10, id); // boss (f.boss) co bai rieng: test/luoi-boss.test.js
     l.forEach((f, i) => { for (const k of id === 'sanquai' ? ['m', 'spd'] : ['m', 'spd', 'n', 'max', 'wt']) assert.equal(f[k], goc[i][k], `${id} ${f.id} ${k}`); });
   }
   const v = plain(g.run('luLoai("luoi")')); // vinh ca tach doi hai loai nho, tong luot va he so khong doi
   for (const m of [2, 3]) assert.equal(v.filter(f => f.m === m).reduce((a, f) => a + f.wt, 0), goc.find(f => f.m === m).wt);
 });
 test('San Thuy Quai: it ca nho, nhieu con to, trum ra day hon; he so, ti le bat va muc tra moi vien y nhu cac vung khac', () => {
-  const g = fresh(), l = plain(g.run("luLoai('sanquai')")), goc = plain(g.run("luLoai('vucsau')")), phan = (ds, dk) => ds.filter(dk).reduce((a, f) => a + f.wt, 0) / ds.reduce((a, f) => a + f.wt, 0);
+  const g = fresh(), l = plain(g.run("luLoai('sanquai')")), goc = plain(g.run("luLoai('vucsau').filter(f => !f.boss)")), phan = (ds, dk) => ds.filter(dk).reduce((a, f) => a + f.wt, 0) / ds.reduce((a, f) => a + f.wt, 0);
   assert.ok(phan(l, f => f.m >= 12) > .55 && phan(goc, f => f.m >= 12) < .3, 'phan luot cua con x12 tro len'); assert.ok(l.reduce((a, f) => a + f.len, 0) > goc.reduce((a, f) => a + f.len, 0));
-  assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => [f.m, luChet(f), luTile()]))")), plain(g.run("(luVg = 'vucsau', luLoai().map(f => [f.m, luChet(f), luTile()]))")));
+  assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => [f.m, luChet(f), luTile()]))")), plain(g.run("(luVg = 'vucsau', luLoai().filter(f => !f.boss).map(f => [f.m, luChet(f), luTile()]))")));
   assert.ok(g.run("LU_VUNG.sanquai.nhipTrum[1] < 30 && (luVg = 'sanquai', luTran(5e5)) < (luVg = 'vucsau', luTran(5e5))"));
   // quay het moi so rut: dung 955/1000 cho tung con, moi muc dan
   assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => { let n = 0; for (let i = 0; i < 1000 * f.m; i++) n += luRoll(f.m, () => i, f.id); return n; }))")), l.map(() => 955));
@@ -42,7 +42,8 @@ test('vung da len sanh phai du hinh va bang khung', () => {
   const ids = new Set([...fs.readFileSync(path.join(R, 'config.js'), 'utf8').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1])), g = fresh();
   for (const id of VUNG.filter(v => ids.has(v))) {
     const { thu, ds } = plain(g.run(`({ thu: LU_VUNG.${id}.thu, ds: luLoai('${id}').map(f => f.id).map(i => [i, LU_ANH[i], LU_QUANG.includes(i)]) })`));
-    const co = n => { const f = path.join(R, 'assets/generated', thu, 'lop', n + '.webp'); assert.ok(fs.existsSync(f), `${thu}/${n}`); return fs.statSync(f).size; };
+    // boss: tep o cadev (DEV), xem test/luoi-boss.test.js
+    const co = n => { const f = path.join(R, 'assets/generated', n.startsWith('ld') ? 'cadev' : thu, 'lop', n + '.webp'); assert.ok(fs.existsSync(f), `${thu}/${n}`); return fs.statSync(f).size; };
     let tong = co('nenngang') + co('nendoc');
     for (const [i, m, q] of ds) { assert.equal(m?.length, 6, i); tong += co(i) + co(i + 'b') + (q ? co(i + 'q') : 0); }
     assert.ok(tong < 5e6, `${id} ${tong}`);

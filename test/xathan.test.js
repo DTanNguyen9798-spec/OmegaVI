@@ -31,8 +31,10 @@ test('bảng hệ số và tỉ lệ bắt y hệt Mẻ Lưới Đầy, không t
   await mo(t, taoDev);
   assert.ok(CA_THEM.has('xathan')); assert.ok(!CA_TRO.includes('xathan'));
   const bang = id => JSON.parse(L(`(() => { luVg = '${id}'; try { return JSON.stringify([luLoai().map(f => [f.id, f.m, f.max, f.wt]), luLoai().map(luChet), luSanhDs().flatMap(s => s.muc)]); } finally { luVg = 'luoi'; } })()`));
-  assert.deepEqual(bang('xathan'), bang('luoi'));
-  assert.equal(bang('xathan')[0].length, 12);
+  // 12 cho dau nhu Me Luoi Day; sau do la boss phuong hoang (test/luoi-boss.test.js)
+  const xa = bang('xathan'), luoi = bang('luoi');
+  assert.deepEqual(xa[0].slice(0, 12), luoi[0]); assert.deepEqual(xa[1].slice(0, 12), luoi[1]); assert.deepEqual(xa[2], luoi[2]);
+  assert.equal(xa[0].length, 13); assert.deepEqual(xa[0][12], ['ldphuong', 300, 1, 2]);
   // Moi cho cua bang deu co mot muc tieu tren san, va khong thua cho nao
   const ma = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8');
   for (const [id] of bang('xathan')[0]) assert.match(ma, new RegExp(`\\b${id}: V\\(`), id);
