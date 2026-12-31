@@ -118,3 +118,7 @@ Chủ dự án chốt 30/12: bản DEV không gắn nhãn máy; LIVE phải có 
 
 - `node dev.js --dienthoai` mở thêm một cửa ở địa chỉ mạng nội bộ (`dev/dienthoai.js`): chỉ đường có tên trong danh sách, chỉ tài khoản thử, có mã đổi mỗi lần chạy. Máy chủ DEV vẫn chỉ nghe 127.0.0.1; gói LIVE không có gì của chế độ này.
 - Sau review: mỗi máy tối đa 40 kết nối, đổi tài khoản và đăng xuất tính vào giới hạn tốc độ, bỏ qua card NordLynx.
+
+## Quyền dùng hình AI (31/12)
+
+- Chủ dự án xác nhận mọi hình trong `assets/generated/` và `D:\Code\tank` do chính họ tạo, nên không cần rà quyền hình AI trước khi lên LIVE. Dấu sao ✦ và chữ JACKPOT vẫn được xử lý theo yêu cầu riêng về giao diện, không phải vì quyền.
