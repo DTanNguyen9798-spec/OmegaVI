@@ -43,7 +43,7 @@
 .hu-chong i{width:28px;height:11px;margin-bottom:-6px;box-shadow:0 1px 0 #000a}
 .hu-chip{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:0 0 0 1px var(--hu2),0 3px 5px #0009}
 .hu-tong.nho b{padding:0 3px}
-.hu-tong.nho .hu-chong{display:none}
+.hu-tong.nho .hu-chong,.hu-tong.det .hu-chong{display:none}
 .hu-tong.thua{opacity:.35;transition:opacity .5s .5s}
 .hu-tong.an b{color:#fff;text-shadow:0 2px 4px #000,0 0 10px var(--hu2),0 0 22px var(--hu2),0 0 40px var(--hu2)}
 .hu-an{position:absolute;border-radius:14px;box-shadow:0 0 0 2px var(--hu2),0 0 22px 6px var(--hu2),inset 0 0 26px var(--hu2);animation:huAn .7s ease-in-out infinite alternate;text-decoration:none}
@@ -101,6 +101,7 @@
   #dlg.g-xocdia.bc-chung:not(#_) #body>.vls{grid-row:7;grid-column:1/3;justify-self:end;align-self:center;margin:0}
   #dlg.g-xocdia.bc-chung:not(#_) #body>.cs-cam{grid-row:7;grid-column:3/5;align-self:center;margin:0}
   #dlg.g-xocdia.bc-chung:not(#_) #body>.rule{grid-row:8}
+  #dlg.g-xocdia.bc-chung:not(#_) #body>.rule.hu-chu{grid-row:9}
 }
 @media(max-width:699px) and (orientation:portrait){
   #dlg.g-xocdia.bc-chung:not(#_) #body{--d:clamp(96px,calc(100dvh - var(--db,0px) - 690px),150px);row-gap:4px}
@@ -117,6 +118,7 @@
   #dlg.g-xocdia.bc-chung:not(#_) #body>.cs-cam{grid-row:11;margin:0}
   #dlg.g-xocdia.bc-chung:not(#_) #body>p:not(.msg,.rule){grid-row:12;line-height:18px}
   #dlg.g-xocdia.bc-chung:not(#_) #body>.rule{grid-row:13;font-size:10px;line-height:12px}
+  #dlg.g-xocdia.bc-chung:not(#_) #body>.rule.hu-chu{grid-row:14}
 }
 @media(max-height:500px) and (orientation:landscape){
   #dlg.g-xocdia.bc-chung:not(#_){padding:4px 8px}
@@ -157,6 +159,37 @@
 }
 /* Tai Xiu dien thoai ngang: khong con dong trong cho ten tro (bang ban nam dung cho do), bang thu thanh mot dong */
 @media(max-height:500px) and (orientation:landscape){#dlg.g-taixiu.bc-vong:not(#_) #body>h2{visibility:hidden}#dlg.g-taixiu.bc-vong:not(#_) #body .bc-ban{top:12px;left:120px;width:max-content;max-width:calc(100% - 420px);white-space:nowrap;overflow:hidden;padding:2px 10px}#dlg.g-taixiu.bc-vong:not(#_) .bc-ban .bc-dau{flex-wrap:nowrap}#dlg.g-taixiu.bc-vong:not(#_) .bc-ban .bc-muc{display:none}}
+/* Banh Xe Vinh man may tinh thap (1280x720): bang ban mot dong, banh xe nho lai de hang Do, Den, Chan, Le nam tren thanh chip (con thay tong cuoc) */
+@media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:501px) and (max-height:820px){
+  #dlg.g-roulette.bc-chung #body .bc-ban{padding:3px 10px}
+  #dlg.g-roulette.bc-chung .bc-ban .bc-hu{display:none}
+  #dlg.g-roulette.bc-chung .bc-ban ul{display:flex;gap:14px;max-height:18px;margin:0;overflow:hidden}
+  #dlg.g-roulette.bc-chung .bc-ban li{flex:none}
+  #dlg.g-roulette.bc-chung .bn-wheelbox{width:160px;height:160px}
+}
+/* Dien thoai ngang: chu May doan xuong dong van nam gon trong nut; bang ban Lo To tranh nut dong */
+@media(max-height:500px) and (orientation:landscape){
+  #dlg.bc-chung #body .bc-chip button.bc-doan{flex:0 0 auto;min-width:58px;max-width:64px;padding:0 3px;font-size:10px;line-height:1.1;white-space:normal}
+  #dlg.g-loto.bc-vong:not(#_) #body .bc-ban{left:auto;right:74px}
+  /* Baccarat: bang ban chi con hai dong dau, khong de len dong ho dem giua ban */
+  #dlg.g-baccarat .bnc>.bc-ban{padding:2px 8px;font-size:11px;line-height:14px}
+  #dlg.g-baccarat .bnc>.bc-ban .bc-dau{gap:1px 6px}
+  #dlg.g-baccarat .bnc>.bc-ban :is(.bc-hu,.bc-muc,ul){display:none}
+  /* Sicbo: bang ban gon hai dong de hang Gap doi, Lac, Dat lai khong tut duoi mep */
+  #dlg.g-sicbo.bc-chung:not(#_) #body .bc-ban{margin:0;padding:2px 8px;line-height:15px;font-size:12px}
+  #dlg.g-sicbo.bc-chung:not(#_) .bc-ban :is(.bc-hu,ul){display:none}
+}
+/* Dien thoai doc: nut May doan khong tran khoi vien, bang ban cua Dua Thu va Lo To chua cho nut chat */
+@media(max-width:560px) and (orientation:portrait){
+  #dlg.bc-vong #body .bc-chip.chips button.bc-doan{flex:0 0 auto;min-width:58px;max-width:64px;padding:0 3px;font-size:10px;line-height:1.1;white-space:normal}
+  #dlg.g-duathu.bc-vong:not(#_) #body .bc-ban,#dlg.g-loto.bc-vong:not(#_) #body .bc-ban{margin-right:46px}
+  #dlg.bc-vong #body .bc-chip.chips{gap:3px}
+  /* Baccarat, Rong Ho: May doan nam chung hang chip, khong day hang chip len che o cuoc */
+  #dlg.bc-chung .bnc .bc-chip{gap:4px}
+  #dlg.bc-chung .bnc .bc-chip button.bc-doan{flex:0 0 auto;min-width:56px;max-width:62px;padding:0 3px;font-size:10px;line-height:1.1;white-space:normal}
+  #dlg.bc-vong:not(#_) #body .bc-chip.chips button[data-bcchip]{width:42px;height:42px;min-width:40px;min-height:42px;flex:0 1 42px}
+  #dlg.bc-vong:not(#_) #body .bc-chip.chips button:not([data-bcchip],.bc-doan){min-width:36px;padding:0 4px}
+}
 /* May doan cua: nut ruc, phong to thu nho va toa sang (nhip 0,9 giay, khong chop) */
 .bc-chip button.bc-doan{position:relative;min-width:132px;border:0;background:linear-gradient(100deg,#ff2a8a,#ff8a00 50%,#ffe23e);color:#2a0030;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 0 #fff8;box-shadow:0 0 14px #ff4fb0,0 0 30px #ff8a00aa;animation:bcDoan .45s ease-in-out infinite alternate}
 .bc-chip button.bc-doan::after{content:'';position:absolute;inset:-4px;border-radius:inherit;border:3px solid #ffe23e;pointer-events:none;animation:bcDoanVong .9s ease-out infinite}

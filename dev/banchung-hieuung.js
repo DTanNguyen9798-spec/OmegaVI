@@ -5,6 +5,7 @@
   const MAU = { longho: ['#ff2a3c', '#ffd23e'], baccarat: ['#00d68f', '#8dffcf'], roulette: ['#ff1f6b', '#ff9ec4'], sicbo: ['#ff8a00', '#ffd23e'], xocdia: ['#c13bff', '#e9b0ff'], taixiu: ['#ff2a3c', '#ffe27a'], baucua: ['#1e90ff', '#8fe0ff'], duathu: ['#7ed321', '#d9ff6a'], loto: ['#ff5a1f', '#ffb37a'] };
   let lop = null, id = '', o = new Map(), dang = 0, raf = 0, demCu = '';
   const nhe = () => document.documentElement.dataset.dohoa === 'nhe';
+  const manNho = () => innerHeight <= 500 || innerWidth <= 560; // dien thoai ngang hoac doc
   const tinh = () => !!w.calm || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
   const gon = v => v < 1e3 ? fmt(v) : v < 1e6 ? `${fmt(Math.floor(v / 100) / 10)}k` : v < 1e9 ? `${fmt(Math.floor(v / 1e5) / 10)}tr` : `${fmt(Math.floor(v / 1e8) / 10)}tỷ`;
   const oCua = k => document.querySelector(`#body [data-bn="${k}"], #body [data-sb="${k}"], #body [data-xd="${k}"], #body [data-bcc="${k}"]`);
@@ -84,7 +85,7 @@
   }
   // So cang lon chu cang to (co tran), va khong rong hon o: khong vua thi viet gon (tr, ty)
   function coChu(v, r) {
-    const day = fmt(v.hien), nho = r.width < 64, to = Math.min(nho ? 15 : r.height < 150 ? 24 : 56, Math.max(15, r.height * .3), 16 + 6.5 * Math.max(0, Math.log10(v.hien || 1) - 2));
+    const day = fmt(v.hien), nho = r.width < 64, to = Math.min(nho ? 15 : r.height < 70 && r.width >= 170 ? 12 : manNho() ? r.height < 200 ? 16 : 30 : r.height < 150 ? 24 : 56, Math.max(15, r.height * .3), 16 + 6.5 * Math.max(0, Math.log10(v.hien || 1) - 2));
     const rong = Math.max(44, r.width * (nho ? 1.1 : .96)) - 14, chu = day.length * to * .56 <= rong ? day : gon(v.hien);
     const px = Math.round(Math.max(10, Math.min(to, rong / (chu.length * .56)))) + 'px';
     if (v.so.textContent !== chu) v.so.textContent = chu;
@@ -101,9 +102,10 @@
       // O thuong: chong chip nam vat qua mep duoi, khong che chu trong o. Ni Rong Ho (SVG): nam o cho trong quanh chu
       // O cao: tong ca ban nam trong dau o (day o danh cho "Ban dat"); o thap: vat qua mep tren
       const svg = !!oCua(k).ownerSVGElement, cao = r.height >= 150, y = svg ? (k === 'h' ? r.bottom + 20 : r.top + 32) : cao ? r.top + 6 : Math.min(r.bottom, bo?.bottom ?? r.bottom);
-      v.e.classList.toggle('nho', r.width < 64); v.e.classList.toggle('thap', !cao && !svg);
+      v.e.classList.toggle('nho', r.width < 64); v.e.classList.toggle('thap', !cao && !svg); const thapMan = innerHeight <= 500, hep = manNho(), ben = !svg && r.height < 70 && r.width >= 170; // dien thoai: so nho, khong tran ra ngoai o; o det ma rong: so nam ben phai, chua ten cua
+      v.e.classList.toggle('det', !svg && (r.height < 70 || hep && r.height < 200)); // o det: chong chip cao se de len ten cua
       v.r = r; coChu(v, r);
-      const cho = `translate(${Math.round(r.left + r.width / 2)}px,${Math.round(y)}px) translate(-50%,${svg ? -100 : cao ? r.height < 260 ? -45 : 0 : -60}%)`; if (v.cho !== cho) v.e.style.transform = v.cho = cho; // chi ghi khi doi cho
+      const cho = ben ? `translate(${Math.round(r.right - 3)}px,${Math.round(r.top + r.height / 2)}px) translate(-100%,-50%)` : `translate(${Math.round(r.left + r.width / 2)}px,${Math.round(y)}px) translate(-50%,${svg ? -100 : cao ? hep && r.height < 200 ? thapMan ? -8 : -35 : r.height < 260 && !thapMan ? -45 : 0 : r.height >= 70 ? -85 : hep ? -75 : -60}%)`; if (v.cho !== cho) v.e.style.transform = v.cho = cho; // chi ghi khi doi cho
     }
   }
   function chay() {

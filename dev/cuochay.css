@@ -85,3 +85,9 @@
 #dlg.cuochay #body .bc-chip button[data-bcchip]:nth-child(5){--m:#7a2ab8}
 #dlg.cuochay #body .bc-chip button[data-bcchip][aria-pressed=true]{box-shadow:0 0 0 3px #fff3b0,0 0 18px 7px #ffb52e}
 @media(max-height:500px) and (orientation:landscape){#dlg.cuochay #body .bc-chip button[data-bcchip]{width:40px;height:40px;min-width:40px;min-height:40px;font-size:12px}}
+/* Xi Dach dien thoai ngang: thanh Thu ket qua khong chiem them mot hang (no day day ban xuong duoi mep), o "Ban dat" xuong dong khi het cho */
+@media(max-height:500px) and (orientation:landscape){
+  #dlg.g-xidach>#devBang:not(:empty){margin-bottom:-50px}
+  #dlg.g-xidach #body>h2+p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;width:fit-content;max-width:100%}
+  #dlg.g-xidach .ch-dat{margin-left:0}
+}
