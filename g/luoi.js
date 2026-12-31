@@ -1472,8 +1472,9 @@ function luRongSet(c) { // than long lam bi ban thi phun tia set tu mieng (chi l
   if (q?.naturalWidth && luTiet() < 2) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15, vay); c.globalAlpha = a; }
   let hinh = img, tn = ten, pha = f.pha;
   /*{DEV*/if (sp.hinh) [hinh, tn, pha] = luTuThe(f, ten, img);
-  /*LIVE:}*/luKhung(c, hinh, LU_ANH[tn], pha, k, uon, .7, vay, tron && !tn.endsWith('h'));
-  if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(tn, hinh); c.globalAlpha *= (f.dead ? .6 : sp.m >= 20 ? .28 : .5) * (tn.endsWith('h') ? .5 : 1); luKhung(c, i, LU_ANH[tn], pha, k, uon, .7, vay); }
+  const tuThe = !!sp.hinh && tn.endsWith('h'); // chi bien the DEV (sp.hinh) moi co duoi h; ca goc nhu ocanh, xanh, ech khong duoc tinh
+  /*LIVE:}*/luKhung(c, hinh, LU_ANH[tn], pha, k, uon, .7, vay, tron && !tuThe);
+  if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(tn, hinh); c.globalAlpha *= (f.dead ? .6 : sp.m >= 20 ? .28 : .5) * (tuThe ? .5 : 1); luKhung(c, i, LU_ANH[tn], pha, k, uon, .7, vay); }
   c.restore();
 }
 // Ca gia tri cao: tia sang quay va quang mau phia sau, hat sang va sao lap lanh phia truoc. Hang cang cao cang nhieu lop
