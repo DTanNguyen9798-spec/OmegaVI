@@ -117,7 +117,7 @@ test('sanh cho dien thoai: khong con the nao tro toi tep bi chan, moi tep con la
   const vm = require('node:vm'), hop = { crypto: { getRandomValues: x => crypto.getRandomValues(x) }, Uint8Array, addEventListener() {} }, ma = (await a.g('GET', '/dienthoai.js', { cookie })).text; vm.runInNewContext(ma, hop);
   for (let i = 0; i < 50; i++) assert.match(hop.crypto.randomUUID(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/); // http://<ip> khong co san crypto.randomUUID
   for (const f of l) { assert.ok(TEP.has(f), f); assert.equal((await a.g('GET', f, { cookie })).st, 200, f); }
-  for (const f of ['/dev/choi.js', '/g/net.js', '/dev/banchung.js', '/dev/phong-web.js']) assert.ok(l.includes(f), f); assert.doesNotMatch(s.text, /kichban|dev\/(sanh|ban|banbai|khung)\.js|quansat|"toi"/);
+  for (const f of ['/dev/choi.js', '/g/net.js', '/dev/banchung.js', '/dev/phong-web.js', '/dev/sanhmoi.js', '/dev/sanhmoi.css']) assert.ok(l.includes(f), f); assert.doesNotMatch(s.text, /kichban|dev\/(sanh|ban|banbai|khung)\.js|quansat|"toi"/);
   for (const f of TEP) assert.equal((await a.g('GET', f, { cookie })).st, 200, f + ' khong con');
   assert.match(s.h['content-security-policy'], /script-src 'self'/);
 });
