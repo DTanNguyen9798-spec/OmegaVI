@@ -129,3 +129,24 @@ test('quản trị mở được trò; tài khoản máy và bảng khuyến mã
   const r = await goi('api/admin/game', { id: 'bosslon', off: true });
   assert.equal(r.st, 200, r.chu); assert.ok((await goi('api/state')).json.cfg.off.includes('bosslon'));
 });
+
+// Bang boss ve theo window.tile(): khuyen mai (vd. 90) thi ti le hien tren bang va tung boss phai theo, khong ghim 95,5
+function veBang(muc) {
+  const dom = {}, $ = id => dom[id] ||= { style: {}, textContent: '', innerHTML: '', className: '', disabled: false, hidden: false, classList: { add() { }, remove() { } }, addEventListener() { }, getContext() { return null; } };
+  const dl = { PLAY: {}, GAMES: [{ id: 'luoi' }], ART: {}, TILE: { caThem() { } }, LU_SANH: [], luVg: 'luoi' };
+  const win = { tile: () => muc }, src = fs.readFileSync(path.join(R, 'dev/bosslon.js'), 'utf8');
+  new Function('window', 'PLAY', 'GAMES', 'ART', 'TILE', 'LU_SANH', 'luLoai', 'luChet', 'luVg', '$', src)(win, dl.PLAY, dl.GAMES, dl.ART, dl.TILE, dl.LU_SANH, id => ({ id, m: 1 }), f => f.m, 'luoi', $);
+  try { dl.PLAY.bosslon(); } catch { } // canvas khong co trong may thu: chi can phan HTML da ghi vao #body
+  return dom.body.innerHTML;
+}
+
+test('bảng boss theo tile(): mức chung 95,5 và khuyến mãi 90 đều hiện đúng ở dòng nhắc và từng boss', () => {
+  const vi = (x, n = 3) => x.toLocaleString('vi-VN', { maximumFractionDigits: n });
+  const chung = veBang(955), km = veBang(900);
+  assert.match(chung, /Tỉ lệ trả lý thuyết 95,5%\./); assert.doesNotMatch(chung, /Tỉ lệ trả lý thuyết 90%/);
+  assert.match(km, /Tỉ lệ trả lý thuyết 90%\./); assert.doesNotMatch(km, /95,5%/);
+  for (const f of BOSS_LOAI) {
+    assert.ok(km.includes(`mỗi phát ${vi(900 / (1000 * f.m) * 100)}%`), `${f.id} khuyến mãi`);
+    assert.ok(chung.includes(`mỗi phát ${vi(955 / (1000 * f.m) * 100)}%`), `${f.id} chung`);
+  }
+});

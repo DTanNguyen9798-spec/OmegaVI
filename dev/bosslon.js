@@ -42,7 +42,7 @@
     const goc = luLoai;
     luLoai = function (id = luVg) { return id === ID ? BOSS_BANG.map(f => ({ ...f, name: f.ten })) : goc(id); };
   }
-  const chance = m => BOSS_LU_RTP / (1000 * m) * 100; // %: xac suat trung mot phat = LU_RTP / (1000 * he so)
+  const chance = m => tile() / (1000 * m) * 100; // %: xac suat trung mot phat = muc tra (tile, nhu may chu) / (1000 * he so); khong co khuyen mai thi tile() = 955
 
   // ===== Hinh =====
   const anh = {};
@@ -215,7 +215,7 @@
     $('body').innerHTML = `<div class="bsl"><h2>${TEN}</h2>
       <div class="bsl-hud"><span>Chip <b id="bsl-chip">0</b></span><span>Lãi lỗ <b id="bsl-net">0</b></span><span>Phát <b id="bsl-shots">0</b></span><span>Đã hạ <b id="bsl-ha">0</b></span></div>
       <div class="bsl-san"><canvas id="bsl-cv" tabindex="0" role="img" aria-label="Sân boss lớn. Chạm vào boss để bắn; trượt không mất chip."></canvas><div id="bsl-msg" role="status" aria-live="polite"></div>
-        <div id="bsl-bang" hidden><h3>Bảng boss</h3><p>Mỗi phát trúng boss nào thì tốn mức đạn đã chọn, và nếu thắng thì nhận hệ số của boss đó. Trượt không mất chip. Tỉ lệ trả lý thuyết 95,5%.</p>
+        <div id="bsl-bang" hidden><h3>Bảng boss</h3><p>Mỗi phát trúng boss nào thì tốn mức đạn đã chọn, và nếu thắng thì nhận hệ số của boss đó. Trượt không mất chip. Tỉ lệ trả lý thuyết ${(tile() / 10).toLocaleString('vi-VN')}%.</p>
           <ul>${BOSS_BANG.map(f => `<li><span>${f.ten}</span><span>mỗi phát ${chance(f.m).toLocaleString('vi-VN', { maximumFractionDigits: 3 })}%</span><b>×${f.m}</b></li>`).join('')}</ul><button type="button" id="bsl-dong" class="go">Đóng bảng</button></div></div>
       <div class="bsl-thanh"><div class="bsl-mucs" role="group" aria-label="Mức mỗi phát">${ds.map(m => `<button type="button" data-muc="${m}" aria-pressed="${m === bet}">${m >= 1000 ? `${String(m / 1000).replace('.', ',')}K` : m}</button>`).join('')}</div>
         <button type="button" id="bsl-thu" class="go" disabled>Thu thưởng</button><button type="button" id="bsl-xem">Bảng boss</button></div></div>`;
