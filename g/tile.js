@@ -133,7 +133,7 @@ const TILE = (() => {
     const c = ca[id], ds = c && luLoai(id);
     if (!c) return [['Mỗi viên trúng cá', L]];
     return [...(ds.some(f => c[f.id] === undefined) ? [['Con không chỉnh riêng', L]] : []), ...ds.filter(f => c[f.id] !== undefined).map(f => [f.name, f.m * c[f.id] / 1e6])];
-  }/*{DEV*/ /* Vung ca them ngoai GAMES (Xa Than, dev/xathan-may-chu.js, dev/xathan.js): dang ky muc nhu cac vung ca khac de TILE.ap ap muc rieng. Chi DEV */ function caThem(id) { buoc(id, 95.5, p => Math.round(p * 10), L => caCua(id, L)); }/*LIVE:}*/
+  }/*{DEV*/ /* Vung ca them ngoai GAMES (Xa Than, Boss Lon): dang ky muc nhu cac vung ca khac de TILE.ap ap muc rieng; khong bao gio bat no hu. Chi DEV */ /* Client gui hu:null: bat no hu len thi moi phat 400, nen chan han o caThem (nhu tienlen, demla) */ function caThem(id) { if (!CAM_HU.includes(id)) CAM_HU.push(id); buoc(id, 95.5, p => Math.round(p * 10), L => caCua(id, L)); }/*LIVE:}*/
   window.caChet = (id, f) => ca[id]?.[f];
 
   const hop = p => typeof p === 'number' && p >= 85 && p <= 99 && Number.isInteger(p * 2);
@@ -186,7 +186,7 @@ const TILE = (() => {
     khoang: KHOANG,
     ca: Object.fromEntries(Object.keys(TRO).filter(laCa).map(id => [id, { ten: LU_VUNG[id].ten, ds: luLoai(id).map(f => {
       const h = luHinh(f.id), [khung, cot, , , rong, cao] = LU_ANH[h];
-      return { id: f.id, ten: f.name, m: f.m, chung: (nay[id] ?? 95.5) * 1e4 / f.m, min: chetMin(f.m), max: chetMax(f.m), anh: `assets/generated/${LU_VUNG[id].thu}/lop/${h}.webp`, cot, hang: Math.ceil(khung / cot), rong, cao };
+      return { id: f.id, ten: f.name, m: f.m, chung: (nay[id] ?? 95.5) * 1e4 / f.m, min: chetMin(f.m), max: chetMax(f.m), anh: /*{DEV*/h === 'ldphuong' ? `/dev/xathan/${h}.webp` : /*LIVE:}*/`assets/generated/${/*{DEV*/(h.startsWith('ld') ? 'cadev' : id === 'xathan' ? 'ca' : LU_VUNG[id].thu)/*LIVE:LU_VUNG[id].thu}*/}/lop/${h}.webp`, cot, hang: Math.ceil(khung / cot), rong, cao };
     }) }])),
     hu: Object.fromEntries(moiTro().map(id => [id, { goc: traGoc(id), uoc: !TRO[id] }])),
   }));
