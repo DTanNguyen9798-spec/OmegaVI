@@ -29,7 +29,7 @@ def buoc(g, x0, x1, y0, y1, tu=10, den=40):
 
 def xich(tep, vung, ten, rong, lo, mau, so, che=(), mat=7, to=2, cao_than=None):
     """lo: [x0,y0,x1,y1,hang] cho dai xich lo ra; mau: moi hang [x giua khe dau, y0, y1] doan xich sach; che: da giac nam de len xich (can cau) giu lai
-    cao_than: than xe chi nam trong chung nay hang tren (duoi do con dau sao nho o goc anh: giu nguyen trong hinh, chi khong tinh vao tam va bong)"""
+    cao_than: than xe chi nam trong chung nay hang tren (duoi do chi co dau sao o goc anh: xoa khoi hinh, khong tinh vao tam va bong)"""
     im = Image.open(os.path.join(G, tep)).convert('RGBA')
     W, H = im.size; u = rong / W; ct = cao_than or H; t = np.array(im).astype(float); g = t[..., :3].mean(2)
     P = float(np.mean([buoc(g, int(x), int(x + mat * 17), y0, y1) for x, y0, y1 in mau])); print(ten, 'buoc mat xich', round(P, 2))
@@ -46,6 +46,7 @@ def xich(tep, vung, ten, rong, lo, mau, so, che=(), mat=7, to=2, cao_than=None):
     for x0, y0, x1, y1, _ in lo: # hai dau dai xich khuat dan xuong gam
         v = np.clip(1 - np.minimum(xs - x0, x1 - xs) / 16, 0, 1) * .62; toi[int(y0) - 1:int(y1) + 2, int(x0):int(x1) + 1] = v[int(x0):int(x1) + 1]
     a = t[..., 3] / 255 * (1 - m) + toi * m; mau_ = t[..., :3] * ((t[..., 3] / 255 * (1 - m)) / np.maximum(a, 1e-6))[..., None]
+    a[ct:] = 0  # duoi than chi con dau sao o goc anh: bo
     than = Image.fromarray(np.dstack([mau_, a * 255]).round().clip(0, 255).astype(np.uint8))
     than.save(os.path.join(A, vung, 'lop', ten + '.webp'), quality=90, method=6); sm = np.array(im); sm[ct:, :, 3] = 0; bong(Image.fromarray(sm), os.path.join(A, vung, 'lop', ten + 'b.webp'))
     r = lambda v: round(v, 2); X, Y = -rong / 2, -ct * u / 2
@@ -70,14 +71,17 @@ def khung(tep, ra, o):
     t[y0:y1, x0:x1, :3] = a[:, None] * (1 - s) + b[:, None] * s + hat
     Image.fromarray(t.round().clip(0, 255).astype(np.uint8)).save(ra, quality=90, method=6)
 
-# ---------- hinh chu du an gui 31/12 (chuga/xe/): da tach nen san (kenh alpha), chi cat, co lai; dau sao nho o goc anh giu nguyen ----------
+# ---------- hinh chu du an gui 31/12 (chuga/xe/): da tach nen san (kenh alpha), chi cat, co lai; dau sao nho o goc anh go khi doc ----------
 def mo(ten):
-    return Image.open(os.path.join(G, 'xe', ten + '.webp')).convert('RGBA')
+    a = np.array(Image.open(os.path.join(G, 'xe', ten + '.webp')).convert('RGBA'))
+    if a.shape[:2] == (1024, 1024): a[874:934, 874:934, 3] = 0
+    if ten == 'mb-nem-bom': a[606:666, 1194:1254, 3] = 0
+    return Image.fromarray(a)
 
 def co_lai(im, k):  # thu nho theo ti le, nhan san alpha de vien khong lem mau nen
     return im.convert('RGBa').resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).convert('RGBA')
 
-SAO = (874, 874, 934, 934)  # o chua dau sao o anh vuong 1024
+SAO = (874, 874, 934, 934)  # o dau sao cu o anh vuong 1024: khung anh van tinh ca o nay de so lieu LU_ANH khong doi
 
 def chu_ky(s, tu, den):
     """buoc mat xich (diem anh): do tre co tu tuong quan cao nhat trong dai [tu, den], noi suy parabol"""
@@ -128,10 +132,10 @@ def xe(ten, so_xe, dai, xich_, che, thap, khoi, bui, ho=0):
               'anh': [1, 1, r(X), r(Y), r(2 * nua_x * u), r(2 * nua_y * u)]})
 
 def may_bay(tep, ten, dai, sao, goc=0, canh=(), lua=()):
-    """sao: o chua dau sao (giu nguyen o goc); goc: xoay anh cho mui sang phai; canh: [x, y tam truc, ban kinh] canh quat in san, xoa di de game ve quay;
+    """sao: o dau sao cu (van tinh vao khung); goc: xoay anh cho mui sang phai; canh: [x, y tam truc, ban kinh] canh quat in san, xoa di de game ve quay;
     lua: [x, y, co] mieng xa (diem anh sau khi xoay), game ve lua chap chon"""
     im = mo(tep); W, H = im.size; t = np.array(im); x0, y0, x1, y1 = sao
-    dau = im.crop(sao); t[y0:y1, x0:x1, 3] = 0
+    t[y0:y1, x0:x1, 3] = 0
     for x, y, r in canh:
         for d in (-1, 1):
             a, b = sorted((y + d * 13, y + d * (r + 6))); t[max(0, a):b + 1, x - 8:x + 11, 3] = 0
@@ -142,18 +146,12 @@ def may_bay(tep, ten, dai, sao, goc=0, canh=(), lua=()):
     nua_x = max(cx - xs.min(), x1 - cx) + 8; nua_y = max(cy - ys.min(), ys.max() - cy, y1 - cy) + 8
     hop_ = (round(cx - nua_x), round(cy - nua_y), round(cx + nua_x), round(cy + nua_y)); k = dai * (2.3 if dai <= 200 else 2.0) / 100 * u
     bong(co_lai(than.crop(hop_), k), os.path.join(A, 'khongchien', 'lop', ten + 'b.webp'))
-    than.alpha_composite(dau, (x0, y0))
     co_lai(than.crop(hop_), k).save(os.path.join(A, 'khongchien', 'lop', ten + '.webp'), quality=90, method=6)
     r2 = lambda v: round(float(v), 2)
     so = {'anh': [1, 1, r2(-nua_x * u), r2(-nua_y * u), r2(2 * nua_x * u), r2(2 * nua_y * u)]}
     if canh: so['q'] = [[r2((x - cx) * u), r2((cy - y) * u), r2(r * u), 3] for x, y, r in canh]
     if lua: so['l'] = [[r2((x - cx) * u), r2((cy - y) * u), r2(r * u)] for x, y, r in lua]
     ghi(ten, so)
-
-def o_sanh(tep):  # o sanh Chien Truong Thep: trum nhin cheo cua chu du an dat tren nen san co
-    chu = co_lai(mo(tep), 480 / 1024); chu.save(os.path.join(A, 'thietgiap', 'lop', 'o_chu.webp'), quality=86, method=6)
-    nen = Image.open(os.path.join(A, 'thietgiap', 'lop', 'o_canh.webp')).convert('RGBA').resize((480, 480), Image.LANCZOS); nen.alpha_composite(chu)
-    nen.convert('RGB').resize((360, 360), Image.LANCZOS).save(os.path.join(A, 'sanh', 'lop', 'o_thietgiap.webp'), quality=80, method=6)
 
 def hai_ben(y0, y1, z0, z1, x0, x1): return [(y0, y1, x0, x1), (z0, z1, x0, x1)]
 
@@ -178,7 +176,7 @@ def chu_du_an():
     may_bay('mb-tiem-kich', 'bphan', 126, SAO, goc=-36, lua=[(135, 438, 36), (186, 616, 36)])
     may_bay('mb-nem-bom', 'boanhtac', 215, (1194, 606, 1254, 666), canh=[(806, 102, 44), (870, 180, 45), (928, 255, 44), (928, 508, 44), (870, 585, 45), (806, 660, 44)],
             lua=[(580, 101, 24), (594, 185, 24), (594, 579, 24), (578, 657, 24)])
-    o_sanh('trum-xe-do')
+    # o sanh, thap phao, nen, loai moi tu hinh dot 2: nguon/xedot2.py
 
 # ---------- loai moi (bien the, CHI DEV) tu hinh chu du an; so lieu ghi vao bienthe.json cung cho voi cac loai dung tu ma (bienthe.py) ----------
 JB = os.path.join(N, 'bienthe.json')

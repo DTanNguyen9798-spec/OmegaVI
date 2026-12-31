@@ -79,6 +79,7 @@ def xuat(ra):  # net: dung co hinh goc; nhe: thu mot nua
     for thu, k in (('bansung', 1), ('bansungnho', 2)):
         os.makedirs(f'{A}/{thu}/lop', exist_ok=True)
         for p in sorted(glob.glob(ra + '/*.png')):
+            if os.path.basename(p).startswith(('khongchien_s', 'khongchien_d', 'thietgiap_s', 'thietgiap_d')): continue  # hai tro nay dung hinh chu du an (xedot2.py)
             im = Image.open(p).convert('RGBA')
             if k > 1: im = im.convert('RGBa').resize((im.width // k, im.height // k), Image.LANCZOS).convert('RGBA')
             im.save(f'{A}/{thu}/lop/{os.path.basename(p)[:-4]}.webp', 'WEBP', quality=68, alpha_quality=60, method=6)
