@@ -17,10 +17,10 @@
   const doLon = (khoa, n) => { const x = n + .9 * bam(`${khoa}|${n}`); return (x + .4) / (x + 40); };
   function so(tro, van, k, n) {
     const he = dsCua(tro)[k]; if (!he) return 0;
-    const khoa = `${tro}|${van}|${k}`, dinh = 2e6 * 150 ** bam(khoa) * he; // 2 trieu .. 300 trieu
+    const khoa = `${tro}|${van}|${k}`, dinh = 2e7 * 100 ** bam(khoa) * he; // 20 trieu .. 2 ty
     return Math.round(dinh * doLon(khoa, n) / 100) * 100;
   }
-  const nguoi = (tro, van, n) => Math.floor((150 + 500 * bam(`${tro}|${van}|nguoi`)) * (.2 + .8 * doLon(`${tro}|${van}|n`, n)));
+  const nguoi = (tro, van, n) => Math.floor((900 + 2600 * bam(`${tro}|${van}|nguoi`)) * (.2 + .8 * doLon(`${tro}|${van}|n`, n)));
 
   // Dong ho: chi chay khi con nhan cuoc; khoa roi thi dung yen. Vao giua chung (khong thay pha dat) thi coi nhu da dong
   let khoa = '', tu = 0, n = 45;
@@ -37,6 +37,7 @@
     return r;
   }
   // So nguoi o mot cua, chia tu dam dong theo do dong cua cua do (cung khong dung toi ket qua)
-  const nguoiCua = (tro, van, k) => { const d = dsCua(tro), t = Object.values(d).reduce((a, b) => a + b, 0); return d[k] ? Math.max(1, Math.round(nguoi(tro, van, n) * d[k] / t)) : 0; };
+  // Moi van mot cua dong, mot cua thua khac nhau (bam theo ban, van, cua), khong dinh gi toi ket qua
+  const nguoiCua = (tro, van, k) => { const d = dsCua(tro), nang = c => d[c] * (.3 + 1.4 * bam(`${tro}|${van}|${c}|ng`)), t = Object.keys(d).reduce((a, c) => a + nang(c), 0); return d[k] ? Math.max(1, Math.round(nguoi(tro, van, n) * nang(k) / t)) : 0; };
   window.cuocAo = { so, nguoi, nguoiCua, nhip, cong, cua: dsCua };
 })();

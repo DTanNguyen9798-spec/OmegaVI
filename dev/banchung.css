@@ -31,18 +31,21 @@
 .hu-lop{contain:strict}
 .hu-tong{display:flex;align-items:flex-end;gap:3px;white-space:nowrap}
 .hu-tong[hidden]{display:none}
-.hu-tong b{display:block;font:800 13px/1.25 'Baloo 2',sans-serif;padding:0 7px;border-radius:999px;background:linear-gradient(#232a46,#0b0d1a);border:1px solid #9fb4e8;color:#eaf1ff;text-shadow:0 1px 2px #000,0 0 8px #7ea2ff88;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #000b}
+/* tong cuoc: so vang lon tren nen mo nhin xuyen, khong vien khong khung */
+.hu-tong b{display:block;font:900 15px/1.15 'Baloo 2',sans-serif;padding:0 8px;color:var(--hu2);text-shadow:0 1px 0 var(--hu1),0 2px 0 var(--hu1),0 3px 6px #000,0 0 14px var(--hu1),0 0 30px var(--hu1);font-variant-numeric:tabular-nums}
+.hu-cot{position:relative;isolation:isolate}
+.hu-cot::before{content:'';position:absolute;inset:-2px -18px;z-index:-1;background:color-mix(in srgb,var(--hu1) 28%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
 .hu-cot{display:flex;flex-direction:column;align-items:center}
-.hu-cot small{font:700 9px/1.2 'Baloo 2',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b9c6ec;text-shadow:0 1px 2px #000,0 0 3px #000}
+.hu-cot small{font:800 14px/1.2 'Baloo 2',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 .hu-tong.nho small,.hu-tong.thap small{display:none}
-.hu-chong{display:flex;flex-direction:column-reverse;align-items:center;height:30px;width:20px}
+.hu-chong{display:flex;flex-direction:column-reverse;align-items:center;height:48px;width:28px}
 .hu-chong i,.hu-chip{display:block;border-radius:50%;background:radial-gradient(circle,var(--hu1) 0 38%,#fff 40% 46%,var(--hu1) 48% 62%,transparent 63%),repeating-conic-gradient(#fff 0 18deg,var(--hu1) 18deg 45deg)}
-.hu-chong i{width:20px;height:8px;margin-bottom:-4.5px;box-shadow:0 1px 0 #000a}
-.hu-chip{width:24px;height:24px;margin:-12px 0 0 -12px;box-shadow:0 0 0 1px var(--hu2),0 3px 5px #0009}
+.hu-chong i{width:28px;height:11px;margin-bottom:-6px;box-shadow:0 1px 0 #000a}
+.hu-chip{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:0 0 0 1px var(--hu2),0 3px 5px #0009}
 .hu-tong.nho b{padding:0 3px}
 .hu-tong.nho .hu-chong{display:none}
 .hu-tong.thua{opacity:.35;transition:opacity .5s .5s}
-.hu-tong.an b{background:var(--hu2);color:#2a1200;text-shadow:none}
+.hu-tong.an b{color:#fff;text-shadow:0 2px 4px #000,0 0 10px var(--hu2),0 0 22px var(--hu2),0 0 40px var(--hu2)}
 .hu-an{position:absolute;border-radius:14px;box-shadow:0 0 0 2px var(--hu2),0 0 22px 6px var(--hu2),inset 0 0 26px var(--hu2);animation:huAn .7s ease-in-out infinite alternate;text-decoration:none}
 @keyframes huAn{from{opacity:.25}to{opacity:.85}}
 .hu-noi{font:800 18px/22px 'Baloo 2',sans-serif;font-style:normal;color:#8dffb0;text-shadow:0 0 6px #000,0 2px 2px #000;white-space:nowrap}
@@ -78,10 +81,8 @@
 /* Khach choi mot minh, man doc: cau moi dang nhap gon mot dong, dia nho lai de hang chip nam trong man */
 @media(max-width:560px) and (orientation:portrait){#dlg.g-taixiu #body>.bc-khach{margin:0;font-size:11.5px;line-height:16px}#dlg.g-taixiu #body>.bc-khach>.dh-nut:not(#_){display:flex;width:max-content;margin:2px auto 0}}
 @media(max-width:560px) and (orientation:portrait) and (max-height:740px){#dlg.g-taixiu:has(#body>.bc-khach) .table:has(>.cube){--k:clamp(.8,calc((100dvh - 480px)/218px),1.2);margin-top:8px}}
-/* Chip dam dong chat thanh cot nhieu lop hai ben o cao: moi chip la mot dia det co canh day, chip sau de len chip truoc */
+/* Chip dam dong: canvas phu len o cuoc, ve o dev/banchung-hieuung.js */
 .hu-dong{position:absolute}
-.hu-dong i{position:absolute;width:var(--c,32px);height:calc(var(--c,32px)*.62);margin:calc(var(--c,32px)*-.31) 0 0 calc(var(--c,32px)*-.5);border-radius:50%;box-shadow:0 3px 0 var(--hu1),0 4px 0 #fff9,0 5px 0 var(--hu1),0 7px 5px #000a;
-  background:radial-gradient(closest-side,var(--hu1) 0 46%,#ffe9a6 48% 56%,var(--hu1) 58% 68%,#0000 69%),repeating-conic-gradient(#fff 0 16deg,var(--hu1) 16deg 45deg)}
 .hu-dong.thua{opacity:.25;transition:opacity .4s}
 .hu-dong[hidden]{display:none}
 
@@ -156,3 +157,12 @@
 }
 /* Tai Xiu dien thoai ngang: khong con dong trong cho ten tro (bang ban nam dung cho do), bang thu thanh mot dong */
 @media(max-height:500px) and (orientation:landscape){#dlg.g-taixiu.bc-vong:not(#_) #body>h2{visibility:hidden}#dlg.g-taixiu.bc-vong:not(#_) #body .bc-ban{top:12px;left:120px;width:max-content;max-width:calc(100% - 420px);white-space:nowrap;overflow:hidden;padding:2px 10px}#dlg.g-taixiu.bc-vong:not(#_) .bc-ban .bc-dau{flex-wrap:nowrap}#dlg.g-taixiu.bc-vong:not(#_) .bc-ban .bc-muc{display:none}}
+/* May doan cua: nut ruc, phong to thu nho va toa sang (nhip 0,9 giay, khong chop) */
+.bc-chip button.bc-doan{position:relative;min-width:132px;border:0;background:linear-gradient(100deg,#ff2a8a,#ff8a00 50%,#ffe23e);color:#2a0030;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 0 #fff8;box-shadow:0 0 14px #ff4fb0,0 0 30px #ff8a00aa;animation:bcDoan .45s ease-in-out infinite alternate}
+.bc-chip button.bc-doan::after{content:'';position:absolute;inset:-4px;border-radius:inherit;border:3px solid #ffe23e;pointer-events:none;animation:bcDoanVong .9s ease-out infinite}
+@keyframes bcDoan{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes bcDoanVong{from{transform:scale(1);opacity:1}to{transform:scale(1.18,1.45);opacity:0}}
+.hu-doan{position:absolute;text-decoration:none;border-radius:14px;box-shadow:0 0 0 4px #ff4fb0,0 0 26px 8px #ffb020,inset 0 0 30px #ff4fb0}
+.hu-doan.chot{animation:huAn .45s ease-in-out infinite alternate}
+.hu-doan-chu{inset:auto;box-shadow:none;border-radius:999px;transform:translate(-50%,-50%);padding:4px 14px;white-space:nowrap;font:900 22px/1.3 'Baloo 2',sans-serif;font-style:normal;color:#fff;background:#b0107acc;text-shadow:0 2px 4px #000}
+@media(prefers-reduced-motion:reduce){.bc-chip button.bc-doan,.bc-chip button.bc-doan::after,.hu-doan.chot{animation:none}}

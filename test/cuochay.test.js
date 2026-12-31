@@ -24,7 +24,7 @@ test('đám đông mô phỏng: tăng dần khi còn nhận cược, đứng yê
     for (const k of ['tai', 'xiu']) assert.ok(moi[k] >= truoc[k] && Number.isSafeInteger(moi[k]), k);
     truoc = moi;
   }
-  assert.ok(truoc.tai > 20000 && truoc.tai < 4e8, String(truoc.tai));
+  assert.ok(truoc.tai > 200000 && truoc.tai < 2e9, String(truoc.tai));
   cho(9000); assert.deepEqual({ ...ao.cong('taixiu', 7, 'khoa', that) }, { ...truoc }); cho(9000); assert.deepEqual({ ...ao.cong('taixiu', 7, 'mo', that) }, { ...truoc });
   assert.deepEqual(that, { tai: 500 });
 });

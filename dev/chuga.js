@@ -27,9 +27,9 @@
   const nhip = e => { if (e.style) e.style.animationDelay = `-${Math.round(performance.now() % 4200)}ms`; };
   function gan() {
     const ban = document.querySelector('#dlg.g-xocdia #body .table');
-    if (ban && chia.parentNode !== ban) { const i = chia.firstChild; if (!i.src.endsWith('.webp')) i.src = A('chia-aodai'); nhip(i); ban.append(chia); }
+    if (ban && chia.parentNode !== ban) { const i = chia.firstChild; if (!i.src.endsWith('.webp')) i.src = A('chia-ao-do'); nhip(i); ban.append(chia); }
     const rh = document.querySelector('#body .rh-nguoichia'), i = rh?.querySelector('img');
-    if (i && !rh.classList.contains('cg-do')) { rh.classList.add('cg-do'); i.src = A('chia-do'); nhip(i); }
+    if (i && !rh.classList.contains('cg-do')) { rh.classList.add('cg-do'); i.src = A('chia-vay-do'); nhip(i); }
   }
   new MutationObserver(gan).observe($('body'), { childList: true, subtree: true });
 })();

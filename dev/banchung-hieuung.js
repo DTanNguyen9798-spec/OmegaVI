@@ -2,13 +2,15 @@
 // mo xong o thang sang, chip o thua bi vet di, chip thang bay ve nguoi trung. Chi de nhin: so lay tu goi ban, khong dung toi vi hay ket qua.
 // Lop phu nam ngoai #body va khong nhan cu cham (pointer-events: none). Chi chuyen dong transform, opacity. Giam chuyen dong: chi hien so.
 (() => {
-  const MAU = { longho: ['#d8232f', '#ffc44d'], baccarat: ['#0f9d6e', '#ffd982'], roulette: ['#b0103c', '#ffd257'], sicbo: ['#b8700e', '#ffe08a'], xocdia: ['#8a3b12', '#f5c26b'], taixiu: ['#a01020', '#ffd36b'], baucua: ['#16508a', '#ffd982'], duathu: ['#8a5a14', '#ffd23e'], loto: ['#8a1a12', '#f0c46a'] };
+  const MAU = { longho: ['#ff2a3c', '#ffd23e'], baccarat: ['#00d68f', '#8dffcf'], roulette: ['#ff1f6b', '#ff9ec4'], sicbo: ['#ff8a00', '#ffd23e'], xocdia: ['#c13bff', '#e9b0ff'], taixiu: ['#ff2a3c', '#ffe27a'], baucua: ['#1e90ff', '#8fe0ff'], duathu: ['#7ed321', '#d9ff6a'], loto: ['#ff5a1f', '#ffb37a'] };
   let lop = null, id = '', o = new Map(), dang = 0, raf = 0, demCu = '';
   const nhe = () => document.documentElement.dataset.dohoa === 'nhe';
   const tinh = () => !!w.calm || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
   const gon = v => v < 1e3 ? fmt(v) : v < 1e6 ? `${fmt(Math.floor(v / 100) / 10)}k` : v < 1e9 ? `${fmt(Math.floor(v / 1e5) / 10)}tr` : `${fmt(Math.floor(v / 1e8) / 10)}tỷ`;
   const oCua = k => document.querySelector(`#body [data-bn="${k}"], #body [data-sb="${k}"], #body [data-xd="${k}"], #body [data-bcc="${k}"]`);
   const khung = e => { const r = e?.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight ? r : null; };
+  // O thap bi thanh nut che (cuon khuat): coi nhu khong thay, de tong va khung may doan khong de len nut
+  const thay = k => { const e = oCua(k), r = khung(e); if (!r || r.height >= 150 || e.ownerSVGElement) return r; const tren = document.elementFromPoint(r.left + r.width / 2, r.bottom - 3); return tren && e.contains(tren) ? r : null; };
   const giua = r => [r.left + r.width / 2, r.top + r.height * .6];
   function mo(tro) {
     dong(); id = tro;
@@ -19,19 +21,19 @@
     $('dlg').addEventListener('scroll', datCho, true); addEventListener('resize', datCho);
   }
   function dong() {
-    cancelAnimationFrame(raf); raf = 0; lop?.remove(); lop = null; o = new Map(); dang = 0; demCu = '';
+    clearTimeout(doanHen); cancelAnimationFrame(raf); raf = 0; lop?.remove(); lop = null; o = new Map(); dang = 0; demCu = '';
     $('dlg').removeEventListener('scroll', datCho, true); removeEventListener('resize', datCho);
   }
   // Chip bay tu a toi b. Gioi han so chip dang bay de may yeu khong giat
   function bay(a, b, n = 1, tre = 0) {
     if (!lop || tinh()) return;
-    const tran = nhe() ? 8 : 28;
+    const tran = nhe() ? 12 : 70;
     for (let i = 0; i < n && dang < tran; i++) {
       const c = document.createElement('i'); c.className = 'hu-chip'; lop.append(c); dang++;
       const lx = (Math.random() - .5) * 26, ly = (Math.random() - .5) * 16, cao = -40 - Math.random() * 40;
       const h = c.animate([{ transform: `translate(${a[0]}px,${a[1]}px) scale(.8)`, opacity: 0 }, { opacity: 1, offset: .12 },
         { transform: `translate(${(a[0] + b[0]) / 2 + lx}px,${Math.min(a[1], b[1]) + cao}px) scale(1.2) rotate(180deg)`, offset: .55 },
-        { transform: `translate(${b[0] + lx}px,${b[1] + ly}px) scale(.9) rotate(360deg)`, opacity: 1 }], { duration: 520 + Math.random() * 160, delay: tre + i * 70, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'both' });
+        { transform: `translate(${b[0] + lx}px,${b[1] + ly}px) scale(.9) rotate(360deg)`, opacity: 1 }], { duration: 520 + Math.random() * 160, delay: tre + i * 40, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'both' });
       h.onfinish = () => { c.remove(); dang--; };
     }
   }
@@ -40,34 +42,51 @@
     if (tinh()) { e.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-100%)`; setTimeout(() => e.remove(), 1500); return; }
     e.animate([{ transform: `translate(${p[0]}px,${p[1]}px) translate(-50%,0) scale(.6)`, opacity: 0 }, { opacity: 1, transform: `translate(${p[0]}px,${p[1] - 18}px) translate(-50%,0) scale(1.15)`, offset: .25 }, { transform: `translate(${p[0]}px,${p[1] - 56}px) translate(-50%,0) scale(1)`, opacity: 0 }], { duration: 1600, easing: 'ease-out' }).onfinish = () => e.remove();
   };
-  // Chip dam dong chat thanh cot hai ben o cao (chua phan giua cho chu cua o va "Ban dat"): tong cang lon cang nhieu chip, cot cang cao.
-  // Chi them, khong xep lai; phan tu dung yen, chi chip moi roi xuong mot lan. Thu tu cho cot: day truoc, roi cac cot lui len tren
-  const MAU_CHIP = ['#c4182c', '#1668c4', '#14904c', '#7a2ab8', '#d98a0c', '#2a2430'];
-  const COT = [[9, 93], [19, 95], [14, 84], [6, 79], [23, 85], [10, 68], [20, 71]], CAO = 7; // [% ngang tinh tu mep, % doc] chan cot
-  function rai(v) {
-    const el = oCua(v.k), r = khung(el); if (!r || r.height < 150 || el.ownerSVGElement) return;
-    if (!v.dong) { v.dong = document.createElement('div'); v.dong.className = 'hu-dong'; lop.prepend(v.dong); v.cot = []; }
-    const hep = r.width < 220, soCot = hep ? 3 : COT.length, tran = Math.min(soCot * 2 * (hep ? 4 : CAO), nhe() ? 36 : 96);
-    const can = Math.min(tran, Math.max(6, Math.round((Math.log10(v.dich || 1) - 3) * 17)));
-    v.dong.style.setProperty('--c', Math.round(Math.max(20, Math.min(34, r.width * .085))) + 'px');
-    let moi = 0;
-    while (v.dong.childElementCount < can) {
-      const n = v.dong.childElementCount, ben = n % 2, m = n >> 1;
-      // cot mo dan: chip moi vao cot thap nhat trong so cac cot da mo
-      const mo = Math.min(soCot, 2 + (m >> 1)); let i = 0;
-      for (let j = 1; j < mo; j++) if ((v.cot[j * 2 + ben] ?? 0) < (v.cot[i * 2 + ben] ?? 0)) i = j;
-      const tang = v.cot[i * 2 + ben] ?? 0; v.cot[i * 2 + ben] = tang + 1;
-      const c = document.createElement('i'), [x, y] = COT[i];
-      c.style.cssText = `left:${(ben ? 100 - x : x) + (Math.random() - .5) * 1.6}%;top:calc(${y}% - ${tang * 5}px);z-index:${Math.round(y) * 10 + tang};--hu1:${MAU_CHIP[(i * 2 + ben + (tang > 3 ? 1 : 0)) % MAU_CHIP.length]}`;
-      v.dong.append(c);
-      if (!tinh() && !nhe() && moi < 4) c.animate([{ translate: '0 -40px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 260, delay: moi++ * 50, easing: 'ease-in', fill: 'backwards' });
+  // Chip dam dong: hang tram, hang nghin chip chat cot o hai ben o cuoc, ve tren canvas. Chua giua o cho hinh, ten cua, ti le va tong.
+  // Cua nhieu tien thi nhieu chip hon (kem chut ngau nhien moi van). Chi them, khong xep lai. Chi de nhin, khong lien quan ket qua
+  const MAU_CHIP = ['#c4182c', '#1668c4', '#14904c', '#7a2ab8', '#d98a0c', '#2a2430'], anhChip = new Map();
+  function hinhChip(mau, c) {
+    const khoa = mau + c; let a = anhChip.get(khoa); if (a) return a;
+    a = document.createElement('canvas'); a.width = c + 2; a.height = Math.ceil(c * .8) + 2;
+    const g = a.getContext('2d'), rx = c / 2, ry = c * .3, x = rx + 1, y = ry + 1, day = c * .16;
+    const bau = (cy, m, k = 1) => { g.fillStyle = m; g.beginPath(); g.ellipse(x, cy, rx * k, ry * k, 0, 0, 7); g.fill(); };
+    bau(y + day + 1, '#0009'); bau(y + day, mau); bau(y + day * .5, '#ffffffaa'); bau(y, mau);
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.5, c * .11); g.setLineDash([c * .14, c * .24]); g.beginPath(); g.ellipse(x, y, rx * .8, ry * .8, 0, 0, 7); g.stroke();
+    g.setLineDash([]); g.strokeStyle = '#ffe9a6'; g.lineWidth = 1; g.beginPath(); g.ellipse(x, y, rx * .42, ry * .42, 0, 0, 7); g.stroke();
+    anhChip.set(khoa, a); return a;
+  }
+  function rai(v, lonNhat) {
+    const el = oCua(v.k), r = khung(el); if (!r || r.height < 70 || r.width < 56 || el.ownerSVGElement) return;
+    if (!v.dong) { v.dong = document.createElement('canvas'); v.dong.className = 'hu-dong'; lop.prepend(v.dong); v.chip = []; v.he = .75 + Math.random() * .5; }
+    const tran = Math.min(nhe() ? 260 : 1600, Math.round(r.width * r.height / 60));
+    const can = Math.min(tran, Math.round(tran * Math.min(1, (.12 + .88 * ((v.dich || 0) / (lonNhat || 1)) ** .7) * v.he)));
+    const them = can - v.chip.length; if (them <= 0) return;
+    // moi ben vai cot; chip vao cot ngau nhien, cot day thi bo qua. x, y luu theo phan cua o
+    const soCot = Math.max(2, Math.min(6, Math.round(r.width / 60))), cao = Math.max(4, Math.ceil(tran / (soCot * 2 * 4)));
+    v.cot ??= Array.from({ length: soCot * 2 * 4 }, (_, i) => {
+      const ben = i % 2, m = i >> 1, cot = m % soCot, hang = Math.floor(m / soCot), x = .04 + .27 * (cot + Math.random() * .7) / soCot;
+      return { x: ben ? 1 - x : x, y: .96 - hang * .12 - Math.random() * .06 - (cot % 2) * .025, n: 0, mau: MAU_CHIP[Math.floor(Math.random() * MAU_CHIP.length)] };
+    });
+    for (let k = 0; k < them; k++) {
+      const trong = v.cot.filter(c => c.n < cao); if (!trong.length) break;
+      // uu tien hang thap (mep duoi): o it tien thi chip nam gon phia duoi
+      const c = trong[Math.floor(Math.random() ** 1.7 * trong.length)];
+      v.chip.push({ x: c.x + (Math.random() - .5) * .006, y: c.y, t: c.n++, mau: c.mau });
     }
+    veChip(v, r);
+  }
+  function veChip(v, r) {
+    const cv = v.dong, d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d);
+    if (cv.width !== W) cv.width = W; if (cv.height !== H) cv.height = H;
+    const g = cv.getContext('2d'), c = Math.round(Math.max(11, Math.min(26, r.width * .075)) * d), buoc = c * .13;
+    g.clearRect(0, 0, W, H);
+    for (const p of [...v.chip].sort((a, b) => a.y - b.y || a.t - b.t)) { const a = hinhChip(p.mau, c); g.drawImage(a, Math.round(p.x * W - a.width / 2), Math.round(p.y * H - p.t * buoc - a.height / 2)); }
   }
   // So cang lon chu cang to (co tran), va khong rong hon o: khong vua thi viet gon (tr, ty)
   function coChu(v, r) {
-    const day = fmt(v.hien), nho = r.width < 64, to = Math.min(nho ? 12 : 26, 12 + 2.4 * Math.max(0, Math.log10(v.hien || 1) - 2));
-    const rong = Math.max(44, r.width * (nho ? 1.1 : .96)) - 14, chu = day.length * to * .58 <= rong ? day : gon(v.hien);
-    const px = Math.round(Math.max(10, Math.min(to, rong / (chu.length * .58)))) + 'px';
+    const day = fmt(v.hien), nho = r.width < 64, to = Math.min(nho ? 15 : r.height < 150 ? 24 : 56, Math.max(15, r.height * .3), 16 + 6.5 * Math.max(0, Math.log10(v.hien || 1) - 2));
+    const rong = Math.max(44, r.width * (nho ? 1.1 : .96)) - 14, chu = day.length * to * .56 <= rong ? day : gon(v.hien);
+    const px = Math.round(Math.max(10, Math.min(to, rong / (chu.length * .56)))) + 'px';
     if (v.so.textContent !== chu) v.so.textContent = chu;
     if (v.px !== px) v.so.style.fontSize = v.px = px;
   }
@@ -76,15 +95,15 @@
     if (!lop) return;
     const bo = document.querySelector('#body')?.getBoundingClientRect();
     for (const [k, v] of o) {
-      const r = khung(oCua(k));
+      const r = thay(k);
       v.e.hidden = !r || !v.dich; if (v.dong) v.dong.hidden = v.e.hidden; if (!r) continue;
-      if (v.dong) { const c = `${r.left}|${r.top}|${r.width}|${r.height}`; if (v.dongCho !== c) { v.dongCho = c; Object.assign(v.dong.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); } }
+      if (v.dong) { const c = `${r.left}|${r.top}|${r.width}|${r.height}`; if (v.dongCho !== c) { v.dongCho = c; Object.assign(v.dong.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); veChip(v, r); } }
       // O thuong: chong chip nam vat qua mep duoi, khong che chu trong o. Ni Rong Ho (SVG): nam o cho trong quanh chu
       // O cao: tong ca ban nam trong dau o (day o danh cho "Ban dat"); o thap: vat qua mep tren
       const svg = !!oCua(k).ownerSVGElement, cao = r.height >= 150, y = svg ? (k === 'h' ? r.bottom + 20 : r.top + 32) : cao ? r.top + 6 : Math.min(r.bottom, bo?.bottom ?? r.bottom);
       v.e.classList.toggle('nho', r.width < 64); v.e.classList.toggle('thap', !cao && !svg);
       v.r = r; coChu(v, r);
-      const cho = `translate(${Math.round(r.left + r.width / 2)}px,${Math.round(y)}px) translate(-50%,${svg ? -100 : cao ? 0 : -60}%)`; if (v.cho !== cho) v.e.style.transform = v.cho = cho; // chi ghi khi doi cho
+      const cho = `translate(${Math.round(r.left + r.width / 2)}px,${Math.round(y)}px) translate(-50%,${svg ? -100 : cao ? r.height < 260 ? -45 : 0 : -60}%)`; if (v.cho !== cho) v.e.style.transform = v.cho = cho; // chi ghi khi doi cho
     }
   }
   function chay() {
@@ -110,17 +129,17 @@
       if (v.nho && v.nho.textContent !== chuNguoi) v.nho.textContent = chuNguoi;
       if (so === v.dich) continue;
       const tang = so > v.dich; v.dich = so;
-      rai(v);
+      rai(v, Math.max(...Object.values(t)));
       const tang1 = Math.max(1, Math.min(8, Math.floor(Math.log10(so)) + (so / 10 ** Math.floor(Math.log10(so)) >= 5 ? 1 : 0)));
       if (v.chong.childElementCount !== tang1) v.chong.innerHTML = '<i></i>'.repeat(tang1);
       if (tang) {
         const r = khung(oCua(k));
         const nay = performance.now();
-        if (r && nay - v.luc > 420 && !(window.cuocAo && nhe() && Math.random() < .85)) { // may yeu: thua chip bay han // nhip vua phai: khong nhay qua 3 lan moi giay
+        if (r && nay - v.luc > 340 && !(window.cuocAo && nhe() && Math.random() < .85)) { // may yeu: thua chip bay han // nhip vua phai: khong nhay qua 3 lan moi giay
           v.luc = nay;
           // Dam dong mo phong: chip bay vao tu hai mep man va duoi day
           const mep = () => [[0, innerHeight * Math.random()], [innerWidth, innerHeight * Math.random()], [innerWidth * Math.random(), innerHeight]][Math.floor(Math.random() * 3)];
-          bay(window.cuocAo && Math.random() < .75 ? mep() : tu(k), giua(r), Math.min(3, 1 + Math.floor(Math.random() * 3)));
+          bay(window.cuocAo && Math.random() < .75 ? mep() : tu(k), giua(r), 3 + Math.floor(Math.random() * 6));
           if (!tinh()) v.so.animate([{ scale: 1.16 }, { scale: 1 }], { duration: 300 });
         }
       }
@@ -159,6 +178,26 @@
       if (nguoi.length) window.sfx?.('chip');
     }, tinh() ? 0 : 650);
   }
-  const don = () => { if (!lop) return; for (const v of o.values()) { v.e.remove(); v.dong?.remove(); } o = new Map(); lop.querySelectorAll('.hu-an, .hu-noi').forEach(e => e.remove()); };
-  window.bcHieuUng = { mo, dong, tong, dem, ketQua, don, datCho, noi, bay };
+  // May doan cua: chon ngau nhien thuan (Math.random), khong nhin ket qua, lich su hay cuoc cua ai; khong tu dat chip. ten(k): ten cua de hien
+  let doanHen = 0;
+  const xoaDoan = () => { clearTimeout(doanHen); lop?.querySelectorAll('.hu-doan').forEach(e => e.remove()); };
+  function doan(ten) {
+    const ds = lop ? Object.keys(window.cuocAo?.cua(id) ?? {}).filter(thay) : [];
+    if (!ds.length) return;
+    xoaDoan();
+    const chon = Math.floor(Math.random() * ds.length), vien = document.createElement('u'), chu = document.createElement('em');
+    vien.className = 'hu-doan'; chu.className = 'hu-doan hu-doan-chu'; lop.append(vien, chu);
+    const toi = (k, xong) => {
+      const r = khung(oCua(k)); if (!r) return xoaDoan();
+      Object.assign(vien.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+      chu.textContent = xong ? `🔮 Máy đoán: ${ten(k)}` : '🔮 …';
+      Object.assign(chu.style, { left: Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px', top: Math.max(30, r.top + r.height * .5) + 'px' });
+      if (xong) { vien.classList.add('chot'); window.sfx?.('chip'); doanHen = setTimeout(xoaDoan, 4000); }
+    };
+    let buoc = tinh() ? 0 : 6; // chay qua vai cua roi dung o cua da chon
+    const chay = () => { toi(ds[((chon - buoc) % ds.length + ds.length) % ds.length], !buoc); if (buoc--) doanHen = setTimeout(chay, 340); };
+    chay();
+  }
+  const don = () => { if (!lop) return; xoaDoan(); for (const v of o.values()) { v.e.remove(); v.dong?.remove(); } o = new Map(); lop.querySelectorAll('.hu-an, .hu-noi').forEach(e => e.remove()); };
+  window.bcHieuUng = { mo, dong, doan, tong, dem, ketQua, don, datCho, noi, bay };
 })();

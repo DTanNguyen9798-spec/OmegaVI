@@ -118,6 +118,12 @@
     hangChip.setAttribute('role', 'group'); hangChip.setAttribute('aria-label', 'Số chip mỗi lần chạm');
     hangChip.innerHTML = muc.map(v => `<button type="button" data-bcchip="${v}" aria-pressed="${v === chip}">${gon(v)}</button>`).join('') + (T?.them ? '<button type="button" id="bcLai" aria-label="Đặt lại như ván trước">Lại</button><button type="button" id="bcXoa" aria-label="Xóa đặt">Xóa</button>' : '');
     hangChip.querySelectorAll('[data-bcchip]').forEach(b => { b.onclick = () => { chip = +b.dataset.bcchip; hangChip.querySelectorAll('[data-bcchip]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+    if (window.cuocAo) {
+      const nutDoan = document.createElement('button'); nutDoan.type = 'button'; nutDoan.className = 'bc-doan'; nutDoan.textContent = '🔮 MÁY ĐOÁN';
+      nutDoan.title = 'Máy chọn ngẫu nhiên, trúng hay trật là hên xui';
+      nutDoan.onclick = () => window.bcHieuUng.doan(k => tenCua(s.id, k));
+      hangChip.append(nutDoan);
+    }
     const dockBai = trong.querySelector('.bn-dock'), dock = trong.querySelector('.sbfoot') ?? trong.querySelector('.acts, .dt-cua, .lo-nut');
     if (dockBai) dockBai.prepend(hangChip); else if (dock) dock.before(hangChip); else trong.append(hangChip);
     nutDat();

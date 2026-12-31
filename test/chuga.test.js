@@ -6,7 +6,7 @@ const mo = async (t, tao) => {
   t.after(async () => { app.server.closeAllConnections(); await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
   return async p => { const r = await fetch(`http://127.0.0.1:${app.server.address().port}/${p}`); return { st: r.status, chu: await r.text() }; };
 };
-const HINH = ['bach-tuoc', 'ca-nha-tang', 'chia-aodai', 'chia-do', 'coc-vang', 'logo-me-luoi', 'khung-hu'];
+const HINH = ['bach-tuoc', 'ca-nha-tang', 'chia-aodai', 'chia-do', 'coc-vang', 'logo-me-luoi', 'khung-hu', 'chia-ao-do', 'chia-vay-do', 'linh-quy', 'linh-ho', 'linh-rong', 'linh-phuong', 'linh-phuong-dung'];
 test('DEV nạp hình và mã; máy chủ LIVE và gói LIVE không có', async t => {
   const dev = await mo(t, taoDev), live = await mo(t, create), tep = [...HINH.map(h => `dev/chuga/${h}.webp`), 'dev/chuga.js', 'dev/chuga.css'];
   assert.match((await dev('')).chu, /dev\/chuga\.js/); assert.doesNotMatch((await live('')).chu, /chuga/);

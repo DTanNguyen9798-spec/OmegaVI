@@ -158,6 +158,8 @@
 
   // ----- Hinh tu ve: bon linh vat cua phong Xoc Dia (phuong lua, rua nuoc, ho trang, rong vang) -----
   function hinh(id) {
+    const ANH = { tapsu: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'dev/chuga/linh-phuong-dung.webp' : 'dev/chuga/linh-phuong.webp', thuong: 'dev/chuga/linh-quy.webp', caothu: 'dev/chuga/linh-ho.webp', daigia: 'dev/chuga/linh-rong.webp' };
+    if (ANH[id]) return `<img src="${ANH[id]}" alt="">`; // phuong: WebP dong dung tu dai tu the (nguon/phuong_dai.py)
     const k = ['tapsu', 'thuong', 'caothu', 'daigia'].indexOf(id), MAU = [['#ffd08a', '#e0421c', '#4a0c04'], ['#b9ffe6', '#0f9c82', '#03302c'], ['#ffffff', '#8fb8e8', '#14294a'], ['#fff3b8', '#e8a417', '#4a2600']][k];
     const g = `url(#pcg${k})`, net = `stroke="${MAU[0]}" stroke-width="1.6" stroke-linejoin="round"`;
     const sao = (x, y, s, t) => `<path class="pc-sao" style="--t:${t}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="#fff"/>`;
@@ -197,7 +199,7 @@
 #pcHop .pc-the::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:34%;background:linear-gradient(90deg,transparent,#fff2,transparent);transform:skewX(-18deg);animation:pc-luot 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.45s);pointer-events:none}
 #pcHop .pc-the:hover,#pcHop .pc-the:focus-visible{transform:translateY(-4px);box-shadow:0 0 38px color-mix(in srgb,var(--m) 60%,transparent),inset 0 1px 0 #ffffff50;outline:2px solid #fff6da;outline-offset:2px}
 #pcHop .pc-the:active{transform:scale(.98)}#pcHop .pc-the[aria-disabled]{filter:grayscale(.75) brightness(.7)}
-#pcHop .pc-hinh{display:block;width:100%}#pcHop .pc-hinh svg{display:block;width:100%;height:auto;max-height:34vh}
+#pcHop .pc-hinh{display:block;width:100%}#pcHop .pc-hinh img{display:block;width:100%;height:auto;aspect-ratio:1;max-height:34vh;object-fit:contain;filter:drop-shadow(0 6px 12px #000a)}#pcHop .pc-hinh svg{display:block;width:100%;height:auto;max-height:34vh}
 #pcHop .pc-chu{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;text-align:center}
 #pcHop strong{font-size:clamp(19px,2vw,26px);color:#fff;text-shadow:0 0 14px var(--m)}
 #pcHop .pc-muc{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:#0007}#pcHop .pc-muc small{font-size:12px;color:#d9c9a4}#pcHop .pc-muc b{font-size:clamp(15px,1.5vw,19px);color:#ffe18a;font-variant-numeric:tabular-nums}
@@ -226,7 +228,7 @@
 @keyframes pc-vao{from{opacity:0;transform:translateY(22px) scale(.95)}}@keyframes pc-luot{0%,55%{left:-60%}100%{left:140%}}@keyframes pc-lap{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}@keyframes pc-noi{50%{transform:translateY(-6px)}}@keyframes pc-tho{50%{opacity:.55}}
 @media(max-width:700px) and (orientation:portrait){#pcHop header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:0 52px 0 0;text-align:left}#pcHop header p{font-size:11px;letter-spacing:.1em}#pcHop h2{order:-1;width:100%;font-size:24px;white-space:nowrap}#pcHop .pc-khung{justify-content:flex-start;gap:8px;padding:10px}#pcHop .pc-ds{grid-template-columns:1fr;gap:10px}
 #pcHop .pc-the{flex-direction:row;gap:10px;padding:10px;border-radius:16px}#pcHop .pc-hinh{flex:0 0 36%}#pcHop .pc-chu{gap:4px}#pcHop .pc-muc{padding:4px 8px}}
-@media(max-height:500px){#pcHop .pc-khung{gap:4px;padding:6px 10px}#pcHop h2{font-size:20px}#pcHop header p{display:none}#pcHop .pc-the{padding:8px;gap:3px}#pcHop .pc-hinh svg{max-height:26vh}#pcHop .pc-muc{padding:2px 8px}}
+@media(max-height:500px){#pcHop .pc-khung{gap:4px;padding:6px 10px}#pcHop h2{font-size:20px}#pcHop header p{display:none}#pcHop .pc-the{padding:8px;gap:3px}#pcHop .pc-hinh :is(svg,img){max-height:26vh}#pcHop .pc-muc{padding:2px 8px}}
 #pcHop.tinh *,#pcHop.tinh *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#pcHop *,#pcHop *::after{animation:none!important;transition:none!important}}`;
   document.head.append(css);
