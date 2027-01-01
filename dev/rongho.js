@@ -25,12 +25,14 @@
   const hat = n => Array.from({ length: n }, (_, i) => `<s style="--x:${(i * 37 + 11) % 100}%;--t:${(1.8 + (i % 5) * .42).toFixed(2)}s;--d:-${(i * .53 % 3).toFixed(2)}s;--l:${(i % 3 - 1) * 16}px"></s>`).join('');
   const xuVe = (k, o) => o.chips[k] && o.tra ? `<span class="rh-xuve" aria-hidden="true">${'<i></i>'.repeat(6)}</span>` : ''; // chip bay ve so du khi cua minh an
   const tenWin = k => `<span class="rh-chu" aria-hidden="true"><span class="rh-ten">${TEN[k]}</span><span class="rh-win">THẮNG</span></span>`;
+  // Dong ghi nho duoi ten cua: Tai/Xiu la cao/thap, Chan/Le theo bac la (A = 1), la 7 thua ca bon
+  const GHI = { tai: 'Cao 8–K', xiu: 'Thấp A–6', chan: '2·4·…·Q', le: 'A·3·…·K', tdo: 'thắng, lá đỏ', tden: 'thắng, lá đen' };
   function cuaPhu(k, chu, o, lop = '') {
     const [ben, loai] = [k[0], k.slice(2)], v = o.chips[k], an = o.shown ? PHU.trung(k, o.res) ? ' rh-thang' : ' rh-thua' : '';
-    return `<button type="button" class="rh-p ${lop} ben-${ben}${an}" ${nhan(k, PHU.ten(k), `trả ${he(loai)}`, v)}><b>${chu}</b><small>${he(loai)}</small>${chipMinh(k, v)}</button>`;
+    return `<button type="button" class="rh-p ${lop} ben-${ben}${an}" ${nhan(k, PHU.ten(k), `trả ${he(loai)}`, v)}><b>${chu}</b><small>${he(loai)}</small>${GHI[loai] ? `<i class="rh-ghi">${GHI[loai]}</i>` : ''}${chipMinh(k, v)}</button>`;
   }
   const LUAT = () => `<details class="bn-luat"><summary>Luật</summary><p class="rule">Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất, ba cửa chính không tính chất. Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).<br>Trả về trung bình: Rồng, Hổ 96,27% · Hòa 97,11%.</p>
-    <p class="rule">Cửa phụ (số "x" là tổng nhận lại gồm chip đặt, làm tròn xuống), chỉ xét lá của bên đó:<br>Tài: lá 8 đến K. Xỉu: lá A đến 6. <b>Lá 7 thua cả Tài và Xỉu.</b> Tài, Xỉu x2 (92,31%).<br>Chất ♠ ♣ ♦ ♥ x3,8 (95%). Đỏ (♦ ♥), Đen (♠ ♣) theo màu lá x1,9 (95%), tính cả khi Hòa.<br>Bên đó thắng và lá màu Đỏ hay Đen x4 (92,53%), Hòa thì thua.<br>Chip ở cửa phụ không tính vào nổ hũ.</p></details>`;
+    <p class="rule">Cửa phụ (số "x" là tổng nhận lại gồm chip đặt, làm tròn xuống), chỉ xét lá của bên đó:<br>Tài (cao): lá 8 đến K. Xỉu (thấp): lá A đến 6. Chẵn: lá 2, 4, 6, 8, 10, Q. Lẻ: lá A, 3, 5, 9, J, K. <b>Lá 7 thua cả Tài, Xỉu, Chẵn, Lẻ.</b> Bốn cửa này x2 (92,31%), tính cả khi Hòa.<br>Chất ♠ ♣ ♦ ♥ x3,8 (95%). Đỏ (♦ ♥), Đen (♠ ♣) theo màu lá x1,9 (95%), tính cả khi Hòa.<br>Bên đó thắng và lá màu Đỏ hay Đen x4 (92,53%), Hòa thì thua.<br>Chip ở cửa phụ không tính vào nổ hũ.</p></details>`;
   const dauTrang = (ten, them = '') => `<div class="rh-tren"><h2>${ten}</h2>${them}<button type="button" class="rh-doi" id="rhDoi">${kieu === 'toi' ? 'Bàn nỉ' : 'Bàn tối'}</button>${LUAT()}</div>`;
   const nutNhanh = () => `<label class="rh-nhanh"><input type="checkbox" id="bnNhanh" ${w.chiaNhanh ? 'checked' : ''}><span>Chia nhanh</span></label>`;
   function khungDuoi(o, ten) {
@@ -55,6 +57,8 @@
       <span class="rh-thu" data-than="${THU[k]}" data-kieu="${kieuThu}" aria-hidden="true"></span>
       <span class="rh-xoan" aria-hidden="true"><i></i><i></i><span class="fx-hat">${hat(10)}</span></span>${tenWin(k)}${oddsSvg('ăn 1:1')}${chipMinh(k, v)}${xuVe(k, o)}</button>`;
   }
+  const PHU_TOI = [['tai', 'Tài', 'tai'], ['xiu', 'Xỉu', 'xiu'], ['chan', 'Chẵn', 'chan'], ['le', 'Lẻ', 'le'], ['tdo', 'Đỏ', 'do'], ['tden', 'Đen', 'den']];
+  const phuBen = (b, o) => `<div class="rh-phu-ben ${b}" role="group" aria-label="Cửa phụ ${TEN[b]}"><span class="rh-phu-ten" aria-hidden="true">${TEN[b]}</span>${PHU_TOI.map(([l, chu, lop]) => cuaPhu(`${b}_${l}`, chu, o, lop)).join('')}</div>`;
   function htmlToi(o) {
     const h = o.h, dem = k => h.filter(x => x === k).length, v = o.chips.h;
     return `${dauTrang('Rồng Hổ')}
@@ -67,16 +71,15 @@
           <div class="rh-huk"><b>NỔ HŨ</b><strong data-hu>${banS?.hu ? `x${fmt(banS.hu.x)}` : '—'}</strong><small data-hu2>${banS?.hu ? `cơ hội 1/${fmt(banS.hu.n)} mỗi ván` : 'theo mức hũ của bàn'}</small></div></div>
         ${cuaLon('d', o)}</div>
       <div class="rh-giua">${giua(o)}
-        <div class="rh-phu-ben t">${cuaPhu('t_tden', 'Hổ Đen', o, 'den')}${cuaPhu('t_tdo', 'Hổ Đỏ', o, 'do')}</div>
         <div class="rh-baiho">${la(o, 't', 1)}${dongHo(o)}${la(o, 'd', 0)}</div>
-        <div class="rh-phu-ben d">${cuaPhu('d_tden', 'Rồng Đen', o, 'den')}${cuaPhu('d_tdo', 'Rồng Đỏ', o, 'do')}</div></div>
+        ${phuBen('t', o)}${phuBen('d', o)}</div>
       ${khungDuoi(o, { lai: 'Đặt lại', doi: 'Đặt x2' })}`;
   }
 
   // ----- Kieu ban ni -----
   function canh(b, o) {
-    const x = [['xiu', 'Xỉu'], ['tai', 'Tài']], c = [['s3', chat(3)], ['s2', chat(2)]], e = [['s1', chat(1)], ['s0', chat(0)]], m = [['den', 'Đen'], ['do', 'Đỏ']];
-    return `<div class="rh-canh ${b}" role="group" aria-label="Cửa phụ ${TEN[b]}">${[x, c, e, m].map(hang => (b === 't' ? [...hang].reverse() : hang).map(([l, chu]) => cuaPhu(`${b}_${l}`, chu, o, `${/s[01]/.test(l) ? 'chat den' : /s[23]/.test(l) ? 'chat do' : l}`)).join('')).join('')}</div>`;
+    const x = [['xiu', 'Xỉu'], ['tai', 'Tài']], cl = [['chan', 'Chẵn'], ['le', 'Lẻ']], c = [['s3', chat(3)], ['s2', chat(2)]], e = [['s1', chat(1)], ['s0', chat(0)]], m = [['den', 'Đen'], ['do', 'Đỏ']];
+    return `<div class="rh-canh ${b}" role="group" aria-label="Cửa phụ ${TEN[b]}">${[x, cl, c, e, m].map(hang => (b === 't' ? [...hang].reverse() : hang).map(([l, chu]) => cuaPhu(`${b}_${l}`, chu, o, `${/s[01]/.test(l) ? 'chat den' : /s[23]/.test(l) ? 'chat do' : l}`)).join('')).join('')}</div>`;
   }
   function tamNi(k, o) {
     const v = o.chips[k];

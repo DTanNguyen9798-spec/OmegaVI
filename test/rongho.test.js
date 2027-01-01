@@ -54,13 +54,39 @@ test('cửa phụ: liệt kê hết bài, mỗi cửa trả về đúng tỉ l�
   const tong = {}; let n = 0;
   moiCap((q, so) => { n += so; for (const k of PHU.CUA) tong[k] = (tong[k] || 0) + so * PHU.tra({ [k]: 100 }, q) / 100; });
   assert.equal(n, 416 * 415);
-  const GHI = { tai: '92.31', xiu: '92.31', s0: '95.00', s1: '95.00', s2: '95.00', s3: '95.00', do: '95.00', den: '95.00', tdo: '92.53', tden: '92.53' };
-  assert.equal(PHU.CUA.length, 20);
+  const GHI = { tai: '92.31', xiu: '92.31', chan: '92.31', le: '92.31', s0: '95.00', s1: '95.00', s2: '95.00', s3: '95.00', do: '95.00', den: '95.00', tdo: '92.53', tden: '92.53' };
+  assert.equal(PHU.CUA.length, 24);
   for (const k of PHU.CUA) { assert.equal((tong[k] / n * 100).toFixed(2), GHI[k.slice(2)], k); assert.ok(tong[k] / n <= .96, k); }
   // La 7 thua ca Tai va Xiu; lam tron xuong
   assert.equal(PHU.tra({ d_tai: 100, d_xiu: 100 }, { d: [7, 0], t: [2, 0], win: 'd' }), 0);
   assert.equal(PHU.tra({ t_s2: 7, t_do: 7 }, { d: [7, 0], t: [2, 2], win: 'd' }), 26 + 13);
   assert.equal(PHU.tra({ d: 100, t: 5, h: 3 }, { d: [7, 0], t: [2, 0], win: 'd' }), 0, 'cua chinh khong tinh o day');
+});
+
+test('cửa Chẵn, Lẻ: từng lá của từng bên, lá 7 thua cả hai, hòa vẫn xét lá, trả x2 gồm chip đặt', () => {
+  const CHAN = [2, 4, 6, 8, 10, 12], LE = [14, 3, 5, 9, 11, 13]; // 14 = A (tinh la 1)
+  for (const ben of ['d', 't']) for (let r = 2; r <= 14; r++) {
+    const khac = ben === 'd' ? 't' : 'd', q = { [ben]: [r, 1], [khac]: [7, 0], win: 'x' };
+    assert.equal(PHU.tra({ [`${ben}_chan`]: 101 }, q), CHAN.includes(r) ? 202 : 0, `${ben} chan ${r}`);
+    assert.equal(PHU.tra({ [`${ben}_le`]: 101 }, q), LE.includes(r) ? 202 : 0, `${ben} le ${r}`);
+  }
+  const hoa = { d: [4, 0], t: [4, 2], win: 'h' }; // Hoa: cua Chan, Le van an thua theo la
+  assert.equal(PHU.tra({ d_chan: 100, d_le: 100, t_chan: 100, t_le: 100 }, hoa), 400);
+  assert.equal(PHU.tra({ d_chan: 100, d_le: 100, t_chan: 100, t_le: 100 }, { d: [7, 0], t: [7, 2], win: 'h' }), 0);
+  assert.equal(PHU.dat({ d: 5, d_chan: 10, t_le: 20 }), 30);
+  assert.equal(PHU.ten('d_chan'), 'Rồng Chẵn'); assert.equal(PHU.ten('t_le'), 'Hổ Lẻ');
+});
+
+test('bàn chung DEV nhận cửa Chẵn Lẻ, trừ và trả đúng, sổ chip không lệch', async t => {
+  const b = await ban(t, taoDev); let van = 0, chip = 100000;
+  for (let i = 0; i < 3; i++) {
+    const v = await b.cho('van', g => g.van > van); van = v.van;
+    const cua = { d_chan: 100, d_le: 110, t_chan: 120, t_le: 130 }, r = await b.dat(v.van, cua); assert.equal(r.st, 200, JSON.stringify(r.j));
+    const { kq } = await b.cho('mo', g => g.van === v.van), tra = PHU.tra(cua, kq);
+    chip += tra - 460; assert.equal(b.chip(), chip);
+    const d = b.app.q('SELECT * FROM lv_cuoc WHERE van = ?').get(v.van); assert.deepEqual([d.dat, d.tra, d.phu_dat, d.phu_tra], [460, tra, 460, tra]);
+  }
+  assert.deepEqual(b.app.casino.kiem(), []);
 });
 
 const MK = 'mat-khau-thu-1';
@@ -162,7 +188,7 @@ async function soiCap(t, ban, cuaA, cuaB) {
 }
 
 test('dò nhiều tài khoản: đặt cửa phụ ngẫu nhiên không bị nêu, cố ý đánh đối vẫn bị nêu', async t => {
-  const CAP = [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['t_tai', 't_xiu'], ['t_do', 't_den']];
+  const CAP = [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['d_chan', 'd_le'], ['t_tai', 't_xiu'], ['t_do', 't_den'], ['t_chan', 't_le']];
   // Moi van moi nguoi chon ngau nhien mot ben cua ca 5 cap (xau nhat: gan nhu van nao cung co mot cap nguoc). Day so co dinh
   const ngau = seed => () => Object.fromEntries(CAP.map(c => [c[crypto.createHash('sha256').update(`${seed}:${seed = seed * 31 % 99991}:${c[0]}`).digest()[0] & 1], 100]));
   const ben = k => () => Object.fromEntries(CAP.map(c => [c[k], 100]));

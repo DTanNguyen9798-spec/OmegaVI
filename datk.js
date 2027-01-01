@@ -6,7 +6,7 @@ const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = 
 const XM = require('./xacminhkm.js'), NGAY = 864e5, GIU = 30; // cookie may song mot nam (XM.cookieMay) de xoa tai khoan roi cho qua thang van nhan ra; dau trong dtk_dau van chi 30 ngay
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
-const DOI = { taixiu: [['tai', 'xiu']], baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['t_tai', 't_xiu'], ['t_do', 't_den']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
+const DOI = { taixiu: [['tai', 'xiu']], baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['d_chan', 'd_le'], ['t_tai', 't_xiu'], ['t_do', 't_den'], ['t_chan', 't_le']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
 const MUC = { cao: 3, vua: 2, thap: 1 };
 const ngayCua = t => new Date(t).toLocaleDateString('sv');
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);
