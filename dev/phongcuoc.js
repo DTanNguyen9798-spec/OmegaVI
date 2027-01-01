@@ -1,7 +1,8 @@
 // Chi ban DEV (dev.js, THEM): may chu nho phong cuoc nguoi choi da chon va tu choi cuoc ngoai gioi han phong o moi duong giu chip.
+// Tro ban: moi loat dan (/api/choi viec 'ban') cung bi kiem muc.
 // Boc duong cua choi.js, live.js, dev/phong.js (boc), khong sua tep cua chung. Chua chon phong thi nhu cu (van qua sanh, muc ban).
 // Phong chi nho trong bo nho: may chu khoi dong lai thi nguoi choi chon lai luc mo tro.
-const { TRO, DOI_KHANG, phong, hop, cau } = require('./phongcuoc-luat.js'), VONG = require('./banchung-luat.js');
+const { TRO, CA, DOI_KHANG, phong, hop, cau } = require('./phongcuoc-luat.js'), VONG = require('./banchung-luat.js');
 const { MUC_BAN } = require('../live.js'), { hopLuat } = require('../choi.js'), { doc } = require('./mucban.js');
 
 function gan({ store, Err, player, cfg, phongDs = () => null }) {
@@ -11,7 +12,7 @@ function gan({ store, Err, player, cfg, phongDs = () => null }) {
   const coBan = tro => tro === 'xocdia' || tro === 'longhoni' || tro === 'longho' /* ban chung: phong theo muc ban, phong va ban khong lech nhau */ || Object.hasOwn(VONG.MUC, tro);
   const sanh = hopLuat('SANH');
   // Danh sach phong cua tro voi nguoi da dang nhap (ban chung thi theo muc ban)
-  const ds = tro => { const c = cfg().sanh?.[tro]; return phong(tro, { ban: coBan(tro) ? mucBan(tro) : undefined, rieng: c && !hopLuat('kiemSanh')(tro, c) ? Object.values(c).flat() : undefined, SANH: sanh, chung: true }); };
+  const ds = tro => { const c = cfg().sanh?.[tro], dat = c && !hopLuat('kiemSanh')(tro, c) ? Object.values(c) : undefined; return phong(tro, { ban: coBan(tro) ? mucBan(tro) : undefined, rieng: dat?.flat(), sanhCa: dat?.map(muc => ({ muc })), SANH: sanh, chung: true }); };
   // So nguoi that dang ngoi va so ban dang mo o tung muc cua phong choi chung (dev/phong.js)
   const dong = (tro, muc) => { const l = [...phongDs()?.values() ?? []].filter(P => P.tro === tro && P.muc === muc && P.ghe.some(Boolean)); return { nguoi: l.reduce((s, P) => s + P.ghe.filter(Boolean).length, 0), ban: l.length }; };
   const bad = (m, st = 400) => { throw new Err(st, m); };
@@ -35,6 +36,13 @@ function gan({ store, Err, player, cfg, phongDs = () => null }) {
     boc(all) {
       boc(all, 'POST /api/choi', (c, pid) => {
         const { tro, ma, cuoc } = c.body;
+        // tro ban: moi vien dan phai dung muc cua sanh da chon (keo luoi, doi phao khong mang muc dan)
+        if (CA.includes(tro)) {
+          if (cuoc?.viec !== 'ban' || !Array.isArray(cuoc.dan) || typeof ma === 'string' && store.q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(pid, ma)) return;
+          const p = cuaNguoi(pid, tro);
+          if (p && !cuoc.dan.every(v => !Array.isArray(v) || p.muc.includes(v[0]))) bad(cau(p));
+          return;
+        }
         // nuoc trong van da mo (tru lan dat them cua Tai Xiu Hai Nhip, co muc rieng) va ban ca: bo qua
         if (!cuoc || typeof cuoc !== 'object' || cuoc.viec !== undefined && cuoc.viec !== 'mo' && !(tro === 'hainhip' && cuoc.viec === 'them')) return;
         if (typeof ma === 'string' && store.q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(pid, ma)) return;
