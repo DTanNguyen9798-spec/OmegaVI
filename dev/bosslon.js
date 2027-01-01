@@ -74,6 +74,7 @@
   };
   const loaiCua = id => BOSS_BANG.find(f => f.id === id);
   const tenCua = f => f.id.slice(4);
+  const tenVe = ten => ten === 'tre' ? 'trephale' : ten; // ten tep luoi, anh tinh va khoa BOSS_GL (may chu goi Ca Tre la bosstre)
   const giamDong = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dh = () => window.DH?.cfg() ?? { hat: 1, tiet: 0, tro: 60 };
   const kep = (v, a, b) => Math.max(a, Math.min(b, v)), mem = v => { v = kep(v, 0, 1); return v * v * (3 - 2 * v); }, ngau = (a, b) => a + Math.random() * (b - a);
@@ -166,16 +167,16 @@
     function hinh(url) { let h = tex[url]; if (!h) { h = tex[url] = { n: 0, t: null, p: M.taiHinh(url) }; h.p.then(t_ => { h.t = t_; }).catch(() => { delete tex[url]; }); } return h; }
     async function napBoss(b) {
       const may = M;
-      if (gl2 && window.BOSS_GL.CU[b.ten]) {
+      if (gl2 && window.BOSS_GL.CU[tenVe(b.ten)]) {
         try {
-          const L = await M.taiBoss(b.ten, A('')); if (dong || may !== M || b.bo) return;
+          const L = await M.taiBoss(tenVe(b.ten), A('')); if (dong || may !== M || b.bo) return;
           const g = b.gl = new M.Boss(L, bam(b.duong) + .1); // Diem trung dan chi lay tren lop than (lop nhieu dinh nhat): lua, khoi, chop nong cung la dinh luoi nhung khong ban vao duoc
           const than = L.lop.reduce((a, l) => l.d.length > a.d.length ? l : a); for (let i = 0; i < 40; i++) b.dinh.push(than.o + Math.floor(bam(i * 3.3 + b.duong) * than.d.length / 2)); g.mauCon = b.mauCon; b.san = 1; return;
         } catch (e) { console.warn('boss-gl: thieu luoi', b.ten, e.message); }
       }
-      const cu = DAI[b.ten], urls = cu ? ['di', 'ha'].map(k => A(`dai-${b.ten}-${k}.webp`)).concat(cu.xu ? A(`xu-${b.ten}.webp`) : []) : [A(`tinh-${b.ten}.webp`)];
+      const cu = DAI[b.ten], urls = cu ? ['di', 'ha'].map(k => A(`dai-${b.ten}-${k}.webp`)).concat(cu.xu ? A(`xu-${b.ten}.webp`) : []) : [A(`tinh-${tenVe(b.ten)}.webp`)];
       b.urls = urls; for (const u of urls) hinh(u).n++; b.san = 1;
-      if (!cu) hinh(urls[0]).p.catch(() => { if (b.bo || may !== M) return; b.urls = [A(b.f.hinh)]; hinh(b.urls[0]).n++; }); // chua co anh tinh: dung hinh goc trong bang
+      if (!cu) hinh(urls[0]).p.catch(() => { if (b.bo || may !== M) return; b.urls = [A(b.f.hinh)]; hinh(b.urls[0]).n++; }); // khong co anh tinh: dung hinh goc trong bang
     }
     function boSan(b) {
       b.bo = true; b.gl?.bo(); b.gl = null;
@@ -184,7 +185,7 @@
     }
     // Luoi khong dung qua 60 giay thi nha (tai ve lai tu bo nho dem cua trinh duyet)
     const dungLuc = {};
-    function donLuoi() { for (const b of bos.values()) if (b.gl) dungLuc[b.ten] = t; for (const k in dungLuc) if (t - dungLuc[k] > 60) { M.boBoss(k); delete dungLuc[k]; } }
+    function donLuoi() { for (const b of bos.values()) if (b.gl) dungLuc[tenVe(b.ten)] = t; for (const k in dungLuc) if (t - dungLuc[k] > 60) { M.boBoss(k); delete dungLuc[k]; } }
     function khaiTu(g) {
       const b = bos.get(g.cid); if (!b) return;
       if (gio() - g.luc > 2000) { boSan(b); bos.delete(g.cid); return; } // tab vua hien lai: bo qua cai chet cu
