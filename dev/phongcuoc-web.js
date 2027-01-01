@@ -1,12 +1,14 @@
-// Chi ban DEV: man chon muc cuoc (tro bai) va chon phong (Xoc Dia), va nut doi trong tro. Tro khac vao thang. Luat o dev/phongcuoc-luat.js; may chu tu choi cuoc ngoai phong o dev/phongcuoc.js.
+// Chi ban DEV: man chon ban / phong cho moi tro (tru ban ca), va nut doi trong tro. Luat o dev/phongcuoc-luat.js; may chu tu choi cuoc ngoai phong o dev/phongcuoc.js.
 // Vao phong thi hang chip (STAKES, chipsSanh, hop tu dat so) chi con muc cua phong; roi tro thi tra lai nhu cu.
 (() => {
   const L = window.PHONG_LUAT;
   if (!L || typeof PLAY !== 'object' || typeof STAKES === 'undefined') return;
   const dlg = $('dlg'), tro = new Set(L.TRO), KHO = 'omegavi_phong';
-  let chon = {}; // tro -> phong dang chon (ca phien)
   let dang = null, goc = null, cho = null; // dang: { tro, p } dang ap vao hang chip
   let lanCuoi = {}; try { lanCuoi = JSON.parse(localStorage.getItem(KHO)) || {}; } catch {}
+  // Phong dang chon cua tung tro: nho ca khi tai lai trang, de van do vao lai dung ban
+  let chon = {}; try { chon = JSON.parse(localStorage.getItem(KHO + '_chon')) || {}; } catch {}
+  const boQua = () => window.boPhong === true || (() => { try { return localStorage.getItem('omegavi_bophong') === '1'; } catch { return false; } })(); // duong bo qua cho test
   const nguoi = () => document.documentElement?.dataset?.api !== undefined && window.taiKhoan?.nguoi?.();
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? '';
   const bai = id => L.BAI.includes(id);
@@ -40,11 +42,12 @@
     const g = GAMES.find(x => x.id === id);
     if (!tro.has(id) || !g) return play0(id);
     const lai = dlg.open && dlg.classList.contains('g-' + id), dang0 = w.live[id] && !w.live[id].done;
-    cho = chon[id] && (lai || dang0) ? { tro: id, p: chon[id] } : null; // ve lai (doi muc tra, doi phong) hay van con do: giu phong
+    if (dang0 && !chon[id]) { const v = w.live[id], m = v.gia ?? v.muc ?? v.bet; const p = m && dsTai(id).find(x => m >= x.it && m <= x.toi); if (p) chon[id] = p; } // van do ma khong con nho: ban hop voi muc cua van
+    cho = chon[id] && (lai || dang0) && !boQua() ? { tro: id, p: chon[id] } : null; // ve lai (doi muc tra, doi phong) hay van con do: giu phong
     try { play0(id); } finally { cho = null; }
     if (!dlg.open || !dlg.classList.contains('g-' + id)) return;
     nut();
-    if (!lai && !dang0 && canPlay(g)) moBang(id, true);
+    if (!lai && !dang0 && canPlay(g) && !boQua()) moBang(id, true);
   };
 
   // ----- Nut doi phong trong tro -----
@@ -66,23 +69,42 @@
   };
 
   // ----- Man chon phong -----
+  const dsTai = id => L.phong(id, { rieng: window.mucSanh?.(id)?.flatMap(s => s.muc), SANH, chung: !!nguoi() });
   async function ds(id) {
     if (nguoi()) try { const r = await fetch('/api/phongcuoc?tro=' + id, { signal: AbortSignal.timeout(6000) }); if (r.ok) return (await r.json()).phong; } catch {}
-    return L.phong(id, { rieng: window.mucSanh?.(id)?.flatMap(s => s.muc), SANH, chung: !!nguoi() });
+    return dsTai(id);
   }
+  // Hinh dai dien dong: dai 36 khung luoi 6x6 (0..21 dung yen, 22..35 dien khi bam), doi background-position nen nhe may
+  const YEN = 22, KHUNG = 36, tinh = () => !!(window.still?.() || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const hinh = av => `<i class="pc-av" data-av="${av}" aria-hidden="true" style="background-image:url(dev/chuga/ban/${av}.webp)"></i>`;
+  const ve = (e, k) => { e.dataset.k = k; e.style.backgroundPosition = `${k % 6 * 20}% ${Math.floor(k / 6) * 20}%`; };
+  let nhipId = 0, nhip = 0, dienDang = null;
+  const chayNhip = () => {
+    clearInterval(nhipId); nhipId = 0;
+    if (!tinh()) nhipId = setInterval(() => { if (document.hidden) return; nhip++; document.querySelectorAll('.pc-av:not([data-dien])').forEach((e, i) => ve(e, (nhip + i * 5) % YEN)); }, 70);
+  };
+  // Dien 14 khung (~0,6 giay) roi vao; cham lan nua (hay Enter) thi bo qua
+  const dien = e => !e || tinh() ? Promise.resolve() : new Promise(xong => {
+    let k = YEN; e.dataset.dien = 1; e.closest('button')?.classList.add('pc-chon'); ve(e, k);
+    const het = () => { clearInterval(t); dienDang = null; xong(); };
+    const t = setInterval(() => { if (++k >= KHUNG) het(); else ve(e, k); }, 45);
+    dienDang = { het };
+  });
   const hop = document.createElement('dialog'); hop.id = 'pcHop'; hop.setAttribute('aria-labelledby', 'pcTen'); document.body.append(hop);
   let luot = 0, batBuoc = false;
-  const dong = () => { luot++; if (hop.open) hop.close(); };
+  const dong = () => { luot++; clearInterval(nhipId); nhipId = 0; dienDang?.het(); if (hop.open) hop.close(); };
+  hop.addEventListener('click', e => { if (dienDang) { e.preventDefault(); e.stopPropagation(); dienDang.het(); } }, true);
   const thoat = () => { const b = batBuoc; dong(); if (b && dlg.open) dlg.close(); }; // chua chon phong luc vao: ve sanh
   hop.addEventListener('cancel', e => { e.preventDefault(); thoat(); });
   dlg.addEventListener('close', () => { if (!dlg.open) dong(); });
   async function moBang(id, bb) {
     const l = ++luot; batBuoc = bb;
     hop.className = window.still?.() ? 'tinh' : '';
-    hop.innerHTML = `<div class="pc-khung"><header><p>${tenTro(id)}</p><h2 id="pcTen">${bai(id) ? 'Chọn mức cược' : 'Tứ Linh Hội'}</h2><span>Chip: <b>${fmt(w.chip)}</b></span><button type="button" class="pc-x" aria-label="${bb ? 'Về sảnh' : 'Đóng'}">×</button></header><div class="pc-ds" aria-busy="true"></div><p class="pc-loi" role="alert"></p>${bai(id) ? '<div class="pc-nut"><button type="button" id="pcVao" disabled>Vào bàn</button><button type="button" id="pcNgay" disabled>Chơi ngay</button></div>' : ''}</div>`;
+    hop.innerHTML = `<div class="pc-khung"><header><p>${tenTro(id)}</p><h2 id="pcTen">${bai(id) ? 'Chọn mức cược' : L.nhom(id).ten}</h2><span>Chip: <b>${fmt(w.chip)}</b></span><button type="button" class="pc-x" aria-label="${bb ? 'Về sảnh' : 'Đóng'}">×</button></header><div class="pc-ds" aria-busy="true"></div><p class="pc-loi" role="alert"></p>${bai(id) ? '<div class="pc-nut"><button type="button" id="pcVao" disabled>Vào bàn</button><button type="button" id="pcNgay" disabled>Chơi ngay</button></div>' : ''}</div>`;
     hop.classList.toggle('pc-bai', bai(id));
     hop.querySelector('.pc-x').onclick = thoat;
     if (!hop.open) hop.showModal();
+    chayNhip();
     const phong = await ds(id);
     if (l !== luot) return;
     const o = hop.querySelector('.pc-ds'), truoc = chon[id]?.id ?? lanCuoi[id];
@@ -91,7 +113,7 @@
     o.innerHTML = phong.map((p, i) => {
       const khoa = w.chip < p.can;
       return `<button type="button" class="pc-the ${p.id === truoc ? 'truoc' : ''}" data-p="${p.id}" style="--i:${i}" ${khoa ? 'aria-disabled="true"' : ''}>
-        <span class="pc-hinh" aria-hidden="true">${hinh(p.id)}</span><span class="pc-chu"><strong>${p.ten}</strong>
+        <span class="pc-hinh">${hinh(p.av)}</span><span class="pc-chu"><strong>${p.ten}</strong>
         <span class="pc-muc"><small>Cược tối thiểu</small><b>${fmt(p.it)}</b></span><span class="pc-muc"><small>Cược tối đa</small><b>${fmt(p.toi)}</b></span>
         <span class="pc-can">${khoa ? '🔒 ' : ''}Cần ${fmt(p.can)} chip</span></span></button>`;
     }).join('');
@@ -103,7 +125,7 @@
     const duoc = phong.filter(p => w.chip >= p.can);
     let chonO = duoc.find(p => p.id === truoc) ?? duoc[0];
     o.innerHTML = phong.map((p, i) => `<button type="button" class="pc-o" data-p="${p.id}" style="--i:${i}" aria-pressed="${p === chonO}" ${w.chip < p.can ? 'aria-disabled="true"' : ''}>
-      <span class="pc-gia"><i aria-hidden="true"></i><b>${nhan(id, p.it)}</b></span><span class="pc-can">${w.chip < p.can ? '🔒 ' : ''}Vào bàn từ ${gonMuc(p.can)}</span>
+      ${hinh(p.av)}<span class="pc-gia"><i aria-hidden="true"></i><b>${nhan(id, p.it)}</b></span><span class="pc-can">${w.chip < p.can ? '🔒 ' : ''}Vào bàn từ ${gonMuc(p.can)}</span>
       <span class="pc-nguoi">${p.nguoi !== undefined ? `${fmt(p.nguoi)} người đang chơi` : L.DOI_KHANG.includes(id) && nguoi() ? '' : 'Bàn riêng với máy'}</span></button>`).join('');
     const vaoNut = $('pcVao'), ngay = $('pcNgay');
     vaoNut.disabled = !chonO; ngay.disabled = !duoc.length;
@@ -112,6 +134,7 @@
       if (w.chip < p.can) { hop.querySelector('.pc-loi').textContent = `Cần ít nhất ${fmt(p.can)} chip để vào bàn này.`; return; }
       chonO = p; vaoNut.disabled = false; hop.querySelector('.pc-loi').textContent = '';
       o.querySelectorAll('.pc-o').forEach(x => x.setAttribute('aria-pressed', x === b));
+      vao(id, p, l);
     }; });
     vaoNut.onclick = () => chonO && vao(id, chonO, l);
     // Choi ngay: ban dang dong nguoi nhat trong so vao duoc; khong ai thi muc dang chon
@@ -125,27 +148,56 @@
     if (b && !b.disabled) return b.click();
     if (lan < 30) setTimeout(() => ngoiBan(id, lan + 1), 150);
   }
+  let dangVao = false;
   async function vao(id, p, l) {
     const loi = hop.querySelector('.pc-loi');
-    if (l !== luot) return;
+    if (l !== luot || dangVao) return;
     if (w.chip < p.can) { loi.textContent = `Cần ít nhất ${fmt(p.can)} chip để vào.`; return; }
-    if (nguoi()) {
-      let r; try { r = await fetch('/api/phongcuoc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tro: id, phong: p.id }), signal: AbortSignal.timeout(6000) }); } catch {}
-      if (l !== luot) return;
-      if (!r?.ok) { loi.textContent = r ? (await r.json().catch(() => ({}))).error || 'Không vào được phòng.' : 'Không nối được máy chủ'; return; }
-    }
-    chon[id] = p; lanCuoi[id] = p.id; try { localStorage.setItem(KHO, JSON.stringify(lanCuoi)); } catch {}
+    dangVao = true;
+    const o = hop.querySelector(`[data-p="${p.id}"] .pc-av`), xem = dien(o);
+    let sai = '';
+    try {
+      if (nguoi()) {
+        let r; try { r = await fetch('/api/phongcuoc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tro: id, phong: p.id }), signal: AbortSignal.timeout(6000) }); } catch {}
+        if (!r?.ok) sai = r ? (await r.json().catch(() => ({}))).error || 'Không vào được phòng.' : 'Không nối được máy chủ';
+      }
+      if (!sai) await xem;
+    } finally { dangVao = false; }
+    if (l !== luot) return;
+    if (sai) { dienDang?.het(); if (o) { delete o.dataset.dien; o.closest('button').classList.remove('pc-chon'); } loi.textContent = sai; return; }
+    chon[id] = p; lanCuoi[id] = p.id; try { localStorage.setItem(KHO, JSON.stringify(lanCuoi)); localStorage.setItem(KHO + '_chon', JSON.stringify(chon)); } catch {}
     dong(); window.sfx?.('chip');
     if (dlg.open && dlg.classList.contains('g-' + id)) { play(id); setTimeout(() => ngoiBan(id), 150); } // ve lai tro voi hang chip cua phong
   }
 
-  // Xoc Dia choi mot minh: tong moi van khong qua muc toi da (ban chung va may chu tu kiem rieng)
-  const CUA = { xocdia: () => xdBets };
+  // Man chon sanh Me Luoi Day (ba cua cua dev/chuga.js): hinh trum thanh dai dong, bam thi dien roi moi vao; cham lan nua bo qua
+  const CUA_CA = ['quay-4', 'ban-3', 'ban-2']; let quaCua = null; // cua da dien xong: cho cu bam di tiep
+  if (window.MutationObserver) new MutationObserver(() => {
+    const sanhCa = document.querySelector('#body .cg-sanh');
+    if (!sanhCa) { if (!hop.open && nhipId) { clearInterval(nhipId); nhipId = 0; dienDang?.het(); } return; }
+    sanhCa.querySelectorAll('.cg-trum img').forEach(i => { const t = +(i.parentNode.className.match(/t(\d)/)?.[1] ?? 0); i.parentNode.setAttribute('aria-label', i.alt); i.parentNode.setAttribute('role', 'img'); i.outerHTML = hinh(CUA_CA[t]); });
+    if (!nhipId) chayNhip();
+  }).observe($('body'), { childList: true, subtree: true });
+  document.addEventListener('click', e => {
+    if (!e.target.closest?.('#body .cg-sanh')) return;
+    const b = e.target.closest('[data-cua]');
+    if (b && b === quaCua) { quaCua = null; return; }
+    if (!b && !dienDang || boQua()) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (dienDang) return dienDang.het();
+    dien(b.querySelector('.pc-av')).then(() => { if (b.isConnected) { quaCua = b; b.click(); } });
+  }, true);
+
+  // Tro nhieu cua choi mot minh: tong moi van khong qua muc toi da cua phong (ban chung va may chu tu kiem rieng). [cua dang dat, nut them cua, nut mo van]
+  const CUA = {
+    xocdia: [() => xdBets, '[data-xd]', '#shake'], baucua: [() => bets, '[data-bc]', '#shake'], sicbo: [() => sbBets, '[data-sb]', '#sbshake'],
+    ...Object.fromEntries(['roulette', 'longho', 'baccarat'].map(id => [id, [() => bnBets[id], '[data-bn]', '#bnGo']])),
+  };
   document.addEventListener('click', e => {
     if (!dang || !Object.hasOwn(CUA, dang.tro) || dlg.classList.contains('bc-chung')) return;
-    const them = e.target.closest?.('#body [data-xd]'), di = e.target.closest?.('#shake');
+    const [lay, dat, mo] = CUA[dang.tro], them = e.target.closest?.('#body ' + dat), di = e.target.closest?.(mo);
     if (!them && !di) return;
-    const cua = CUA[dang.tro]() ?? {};
+    const cua = lay() ?? {};
     if (them ? Object.values(cua).reduce((a, b) => a + b, stake) <= dang.p.toi : L.hop(dang.p, { cua })) return;
     e.preventDefault(); e.stopImmediatePropagation(); bao(L.cau(dang.p));
   }, true);
@@ -156,30 +208,10 @@
     if (trong.length && !trong.some(b => b.getAttribute('aria-pressed') === 'true')) trong[0].click();
   }).observe($('body'), { childList: true, subtree: true });
 
-  // ----- Hinh tu ve: bon linh vat cua phong Xoc Dia (phuong lua, rua nuoc, ho trang, rong vang) -----
-  function hinh(id) {
-    const ANH = { tapsu: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'dev/chuga/linh-phuong-dung.webp' : 'dev/chuga/linh-phuong.webp', thuong: 'dev/chuga/linh-quy.webp', caothu: 'dev/chuga/linh-ho.webp', daigia: 'dev/chuga/linh-rong.webp' };
-    if (ANH[id]) return `<img src="${ANH[id]}" alt="">`; // phuong: WebP dong dung tu dai tu the (nguon/phuong_dai.py)
-    const k = ['tapsu', 'thuong', 'caothu', 'daigia'].indexOf(id), MAU = [['#ffd08a', '#e0421c', '#4a0c04'], ['#b9ffe6', '#0f9c82', '#03302c'], ['#ffffff', '#8fb8e8', '#14294a'], ['#fff3b8', '#e8a417', '#4a2600']][k];
-    const g = `url(#pcg${k})`, net = `stroke="${MAU[0]}" stroke-width="1.6" stroke-linejoin="round"`;
-    const sao = (x, y, s, t) => `<path class="pc-sao" style="--t:${t}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="#fff"/>`;
-    const HINH = [
-      // Phuong: hai canh lua xoe, duoi ba dai, dau co mao
-      `<path d="M76 62C58 34 38 26 14 28C30 36 30 42 22 46C38 46 40 52 34 58C50 56 54 62 50 70C62 66 70 70 76 78Z" fill="${g}" ${net}/><path d="M84 62C102 34 122 26 146 28C130 36 130 42 138 46C122 46 120 52 126 58C110 56 106 62 110 70C98 66 90 70 84 78Z" fill="${g}" ${net}/><path d="M80 74C74 96 60 104 44 118C66 112 72 108 78 98C76 110 74 118 80 126C86 118 84 110 82 98C88 108 94 112 116 118C100 104 86 96 80 74Z" fill="${g}" ${net}/><path d="M80 34C92 34 94 48 87 56C92 64 90 80 80 88C70 80 68 64 73 56C66 48 68 34 80 34Z" fill="${g}" ${net}/><path d="M78 36C70 24 74 14 86 10C80 18 86 20 94 18C88 24 86 30 82 36Z" fill="${g}" ${net}/><path d="M90 44L104 48L90 52Z" fill="#ffd34a"/><circle cx="84" cy="44" r="2.6" fill="#fff"/>`,
-      // Huyen Quy: mai luc giac, dau vuon, bon chan
-      `<g fill="${g}" ${net}><path d="M112 70C124 58 140 56 146 66C150 76 140 84 126 82L112 86Z"/><path d="M38 92L22 110L44 108L54 98ZM106 92L122 110L100 108L90 98ZM40 74L20 72L30 86L44 88ZM30 92L12 94L34 100Z"/><path d="M30 92C30 58 52 40 74 40C98 40 120 60 120 92C92 104 58 104 30 92Z"/></g><g fill="none" stroke="${MAU[0]}" stroke-width="2" opacity=".85"><path d="M62 58L86 58L96 74L86 90L62 90L52 74Z"/><path d="M62 58L54 46M86 58L94 46M96 74L117 76M52 74L32 78M62 90L54 99M86 90L94 99"/></g><circle cx="137" cy="68" r="3" fill="#fff"/><path d="M14 118Q34 108 54 118T94 118T146 116" fill="none" stroke="${MAU[1]}" stroke-width="4" stroke-linecap="round"/>`,
-      // Ho: mat chinh dien, van den, mat xanh
-      `<g fill="${g}" ${net}><path d="M38 46L30 14L62 30ZM122 46L130 14L98 30Z"/><path d="M80 24C114 24 136 46 132 76C142 82 132 92 124 92C118 112 100 122 80 122C60 122 42 112 36 92C28 92 18 82 28 76C24 46 46 24 80 24Z"/></g><g fill="#172238"><path d="M80 26L87 42L80 54L73 42ZM58 32L68 50L56 46ZM102 32L92 50L104 46ZM26 70L50 70L28 79ZM134 70L110 70L132 79ZM36 90L54 86L42 98ZM124 90L106 86L118 98Z"/></g><path d="M48 66Q60 56 72 70Q58 74 48 66ZM112 66Q100 56 88 70Q102 74 112 66Z" fill="#7ff0ff" stroke="#10203a" stroke-width="2"/><circle cx="61" cy="67" r="2.6" fill="#06121f"/><circle cx="99" cy="67" r="2.6" fill="#06121f"/><path d="M70 82H90L80 93Z" fill="#23314f"/><path d="M80 93C76 104 64 104 58 98M80 93C84 104 96 104 102 98" fill="none" stroke="#23314f" stroke-width="3" stroke-linecap="round"/><path d="M68 101L72 113L76 103ZM92 101L88 113L84 103Z" fill="#fff" stroke="#23314f"/><path d="M58 92L30 100M60 98L38 112M102 92L130 100M100 98L122 112" stroke="#fff" stroke-width="1" fill="none"/>`,
-      // Rong: dau nghieng, sung, bom, rau dai, ngoc
-      `<g fill="${g}" ${net}><path d="M66 38C54 22 36 18 20 22C34 26 40 32 44 40C32 36 22 40 14 48C30 48 36 52 42 58C30 58 22 66 18 76C34 70 44 72 50 76C40 82 38 92 40 104C50 90 60 88 70 90Z"/><path d="M76 34C74 18 62 10 50 6C58 16 60 24 62 36ZM96 34C104 18 118 10 134 8C122 16 116 24 110 40Z"/><path d="M58 46C68 30 100 28 116 46C132 48 146 56 148 70C140 66 134 68 128 72L96 74L122 80C132 82 140 80 146 76C144 94 126 104 106 100C92 112 70 112 58 96C48 80 48 62 58 46Z"/></g><path d="M100 74L108 84L114 76L120 82L126 74Z" fill="#fff"/><path d="M80 56Q92 46 104 58Q90 64 80 56Z" fill="#fff" stroke="#3a1600" stroke-width="2"/><circle cx="93" cy="56" r="3.4" fill="#c8140c"/><circle cx="137" cy="66" r="2.4" fill="#3a1600"/><path d="M128 62C146 46 156 52 156 34M124 88C136 104 134 116 150 122" fill="none" stroke="${MAU[0]}" stroke-width="2.6" stroke-linecap="round"/><circle cx="140" cy="108" r="9" fill="#fff" stroke="#e01b5a" stroke-width="3"/>`,
-    ];
-    return `<svg viewBox="0 0 160 130"><defs><linearGradient id="pcg${k}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${MAU[0]}"/><stop offset=".48" stop-color="${MAU[1]}"/><stop offset="1" stop-color="${MAU[2]}"/></linearGradient><radialGradient id="pcq${k}"><stop stop-color="${MAU[0]}" stop-opacity=".65"/><stop offset="1" stop-color="${MAU[1]}" stop-opacity="0"/></radialGradient></defs>
-      <circle class="pc-hao" cx="80" cy="66" r="66" fill="url(#pcq${k})"/><circle cx="80" cy="66" r="60" fill="none" stroke="${MAU[1]}" stroke-width="1" opacity=".5" stroke-dasharray="2 7"/><g class="pc-noi">${HINH[k]}</g>
-      ${sao(24, 30, 6, 0)}${sao(140, 34, 8, -.9)}${sao(128, 116, 5, -1.6)}</svg>`;
-  }
-
   const css = document.createElement('style');
   css.textContent = `
+.pc-av{display:block;width:min(100%,34vh);aspect-ratio:1;margin:0 auto;background-size:600% 600%;background-repeat:no-repeat;pointer-events:none}
+.cg-trum .pc-av{position:absolute;left:50%;top:50%;width:auto;height:112%;max-width:112%;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 10px #000a)}
 #pcNut{position:absolute;left:100px;top:11px;z-index:31;display:flex;align-items:center;gap:6px;height:40px;max-width:calc(100% - 120px);margin:0;padding:0 10px;border-radius:20px;border:1px solid #e8c26a;background:linear-gradient(180deg,#241608f2,#0b0704f2);color:#f7e3ae;font:600 12px/1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 10px #000a,inset 0 1px 0 #ffe9b040;cursor:pointer}
 #pcNut[hidden]{display:none}#pcNut i{width:10px;height:10px;border-radius:50%;background:var(--m);box-shadow:0 0 8px var(--m)}#pcNut b{color:#fff}#pcNut em{font-style:normal;font-size:14px;opacity:.8}
 /* man hep: the mep trai, khong de len ten tro, nut Xem thu, nut chat */
@@ -199,7 +231,10 @@
 #pcHop .pc-the::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:34%;background:linear-gradient(90deg,transparent,#fff2,transparent);transform:skewX(-18deg);animation:pc-luot 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.45s);pointer-events:none}
 #pcHop .pc-the:hover,#pcHop .pc-the:focus-visible{transform:translateY(-4px);box-shadow:0 0 38px color-mix(in srgb,var(--m) 60%,transparent),inset 0 1px 0 #ffffff50;outline:2px solid #fff6da;outline-offset:2px}
 #pcHop .pc-the:active{transform:scale(.98)}#pcHop .pc-the[aria-disabled]{filter:grayscale(.75) brightness(.7)}
-#pcHop .pc-hinh{display:block;width:100%}#pcHop .pc-hinh img{display:block;width:100%;height:auto;aspect-ratio:1;max-height:34vh;object-fit:contain;filter:drop-shadow(0 6px 12px #000a)}#pcHop .pc-hinh svg{display:block;width:100%;height:auto;max-height:34vh}
+#pcHop .pc-hinh{display:block;width:100%}
+#pcHop .pc-av{width:min(100%,34vh)}
+#pcHop .pc-o .pc-av{width:min(100%,19vh,150px)}
+#pcHop .pc-chon{z-index:2;border-color:#fff!important;box-shadow:0 0 44px var(--m,#ffc53d)!important;animation:none;transform:scale(1.03)}
 #pcHop .pc-chu{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;text-align:center}
 #pcHop strong{font-size:clamp(19px,2vw,26px);color:#fff;text-shadow:0 0 14px var(--m)}
 #pcHop .pc-muc{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:#0007}#pcHop .pc-muc small{font-size:12px;color:#d9c9a4}#pcHop .pc-muc b{font-size:clamp(15px,1.5vw,19px);color:#ffe18a;font-variant-numeric:tabular-nums}
@@ -223,12 +258,10 @@
 @media(max-width:700px) and (orientation:portrait){#pcHop.pc-bai .pc-ds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}#pcHop .pc-o{padding:6px}}
 @media(max-height:500px){#pcHop.pc-bai .pc-ds{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#pcHop .pc-nut button{height:40px}}
 #pcHop .pc-loi{min-height:1.3em;margin:0;text-align:center;color:#ffb1a8;font-weight:700}
-#pcHop .pc-sao{animation:pc-lap 2.6s ease-in-out infinite;animation-delay:var(--t);transform-box:fill-box;transform-origin:center}
-#pcHop .pc-noi{animation:pc-noi 3s ease-in-out infinite}#pcHop .pc-hao{animation:pc-tho 3s ease-in-out infinite}
-@keyframes pc-vao{from{opacity:0;transform:translateY(22px) scale(.95)}}@keyframes pc-luot{0%,55%{left:-60%}100%{left:140%}}@keyframes pc-lap{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}@keyframes pc-noi{50%{transform:translateY(-6px)}}@keyframes pc-tho{50%{opacity:.55}}
+@keyframes pc-vao{from{opacity:0;transform:translateY(22px) scale(.95)}}@keyframes pc-luot{0%,55%{left:-60%}100%{left:140%}}
 @media(max-width:700px) and (orientation:portrait){#pcHop header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:0 52px 0 0;text-align:left}#pcHop header p{font-size:11px;letter-spacing:.1em}#pcHop h2{order:-1;width:100%;font-size:24px;white-space:nowrap}#pcHop .pc-khung{justify-content:flex-start;gap:8px;padding:10px}#pcHop .pc-ds{grid-template-columns:1fr;gap:10px}
-#pcHop .pc-the{flex-direction:row;gap:10px;padding:10px;border-radius:16px}#pcHop .pc-hinh{flex:0 0 36%}#pcHop .pc-chu{gap:4px}#pcHop .pc-muc{padding:4px 8px}}
-@media(max-height:500px){#pcHop .pc-khung{gap:4px;padding:6px 10px}#pcHop h2{font-size:20px}#pcHop header p{display:none}#pcHop .pc-the{padding:8px;gap:3px}#pcHop .pc-hinh :is(svg,img){max-height:26vh}#pcHop .pc-muc{padding:2px 8px}}
+#pcHop .pc-the{flex-direction:row;gap:10px;padding:10px;border-radius:16px}#pcHop .pc-hinh{flex:0 0 40%}#pcHop .pc-chu{gap:4px}#pcHop .pc-muc{padding:4px 8px}}
+@media(max-height:500px){#pcHop .pc-khung{gap:4px;padding:6px 10px}#pcHop h2{font-size:20px}#pcHop header p{display:none}#pcHop .pc-the{padding:8px;gap:3px}#pcHop .pc-av{width:min(100%,32vh)}#pcHop .pc-o .pc-av{width:min(100%,17vh)}#pcHop .pc-muc{padding:2px 8px}}
 #pcHop.tinh *,#pcHop.tinh *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#pcHop *,#pcHop *::after{animation:none!important;transition:none!important}}`;
   document.head.append(css);

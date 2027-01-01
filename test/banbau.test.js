@@ -36,6 +36,7 @@ test('Liêng, Texas ở bàn chung: ghế quanh bàn, bàn nằm trong màn, kh�
     await p.waitForFunction(() => window.phongChung?.coPhong());
     await p.evaluate(id => play(id), tro);
     await p.click('#pcNgay');
+    await p.waitForSelector('#pb-roi'); // bam ban thi linh vat dien chung 0,6 giay roi moi ngoi
     await p.waitForSelector(`${ghe} >> nth=2`);
     await p.waitForSelector('.bb-ban .bb-ava >> nth=2');
     const r = await p.evaluate(sel => {

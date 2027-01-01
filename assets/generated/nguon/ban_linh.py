@@ -81,7 +81,7 @@ def quy():
         if cao > 6: k = phu(phu(tuong(t, cao * 1.12, 2.), k, .96), tuong(t, cao * .62, 5.), .92)
         k = cong(k, mau(hat_bay(a, t * .9, 70, 12, (20, 620), 520, 40, (1.5, 5), 46) * b, (.75, 1, .92))); k = cong(k, mau(no(a, W / 2, H * .55, 380, max(0, t - .3) / .7, hat=5) * .7 * (t > .3), (.4, 1, .75)))
         ra.append(dat(nhoe(k, .5 * np.exp(-((t - .5) / .12) ** 2)), co=.92))
-    xuat('linh-quy', ra, 56)
+    xuat('linh-quy', ra, 46)
 
 def ho():
     S = .625; a = doc('chuga/linh/ngan-ho.webp', 640); W = H = 640; y, x = luoi(a); p = lambda *d: P(S, *d)
@@ -158,7 +158,7 @@ def rong():
         if b > .02:
             dai = 420 * em((t - .24) / .26); fl = phun(a, M, 90, 40, dai, t * 1.25); k = phu(k, fl); k = cong(k, fl, .35); k = cong(k, mau(dom(a, M[0], M[1] + 30, 50) * b * 1.2, (1, .8, .35)))
         ra.append(dat(nhoe(k, .45 * b)))
-    xuat('linh-rong', ra, 58)
+    xuat('linh-rong', ra, 46)
 
 if __name__ == '__main__':
     for t in sys.argv[1:] or ['phuong', 'quy', 'ho', 'rong']: globals()[t]()

@@ -4,10 +4,13 @@ const { create, blank } = require('../server.js'), { taoDev } = require('../dev.
 const MK = 'mat-khau-thu-1';
 
 const BAI = ['tienlen', 'samloc', 'demla', 'phom', 'lieng', 'maubinh', 'baicao', 'poker', 'texas', 'xidach'];
-const BO = ['taixiu', 'baucua', 'caothap', 'sicbo', 'roulette', 'baccarat', 'longho', 'keno', 'pokerdoi', 'denlong', 'trungthu', 'vongquay', 'loto', 'duathu', 'thabi', 'hainhip', 'thuyen', 'leothap', 'caothe', 'khobau', 'dieu', 'thantai', 'khongoc', 'ruong', 'vuontrai', 'caoboi', 'movang', 'rongbien', 'xuongkeo'];
+const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']; // tro ban ca co sanh rieng
 
-test('chỉ trò bài và Xóc Đĩa có màn chọn; mỗi mức bài là một bàn, Xóc Đĩa bốn phòng', () => {
-  assert.deepEqual([...L.TRO].sort(), [...BAI, 'xocdia'].sort());
+test('mọi trò trừ bắn cá có bàn chọn; mỗi mức bài là một bàn, trò khác bốn phòng không vượt trần', () => {
+  const ids = require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../config.js'), 'utf8').match(/const GAMES = \[[\s\S]*?\n\];/)[0] + ';GAMES.filter(g => !g.chiDev).map(g => g.id)');
+  assert.deepEqual(ids.filter(id => !L.TRO.includes(id)).sort(), [...CA].sort());
+  assert.deepEqual(L.TRO.filter(id => id !== 'texas' && !ids.includes(id)), []);
+  assert.equal(new Set(L.TRO).size, L.TRO.length);
   const SANH = { tienlen: [{ muc: [10, 50, 100, 500] }], demla: [{ muc: [10, 50, 100, 500] }] };
   assert.deepEqual(L.phong('tienlen', { SANH }).map(p => [p.it, p.toi, p.can]), [[10, 10, 10], [50, 50, 50], [100, 100, 100], [500, 500, 500]]);
   assert.deepEqual(L.phong('demla', { SANH, chung: true }).map(p => p.can), [260, 1300, 2600, 13000]);
@@ -16,11 +19,17 @@ test('chỉ trò bài và Xóc Đĩa có màn chọn; mỗi mức bài là một
   assert.deepEqual(x.map(p => [p.it, p.toi]), [[10, 100], [100, 1000], [1000, 10000], [10000, 1e5]]);
   assert.equal(L.hop(x[1], { muc: 100 }), true); assert.equal(L.hop(x[1], { muc: 99 }), false);
   assert.equal(L.hop(x[1], { cua: { a: 500, b: 500 } }), true); assert.equal(L.hop(x[1], { cua: { a: 500, b: 600 } }), false); assert.equal(L.hop(x[1], { cua: { a: 500 } }, 600), false);
+  // moi nhom tro mot bo bon hinh dai dien; tran la CUOC_MAX cua tro choi rieng
+  for (const [k, n] of Object.entries(L.NHOM)) {
+    assert.equal(n.ban.length, 4, k);
+    for (const [av] of n.ban) assert.ok(fs.statSync(path.join(__dirname, `../assets/generated/chuga/ban/${av}.webp`)).size > 5e4, av);
+    for (const tro of n.tro.filter(t => !BAI.includes(t))) { const p = L.phong(tro, { SANH }); assert.ok(p.length === 4 && p[0].it === 10 && p.at(-1).toi === 1e7, tro); assert.deepEqual(p.map(q => q.av), n.ban.map(b => b[0]), tro); }
+  }
   // chip phai co de vao ban nhieu nguoi: dung so cua bo noi
   for (const [tro, f] of [['tienlen'], ['samloc'], ['demla'], ['phom'], ['lieng', 'phong-lieng'], ['texas']]) { const n = require(`../dev/${f ?? 'phong-' + tro}.js`); assert.equal((n.toiThieu ?? n.coc)(100), 100 * (L.HE_CHUNG[tro] ?? 1), tro); }
 });
 
-test('máy chủ: chọn bàn, phòng rồi thì cược ngoài mức bị từ chối; trò khác không giới hạn', async t => {
+test('máy chủ: chọn bàn, phòng rồi thì cược ngoài mức bị từ chối; trò chưa chọn không giới hạn', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-')), app = taoDev({ dir, limits: { register: 1000, login: 1000 } });
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const g = `http://127.0.0.1:${app.server.address().port}`;
@@ -31,8 +40,8 @@ test('máy chủ: chọn bàn, phòng rồi thì cược ngoài mức bị từ 
   const chip = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(uid).w).chip, ver = () => app.q('SELECT ver FROM players WHERE id = ?').get(uid).ver;
   let so = 0; const choi = (tro, cuoc, ma = `van-thu-${++so}-000000000`) => goi('POST', 'choi', { uid, ver: ver(), ma, tro, cuoc });
 
-  for (const tro of BO) for (const p of ['tapsu', 'm100']) assert.equal((await goi('POST', 'phongcuoc', { tro, phong: p })).st, 400, tro);
-  assert.equal((await goi('GET', 'phongcuoc?tro=longho')).st, 400);
+  for (const tro of [...CA, 'khong-co']) assert.equal((await goi('POST', 'phongcuoc', { tro, phong: 'tapsu' })).st, 400, tro);
+  assert.equal((await goi('GET', 'phongcuoc?tro=luoi')).st, 400);
   for (const muc of [10, 5000]) { const r = await choi('taixiu', { cua: 'tai', muc }); assert.equal(r.st, 200, JSON.stringify(r.j)); }
 
   const truoc = await choi('poker', { muc: 500 }, 'van-truoc-ban-00000000'); assert.equal(truoc.st, 200, JSON.stringify(truoc.j)); // chua chon ban
@@ -46,6 +55,21 @@ test('máy chủ: chọn bàn, phòng rồi thì cược ngoài mức bị từ 
   // Xoc Dia ban chung
   assert.equal((await goi('POST', 'phongcuoc', { tro: 'xocdia', phong: 'tapsu' })).st, 200);
   const r = await goi('POST', 'live/dat', { uid, ban: 'xocdia', van: 1, ma: 'lenh-ngoai-phong-0001', cua: { chan: 2000 } }); assert.equal(r.st, 400); assert.match(r.j.error, /Phòng Xích Phượng/);
+  // vai tro moi nhom: chon phong thu hai (100 den 1.000) thi muc ngoai phong bi tu choi va khong tru chip
+  for (const [tro, cuoc] of [['taixiu', muc => ({ cua: 'tai', muc })], ['caothap', muc => ({ viec: 'mo', muc })], ['denlong', muc => ({ muc })], ['vongquay', muc => ({ muc })], ['thabi', muc => ({ lv: 'em', muc })], ['roulette', n => ({ cua: { red: n } })]]) {
+    const p = (await goi('POST', 'phongcuoc', { tro, phong: 'thuong' })).j.phong; assert.deepEqual([p.it, p.toi], [100, 1000], tro);
+    const truocChip = chip();
+    for (const n of [50, 2000]) { const r = await choi(tro, cuoc(n)); assert.equal(r.st, 400, `${tro} ${n}`); assert.match(r.j.error, /chỉ nhận cược từ 100 đến 1\.000/, tro); }
+    assert.equal(chip(), truocChip, tro);
+  }
+  assert.equal((await goi('POST', 'phongcuoc', { tro: 'hainhip', phong: 'thuong' })).st, 200);
+  const them = await choi('hainhip', { viec: 'them', muc: 5000, cua: 'tai' }); assert.equal(them.st, 400); assert.match(them.j.error, /chỉ nhận cược/);
+  // Phong chon o sanh cho tro choi rieng khong chan sang ban Casino Live cung ten
+  const live = await goi('POST', 'live/dat', { uid, ban: 'roulette', van: 1, ma: 'lenh-casino-live-0001', cua: { red: 5000 } }); assert.doesNotMatch(live.j?.error ?? '', /chỉ nhận cược/);
+  // Tran san co giu nguyen: Xoc Dia theo muc ban, tro choi rieng theo CUOC_MAX
+  assert.equal((await goi('GET', 'phongcuoc?tro=xocdia')).j.phong.at(-1).toi, 1e5);
+  assert.equal((await goi('GET', 'phongcuoc?tro=roulette')).j.phong.at(-1).toi, 1e7);
+  assert.equal((await fetch(`${g}/dev/chuga/ban/linh-ho.webp`)).headers.get('content-type'), 'image/webp');
   // phong choi chung nhieu nguoi: so nguoi that, muc ban khac thi tu choi
   const ban = async () => (await goi('GET', 'phongcuoc?tro=tienlen')).j.phong.map(p => [p.id, p.nguoi, p.ban]);
   assert.deepEqual(await ban(), [['m10', 0, 0], ['m50', 0, 0], ['m100', 0, 0], ['m500', 0, 0]]);
@@ -60,6 +84,50 @@ test('LIVE không có phòng cược', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-live-')), app = create({ dir });
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const g = `http://127.0.0.1:${app.server.address().port}`;
-  for (const p of ['dev/phongcuoc-web.js', 'dev/phongcuoc-luat.js', 'api/phongcuoc?tro=taixiu']) assert.equal((await fetch(`${g}/${p}`)).status, 404, p);
+  for (const p of ['dev/phongcuoc-web.js', 'dev/phongcuoc-luat.js', 'api/phongcuoc?tro=taixiu', 'dev/chuga/ban/linh-ho.webp']) assert.equal((await fetch(`${g}/${p}`)).status, 404, p);
   assert.doesNotMatch(await (await fetch(g)).text(), /phongcuoc/);
+});
+
+let chromium;
+for (const m of ['playwright', '/opt/node-tools/node_modules/playwright']) try { ({ chromium } = require(m)); break; } catch {}
+
+test('hình đại diện bàn: 36 khung khác nhau thật; bấm bàn thì diễn rồi vào, chạm lần nữa bỏ qua; ván dở vào lại đúng bàn', { skip: !chromium && 'không có Playwright', timeout: 180000 }, async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-web-')), app = taoDev({ dir });
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const g = `http://127.0.0.1:${app.server.address().port}`;
+  let b; t.after(async () => { await b?.close(); app.server.closeAllConnections(); await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
+  b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), loi = [];
+  await c.addInitScript(() => localStorage.setItem('omegavi_tuoi', 'du')); p.on('pageerror', e => loi.push(e.message));
+  await p.goto(g); await p.waitForFunction(() => window.phongCuoc);
+  const av = Object.values(L.NHOM).flatMap(n => n.ban.map(x => x[0]));
+  const khung = await p.evaluate(async av => {
+    const ra = {};
+    for (const a of av) {
+      const i = new Image(); i.src = `dev/chuga/ban/${a}.webp`; await i.decode();
+      const o = i.width / 6, cv = new OffscreenCanvas(48, 48), x = cv.getContext('2d', { willReadFrequently: true });
+      const k = Array.from({ length: 36 }, (_, n) => { x.clearRect(0, 0, 48, 48); x.drawImage(i, n % 6 * o, Math.floor(n / 6) * o, o, o, 0, 0, 48, 48); return x.getImageData(0, 0, 48, 48).data; });
+      const lech = (u, v) => u.reduce((s, q, j) => s + Math.abs(q - v[j]), 0) / u.length;
+      ra[a] = { vuong: i.width === i.height, yen: Math.min(...Array.from({ length: 22 }, (_, n) => lech(k[n], k[(n + 1) % 22]))), dien: Math.min(...Array.from({ length: 13 }, (_, n) => lech(k[22 + n], k[23 + n]))) };
+    }
+    return ra;
+  }, av);
+  for (const a of av) assert.ok(khung[a].vuong && khung[a].yen > .25 && khung[a].dien > .25, `${a} ${JSON.stringify(khung[a])}`);
+  const mo = () => p.evaluate(() => { w.chip = 1e6; play('denlong'); });
+  await mo(); await p.waitForSelector('#pcHop[open] [data-p=thuong]');
+  await p.click('#pcHop [data-p=thuong]');
+  await p.waitForFunction(() => +document.querySelector('#pcHop [data-p=thuong] .pc-av')?.dataset.k >= 22);
+  await p.click('#pcTen'); // cham lan nua: bo qua doan dien
+  await p.waitForFunction(() => !document.getElementById('pcHop').open, null, { timeout: 1500 });
+  assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('#body [data-stake]:not([data-tu])')].map(e => +e.dataset.stake)), [100, 200, 500, 1000]);
+  // van do: tai lai trang van vao dung ban, khong hoi lai
+  await p.evaluate(() => { document.getElementById('dlg').close(); w.chip = 1e6; w.live.leothap = null; play('leothap'); });
+  await p.waitForSelector('#pcHop[open] [data-p=thuong]'); await p.click('#pcHop [data-p=thuong]'); await p.waitForFunction(() => !document.getElementById('pcHop').open);
+  await p.click('#ltGo'); await p.waitForFunction(() => w.live.leothap && !w.live.leothap.done);
+  await p.reload(); await p.waitForFunction(() => window.phongCuoc && w.live.leothap);
+  await p.evaluate(() => play('leothap'));
+  assert.equal(await p.evaluate(() => document.getElementById('pcHop').open), false);
+  assert.equal(await p.evaluate(() => document.getElementById('pcNut').dataset.p), 'thuong');
+  // duong bo qua cho test khac
+  await p.evaluate(() => { document.getElementById('dlg').close(); localStorage.setItem('omegavi_bophong', '1'); play('denlong'); });
+  assert.equal(await p.evaluate(() => document.getElementById('pcHop').open), false);
+  assert.deepEqual(loi, []);
 });
