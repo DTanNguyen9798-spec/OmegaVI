@@ -146,7 +146,8 @@
     if (!S) return;
     if (S.pha === 'nghi' || S.pha === 'noi') return window.bcHieuUng.don();
     if (S.kqXong) return;
-    window.bcHieuUng.tong(tongCua(), aiDat, k => window.cuocAo?.nguoiCua(S.id, S.van, k) ?? 0);
+    const t = tongCua(), ao = window.cuocAo;
+    window.bcHieuUng.tong(t, aiDat, k => ao?.nguoiCua(S.id, S.van, k) ?? 0, ao && (k => ao.day(S.id, S.van, k)), S.pha === 'dat' ? ao?.tienDo() ?? 0 : 0);
   }
   const thang = (id, q) => THEM[id] ? THEM[id].thang(q) : k => id === 'longho' || id === 'baccarat' ? q.win === k || id === 'longho' && !!window.rhPhu?.trung(k, q) || id === 'baccarat' && typeof bnBacTrung === 'function' && typeof BN_PHU === 'object' && !!BN_PHU[k] && bnBacTrung(k, q) : id === 'roulette' ? bnRouMul(k, q.n) > 0 : id === 'sicbo' ? SB[k].mul(q.d) > 0 : XD[k][2](tong(q.d));
   // Danh sach nguoi o ban: ten, cua, so chip, lai lo sau khi mo. May co nhan. Ve rieng, khong ve lai man (hoat canh khong bi dung)
@@ -162,14 +163,23 @@
     if (!S) return;
     const con = Math.max(0, Math.ceil((S.den - performance.now()) / 1000));
     const t = S.pha === 'dat' ? `Đặt cược ${con}s` : { khoa: 'Khóa cược', mo: 'Đang mở', nghi: S.tam ? 'Bàn tạm đóng' : 'Sắp mở ván', noi: 'Đang nối…' }[S.pha];
-    const e = $b('.bc-gio'); if (e && e.textContent !== t) e.textContent = t;
+    const e = $b('.bc-gio'), chu = window.bcHieuUng.datChu; if (e) chu(e, t);
     // Dam dong mo phong tang dan khi con nhan cuoc; may yeu (do hoa thap) cap nhat moi giay de khoi giat
-    const nayMs = performance.now(); if (S.pha === 'dat' && S.van && nayMs - (S.damLuc ?? 0) > (document.documentElement.dataset.dohoa === 'nhe' ? 950 : 240)) { S.damLuc = nayMs; hieuUng(); }
-    const them = $b('.bc-them'), khach = window.cuocAo && S.van ? ` · +${fmt(window.cuocAo.nguoi(S.id, S.van, window.cuocAo.nhip(S.id, S.van, S.pha)))} khách` : '';
-    if (them && them.textContent !== khach) them.textContent = khach;
-    window.bcHieuUng.dem(S.pha === 'dat' ? con : 0); window.bcHieuUng.datCho();
-    const go = $b('.bc-go'), gon1 = S.pha === 'dat' ? `${con}s` : '…'; if (go && go.textContent !== gon1) go.textContent = gon1;
+    const nayMs = performance.now(); if (S.pha === 'dat' && S.van && nayMs - (S.damLuc ?? 0) > (document.documentElement.dataset.dohoa === 'nhe' ? 600 : 240)) { S.damLuc = nayMs; hieuUng(); }
+    const them = $b('.bc-them'), nKhach = window.cuocAo && S.van ? window.cuocAo.nguoi(S.id, S.van, window.cuocAo.nhip(S.id, S.van, S.pha)) : 0, khach = nKhach ? ` · +${fmt(nKhach)} khách` : '';
+    if (them) chu(them, khach);
+    window.bcHieuUng.dem(S.pha === 'dat' ? con : 0); window.bcHieuUng.datCho(); cheSanh();
+    const go = $b('.bc-go'), gon1 = S.pha === 'dat' ? `${con}s` : '…'; if (go) chu(go, gon1);
     if (!S.ngu && performance.now() - S.song > 40000) noi();
+  }
+
+  // Sanh nam sau hop thoai phu kin man van bi trinh duyet tinh kieu, dan trang moi lan ban doi chu (hang nghin phan tu): tam bo qua noi dung cua no
+  function cheSanh(bat = true) {
+    const m = document.querySelector('main'); if (!m) return;
+    const r = bat && $('dlg').open && $('dlg').getBoundingClientRect(), kin = !!r && r.width >= innerWidth - 2 && r.height >= innerHeight - 2;
+    if (kin === !!m.dataset.bcChe) return;
+    if (kin) { m.style.height = m.offsetHeight + 'px'; m.style.contentVisibility = 'hidden'; m.dataset.bcChe = '1'; }
+    else { m.style.height = m.style.contentVisibility = ''; delete m.dataset.bcChe; }
   }
 
   // ----- Ket qua: dung dung ham dien cua tro -----
@@ -216,10 +226,19 @@
       s.pha = 'noi'; veGio();
       if (es.readyState === 2) s.noiLai = setTimeout(noi, Math.min(15000, 1000 * 2 ** s.lan++));
     };
-    const pha = g => { s.pha = g.pha; if (g.van !== undefined) s.van = g.van; s.den = performance.now() + g.con; };
+    const pha = g => {
+      s.pha = g.pha; if (g.van !== undefined) s.van = g.van; s.den = performance.now() + g.con;
+      if (g.pha === 'dat') window.cuocAo?.moc(s.id, s.van, g.con, g.lau);
+    };
+    // Noi lai (an tab lau, rot mang) ma ban da sang van khac: bo het chip, tong, cuoc cua van cu
+    const quen = () => {
+      clearTimeout(s.hen); if (s.dien) { window.stopReveal?.(); window.hdDon?.(); s.dien = false; window.bcTraCho = 0; }
+      s.mo = null; s.may = []; s.cho = {}; s.goi = null; s.toi = { ...s.toi, cua: {}, dat: 0 }; s.kqXong = false; window.bcHieuUng.don(); THEM[s.id]?.moi();
+    };
     nghe('nhip', () => {});
     nghe('quansat', g => window.hdQuanSat?.(g.n));
     nghe('chup', g => {
+      if (s.van && g.van !== undefined && g.van !== s.van) quen();
       s.tam = g.tam; s.n = g.n; s.cau = g.cau; s.muc = g.muc ?? [10, 1e9]; s.hu = g.hu; s.ds = new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])); pha(g);
       for (const [t, , tr] of g.ra ?? []) { const v = s.ds.get(t); if (v) v.tra = tr; }
       s.tin = g.pha === 'dat' ? 'Mời đặt cược' : g.pha === 'mo' ? noiKq(s.id, g.kq) : g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới';
@@ -238,7 +257,7 @@
   function roi() {
     const s = S; if (!s) return; S = null;
     s.es?.close(); clearInterval(s.dong); clearTimeout(s.hen); clearTimeout(s.noiLai); clearTimeout(s.an);
-    window.bcTraCho = 0; $('dlg').classList.remove('bc-chung', 'bc-vong'); window.bcHieuUng.dong();
+    window.bcTraCho = 0; $('dlg').classList.remove('bc-chung', 'bc-vong'); window.bcHieuUng.dong(); cheSanh(false);
     bnBets.longho = {}; bnBets.baccarat = {}; bnBets.roulette = {}; sbBets = {}; xdBets = {}; THEM[s.id]?.moi();
     xep(ve);
   }

@@ -40,3 +40,18 @@ test('Hieu ung ban chung goi may doan voi van va nho sessionStorage, khong chon 
   assert.match(src, /sessionStorage\.setItem\(DOAN_NHO/);
   assert.match(fs.readFileSync(path.join(__dirname, '../dev/banchung.js'), 'utf8'), /bcHieuUng\.doan\(k => tenCua\(s\.id, k\), s\.van\)/);
 });
+
+test('đám đông mô phỏng: mỗi ván bắt đầu trống, dồn hơn về cuối; vào giữa ván thì đúng mức đang có', () => {
+  const o = ma(), tong = n => o.so('taixiu', 5, 'tai', n) + o.so('taixiu', 5, 'xiu', n);
+  o.moc('taixiu', 5, 15000, 15000, 100000); // dau van
+  assert.equal(o.nhip('taixiu', 5, 'dat', 100000), 0);
+  assert.deepEqual({ ...o.cong('taixiu', 5, 'dat', { tai: 0, xiu: 0 }) }, { tai: 0, xiu: 0 }); // dong ho cua vm dung o 0: chua troi nhip nao
+  assert.equal(tong(0), 0); assert.equal(o.nguoi('taixiu', 5, 0), 0); assert.equal(o.nguoiCua('taixiu', 5, 'tai'), 0); assert.equal(o.day('taixiu', 5, 'tai'), 0);
+  const cuoi = tong(41), dau = tong(10) - tong(0), sau = tong(41) - tong(31);
+  assert.ok(sau > dau * 2, `${dau} ${sau}`);
+  for (let n = 1; n <= 41; n++) assert.ok(tong(n) >= tong(n - 1), 'giam o nhip ' + n);
+  assert.ok(tong(1) < cuoi * .02, 'nhip dau con nho');
+  // Vao khi con 5 giay: dong ho lui ve dung so nhip da troi
+  o.moc('taixiu', 6, 5000, 15000, 100000); assert.equal(o.nhip('taixiu', 6, 'dat', 100000), 28); assert.ok(o.tienDo() > .6 && o.tienDo() < .8);
+  assert.ok(o.day('taixiu', 6, 'tai') > 0 && o.day('taixiu', 6, 'tai') <= 1);
+});

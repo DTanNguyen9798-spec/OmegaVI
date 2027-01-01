@@ -32,16 +32,27 @@
 .hu-tong{display:flex;align-items:flex-end;gap:3px;white-space:nowrap}
 .hu-tong[hidden]{display:none}
 /* tong cuoc: so vang lon tren nen mo nhin xuyen, khong vien khong khung */
-.hu-tong b{display:block;font:900 15px/1.15 'Baloo 2',sans-serif;padding:0 8px;color:var(--hu2);text-shadow:0 1px 0 var(--hu1),0 2px 0 var(--hu1),0 3px 6px #000,0 0 14px var(--hu1),0 0 30px var(--hu1);font-variant-numeric:tabular-nums}
+.hu-tong b{display:block;font:900 15px/1.15 'Baloo 2',sans-serif;padding:0 8px;color:var(--hu2);text-shadow:0 2px 0 var(--hu1),0 3px 5px #000,0 0 12px var(--hu1);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
 .hu-cot{position:relative;isolation:isolate}
-.hu-cot::before{content:'';position:absolute;inset:-2px -18px;z-index:-1;background:color-mix(in srgb,var(--hu1) 28%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+/* nen toi mo sau so: gradient thuong, khong lam mo nen (backdrop-filter rat nang tren may co card do hoa yeu) */
+.hu-cot::before{content:'';position:absolute;inset:-2px -18px;z-index:-1;background:radial-gradient(closest-side,#000b 45%,color-mix(in srgb,var(--hu1) 30%,transparent) 70%,transparent)}
+/* Con so may dem: moi chu so mot cot rong co dinh, cuon bang transform */
+.hu-tong b .od-c{display:inline-block;width:.6em;height:1.2em;overflow:hidden;vertical-align:top;font-style:normal}
+.hu-tong b .od-s{display:block;white-space:pre;line-height:1.2em;text-align:center;font-style:normal}
+.hu-tong b .od-d{display:inline-block;width:.58em;line-height:1.2em;vertical-align:top;font-style:normal;text-align:center}
+.hu-tong b .od-cham{width:.26em}
+.hu-lop[data-nhip="1"] .hu-tong:not(.an) b{color:#fff1b8;text-shadow:0 2px 0 #c2410c,0 3px 5px #000,0 0 14px #ff8a00}
+.hu-lop[data-nhip="2"] .hu-tong:not(.an) b{color:#fff;text-shadow:0 2px 0 #b80018,0 3px 5px #000,0 0 14px #ff2a3c}
+.od-loe{position:absolute;inset:-14px -30px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#fff7c2dd,#ffc21e88 45%,transparent);opacity:0;pointer-events:none;text-decoration:none}
+.hu-tong.co-dong .hu-chong,#dlg.g-loto .hu-chong{display:none}
+.hu-bay{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100dvh}
 .hu-cot{display:flex;flex-direction:column;align-items:center}
 .hu-cot small{font:800 14px/1.2 'Baloo 2',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 .hu-tong.nho small,.hu-tong.thap small{display:none}
 .hu-chong{display:flex;flex-direction:column-reverse;align-items:center;height:48px;width:28px}
 .hu-chong i,.hu-chip{display:block;border-radius:50%;background:radial-gradient(circle,var(--hu1) 0 38%,#fff 40% 46%,var(--hu1) 48% 62%,transparent 63%),repeating-conic-gradient(#fff 0 18deg,var(--hu1) 18deg 45deg)}
 .hu-chong i{width:28px;height:11px;margin-bottom:-6px;box-shadow:0 1px 0 #000a}
-.hu-chip{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:0 0 0 1px var(--hu2),0 3px 5px #0009}
+.hu-chip{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:0 0 0 1px var(--hu2)}
 .hu-tong.nho b{padding:0 3px}
 .hu-tong.nho .hu-chong,.hu-tong.det .hu-chong{display:none}
 .hu-tong.thua{opacity:.35;transition:opacity .5s .5s}
