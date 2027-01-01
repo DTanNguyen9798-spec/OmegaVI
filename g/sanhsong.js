@@ -881,7 +881,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     });
     ssTen_o();
   };
-  new MutationObserver(nap).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(l => { if (l.some(m => [...m.addedNodes].some(n => n.nodeType === 1))) nap(); }).observe(document.body, { childList: true, subtree: true }); // chi doi chu thi khong do lai ca sanh
   const vong = ms => {
     khung++;
     if (document.hidden || $('dlg').open) return;
@@ -889,7 +889,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     if (!ssNhe && khung % 5 === 0) { const ds = document.querySelectorAll('.anh img'); ssNhe = ssTinhDu(ds); }
     if (dung && khung % 20) return;
     if (!ssNhe) return; // mang danh cho hinh tinh truoc
-    const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
+    const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on'))/*{DEV*/ && (!window.ssLoc || ssLoc(s, ms))/*LIVE:}*/);
     const bat = performance.now();
     ds.forEach((s, i) => {
       // may yeu: chia doi so o moi khung cho khoi giat
@@ -912,7 +912,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
   DH.khiDoi(() => { for (const s of san.values()) s.W = 0; ssTen_o(); });
   // phong chu toi sau (phong.js): bo la bai da ve bang phong cua may
   document.fonts?.addEventListener?.('loadingdone', () => { for (const k in SS_LA) delete SS_LA[k]; ssMoi++; for (const b of document.querySelectorAll('.tile>.play>b')) delete b.dataset.vua; ssTen_o(); });
-  DH.vong(vong, () => DH.cfg().song);
+  DH.vong(vong, () => /*{DEV*/window.ssLoc ? Math.min(15, DH.cfg().song) : /*LIVE:}*/DH.cfg().song);
 }
 // Co mang lai: bo cac hinh da tai hong de tai lai, khong thi o tro den toi khi tai lai trang
 addEventListener('online', () => {

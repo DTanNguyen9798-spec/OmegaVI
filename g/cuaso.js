@@ -28,7 +28,7 @@
       : `<span class="cs-dau">${nguoi(cua[0][0])}${giua}${nguoi(cua[1][0])}</span>${cua.map(c => `<span class="cs-h cs-k-${c[0]}">${o(c)}</span>`).join('')}`;
     for (const nut of document.querySelectorAll(`.tile>.play[data-game="${tro}"]`)) {
       const e = tao(nut, 'cs-o', html);
-      e.dataset.tro = tro;
+      if (e.dataset.tro !== tro) e.dataset.tro = tro;
       so(e, d, cua);
       ghi(e.querySelector('.cs-gio'), d.con === null ? 'Đang mở' : d.con + 's');
       const ca = e.querySelector('.cs-ca');

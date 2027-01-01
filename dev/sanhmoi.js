@@ -123,8 +123,35 @@
   }
   new MutationObserver(gom).observe(sanh, { childList: true });
 
+  // ----- Nhip sanh: dung yen thi gan nhu khong ve lai (may chip onboard). Canvas: moi luc chi bang quang cao va SO_DONG o dang thay cu dong, 15 khung/giay;
+  // o khac dung o khung cuoi. Vien, quang, tia sang: thay hoat canh CSS chay mai bang mot cu loe ngan, moi lan mot cho (Web Animations, chi transform va opacity) -----
+  const SO_DONG = { cao: 2, vua: 1, nhe: 0 }, mucDh = () => document.documentElement.dataset.dohoa || 'cao', daVe = new WeakMap();
+  let dien = new Set(), chiO = null;
+  const doiCo = window.ResizeObserver && new ResizeObserver(l => { for (const e of l) daVe.delete(e.target); });
+  const oThay = () => { const k = ke.getBoundingClientRect(); return [...sanh.querySelectorAll('.sm-o>.tile')].filter(t => { const r = t.getBoundingClientRect(); return r.left > k.left - 20 && r.right < k.right + 20 && r.top > k.top - 20 && r.bottom < k.bottom + 20; }); };
+  window.ssLoc = (s, ms) => { // g/sanhsong.js hoi: khung nay co ve lai canh s khong
+    if (!s.hien) { doiCo?.observe(s.cv); return true; }
+    if (daVe.get(s.cv) !== ssMoi) { daVe.set(s.cv, ssMoi); return true; }
+    if (w.calm) return false;
+    if (s.rong) return mucDh() !== 'nhe';
+    const o = s.cv.closest('.tile'); return o === chiO || dien.has(o);
+  };
+  ke.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') chiO = e.target.closest('.sm-o>.tile'); }); ke.addEventListener('pointerleave', () => { chiO = null; });
+  let luot = 0;
+  const nghi = () => w.calm || document.hidden || document.getElementById('dlg').open;
+  const loe = (e, khung, ms, them) => e?.isConnected && e.animate?.(khung, { duration: ms, easing: 'ease-in-out', ...them });
+  setInterval(() => {
+    if (nghi()) return;
+    const ds = oThay(), n = SO_DONG[mucDh()]; dien = new Set(Array.from({ length: Math.min(n, ds.length) }, (_, i) => ds[(luot * n + i * Math.ceil(ds.length / n)) % ds.length]));
+    if (mucDh() === 'nhe') return void luot++;
+    const t = ds[luot * 5 % (ds.length || 1)]?.querySelector('.sm-tia'); loe(t, [{ opacity: 1, transform: 'translateX(-130%) skewX(-18deg)' }, { opacity: 1, transform: 'translateX(330%) skewX(-18deg)' }], 700);
+    const nutDuoi = document.querySelectorAll('.bottom nav button :is(img,svg)'); if (luot % 2) loe(nutDuoi[(luot >> 1) % (nutDuoi.length || 1)], [{ transform: 'none' }, { transform: 'translateY(-5px) rotate(-9deg)' }, { transform: 'rotate(9deg) scale(1.08)' }, { transform: 'none' }], 600);
+    else loe(document.querySelector('.k-dautu .k-dola'), [{ transform: 'none' }, { transform: 'scale(1.16) rotate(14deg)' }, { transform: 'none' }], 500);
+    luot++;
+  }, 2600);
+
   // ----- Dai nguoi thang: tin no hu cua may chu (GET /api/nohu qua window.noHu); tin gia lap cua ban DEV ghi ro "mô phỏng" -----
-  const tin = [];
+  const tin = []; let viTin = 0;
   const gon = t => t.length > 8 ? t.slice(0, 6) + '***' : t;
   function veThang() {
     const muc = tin.map(x => {
@@ -138,8 +165,14 @@
     // Hai ban noi nhau: chay het ban dau thi ban hai dung dung cho cu, khong hut quang
     const hai = muc.map(x => { const c = x.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('sm-lap'); return c; });
     chay.replaceChildren(...muc, ...hai);
-    chay.style.animationDuration = `${Math.max(20, muc.length * 6)}s`;
+    viTin = 0; chay.style.transition = 'none'; chay.style.transform = 'none';
   }
+  // Moi 4 giay truot sang tin ke, dung lai cho doc: khong phai ve lai lien tuc nhu chu chay
+  setInterval(() => {
+    const ds = chay.children, n = ds.length / 2; if (nghi() || n < 1) return;
+    if (viTin >= n) { viTin = 0; chay.style.transition = 'none'; chay.style.transform = 'none'; chay.getBoundingClientRect(); }
+    viTin++; chay.style.transition = 'transform .5s ease-in-out'; chay.style.transform = `translateX(${ds[0].offsetLeft - ds[viTin].offsetLeft}px)`;
+  }, 4000);
   const thay = new Set();
   function them(x) {
     if (!x || typeof x.ten !== 'string' || !Number.isSafeInteger(x.chip) || x.chip <= 0 || (x.id !== undefined && thay.has(x.id))) return;
