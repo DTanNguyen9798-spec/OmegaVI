@@ -197,8 +197,8 @@
   window.noHu = x => { them(x); noHu0?.(x); };
   // khung.js dung bong chat sau lan ve sanh dau tien: dua no len thanh tren cho khoi de len ke tro
   document.addEventListener('DOMContentLoaded', () => { const bong = document.querySelector('.k-bong'); if (bong) (document.querySelector('.khung') || document.querySelector('.sm-dinh'))?.append(bong); });
-  // Rong Ho: g/ban.js gan canh bang rieng (dau thu ve phang); sanh DEV ve lai bang dung rong, ho trong tro (g/sanhsong.js ssLongHo, nhanh DEV)
-  document.addEventListener('DOMContentLoaded', () => { if (typeof SS_CANHS === 'object') SS_CANHS.longho = ssLongHo; });
+  // Rong Ho: g/ban.js gan canh bang rieng (dau thu ve phang); sanh DEV ve logo dong chu du an gui (g/sanhsong.js ssLogo). longhoni: san cho tro Long Ho Dai Chien
+  document.addEventListener('DOMContentLoaded', () => { if (typeof SS_CANHS === 'object') SS_CANHS.longho = SS_CANHS.longhoni = ssLogo; });
   // O Boss Lon: hinh dai dien dong rieng (assets/generated/boss/o-bosslon.webp) thay cho ca dai khung phuong hoang cua tro
   document.addEventListener('DOMContentLoaded', () => { if (typeof ART === 'object' && ART.bosslon) { ART.bosslon = () => '<image href="dev/boss/o-bosslon.webp" width="160" height="160" preserveAspectRatio="xMidYMid slice"/>'; lobby(); } });
   document.addEventListener('DOMContentLoaded', () => { if (window.noHuGia) for (let i = 0; i < 4; i++) them(window.noHuGia()); });

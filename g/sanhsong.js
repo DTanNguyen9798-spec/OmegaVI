@@ -799,25 +799,29 @@ function ssDauThu(s, loai, x, y, h, lech) { // mot dau thu quay ra ngoai: tho ph
   }
   c.restore();
 }
-/*{DEV*/// sanh DEV: dung hinh va cu dong rong, ho trong tro, dai 24 khung that (6 cot x 4 hang) o cadev/lop (nguon/sanh_rongho.js)
-function ssThuDai(s, ten, x, y, canh, pha, mau) {
-  const i = ssImg('cadev/sanh_' + ten); if (!i) return;
-  const w = i.width / 6, k = (Math.floor(s.t * 12) + pha) % 24;
-  ssSang(s.c, x, y, canh * .52, mau, .32 + .14 * Math.sin(s.t * 2.4 + pha));
-  s.c.drawImage(i, k % 6 * w, Math.floor(k / 6) * w, w, w, x - canh / 2, y - canh / 2, canh, canh);
+/*{DEV*/// sanh DEV: logo dong chu du an tu lam (nguon/sanh_rhlogo.py), chi tai khi canh duoc ve (o, bang dang thay). longhoni: tro Long Ho Dai Chien (chua co ma tro thi khong ai goi)
+const SS_LOGO = { longho: ['cadev/sanh_rh', 5, 15, 1, 10, '#1a0a08', '#8a3014'], longhoni: ['cadev/sanh_rhni', 4, 12, 336 / 252, 9, '#06221e', '#1c7a64'] };
+function ssLogo(s) {
+  const c = s.c, [tep, cot, n, ti, toc, toi, sang] = SS_LOGO[s.id], W = s.W, H = s.H, r = s.rong, x = r ? s.B.x + s.B.w * .62 : W / 2;
+  ssNen(s, 'logo' + s.id, k => { const g = k.createRadialGradient(x, H * .4, 0, x, H * .4, Math.max(W, H) * .75); g.addColorStop(0, sang); g.addColorStop(1, toi); k.fillStyle = g; k.fillRect(0, 0, W, H); });
+  if (r && s.id === 'longho') { // logo lon, cu 2,4 giay vet cao chop hai cai roi loe sang
+    const u = s.t % 2.4, cao = (u > 1.8 && u < 1.95) || (u > 2.05 && u < 2.3), i = (cao && ssImg('cadev/sanh_rhqc_cao')) || ssImg('cadev/sanh_rhqc'), d = H * 1.18 * (1 + .04 * (cao ? 1 : Math.sin(s.t * 2)));
+    ssSang(c, x, H * .5, H * .9, '#ff9a20', .28 + .12 * Math.sin(s.t * 3));
+    if (i) c.drawImage(i, x - d / 2, H * .52 - d / 2, d, d);
+    if (cao) ssSang(c, x, H * .4, H * .7, '#fff3c0', .35);
+    return;
+  }
+  const i = ssImg(tep); if (!i) return;
+  const w = i.width / cot, h = w / ti, k = Math.floor(s.t * toc) % n, dai = ssDai(s);
+  const rongVe = Math.min(W * 1.1, H * (r ? 1.15 : dai ? .66 : .74) * ti), caoVe = rongVe / ti;
+  c.drawImage(i, k % cot * w, Math.floor(k / cot) * h, w, h, x - rongVe / 2, r ? (H - caoVe) / 2 : dai ? H * .01 + (H * .62 - caoVe) / 2 : H * .42 - caoVe / 2, rongVe, caoVe);
 }
-function ssHaiThu(s, dai) { // Ho trai, Rong phai nhu trong tro
-  const W = s.W, H = s.H, r = s.rong, d = r ? Math.min(H * 1.3, s.B.w * .56) : s.u * (dai ? .74 : .82);
-  ssThuDai(s, 'ho', r ? s.B.x + s.B.w * .27 : W * .35, H * (r ? .52 : dai ? .3 : .33), d, 0, '#a040ff');
-  ssThuDai(s, 'rong', r ? s.B.x + s.B.w * .73 : W * .64, H * (r ? .52 : dai ? .44 : .55), d, 9, '#ffa51c');
-}
-/*LIVE:}*/function ssLongHo(s) { // o sanh va bang quang cao: rong va ho (DEV: hinh trong tro; LIVE: hai dau thu quay lung vao nhau), bang them hai la bai
+/*LIVE:}*/function ssLongHo(s) { // o sanh va bang quang cao: rong va ho (LIVE: hai dau thu quay lung vao nhau; DEV ve bang ssLogo), bang them hai la bai
   ssCanh(s, 'longho/nen', .42);
   const c = s.c, rong = s.rong, u = rong ? s.H * 1.05 : s.u, T = 3.2, v = s.t % T, n = Math.floor(s.t / T);
   const dai = ssDai(s), cx = rong ? s.B.x + s.B.w * .5 : s.cx, h = u * (rong ? .66 : dai ? .43 : .59), dx = rong ? Math.min(u * .42, s.W - cx - h * .46) : u * .2; // bang hep: khong de dau ho tran mep
-  /*{DEV*/if (window.ssLoc) ssHaiThu(s, dai); else {
-  /*LIVE:}*/ssDauThu(s, 'rong', cx - dx, s.H * (rong ? .46 : dai ? .32 : .26), h, 0);
-  ssDauThu(s, 'ho', cx + dx, s.H * (dai ? .42 : .5), h, 1.8);/*{DEV*/ }/*LIVE:}*/
+  ssDauThu(s, 'rong', cx - dx, s.H * (rong ? .46 : dai ? .32 : .26), h, 0);
+  ssDauThu(s, 'ho', cx + dx, s.H * (dai ? .42 : .5), h, 1.8);
   if (!rong) return;
   const lh = s.H * .34, ra = ssEm(ssTron(v, T - .4, .4)), la = [['*Ks', '*9h'], ['*4d', '*Qs'], ['*Jh', '*7c']][n % 3];
   [-1, 1].forEach((ben, i) => ssBay(c, la[i], [cx, s.H + lh], [cx + ben * u * .09, s.H * .72 + ra * s.H * .4], lh, ssTron(v, .15 + i * .15, .35), ssTron(v, .8 + i * .45, .3), ben * .09));
