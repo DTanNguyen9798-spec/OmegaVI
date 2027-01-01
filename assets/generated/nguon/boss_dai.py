@@ -95,21 +95,75 @@ def phuong():
         ra = chong(chong(x, T.ve()), g); return dat(ra, goc, np.array(goc) + nay, 3 * sin(t + .05))
     K = doc('boss/phuong-hoang-khung-hinh.webp'); return f, 400, 8, [o(K, 4, 2, k) for k in (1, 2)]
 
+def tach_hong(im):
+    """nen hong #FF00FF -> trong suot, tra lai mau that cho diem nua trong (tia nuoc), khu am hong o vien; im: mang RGB float"""
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    nen = np.median(np.concatenate([im[:40].reshape(-1, 3), im[-20:].reshape(-1, 3), im[:, :40].reshape(-1, 3)]), 0)
+    am = np.minimum(r, b) - g; a = np.clip(1 - (am - 8) / (min(nen[0], nen[2]) - nen[1] - 30), 0, 1); a[a < .06] = 0
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; a[np.hypot(xx - 1222, yy - 636) < 46] = 0  # dau sao goc duoi phai
+    mau = np.clip((im - (1 - a[..., None]) * nen) / np.maximum(a, .12)[..., None], 0, 255)
+    du = np.clip(np.minimum(mau[..., 0], mau[..., 2]) - mau[..., 1], 0, None) * np.clip(1.6 - a * .9, 0, 1)
+    bien = cv2.erode((a > .95).astype(np.uint8), np.ones((7, 7), np.uint8)) == 0
+    du = np.where(bien, np.clip(np.minimum(mau[..., 0], mau[..., 2]) - mau[..., 1], 0, None), du)
+    mau[..., 0] -= du; mau[..., 2] -= du * .85
+    return np.dstack([mau.clip(0, 255), a * 255]).astype(np.float32)
+
+def khung_rong(tam, thu_muc='rong-bien-khung'):
+    """5 khung rong trong mot tam nen hong cua chu du an, theo thu tu doc"""
+    k = tach_hong(np.array(Image.open(os.path.join(A, 'nguon', thu_muc, f'tam-{tam}.webp')).convert('RGB')).astype(np.float32))
+    if tam == 6 and thu_muc == 'rong-bien-khung':  # nam con dung sat nhau: cat theo cot tai cho it diem nhat
+        cot = (k[..., 3] > 40).sum(0); cat = [0] + [x - 30 + int(np.argmin(cot[x - 30:x + 30])) for x in (268, 538, 806, 1076)] + [k.shape[1]]
+        ra = []
+        for a_, b_ in zip(cat, cat[1:]):
+            ys, xs = np.where(k[:, a_:b_, 3] > 40); ra.append(nhan(k[ys.min():ys.max() + 1, a_ + xs.min():a_ + xs.max() + 1]).astype(np.float32))
+        return ra
+    so, nhan_, tk, tam_ = cv2.connectedComponentsWithStats(cv2.dilate((k[..., 3] > 40).astype(np.uint8), np.ones((7, 7), np.uint8)))
+    chon_ = sorted(range(1, so), key=lambda i: -tk[i, 4])[:5]
+    chon_.sort(key=lambda i: (int(tam_[i][1] // 150), tam_[i][0]))
+    ra = []
+    for i in chon_:
+        x, y, w, h = tk[i, :4]; ra.append(nhan(k[y:y + h, x:x + w] * (nhan_[y:y + h, x:x + w] == i)[..., None]).astype(np.float32))  # alpha nhan san
+    return ra
+
+def dat_dau(ds, W, H, cho, tu=.74):
+    """dat cac khung len cung khung ve, khop theo cai dau (dau o goc tren phai)"""
+    g = lambda k: (k[..., :3].mean(2) + k[..., 3] * .4).astype(np.float32)
+    k0 = ds[0]; h0, w0 = k0.shape[:2]; dau = g(k0)[:int(h0 * .6), int(w0 * tu):]; ra = []
+    for k in ds:
+        P = np.pad(g(k), 80); _, _, _, (x, y) = cv2.minMaxLoc(cv2.matchTemplate(P, dau, cv2.TM_CCOEFF_NORMED))
+        dx, dy = cho[0] - (x - 80), cho[1] - (y - 80); C = np.zeros((H, W, 4), np.float32); C[dy:dy + k.shape[0], dx:dx + k.shape[1]] = k; ra.append(C)
+    return ra
+
+def noi_khung(C, gon_=7., dai_song=520, dau_px=150, sac=1.9):
+    """noi 5 khung ve da khop thanh vong bay lien tuc bang dong quang hoc, them song than; tra ve f(t, h), hinh quay sang trai"""
+    H, W = C[0].shape[:2]; n = len(C)
+    xam = [np.clip(c[..., :3].mean(2) * .8 + c[..., 3] * .25, 0, 255).astype(np.uint8) for c in C]
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); dis.setFinestScale(0); dis.setVariationalRefinementIterations(12)
+    tron_ = lambda f: cv2.GaussianBlur(f, (0, 0), 2.2)
+    xuoi = [tron_(dis.calc(xam[i], xam[(i + 1) % n], None)) for i in range(n)]; nguoc = [tron_(dis.calc(xam[(i + 1) % n], xam[i], None)) for i in range(n)]
+    gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    keo = lambda im, f, a: cv2.remap(im, (gx - f[..., 0] * a).astype(np.float32), (gy - f[..., 1] * a).astype(np.float32), cv2.INTER_CUBIC).clip(0, 255)
+    def f(t, hh=0):
+        u = (t % 1) * n; i = int(u) % n; a = u - int(u); e = float(np.clip((a - .5) * sac + .5, 0, 1)); e = e * e * (3 - 2 * e)  # doi khung nhanh o giua doan cho do bong mo
+        im = keo(C[i], xuoi[i], a) * (1 - e) + keo(C[(i + 1) % n], nguoc[i], 1 - a) * e
+        T = Truong(im.astype(np.float32))
+        T.dy = T.dy + (gon_ * (1 + hh) * np.sin(TAU * (t + gx / dai_song)) * np.clip((W - dau_px - gx) / 200, 0, 1)).astype(np.float32)  # than, duoi uon song them
+        if hh: T.xoay(np.ones((H, W), np.float32), (W * .5, H * .5), -5 * hh, tx=-22 * hh)
+        return T.ve()[:, ::-1].copy()  # dai luu quay sang trai nhu cac boss khac; tren san lat lai theo huong boi
+    return f
+
 def rongbien():
-    H = Hinh(khu_trang(o(doc('chuga/dot3/moi-07.webp'), 4, 2, 1), 14)[80:330], 1.4, .45)
-    duoi = Dai(H.im, H.P([(226, 138), (238, 156), (255, 166), (271, 161), (282, 142), (286, 118), (293, 98), (306, 84), (320, 75)]), [v * H.K for v in (24, 20, 17, 17, 18, 23, 27, 24, 14)], .1)
-    ria = Dai(H.im, H.P([(23, 108), (17, 98), (22, 88), (33, 78), (36, 70), (33, 60)]), 3.4 * H.K, .05); than = H.im * (1 - np.maximum(duoi.xoa, ria.xoa))[..., None]
-    dau = H.m([(5, 20), (140, 20), (140, 105), (120, 140), (90, 130), (5, 150)], 9); ham = H.m([(26, 119), (46, 116), (60, 108), (66, 112), (56, 142), (26, 142)], 3); bom = H.m([(100, 55), (140, 60), (140, 145), (122, 140), (118, 85)], 6); sung = H.m([(48, 25), (112, 25), (110, 62), (80, 78), (50, 72)], 5)
-    ch = [(H.m([(108, 176), (126, 168), (146, 188), (130, 232), (88, 236), (90, 206), (112, 196)], 4), H.p(126, 182), 15, .0), (H.m([(46, 190), (76, 182), (92, 184), (88, 214), (50, 218)], 4), H.p(88, 188), 17, .5), (H.m([(207, 164), (236, 166), (234, 210), (203, 212)], 4), H.p(222, 168), 17, .45), (H.m([(178, 164), (200, 156), (208, 164), (202, 192), (178, 192)], 4), H.p(203, 162), 17, .95)]
-    song = H.doc(95, 190); giua = H.doc(120, 180) * (1 - H.doc(200, 236))
-    def f(t, h=0):
-        T = Truong(ruc(than, lambda r, g, b: (r - 190) / 40 * (b < 120), .3 * sin(2 * t)))
-        T.song(giua, 7 * H.K, 1.57, (.0085 / H.K, 0), t); T.xoay(dau, H.p(112, 128), 6 * sin(t) - 13 * h, tx=-4 * H.K * sin(t + .25), ty=3 * H.K * sin(t + .1)); T.xoay(ham, H.p(66, 110), -5 - 6 * sin(2 * t) - 10 * h)
-        T.song(bom, 4 * H.K, .6, (0, .016 / H.K), 2 * t); T.xoay(sung, H.p(80, 76), 2 * sin(t + .4))
-        for m, tam, bien, ph in ch: T.xoay(m, tam, bien * sin(t + ph) + 14 * h, ty=-3 * H.K * max(0, sin(t + ph + .25)))
-        dy = 7 * H.K * np.sin(TAU * (t - .0085 * (228 + H.le))) * .0  # goc duoi dung yen cung hong
-        ra = chong(ria.ve(ria.song(.8, 2 * t, .7, 1)), duoi.ve(duoi.song(.85 + .3 * h, t, .45, .9, cong=.85 - .9 * h)) + 0 * dy); return chong(ra, T.ve())
-    K = doc('chuga/dot3/moi-09.webp'); return f, 420, 8, [khu_trang(o(K, 4, 2, k), 3) for k in (2, 3)]
+    """rong bien: 5 khung boi ngang cua chu du an (rong-bien-khung/tam-1) noi muot thanh 48 khung bang dong quang hoc; bi ha thi loe sang roi chom thang (tam-6) va vo"""
+    K = khung_rong(1); w = max(k.shape[1] for k in K); h = max(k.shape[0] for k in K)
+    R6 = khung_rong(6); cao6 = max(k.shape[0] for k in R6)
+    W, H = w + 120, max(h, int(cao6 * 1.08)) + 100; y0 = (H - h) // 2
+    cho = (60 + int(K[0].shape[1] * .74), y0); C = dat_dau(K, W, H, cho)
+    f = noi_khung(C)
+    # chom len: cung co voi khung boi (theo be cao cai dau), dat giua khung ve
+    chom = []
+    for k in R6:
+        c = np.zeros((H, W, 4), np.float32); kh, kw = k.shape[:2]; x = (W - kw) // 2; y = (H - kh) // 2; c[y:y + kh, x:x + kw] = k; chom.append(c[:, ::-1].copy())
+    return f, 470, 8, chom
 
 def xetang():
     A0 = o(doc('boss/xe-tang-sheet.webp'), 4, 2, 0)[100:360]; H = Hinh(A0, 1.4); p, K = H.p, H.K
@@ -209,34 +263,137 @@ def nganho():
     return f, 410, 8, []
 
 def cocvang():
-    A0 = doc('chuga/linh/coc-vang-lon.webp'); sao = np.zeros(A0.shape[:2], np.float32); sao[355:408, 150:200] = 1; sao[398:428, 850:876] = 1; A0 = chia(va(nhan(A0), cv2.GaussianBlur(sao, (0, 0), 4)))  # bo tia sao trang tri
-    H = Hinh(A0, .46, .2, le=46); p = H.p; K = H.K; xu = [(H.m(ds, 1), p(*c), v, ph) for ds, c, v, ph in [([(208, 248), (225, 246), (252, 275), (248, 294), (230, 290), (208, 266)], (230, 270), 2, 0), ([(108, 430), (130, 424), (168, 452), (174, 482), (150, 488), (114, 464)], (141, 455), 1, .3), ([(806, 300), (830, 276), (864, 274), (872, 300), (850, 336), (814, 342)], (838, 308), 1, .6), ([(852, 480), (880, 456), (902, 456), (900, 474), (876, 496), (854, 496)], (877, 476), 2, .15)]]
-    nen = va(H.im, np.max([m for m, *_ in xu], 0)); hong = 1 - H.doc(660, 800, 1)
-    hau = H.m([(340, 430), (420, 440), (512, 470), (600, 440), (690, 430), (660, 560), (512, 590), (370, 560)], 20); bung = H.m([(390, 560), (640, 560), (680, 680), (600, 740), (430, 740), (350, 680)], 25); moi = H.m([(330, 385), (430, 375), (512, 372), (600, 375), (700, 385), (680, 480), (512, 500), (350, 480)], 13); dau = H.m([(330, 190), (690, 190), (720, 380), (690, 430), (340, 430), (310, 380)], 25)
-    t1 = H.m([(205, 470), (380, 440), (400, 600), (420, 700), (320, 860), (230, 730), (200, 600)], 24); t2 = H.m([(820, 470), (650, 440), (630, 600), (610, 700), (710, 860), (800, 730), (830, 600)], 24); mat = [H.m([(x - 32, 255), (x, 246), (x + 32, 255), (x + 30, 296), (x, 304), (x - 30, 296)], 5) for x in (398, 628)]; yy = np.arange(H.h)[:, None] / K - H.le
+    """coc vang nhay (nguon/coc-vang-goc.webp, nen hong, dau quay phai): nhun, dap, bay, dap dat; dong xu lon ngam trong mieng la lop rieng (san ve khong lat chu)"""
+    goc = tach_hong(np.array(Image.open(os.path.join(A, 'nguon', 'coc-vang-goc.webp')).convert('RGB')).astype(np.float32))
+    yy0, xx0 = np.mgrid[0:756, 0:1344].astype(np.float32); tx, ty_ = 648., 185.
+    r0 = np.hypot(xx0 - tx, yy0 - ty_); g0 = np.degrees(np.arctan2(yy0 - ty_, xx0 - tx)) % 360
+    che = np.zeros((756, 1344), np.uint8)  # than coc va vuong mien che vong hao quang
+    cv2.fillPoly(che, [np.int32([(505, 345), (533, 303), (560, 280), (585, 263), (607, 243), (640, 233), (662, 214), (700, 204), (738, 196), (750, 180), (746, 165), (718, 130), (701, 112), (720, 98), (900, 98), (900, 420), (505, 420)])], 255)
+    che = cv2.GaussianBlur(che, (0, 0), 1).astype(np.float32) / 255
+    a_ = (g0 - 270) % 45; gc = 270 - np.minimum(a_, 45 - a_) - .3
+    vong = cv2.remap(goc, (tx + r0 * np.cos(np.radians(gc))).astype(np.float32), (ty_ + r0 * np.sin(np.radians(gc))).astype(np.float32), cv2.INTER_LINEAR) * (np.clip((168 - r0) / 8, 0, 1) * np.clip((r0 - 88) / 4, 0, 1))[..., None]
+    nguyen = goc; goc = goc.copy(); goc[..., 3] *= 1 - np.clip((178 - r0) / 8, 0, 1) * np.clip((r0 - 80) / 8, 0, 1) * (1 - che)
+    LE_ = 150; H = Hinh(goc, .5, .3, le=LE_); K = H.K; m = lambda ds, mo=10: H.m(ds, mo); p = H.p; N = Hinh(nguyen, .5, .3, le=LE_).im
+    V = Hinh(vong.astype(np.float32), .5, 0, le=LE_).im
+    def bau(x, y, rx, ry, do=0): c_, s_ = np.cos(np.radians(do)), np.sin(np.radians(do)); return [(x + rx * np.cos(a) * c_ - ry * np.sin(a) * s_, y + rx * np.cos(a) * s_ + ry * np.sin(a) * c_) for a in np.linspace(0, TAU, 40)]
+    # vat troi quanh: xu, ngoc bich, nen bac, may, ngoc lua
+    troi = [(449, 122, 25, 29), (233, 183, 22, 22), (260, 460, 33, 33), (1115, 418, 35, 35), (1168, 478, 19, 19), (955, 633, 35, 35), (478, 243, 23, 21), (945, 570, 21, 19), (338, 213, 15, 13), (400, 663, 52, 42)]
+    mk_troi = [m(bau(*v), 1.5) for v in troi]
+    may = [m([(105, 490), (150, 462), (198, 478), (226, 505), (222, 535), (180, 548), (140, 542), (98, 525)], 5), m([(622, 668), (680, 640), (722, 662), (765, 690), (700, 718), (640, 702)], 4)]
+    lop_troi = [(N * mk[..., None], p(v[0], v[1])) for mk, v in zip(mk_troi, troi)]; lop_may = [N * mk[..., None] for mk in may]
+    mk_ngoc = m([(1038, 140), (1090, 145), (1155, 170), (1222, 240), (1215, 335), (1150, 352), (1065, 322), (1040, 262), (1045, 200)], 6); lop_ngoc = H.im * mk_ngoc[..., None]
+    mk_xu = m(bau(972, 352, 86, 52, 13), 1.2); anh_xu = H.im * mk_xu[..., None]; yx, xx_ = np.where(anh_xu[..., 3] > 30); anh_xu = anh_xu[yx.min():yx.max() + 1, xx_.min():xx_.max() + 1]
+    bo = np.clip(mk_ngoc + mk_xu + sum(mk_troi) + sum(may), 0, 1)
+    than = H.im * (1 - bo)[..., None]
+    dac = cv2.morphologyEx(((than[..., 3] > 200) & (bo < .1)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((31, 31), np.uint8))
+    lo = ((bo > .1) & (dac > 0) & (mk_ngoc < .1)).astype(np.float32); than = np.where(lo[..., None] > 0, va(than, lo), than).astype(np.float32)
+    sau1 = m([(225, 560), (280, 500), (360, 448), (450, 428), (540, 475), (600, 560), (520, 622), (425, 642), (435, 695), (330, 700), (222, 665)], 18); sau2 = m([(440, 565), (520, 560), (650, 615), (640, 710), (480, 700), (425, 645)], 14)
+    truoc1 = m([(610, 520), (720, 490), (810, 550), (875, 615), (915, 700), (840, 712), (735, 692), (690, 620)], 18); truoc2 = m([(955, 455), (1060, 462), (1145, 525), (1150, 605), (1035, 605), (975, 565), (940, 495)], 16)
+    day = m([(80, 100), (425, 110), (470, 270), (520, 340), (470, 385), (385, 405), (300, 455), (170, 465), (90, 340)], 22)
+    ham = m([(795, 335), (880, 338), (962, 352), (985, 400), (935, 435), (850, 428), (798, 385)], 8); hong = m(bau(850, 450, 95, 75), 35)
+    xs = np.arange(H.w, dtype=np.float32)[None] / K - H.le; dx_day = np.clip((490 - xs) / 280, 0, 1)
+    nhay = lambda u: float(np.sin(np.pi * np.clip((u % 1 - .16) / .66, 0, 1)))
+    gan_ = lambda u, v, w: float(np.exp(-((((u - v + .5) % 1) - .5) / w) ** 2))
+    def tu_the(u, h):
+        a = float(np.clip((u % 1 - .16) / .66, 0, 1)); z = nhay(u); ch = gan_(u, .08, .09) + .8 * gan_(u, .89, .07)
+        cx_, cy_ = p(700, 640); g = np.radians(-8 * float(np.sin(TAU * a)) - 7 * h); sx, sy = 1 + .07 * ch - .03 * z, 1 - .13 * ch + .05 * z
+        M = np.array([[np.cos(g) * sx, -np.sin(g) * sy, 0], [np.sin(g) * sx, np.cos(g) * sy, 0]], np.float32); M[:, 2] = np.array((cx_ - 30 * K * h, cy_ - 115 * K * z)) - M[:, :2] @ np.array((cx_, cy_))
+        return a, z, ch, M, 3 + 4 * sin(2 * u) + 9 * h
     def f(t, h=0):
-        nhay = sin(t); ep = 1 + .055 * nhay + .05 * sin(2 * t + .15) - .12 * h; T = Truong(nen); u = (t + .3) % 1; nh = max(0, 1 - abs(u - .5) / .05)
-        for m, c in zip(mat, (398, 628)): T.xoay(m, p(c, 280), 0, 1, 1 - .86 * max(nh, h * .9))
-        phong_ = .5 + .5 * sin(2 * t); T.xoay(hau, p(512, 510), 0, 1 + .07 * phong_, 1 + .2 * phong_); T.xoay(bung, p(512, 650), 0, 1 + .05 * sin(t + .4), 1 + .05 * sin(t + .4)); T.xoay(moi, p(512, 385), 0, 1, 1 + .1 + .1 * sin(t + .2) + .35 * h)
-        T.xoay(dau, p(512, 430), 2.6 * sin(t + .2) + 7 * h, ty=-8 * K * sin(t + .05)); T.xoay(t1, p(300, 520), 6 * sin(t + .1) + 10 * h); T.xoay(t2, p(725, 520), 6 * sin(t + .1) - 10 * h); T.xoay(hong, p(512, 790), 1.6 * sin(t), 2 - ep, ep)
-        ra = T.ve(); vet = np.exp(-((((np.arange(H.w)[None] / K - H.le) + .5 * yy - (t * 1900 - 250)) / 70) ** 2)); ra = ruc(ra, lambda r, g, b: vet * (r - 110) / 110, .8)
-        for m, c, v, ph in xu: k = np.cos(TAU * (t * v + ph)); ra = chong(ra, dat(H.im * m[..., None], c, (c[0], c[1] + 16 * K * sin(t + ph) - 30 * K * h), 30 * sin(t + ph), np.sign(k + 1e-6) * max(.12, abs(k)), 1))
-        return ra
-    return f, 410, 8, []
+        u = t; a, z, ch, M, mo_ = tu_the(u, h); dap = gan_(u, .27, .1)  # dap chan sau
+        T = Truong(than.astype(np.float32))
+        tre = (nhay(u - .08) - z)  # day xu tre theo cu nhay
+        T.dy = T.dy + (K * dx_day * day * (30 * np.sin(TAU * (2 * u + xs / 330)) - 70 * tre)).astype(np.float32)
+        T.xoay(sau1, p(520, 478), -15 * dap + 11 * ch - 5 * z); T.xoay(sau2, p(640, 590), -11 * dap + 8 * ch)
+        T.xoay(truoc1, p(660, 478), -13 * z + 9 * ch); T.xoay(truoc2, p(920, 450), -16 * z + 10 * ch + 4 * sin(2 * u))
+        T.xoay(ham, p(790, 330), mo_)
+        k_ = 1 + .06 * max(0, sin(3 * u)); T.xoay(hong, p(850, 420), 0, k_, k_)
+        lop = T.ve()
+        # mat va vuong mien loe
+        for (x, y, rr, mau, ph) in ((822, 232, 42, (255, 170, 60), 0), (885, 160, 34, (255, 120, 120), .35), (800, 120, 30, (190, 255, 200), .7)):
+            lop = lop + dom(H.h, H.w, *p(x, y), rr * K, mau, .6 * max(0, sin(2 * u + ph)) ** 2 + .1) * (lop[..., 3:] > 150) * .8; lop[..., :3] = np.minimum(lop[..., :3], lop[..., 3:]); lop[..., 3] = np.minimum(lop[..., 3], 255)
+        MV = cv2.getRotationMatrix2D(p(tx, ty_), -45 * u, 1 + .035 * sin(2 * u))
+        ca = chong(cv2.warpAffine(V, MV, (H.w, H.h)) * (.85 + .15 * sin(3 * u)), lop.astype(np.float32))
+        ca = cv2.warpAffine(ca.astype(np.float32), M, (H.w, H.h), flags=cv2.INTER_LINEAR)
+        for i, a2 in enumerate(lop_may): ca = chong(cv2.warpAffine(a2, np.float32([[1, 0, 24 * K * sin(u + i * .45)], [0, 1, 7 * K * sin(2 * u + i * .3)]]), (H.w, H.h)), ca)  # may nam sau chan
+        for i, (a2, c) in enumerate(lop_troi):
+            q = (u + i * .19) % 1; ca = chong(ca, dat(a2, c, (c[0] + 16 * K * np.cos(TAU * q), c[1] + 18 * K * np.sin(TAU * q)), 10 * np.sin(TAU * q), .45 + .55 * abs(np.cos(TAU * q)) if i < 6 else 1, 1))
+        c = p(1128, 258); k_ = 1 + .07 * sin(3 * u)
+        Tn = Truong(lop_ngoc.astype(np.float32)); Tn.song(mk_ngoc, 7 * K, 1.57, (.01 / K, .022 / K), 4 * u)
+        ca = chong(ca, dat(Tn.ve(), c, (c[0] + 14 * K * sin(u), c[1] + 20 * K * sin(u + .25) - 30 * K * z), 0, k_, k_))
+        return ca[:, ::-1].astype(np.float32).copy()  # dai luu quay sang trai; tren san lat lai theo huong boi
+    def xu(t, h=0):
+        """tam dong xu lon tren khung ve (da lat)"""
+        a, z, ch, M, mo_ = tu_the(t, h); cx_, cy_ = p(972, 352); hx, hy = p(790, 330); g = np.radians(mo_)
+        x = hx + np.cos(g) * (cx_ - hx) - np.sin(g) * (cy_ - hy); y = hy + np.sin(g) * (cx_ - hx) + np.cos(g) * (cy_ - hy)
+        x, y = M @ np.array((x, y, 1)); return float(H.w - 1 - x), float(y)
+    f.xu = xu; f.anh_xu = anh_xu
+    return f, 440, 8, []
 
 def hoanglong():
-    A0 = doc('chuga/linh/hoang-long.webp'); A0[375:465, 95:208, 3] *= (np.mgrid[375:465, 95:208][1] < 0) + 0.; H = Hinh(A0, .46, .2, le=46); p = H.p; K = H.K
-    dau = H.m([(330, 10), (720, 10), (700, 250), (670, 420), (610, 560), (600, 740), (430, 740), (420, 560), (350, 420), (330, 250)], 26); ham = H.m([(425, 582), (512, 592), (605, 582), (620, 700), (512, 740), (415, 700)], 8); bt = H.m([(410, 40), (650, 40), (620, 240), (560, 280), (450, 270), (410, 170)], 16)
-    b1 = H.m([(180, 180), (340, 180), (390, 300), (400, 470), (330, 520), (190, 480)], 18) * (1 - H.doc(300, 400)); b2 = H.m([(700, 180), (880, 180), (880, 480), (740, 530), (640, 470), (650, 300)], 18) * H.doc(640, 740); t1 = H.m([(30, 470), (250, 420), (340, 620), (300, 740), (440, 930), (440, 1000), (40, 1000)], 26); t2 = H.m([(1000, 470), (800, 420), (700, 600), (760, 740), (620, 930), (620, 1000), (1000, 1000)], 26); sau = H.m([(310, 700), (512, 760), (760, 660), (760, 800), (512, 850), (300, 800)], 14); rau = H.m([(430, 600), (600, 600), (600, 740), (430, 740)], 12) * H.doc(610, 720, 1)
-    r1 = H.m([(30, 425), (110, 490), (170, 520), (300, 500), (410, 480), (410, 515), (300, 540), (170, 555), (80, 520), (20, 440)], 4); r2 = H.m([(610, 500), (700, 540), (800, 620), (900, 660), (960, 640), (960, 690), (880, 700), (780, 650), (690, 570), (600, 530)], 4)
+    """hoang long cuon vong cam ngoc (nguon/hoang-long-goc.webp, nen hong, dau quay phai): hao quang xoay, may va xu troi, ngoc loe, than uon, duoi va rau bay"""
+    goc = tach_hong(np.array(Image.open(os.path.join(A, 'nguon', 'hoang-long-goc.webp')).convert('RGB')).astype(np.float32))
+    yy0, xx0 = np.mgrid[0:756, 0:1344].astype(np.float32); tx, ty_ = 945., 225.
+    r0 = np.hypot(xx0 - tx, yy0 - ty_); g0 = np.degrees(np.arctan2(yy0 - ty_, xx0 - tx)) % 360
+    # dau, bom, sung, rau: phan giu nguyen trong vung hao quang
+    dau_m = np.zeros((756, 1344), np.uint8)
+    cv2.fillPoly(dau_m, [np.int32([(815, 240), (840, 195), (880, 150), (893, 38), (915, 40), (935, 130), (985, 120), (1045, 60), (1062, 62), (1070, 160), (1110, 200), (1135, 260), (1210, 225), (1225, 235), (1150, 320), (1130, 460), (760, 460), (700, 270), (720, 255), (800, 285)])], 255)
+    dau_m = cv2.GaussianBlur(dau_m, (0, 0), 1.2).astype(np.float32) / 255
+    vanh = np.clip((208 - r0) / 8, 0, 1) * np.clip((r0 - 132) / 8, 0, 1)
+    # nua cung 22,5 do sach canh ngoi sao dinh, lat doi xung va nhan 8 lan thanh vong tron du, khong bi dau che
+    a_ = (g0 - 270) % 45; goc_cung = 270 + np.minimum(a_, 45 - a_) + .6; mx = (tx + r0 * np.cos(np.radians(goc_cung))).astype(np.float32); my = (ty_ + r0 * np.sin(np.radians(goc_cung))).astype(np.float32)
+    vong = cv2.remap(goc, mx, my, cv2.INTER_LINEAR) * (np.clip((196 - r0) / 8, 0, 1) * np.clip((r0 - 140) / 5, 0, 1))[..., None]
+    goc = goc.copy(); goc[..., 3] *= 1 - vanh * (1 - dau_m)
+    H = Hinh(goc, .52, .3, le=60); K = H.K; m = lambda ds, mo=10: H.m(ds, mo); p = H.p
+    V = Hinh(vong.astype(np.float32), .52, 0, le=60).im
+    # may va xu: tach thanh lop rieng de troi
+    def bau(x, y, rx, ry): return [(x + rx * np.cos(a), y + ry * np.sin(a)) for a in np.linspace(0, TAU, 24)]
+    vat = [(m([(425, 140), (450, 115), (478, 105), (515, 115), (522, 150), (565, 160), (560, 180), (470, 182), (425, 170)], 3), p(495, 148), 0),
+           (m([(305, 345), (330, 318), (375, 305), (405, 340), (405, 378), (450, 400), (490, 412), (470, 425), (400, 415), (330, 395), (300, 370)], 4), p(378, 362), .33),
+           (m([(385, 665), (440, 640), (455, 610), (500, 605), (525, 630), (555, 650), (560, 690), (470, 700), (430, 690), (385, 690)], 4), p(490, 655), .66)]
+    xu = [(m(bau(x, y, 21, 21), 2), p(x, y), i * .17) for i, (x, y) in enumerate([(709, 116), (615, 361), (255, 388), (152, 505), (232, 607), (751, 682), (1191, 372)])]
+    duoi_m = m([(100, 90), (175, 120), (255, 230), (245, 330), (230, 420), (300, 500), (420, 510), (430, 600), (300, 610), (170, 520), (120, 400), (160, 300), (100, 200)], 30)
+    bo = np.maximum.reduce([mk for mk, _, _ in vat + xu])
+    than = H.im * (1 - bo)[..., None]
+    # noi lai than duoi may/xu nam de len than
+    dac = cv2.morphologyEx(((than[..., 3] > 200) & (bo < .1)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((27, 27), np.uint8))
+    lo = ((bo > .1) & (dac > 0)).astype(np.float32); noi = va(than, lo); than = np.where(lo[..., None] > 0, noi, than).astype(np.float32)
+    lop_vat = [H.im * mk[..., None] for mk, _, _ in vat]; lop_xu = [H.im * mk[..., None] for mk, _, _ in xu]
+    dau = m([(760, 250), (850, 150), (880, 30), (1080, 40), (1110, 190), (1230, 225), (1150, 320), (1100, 400), (1000, 420), (900, 380), (790, 340)], 20)
+    ham = m([(990, 330), (1040, 315), (1095, 330), (1105, 370), (1070, 385), (1045, 425), (1015, 400)], 5)
+    rau1 = m([(700, 258), (760, 262), (850, 318), (930, 350), (1010, 325), (1015, 345), (930, 378), (840, 352), (760, 300), (700, 282)], 5)
+    rau2 = m([(1110, 300), (1160, 315), (1200, 230), (1228, 225), (1215, 290), (1180, 335), (1110, 325)], 5)
+    ngoc = m([(1035, 420), (1120, 400), (1215, 430), (1225, 520), (1150, 570), (1060, 560), (1020, 620), (990, 590), (1050, 500)], 14)
+    than_m = m([(390, 260), (520, 190), (720, 230), (800, 420), (900, 560), (800, 660), (560, 600), (400, 500)], 40)
+    chan1 = m([(340, 540), (450, 520), (470, 580), (400, 640), (380, 690), (270, 680), (280, 610), (330, 590)], 12); chan2 = m([(760, 600), (850, 590), (900, 640), (950, 680), (940, 735), (860, 735), (830, 680)], 12)
+    xs = np.arange(H.w, dtype=np.float32)[None] / K - H.le; ys = np.arange(H.h, dtype=np.float32)[:, None] / K - H.le
+    cx, cy = p(tx, ty_); gx, gy = np.meshgrid(np.arange(H.w, dtype=np.float32), np.arange(H.h, dtype=np.float32))
     def f(t, h=0):
-        T = Truong(ruc(H.im, lambda r, g, b: (r - 235) / 20 * (g - 170) / 50, .1 + .45 * sin(2 * t)))
-        for m, d, ph in ((t1, 0, 0), (t2, 3.14, .5)): T.song(m, 15 * K, d, (0, .0028 / K), t + ph); T.song(m, 7 * K, 1.57, (.004 / K, .003 / K), 2 * t + ph)
-        T.song(sau, 15 * K, 1.57, (.0035 / K, 0), t); T.song(r1, 9 * K, 1.57, (.005 / K, 0), 2 * t); T.song(r2, 9 * K, 1.57, (-.005 / K, 0), 2 * t)
-        T.song(b1, 15 * K, 1.9, (-.006 / K, .003 / K), 2 * t); T.song(b2, 15 * K, 1.2, (.006 / K, .003 / K), 2 * t); T.song(bt, 13 * K, .2, (0, -.007 / K), 2 * t); T.song(rau, 14 * K, 0, (0, .005 / K), 2 * t)
-        T.xoay(ham, p(512, 578), 0, 1, 1.1 + .14 * sin(t + .15) + .35 * h, ty=(6 + 7 * sin(t + .15)) * K); T.xoay(dau, p(512, 560), 4.5 * sin(t) + 12 * h, 1 + .02 * sin(2 * t), 1 + .03 * sin(2 * t), ty=(12 * sin(t + .3) - 20 * h) * K)
-        return T.ve()
-    return f, 420, 8, []
+        u = t  # pha 0..1 cua vong bay
+        M = cv2.getRotationMatrix2D((cx, cy), -45 * u, 1 + .025 * sin(2 * t))
+        hq = cv2.warpAffine(V, M, (H.w, H.h), flags=cv2.INTER_LINEAR) * (.86 + .14 * sin(2 * t))
+        lop = than
+        vet = np.exp(-(((xs + .7 * ys - (u * 2600 - 500)) / 70) ** 2)); lop = ruc(lop, lambda r, g, b: vet * (r - 110) / 100 * (b < 140), .6)
+        T = Truong(lop)
+        T.dy = T.dy + (K * 13 * (1 + .6 * h) * np.sin(TAU * (u + xs / 820)) * np.clip((1000 - xs) / 250, 0, 1) * np.clip((xs - 250) / 200, 0, 1)).astype(np.float32)
+        T.dx = T.dx + (K * 6 * np.sin(TAU * (2 * u + ys / 500))).astype(np.float32) * than_m
+        xa = np.clip((470 - xs) / 300, 0, 1) ** 1.2  # duoi cang xa than cang vay manh
+        T.dy = T.dy + (K * 26 * (1 + .6 * h) * xa * duoi_m * np.sin(TAU * (u + ys / 900 + .25))).astype(np.float32)
+        T.dx = T.dx + (K * 16 * xa * duoi_m * np.sin(TAU * (u + ys / 420))).astype(np.float32)
+        T.song(rau1, 12 * K, 1.57, (.0045 / K, 0), 2 * t); T.song(rau2, 11 * K, .6, (.002 / K, .006 / K), 2 * t)
+        T.song(ngoc, 5 * K, 1.57, (.012 / K, .02 / K), 3 * t)
+        T.xoay(ham, p(1000, 322), 3 + 6 * sin(2 * t) + 9 * h)
+        T.xoay(dau, p(900, 390), 3.5 * sin(t + .15) - 11 * h, tx=(-9 * h + 5 * sin(t + .35)) * K, ty=7 * K * sin(t + .6))
+        T.xoay(chan1, p(420, 545), 9 * sin(t + .4) + 10 * h); T.xoay(chan2, p(800, 600), 8 * sin(t + 2.2) - 10 * h)
+        lop = chong(hq.astype(np.float32), T.ve())
+        # ngoc lua loe sang
+        lop = chong(lop, dom(H.h, H.w, *p(1140, 478), (75 + 22 * sin(3 * t)) * K, (255, 150, 60), .28 + .2 * max(0, sin(2 * t))) * (lop[..., 3:] > 60))
+        for (mk, c, ph), a_ in zip(vat, lop_vat):
+            M = np.float32([[1, 0, 26 * K * np.sin(TAU * (u + ph))], [0, 1, 10 * K * np.sin(TAU * (2 * u + ph))]]); lop = chong(lop, cv2.warpAffine(a_, M, (H.w, H.h)))
+        for (mk, c, ph), a_ in zip(xu, lop_xu):
+            q = (u + ph) % 1; lop = chong(lop, dat(a_, c, (c[0] + 20 * K * np.cos(TAU * q), c[1] + 16 * K * np.sin(TAU * q)), 0, .35 + .65 * abs(np.cos(TAU * q)), 1))
+        return lop[:, ::-1].copy()  # dai luu quay sang trai; tren san lat lai theo huong boi
+    return f, 440, 8, []
 
 BOSS = dict(bachtuoc=tuoc, phuong=phuong, tauxanh=tauxanh, xetang=xetang, tauxanh2=tauxanh2, rongbien=rongbien, huyenquy=huyenquy, nganho=nganho, cocvang=cocvang, hoanglong=hoanglong, canhatang=nhatang)
 LUA = dict(bachtuoc=(190, 110, 255), phuong=(255, 150, 40), tauxanh=(110, 225, 255), xetang=(255, 160, 60), tauxanh2=(255, 140, 50), rongbien=(90, 200, 255), huyenquy=(90, 255, 170), nganho=(130, 215, 255), cocvang=(255, 205, 70), hoanglong=(255, 190, 50), canhatang=(70, 235, 225))
@@ -265,6 +422,7 @@ def ha_(f, mau, tep, im0, hat):
     """bi ha, 30 khung: quay quat va nut sang (dung hinh hu hong cua chu du an neu co), roi vo manh, chay canh va tan"""
     H_, W_ = im0.shape[:2]; n = on(H_, W_, hat + 9, W_ / 11); m = np.array(mau, np.float32); ra = []; A_ = []
     for t_ in tep:  # dua hinh hu hong ve cung khung: giap hop bao cua than
+        if t_.shape == im0.shape: A_.append(t_); continue  # da dat san cung khung
         q = nhan(t_); ys, xs = np.where(t_[..., 3] > 120); y2, x2 = np.where(im0[..., 3] > 120); k = min((np.percentile(x2, 97) - np.percentile(x2, 3)) / (np.percentile(xs, 97) - np.percentile(xs, 3)), (np.percentile(y2, 99) - np.percentile(y2, 1)) / (np.percentile(ys, 99) - np.percentile(ys, 1)))
         M = np.float32([[k, 0, np.median(x2) - k * np.median(xs)], [0, k, np.median(y2) - k * np.median(ys)]]); A_.append(cv2.warpAffine(q, M, (W_, H_), flags=cv2.INTER_CUBIC).clip(0, 255))
         A_[-1][..., :3] = np.minimum(A_[-1][..., :3], A_[-1][..., 3:])
@@ -275,6 +433,7 @@ def ha_(f, mau, tep, im0, hat):
             if dai_: q = u * (len(A_) - 1); k = int(q); e = np.clip((q - k) * 2 - .5, 0, 1); im = A_[k] * (1 - e) + A_[min(k + 1, len(A_) - 1)] * e; im = dat(im, (W_ / 2, H_ / 2), (W_ / 2, H_ / 2 + 10 * u * u), -5 * u + 1.6 * np.sin(i * 2.3))
             elif A_ and i >= 8: im = A_[0] if i < 12 or len(A_) < 2 else A_[1]; im = dat(im, (W_ / 2, H_ / 2), (W_ / 2, H_ / 2), (i - 8) * 3, 1 + .02 * np.sin(i * 2), 1)
             else: im = f(i * 2.6 / N_DI, min(1, .35 + u * 1.1) * (.75 + .25 * np.sin(i * 1.9)))
+            if tep and tep[0].shape == im0.shape and i < 5: a_ = im[..., 3:] / 255; im = im.copy(); im[..., :3] = np.minimum(im[..., :3] + a_ * (1 - i / 5) ** 1.5 * np.float32([190, 230, 255]), im[..., 3:])  # loe sang che cho doi tu the
             a = im[..., 3:] / 255; nut = np.exp(-((n - .5) / (.012 + .03 * u)) ** 2)[..., None] * u; chay = np.clip((n[..., None] - 1 + u * .9) * 3, 0, 1); q = im.copy(); q[..., :3] *= 1 - .45 * chay * (0 if dai_ else 1)
             q[..., :3] = np.minimum(q[..., :3] + nut * a * (m * .7 + 80), q[..., 3:]); ra.append(q); cuoi = q
         else:
@@ -319,7 +478,13 @@ def lam(ten):
         r = int(round((hp[2] - hp[0]) * tl * .8)); e.append(xuat(f'{ten}-{n_}', kh, c, r, 48 if n_ == 'ha' else 54, hp, 50)); w1 = h1[2] - h1[0]
         thongtin[n_] = [round((hp[2] - hp[0]) / w1, 4), round(((hp[0] + hp[2]) - 2 * le - (h1[0] + h1[2])) / 2 / w1, 4), round(((hp[1] + hp[3]) - 2 * le - (h1[1] + h1[3])) / 2 / w1, 4)]
     # moi dai: [cot, so khung, rong o, cao o] va do lech so voi o di: [rong so voi o di, lech x, lech y] (theo be rong o di)
-    ra = {'di': e[0][:4], 'dau': e[1][:4] + thongtin['dau'], 'ha': e[2][:4] + thongtin['ha']}; ra = gon(ten, ra); print(ten, json.dumps(ra), 'KB', [os.path.getsize(os.path.join(A, 'boss', f'dai-{ten}-{k}.webp')) // 1024 for k in ('di', 'dau', 'ha')], flush=True)
+    xu = None
+    if hasattr(f, 'xu'):  # dong xu lon ve rieng (khong lat): tam theo be rong o di, tinh tu giua o di
+        w1 = h1[2] - h1[0]; gx, gy = (h1[0] + h1[2]) / 2, (h1[1] + h1[3]) / 2
+        vt = lambda t, h: [round(float((a - b) / w1), 4) for a, b in zip(f.xu(t, h), (gx, gy))]
+        xu = {'w': round(f.anh_xu.shape[1] / w1, 4), 'di': [vt(i / N_DI, 0) for i in range(N_DI)], 'dau': [vt(i / N_DI, float(np.sin(np.pi * (i / N_DAU) ** .55)) ** 1.2 * (1 - i / N_DAU * .25) if i else .25) for i in range(N_DAU)]}
+        Image.fromarray(chia(f.anh_xu).round().astype(np.uint8)).save(os.path.join(A, 'boss', f'xu-{ten}.webp'), quality=82, method=5)
+    ra = {'di': e[0][:4], 'dau': e[1][:4] + thongtin['dau'], 'ha': e[2][:4] + thongtin['ha']}; ra = gon(ten, ra); ra.update({'xu': xu} if xu else {}); print(ten, json.dumps(ra), 'KB', [os.path.getsize(os.path.join(A, 'boss', f'dai-{ten}-{k}.webp')) // 1024 for k in ('di', 'dau', 'ha')], flush=True)
 if __name__ == '__main__':
     cv2.setNumThreads(1)
     for ten in [a for a in sys.argv[1:] if not a.startswith('--')] or BOSS: lam(ten)

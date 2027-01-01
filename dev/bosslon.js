@@ -44,24 +44,24 @@
     tauxanh: { di: [6, 48, 470, 188], dau: [5, 20, 376, 153, 1.0, 0.0, 0.004], ha: [6, 30, 551, 193, 1.4663, -0.028, 0.0288] },
     xetang: { di: [8, 48, 336, 235], dau: [5, 20, 269, 189, 1.0, 0.0, 0.0], ha: [6, 30, 377, 272, 1.4017, -0.0188, 0.0533] },
     tauxanh2: { di: [6, 48, 470, 187], dau: [5, 20, 376, 155, 1.0, 0.0, 0.0079], ha: [6, 30, 519, 192, 1.3796, -0.058, 0.051] },
-    rongbien: { di: [8, 48, 352, 201], dau: [5, 20, 283, 161, 1.0039, -0.002, 0.0], ha: [6, 30, 306, 218, 1.0868, -0.1085, -0.0296] },
+    rongbien: { di: [8, 48, 394, 148], dau: [5, 20, 322, 125, 1.0205, 0.0103, -0.0103], ha: [6, 30, 187, 366, 0.5931, -0.0205, 0.0244] },
     huyenquy: { di: [8, 48, 302, 232], dau: [5, 20, 242, 186, 1.0, 0.0, 0.0], ha: [6, 30, 359, 251, 1.486, 0.0119, 0.0616] },
     nganho: { di: [8, 48, 313, 284], dau: [5, 20, 254, 232, 1.0143, -0.0072, -0.0102], ha: [6, 30, 308, 333, 1.2275, 0.0318, 0.0482] },
-    cocvang: { di: [8, 48, 302, 286], dau: [5, 20, 242, 227, 1.0, 0.0, 0.0], ha: [6, 30, 365, 276, 1.5098, 0.0109, 0.1242] },
-    hoanglong: { di: [8, 48, 274, 278], dau: [5, 20, 219, 226, 1.0, 0.0, -0.0078], ha: [6, 30, 321, 326, 1.4644, 0.0011, 0.0411] },
+    cocvang: { di: [8, 48, 303, 212], dau: [5, 20, 251, 171, 1.0373, 0.0186, 0.0032], ha: [6, 30, 352, 225, 1.4538, 0.0357, 0.0592], xu: { w: 0.1394, di: [[-0.2557,0.0676],[-0.2575,0.0744],[-0.2595,0.0815],[-0.2609,0.0869],[-0.261,0.0892],[-0.2597,0.0882],[-0.2574,0.0842],[-0.2545,0.0785],[-0.2498,0.0669],[-0.2412,0.0449],[-0.2332,0.0242],[-0.226,0.0053],[-0.22,-0.0119],[-0.215,-0.0272],[-0.2113,-0.0407],[-0.209,-0.0521],[-0.2082,-0.0613],[-0.209,-0.0681],[-0.2113,-0.0724],[-0.215,-0.0742],[-0.2198,-0.0734],[-0.2255,-0.0703],[-0.2317,-0.065],[-0.238,-0.0579],[-0.2442,-0.0493],[-0.25,-0.0396],[-0.2551,-0.0293],[-0.2595,-0.0188],[-0.2632,-0.0087],[-0.2662,0.0009],[-0.2683,0.0095],[-0.2698,0.017],[-0.2704,0.0233],[-0.2703,0.0284],[-0.2693,0.0324],[-0.2674,0.0355],[-0.2647,0.0381],[-0.2613,0.0409],[-0.2576,0.0448],[-0.2544,0.0506],[-0.2553,0.0561],[-0.2586,0.0613],[-0.261,0.0656],[-0.2615,0.0671],[-0.2602,0.0656],[-0.2578,0.0628],[-0.2557,0.0612],[-0.2549,0.0628]], dau: [[-0.2421,0.0661],[-0.2302,0.0713],[-0.2207,0.0767],[-0.2154,0.081],[-0.2119,0.0829],[-0.209,0.082],[-0.2067,0.0788],[-0.2052,0.074],[-0.2028,0.0637],[-0.1973,0.0432],[-0.1931,0.0237],[-0.1903,0.0056],[-0.1888,-0.0112],[-0.1885,-0.0263],[-0.1895,-0.0398],[-0.1917,-0.0513],[-0.1952,-0.0607],[-0.1999,-0.0677],[-0.2058,-0.0722],[-0.2127,-0.0741]] } },
+    hoanglong: { di: [8, 48, 287, 181], dau: [5, 20, 230, 145, 1.0, 0.0, 0.0], ha: [6, 30, 334, 205, 1.4526, 0.0183, 0.0291] },
     canhatang: { di: [6, 48, 437, 239], dau: [5, 20, 352, 197, 1.0083, -0.0042, -0.0021], ha: [6, 30, 428, 236, 1.2264, -0.0271, 0.0257] },
   };
   // co: be ngang boss so voi be ngang san dien thoai; chu de nen; lat: quay mat theo huong boi (hinh goc quay sang trai); dat: xe, coc di thap va it nhap nho
   const KIEU = {
     bachtuoc: { co: .42, nen: 'bien', lat: 1 }, phuong: { co: .48, nen: 'lua', lat: 1 }, tauxanh: { co: .66, nen: 'tran', lat: 1 }, xetang: { co: .58, nen: 'tran', lat: 1, dat: 1 },
-    tauxanh2: { co: .7, nen: 'tran', lat: 1 }, rongbien: { co: .62, nen: 'bien', lat: 1 }, huyenquy: { co: .66, nen: 'bien', lat: 1 }, nganho: { co: .68, nen: 'tuyet', lat: 1 },
-    cocvang: { co: .72, nen: 'vang', lat: 0, dat: 1 }, hoanglong: { co: .84, nen: 'vang', lat: 0 }, canhatang: { co: .9, nen: 'bien', lat: 1 },
+    tauxanh2: { co: .7, nen: 'tran', lat: 1 }, rongbien: { co: .84, nen: 'bien', lat: 1 }, huyenquy: { co: .66, nen: 'bien', lat: 1 }, nganho: { co: .68, nen: 'tuyet', lat: 1 },
+    cocvang: { co: .86, nen: 'vang', lat: 1, dat: 1 }, hoanglong: { co: .84, nen: 'vang', lat: 1 }, canhatang: { co: .9, nen: 'bien', lat: 1 },
   };
   const tenCua = f => f.id.slice(4);
   const kho = {}; // anh da tai: giu theo ten tep
   const tai = n => kho[n] ||= Object.assign(new Image(), { decoding: 'async', src: A(n) });
   const san_ = im => im && im.complete && im.naturalWidth > 0;
-  const taiBoss = ten => ({ di: tai(`dai-${ten}-di.webp`), dau: tai(`dai-${ten}-dau.webp`), ha: tai(`dai-${ten}-ha.webp`) });
+  const taiBoss = ten => ({ di: tai(`dai-${ten}-di.webp`), dau: tai(`dai-${ten}-dau.webp`), ha: tai(`dai-${ten}-ha.webp`), xu: DAI[ten].xu ? tai(`xu-${ten}.webp`) : null });
   const boBoss = ten => ['di', 'dau', 'ha'].forEach(k => { delete kho[`dai-${ten}-${k}.webp`]; }); // con cuoi roi san: nha bo nho giai ma
   const giamDong = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dh = () => window.DH?.cfg() ?? { hat: 1, tiet: 0, tro: 60 };
@@ -71,70 +71,36 @@
   const so = v => Math.round(v).toLocaleString('vi-VN');
 
   // ===== Nen nhieu lop theo chu de cua boss lon nhat tren san =====
+  // Tam nen ghep san nen-<chu de>-<doc|ngang>.webp (nguon/nen_boss.py) ve mot lan vao khung an; moi khung hinh chi dan anh (khong tao gradient, shadow, filter).
+  // tia: mau chum sang [mau, tam x, rong, be cao so voi H]; may: [mau, do cao, be cao, toc do px/giay, do dam]; hat: loai hat; loe: mau chop (null: khong co)
   const CHU_DE = {
-    bien: { troi: ['#04263f', '#063a55', '#010a16'], tia: '#5fd8ff', hat: 'bot', xa: '#0a2c44', gan: '#03121f', sang: '#2fb6d8' },
-    lua: { troi: ['#180200', '#5c1400', '#1c0300'], tia: '#ff9a30', hat: 'than', xa: '#3a0c02', gan: '#140300', sang: '#ff6a10' },
-    tran: { troi: ['#0b1226', '#5a2f2a', '#080a12'], tia: '#ffe6b0', hat: 'tro', xa: '#1a1620', gan: '#07080c', sang: '#ff8a3a' },
-    tuyet: { troi: ['#040a1e', '#12395a', '#050a16'], tia: '#9fe8ff', hat: 'tuyet', xa: '#14304e', gan: '#06101e', sang: '#6ff0d0' },
-    vang: { troi: ['#1d0704', '#6b3a06', '#150600'], tia: '#ffd66a', hat: 'vang', xa: '#3c1c04', gan: '#170802', sang: '#ffc23a' },
+    bien: { day: '#04263f', tia: ['#8ff0ff', .30, 1.5, .95], may: [['#3fb4cc', .60, .22, 7, .30], ['#1c7f9c', .74, .26, -11, .34]], hat: 'bot', loe: null },
+    lua: { day: '#3a0a04', tia: ['#ff8a2a', .5, 1.3, .7], may: [['#3a0c08', .30, .20, 9, .50], ['#ff7a1c', .58, .16, -14, .22]], hat: 'than', loe: '#ff9a40' },
+    tran: { day: '#1a1a20', tia: null, may: [['#4a3a36', .50, .24, 10, .42], ['#1c1a1e', .68, .26, -16, .46]], hat: 'tan', loe: '#ffc890' },
+    tuyet: { day: '#0a2350', tia: ['#8fffe0', .5, 1.4, .45], may: [['#dff6ff', .56, .18, 12, .30], ['#f4fcff', .72, .24, -20, .30]], hat: 'tuyet', loe: null },
+    vang: { day: '#3d1305', tia: ['#ffd978', .5, 1.5, .9], may: [['#ffcf6a', .62, .20, 8, .20], ['#8a4408', .76, .22, -10, .26]], hat: 'vang', loe: null },
   };
-  const ngauCo = s => () => (s = (s * 16807) % 2147483647) / 2147483647; // ngau nhien co hat: nen ve lai y het
   function daGiac(c, ds, mau) { c.fillStyle = mau; c.beginPath(); ds.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); }
   function quang(c, x, y, r, mau, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, mau); g.addColorStop(1, 'transparent'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; }
+  const tepNen = (ten, W, H) => tai(`nen-${ten}-${W > H ? 'ngang' : 'doc'}.webp`);
+  const khungAn = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+  // To mau mot anh trang (giu do trong suot) hoac anh nen den (nhan mau)
+  function nhuom(im, w, h, mau, nhan) { const k = khungAn(w, h), c = k.getContext('2d'); c.drawImage(im, 0, 0, k.width, k.height); c.globalCompositeOperation = nhan ? 'multiply' : 'source-in'; c.fillStyle = mau; c.fillRect(0, 0, k.width, k.height); return k; }
+  // Hat ve san mot lan, moi khung chi drawImage
+  const hatSan = {};
+  function hatCua(loai) {
+    if (hatSan[loai]) return hatSan[loai];
+    const k = khungAn(48, 48), c = k.getContext('2d');
+    if (loai === 'bot') { const g = c.createRadialGradient(24, 24, 12, 24, 24, 20); g.addColorStop(0, '#bff6ff08'); g.addColorStop(.8, '#9fe8ff55'); g.addColorStop(1, '#eaffffd0'); c.fillStyle = g; c.beginPath(); c.arc(24, 24, 20, 0, 6.3); c.fill(); c.fillStyle = '#fffd'; c.beginPath(); c.ellipse(17, 16, 5, 3, -.7, 0, 6.3); c.fill(); }
+    else { const [loi, ria] = { than: ['#fff0b0', '#ff6a10'], tan: ['#ffd9a0', '#ff7a20'], tuyet: ['#ffffff', '#bfe8ff'], vang: ['#fffbe0', '#ffb52e'] }[loai]; quang(c, 24, 24, 23, ria, .75); quang(c, 24, 24, 10, loi, 1); }
+    return hatSan[loai] = k;
+  }
+  // null: anh chua tai xong (goi lai o khung sau)
   function veTinh(ten, W, H, dpr) {
-    const cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr;
-    const c = cv.getContext('2d'), C = CHU_DE[ten], R = ngauCo(ten.length * 7919 + ten.charCodeAt(0)); c.scale(dpr, dpr);
-    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.troi[0]); g.addColorStop(.62, C.troi[1]); g.addColorStop(1, C.troi[2]); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    for (let i = 0; i < 9; i++) quang(c, R() * W, R() * H * .7, Math.max(W, H) * (.08 + R() * .18), C.sang, .1 + R() * .12);
-    const y0 = H * .76;
-    if (ten === 'bien') { // cot den chim, xac tau, ghenh da
-      for (let i = 0; i < 6; i++) { const x = R() * W, w = 14 + R() * 20, h = H * (.18 + R() * .3); daGiac(c, [[x - w, y0], [x - w * .6, y0 - h], [x - w * .2, y0 - h * .86], [x + w * .5, y0 - h * 1.05], [x + w, y0]], C.xa); }
-      c.strokeStyle = C.xa; c.lineWidth = 6; for (const x of [W * .18, W * .27]) { c.beginPath(); c.moveTo(x, y0); c.lineTo(x + 18, y0 - H * .34); c.moveTo(x - 20, y0 - H * .25); c.lineTo(x + 46, y0 - H * .29); c.stroke(); }
-      daGiac(c, [[W * .05, y0], [W * .1, y0 - H * .08], [W * .4, y0 - H * .05], [W * .36, y0]], C.xa);
-    } else if (ten === 'lua') { // nui lua: than den vien do, dong dung nham phat sang
-      for (const [x, h, w] of [[.18, .36, .36], [.8, .48, .42], [.5, .22, .34]]) {
-        const dinh = y0 - H * h, ds = [[W * (x - w), y0], [W * (x - w * .55), y0 - H * h * .38], [W * (x - w * .3), y0 - H * h * .66], [W * (x - .06), dinh], [W * x, dinh + 9], [W * (x + .06), dinh - 3], [W * (x + w * .35), y0 - H * h * .6], [W * (x + w * .6), y0 - H * h * .3], [W * (x + w), y0]];
-        quang(c, W * x, dinh, H * .2, '#ff7a10', .75);
-        const nui = c.createLinearGradient(0, dinh, 0, y0); nui.addColorStop(0, '#5a1a06'); nui.addColorStop(.4, '#230702'); nui.addColorStop(1, '#120200'); daGiac(c, ds, nui);
-        c.save(); c.shadowColor = '#ff5a00'; c.shadowBlur = 12; c.lineCap = 'round';
-        for (let j = -1; j <= 1; j++) { let px = W * x + j * W * .025, py = dinh + 4; const dai = H * h * (.45 + R() * .5); for (let i = 0; i < 7; i++) { const qx = px + (R() - .5) * 14 + j * 5, qy = py + dai / 7; c.strokeStyle = i < 3 ? '#ffd060' : '#ff6a10'; c.lineWidth = Math.max(1, 6 - i) * (j ? .7 : 1); c.beginPath(); c.moveTo(px, py); c.lineTo(qx, qy); c.stroke(); px = qx; py = qy; } }
-        c.restore();
-      }
-    } else if (ten === 'tran') { // thanh pho do nat ben chan troi
-      for (let x = -10; x < W; x += 16 + R() * 26) { const w = 16 + R() * 30, h = H * (.05 + R() * .2); daGiac(c, [[x, y0], [x, y0 - h], [x + w * .3, y0 - h - R() * 14], [x + w * .55, y0 - h * .8], [x + w, y0 - h * (.75 + R() * .3)], [x + w, y0]], C.xa); c.fillStyle = '#ffb45a'; for (let i = 0; i < 3; i++) if (R() < .4) c.fillRect(x + 3 + R() * (w - 8), y0 - R() * h * .8 - 4, 2, 3); }
-      quang(c, W * .7, y0, H * .25, '#ff7a20', .55);
-    } else if (ten === 'tuyet') { // nui tuyet va sao
-      c.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { c.globalAlpha = .2 + R() * .7; c.fillRect(R() * W, R() * H * .55, 1.5, 1.5); } c.globalAlpha = 1;
-      for (let i = 0; i < 6; i++) { const x = (i / 5) * W + (R() - .5) * 60, h = H * (.2 + R() * .24), w = H * .24; daGiac(c, [[x - w, y0], [x, y0 - h], [x + w, y0]], C.xa); daGiac(c, [[x - w * .3, y0 - h * .7], [x, y0 - h], [x + w * .3, y0 - h * .7], [x + w * .1, y0 - h * .76], [x - w * .06, y0 - h * .66], [x - w * .16, y0 - h * .76]], '#bfe4ff'); }
-    } else { // cung dien vang: mai ngoi nhieu tang
-      quang(c, W * .5, H * .26, Math.max(W, H) * .4, '#ffcf50', .45);
-      for (const [x, n, s] of [[.14, 4, 1], [.86, 4, 1], [.5, 3, 1.5], [.32, 2, .8], [.68, 2, .8]]) for (let i = 0; i < n; i++) {
-        const cx = W * x, w = H * .11 * s * (1 - i * .15), y = y0 - i * H * .065 * s; daGiac(c, [[cx - w * .55, y], [cx - w * .55, y - H * .04 * s], [cx + w * .55, y - H * .04 * s], [cx + w * .55, y]], C.xa);
-        daGiac(c, [[cx - w * 1.15, y - H * .052 * s], [cx - w * .7, y - H * .042 * s], [cx - w * .4, y - H * .068 * s], [cx + w * .4, y - H * .068 * s], [cx + w * .7, y - H * .042 * s], [cx + w * 1.15, y - H * .052 * s], [cx + w * .8, y - H * .03 * s], [cx - w * .8, y - H * .03 * s]], '#6a3606');
-      }
-    }
-    const d = c.createLinearGradient(0, y0 - 8, 0, H); d.addColorStop(0, C.xa); d.addColorStop(.25, C.gan); d.addColorStop(1, '#000'); c.fillStyle = d; c.fillRect(0, y0 - 2, W, H - y0 + 2);
-    for (let i = 0; i < 26; i++) { const y = y0 + R() * (H - y0), w = 20 + R() * 70; c.fillStyle = C.sang; c.globalAlpha = .05 + R() * .12; c.fillRect(R() * W - w / 2, y, w, 1.5); } c.globalAlpha = 1;
-    const rong = W / 420; // san rong thi them nhieu vat trang tri
-    if (ten === 'bien') { // san ho, hai quy, kho bau duoi day
-      for (let i = 0; i < 15 * rong; i++) { const x = R() * W, y = H - R() * H * .12, mau = ['#8a2a52', '#9a4a24', '#57308a', '#17666a'][i % 4]; c.strokeStyle = mau; c.lineCap = 'round'; c.globalAlpha = .65;
-        const nhanh = (px, py, g_, l, w) => { const qx = px + Math.cos(g_) * l, qy = py + Math.sin(g_) * l; c.lineWidth = w; c.beginPath(); c.moveTo(px, py); c.lineTo(qx, qy); c.stroke(); if (w > 2) { nhanh(qx, qy, g_ - .4 - R() * .4, l * .74, w * .65); nhanh(qx, qy, g_ + .4 + R() * .4, l * .74, w * .65); } else quang(c, qx, qy, 4, '#fff', .5); };
-        nhanh(x, y + 10, -1.571 + (R() - .5) * .8, 9 + R() * 13, 5); }
-      for (let i = 0; i < 40 * rong; i++) { const x = W * .1 + R() * W * .8, y = H - R() * R() * H * .09; c.globalAlpha = .55; c.fillStyle = i % 3 ? '#e8b23a' : '#ffe58a'; c.beginPath(); c.ellipse(x, y, 4.5, 2.4, R() - .5, 0, 6.3); c.fill(); }
-    } else if (ten === 'tran') { // may lua va phi doan xa, ham chan
-      for (let i = 0; i < 12 * rong; i++) quang(c, R() * W, H * (.18 + R() * .45), 40 + R() * 90, i % 3 ? '#2a1c30' : '#c0582a', .38);
-      c.globalAlpha = .7; for (let i = 0; i < 7 * rong; i++) { const x = R() * W, y = H * (.08 + R() * .4), k = .5 + R() * .8; daGiac(c, [[x - 14 * k, y], [x, y - 3 * k], [x + 5 * k, y - 12 * k], [x + 8 * k, y - 2 * k], [x + 15 * k, y - 1], [x + 8 * k, y + 2 * k], [x + 5 * k, y + 11 * k], [x, y + 3 * k]], '#0a0a14'); }
-      c.strokeStyle = '#05050a'; c.lineCap = 'round'; for (let x = 10 + R() * 30; x < W; x += 60 + R() * 70) { const y = y0 + 8 + R() * 22, r = 7 + R() * 9; c.lineWidth = r * .3; for (let i = 0; i < 3; i++) { const g_ = i * 2.094 + R(); c.beginPath(); c.moveTo(x - Math.cos(g_) * r, y - Math.sin(g_) * r * .8); c.lineTo(x + Math.cos(g_) * r, y + Math.sin(g_) * r * .8); c.stroke(); } }
-    } else if (ten === 'tuyet') { // tinh the bang
-      for (let i = 0; i < 16 * rong; i++) { const x = R() * W, y = H - R() * H * .08, h = 18 + R() * H * .09, w = 5 + R() * 9, g_ = c.createLinearGradient(0, y - h, 0, y); g_.addColorStop(0, '#d8f6ff'); g_.addColorStop(1, '#14406a'); c.globalAlpha = .7; daGiac(c, [[x - w, y], [x - w * .35 + (R() - .5) * 10, y - h], [x + w * .5, y - h * .7], [x + w, y]], g_); }
-    } else if (ten === 'vang') { // nui vang
-      for (let i = 0; i < 150 * rong; i++) { const x = R() * W, dinh = .05 + .09 * Math.abs(Math.sin(x * .021)), y = H - R() * H * dinh; c.globalAlpha = .8; c.fillStyle = ['#a86a10', '#e8a828', '#ffd860'][i % 3]; c.beginPath(); c.ellipse(x, y, 6, 3, (R() - .5) * .8, 0, 6.3); c.fill(); }
-    } else for (let i = 0; i < 20 * rong; i++) { const x = R() * W, y = H - R() * H * .1, w = 8 + R() * 22; daGiac(c, [[x - w, y + 12], [x - w * .3, y - w * .9], [x + w * .2, y - w * .5], [x + w, y + 12]], '#1c0602'); quang(c, x, y + 8, w, '#ff5a00', .35); }
-    c.globalAlpha = 1;
-    // Vien toi diu hai ben va tren cho boss noi len
-    for (const [x0, x1] of [[0, W * .14], [W, W * .86]]) { const v = c.createLinearGradient(x0, 0, x1, 0); v.addColorStop(0, '#000000b8'); v.addColorStop(1, '#00000000'); c.fillStyle = v; c.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H); }
-    const tr = c.createLinearGradient(0, 0, 0, H * .12); tr.addColorStop(0, '#000000b0'); tr.addColorStop(1, '#00000000'); c.fillStyle = tr; c.fillRect(0, 0, W, H * .12);
-    for (const s of [0, 1]) { const ds = [[s * W, H]]; for (let i = 0; i <= 6; i++) { const u = i / 6; ds.push([s ? W - W * .17 * (1 - u) - R() * 10 : W * .17 * (1 - u) + R() * 10, H - H * .13 * u - R() * 12]); } ds.push([s * W, H * .82]); daGiac(c, ds, C.gan); }
+    const im = tepNen(ten, W, H), sg = tai('suong.webp'), tg = tai('tia.webp'), C = CHU_DE[ten]; if (!san_(im)) return null;
+    const cv = khungAn(W * dpr, H * dpr), c = cv.getContext('2d'), k = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w_ = im.naturalWidth * k, h_ = im.naturalHeight * k;
+    c.imageSmoothingQuality = 'high'; c.drawImage(im, (cv.width - w_) / 2, (cv.height - h_) * .55, w_, h_);
+    cv.may = san_(sg) ? C.may.map(m => nhuom(sg, 768, 192, m[0])) : []; cv.tia = C.tia && san_(tg) ? nhuom(tg, 320, 320, C.tia[0], true) : null; cv.du = san_(sg) && san_(tg);
     return cv;
   }
 
@@ -290,7 +256,7 @@
       // Sinh boss: chi tai hinh cua con sap ra; hinh di chuyen ve xong moi cho vao san
       const n = song_().length;
       henSinh -= dt;
-      if (!cho && n < 3 && (n === 0 || henSinh <= 0)) { const f = chon(); if (f) { cho = f; taiBoss(tenCua(f)); } henSinh = n < 1 ? ngau(1.2, 2.5) : ngau(3, 8); }
+      if (!cho && n < 3 && (n === 0 || henSinh <= 0)) { const f = chon(); if (f) { cho = f; taiBoss(tenCua(f)); const n_ = KIEU[tenCua(f)].nen; tepNen(n_, W, H); if (!bos.length && !khoi) { nenTen = n_; nenCu = null; nenMo = 1; } } henSinh = n < 1 ? ngau(1.2, 2.5) : ngau(3, 8); }
       if (cho) { const im = tai(`dai-${tenCua(cho)}-di.webp`); if (im.complete && !im.naturalWidth) { boBoss(tenCua(cho)); cho = null; henSinh = 3; } } // tai hong: bo, thu lai sau
       if (cho && san_(tai(`dai-${tenCua(cho)}-di.webp`))) { sinh(cho, !khoi); khoi = true; cho = null; }
       for (const b of bos) if (b.chet) b.het += dt; else diChuyen(b, dt);
@@ -331,50 +297,32 @@
       // Nen theo boss lon nhat
       const lon = song_().sort((a, b) => coB(b.f) - coB(a.f))[0];
       if (lon && KIEU[lon.ten].nen !== nenTen && nenMo >= 1) { nenCu = nenTen; nenTen = KIEU[lon.ten].nen; nenMo = 0; }
-      nenMo = Math.min(1, nenMo + dt / 1.5);
+      nenMo = Math.min(1, nenMo + dt / .6);
     }
 
     // ---- Ve ----
-    const lopTinh = ten => tinh[ten] ||= veTinh(ten, W, H, dpr);
+    const lopTinh = ten => { const cu = tinh[ten]; if (cu?.du) return cu; return tinh[ten] = veTinh(ten, W, H, dpr) || cu; };
     function veNen() {
-      c.globalAlpha = 1; if (nenCu && nenMo < 1) c.drawImage(lopTinh(nenCu), 0, 0, W, H);
-      c.globalAlpha = nenMo; c.drawImage(lopTinh(nenTen), 0, 0, W, H); c.globalAlpha = 1;
-      const C = CHU_DE[nenTen], tiet = dh().tiet, tg = giamDong() ? 0 : t;
-      if (tiet >= 2) return;
-      // Tia sang / den roi quet
-      c.save(); c.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < (tiet ? 2 : 4); i++) {
-        const tu_ = nenTen === 'tran' ? H * .8 : -10, x = W * (.12 + i * .25), a = Math.sin(tg * (.25 + i * .07) + i * 2) * .35, den = nenTen === 'tran' ? -H * .8 : H * .85, g = c.createLinearGradient(x, tu_, x + Math.sin(a) * H * .8, tu_ + den);
-        g.addColorStop(0, C.tia); g.addColorStop(1, 'transparent'); c.globalAlpha = .1 + .05 * Math.sin(tg * 1.3 + i);
-        daGiac(c, [[x - 6, tu_], [x + 6, tu_], [x + Math.sin(a) * H * .8 + W * .08, tu_ + den], [x + Math.sin(a) * H * .8 - W * .08, tu_ + den]], g);
-      }
-      if (nenTen === 'tuyet') for (let i = 0; i < 3; i++) { c.strokeStyle = i % 2 ? '#4fffc0' : '#6aa8ff'; c.globalAlpha = .13; c.lineWidth = H * .045; c.beginPath(); for (let x = -20; x <= W + 20; x += 24) { const y = H * (.12 + i * .07) + Math.sin(x * .014 + tg * .8 + i * 2) * H * .04; x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
-      c.restore();
-      // Lop giua: song, rong bien, cham lua, may troi
-      const day = H * .8;
-      if (nenTen === 'bien' || nenTen === 'vang' || nenTen === 'tran') for (let l = 0; l < 2; l++) { c.strokeStyle = C.sang; c.globalAlpha = .16 - l * .05; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= W; x += 14) { const y = day + l * 18 + Math.sin(x * .03 + tg * (1.6 - l * .5)) * 4; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
-      if (nenTen === 'bien') for (let i = 0; i < 12; i++) { const x = i < 6 ? 8 + i * 14 : W - 8 - (i - 6) * 14, h = H * (.1 + (i * 37 % 11) / 100); c.strokeStyle = C.gan; c.globalAlpha = .95; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, H); c.quadraticCurveTo(x + Math.sin(tg * 1.2 + i) * 22, H - h * .6, x + Math.sin(tg * 1.2 + i + 1.4) * 30, H - h); c.stroke(); }
-      if (nenTen === 'lua') for (let i = 0; i < 6; i++) quang(c, W * ((i * .19 + .05) % 1), day + 20 + (i % 3) * 14, 40 + 14 * Math.sin(tg * 2 + i), '#ff5a10', .3);
-      c.globalAlpha = 1;
-      const rong = Math.max(1, W / 420), nhieu = tiet ? .5 : 1;
-      if (nenTen === 'bien') { // dan ca xa va sua phat sang
-        for (let d = 0; d < 3 * rong * nhieu; d++) { const chieu = d % 2 ? 1 : -1, x0 = (((tg * (14 + d * 5) * chieu + d * 313) % (W + 200)) + W + 200) % (W + 200) - 100, y0_ = H * (.14 + (d * .23) % .5); c.fillStyle = '#7fd8ee'; c.globalAlpha = .22; for (let i = 0; i < 9; i++) { const x = x0 - chieu * (i % 3) * 17 - chieu * (i / 3 | 0) * 9, y = y0_ + (i / 3 | 0) * 11 + Math.sin(tg * 3 + i) * 2; c.beginPath(); c.ellipse(x, y, 7, 2.4, 0, 0, 6.3); c.moveTo(x - chieu * 6, y); c.lineTo(x - chieu * 11, y - 3); c.lineTo(x - chieu * 11, y + 3); c.fill(); } }
-        for (let i = 0; i < 4 * rong * nhieu; i++) { const x = W * ((i * .31 + .07) % 1) + Math.sin(tg * .4 + i) * 20, y = H * (.2 + ((i * .17) % .45)) + Math.sin(tg * .9 + i * 2) * 14, r = 9 + (i % 3) * 4, ep = 1 + Math.sin(tg * 2.4 + i) * .15; quang(c, x, y, r * 2.6, '#a87cff', .22); c.globalAlpha = .45; c.fillStyle = '#c8a8ff'; c.beginPath(); c.ellipse(x, y, r * ep, r * .7 / ep, 0, Math.PI, 0); c.fill(); c.strokeStyle = '#c8a8ff'; c.lineWidth = 1; for (let j = -2; j <= 2; j++) { c.beginPath(); c.moveTo(x + j * r * .34, y); c.quadraticCurveTo(x + j * r * .4 + Math.sin(tg * 3 + j + i) * 6, y + r, x + j * r * .3, y + r * 2); c.stroke(); } }
-      } else if (nenTen === 'lua') for (let i = 0; i < 4 * rong * nhieu; i++) { const u = (tg * (.16 + i % 3 * .05) + i * .37) % 1, x = W * ((i * .29) % 1) + u * W * .22, y = u * H * .72; c.globalCompositeOperation = 'lighter'; c.globalAlpha = .8 * (1 - u); const g = c.createLinearGradient(x - 34, y - 60, x, y); g.addColorStop(0, 'transparent'); g.addColorStop(1, '#ffa030'); c.strokeStyle = g; c.lineWidth = 3; c.beginPath(); c.moveTo(x - 34, y - 60); c.lineTo(x, y); c.stroke(); c.globalCompositeOperation = 'source-over'; quang(c, x, y, 9, '#ffd070', 1 - u); }
-      else if (nenTen === 'tran') for (let i = 0; i < 5 * rong * nhieu; i++) { const u = (tg * .55 + i * .43) % 1, n_ = Math.floor(tg * .55 + i * .43); if (u < .35) quang(c, W * (((n_ * 7 + i * 3) * .137) % 1), H * (.12 + ((n_ * 5 + i) * .091) % .45), 10 + u * 110, '#ffb060', (.35 - u) * 1.8); }
-      else if (nenTen === 'tuyet') { const u = (tg * .33) % 1; if (u < .09) { let x = W * ((Math.floor(tg * .33) * .381) % 1), y = 0; c.strokeStyle = '#bfefff'; c.globalAlpha = .55 * (1 - u / .09); c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); for (let i = 1; i < 10; i++) { x += ((i * 37 + Math.floor(tg * .33) * 13) % 29) - 14; y += H * .055; c.lineTo(x, y); } c.stroke(); } }
-      else for (let i = 0; i < 6 * rong * nhieu; i++) { const u = (tg * .05 + i * .41) % 1, x = W * ((i * .23 + .05) % 1) + Math.sin(tg + i) * 8, y = H * (.75 - u * .8); quang(c, x, y, 22, '#ff8a20', .5); c.globalAlpha = .8; c.fillStyle = '#e0401a'; c.beginPath(); c.ellipse(x, y, 7, 9, 0, 0, 6.3); c.fill(); c.fillStyle = '#ffd45a'; c.fillRect(x - 5, y - 11, 10, 3); c.fillRect(x - 5, y + 8, 10, 3); }
-      c.globalAlpha = 1;
-      // Hat troi: bot, tan lua, tro, tuyet, bui vang
-      const len = C.hat === 'bot' || C.hat === 'than', n = Math.round((tiet ? 18 : 46) * (W > 700 ? 1.6 : 1));
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      const A_ = nenCu && nenMo < 1 && lopTinh(nenCu), B = lopTinh(nenTen), C = CHU_DE[nenTen], tiet = dh().tiet, tg = giamDong() ? 0 : t;
+      if (A_) c.drawImage(A_, 0, 0, W, H); else if (!B || nenMo < 1) { c.fillStyle = C.day; c.fillRect(0, 0, W, H); }
+      if (!B) { nenMo = Math.min(nenMo, .01); return; }                            // dang tai: giu nen cu hoac mau tron
+      c.globalAlpha = nenMo; c.drawImage(B, 0, 0, W, H);
+      if (nenMo >= 1 && nenCu) { delete tinh[nenCu]; nenCu = null; }                // chi giu mot tam nen trong bo nho
+      if (tiet >= 2) { c.globalAlpha = 1; return; }
+      // Chum sang dung dua cham (1 anh; che do nhe thi dung yen vi da co san trong tam nen)
+      if (B.tia && !tiet) { const [, x, r, h] = C.tia; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = nenMo * (.30 + .12 * Math.sin(tg * .7)); c.translate(W * x, -H * .04); c.rotate(Math.sin(tg * .22) * .10); c.drawImage(B.tia, -W * r / 2, 0, W * r, H * h); c.restore(); }
+      // May, khoi, suong: hai dai lien mep troi nguoc chieu
+      for (let i = 0; i < (tiet ? 1 : B.may.length); i++) { const [, y, h, v, a] = C.may[i], ca = H * h, rg = Math.max(W, ca * 4), lx = ((tg * v) % rg + rg) % rg; c.globalAlpha = nenMo * a; c.drawImage(B.may[i], lx - rg, H * y - ca / 2, rg + 1, ca); c.drawImage(B.may[i], lx, H * y - ca / 2, rg + 1, ca); }
+      // Chop loe o chan troi: 5,2 giay mot lan, mot nhip len roi tat, khong nhay
+      if (C.loe && tg) { const u = (tg % 5.2) / .7, n_ = Math.floor(tg / 5.2); if (u < 1) { c.globalCompositeOperation = 'lighter'; const s = hatCua(nenTen === 'lua' ? 'than' : 'tan'), r = W * (.5 + .25 * u); c.globalAlpha = .55 * Math.sin(Math.PI * u); c.drawImage(s, W * ((n_ * .381 + .2) % 1) - r / 2, H * .58 - r / 2, r, r); c.globalCompositeOperation = 'source-over'; } }
+      // Hat: bot noi, tan lua bay len, tuyet roi, bui vang. Khong qua 34 hat
+      const s = hatCua(C.hat), len = C.hat !== 'tuyet' && C.hat !== 'vang', n = Math.round((tiet ? 10 : 24) * (W > 700 ? 1.4 : 1)); if (C.hat !== 'bot' && C.hat !== 'tuyet') c.globalCompositeOperation = 'lighter';
       for (let i = 0; i < n; i++) {
-        const p = (i * .6180339) % 1, q = (i * .7548776) % 1, v = .03 + q * .06, y = ((q + (len ? -1 : 1) * tg * v) % 1 + 1) % 1 * H, x = p * W + Math.sin(tg * (.6 + p) + i) * 14, r = 1 + (i % 4) * .7;
-        c.globalAlpha = .25 + .45 * q;
-        if (C.hat === 'bot') { c.strokeStyle = '#bfefff'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, r * 1.6, 0, 6.3); c.stroke(); }
-        else { c.fillStyle = { than: '#ffae3a', tro: '#c9bfb4', tuyet: '#fff', vang: '#ffd75a' }[C.hat]; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); }
+        const p = (i * .6180339) % 1, q = (i * .7548776) % 1, xa_ = (i * .5698403) % 1, v = .035 + xa_ * .085, y = (((q + (len ? -1 : 1) * tg * v) % 1 + 1) % 1) * (H + 30) - 15, x = p * W + Math.sin(tg * (.5 + p) + i) * (10 + xa_ * 16), r = 4 + xa_ * xa_ * 15;
+        c.globalAlpha = nenMo * (.35 + .5 * xa_) * (C.hat === 'than' || C.hat === 'tan' ? kep(y / (H * .5), .15, 1) : 1); c.drawImage(s, x - r / 2, y - r / 2, r, r);
       }
-      c.globalAlpha = 1;
-      if (!tiet) for (let i = 0; i < 3; i++) quang(c, ((i * .4 + tg * .02 * (i + 1)) % 1.4 - .2) * W, H * (.5 + i * .13), W * .3, C.sang, .09); // suong troi
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     }
 
     function veBoss(b) {
@@ -390,6 +338,13 @@
       c.globalAlpha = b.chet ? (dai === 'ha' ? 1 : kep(1 - b.het / 1.2, 0, 1)) : b.f.m >= 600 ? Math.min(1, e * 2) : 1;
       const ve = () => c.drawImage(im, (k % cot) * cw, Math.floor(k / cot) * ch, cw, ch, b.w * lx - rong / 2, b.w * ly - cao / 2, rong, cao);
       ve();
+      const X = M.xu;
+      if (X && san_(b.anh.xu)) { // dong xu lon la lop rieng: doi cho theo huong boi nhung khong bao gio lat chu; bi ha thi roi xuong
+        const [x, y] = dai === 'dau' ? X.dau[k] : X.di[dai === 'di' ? k : 0], r = b.w * X.w, cx = r * b.anh.xu.naturalHeight / b.anh.xu.naturalWidth;
+        c.save(); c.translate(b.w * x, b.w * y + (b.chet ? b.w * .5 * b.het * b.het : 0)); c.scale(Math.sign(-lat) || 1, 1);
+        if (b.chet) c.globalAlpha = kep(1 - b.het, 0, 1);
+        c.drawImage(b.anh.xu, -r / 2, -cx / 2, r, cx); c.restore();
+      }
       if (b.loe > 0 && !b.chet) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .45; ve(); } // loe trung dan: 70 ms
       c.restore();
       if (b.chet || e < .6) return;
