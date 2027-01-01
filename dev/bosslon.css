@@ -10,14 +10,12 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
 .bsl-san{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;border:3px solid #d08a18;box-shadow:0 0 0 2px #2a0606,0 6px 18px #0009;background:#05070e}
 .bsl-san canvas#bsl-cv{pointer-events:none}
 .bsl-san canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
-/* Bang sat thuong cua phong va cau nhac: nam tren lop ve, khong an cham */
-.bsl-phong,.bsl-nhac{position:absolute;top:6px;pointer-events:none;border-radius:10px;background:#0a0704c4;border:1px solid #d9a63a88;line-height:1.35;color:#eadfc4}
+/* Bang sat thuong cua phong: nam tren lop ve, khong an cham */
+.bsl-phong{position:absolute;top:6px;pointer-events:none;border-radius:10px;background:#0a0704c4;border:1px solid #d9a63a88;line-height:1.35;color:#eadfc4}
 .bsl-phong{right:6px;min-width:150px;max-width:46%;padding:5px 8px;font-size:11px;font-variant-numeric:tabular-nums}
 .bsl-phong>b{display:block;color:#ffd24a;font-size:12px}
-.bsl-phong>small{display:block;color:#ffbe8a;font-size:11px;font-weight:700}
 .bsl-phong div{display:flex;justify-content:space-between;gap:10px}.bsl-phong div span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .bsl-phong .ta{color:#7dffb0;font-weight:700}
-.bsl-nhac{left:6px;max-width:44%;padding:4px 9px;font-size:12px;font-weight:800;color:#ffe9b0}
 #bsl-msg{position:absolute;left:50%;top:32%;translate:-50% 0;width:max-content;max-width:calc(100% - 20px);pointer-events:none;font-weight:700;padding:5px 12px;border-radius:16px;background:#1a0404cc;border:2px solid #ffc62e}
 #bsl-msg:empty{display:none}
 .bsl-thanh{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
@@ -56,6 +54,5 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
   .bsl-thanh button{min-height:38px;font-size:13px;padding:3px 7px;min-width:36px}
   .bsl-thanh .bsl-ky button{order:-2;flex:1}.bsl-thanh #bsl-xem{order:-2}.bsl-thanh::after{content:'';width:100%;order:-1}
   .bsl-muc{gap:2px}.bsl-muc output{min-width:46px;font-size:15px}
-  .bsl-phong{min-width:118px;padding:3px 6px;font-size:10px;top:4px;right:4px}.bsl-phong>b{font-size:11px}.bsl-phong>small{font-size:10px}
-  .bsl-nhac{font-size:11px;top:4px;left:4px}
+  .bsl-phong{min-width:118px;padding:3px 6px;font-size:10px;top:4px;right:4px}.bsl-phong>b{font-size:11px}
 }

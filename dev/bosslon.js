@@ -147,7 +147,7 @@
     function veBang() {
       const ds = bang.slice(0, 5).map(([ten, v, may]) => ({ ten, v, minh: !may && ten === tenToi }));
       if (cuaToi && !ds.some(x => x.minh)) ds.splice(4, 1, { ten: tenToi, v: cuaToi, minh: true });
-      const h = `<b>${so(soMay + soNguoi)} súng trong phòng</b><small>gồm máy của nhà</small>${ds.map(x => `<div${x.minh ? ' class="ta"' : ''}><span>${x.minh ? 'Bạn' : String(x.ten).replace(/[<&>]/g, '')}</span><span>${so(x.v)}</span></div>`).join('')}`;
+      const h = `<b>${so(soMay + soNguoi)} súng trong phòng</b>${ds.map(x => `<div${x.minh ? ' class="ta"' : ''}><span>${x.minh ? 'Bạn' : String(x.ten).replace(/[<&>]/g, '')}</span><span>${so(x.v)}</span></div>`).join('')}`;
       if (bangEl.innerHTML !== h) bangEl.innerHTML = h;
     }
 
@@ -429,8 +429,8 @@
     function veChu(dt) {
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.textAlign = 'center'; c.lineJoin = 'round';
       if (nut && (nut.t += dt) < .9) { c.save(); c.strokeStyle = '#cff4ff'; c.globalAlpha = .8 * (1 - nut.t / .9); c.lineWidth = 1.5; for (let i = 0; i < 14; i++) { let a = i / 14 * 6.283 + bam(nut.hat + i), x = nut.x, y = nut.y; c.beginPath(); c.moveTo(x, y); for (let j = 1; j < 5; j++) { a += (bam(nut.hat + i * 7 + j) - .5) * .6; x += Math.cos(a) * R * .22; y += Math.sin(a) * R * .22; c.lineTo(x, y); } c.stroke(); } c.restore(); } else nut = null;
-      // O da chiem: bang sat thuong va cau nhac o goc tren; hai thanh gan nhau thi day xuong, khong de len nhau
-      const r0 = cv2.getBoundingClientRect(), cho_ = [...cv2.parentNode.querySelectorAll('.bsl-phong,.bsl-nhac')].map(e => { const r = e.getBoundingClientRect(); return [r.left - r0.left, r.top - r0.top, r.width, r.height]; });
+      // O da chiem: bang sat thuong o goc tren; hai thanh gan nhau thi day xuong, khong de len nhau
+      const r0 = cv2.getBoundingClientRect(), cho_ = [...cv2.parentNode.querySelectorAll('.bsl-phong')].map(e => { const r = e.getBoundingClientRect(); return [r.left - r0.left, r.top - r0.top, r.width, r.height]; });
       for (const b of bos.values()) {
         if (!b.san || b.chet?.no || b.x < -b.rong * .3 || b.x > W + b.rong * .3) continue;
         b.mauHien += (b.mauCon - b.mauHien) * Math.min(1, dt * 9); b.mauTre += (b.mauHien - b.mauTre) * Math.min(1, dt * (b.chet ? 6 : 1.6));
@@ -546,7 +546,7 @@
     $('body').innerHTML = `<div class="bsl"><h2>${TEN}</h2>
       <div class="bsl-hud"><span>Chip <b id="bsl-chip">0</b></span><span>Lãi lỗ <b id="bsl-net">0</b></span><span>Phát <b id="bsl-shots">0</b></span><span>Đã hạ <b id="bsl-ha">0</b></span></div>
       <div class="bsl-san"><canvas id="bsl-cv" aria-hidden="true"></canvas><canvas id="bsl-cv2" tabindex="0" role="img" aria-label="Sân boss lớn. Chạm giữ vào boss để bắn."></canvas>
-        <div class="bsl-nhac">Máu thấp không dễ hạ hơn</div><div class="bsl-phong" id="bsl-phong"><small>gồm máy của nhà</small></div><div id="bsl-msg" role="status" aria-live="polite"></div>
+        <div class="bsl-phong" id="bsl-phong"></div><div id="bsl-msg" role="status" aria-live="polite"></div>
         <div id="bsl-bang" hidden><h3>Luật Boss Lớn</h3><p><b>Mỗi viên được bốc thăm có cơ may hạ như nhau, dù thanh máu còn nhiều hay ít.</b> Thanh máu cho biết cả phòng đã bắn boss nhiều tới đâu, không làm tăng cơ may. Boss có thể gục vì đòn chí mạng khi máu còn cao. Phần lớn súng trong phòng là máy của nhà.</p>
           <p><b>Tỉ lệ trả lý thuyết của viên được bốc thăm là ${(tile() / 10).toLocaleString('vi-VN')}%, đó không phải tỉ lệ thực tế. Đạn tới sau khi boss đã bị hạ thì mất: không hoàn chip và không được tính trúng thưởng. Vì vậy tỉ lệ trả thực tế thấp hơn ${(tile() / 10).toLocaleString('vi-VN')}%, nhất là khi phòng đông người.</b></p>
           <p>Mỗi phát trúng boss nào thì tốn mức đạn đã chọn, và nếu thắng thì nhận hệ số của boss đó. Đạn bay ra ngoài không chạm boss nào thì không trừ chip. Kỹ năng chỉ giúp ngắm.</p>
