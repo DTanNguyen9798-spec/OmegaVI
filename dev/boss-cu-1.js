@@ -22,5 +22,23 @@
     S('mao', 4, 60, .006, .012, 3 * p); X('dau', -5 * sin(p - .12) - 10 * g + 12 * h + 5 * b.r, 1 + .05 * g, 1 + .05 * g, -8 * duong(g), 7 * sin(p - .3)); X('nguc', 0, 1 + .02 * sin(p), 1 + .035 * sin(p - .1));
     X('than', -4 * sin(p - .05) + 4 * b.r + 3 * h, 1, 1, 0, 30 * (.5 - dap(p - .06))); };
   LOAI.phuong = { nhip: .95, don: 8, nut: [1, .85, .2], tan: [1, .55, .1] };
+  // Rong bien: song chay tu co ra duoi, dau ngang nguoc lai, ham, rau bay, bon chan cao nuoc lech pha, duoi 3 khop, dai nuoc cuon
+  CU.rongbien = (b, X, S) => { const p = b.p, g = b.g, h = b.h, a = 1 + .22 * b.n(1), m = v => duong(sin(v));
+    X('ria1', 11 * sin(2 * p) + 14 * h); X('ria2', 14 * sin(2 * p - .3) - 12 * h); X('ham', -7 - 6 * sin(p * .5) - 20 * duong(g) + 6 * h);
+    X('dau', -6.5 * a * sin(p + .18) - 9 * h + 8 * g + 5 * b.r, 1 + .05 * duong(g), 1 + .05 * duong(g), -10 * duong(g), 8 * sin(p + .3));
+    chuoi(X, 'd', 3, 17 * a, p - .55, .17, 12 * g + 8 * h); S('nuoc', 10, 70, .004, .008, 2.4 * p);
+    X('c1', 22 * a * sin(p) - 14 * g, 1, 1, 14 * sin(p + .25), -14 * m(p + .25)); X('c2', 22 * a * sin(p - .45) + 12 * h, 1, 1, 14 * sin(p - .2), -16 * m(p - .2));
+    X('c3', 20 * a * sin(p - .25) + 10 * g, 1, 1, 9 * sin(p), -11 * m(p)); X('c4', 20 * a * sin(p - .7) - 10 * h, 1, 1, 9 * sin(p - .45), -11 * m(p - .45));
+    S('than', 30 * a + 10 * g, 90, .00185, 0, p); };
+  LOAI.rongbien = { nhip: .72, don: 8, nut: [.35, 1, .7], tan: [.4, .9, 1] };
+  // Huyen Quy: rua va ran cu dong rieng (hai dau, hai ham), hai chan buoc nuoc, ran truon quanh mai, lua xanh va song nuoc
+  CU.huyenquy = (b, X, S) => { const p = b.p, g = b.g, h = b.h, a = 1 + .2 * b.n(1), m = v => duong(sin(v));
+    X('ham', 2 + 7 * duong(sin(p * .5)) + 20 * duong(g) - 4 * h); X('dau', 7 * a * sin(p + .12) - 13 * h + 9 * g, 1 + .05 * duong(g), 1 + .05 * duong(g), -9 * sin(p + .35) - 22 * duong(g), 7 * sin(2 * p));
+    X('hamr', -7 - 9 * sin(2.5 * p) - 10 * duong(g)); X('ran', 11 * a * sin(p + .5) + 17 * h, 1, 1, -16 * sin(2 * p + .2) - 18 * duong(g), 7 * sin(p));
+    S('cuon', 9, 60, .0042, .0025, 2 * p); S('duoi', 13, 10, .002, .006, p - .2); X('mai', 0, 1 + .018 * sin(p), 1 + .032 * sin(p + .1));
+    X('c1', 13 * a * sin(p) + 7 * h - 9 * g, 1, 1, 0, -30 * m(p + .25)); X('c2', 14 * a * sin(p - .5) - 8 * h + 8 * g, 1, 1, 0, -28 * m(p - .25));
+    S('lua', 15, 80, .005, .009, 2.6 * p); S('nuoc', 10, 88, .0075, 0, 1.7 * p); S('nuoc', 6, 10, .003, .006, 2.4 * p);
+    X('than', 2.6 * sin(p - .1) + 3 * b.r + 3 * h, 1, 1, 0, 10 * sin(2 * p + .1)); };
+  LOAI.huyenquy = { nhip: .6, don: 9, nut: [1, .75, .2], tan: [.35, 1, .6] };
   LOAI.bachtuoc = { nhip: .62, don: 7, nut: [.75, .3, 1], tan: [.7, .35, 1] };
 })();
