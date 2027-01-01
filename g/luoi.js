@@ -676,7 +676,7 @@ function luTai() {
     const cu = LU_CA[n], nho = luNho() && !v.xe && !n.startsWith('rong')/*{DEV*/ && !n.startsWith('ld')/*LIVE:}*/; // may bay, xe: mot bo anh net dung chung moi may
     if (cu && (nho || !cu.nua || cu.doi || cu.hd && luDayDiem())) continue; // trum ban net: khong tai lai dai goc de len
     const i = new Image(), goc = `assets/generated/${/*{DEV*/(n.startsWith('ld') ? 'cadev' : v.thu)/*LIVE:v.thu}*/}/lop/${n}.webp`;
-    if (cu) { cu.doi = 1; i.onload = () => { if (LU_CA[n]?.hd && LU_HD[n]) LU_HD[n].cu = i; else { LU_CA[n] = i; } }; } else LU_CA[n] = i; // ban net toi truoc thi dai goc chi de du phong // man rong ra: ban nhe van ve cho toi khi hinh goc toi
+    if (cu) { cu.doi = 1; i.onload = () => { if (LU_CA[n]?.hd && LU_HD[n]) LU_HD[n].cu = i; else { LU_CA[n] = i; /*{DEV*//*LIVE:delete LU_DO[n];}*/ } }; } else LU_CA[n] = i; // ban net toi truoc thi dai goc chi de du phong // man rong ra: ban nhe van ve cho toi khi hinh goc toi
     if (nho) { i.nua = 2; i.onload = luHD; i.onerror = () => { i.onerror = null; i.nua = 0; i.src = goc; }; } // ban nhe hong: dung hinh goc
     if (!nho && !cu) i.onload = luHD; // may tinh va trum rong: dai goc toi roi moi doi sang ban net // trum rong khong co ban nhe: dai goc 40 khung, man day diem doi sang ban net 20 khung
     i.src = nho ? `assets/generated/canho/lop/${n}.webp` : goc;
@@ -697,7 +697,7 @@ function luHD() {
   if (!lu || typeof Image === 'undefined') return;
   const ids = luLoai().map(f => f.id), dung = luDayDiem();
   const du = !luNho(); // man may tinh: bo du khung canhd40; dien thoai: bo to hon, nua khung canhd
-  for (const n in LU_HD) if (!dung || !ids.includes(n) || LU_HD[n].du !== du) { if (LU_CA[n]?.hd) { LU_CA[n] = LU_HD[n].cu; } delete LU_HD[n]; } // doi vung, ha do hoa: tha anh net
+  for (const n in LU_HD) if (!dung || !ids.includes(n) || LU_HD[n].du !== du) { if (LU_CA[n]?.hd) { LU_CA[n] = LU_HD[n].cu; /*{DEV*//*LIVE:delete LU_DO[n];}*/ } delete LU_HD[n]; } // doi vung, ha do hoa: tha anh net
   if (!dung || luHDDang || LU_VUNG[luVg].xe) return;
   // chua lai 16 MB cho sung dan cham noi (LU_PHU_TRAN) va xu net (2,7 MB), cung ban net cua trum chua toi luot, de ca tai truoc khong chiem het
   let tong = Object.values(LU_HD).reduce((a, x) => a + x.b, 16e6) + (ids.includes('rong') && !('rong' in LU_HD) && !LU_CA.rong?.naturalWidth ? 43e6 : 0);
@@ -712,7 +712,7 @@ function luHD() {
       luHDDang = null;
       if (LU_CA[n] === cu) {
         LU_HD[n] = { b: duoc ? i.naturalWidth * i.naturalHeight * 4 : 0, cu, du };
-        if (duoc) { i.nua = du ? 0 : 2; i.hd = true; LU_CA[n] = i; }
+        if (duoc) { i.nua = du ? 0 : 2; i.hd = true; LU_CA[n] = i; /*{DEV*//*LIVE:delete LU_DO[n];}*/ }
       }
       luHD();
     };
@@ -1430,11 +1430,21 @@ function luWeeds(c, T) {
   });
 }
 // Ca 3D: nhin ngang thi lat trai phai va nghieng theo duong boi; duoi, rua nhin tu tren nen xoay han theo huong boi
-// Trung dan: chinh hinh do cong sang len (khong phu mau de, nen hinh van ro) roi tat trong 0,11 giay. Bi ban lien tuc thi cach nhau it nhat 0,45 giay: khong mo lau, khong nhay qua ba lan mot giay (lu.T nhanh gap 1,8 gio that)
+/*{DEV*/// Trung dan: chinh hinh do cong sang len (khong phu mau de, nen hinh van ro) roi tat trong 0,11 giay. Bi ban lien tuc thi cach nhau it nhat 0,45 giay: khong mo lau, khong nhay qua ba lan mot giay (lu.T nhanh gap 1,8 gio that)
 function luLoeTrung(f) {
   if (f.hit > .22 && !f.dead && !(lu.T - f.loe < .8) || f.dead && !f.loeChet) { f.loe = lu.T; f.loeChet = !!f.dead; }
   const u = (lu.T - f.loe) / .2; return u >= 0 && u < 1 ? (still() ? .2 : .55) * (1 - u) : 0;
 }
+/*LIVE:// Ban nhuom do nho cua luoi anh, lam mot lan khi ca trung dan lan dau
+const LU_DO = {};
+function luDo(ten, img) {
+  if (LU_DO[ten]) return LU_DO[ten];
+  const e = document.createElement('canvas'); e.width = img.naturalWidth >> 1; e.height = img.naturalHeight >> 1; e.nua = img.nua;
+  const c = e.getContext('2d'); c.drawImage(img, 0, 0, e.width, e.height);
+  c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#ff1a10c0'; c.fillRect(0, 0, e.width, e.height);
+  return LU_DO[ten] = e;
+}
+}*/
 /*{DEV*/// Loai moi co khung that: trung don chay mot luot dai <ten>h, boi nhanh doi sang dai <ten>n. Chua tai xong thi giu dai boi
 function luTuThe(f, ten, anh) {
   // trum bi ban lien tuc: chi dien dang trung don 0,8 giay, cach nhau it nhat 3 giay (kem tia set), khoi giat qua lai
@@ -1488,7 +1498,8 @@ function luRongSet(c) { // than long lam bi ban thi phun tia set tu mieng (chi l
   /*{DEV*/if (sp.hinh) [hinh, tn, pha] = luTuThe(f, ten, img);
   /*LIVE:}*/const tuThe = !!sp.hinh && tn.endsWith('h'); // chi bien the DEV (sp.hinh) moi co duoi h; ca goc nhu ocanh, xanh, ech khong duoc tinh (nhu ban chinh)
   luKhung(c, hinh, LU_ANH[tn], pha, k, uon, .7, vay, tron && !tuThe);
-  const sang = luLoeTrung(f); if (sang) { c.globalCompositeOperation = 'lighter'; c.globalAlpha *= sang; luKhung(c, hinh, LU_ANH[tn], pha, k, uon, .7, vay); }
+  /*{DEV*/const sang = luLoeTrung(f); if (sang) { c.globalCompositeOperation = 'lighter'; c.globalAlpha *= sang; luKhung(c, hinh, LU_ANH[tn], pha, k, uon, .7, vay); }
+  /*LIVE:if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(tn, hinh); c.globalAlpha *= (f.dead ? .6 : sp.m >= 20 ? .28 : .5) * (tuThe ? .5 : 1); luKhung(c, i, LU_ANH[tn], pha, k, uon, .7, vay); }}*/
   c.restore();
 }
 // Ca gia tri cao: tia sang quay va quang mau phia sau, hat sang va sao lap lanh phia truoc. Hang cang cao cang nhieu lop
@@ -2873,7 +2884,7 @@ function luMo(id) {
     if (v.bac) { if (m[i] != null) { luChonMuc(m[i]); luSay(`${luTenDu(m[i])}: ${lu.phao ? 'mỗi viên' : 'đạn'} ${fmt(lu.phao ? luGia(m[i], lu.phao) : m[i])} chip`); luSfx('push'); } return; }
     if (m[i] != null) document.querySelector(`[data-lu="${m[i]}"]`).onclick();
   });
-  $('lu-hoi').onclick = () => { luNha(); luCamNang(); };
+  $('lu-hoi').onclick = () => { /*{DEV*/luCamNang(); /*LIVE:luNha(); luCamNang();}*/ };
   $('lu-khoa').onclick = () => { lu.khoa = !lu.khoa; lu.muc = null; for (const b of lu.shots) b.muc = null; luSay(lu.khoa ? luW('Chạm vào cá để khóa', 'Chạm vào mục tiêu để khóa') : ''); luNut(); };
   $('lu-tu').onclick = luTuChon;
   $('lu-bang').onclick = luBang; $('lu-moi').onclick = luMoi;
