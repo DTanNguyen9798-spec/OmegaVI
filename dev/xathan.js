@@ -60,11 +60,13 @@
   function tai(n) {
     if (anh[n]) return anh[n];
     const o = anh[n] = { im: null };
-    if (DAI[n] && window.createImageBitmap) fetch(duong(n)).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => createImageBitmap(b)).then(b => { o.im = b; }).catch(() => { delete anh[n]; });
+    if (DAI[n] && window.createImageBitmap) fetch(duong(n)).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => createImageBitmap(b)).then(b => { o.im = b; }).catch(() => { setTimeout(() => { if (anh[n] === o) delete anh[n]; }, 3000); }); // loi mang: 3 giay sau moi thu lai
     else { const i = new Image(); i.decoding = 'async'; i.onload = () => { (i.decode?.() ?? Promise.resolve()).then(() => { o.im = i; }, () => { o.im = i; }); }; i.src = duong(n); }
     return o;
   }
   const co_ = n => tai(n).im;
+  // Roi tro thi tra bo nho cac dai khung da giai ma (hang tram MB); mo lai thi doc tu bo dem cua trinh duyet
+  const boAnh = () => { for (const n in anh) if (DAI[n]) { anh[n].im?.close?.(); delete anh[n]; } };
   const taiBo = n => { tai(n); tai(n + 'h'); if (DAI[n + 'x']) tai(n + 'x'); };
   const DOM = {};
   function dom(mau) { // dom sang dung lai cho moi hat: re hon shadowBlur nhieu
@@ -188,7 +190,8 @@
     // Trung don: chay dai khung tu dau; dang chay qua .3 giay thi giat lai tu khung 2 (khong dung hinh). Them cu day lui theo huong ten
     function giat_(f, vx = 0, vy = -1) {
       f.day = 1; const qua = t - f.don, fps = DAI[f.l.hinh + 'h'][2];
-      if (qua >= daiDon(f)) f.don = t; else if (qua > .3) f.don = t - 2 / fps;
+      // Giat lai bat dau o khung 5 (het chop trang) de ban lien tuc khong choa; giam chuyen dong: bo han doan chop
+      if (qua >= daiDon(f)) f.don = t - (giamDong() ? 7 / fps : 0); else if (qua > .3) f.don = t - (giamDong() ? 7 : 5) / fps;
       const d = Math.hypot(vx, vy) || 1; f.gx = vx / d; f.gy = vy / d; f.gt = t;
     }
     function chon() {
@@ -355,7 +358,7 @@
       t += dt; nhip -= dt;
       const cham = giamDong() ? .6 : 1;
       tg += dt * (giamDong() ? 0 : 1);
-      if (W && (hoiTrum -= dt) <= 0 && !con.some(f => f.l.trum)) { hoiTrum = ngau(30, 46); sinh('rong'); bang = { s: 'Phượng Hoàng Chúa giáng thế!', t: 0, x: W / 2, y: H * .3, m: LOAI.rong.mau }; window.sfx?.('wave'); }
+      if (W && (hoiTrum -= dt) <= 0 && !con.some(f => f.l.trum)) { hoiTrum = 1; if (sinh('rong')) { hoiTrum = ngau(30, 46); bang = { s: 'Phượng Hoàng Chúa giáng thế!', t: 0, x: W / 2, y: H * .3, m: LOAI.rong.mau }; window.sfx?.('wave'); } }
       if (W && con.filter(f => !f.l.trum).length < soCon() && Math.random() < dt * 4) sinh(chon());
       for (const k in hoi) hoi[k] = Math.max(0, hoi[k] - dt);
       for (const f of con) {
@@ -698,7 +701,7 @@
       hoi: () => ({ khoa: [hoi.khoa || 0, t < khoaDen], tu: [hoi.tu || 0, tu > 0], van: [hoi.van || 0, false], loi: [hoi.loi || 0, false] }),
       // Cho test va chup anh
       xem: () => ({ con: con.map(f => ({ id: f.id, hinh: f.l.hinh, x: f.x, y: f.y, w: f.w, h: f.h, huong: f.huong })), xac: xac.length, ten: ten.length, hat: hat.length, xu: xu.length, danMay: danMay.length, may: may.length, sung: capSung, fx: fx.map(p => p.cot ? 'cot' : p.xu8 ? 'chum' : p.no !== undefined ? 'no' + p.no : p.dan !== undefined ? 'dan' : 'tran'), dem: demXu.tong, W, H }),
-      dong() { dong = true; if (vong) window.DH.thoi(vong); cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', an); window.removeEventListener('blur', thoiBan); bay = 0; }, // ten dang bay chua tru chip
+      dong() { dong = true; if (vong) window.DH.thoi(vong); cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', an); window.removeEventListener('blur', thoiBan); bay = 0; boAnh(); }, // ten dang bay chua tru chip
     };
   }
 
