@@ -49,7 +49,7 @@ const vanMoi = tab => tab.cho('van', () => true, 0); // goi dau tien ke tu luc n
 
 test('luat va ti le dung bang ban choi don, dat theo boi cua 10 thi tra luon la so nguyen', () => {
   const g = load('g/ban.js', 'g/so.js'), J = c => JSON.parse(g.run(`JSON.stringify(${c})`)), r = n => crypto.randomInt(n);
-  for (const [id, l] of Object.entries(LUAT)) for (let i = 0; i < 400; i++) {
+  for (const [id, l] of Object.entries(LUAT).filter(([id]) => id !== 'longhoni')) for (let i = 0; i < 400; i++) { // longhoni (chi DEV, khong co ban choi don): test/rongho.test.js
     const k = l.rut(r), b = Object.fromEntries([...l.cua].filter(() => r(3) === 0).map(c => [c, 10 * (1 + r(50))])), s = JSON.stringify(b);
     const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, ${JSON.stringify(k)})`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
     const tra = l.tra(b, k); assert.equal(tra, J(don), `${id} ${s} ${JSON.stringify(k)}`); assert.ok(Number.isSafeInteger(tra) && tra >= 0);

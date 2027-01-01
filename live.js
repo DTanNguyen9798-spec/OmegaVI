@@ -48,6 +48,9 @@ const BANG = `
 /*{DEV*/const BN_WHEEL = L('BN_WHEEL');
 // Cua ghe may hay dat (chi de ban co nguoi)
 const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', 'b', 't'], roulette: ['red', 'black', 'odd', 'even', 'low', 'high', 'd1', 'd2', 'c1', 'n7', 'n17'], sicbo: ['tai', 'xiu', 'tai', 'xiu', 'chan', 'le'], xocdia: ['chan', 'le', 'chan', 'le', 'do3', 'trang3'] };
+// Long Ho Dai Chien (chi DEV): tro rieng (so, dong mo, muc cuoc rieng), chia nhu Rong Ho; chi khac cua Hoa tra x12,8 (95,61%, khong qua 96%)
+LUAT.longhoni = { ...LUAT.longho, cua: new Set(LUAT.longho.cua), tra: (b, k) => k.win === 'h' ? Math.floor((b.h || 0) * 128 / 10) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : (b[k.win] || 0) * 2 };
+MAY_CUA.longhoni = MAY_CUA.longho; MUC_BAN.longhoni = [1000, 1e7];
 /*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, huHop = () => true, thu = null, vong = null, phu = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
@@ -92,7 +95,7 @@ const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', '
 /*LIVE:}*/  let dung = false, noi = 0, vanCuoi = q('SELECT MAX(van) m FROM lv_cuoc').get().m ?? 0, donLuc = Date.now();
   // ngoi: pid -> { ten, noi: Set ket noi }; cuoc: pid -> { ten, cua, dat }, chi de hien, so that o lv_cuoc
 /*{DEV*/  const luatPhu = Object.fromEntries(Object.keys(phu ?? {}).filter(k => LUAT[k]).map(k => [k, Object.assign(Object.create(LUAT[k]), { cua: new Set([...LUAT[k].cua, ...phu[k].CUA]) })])); // ke thua LUAT (rut, dien, tra van la cua LUAT), chi them cua; ban VIP dung chung mot luat voi ban goc
-/*LIVE:}*/  const ban = Object.fromEntries([...Object.keys(LUAT).map(id => [id, id]), /*{DEV*/...Object.keys(vong ?? {}).map(id => [id, id]), /*LIVE:}*/...Object.entries(banThem)].map(([id, goc]) => [id, { id, goc, luat: /*{DEV*/vong?.[goc] ?? luatPhu[goc] ?? /*LIVE:}*/LUAT[goc], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
+/*LIVE:}*/  const ban = Object.fromEntries([...Object.keys(LUAT)/*{DEV*/.filter(id => id !== 'longhoni' || phu?.longhoni)/*LIVE:}*/.map(id => [id, id]), /*{DEV*/...Object.keys(vong ?? {}).map(id => [id, id]), /*LIVE:}*/...Object.entries(banThem)].map(([id, goc]) => [id, { id, goc, luat: /*{DEV*/vong?.[goc] ?? luatPhu[goc] ?? /*LIVE:}*/LUAT[goc], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
   const layBan = id => typeof id === 'string' && Object.hasOwn(ban, id) ? ban[id] : loi(404, 'Không có bàn này');
   const banVao = (id, pid) => { const b = layBan(id); return b.id === b.goc || vaoBan(b.id, pid) ? b : loi(403, 'Bàn này dành riêng.'); };
   const con = b => Math.max(0, b.den - Date.now());

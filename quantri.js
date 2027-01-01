@@ -63,7 +63,7 @@ function tinh(q, { tu, den, loai }) {
 
 function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro }) {
   const { db, q, tx, audit } = store, bad = m => { throw new Err(400, m); }, vi = n => n.toLocaleString('vi-VN');
-  const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']/*{DEV*/, ['xathan', 'Xạ Thần'], ['bosslon', 'Boss Lớn']/*LIVE:}*/])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
+  const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']/*{DEV*/, ['xathan', 'Xạ Thần'], ['bosslon', 'Boss Lớn'], ['longhoni', 'Long Hổ Đại Chiến']/*LIVE:}*/])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   const J = (r, k) => `COALESCE(json_extract(${r}.w, '$.${k}'), 0)`, diem = r => `${J(r, 'free')} + ${J(r, 'paid')} + ${J(r, 'locked')}`;
   const moLive = []; // chip da nam o ban Live truoc khi co so

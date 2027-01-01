@@ -218,10 +218,10 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
         const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0, chip: 0, chipDoi: 0, phu: { doi: 0, chip: 0, chipDoi: 0 } }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
         o.chung++; o.chip += x.dat;
         // So phan LECH giua hai cua: dat them vai chip o cua ben kia khong che duoc
-        const n = (DOI[BAN[x.ban] ?? x.ban] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
+        const goc = x.ban === 'longhoni' ? 'longho' : BAN[x.ban] ?? x.ban, n = (DOI[goc] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
         if (n) { o.doi++; o.chipDoi += n; }
         // Van co cua phu Rong Ho (khoa d_*, t_*): nhieu cap cua nen nguoi dat ngau nhien cung hay trung mot cap nguoc, dem them rieng de xet theo chip
-        if ((BAN[x.ban] ?? x.ban) === 'longho' && Object.keys({ ...a, ...b }).some(c => c[1] === '_')) { o.phu.chip += x.dat; o.phu.chipDoi += n; if (n) o.phu.doi++; }
+        if (goc === 'longho' && Object.keys({ ...a, ...b }).some(c => c[1] === '_')) { o.phu.chip += x.dat; o.phu.chipDoi += n; if (n) o.phu.doi++; }
       }
       for (const [k, o] of cap) {
         const quen = chungDau.has(k) || dayChuyen(...o.ids);
