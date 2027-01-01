@@ -51,7 +51,7 @@ test('quản trị tắt hay đổi số máy từng trò; chỉ đúng quyền 
   assert.equal((await khach()('GET', 'admin/banmay')).st, 401);
   assert.equal((await c('POST', 'admin/banmay', { doi: { longho: 9 }, reason: LY })).st, 400);
   const r = await c('POST', 'admin/banmay', { doi: { longho: 0, sicbo: 5 }, reason: LY }); assert.equal(r.st, 200, JSON.stringify(r.j));
-  assert.deepEqual(Object.fromEntries(r.j.tro.map(x => [x.id, x.so])), { longho: 0, baccarat: 5, roulette: 5, sicbo: 5, xocdia: 5, taixiu: 5, baucua: 5, duathu: 5, loto: 5 });
+  assert.deepEqual(Object.fromEntries(r.j.tro.map(x => [x.id, x.so])), { longho: 0, longhoni: 5, baccarat: 5, roulette: 5, sicbo: 5, xocdia: 5, taixiu: 5, baucua: 5, duathu: 5, loto: 5 });
   assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Đổi số máy ở bàn chung'").get().n, 1);
   const a = await nguoi('lan_1'), ta = await a.ngoi('longho'); await ta.cho('van'); assert.deepEqual((await ta.cho('may')).ds, []);
 });
