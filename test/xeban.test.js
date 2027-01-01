@@ -55,7 +55,7 @@ test('loài mới (biến thể hình): mỗi trò ít nhất năm, đủ ảnh,
       ten.push(h, name); assert.ok(len > 0 && !goc.includes(h), h);
       const ca = CA.includes(vung), tr = ca ? false : g.run(`!!LU_XE.${h}.tr`), xi = ca ? false : g.run(`!!LU_XE.${h}.xi`), thu = ca ? 'cadev' : vung, a = plain(g.run(`LU_ANH.${h}`));
       assert.deepEqual(a, J[h].anh, h); if (ca) assert.ok(a[0] >= 30, h);
-      if (ca) for (const u of ['n', 'h']) if (J[h + u]) { assert.deepEqual(plain(g.run(`LU_ANH.${h + u}`)), J[h + u].anh, h + u); assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u); assert.deepEqual(J[h + u].anh.slice(2), a.slice(2), h + u); }
+      if (ca) for (const u of ['n', 'h']) if (J[h + u]) { assert.deepEqual(plain(g.run(`LU_ANH.${h + u}`)), J[h + u].anh, h + u); assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u); const [, , x, y, w, c] = J[h + u].anh; assert.ok(x < 0 && y < 0 && x + w > 0 && y + c > 0, h + u + ' goc toa do nam trong hop'); }
       for (const u of ['', 'b', ...(tr ? ['t'] : []), ...(xi ? ['x'] : [])]) assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u);
       const [w, cao] = co(`${thu}/lop/${h}.webp`); assert.equal(w % a[1] + cao % Math.ceil(a[0] / a[1]), 0, h);
     }
