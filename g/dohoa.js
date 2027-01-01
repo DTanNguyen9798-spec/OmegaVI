@@ -17,16 +17,15 @@
   const doc = (kho, k) => { try { return window[kho].getItem(k); } catch { return null; } };
   const ghi = (kho, k, v) => { try { window[kho].setItem(k, v); } catch {} };
   const KHOA = 'omegavi_dohoa', KHOA_DO = 'omegavi_dohoa_do', viec = new Map(), nghe = [], goc = document.documentElement || { dataset: {}, classList: { toggle() {} } };
-  // Ten card do hoa (rong neu trinh duyet khong cho biet). Hoi mot lan moi phien
+  // Ten card do hoa (rong neu trinh duyet khong cho biet). Hoi moi lan mo trang, khong luu khoa rieng vao trinh duyet
   function docGpu() {
-    let g = doc('sessionStorage', 'omegavi_gpu'); if (g !== null) return g;
-    g = '';
+    let g = '';
     try {
       const gl = document.createElement('canvas').getContext('webgl'), x = gl.getExtension('WEBGL_debug_renderer_info');
       g = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     } catch {}
-    ghi('sessionStorage', 'omegavi_gpu', g); return g;
+    return g;
   }
   const gpu = docGpu(), phanMem = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu);
   // Muc dau theo phan cung, cung la tran khi tu nang lai. Chip onboard khong bat dau o Cao: tai GPU cao ma van du khung hinh thi do khong thay

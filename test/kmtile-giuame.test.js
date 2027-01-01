@@ -122,7 +122,11 @@ test('Chromium: luat Mau Binh va ban ca khong lo dau ma, cau theo muc rieng dung
     assert.match(chu, rieng ? /xếp giỏi nhất khoảng 92% tổng đặt/ : /xếp giỏi nhất khoảng 97% tổng đặt/);
     chu = await doc("$('dlg').close(); play('luoi')");
     assert.doesNotMatch(chu, /DEV\*|LIVE:|\}\*\//);
-    assert.equal(chu.includes('không phụ thuộc người chơi'), !rieng);
+    // DEV khong con doan chu thich duoi ban: luat va he so nam trong bang noi mo bang nut
+    const bang = await c.chay("$('lu-hoi').click(); $('lu-cam').textContent");
+    assert.match(bang, /Luật và hệ số/); assert.doesNotMatch(bang, /DEV\*|LIVE:|\}\*\//);
+    assert.doesNotMatch(chu + bang, /không phụ thuộc người chơi/);
+    assert.equal(/Tỉ lệ trả thật của bạn/.test(bang), rieng); // cau muc rieng chi hien cho nguoi co muc rieng
     await c.chay("$('dlg').close()");
   }
   assert.deepEqual(c.loi, []);
