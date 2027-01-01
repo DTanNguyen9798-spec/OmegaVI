@@ -6,6 +6,18 @@
 - Lệnh in ra `docs/cloud/tam-dung` nghĩa là chủ dự án đang tạm dừng: không bắt đầu việc mới, không merge. Commit và push phần đang dở lên nhánh riêng, báo chủ dự án đã dừng ở đâu, rồi kết thúc phiên. Phiên mới mở mà thấy cờ thì kết thúc ngay.
 - Không tự tạo, sửa hay xoá file `tam-dung`, và không chép bản cũ của nó trở lại. Chỉ chủ dự án bấm trong app.
 
+## Giai đoạn chỉ làm DEV (chủ dự án chốt 01/01/2027)
+- Không kiểm gói LIVE, không đóng gói LIVE, không tốn lượt so LIVE với `main`. Làm trên DEV ổn hết rồi mới bắt đầu lên LIVE; khi đó mới bỏ những gì không được phép và kiểm một lần.
+- Thứ chỉ dành cho DEV vẫn bọc `/*{DEV*/ ... /*LIVE:}*/` hoặc để trong `dev/` như cũ, để lúc lên LIVE còn biết mà bỏ.
+- Mục này thay cho mọi chỗ khác trong tài liệu đòi kiểm LIVE ở từng việc.
+
+## Luật hình chuyển động (chủ dự án chốt 01/01/2027)
+- Mỗi loài (cá, chim, máy bay, xe, boss) ít nhất 20 đến 30 khung chuyển động thật. Hình chủ dự án gửi chưa đủ khung thì vẽ thêm khung dựa vào chính hình đó; không bê nguyên một tấm vào, không chép lặp một khung cho đủ số.
+- Hình đại diện bàn, phòng: hình động, ít nhất 10 đến 15 khung.
+- Đầu, chân, cánh, vây, đuôi, xích, cánh quạt phải cử động riêng; không chỉ trượt, xoay hay uốn cả tấm.
+- Ưu tiên hình chủ dự án gửi, chia theo chủ đề từng trò. Loài mới phải có trong bảng hệ số của trò đó.
+- Bảng luật và hệ số nằm sau một nút nhỏ, bấm mở, bấm tắt. Bản DEV không để đoạn chú thích dài dưới bàn; lên LIVE mới bổ sung phần chi tiết cho người chơi.
+
 ## Điều phối agent (chủ dự án chốt 23/12/2026)
 - Việc chia được thì phiên chính làm điều phối, giao cho càng nhiều agent phụ chạy song song càng tốt (không đụng cùng file), nhận kết quả rồi giao tiếp. Quy tắc chia file trong `PLAN.md` vẫn áp dụng.
 - Chỉ song song các việc không đụng cùng file; việc đụng xu, số dư hoặc bảo mật làm lần lượt.

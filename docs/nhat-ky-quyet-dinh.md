@@ -123,3 +123,8 @@ Chủ dự án chốt 30/12: bản DEV không gắn nhãn máy; LIVE phải có 
 ## Quyền dùng hình AI (31/12)
 
 - Chủ dự án xác nhận mọi hình trong `assets/generated/` và `D:\Code\tank` do chính họ tạo, nên không cần rà quyền hình AI trước khi lên LIVE. Dấu sao ✦ và chữ JACKPOT vẫn được xử lý theo yêu cầu riêng về giao diện, không phải vì quyền.
+
+## Giai đoạn DEV và luật khung hình (01/01/2027)
+
+- Chủ dự án chốt: chỉ làm DEV, không kiểm LIVE cho tới khi DEV ổn hết; mỗi loài ít nhất 20 đến 30 khung; hình đại diện bàn 10 đến 15 khung; bảng luật nằm sau nút nhỏ. Ghi ở `docs/cloud/LUAT.md`.
+- "Vùng Trời Thép" đổi tên thành "Bầu Trời Lửa" (mã trò `khongchien` giữ nguyên).
