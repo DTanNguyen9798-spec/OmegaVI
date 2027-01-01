@@ -159,8 +159,8 @@
     const nongDai = () => coSung() * .8;
     function raBoss(g) {
       const f = loaiCua(g.id); if (!f || !KIEU[tenCua(f)]) return;
-      const cu = bos.get(g.cid); if (cu?.chet) return; if (cu) { Object.assign(cu, { t0: g.t0, dai: g.dai, duong: g.hat, mauCon: g.mau }); return; }
-      const ten = tenCua(f), b = { cid: g.cid, f, ten, K: KIEU[ten], duong: g.hat, t0: g.t0, dai: g.dai, mauCon: g.mau, mauHien: g.mau, mauTre: g.mau, x: -1e4, y: -1e4, vx: 0, vy: 0, rong: 100, cao: 80, mat: 0, t: Math.random() * 9, lech: 0, loe: 0, lx: 0, ly: 0, lvx: 0, lvy: 0, chet: null, het: 0, san: 0, gl: null, dinh: [], bo: false };
+      const cu = bos.get(g.cid); if (cu?.chet) return; if (cu) { Object.assign(cu, { t0: g.t0, dai: g.dai, duong: g.hat, tang: g.tang, mauCon: g.mau }); return; }
+      const ten = tenCua(f), b = { cid: g.cid, f, ten, K: KIEU[ten], duong: g.hat, tang: g.tang, t0: g.t0, dai: g.dai, mauCon: g.mau, mauHien: g.mau, mauTre: g.mau, x: -1e4, y: -1e4, vx: 0, vy: 0, rong: 100, cao: 80, mat: 0, t: Math.random() * 9, lech: 0, loe: 0, lx: 0, ly: 0, lvx: 0, lvy: 0, chet: null, het: 0, san: 0, gl: null, dinh: [], bo: false };
       bos.set(g.cid, b); napBoss(b);
       if (f.m >= 1000 && !giamDong()) baoVao = { s: f.ten.toUpperCase(), phu: `×${f.m}`, t: 0 };
     }
@@ -201,7 +201,7 @@
       b.lech = tre ? b.lech + dt * 940 : Math.max(0, b.lech - dt * 700); // dong bang chi lam cham hinh tren may nay, het thi duoi kip
       const dai = DAI[b.ten], g = b.gl, ti = g ? g.M.h / g.M.w : dai ? dai.di[3] / dai.di[2] : .75;
       b.rong = Math.min(g || !dai ? R * b.K.co * (W > H ? (b.K.dat ? .66 : .78) : 1) : R * b.K.co * (W > H ? .82 : 1), (H - coSung()) * .8 / ti); b.cao = b.rong * ti;
-      const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, b.rong / 2 / W, b.dai); // duong tinh theo co boss tren man nay
+      const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, b.rong / 2 / W, b.dai, b.tang); // duong tinh theo co boss tren man nay
       const tren = H * .09 + b.cao * .5, duoi = H - R * .2 - b.cao * .42;
       b.x = D.x * W; b.y = b.K.dat ? H - R * .2 - b.cao * .46 - (.78 - D.y) * H * .25 : tren + (D.y - .24) / .48 * Math.max(20, duoi - tren);
       b.vx = D.vx * 1000 / b.dai / .036; b.vy = D.vy * 1000 / b.dai / .09;

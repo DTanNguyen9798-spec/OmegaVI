@@ -14,8 +14,8 @@
   // nua: nua be ngang boss theo phan be ngang san (may ve tu do theo co man) de luc dau va cuoi duong boss nam han ngoai man; y: B-spline bac 3 qua 9 diem tu hat
   const bam = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
   const MEP = .14;
-  function duong(hat, u, dat, nua = .3, dai = 20000) {
-    const c = bam(hat) < .5 ? 1 : -1, N = 9, D = i => { const q = bam(hat * 5.3 + i * 11.9); return dat ? .58 + q * .2 : .24 + q * .48; };
+  function duong(hat, u, dat, nua = .3, dai = 20000, tang) { // tang: 0 tren, 1 giua, 2 duoi (may chu chia de boss khong chong len nhau)
+    const c = bam(hat) < .5 ? 1 : -1, N = 9, D = i => { const q = bam(hat * 5.3 + i * 11.9); return dat ? .58 + q * .2 : tang >= 0 ? .27 + tang * .21 + (q - .5) * .1 : .24 + q * .48; };
     const v = Math.max(0, Math.min(1, u)), e = Math.min(.25, 1800 / dai), ra = MEP + nua + .03, w = 6 * Math.PI, pha = bam(hat * 2.7) < .5 ? 1 : -1;
     let x = MEP + (1 - 2 * MEP) * (v + pha * .4 * Math.sin(w * v) / w), vx = (1 - 2 * MEP) * (1 + pha * .4 * Math.cos(w * v));
     const q = v < e ? 1 - v / e : v > 1 - e ? 1 - (1 - v) / e : 0, h = v < e ? -1 : 1; x += h * ra * q ** 3; vx += 3 * ra * q * q / e;
@@ -33,7 +33,9 @@
     const goi = b => ({ cid: b.cid, id: b.f.id, mau: +mau(b).toFixed(4), lan: b.lan, ...b.luot });
     function vao(b, t) { // vao san: con song thi giu nguyen L (mau cu), chet roi thi con moi, mau day
       if (!b.song) { b.cid = cidMoi ? cidMoi() : ++so; b.L = 0; b.song = true; b.lan = 0; } b.lan++; b.trong = true;
-      b.luot = { hat: 1 + Math.floor(rnd01() * 1e6), t0: t, dai: Math.max(7000, Math.min(Math.round((17 + 9 * rnd01()) * 1000), hetCanh - t)) }; phat('ra', goi(b)); // cuoi dot thi ca dan roi san gan nhau, dot sau vao ngay
+      const o = [0, 0, 0]; for (const x of con) if (x !== b && dangSan(x) && x.luot.t0 + x.luot.dai - t > CHUYEN) o[x.luot.tang]++; // chon tang dang vang nhat
+      const hat = 1 + Math.floor(rnd01() * 1e6), tang = b.f.dat ? 2 : [0, 1, 2].map(i => (i + hat) % 3).reduce((a, i) => o[i] < o[a] ? i : a);
+      b.luot = { tang, hat, t0: t, dai: Math.max(7000, Math.min(Math.round((17 + 9 * rnd01()) * 1000), hetCanh - t)) }; phat('ra', goi(b)); // cuoi dot thi ca dan roi san gan nhau, dot sau vao ngay
     }
     function chet(b, ai, t, thang = 0) {
       const con_ = mau(b), g = { cid: b.cid, id: b.f.id, ai, thang, mau: +con_.toFixed(4), chiMang: con_ >= CHI_MANG, hat: b.luot.hat % 997, luc: t + 220 }; // luc: moi may no va vo man hinh dung cung thoi diem
