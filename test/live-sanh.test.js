@@ -38,7 +38,7 @@ test('muc cuoc tren o la muc may chu gui; khong gui (LIVE) thi la khoang chung',
   const doc1 = n => [...n.html.matchAll(/data-lvo="(\w+)"[\s\S]*?class="lvc-muc">([^<]*)</g)].map(x => x[1] + ':' + x[2]);
   assert.deepEqual(doc1(await mo()), BAN.map(id => id + ':10 - 1tỷ chip'));
   const muc = doc1(await mo({ ban: coMucMay() }));
-  assert.deepEqual(muc, ['longho:10 - 10tr chip', 'baccarat:10k - 1tỷ chip', 'roulette:100 - 1tr chip', 'sicbo:100 - 500k chip', 'xocdia:10 - 100k chip']);
+  assert.deepEqual(muc, ['longho:10 - 10tr chip', 'baccarat:10 - 1tỷ chip', 'roulette:10 - 1tr chip', 'sicbo:100 - 500k chip', 'xocdia:10 - 100k chip']);
 });
 
 test('giay con nhan cuoc: dem theo con cua may chu, het gio thi bao dang mo; may chu khong gui thi de trong', async () => {
@@ -119,7 +119,7 @@ test('moi ban cung mot khoang muc thi an o loc muc', async () => {
 });
 
 test('loc theo muc cuoc: ban nhan muc do moi hien, hop voi tim va loai, giu khi ve lai', async () => {
-  const n = await mo({ ban: coMucMay({ longho: [1000, 5000] }) });
+  const n = await mo({ ban: coMucMay({ longho: [1000, 5000], baccarat: [10000, 1e9], roulette: [100, 1e6] }) });
   n.muc(100); assert.deepEqual(n.day(), ['roulette', 'sicbo', 'xocdia']);
   n.muc(1000); assert.deepEqual(n.day(), ['longho', 'roulette', 'sicbo', 'xocdia']);
   assert.doesNotMatch(n.html, /id="lvMuc"[^>]* hidden>/);

@@ -51,8 +51,8 @@ const BANG = `
 // Cua ghe may hay dat (chi de ban co nguoi)
 const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', 'b', 't'], roulette: ['red', 'black', 'odd', 'even', 'low', 'high', 'd1', 'd2', 'c1', 'n7', 'n17'], sicbo: ['tai', 'xiu', 'tai', 'xiu', 'chan', 'le'], xocdia: ['chan', 'le', 'chan', 'le', 'do3', 'trang3'] };
 MAY_CUA.longhoni = MAY_CUA.longho;
-// Chu du an chot 01/01/2027: hai ban Rong Ho nhan cuoc tu 10 chip (DEV)
-MUC_BAN.longho = [10, 1e7]; MUC_BAN.longhoni = [10, 1e7];
+// Chu du an chot 01/01/2027: hai ban Rong Ho, Baccarat, Roulette nhan cuoc tu 10 chip (DEV)
+MUC_BAN.longho = [10, 1e7]; MUC_BAN.longhoni = [10, 1e7]; MUC_BAN.baccarat = [10, 1e9]; MUC_BAN.roulette = [10, 1e6];
 /*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, huHop = () => true, thu = null, vong = null, phu = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };

@@ -158,7 +158,8 @@ async function tuMayChu(t, tao, id, dat) {
 }
 
 for (const [moi, tao] of [['LIVE', create], ['DEV', taoDev]]) test(`${moi}: vào Baccarat lần đầu, chip và hộp tự đặt theo mức máy chủ gửi`, async t => {
-  const m = await tuMayChu(t, tao, 'baccarat'), b = await ban('baccarat', m.sanh, m.chup);
+  // muc mac dinh nay la 10: DEV dat rieng 10.000 de van kiem duong khoa chip duoi muc
+  const m = await tuMayChu(t, tao, 'baccarat', moi === 'DEV' ? { baccarat: [10000, 1e9] } : undefined), b = await ban('baccarat', m.sanh, m.chup);
   if (moi === 'DEV') {
     assert.match(b.html, /data-lvchip="10000" data-tu[^>]*aria-pressed="true"[^>]*>10k</, 'ngay tu HTML dau tien');
     b.vao(); const x = b.luc();
@@ -204,7 +205,7 @@ test('DEV: hộp tự đặt mở từ ván trước, ván mới nâng mức th�
 });
 
 test('DEV: ô mang chip vào bàn gợi ý ít nhất bằng mức tối thiểu khi ví đủ', async t => {
-  const m = await tuMayChu(t, taoDev, 'baccarat');
+  const m = await tuMayChu(t, taoDev, 'baccarat', { baccarat: [10000, 1e9] });
   for (const [vi, goiY] of [[1e8, 10000], [500, 500]]) {
     const b = await ban('baccarat', m.sanh, m.chup, { chip: vi }); b.o('lvNap').querySelectorAll = () => [];
     b.vao(); b.gui('toi', { uid: 1, chip: 0, cua: {}, dat: 0, treo: false }); b.o('lvVi').onclick();
