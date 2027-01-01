@@ -520,6 +520,76 @@ def dao(nen_ruong, dua1, dua2, xu, may_, so_dua=2, ruong_w=.0, xeng=False):
         T.lap([(.4, .64), (.62, .74), (.3, .8)], t)
     return c
 
+# ---------- Song Nuoc Mien Tay: hinh ta thuc chu du an gui (nguon/mientay-4con.webp, 2x2 nen hong) ----------
+def tach_hong(im):
+    """bo nen hong ke ca phan lot qua tia nuoc trong: lay alpha theo do hong, tru mau nen, khu am hong"""
+    a = np.asarray(im.convert('RGB')).astype(np.float32); nen = np.median(a[:12, :12].reshape(-1, 3), 0)
+    hong = np.minimum(a[..., 0], a[..., 2]) - a[..., 1]; dinh = min(nen[0], nen[2]) - nen[1]
+    al = 1 - np.clip((hong - 34) / (dinh - 34 - 14), 0, 1)          # mieng, luoi do hong (< 34) giu dac
+    rgb = np.clip((a - (1 - al)[..., None] * nen) / np.maximum(al, .06)[..., None], 0, 255)
+    # am hong con sot o nuoc: chi khu diem do ~ lam (hong canh sen), khong dung mau thit trong mieng (do > lam)
+    nang = np.clip((55 - (rgb[..., 0] - rgb[..., 2])) / 30, 0, 1)
+    du = np.maximum(0, np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 4) * nang
+    rgb[..., 0] -= du; rgb[..., 2] -= du
+    # vung nuoc, bun o nua duoi (khong co mieng): bun am hong thi R va B cung cao hon G -> keo ve nau
+    thap_ = np.clip((np.arange(a.shape[0]) - 300) / 25, 0, 1)[:, None]
+    du = np.clip(np.minimum(rgb[..., 0] - rgb[..., 1], rgb[..., 2] - rgb[..., 1] + 14), 0, None) * thap_
+    rgb[..., 0] -= du; rgb[..., 2] -= du
+    al[al < .07] = 0
+    return Image.fromarray(np.dstack([rgb, al * 255]).astype(np.uint8))
+
+def uon(a, phan):
+    """roi xoay tung bo phan: a la mang RGBA nhan truoc alpha; phan = (tam x, y, ban kinh x, y, truc x, y, goc do, dich x, y)"""
+    H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); sx, sy = xx.copy(), yy.copy()
+    for cx, cy, rx, ry, px, py, goc, dx, dy in phan:
+        w = np.clip((1.45 - np.hypot((xx - cx) / rx, (yy - cy) / ry)) / .9, 0, 1); w = w * w * (3 - 2 * w)
+        g = -math.radians(goc) * w; co, si = np.cos(g), np.sin(g); u, v = sx - px, sy - py
+        sx, sy = px + u * co - v * si - dx * w, py + u * si + v * co - dy * w
+    sx = np.clip(sx, 0, W - 1.001); sy = np.clip(sy, 0, H - 1.001); x0, y0 = sx.astype(int), sy.astype(int)
+    fx, fy = (sx - x0)[..., None], (sy - y0)[..., None]
+    o = (a[y0, x0] * (1 - fx) + a[y0, x0 + 1] * fx) * (1 - fy) + (a[y0 + 1, x0] * (1 - fx) + a[y0 + 1, x0 + 1] * fx) * fy
+    al = o[..., 3:]; o[..., :3] = np.where(al > .5, o[..., :3] * 255 / np.maximum(al, .5), 0)
+    return Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))
+
+# bo phan cua tung con (toa do trong o 512x512): dao(t, k) tra ve cac phan cho uon(); k = do manh khi bam
+def _ca_loc(t, k):
+    return [(285, 365, 75, 60, 190, 340, (9 + 12 * k) * S1(t * (1 + k)), 0, 0),     # duoi quat
+            (400, 160, 95, 80, 250, 230, (4 + 6 * k) * S1(t, .2), 0, 0),           # dau gat
+            (420, 205, 55, 28, 355, 190, 7 * max(0, S1(t * 2)) + 9 * k, 0, 0),     # ham duoi dop
+            (210, 245, 45, 40, 230, 215, 14 * S1(t * 2, .3), 0, 0),                # vay nguc
+            (115, 160, 70, 70, 200, 250, 4 * S1(t, .55), 0, 0)]                    # vay lung
+def _ran(t, k):
+    return [(272, 170, 110, 135, 262, 345, (6 + 5 * k) * S1(t), 0, 0),             # co lac
+            (300, 112, 72, 55, 262, 170, 8 * S1(t * 2, .15) + 14 * k, 10 * k, 12 * k),  # dau mo
+            (340, 165, 22, 30, 328, 130, 22 * S1(t * 5), 0, 0)]                    # luoi thut
+def _trau(t, k):
+    return [(355, 150, 120, 95, 285, 150, (5 + 4 * k) * S1(t, .1) + 11 * k, 0, 7 * S1(t * 2) + 16 * k),  # dau huc
+            (62, 262, 45, 62, 105, 218, 22 * S1(t * 2, .2), 0, 0),                 # duoi vay
+            (295, 370, 48, 70, 275, 285, -(13 * max(0, S1(t)) + 14 * k), 0, -10 * max(0, S1(t))),  # chan truoc giam
+            (180, 355, 48, 72, 185, 275, 9 * max(0, S1(t, .5)) + 10 * k, 0, 0)]    # chan sau
+def _ca_sau(t, k):
+    ha = max(0, S1(t)) ** 2 * .7 + k                                               # do ha mieng
+    return [(385, 205, 85, 38, 290, 250, -9 * ha + 2, 0, 0),                       # ham tren
+            (375, 292, 80, 30, 285, 265, 8 * ha - 1, 0, 0),                        # ham duoi
+            (250, 108, 95, 48, 105, 175, (6 + 7 * k) * S1(t * (1 + k), .3), 0, 0),  # duoi quat
+            (215, 375, 45, 38, 235, 335, 9 * S1(t, .5), 0, 0)]                     # chan truoc
+
+def mien_tay():
+    to = mo_anh('nguon/mientay-4con.webp')
+    o = [np.asarray(tach_hong(to.crop((i % 2 * 512, i // 2 * 512, i % 2 * 512 + 512, i // 2 * 512 + 512)))).astype(np.float32) for i in range(4)]
+    for a in o: a[..., :3] *= a[..., 3:] / 255
+    def canh(a, dao, rong):
+        al = a[..., 3] > 30; ys, xs = np.nonzero(al); hop = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+        def c(T, t, v, p):
+            sp = uon(a, dao(t, p)).crop(hop)
+            k = rong * min(1, .84 * sp.width / sp.height)
+            tho = 1 + .018 * S1(t)
+            T.dat(sp, .5 + .012 * S1(t, .2), .545 - .016 * S1(t, .25) - .075 * p, k * (1 + .13 * p), goc=1.6 * S1(t, .1) - 5 * p, sx=2 - tho, sy=tho)
+            T.hat(t, 12, (200, 235, 255), -1, hat=7, r=2.8, x0=.14, x1=.86, y0=.55, y1=.93, a=.8)   # giot nuoc ban len
+            if v is not None: T.no(.5, .80, min(.99, v * .95 + .02), (215, 240, 255), 26, hat=13)
+        return c
+    return [canh(a, d, w) for a, d, w in zip(o, (_ca_loc, _ran, _trau, _ca_sau), (.88, .86, .88, .90))]
+
 # ---------- bang tro ----------
 def L(tro, ten): return anh(f'{tro}/lop/{ten}.webp')
 def lay(tro, ten): return mo_anh(f'{tro}/lop/{ten}.webp')
@@ -685,7 +755,7 @@ def canh_tro(tro):
                 vat_chinh(s_('binh'), .68, phu=[(s_('do'), .40, .18), (s_('luc'), .40, .16), (s_('lam'), .40, .18)]), vat_chinh(s_('ma'), .68, phu=[(s_('do'), .40, .18), (s_('luc'), .40, .16), (s_('lam'), .40, .18)])]
     # ---------- cac tro ban ----------
     if tro == 'mientay':
-        return [sinh_vat(ca(tro, x, .68)) for x in ('caloc', 'ran', 'trau', 'casau')]
+        return mien_tay()
     if tro == 'vucsau':
         return [None, sinh_vat(ca('cadev', 'chonma')), sinh_vat(ca('cadev', 'cdungnham')), sinh_vat(ca(tro, 'thuyquai', .75))]
     if tro == 'sanquai':
