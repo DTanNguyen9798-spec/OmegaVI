@@ -5,7 +5,10 @@ const { TRO, DOI_KHANG, phong, hop, cau } = require('./phongcuoc-luat.js'), VONG
 const { MUC_BAN } = require('../live.js'), { hopLuat } = require('../choi.js'), { doc } = require('./mucban.js');
 
 function gan({ store, Err, player, cfg, phongDs = () => null }) {
-  const chon = new Map(), mucBan = doc(store), coBan = tro => Object.hasOwn({ ...MUC_BAN, ...VONG.MUC }, tro);
+  const chon = new Map(), mucBan = doc(store);
+  // Tro co ban choi chung mo tu sanh: Xoc Dia va cac vong chung. Roulette, Baccarat, Rong Ho, Sicbo mo tu sanh la choi rieng (tran CUOC_MAX);
+  // muc cua ban Casino Live (MUC_BAN) la chuyen cua Casino Live, phong chon o sanh khong chan sang do
+  const coBan = tro => tro === 'xocdia' || Object.hasOwn(VONG.MUC, tro);
   const sanh = hopLuat('SANH');
   // Danh sach phong cua tro voi nguoi da dang nhap (ban chung thi theo muc ban)
   const ds = tro => { const c = cfg().sanh?.[tro]; return phong(tro, { ban: coBan(tro) ? mucBan(tro) : undefined, rieng: c && !hopLuat('kiemSanh')(tro, c) ? Object.values(c).flat() : undefined, SANH: sanh, chung: true }); };
@@ -32,19 +35,20 @@ function gan({ store, Err, player, cfg, phongDs = () => null }) {
     boc(all) {
       boc(all, 'POST /api/choi', (c, pid) => {
         const { tro, ma, cuoc } = c.body;
-        if (!cuoc || typeof cuoc !== 'object' || cuoc.viec !== undefined && cuoc.viec !== 'mo') return; // nuoc trong van da mo, ban ca
+        // nuoc trong van da mo (tru lan dat them cua Tai Xiu Hai Nhip, co muc rieng) va ban ca: bo qua
+        if (!cuoc || typeof cuoc !== 'object' || cuoc.viec !== undefined && cuoc.viec !== 'mo' && !(tro === 'hainhip' && cuoc.viec === 'them')) return;
         if (typeof ma === 'string' && store.q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(pid, ma)) return;
         kiem(pid, tro, cuoc);
       });
       boc(all, 'POST /api/live/dat', (c, pid) => {
         const { ban, van, ma, cua } = c.body;
-        if (!cua || typeof cua !== 'object' || typeof ma !== 'string' || store.q('SELECT 1 FROM lv_lenh WHERE pid = ? AND ma = ?').get(pid, ma)) return;
+        if (!coBan(ban) || !cua || typeof cua !== 'object' || typeof ma !== 'string' || store.q('SELECT 1 FROM lv_lenh WHERE pid = ? AND ma = ?').get(pid, ma)) return;
         const da = Number.isSafeInteger(van) && typeof ban === 'string' ? store.q('SELECT dat FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').get(van, ban, pid)?.dat ?? 0 : 0;
         kiem(pid, ban, { cua }, da);
       });
       boc(all, 'POST /api/phong/vao', (c, pid) => kiem(pid, c.body.tro, { muc: c.body.muc }));
     },
-    file: p => p === '/dev/phongcuoc-luat.js' || p === '/dev/phongcuoc-web.js' ? p.slice(1) : null,
+    file: p => p === '/dev/phongcuoc-luat.js' || p === '/dev/phongcuoc-web.js' ? p.slice(1) : /^\/dev\/chuga\/ban\/[a-z]+-[a-z0-9]+\.webp$/.test(p) ? 'assets/generated' + p.slice(4) : null, // dai hinh dai dien ban
     html: (f, d) => f === 'index.html' ? d.replace('</body>', '<script src="/dev/phongcuoc-luat.js"></script><script src="/dev/phongcuoc-web.js"></script></body>') : d,
   };
 }
