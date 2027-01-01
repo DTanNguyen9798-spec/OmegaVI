@@ -10,7 +10,7 @@ const TRO = { id: 'bosslon', name: 'Boss Lớn' };
 const THU_MUC = 'assets/generated/boss';
 const HINH = fs.readdirSync(path.join(__dirname, '..', THU_MUC)).filter(f => /\.(webp|json)$/.test(f)); // json: luoi boss (boss-gl.js)
 // Ma trinh duyet cua Boss Lon theo thu tu nap: tep nao co trong kho thi phuc vu va chen vao trang (may ve va luoi boss do phan khac them)
-const MA = ['phong-boss', 'boss-gl', 'boss-cu-1', 'boss-cu-2', 'boss-cu-3', 'boss-v3-may', 'bosslon'].filter(n => fs.existsSync(path.join(__dirname, `${n}.js`)));
+const MA = ['phong-boss', 'boss-gl', 'boss-cu-1', 'boss-cu-2', 'boss-cu-3', 'boss-v3-may', 'boss-v3-sv', 'bosslon'].filter(n => fs.existsSync(path.join(__dirname, `${n}.js`)));
 const SCRIPT = MA.map(n => `<script src="/dev/${n}.js"></script>`).join('');
 // Bang quan tri (g/tile.js bangThem) tim hinh loai theo id: assets/generated/<thu>/lop/<id>.webp. Boss khong co lop/ rieng: tro duong dan do ve tep chinh cua loai.
 const LOP = Object.fromEntries(BOSS_LOAI.map(f => [`assets/generated/boss/lop/${f.id}.webp`, `assets/generated/${f.nguon}`]));
