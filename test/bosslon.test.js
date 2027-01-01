@@ -143,8 +143,8 @@ function veBang(muc) {
 test('bảng boss theo tile(): mức chung 95,5 và khuyến mãi 90 đều hiện đúng ở dòng nhắc và từng boss', () => {
   const vi = (x, n = 3) => x.toLocaleString('vi-VN', { maximumFractionDigits: n });
   const chung = veBang(955), km = veBang(900);
-  assert.match(chung, /Tỉ lệ trả lý thuyết 95,5%\./); assert.doesNotMatch(chung, /Tỉ lệ trả lý thuyết 90%/);
-  assert.match(km, /Tỉ lệ trả lý thuyết 90%\./); assert.doesNotMatch(km, /95,5%/);
+  assert.match(chung, /viên được bốc thăm là 95,5%, đó không phải tỉ lệ thực tế/); assert.match(chung, /thực tế thấp hơn 95,5%/); assert.doesNotMatch(chung, /bốc thăm là 90%/);
+  assert.match(km, /viên được bốc thăm là 90%, đó không phải tỉ lệ thực tế/); assert.match(km, /thực tế thấp hơn 90%/); assert.doesNotMatch(km, /95,5%/);
   for (const f of BOSS_LOAI) {
     // Cong thuc nhu may chu: luChet = tile * 1000 / he so, hien theo luChet / 1e4
     assert.ok(km.includes(`mỗi phát ${vi(900 * 1000 / f.m / 1e4)}%`), `${f.id} khuyến mãi`);
