@@ -1,6 +1,7 @@
 // Boss Lon: moi loai ba dai khung that (di >= 48, trung don >= 20, bi ha >= 30), khop bang DAI cua client, khung khac nhau, nhe de tai tung con
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const { BOSS_LOAI } = require('../dev/boss-lon.js');
+const CU = BOSS_LOAI.filter(f => !f.moi); // 9 boss moi ve bang luoi (dev/boss-gl.js), khong co dai khung
 const R = path.join(__dirname, '..'), B = path.join(R, 'assets/generated/boss');
 const client = () => {
   const win = {};
@@ -19,7 +20,7 @@ const CAN = { di: 48, dau: 20, ha: 30 };
 test('11 boss đều có dải đi, trúng đòn, bị hạ đủ khung và đúng cỡ ảnh; mỗi con khoảng 1 MB', () => {
   const { DAI, KIEU } = client();
   assert.equal(Object.keys(DAI).length, 11);
-  for (const f of BOSS_LOAI) {
+  for (const f of CU) {
     const ten = f.id.slice(4); assert.ok(DAI[ten] && KIEU[ten], ten);
     let tong = 0;
     for (const [k, it] of Object.entries(CAN)) {

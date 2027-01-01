@@ -51,7 +51,7 @@ test('bảng loài trên client y hệt dev/boss-lon.js; hệ số, trọng số
   assert.deepEqual(bang.map(chot), BOSS_LOAI.map(chot));
   for (const f of BOSS_LOAI) assert.ok(Math.abs(bossRtp(f.m) - 0.955) < 1e-12, f.id);
   assert.equal(BOSS_LU_RTP, 955);
-  assert.deepEqual(BOSS_LOAI.map(f => f.m), [200, 300, 400, 600, 700, 800, 1000, 1200, 1500, 2000, 3000]); // thưởng cao hơn loài cao nhất của Mẻ Lưới (150), tăng dần
+  assert.deepEqual(BOSS_LOAI.map(f => f.m), [200, 300, 400, 450, 500, 550, 600, 650, 700, 800, 850, 900, 1000, 1000, 1200, 1300, 1500, 1600, 2000, 3000]); // thưởng cao hơn loài cao nhất của Mẻ Lưới (150), tăng dần
   for (const f of BOSS_LOAI) assert.ok(bossXacSuat(f.m) < bossXacSuat(150), f.id);
 });
 
@@ -97,8 +97,10 @@ test('máy chủ rút: trừ đúng tiền phát trúng, trả đúng hệ số,
   const ti = JSON.parse(L('(() => { luVg = "bosslon"; try { return JSON.stringify(luLoai().map(luChet)); } finally { luVg = "luoi"; } })()'));
   const he = Object.fromEntries(BOSS_LOAI.map(f => [f.id, f.m]));
   const choi = async cuoc => { const r = await goi('api/choi', { uid: st.user.id, ver, ma: `bosslon-test-${String(++so).padStart(8, '0')}`, tro: 'bosslon', cuoc }); if (r.st === 200) ver = r.json.ver; return r; };
-  const dan = Array.from({ length: 30 }, (_, k) => [100, BOSS_LOAI[k % BOSS_LOAI.length].id, 0]);
-  const r = await choi({ viec: 'ban', ti, hu: null, dan });
+  // Moi vien phai kem ma boss dang o phong san: dung mot boss that cua phong Sanh Thuong
+  const phong = app.boss.phong('thuong'); phong.nhip(); const boss = phong.chup().con[0];
+  const dan = Array.from({ length: 30 }, () => [100, boss.id, 0]);
+  const r = await choi({ viec: 'ban', ti, hu: null, dan, con: dan.map(() => boss.cid) });
   assert.equal(r.st, 200, r.chu);
   for (const [j, win] of r.json.kq.trung) assert.equal(win, 100 * he[dan[j][1]]);
   assert.equal(r.json.dat, 3000);
