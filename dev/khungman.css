@@ -32,6 +32,7 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
   #dlg.g-vongquay:not(#_) #body{display:grid;grid-template-columns:auto minmax(0,480px);grid-auto-rows:min-content;justify-content:center;align-content:center;column-gap:56px;min-height:calc(100dvh - 100px)}
   #dlg.g-vongquay:not(#_) #body>*{grid-column:2;min-width:0}
   #dlg.g-vongquay:not(#_) #body>.vq-khung{grid-column:1;grid-row:1/span 12;align-self:center}
+  #dlg.g-vongquay:not(#_) .vq-khung{overflow:clip;overflow-clip-margin:12px}
   #dlg.g-vongquay:not(#_) .vq-banh{--w:min(calc(100dvh - 165px),46vw,820px);margin:0}
 
   /* Cào Thẻ: thẻ to bên trái */
@@ -145,4 +146,27 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
   #dlg.g-duathu.bc-vong:not(#_) .dt-san{height:calc(100dvh - 156px)}
   /* Lô Tô: bảng người lên đầu cột phải, chừa nút chat và đóng */
   #dlg.g-loto.bc-vong:not(#_) #body .bc-ban{grid-area:1/2;align-self:start;margin:0 92px 0 0}
+}
+
+/* ===== Vừa một màn (01/01/2027): 1366x768, 1900x900, 390x844 không phải cuộn. Bảng hệ số dưới bàn đã chuyển vào nút Luật (dev/nutluat.js) ===== */
+@media(min-width:900px) and (min-height:501px) and (min-aspect-ratio:1/1){
+  #dlg.g-thabi:not(#_) #body>#pegs{height:calc(100dvh - var(--db,0px) - 44px)}
+  #dlg.g-vongquay:not(#_) #body{min-height:0}
+  #dlg.g-vongquay:not(#_) .vq-khung{overflow:clip;overflow-clip-margin:12px}
+  #dlg.g-vongquay:not(#_) .vq-banh{--w:min(calc(100dvh - var(--db,0px) - 120px),46vw,820px)}
+  #dlg.g-xidach:not(#_) #body .xdban{height:clamp(300px,100dvh - 400px,560px)}
+  #dlg.pb.bb.g-tienlen:not(#_) #body>.tl-felt{height:clamp(264px,100dvh - 420px,400px)}
+  #dlg.pb.bb.g-tienlen:not(#_) .pb-ds ul{max-height:54px}
+  #dlg.pb.bb.g-tienlen:not(#_) #body>#pb-rieng{position:absolute;right:14px;bottom:12px;z-index:4}
+}
+@media(orientation:portrait) and (max-width:600px){
+  #dlg.g-poker:not(#_) #body{min-height:calc(100dvh - var(--db,0px) - 40px)}
+  :is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) .qy .qy-board:not(#_){max-width:min(100%,clamp(250px,100dvh - var(--db,0px) - 505px,400px))}
+  #dlg.g-sicbo.bc-chung:not(#_) .table.sbtable{--k:clamp(.36,calc((100dvh - var(--db,0px) - 760px)/204px),1.2)}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbgrid .sbdoor{min-height:44px}
+}
+@media(orientation:portrait) and (max-width:600px) and (max-height:880px){
+  #dlg.g-baucua.bc-chung:not(#_) .vls .tk{display:none}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.vls{margin:2px 0 0}
+  #dlg.g-xocdia:not(#_) #body>.cs-cam{margin-top:0}
 }

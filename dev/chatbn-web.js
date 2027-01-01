@@ -75,7 +75,7 @@
   function choNut() {
     if (nut.hidden) return;
     const xt = dlg.querySelector('.xt-nut'), sauXt = xt && !xt.hidden ? xt.offsetLeft + xt.offsetWidth + 6 : 0;
-    const cho = [['left', 11, 11], ['left', sauXt, 11], ['right', 57, 11], ['right', 105, 11], ['left', 11, 57], ['right', 11, 57]].filter(x => x[1]);
+    const cho = [['left', 11, 11], ['left', sauXt, 11], ['right', 57, 11], ['right', 105, 11], ['left', 11, 57], ['right', 11, 57], ['right', 47, 54], ['left', 58, 57], ['left', 11, 103], ['right', 11, 103]].filter(x => x[1]);
     const vuong = () => {
       const r = nut.getBoundingClientRect();
       return [...dlg.querySelectorAll('button,input,select,label,a,h2,h3,p,b,small,[role=button]')].some(x => {
