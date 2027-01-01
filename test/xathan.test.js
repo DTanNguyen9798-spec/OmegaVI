@@ -141,7 +141,10 @@ test('dải khung: đủ số khung theo loại, đúng kích thước, chỉ c�
   assert.deepEqual([co('xu'), co('chum-xu'), co('cot')], [[96 * 6, 96], [208 * 8, 208], [192 * 5, 544]]); // dot 3: xu 6 khung, chum xu 8 khung, cot sang 5 khung
   // Tep hinh nao cung duoc goi ten trong ma hoac kieu cua tro (dai trung don 'h' va ha 'x' goi theo ten dai bay): khong bo sot tam nao
   const chu = ma + fs.readFileSync(path.join(R, 'dev/xathan.css'), 'utf8');
+  // rua, ho, coc, rong: khong con tren san Xa Than, giu tep vi Boss Lon (dev/boss-lon.js, truong nguon) van dung
+  const bossLon = fs.readFileSync(path.join(R, 'dev/boss-lon.js'), 'utf8');
   for (const f of fs.readdirSync(path.join(R, 'assets/generated/xathan'))) {
+    if (bossLon.includes(`'xathan/${f}'`)) continue;
     const n = f.replace('.webp', ''), goc = dai[n] && loai.find(l => n === l + 'h' || n === l + 'x') || n;
     assert.ok([`'${goc}'`, `/${goc}.webp`].some(q => chu.includes(q)), f);
   }
