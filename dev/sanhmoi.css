@@ -148,6 +148,7 @@ html.sm body .bottom nav:not(#_){flex:0 1 720px}
   html.sm .sm-noi>.banner:not(#_){height:96px}
   html.sm .sm-noi>.banner strong{font-size:16px}
   html.sm .sm-noi>.banner .sl>span:not(.tile3d){font-size:11px}
+  html.sm .sm-noi>.banner strong{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(13px,3.9vw,16px)}
   html.sm .sm-noi>.mp-hu:not(#_){max-width:175px;padding-top:8px}
   html.sm .sm-noi>.mp-hu:not(#_) b{font-size:17px}
   html.sm .sm-noi>.mp-hu small{font-size:8px}
