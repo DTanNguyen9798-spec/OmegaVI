@@ -18,10 +18,10 @@
   // Kim Phuong (bay ngang). Xem mythuat/boss2/CHUYEN-DONG.md. Moi canh la MOT dai cong 3 chieu (canh3): dap xuong nhanh, nang len cham, goc dap lay tre dan tu vai ra ngon;
   // luc nang thi co sai canh, khep long, ngon ru xuong; luc dap thi vuon dai, quat ve truoc, mep sau van len. Than nang len khi dap; dau giu vung; chan, duoi keo theo
   const { canh3, nhip } = BOSS_GL, kp = {};
-  const KP_GAN = canh3({ vai: [400, 335], X: [.95, .3], A: [.1, -1], B: [.3, .42], nghi: 66, dai: 470 }), KP_XA = canh3({ vai: [345, 292], X: [.93, .2], A: [.12, -1], B: [-.92, .2], nghi: 50, dai: 420, truoc: -1, sang: .05 });
-  const vo = (v, o) => { const { p, a, g, h, tre, giua, bien, quet } = kp, u = p - .03 * tre - (.145 * v) * (.55 + .45 * v), c = nhip(u), len = .5 - .5 * Math.sin(c - .35), l2 = len * len;
-    o[0] = giua + (bien * (.82 + .3 * v)) * a * Math.cos(c) - 12 * l2 * v * v + 12 * g * v - 8 * h * (1 - v); o[1] = 1.04 - .3 * l2 * (.3 + .7 * v) + .05 * g; o[2] = (.1 * l2 - quet * (.5 - .5 * Math.cos(c))) * v; o[3] = (-20 * Math.sin(c)) * v; o[4] = 1 - .2 * l2 * v; };
-  CU.kimphuong = (b, X, S, D, V) => { const p = b.p, g = b.g, h = b.h, a = 1 + .12 * b.n(1), c0 = nhip(p);
+  const KP_GAN = canh3({ vai: [400, 335], X: [.95, .3], A: [.1, -1], B: [.3, .42], nghi: 66, dai: 470, vom: 105, giua: [80, 235, 130] }), KP_XA = canh3({ vai: [345, 292], X: [.93, .2], A: [.12, -1], B: [-.92, .2], nghi: 50, dai: 420, truoc: -1, sang: .05, vom: 48, giua: [-75, -75, 115] });
+  const vo = (v, o) => { const { p, a, g, h, tre, giua, bien, quet } = kp, u = p - .03 * tre - (.125 * v) * (.55 + .45 * v), c = nhip(u, .2), len = .5 - .5 * Math.sin(c - .35), l2 = len * len;
+    o[0] = giua + (bien * (.82 + .3 * v)) * a * Math.cos(c) - 12 * l2 * v * v + 12 * g * v - 8 * h * (1 - v); o[1] = 1.04 - l2 * (.08 + .62 * v * v) + .05 * g; o[2] = (.1 * l2 - quet * (.5 - .5 * Math.cos(c))) * v; o[3] = (-20 * Math.sin(c)) * v; o[4] = 1 - .2 * l2 * v; };
+  CU.kimphuong = (b, X, S, D, V) => { const p = b.p, g = b.g, h = b.h, a = 1 + .12 * b.n(1), c0 = nhip(p, .2);
     Object.assign(kp, { p, a, g, h, tre: 0, giua: 23, bien: 61, quet: .5 }); V('g', KP_GAN(vo)); Object.assign(kp, { tre: 1, giua: 14, bien: 47, quet: .1 }); V('x', KP_XA(vo));
     // duoi: song chay lien tuc goc -> ngon, cong them luc keo theo nhip nhun cua than (tre theo s); moi chiec mot pha, mot nhip phu rieng
     const duoi = [['da', 30, .1, .7], ['db', 35, .16, .55], ['dc', 35, .24, .5], ['dd', 31, .34, .55], ['de', 28, .44, .65], ['df', 24, .54, .7], ['dg', 20, .62, .8]];
@@ -42,6 +42,6 @@
     X('tho', 0, 1 + .09 * sin(p - .2) + .06 * g, 1 + .09 * sin(p - .2) + .06 * g); S('mao', 5, 10, .004, .02, 3 * p); X('dau', 5 * sin(p * .5 - .1) + 4 * b.n(2) + 9 * h + 4 * b.r, 1 + .07 * duong(g), 1 + .07 * duong(g), 0, 6 * sin(p - .3) - 10 * duong(g));
     X('nguc', 0, 1 + .025 * sin(p - .15) + .03 * g, 1 + .03 * sin(p - .1)); X('chan', 6 * sin(p - .35) - 8 * h, 1, 1, 0, -9 * duong(g) + 5 * sin(p - .3));
     X('than', 2.2 * sin(p * .5) + 5 * b.r + 3 * h, 1, 1, 0, 24 * (.5 - dap(p - .07))); };
-  LOAI.kimphuong = { nhip: .85, don: 8, nut: [1, .5, .12], tan: [1, .85, .3] };
+  LOAI.kimphuong = { nhip: .55, don: 8, nut: [1, .5, .12], tan: [1, .85, .3] };
   LOAI.bangphuong = { nhip: .8, don: 8, nut: [.65, .9, 1], tan: [.6, .9, 1] };
 })();
