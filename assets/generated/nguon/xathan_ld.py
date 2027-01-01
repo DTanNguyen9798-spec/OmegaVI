@@ -1,11 +1,11 @@
 # Phuong Hoang Lua (ldphuong, boss he so 300) cua tro Xa Than, chi DEV. Dung tu hai tam chu du an gui trong boss/:
-#   phuong-hoang-01.webp          vong bay that (tu the canh nang, ngang, ha) -> xathan/ldphuong.webp   48 khung
-#   phuong-hoang-khung-hinh.webp  tu the trung don, lon nguoc, roi          -> ldphuongh.webp 20 khung, ldphuongx.webp 30 khung
+#   phuong-hoang-01.webp          vong bay that (tu the canh nang, ngang, ha) -> xathan/ldphuong.webp   72 khung
+#   phuong-hoang-khung-hinh.webp  tu the trung don, lon nguoc, roi          -> ldphuongh.webp 35 khung, ldphuongx.webp 30 khung
 # Khung giua hai tu the noi suy theo dong quang (DIS). O co dau sao (o thu 8 cua ca hai tam) khong dung. Chay: python3 xathan_ld.py
 import os
 import cv2, numpy as np
 from PIL import Image
-from xathan_chim import A, RA, ghi, muot, chong, luoi_ve
+from xathan_chim import A, RA, ghi, muot, chong, luoi_ve, luu, hieu_trung
 
 def o_(ten):
     a = np.array(Image.open(os.path.join(A, 'boss', ten)).convert('RGBA')).astype(np.float32); h, w = a.shape[0] // 2, a.shape[1] // 4
@@ -63,12 +63,12 @@ def mat_na(diem):
     m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.int32([(x + 24, y + 24) for x, y in diem])], 1, cv2.LINE_AA); return cv2.GaussianBlur(m, (0, 0), .8)[..., None]
 GAN = [(126, 196), (140, 178), (160, 150), (178, 108), (196, 96), (226, 40), (262, 36), (290, 62), (310, 78), (306, 118), (286, 142), (276, 162), (252, 184), (222, 204), (188, 220), (164, 214), (142, 206)]
 XA = [(44, 50), (112, 40), (134, 78), (146, 106), (140, 128), (156, 166), (156, 180), (142, 188), (126, 184), (112, 170), (104, 162), (88, 156), (72, 126), (52, 94)]
-def canh(a, px, py, ph, nghieng, toi=.75):
+def canh(a, px, py, ph, nghieng, toi=.15):
     """px, py: khop vai; ph: pha vo; nghieng: be rong canh khi nam ngang"""
     b = 8; ys, xs = np.nonzero(a[..., 3] > 8)
     gx, gy = np.meshgrid(np.arange(xs.min() - 2, xs.max() + b + 2, b, np.float32), np.arange(ys.min() - 2, ys.max() + b + 2, b, np.float32))
     h = py - gy; d = np.clip(h / 150, 0, 1.2); p = ph  # ngon canh tre pha
-    c = np.cos(p + .3 * np.sin(p)); s = np.where(c > -.12, 1, -1) * (.34 + np.where(c > -.12, .66, .55) * np.abs(c + .12) ** .7); s = np.clip(s, -.9, 1.02)
+    c = np.cos(p - .28 * np.sin(p)); s = .14 + .88 * np.tanh(1.1 * c) / np.tanh(1.1)  # gan nhu hinh sin: khong dung lai o dinh hay day, khong nhay qua tu the nam ngang
     # khong dung lai o tu the canh nam ngang (mong nhu la): di qua that nhanh
     s = 1 - (1 - s) * muot(h, -4, 30); det = 1 - np.abs(np.clip(s, -1, 1))
     DX = gx + h * det * .3 - h * toi * np.clip(-s, 0, 1); DY = py - h * s + (gx - px - .75 * h) * nghieng * det * muot(h, 0, 40)
@@ -81,24 +81,24 @@ def vong_bay():
     goc_vai = lambda x, y, r: (1 - muot(np.hypot((xx - x) / 1.5, yy - y), r * .6, r))[..., None]  # goc canh van o lai tren than: canh ha xuong khong ho vet cat
     than = than + gan * goc_vai(184, 228, 30) + xa * goc_vai(160, 198, 20) * (1 - gan[..., 3:] / 255)
     ra = []
-    for k in range(48):
-        ph = 2 * np.pi * k / 48 * 2  # 48 khung = hai nhip vo, nhip sau lua va chan khac nhip truoc
+    for k in range(72):
+        ph = 2 * np.pi * k / 72 * 2  # 72 khung = hai nhip vo, nhip sau lua va chan khac nhip truoc
         f = np.zeros_like(goc)
-        o = canh(xa, 158, 198, ph - .2, .5, .25); o[..., :3] *= .92; chong(f, o)
-        chong(f, song(than, ph + .8 + np.pi * k / 48, 1))
+        o = canh(xa, 158, 198, ph - .2, .5, .05); o[..., :3] *= .92; chong(f, o)
+        chong(f, song(than, ph + .8 + np.pi * k / 72, 1))
         chong(f, canh(gan, 174, 228, ph, .75))
-        M = np.float32([[1, 0, 0], [0, 1, 7 * np.sin(ph - .5) + 2 * np.sin(2 * np.pi * k / 48)]])
+        M = np.float32([[1, 0, 0], [0, 1, 7 * np.sin(ph - .5) + 2 * np.sin(2 * np.pi * k / 72)]])
         ra.append(cv2.warpAffine(f, M, (W, H)))
     return ra
 
 def trung():
     d = don_
-    ra = noi([bay[0], d[0], d[4], d[5], d[6], bay[5], bay[0]], 20, False)
+    ra = noi([bay[0], d[0], d[4], d[5], d[6], bay[5], bay[0]], 35, False)
     for k, f in enumerate(ra):
-        u = k / 19; e = (1 - u) * min(1, u * 8)
-        M = cv2.getRotationMatrix2D((W * .4, H * .5), -13 * e * np.sin(u * 11), 1); M[0, 2] += 12 * e
-        ra[k] = cv2.warpAffine(f, M, (W, H))
-    return ra
+        u = k / 34; e = (1 - u) * min(1, (k + 1) / 3)
+        M = cv2.getRotationMatrix2D((W * .4, H * .5), -15 * e * np.sin(u * 17), 1 + .04 * e * np.cos(u * 23)); M[0, 2] += 14 * e; M[1, 2] += 5 * e * np.sin(u * 29)
+        ra[k] = cv2.warpAffine(song(f, u * 12, e), M, (W, H))
+    return hieu_trung(ra, (W * .45, H * .47), 1.4)
 
 def xoay(f, goc, dy=0, co=1.):
     M = cv2.getRotationMatrix2D((W * .48, H * .5), goc, co); M[1, 2] += dy
@@ -133,10 +133,10 @@ def dai(ten, ks, cot, ow, oh, q):
     for i, f in enumerate(ks):
         g = cv2.resize(f[24:-24, 24:-24], (ow, oh), interpolation=cv2.INTER_AREA); al = np.clip(g[..., 3:], 0, 255)
         to.paste(Image.fromarray(np.dstack([np.clip(g[..., :3] * 255 / np.maximum(al, 1), 0, 255), al]).round().astype(np.uint8)), (i % cot * ow, i // cot * oh))
-    p = os.path.join(RA, ten + '.webp'); to.save(p, quality=q, method=5, alpha_quality=75); print(ten, len(ks), 'khung', os.path.getsize(p) // 1024, 'KB')
+    luu(to, ten, cot, len(ks), ow, oh, q, 55)
 
-OW, OH = 302, 340  # cung ti le o 336 x 378 cua hinh goc (bang LU_ANH trong g/luoi.js khong phai doi kich thuoc)
-dai('ldphuong', vong_bay(), 8, OW, OH, 64)
-dai('ldphuongh', trung(), 5, OW, OH, 66)
-dai('ldphuongx', ha(), 6, OW, OH, 64)
-ghi({'ldphuong': [8, 48, 30, OW, OH, .9, .7], 'ldphuongh': [5, 20, 30, OW, OH], 'ldphuongx': [6, 30, 30, OW, OH]})
+OW, OH = 276, 311  # cung ti le o 336 x 378 cua hinh goc (bang LU_ANH trong g/luoi.js khong phai doi kich thuoc)
+dai('ldphuong', vong_bay(), 9, OW, OH, 42)
+dai('ldphuongh', trung(), 7, OW, OH, 46)
+dai('ldphuongx', ha(), 6, OW, OH, 48)
+ghi({'ldphuong': [9, 72, 45, OW, OH, .9, .7], 'ldphuongh': [7, 35, 45, OW, OH], 'ldphuongx': [6, 30, 30, OW, OH]})

@@ -12,7 +12,9 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
 #xth-msg{position:absolute;left:50%;bottom:22%;translate:-50% 0;width:max-content;max-width:calc(100% - 20px);pointer-events:none;font-weight:700;padding:6px 14px;border-radius:16px;background:#12032ecc;border:2px solid #ffc62e}
 #xth-msg:empty{display:none}
 .xth-thanh{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
-.xth-mucs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.xth-muc{display:flex;align-items:center;gap:4px}
+.xth-muc output{min-width:62px;text-align:center;font-weight:900;font-size:18px;color:#ffd83a;padding:6px 4px;border-radius:12px;background:#12032e;border:2px solid #e0a028;font-variant-numeric:tabular-nums}
+.xth-thanh .xth-muc button{font-size:24px;line-height:1;border-radius:50%;width:44px;padding:0}
 .xth-thanh button{min-height:40px;min-width:44px;padding:4px 10px;border-radius:14px;border:2px solid #e0a028;background:linear-gradient(#5a1a7a,#2a0648);color:#ffe9b0;font:inherit;font-weight:800;cursor:pointer}
 .xth-thanh button[aria-pressed=true]{background:linear-gradient(#ffe27a,#ff8a1a);color:#3a0c00;border-color:#fff6c0}
 .xth-kys{display:flex;gap:6px}
@@ -37,7 +39,7 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
   dialog.xth-dlg{height:100dvh;max-height:100dvh;width:100vw;max-width:100vw;padding:4px;border-radius:12px;border-width:2px}
   .xth{gap:3px}.xth h2{display:none}
   .xth-hud{font-size:11px;margin:0 44px;flex-wrap:nowrap}.xth-hud b{font-size:13px}
-  .xth-thanh{flex-wrap:nowrap;gap:4px}.xth-mucs{flex-wrap:nowrap;gap:2px}
+  .xth-thanh{flex-wrap:nowrap;gap:4px}.xth-muc{gap:3px}.xth-muc output{font-size:13px;min-width:42px;padding:4px 2px}.xth-thanh .xth-muc button{width:34px;font-size:19px}
   .xth-thanh button{min-height:34px;min-width:36px;padding:2px 7px;font-size:12px;border-radius:10px;white-space:nowrap}
   .xth-hud img{width:13px;height:13px;margin-right:2px}
   .xth-kys{gap:3px}.xth-thanh button.xth-ky{width:44px;min-height:34px;padding:1px}.xth-thanh button.xth-ky img{width:24px;height:24px}.xth-ky span{display:none}
@@ -45,6 +47,5 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
 @media(max-width:560px){
   dialog.xth-dlg{height:98dvh;max-height:98dvh;padding:6px}
   .xth-hud{font-size:11.5px;gap:3px}.xth-hud span{padding:1px 7px}.xth-hud b{font-size:13.5px}
-  .xth-mucs{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
   .xth-thanh button{min-height:38px;font-size:13px}
 }

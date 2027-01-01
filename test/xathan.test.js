@@ -130,10 +130,13 @@ test('dải khung: đủ số khung theo loại, đúng kích thước, chỉ c�
   for (const n of loai) {
     assert.ok(n === 'phuong' || n === 'ldphuong' || n.startsWith('c-'), `${n}: tren san chi co chim`);
     const boss = BOSS.includes(n);
-    for (const [duoi, can] of boss ? [['', 48], ['h', 20], ['x', 30]] : [['', 30], ['h', 10]]) {
+    for (const [duoi, can] of boss ? [['', 72], ['h', 35], ['x', 30]] : [['', 48], ['h', 25]]) {
       const muc = dai[n + duoi]; assert.ok(muc, n + duoi); const [cot, so, , w, h] = muc;
       assert.ok(so >= can, `${n + duoi}: ${so} khung, can ${can}`);
       assert.deepEqual(co(n + duoi), [w * cot, h * Math.ceil(so / cot)], n + duoi);
+      // Ban nhe cho dien thoai, may yeu: du khung, cung so cot, o bang 65%
+      const [wn, hn] = co('nhe/' + n + duoi), hang = Math.ceil(so / cot);
+      assert.ok(Math.abs(wn / cot - w * .65) <= .5 && Math.abs(hn / hang - h * .65) <= .5, `nhe/${n + duoi}: ${wn}x${hn}`);
     }
   }
   assert.equal(Object.keys(dai).length, loai.length * 2 + BOSS.length);
@@ -145,6 +148,7 @@ test('dải khung: đủ số khung theo loại, đúng kích thước, chỉ c�
   const bossLon = fs.readFileSync(path.join(R, 'dev/boss-lon.js'), 'utf8');
   for (const f of fs.readdirSync(path.join(R, 'assets/generated/xathan'))) {
     if (bossLon.includes(`'xathan/${f}'`)) continue;
+    if (f === 'nhe') { for (const g of fs.readdirSync(path.join(R, 'assets/generated/xathan/nhe'))) assert.ok(dai[g.replace('.webp', '')], 'nhe/' + g); continue; }
     const n = f.replace('.webp', ''), goc = dai[n] && loai.find(l => n === l + 'h' || n === l + 'x') || n;
     assert.ok([`'${goc}'`, `/${goc}.webp`].some(q => chu.includes(q)), f);
   }
@@ -167,4 +171,14 @@ test('Chrome: các khung trong mỗi dải khác nhau thật', async t => {
     return loi;
   }, dai);
   assert.deepEqual(loi, []);
+});
+
+test('đạn và nhịp bắn chậm 25%; mức đạn chỉnh bằng nút − +, súng không đổi theo mức; máy chơi cùng không đụng chip', () => {
+  const ma = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8');
+  assert.match(ma, /const CHAM = \.75;/);
+  assert.match(ma, /LU_BAN\.toc \* LU_NHANH \* CHAM/); assert.match(ma, /LU_BAN\.gap \/ 1000 \/ CHAM/);
+  assert.match(ma, /data-doi-muc="-1"/); assert.match(ma, /data-doi-muc="1"/); assert.doesNotMatch(ma, /data-muc=|o\.cap\(\)/);
+  // Khoi ma may choi cung khong goi duong gui dan, khong sua so chip dang giu
+  const khoi = ma.slice(ma.indexOf('function xepMay'), ma.indexOf('// ---- Vong ve ----'));
+  assert.ok(khoi.length > 500); assert.doesNotMatch(khoi, /trungTen|henGui|guiLoat|choiMayChu|hang\.push|treo|bay [+-]=|w\.chip|w\.live/);
 });

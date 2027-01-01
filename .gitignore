@@ -9,3 +9,4 @@ coverage/
 *.log
 data/
 may-chu.env
+assets/generated/nguon/.xathan.lock
