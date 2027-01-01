@@ -20,8 +20,8 @@
 
   const than = tao('div', 'sm-than'), chao = tao('div', 'sm-chao'), cot = tao('div', 'sm-cot'), noi = tao('div', 'sm-noi'), ke = tao('div', 'sm-ke');
   const dai = tao('div', 'sm-thang'), chay = tao('div', 'sm-chay'), dong = tao('div', 'sm-dong');
-  // Nhan vat don khach: hinh chu du an gui (assets/generated/chuga), chi co o DEV
-  chao.innerHTML = '<p class="sm-loi"></p><div class="sm-nguoi"><img src="dev/chuga/chia-aodai.webp" alt="" draggable="false"></div><button type="button" class="sm-logo" data-game="luoi" aria-label="Mẻ Lưới Đầy"><img src="dev/chuga/logo-me-luoi.webp" alt="" draggable="false"></button>';
+  // O moi vao ban: chu moi va logo, khong hinh nguoi (chu du an bao bo)
+  chao.innerHTML = '<p class="sm-loi"></p><button type="button" class="sm-logo" data-game="luoi" aria-label="Mẻ Lưới Đầy"><img src="dev/chuga/logo-me-luoi.webp" alt="" draggable="false"></button>';
   chao.querySelector('.sm-loi').textContent = MOI;
   const LOAI = { all: '✦', dice: '⚄', card: '♠', reel: '7', table: '◎', fun: '★' };
   cot.setAttribute('role', 'group'); cot.setAttribute('aria-label', 'Thể loại');

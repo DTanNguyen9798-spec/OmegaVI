@@ -30,10 +30,8 @@ html.sm .sm-than{flex:1;min-height:0;display:grid;gap:8px;grid-template-columns:
 html.sm .sm-chao{grid-area:chao;position:relative;min-height:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1.5px solid #ffc62e88;background:radial-gradient(circle at 50% 30%,#8a35b8,#2a0a5c 70%,#12042f)}
 html.sm .sm-chao:before{content:'';position:absolute;left:50%;top:34%;width:520px;height:520px;margin:-260px;background:repeating-conic-gradient(#ffd86a22 0 8deg,#0000 8deg 22deg)}
 html.sm .sm-loi{position:relative;z-index:2;margin:8px 8px 0;padding:4px 8px;border-radius:12px;background:#fff;color:#3a0a5c;font-weight:800;font-size:13px;text-align:center;line-height:1.2}
-html.sm .sm-nguoi{position:relative;flex:1;min-height:0}
-html.sm .sm-nguoi img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 6px 10px #000a)}
-html.sm .sm-logo{position:relative;z-index:2;flex:none;padding:0;margin:-18px auto 4px;width:min(78%,150px);background:none;border:0;cursor:pointer}
-html.sm .sm-logo img{display:block;width:100%;height:auto;max-height:110px;object-fit:contain}
+html.sm .sm-logo{position:relative;z-index:2;flex:none;padding:0;margin:auto;width:min(86%,170px);background:none;border:0;cursor:pointer}
+html.sm .sm-logo img{display:block;width:100%;height:auto;max-height:160px;object-fit:contain}
 
 html.sm .sm-cot{grid-area:cot;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none}
 html.sm .sm-loai{flex:1 1 0;min-height:24px;max-height:74px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 2px;border-radius:14px;border:1.5px solid #7a4fd0;background:linear-gradient(#35137e,#190748);color:#e9dcff;font:800 13px/1.15 inherit;font-family:inherit;text-align:center;cursor:pointer;text-shadow:none}
@@ -97,7 +95,7 @@ html.sm body .bottom nav:not(#_){flex:0 1 720px}
   html.sm .sm-than{grid-template-columns:112px 84px minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:'chao cot ke';gap:6px}
   html.sm .sm-noi{display:none}
   html.sm .sm-loi{margin:4px 4px 0;font-size:10.5px;padding:2px 4px}
-  html.sm .sm-logo{width:80%;margin-top:-12px}html.sm .sm-logo img{max-height:56px}
+  html.sm .sm-logo{width:86%}html.sm .sm-logo img{max-height:56px}
   html.sm .sm-cot{gap:2px}
   html.sm .sm-o .tag{font-size:8px;line-height:1.3;transform:rotate(36deg) scale(.82)}
   html.sm .sm-loai{flex-direction:row;justify-content:flex-start;gap:4px;flex:1 1 0;min-height:19px;padding:0 5px;font-size:11px;border-radius:10px;text-align:left}
@@ -152,7 +150,7 @@ html.sm body .bottom nav:not(#_){flex:0 1 720px}
   html.sm .sm-noi>.mp-hu:not(#_){max-width:175px;padding-top:8px}
   html.sm .sm-noi>.mp-hu:not(#_) b{font-size:17px}
   html.sm .sm-noi>.mp-hu small{font-size:8px}
-  html.sm .sm-loi,html.sm .sm-logo{display:none}
+  html.sm .sm-loi{display:none}html.sm .sm-logo{width:94%}html.sm .sm-logo img{max-height:90px}
   html.sm .sm-cot{gap:4px}
   html.sm .sm-loai{min-height:28px;font-size:11px;line-height:1.05}
   html.sm .sm-loai i{font-size:16px}
