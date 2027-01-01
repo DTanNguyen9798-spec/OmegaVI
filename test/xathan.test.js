@@ -115,18 +115,56 @@ test('quản trị đóng, mở được trò; tài khoản máy và bảng khuy
   assert.equal(r.st, 200, r.chu); assert.ok((await goi('api/state')).json.cfg.off.includes('xathan'));
 });
 
-test('dải khung: đúng kích thước theo bảng, chim vỗ cánh đủ 30 khung trở lên, loài nào trên sân cũng có dải', () => {
+// Bang dai khung cua tro (dev/xathan-anh.js) va ten dai dung tren san (bang LOAI trong dev/xathan.js)
+function bangDai() {
+  const window = {}; new Function('window', fs.readFileSync(path.join(R, 'dev/xathan-anh.js'), 'utf8'))(window);
+  const ma = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8');
+  return { dai: window.XATHAN_DAI, ma, loai: [...ma.matchAll(/B\('[^']+', '([^']+)'/g)].map(m => m[1]) };
+}
+const BOSS = ['phuong', 'ldphuong']; // he so tu 100 tro len
+test('dải khung: đủ số khung theo loại, đúng kích thước, chỉ có chim', () => {
   // [rong, cao] doc tu dau tep WebP (VP8X co alpha, VP8 khong alpha)
   const co = n => { const b = fs.readFileSync(path.join(R, `assets/generated/xathan/${n}.webp`)); return b.toString('ascii', 12, 16) === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
-  const window = {}; new Function('window', fs.readFileSync(path.join(R, 'dev/xathan-anh.js'), 'utf8'))(window);
-  const dai = window.XATHAN_DAI; assert.equal(Object.keys(dai).length, 19);
-  for (const [n, [cot, so, , w, h]] of Object.entries(dai)) { assert.ok(so >= 30, n); assert.deepEqual(co(n), [w * cot, h * Math.ceil(so / cot)], n); }
-  assert.deepEqual(co('phuong'), [270 * 6, 372 * 6]);
-  for (const n of ['rua', 'ho', 'rong', 'coc']) assert.deepEqual(co(n), [424 * 4, 424 * 4], n);
-  assert.deepEqual(co('tuoc'), [424 * 4, 328 * 4]);
+  const { dai, ma, loai } = bangDai();
+  assert.equal(loai.length, 22); assert.equal(new Set(loai).size, 22);
+  for (const n of loai) {
+    assert.ok(n === 'phuong' || n === 'ldphuong' || n.startsWith('c-'), `${n}: tren san chi co chim`);
+    const boss = BOSS.includes(n);
+    for (const [duoi, can] of boss ? [['', 48], ['h', 20], ['x', 30]] : [['', 30], ['h', 10]]) {
+      const muc = dai[n + duoi]; assert.ok(muc, n + duoi); const [cot, so, , w, h] = muc;
+      assert.ok(so >= can, `${n + duoi}: ${so} khung, can ${can}`);
+      assert.deepEqual(co(n + duoi), [w * cot, h * Math.ceil(so / cot)], n + duoi);
+    }
+  }
+  assert.equal(Object.keys(dai).length, loai.length * 2 + BOSS.length);
   assert.deepEqual([co('no'), co('dan'), co('tran')], [[960, 1920], [880, 768], [1200, 720]]);
   assert.deepEqual([co('xu'), co('chum-xu'), co('cot')], [[96 * 6, 96], [208 * 8, 208], [192 * 5, 544]]); // dot 3: xu 6 khung, chum xu 8 khung, cot sang 5 khung
-  // Tep hinh nao cung duoc goi ten trong ma hoac kieu cua tro: khong bo sot tam nao
-  const ma = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8') + fs.readFileSync(path.join(R, 'dev/xathan.css'), 'utf8');
-  for (const f of fs.readdirSync(path.join(R, 'assets/generated/xathan'))) assert.ok(['\'', '/'].some(q => ma.includes(q + f.replace('.webp', '') + (q === '/' ? '.webp' : q))), f);
+  // Tep hinh nao cung duoc goi ten trong ma hoac kieu cua tro (dai trung don 'h' va ha 'x' goi theo ten dai bay): khong bo sot tam nao
+  const chu = ma + fs.readFileSync(path.join(R, 'dev/xathan.css'), 'utf8');
+  // rua, ho, coc, rong: khong con tren san Xa Than, giu tep vi Boss Lon (dev/boss-lon.js, truong nguon) van dung
+  const bossLon = fs.readFileSync(path.join(R, 'dev/boss-lon.js'), 'utf8');
+  for (const f of fs.readdirSync(path.join(R, 'assets/generated/xathan'))) {
+    if (bossLon.includes(`'xathan/${f}'`)) continue;
+    const n = f.replace('.webp', ''), goc = dai[n] && loai.find(l => n === l + 'h' || n === l + 'x') || n;
+    assert.ok([`'${goc}'`, `/${goc}.webp`].some(q => chu.includes(q)), f);
+  }
+});
+
+test('Chrome: các khung trong mỗi dải khác nhau thật', async t => {
+  let chromium; try { ({ chromium } = require('playwright')); } catch { return t.skip('không có playwright'); }
+  const { dai } = bangDai(), { goi, app } = await mo(t, taoDev), goc = `http://127.0.0.1:${app.server.address().port}`;
+  const b = await chromium.launch(); t.after(() => b.close());
+  const pg = await b.newPage(); await pg.goto(`${goc}/dev/xathan.css`);
+  const loi = await pg.evaluate(async dai => {
+    const loi = [], cv = document.createElement('canvas'); cv.width = cv.height = 48; const c = cv.getContext('2d', { willReadFrequently: true });
+    for (const [n, [cot, so]] of Object.entries(dai)) {
+      const im = new Image(); im.src = `/dev/xathan/${n}.webp`; await im.decode();
+      const w = im.width / cot, h = im.height / Math.ceil(so / cot);
+      const khung = Array.from({ length: so }, (_, k) => { c.clearRect(0, 0, 48, 48); c.drawImage(im, k % cot * w, Math.floor(k / cot) * h, w, h, 0, 0, 48, 48); return c.getImageData(0, 0, 48, 48).data; });
+      // Hai khung lien nhau phai lech (dai ha tan dan thanh trong suot o cuoi nen chi xet nua dau)
+      for (let k = 1; k < (n.endsWith('x') ? so / 2 : so); k++) { let d = 0; for (let i = 0; i < khung[k].length; i++) d += Math.abs(khung[k][i] - khung[k - 1][i]); if (d / khung[k].length < .15) loi.push(`${n} #${k}`); }
+    }
+    return loi;
+  }, dai);
+  assert.deepEqual(loi, []);
 });

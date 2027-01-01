@@ -15,18 +15,22 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
 .xth-mucs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .xth-thanh button{min-height:40px;min-width:44px;padding:4px 10px;border-radius:14px;border:2px solid #e0a028;background:linear-gradient(#5a1a7a,#2a0648);color:#ffe9b0;font:inherit;font-weight:800;cursor:pointer}
 .xth-thanh button[aria-pressed=true]{background:linear-gradient(#ffe27a,#ff8a1a);color:#3a0c00;border-color:#fff6c0}
+.xth-kys{display:flex;gap:6px}
+@media(max-width:560px){.xth-kys{gap:4px}.xth-thanh{gap:4px}.xth-thanh button.xth-ky{width:60px}.xth-thanh button#xth-thu{padding:4px 6px;font-size:12px}}
+.xth-thanh button.xth-ky{position:relative;overflow:hidden;width:68px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.2;border-radius:16px}
+.xth-thanh button.xth-ky img{width:30px;height:30px;margin:0}
+.xth-ky::after{content:'';position:absolute;inset:0;background:#000b;transform-origin:bottom;transform:scaleY(var(--hoi,0));pointer-events:none}
+.xth-ky em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:19px;color:#fff;text-shadow:0 2px 4px #000;z-index:1;pointer-events:none}
+.xth-san #xth-xem{position:absolute;right:6px;top:6px;z-index:3;width:32px;height:32px;border-radius:50%;border:2px solid #ffc62e;background:#14042ccc;color:#ffe9b0;font:800 17px/1 inherit;font-family:inherit;cursor:pointer}
 .xth-thanh button.go{background:linear-gradient(#3ad07a,#0a7a3a);color:#fff;margin:0}
 .xth-thanh button:disabled{opacity:.45;cursor:default}
 #xth-bang{position:absolute;inset:6px;overflow:auto;padding:10px;border-radius:14px;background:#14042cf2;border:2px solid #ffc62e;z-index:2}
 #xth-bang[hidden]{display:none}
 #xth-bang h3{margin:0 0 6px}
 #xth-bang p{margin:0 0 8px;font-size:13px}
-#xth-bang ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:4px}
+#xth-bang ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:4px}
 #xth-bang li{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:10px;background:#ffffff12;text-align:left}
-.xth-hinh{display:flex;gap:2px;flex:none}
-.xth-hinh i{display:block;height:40px;background-repeat:no-repeat}
-.xth-diu{display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 8px}
-.xth-diu i{width:44px;height:44px;background:url(/dev/xathan/icon.webp) no-repeat;background-size:600% 200%}
+#xth-bang li i{display:block;flex:none;width:52px;height:46px;background-repeat:no-repeat;aspect-ratio:auto!important}
 .xth-hud img,.xth-thanh button img{vertical-align:-4px;margin-right:4px}
 #xth-bang li b{margin-left:auto;color:#ffd83a}
 @media(max-height:520px){
@@ -35,7 +39,8 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
   .xth-hud{font-size:11px;margin:0 44px;flex-wrap:nowrap}.xth-hud b{font-size:13px}
   .xth-thanh{flex-wrap:nowrap;gap:4px}.xth-mucs{flex-wrap:nowrap;gap:2px}
   .xth-thanh button{min-height:34px;min-width:36px;padding:2px 7px;font-size:12px;border-radius:10px;white-space:nowrap}
-  .xth-thanh button img{width:14px;height:14px;margin-right:2px}.xth-hud img{width:13px;height:13px;margin-right:2px}
+  .xth-hud img{width:13px;height:13px;margin-right:2px}
+  .xth-kys{gap:3px}.xth-thanh button.xth-ky{width:44px;min-height:34px;padding:1px}.xth-thanh button.xth-ky img{width:24px;height:24px}.xth-ky span{display:none}
 }
 @media(max-width:560px){
   dialog.xth-dlg{height:98dvh;max-height:98dvh;padding:6px}
