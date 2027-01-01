@@ -16,6 +16,7 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
 .xth-thanh button{min-height:40px;min-width:44px;padding:4px 10px;border-radius:14px;border:2px solid #e0a028;background:linear-gradient(#5a1a7a,#2a0648);color:#ffe9b0;font:inherit;font-weight:800;cursor:pointer}
 .xth-thanh button[aria-pressed=true]{background:linear-gradient(#ffe27a,#ff8a1a);color:#3a0c00;border-color:#fff6c0}
 .xth-kys{display:flex;gap:6px}
+@media(max-width:560px){.xth-kys{gap:4px}.xth-thanh{gap:4px}.xth-thanh button.xth-ky{width:60px}.xth-thanh button#xth-thu{padding:4px 6px;font-size:12px}}
 .xth-thanh button.xth-ky{position:relative;overflow:hidden;width:68px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.2;border-radius:16px}
 .xth-thanh button.xth-ky img{width:30px;height:30px;margin:0}
 .xth-ky::after{content:'';position:absolute;inset:0;background:#000b;transform-origin:bottom;transform:scaleY(var(--hoi,0));pointer-events:none}
@@ -27,7 +28,7 @@ dialog.xth-dlg[open]{display:flex;flex-direction:column}
 #xth-bang[hidden]{display:none}
 #xth-bang h3{margin:0 0 6px}
 #xth-bang p{margin:0 0 8px;font-size:13px}
-#xth-bang ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:4px}
+#xth-bang ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:4px}
 #xth-bang li{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:10px;background:#ffffff12;text-align:left}
 #xth-bang li i{display:block;flex:none;width:52px;height:46px;background-repeat:no-repeat;aspect-ratio:auto!important}
 .xth-hud img,.xth-thanh button img{vertical-align:-4px;margin-right:4px}
