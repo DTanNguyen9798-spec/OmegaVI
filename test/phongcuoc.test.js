@@ -93,6 +93,14 @@ test('máy chủ: chọn bàn, phòng rồi thì cược ngoài mức bị từ 
   assert.deepEqual((await ban())[0], ['m10', 1, 1]);
 });
 
+test('Sông Nước Miền Tây (DEV): bốn loài vẽ lại đủ khung bơi 48, trúng đòn 24, hạ 30, dải ở cadev và chia hết theo lưới', () => {
+  const g = require('./load.js').load('g/luoi.js'), co = f => { const b = fs.readFileSync(path.join(__dirname, '../assets/generated/cadev/lop', f)), k = b.toString('latin1', 12, 16); return k === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
+  for (const id of ['caloc', 'ran', 'trau', 'casau']) for (const [duoi, n] of [['', 48], ['h', 24], ['z', 30]]) {
+    const m = JSON.parse(g.run(`JSON.stringify(LU_ANH['${id}${duoi}'])`)), [w, h] = co(`${id}${duoi}.webp`);
+    assert.equal(m[0], n, id + duoi); assert.equal(w % m[1] + h % Math.ceil(n / m[1]), 0, id + duoi);
+  }
+});
+
 test('LIVE không có phòng cược', async t => {
   assert.ok(![...TRANG, ...G, ...MAYCHU].some(f => /phongcuoc/.test(f)));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-live-')), app = create({ dir });

@@ -156,9 +156,10 @@ def lu_anh(ten):
     src = open(os.path.join(G, '..', '..', 'g', 'luoi.js')).read(); m = re.search(r'\b%s: \[([-\d., ]+)\]' % ten, src); v = [float(t) for t in m.group(1).split(',')]; return int(v[0]), int(v[1]), v[2:]
 
 # ---------- ca trum tu dai san co ----------
+# (casau khong con o day: dung tu khung chu du an gui, xem mientay_khung.py)
 #          tep goc,                   quang / tia,      do mem than
 CA = {'rong': ('ca/lop/rong.webp', (255, 170, 60), .4), 'crongthan': ('cadev/lop/crongthan.webp', (80, 200, 255), .4), 'quy': ('canhd40/lop/quy.webp', (255, 215, 90), .35),
-      'lunggu': ('canhd40/lop/lunggu.webp', (110, 220, 255), .8), 'casau': ('canhd40/lop/casau.webp', (255, 190, 60), .75), 'thuyquai': ('canhd40/lop/thuyquai.webp', (255, 80, 200), .6), 'badau': ('canhd40/lop/badau.webp', (80, 210, 255), .45)}
+      'lunggu': ('canhd40/lop/lunggu.webp', (110, 220, 255), .8), 'thuyquai': ('canhd40/lop/thuyquai.webp', (255, 80, 200), .6), 'badau': ('canhd40/lop/badau.webp', (80, 210, 255), .45)}
 
 def ca(ten):
     tep, mau, manh = CA[ten]; n, cot, (bx, by, bw, bh) = lu_anh(ten); ds = dai(tep, n, cot); h, w = ds[0].shape[:2]

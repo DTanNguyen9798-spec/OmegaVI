@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const A = path.join(__dirname, '../assets/generated'), plain = v => JSON.parse(JSON.stringify(v));
 const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('latin1', 12, 16); return k === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : k === 'VP8L' ? [(b.readUInt32LE(21) & 0x3fff) + 1, (b.readUInt32LE(21) >> 14 & 0x3fff) + 1] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
 const VUNG = plain(load('g/luoi.js').run('Object.values(LU_VUNG).filter(v => !v.xe).map(v => v.thu)'));
-const CA = plain(load('g/luoi.js').run('Object.entries(LU_VUNG).filter(([, v]) => !v.xe).flatMap(([id, v]) => luLoai(id).filter(f => !f.boss).map(f => [v.thu, f.id, LU_ANH[f.id]]))')).filter(c => c[1] !== 'rong'); // boss khong co ban net canhd: tep o cadev
+const CA = plain(load('g/luoi.js').run('Object.entries(LU_VUNG).filter(([, v]) => !v.xe).flatMap(([id, v]) => luLoai(id).filter(f => !f.boss).map(f => [v.thu, f.id, LU_MT_LIVE[f.id]?.[0] ?? LU_ANH[f.id]]))')).filter(c => c[1] !== 'rong'); // boss khong co ban net canhd: tep o cadev
 
 test('mọi loài (trừ rồng) và mọi vùng đủ ảnh nét, cùng bố cục khung với bản nhẹ, to hơn ít nhất 1,7 lần', () => {
   for (const [, t, m] of CA) {
