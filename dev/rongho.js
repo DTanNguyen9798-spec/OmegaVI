@@ -10,8 +10,7 @@
   // Nhip mo (giay): man VS roi moi chia, lat. Tong van giu dung BN_LH.ms nhu may chu
   const VS = 1.35, CHIA = [1.2, 1.35], LAT = [1.85, 2.8];
   const nhip = () => { const q = bnToc(); return { ms: BN_LH.ms * q, chia: CHIA.map(x => x * q), lat: LAT.map(x => x * q) }; };
-  const doc = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  let kieu = doc('omegavi_rh_kieu') === 'ni' ? 'ni' : 'toi', tuCuoc = false, vanTu = 0, banS = null;
+  let tuCuoc = false, vanTu = 0, banS = null;
   const nhe = () => document.documentElement?.dataset?.dohoa === 'nhe';
   const he = k => `x${String(PHU.HE[k] / 100).replace('.', ',')}`;
   const chat = i => '♠♣♦♥'[i];
@@ -33,7 +32,7 @@
   }
   const LUAT = () => `<details class="bn-luat"><summary>Luật</summary><p class="rule">Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất, ba cửa chính không tính chất. Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).<br>Trả về trung bình: Rồng, Hổ 96,27% · Hòa 97,11%.</p>
     <p class="rule">Cửa phụ (số "x" là tổng nhận lại gồm chip đặt, làm tròn xuống), chỉ xét lá của bên đó:<br>Tài (cao): lá 8 đến K. Xỉu (thấp): lá A đến 6. Chẵn: lá 2, 4, 6, 8, 10, Q. Lẻ: lá A, 3, 5, 9, J, K. <b>Lá 7 thua cả Tài, Xỉu, Chẵn, Lẻ.</b> Bốn cửa này x2 (92,31%), tính cả khi Hòa.<br>Chất ♠ ♣ ♦ ♥ x3,8 (95%). Đỏ (♦ ♥), Đen (♠ ♣) theo màu lá x1,9 (95%), tính cả khi Hòa.<br>Bên đó thắng và lá màu Đỏ hay Đen x4 (92,53%), Hòa thì thua.<br>Chip ở cửa phụ không tính vào nổ hũ.</p></details>`;
-  const dauTrang = (ten, them = '') => `<div class="rh-tren"><h2>${ten}</h2>${them}<button type="button" class="rh-doi" id="rhDoi">${kieu === 'toi' ? 'Bàn nỉ' : 'Bàn tối'}</button>${LUAT()}</div>`;
+  const dauTrang = (ten, them = '') => `<div class="rh-tren"><h2>${ten}</h2>${them}<button type="button" class="rh-doi" id="rhDoi">Bàn nỉ: Long Hổ Đại Chiến</button>${LUAT()}</div>`;
   const nutNhanh = () => `<label class="rh-nhanh"><input type="checkbox" id="bnNhanh" ${w.chiaNhanh ? 'checked' : ''}><span>Chia nhanh</span></label>`;
   function khungDuoi(o, ten) {
     const { tong } = o;
@@ -76,39 +75,14 @@
       ${khungDuoi(o, { lai: 'Đặt lại', doi: 'Đặt x2' })}`;
   }
 
-  // ----- Kieu ban ni -----
-  function canh(b, o) {
-    const x = [['xiu', 'Xỉu'], ['tai', 'Tài']], cl = [['chan', 'Chẵn'], ['le', 'Lẻ']], c = [['s3', chat(3)], ['s2', chat(2)]], e = [['s1', chat(1)], ['s0', chat(0)]], m = [['den', 'Đen'], ['do', 'Đỏ']];
-    return `<div class="rh-canh ${b}" role="group" aria-label="Cửa phụ ${TEN[b]}">${[x, cl, c, e, m].map(hang => (b === 't' ? [...hang].reverse() : hang).map(([l, chu]) => cuaPhu(`${b}_${l}`, chu, o, `${/s[01]/.test(l) ? 'chat den' : /s[23]/.test(l) ? 'chat do' : l}`)).join('')).join('')}</div>`;
-  }
-  function tamNi(k, o) {
-    const v = o.chips[k];
-    return `<button type="button" class="rh-cua rh-k-${k}${trang(k, o)}" ${nhan(k, TEN[k], 'ăn 1:1', v)}><span class="rh-cot" aria-hidden="true"></span><span class="rh-nen" aria-hidden="true"></span>
-      ${tenWin(k)}<span class="rh-dau" aria-hidden="true"><img src="${ANH(THU[k])}" alt=""></span>${oddsSvg('ăn 1:1')}${chipMinh(k, v)}${xuVe(k, o)}</button>`;
-  }
-  function htmlNi(o) {
-    const h = o.h, v = o.chips.h;
-    return `${dauTrang('Rồng Hổ')}
-      <div class="rh-su ni" role="img" aria-label="Lịch sử ${h.length} ván"><span class="rh-chuthich"><i data-k="d"></i>Rồng<i data-k="t"></i>Hổ<i data-k="h"></i>Hòa</span><span class="rh-hat">${h.slice(-18).map(k => `<i data-k="${k}"></i>`).join('') || '<small>Chưa có ván nào</small>'}</span></div>
-      <div class="rh-phien"><span>Phiên: <b data-van>${banS ? `#${banS.van % 1e7}` : 'chơi một mình'}</b></span><span>Tiền cược: <b>${fmt(o.cuoc)}</b></span><span data-hu1>${banS?.hu ? `Nổ hũ x${fmt(banS.hu.x)}` : ''}</span></div>
-      <div class="rh-ban">
-        <div class="rh-nguoichia" aria-hidden="true"><img class="nguoi" src="assets/generated/live/lop/longho_nguoi.webp" alt=""></div>
-        <div class="rh-baiho"><i class="rh-hop" aria-hidden="true"></i>${la(o, 'd', 0)}${dongHo(o)}${la(o, 't', 1)}<i class="rh-hop phai" aria-hidden="true"></i></div>
-        ${giua(o)}
-        <div class="rh-ni">${canh('d', o)}
-          <div class="rh-tam">${tamNi('d', o)}${tamNi('t', o)}<button type="button" class="rh-cua rh-k-h${trang('h', o)}" ${nhan('h', 'Hòa', 'ăn 12:1', v)}><span class="rh-nen" aria-hidden="true"></span>${tenWin('h')}${oddsSvg('ăn 12:1')}${chipMinh('h', v)}${xuVe('h', o)}</button></div>
-          ${canh('t', o)}</div></div>
-      ${khungDuoi(o, { lai: 'Cược lại', doi: 'Gấp đôi', tu: true })}`;
-  }
-
   function html(view) {
     const { res, shown, cu, tra, msg = 'Chọn chip rồi chạm vào cửa để đặt' } = view;
     const chips = shown ? cu ? {} : shown : bnBets.longho, tong = bnTotal(bnBets.longho), cuoc = shown && !cu ? bnTotal(shown) : tong;
     const hoan = shown && res.win === 'h' && (shown.d || shown.t) ? '<small>Hòa: cửa Rồng, Hổ được hoàn một nửa</small>' : '';
     const o = { res, shown, chips, tong, cuoc, tra, msg: msg + hoan, t: nhip(), h: bnMem('longho').cau || bnMem('longho').hist };
-    return `<div class="bnc rh rh-${kieu} ${shown ? 'rh-xong' : ''} ${w.chiaNhanh ? 'bn-toc' : ''}">${kieu === 'toi' ? htmlToi(o) : htmlNi(o)}</div>`;
+    return `<div class="bnc rh rh-toi ${shown ? 'rh-xong' : ''} ${w.chiaNhanh ? 'bn-toc' : ''}">${htmlToi(o)}</div>`;
   }
-  window.rhHtml = (view, k) => { const c = kieu; if (k) kieu = k; try { return html(view); } finally { kieu = c; } }; // cho bai kiem thu
+  window.rhHtml = view => html(view); // cho bai kiem thu
 
   // ----- Ho, rong song dong: mot tam anh bien dang bang WebGL (dau gat, ham mo khep, vuot cao, rau va lua cuon, mat loe) -----
   // Toa do theo anh vuong 0..1, y huong xuong. dau/ham/phu: [x, y, ban kinh]; co/banle/goc: tam quay
@@ -291,14 +265,14 @@
   function choMung(res, tra) {
     let lan = 0;
     const cho = () => {
-      if (mungCua !== res || !document.querySelector?.('#body .rh')) return;
+      if (mungCua !== res || !document.querySelector?.('#body .rh, #body .lh')) return;
       if ($('body').classList?.contains('busy') && lan++ < 150) return setTimeout(cho, 60);
       anMung(res, tra);
     };
     setTimeout(cho, 0);
   }
   // Canh "trung cua hiem" chung (g/ban.js) trung voi canh Hoa o day, bo cho Rong Ho
-  if (typeof bnHiemCua === 'function') { const hiem = bnHiemCua; bnHiemCua = (id, ...x) => id === 'longho' && !still() ? null : hiem(id, ...x); }
+  if (typeof bnHiemCua === 'function') { const hiem = bnHiemCua; bnHiemCua = (id, ...x) => (id === 'longho' || id === 'longhoni') && !still() ? null : hiem(id, ...x); }
 
   // ----- Man VS: anh cua chu du an, hai nua lao vao roi loe mot lan -----
   let vs = null, vsCua = null;
@@ -342,16 +316,24 @@
     if (b && !b.disabled) { vanTu = s.van; setTimeout(() => b.click(), 0); }
   };
 
-  let bocRut = false, cuoiView = {};
+  // Phan dung chung voi Long Ho Dai Chien (dev/longhoni.js): man VS, an mung, thu dong WebGL, nhip mo bai
+  window.rhDung = {
+    nhip, moVS, chipMinh, xuVe, tenWin, la,
+    mo(res, tra) { if (res !== vsCua) { vsCua = res; moVS(); } if (res !== mungCua) { mungCua = res; choMung(res, tra); } },
+    tat() { tatVS(); tatMung(); mungCua = null; },
+    song() { tamAnh('hoa_dai'); gan(); if (!khung && typeof requestAnimationFrame === 'function') khung = requestAnimationFrame(rhVong) || 0; },
+    ngung() { tatVS(); tatMo(); tatMung(); mungCua = null; cancelAnimationFrame(khung); khung = 0; },
+  };
+
+  let bocRut = false;
   PLAY.longho = (view = {}) => {
     // Van choi mot minh (khach): cong them tien cua phu vao van rut tai may. Boc o lan ve dau, sau khi dev/ban.js da boc
     if (!bocRut && PHU) { bocRut = true; const cu = BN_DRAW.longho; BN_DRAW.longho = () => { const r = cu(), tra = r.back; return { ...r, back: b => tra(b) + PHU.tra(b, r.res) }; }; }
     const vao = !document.querySelector?.('#body .rh');
     if (vao) { banS = null; tuCuoc = false; }
-    cuoiView = view;
     $('body').innerHTML = html(view);
     if ($('bnNhanh')) $('bnNhanh').onchange = e => { w.chiaNhanh = !!e.target.checked; save(); $('body').querySelector?.('.bnc')?.classList.toggle('bn-toc', w.chiaNhanh); };
-    if ($('rhDoi')) $('rhDoi').onclick = () => { if ($('body').classList.contains('busy')) return; kieu = kieu === 'toi' ? 'ni' : 'toi'; try { localStorage.setItem('omegavi_rh_kieu', kieu); } catch { } PLAY.longho(cuoiView); };
+    if ($('rhDoi')) $('rhDoi').onclick = () => { if (!$('body').classList.contains('busy') && typeof play === 'function') play('longhoni'); };
     if ($('rhTu')) $('rhTu').onclick = e => { tuCuoc = !tuCuoc; e.currentTarget?.setAttribute?.('aria-pressed', tuCuoc); };
     onLeave = () => { tatVS(); tatMo(); tatMung(); mungCua = null; tuCuoc = false; cancelAnimationFrame(khung); khung = 0; };
     if (view.shown && !view.cu && view.res && view.res !== vsCua) { vsCua = view.res; moVS(); }

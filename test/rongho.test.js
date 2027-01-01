@@ -22,7 +22,7 @@ test('DEV nạp bản vẽ mới trước các lớp bọc; LIVE và gói đóng
   assert.deepEqual(ds.filter(f => /rongho/.test(f)), []);
 });
 
-test('bản vẽ mới giữ đủ cửa và nút, đúng tỉ lệ ghi trên cửa, cả hai kiểu bàn', () => {
+test('bản vẽ mới giữ đủ cửa và nút, đúng tỉ lệ ghi trên cửa', () => {
   const g = load('g/ban.js');
   g.run(fs.readFileSync(path.join(__dirname, '..', 'dev', 'rongho-luat.js'), 'utf8'));
   g.run(fs.readFileSync(path.join(__dirname, '..', 'dev', 'rongho.js'), 'utf8'));
@@ -33,9 +33,6 @@ test('bản vẽ mới giữ đủ cửa và nút, đúng tỉ lệ ghi trên c�
   assert.match(h, /class="bn-dock/); assert.match(h, /class="msg"/);
   assert.match(h, /class="bn-an"[^>]*>ăn 12:1</); assert.match(h, /data-chip="t"/);
   assert.doesNotMatch(h, /rh-thang/); assert.match(h, /data-bn="t_tdo"/);
-  const ni = g.run('rhHtml({}, "ni")');
-  for (const k of ['t', 'h', 'd', ...require('../dev/rongho-luat.js').CUA.filter(k => !/_t(do|den)$/.test(k))]) assert.equal(ni.split(`data-bn="${k}"`).length, 2, k);
-  for (const id of ['bnGo', 'bnClear', 'bnAgain', 'bnDouble', 'rhTu']) assert.match(ni, new RegExp(`id="${id}"`), id);
   h = g.run('rhHtml({ res: { d: [13, 0], t: [2, 1], win: "d" }, shown: { t: 20 }, tra: 0 })');
   assert.match(h, /rh-k-d rh-thang/); assert.match(h, /rh-k-t rh-thua/);
   assert.match(g.run('rhHtml({ res: { d: [5, 0], t: [5, 1], win: "h" }, shown: { t: 20 }, tra: 10 })'), /rh-k-t rh-thua rh-hoan/);
@@ -90,7 +87,7 @@ test('bàn chung DEV nhận cửa Chẵn Lẻ, trừ và trả đúng, sổ chip
 });
 
 const MK = 'mat-khau-thu-1';
-async function ban(t, tao, { dir = thuMuc(t, 'rh-ban-'), mucBan = {}, khach = null } = {}) {
+async function ban(t, tao, { dir = thuMuc(t, 'rh-ban-'), mucBan = {}, khach = null, ma: ma_ban = 'longho' } = {}) {
   const app = tao({ dir, limits: { register: 1000, login: 1000, loginIp: 1000 }, live: { nhip: { dat: 700, khoa: khach?.khoa ?? 30, xem: 40, dien: 0, gom: 5 }, mucBan, rnd: () => 0 } });
   let mo = true; const dong = async () => { if (mo) { mo = false; app.server.closeAllConnections(); await app.close(); } }; t.after(dong); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, g = `http://127.0.0.1:${port}`; let ck = '';
@@ -99,14 +96,14 @@ async function ban(t, tao, { dir = thuMuc(t, 'rh-ban-'), mucBan = {}, khach = nu
   app.q('UPDATE players SET w = ? WHERE id = ?').run(JSON.stringify({ ...blank(), chip: 100000 }), uid);
   await goi('POST', 'live/nap', { uid, ver: app.q('SELECT ver FROM players WHERE id = ?').get(uid).ver, so: 100000 });
   const tin = []; let so = 0;
-  const nghe = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: ck } }, res => {
+  const nghe = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=' + ma_ban, agent: false, headers: { cookie: ck } }, res => {
     if (res.statusCode !== 200) tin.push(['http', res.statusCode]);
     let d = ''; res.setEncoding('utf8'); res.on('error', () => { });
     res.on('data', x => { d += x; for (let i; (i = d.indexOf('\n\n')) >= 0; d = d.slice(i + 2)) { const k = d.slice(0, i), ten = /^event:(.*)$/m.exec(k)?.[1]; if (ten) tin.push([ten.trim(), JSON.parse(/^data:(.*)$/m.exec(k)[1])]); } });
   });
   nghe.on('error', () => { }); t.after(() => nghe.destroy());
   const cho = async (ten, dk = () => true) => { for (let i = 0; i < 800; i++) { const x = tin.find(([n, o]) => n === ten && dk(o)); if (x) return x[1]; await new Promise(r => setTimeout(r, 10)); } throw new Error('khong thay ' + ten + ' ' + JSON.stringify(tin).slice(0, 600)); };
-  return { app, goi, cho, uid, dong, dat: (van, cua, them) => goi('POST', 'live/dat', { ...them, uid, ban: 'longho', van, cua, ma: `lenh-${van}-${++so}-000000` }), chip: () => app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(uid).chip };
+  return { app, goi, cho, uid, dong, dat: (van, cua, them) => goi('POST', 'live/dat', { ...them, uid, ban: ma_ban, van, cua, ma: `lenh-${van}-${++so}-000000` }), chip: () => app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(uid).chip };
 }
 
 test('bàn chung DEV nhận cửa phụ và trả đúng, ba cửa chính tính như cũ', async t => {
@@ -198,4 +195,47 @@ test('dò nhiều tài khoản: đặt cửa phụ ngẫu nhiên không bị nê
   }
   assert.equal((await soiCap(t, 'longho', () => ({ d: 100 }), () => ({ t: 100 }))).length, 1, 'ba cua chinh: nhu truoc');
   assert.equal((await soiCap(t, 'longho', () => ({ d_tai: 100 }), () => ({ d_xiu: 100 }))).length, 1, 'chi mot cap cua phu');
+});
+
+test('Long Hổ Đại Chiến: trò riêng, chia như Rồng Hổ, Hòa x12,8 dưới 96%', () => {
+  const L = LUAT.longhoni, tong = { d: 0, t: 0, h: 0 }; let n = 0;
+  moiCap((q, so) => { n += so; for (const k in tong) tong[k] += so * L.tra({ [k]: 100 }, q) / 100; });
+  assert.deepEqual(Object.fromEntries(Object.entries(tong).map(([k, v]) => [k, (v / n * 100).toFixed(2)])), { d: '96.27', t: '96.27', h: '95.61' });
+  assert.equal(L.tra({ d: 101, t: 100, h: 100 }, { win: 'h' }), 1280 + 50 + 50);
+  assert.deepEqual([L.rut, L.ma, L.dien], [LUAT.longho.rut, LUAT.longho.ma, LUAT.longho.dien]);
+});
+
+test('Long Hổ Đại Chiến: bàn chung trả đúng, sổ chip và sổ trò không lệch, quản trị đóng được, LIVE không có', async t => {
+  const b = await ban(t, taoDev, { ma: 'longhoni' }), v = await b.cho('van'), cua = { d: 1000, t: 1000, h: 1000, d_xiu: 1000, t_tai: 1000, d_s3: 1000, t_s0: 1000, d_den: 1000, t_do: 1000 };
+  const dat = 9000, r = await b.dat(v.van, cua); assert.equal(r.st, 200, JSON.stringify(r.j));
+  const { kq } = await b.cho('mo', g => g.van === v.van), tra = LUAT.longhoni.tra(cua, kq) + PHU.tra(cua, kq);
+  assert.equal(b.chip(), 100000 - dat + tra);
+  assert.deepEqual(b.app.casino.kiem(), []);
+  assert.deepEqual({ ...b.app.q('SELECT ban, dat, tra, phu_dat, phu_tra FROM lv_cuoc').get() }, { ban: 'longhoni', dat, tra, phu_dat: 6000, phu_tra: PHU.tra(cua, kq) });
+  assert.deepEqual({ ...b.app.q('SELECT tro, dat, tra, van FROM tro_nguoi WHERE pid = ?').get(b.uid) }, { tro: 'longhoni', dat, tra, van: 1 });
+  await setAdmin(b.app, 'chu_nha', MK); let ck = ''; const g = `http://127.0.0.1:${b.app.server.address().port}`;
+  const qt = async (p, body) => { const x = await fetch(`${g}/api/${p}`, { method: 'POST', headers: { cookie: ck, origin: g, 'content-type': 'application/json' }, body: JSON.stringify(body) }); ck = x.headers.getSetCookie().map(c => c.split(';')[0]).join('; ') || ck; return { st: x.status, j: await x.json() }; };
+  assert.equal((await qt('admin/login', { name: 'chu_nha', pass: MK })).st, 200);
+  const dong = await qt('admin/game', { id: 'longhoni', off: true, reason: 'kiem thu dong ban' }); assert.equal(dong.st, 200, JSON.stringify(dong.j));
+  await b.cho('nghi', x => x.tam);
+  const live = await ban(t, create);
+  assert.equal((await live.goi('POST', 'live/dat', { uid: live.uid, ban: 'longhoni', van: 1, cua: { d: 1000 }, ma: 'lenh-live-000001' })).st, 404);
+});
+
+test('Long Hổ Đại Chiến: đủ cửa trên bàn, trang DEV nạp tệp, dò hai cửa đối và rủi ro theo luật Rồng Hổ', async t => {
+  const g = load('g/ban.js');
+  for (const f of ['rongho-luat.js', 'rongho.js']) g.run(fs.readFileSync(path.join(__dirname, '..', 'dev', f), 'utf8'));
+  g.run('window.bcTro = {}');
+  g.run(fs.readFileSync(path.join(__dirname, '..', 'dev', 'longhoni.js'), 'utf8'));
+  const h = g.run('lhHtml()'), cua = ['d', 't', 'h', ...['d', 't'].flatMap(b => ['tai', 'xiu', 's0', 's1', 's2', 's3', 'do', 'den'].map(l => `${b}_${l}`))];
+  for (const k of cua) assert.equal(h.split(`data-bn="${k}"`).length, 2, k);
+  for (const id of ['bnGo', 'bnClear', 'bnAgain', 'bnDouble', 'rhTu']) assert.match(h, new RegExp(`id="${id}"`), id);
+  assert.match(h, /ăn 11,8:1/);
+  assert.equal(g.run("window.bcTro.longhoni.thang({ d: [13, 3], t: [4, 1], win: 'd' })('d_tai')"), true);
+  assert.ok(DC.ruiRo('longhoni', { d: 100000, t: 100000 }, 200000) < 10000);
+  assert.ok((await soiCap(t, 'longhoni', () => ({ d: 5000 }), () => ({ t: 5000 }))).length, 'dat hai cua doi nhau phai bi neu');
+  const [trang, js, css, ...anh] = await lay(t, taoDev, '/', '/dev/longhoni.js', '/dev/longhoni.css', '/dev/rongho/chia.webp', '/dev/rongho/chia_mat.webp', '/dev/rongho/chia2.webp');
+  assert.ok(trang.chu.indexOf('/dev/longhoni.js') > trang.chu.indexOf('/dev/cuocao.js') && trang.chu.indexOf('/dev/longhoni.js') < trang.chu.indexOf('/dev/banchung.js'));
+  assert.deepEqual([js, css, ...anh].map(x => x.st), [200, 200, 200, 200, 200]);
+  const [, liveJs] = await lay(t, create, '/', '/dev/longhoni.js'); assert.equal(liveJs.st, 404);
 });
