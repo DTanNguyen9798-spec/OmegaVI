@@ -178,7 +178,7 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
   '/dev/rongho.js': 'dev/rongho.js', '/dev/rongho.css': 'dev/rongho.css', '/dev/rongho-luat.js': 'dev/rongho-luat.js', '/dev/rongho/ho.webp': 'dev/rongho/ho.webp',
   '/dev/rongho/rong.webp': 'dev/rongho/rong.webp', '/dev/rongho/vs_trai.webp': 'dev/rongho/vs_trai.webp', '/dev/rongho/vs_phai.webp': 'dev/rongho/vs_phai.webp',
   '/dev/rongho/vs_ho.webp': 'dev/rongho/vs_ho.webp', '/dev/rongho/vs_rong.webp': 'dev/rongho/vs_rong.webp', '/dev/rongho/vs_chu.webp': 'dev/rongho/vs_chu.webp',
-  '/dev/rongho/mo_ho.webp': 'dev/rongho/mo_ho.webp', '/dev/rongho/mo_rong.webp': 'dev/rongho/mo_rong.webp', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js',
+  '/dev/rongho/mo_ho.webp': 'dev/rongho/mo_ho.webp', '/dev/rongho/mo_rong.webp': 'dev/rongho/mo_rong.webp', '/dev/rongho/hoa_dai.webp': 'dev/rongho/hoa_dai.webp', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js',
   '/dev/ban-quantri.js': 'dev/ban-quantri.js', '/dev/ban-quantri.css': 'dev/ban-quantri.css', '/dev/hieuung-ban.js': 'dev/hieuung-ban.js', '/toi': 'dev/toi.html',
   '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'congbang-tinh.js',
   '/congbang-tinh.js': 'congbang-tinh.js', '/dev/tinhlai-tho.js': 'dev/tinhlai-tho.js', '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js',
