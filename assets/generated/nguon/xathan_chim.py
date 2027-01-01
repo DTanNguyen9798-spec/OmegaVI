@@ -140,13 +140,13 @@ class Chim:
                 sinh = moc[y, x] * .75 + .22; v = u - sinh
                 if v <= 0 or v > .32: continue
                 c = (1 - v / .32); px, py = x + vx * v * 150 * s.Z / 2, y + (v * v * 260 - vy * v * 190) * s.Z / 2
-                lop = np.zeros_like(f); cv2.circle(lop, (int(px * 8), int(py * 8)), int(r_ * s.Z * (.5 + c * .5) * 8), (255 * c, (210 * c if a_ > .4 else 120 * c), (110 * c if a_ > .7 else 30 * c), 255 * c), -1, cv2.LINE_AA, 3); chong(f, lop)
+                lop = np.zeros_like(f); cv2.circle(lop, (int(px * 8), int(py * 8)), int(r_ * s.Z * (.5 + c * .5) * 8), tuple(float(v_ * c) for v_ in (255, 210 if a_ > .4 else 120, 110 if a_ > .7 else 30, 255)), -1, cv2.LINE_AA, 3); chong(f, lop)
             ra.append(f)
         return ra
 
 def chong(ra, o): ra *= (1 - o[..., 3:] / 255); ra += o
 
-def luoi_ve(mx, my, DX, DY, gx, gy):
+def luoi_ve(mx, my, DX, DY, gx, gy, al=None):
     """ve luoi o vuong da doi cho: moi tam giac ghi lai toa do nguon vao ban do remap"""
     H, W = mx.shape; h, w = DX.shape
     P = np.dstack([DX, DY, gx, gy])
@@ -161,14 +161,17 @@ def luoi_ve(mx, my, DX, DY, gx, gy):
                 X, Y = LX[y0:y1 + 1, x0:x1 + 1], LY[y0:y1 + 1, x0:x1 + 1]
                 l1 = ((q[1] - r[1]) * (X - r[0]) + (r[0] - q[0]) * (Y - r[1])) / det; l2 = ((r[1] - p[1]) * (X - r[0]) + (p[0] - r[0]) * (Y - r[1])) / det; l3 = 1 - l1 - l2
                 t = (l1 >= -.002) & (l2 >= -.002) & (l3 >= -.002)
-                mx[y0:y1 + 1, x0:x1 + 1][t] = (l1 * p[2] + l2 * q[2] + l3 * r[2])[t]; my[y0:y1 + 1, x0:x1 + 1][t] = (l1 * p[3] + l2 * q[3] + l3 * r[3])[t]
+                sx, sy = l1 * p[2] + l2 * q[2] + l3 * r[2], l1 * p[3] + l2 * q[3] + l3 * r[3]
+                if al is not None: t = t & al[np.clip(sy, 0, al.shape[0] - 1).astype(int), np.clip(sx, 0, al.shape[1] - 1).astype(int)]  # cho gap: diem trong khong de len phan co hinh
+                mx[y0:y1 + 1, x0:x1 + 1][t] = sx[t]; my[y0:y1 + 1, x0:x1 + 1][t] = sy[t]
 LY, LX = np.mgrid[0:1400, 0:1400].astype(np.float32)
 
 def thuong(f):
     """bo nhan truoc alpha -> RGBA 8 bit"""
     al = f[..., 3:]; return np.dstack([np.clip(f[..., :3] * 255 / np.maximum(al, 1), 0, 255), np.clip(al, 0, 255)]).round().astype(np.uint8)
 
-def dai(ten, nhom, cao, fps, tam=None, q=80):
+def dai(ten, nhom, cao, fps, tam=None, q=None):
+    q = q or (56 if cao >= 250 else 62 if cao >= 210 else 78)  # dai to thi nen manh hon cho nhe
     """nhom: {duoi ten: (khung, cot)}. Ca nhom chung mot o va mot tam nen doi dai khong bi giat cho. cao: chieu cao o. Tra ve muc ghi vao XATHAN_DAI"""
     tat = [f for ks, _ in nhom.values() for f in ks]; goc = nhom[''][0]
     al = np.maximum.reduce([f[..., 3] for f in tat]); ys, xs = np.nonzero(al > 26); cx = tam if tam is not None else al.shape[1] / 2
@@ -206,24 +209,24 @@ LOAI = {
     'cu': ('chim-22', 3, 2, 3, 175, 27, B(186, (30, 113), 37, [(30, 175), (188, 175)], 190, [(17, 192)])),
     'hac': ('chim-18', 3, 2, 3, 200, 28, B(204, (22, 130), 15, [(22, 200), (206, 200)], 205, [(8, 215)])),
     'thiennga': ('chim-22', 3, 2, 4, 200, 26, B(208, (31, 146), 17, [(31, 222), (210, 222)], 245, [(16, 255)])),
-    'phuonglam': ('chim-02', 5, 1, 3, 250, 25, B(135, (20, 118), 20, [(20, 160), (65, 188), (130, 230)], 185, [(10, 192)])),
-    'loiphuong': ('chim-03', 5, 1, 0, 230, 27, B(130, (17, 95), 25, [(17, 124), (30, 130), (130, 200)], 160, [(31, 150)])),
-    'khongtuoc': ('chim-18', 3, 2, 4, 250, 24, B(214, (24, 108), 35, [(24, 181), (215, 181)], 190)),
-    'congngoc': ('chim-21', 5, 1, 1, 260, 25, B(131, (11, 70), 20, [(11, 117), (40, 123), (131, 160)], 125)),
-    'thanhloan': ('chim-32', 5, 1, 0, 240, 27, B(116, (13, 61), 15, [(13, 106), (55, 113), (60, 120), (64, 210), (116, 210)], 125)),
-    'phuongo': ('chim-18', 3, 2, 5, 260, 25, B(208, (28, 112), 23, [(28, 187), (215, 187)], 235, [(50, 207), (0, 228)])),
-    'daibang': ('chim-22', 3, 2, 5, 250, 24, B(207, (26, 132), 23, [(26, 207), (210, 207)], 225, [(25, 246)])),
-    'hoaphuong': ('chim-00', 5, 1, 0, 270, 25, B(128, (17, 95), 25, [(17, 124), (30, 130), (130, 200)], 160, [(31, 150)])),
-    'nguson': ('chim-33', 5, 1, 0, 290, 25, B(129, (14, 88), 21, [(14, 121), (44, 125), (47, 205), (132, 205)], 140)),
-    'phuongvang': ('chim-01', 5, 1, 0, 340, 22, B(135, (22, 119), 24, [(22, 161), (135, 168)], 200, [(17, 172)], san=64, doc=80)),
-    'kimphuong': ('chim-05', 5, 1, 3, 330, 23, B(134, (17, 120), 19, [(17, 162), (35, 174), (44, 205), (135, 205)], 195)),
+    'phuonglam': ('chim-02', 5, 1, 3, 220, 25, B(135, (20, 118), 20, [(20, 160), (65, 188), (130, 230)], 185, [(10, 192)])),
+    'loiphuong': ('chim-03', 5, 1, 0, 210, 27, B(130, (17, 95), 25, [(17, 124), (30, 130), (130, 200)], 160, [(31, 150)])),
+    'khongtuoc': ('chim-18', 3, 2, 4, 220, 24, B(214, (24, 108), 35, [(24, 181), (215, 181)], 190)),
+    'congngoc': ('chim-21', 5, 1, 1, 230, 25, B(131, (11, 70), 20, [(11, 117), (40, 123), (131, 160)], 125)),
+    'thanhloan': ('chim-32', 5, 1, 0, 220, 27, B(116, (13, 61), 15, [(13, 106), (55, 113), (60, 120), (64, 210), (116, 210)], 125)),
+    'phuongo': ('chim-18', 3, 2, 5, 230, 25, B(208, (28, 112), 23, [(28, 187), (215, 187)], 235, [(50, 207), (0, 228)])),
+    'daibang': ('chim-22', 3, 2, 5, 220, 24, B(207, (26, 132), 23, [(26, 207), (210, 207)], 225, [(25, 246)])),
+    'hoaphuong': ('chim-00', 5, 1, 0, 240, 25, B(128, (17, 95), 25, [(17, 124), (30, 130), (130, 200)], 160, [(31, 150)])),
+    'nguson': ('chim-33', 5, 1, 0, 250, 25, B(129, (14, 88), 21, [(14, 121), (44, 125), (47, 205), (132, 205)], 140)),
+    'phuongvang': ('chim-01', 5, 1, 0, 270, 22, B(135, (22, 119), 24, [(22, 161), (135, 168)], 200, [(17, 172)], san=64, doc=80)),
+    'kimphuong': ('chim-05', 5, 1, 3, 270, 23, B(134, (17, 120), 19, [(17, 162), (35, 174), (44, 205), (135, 205)], 195)),
 }
 def lay(tam, cot, hang, o): a = mo(tam); return hop((cat(a, cot) if hang == 1 else o_luoi(a, cot, hang))[o])
 
 def trum():
     a = np.array(Image.open(os.path.join(A, 'chuga', 'linh', 'phuong-dai.jpg')).convert('RGB')); o = hop(a[0:376, 0:268])
     c = Chim(o, 134 - TRUM_LECH, (20, 100), 27, [(20, 150), (60, 160), (136, 175)], 172, [(13, 163)])
-    return dai('phuong', {'': (c.bay(48), 8), 'h': (c.don(20), 7), 'x': (c.ha(30), 6)}, 400, 30, c.cx, 82)
+    return dai('phuong', {'': (c.bay(48), 8), 'h': (c.don(20), 7), 'x': (c.ha(30), 6)}, 360, 30, c.cx, 62)
 TRUM_LECH = 0
 
 if __name__ == '__main__':
