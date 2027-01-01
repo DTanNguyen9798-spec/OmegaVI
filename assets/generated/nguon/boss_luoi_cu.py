@@ -5,6 +5,7 @@ import cv2, numpy as np
 import boss_luoi as L
 from boss_luoi_goc import *
 from boss_dai import va
+TAU = 2 * np.pi
 
 L.RA = os.environ.get('RA', os.path.join(A, 'boss'))
 
@@ -54,11 +55,13 @@ def phuong():
     than_ = ('than_', than, [('mao', (150, 420), mao), ('dau', (245, 480), dau), ('nguc', (320, 510), M([(200, 450), (420, 500), (420, 600), (260, 610)], 30))] + chung)
     L.xuat('phuong', duoi_ + ds + [than_, ('gan', gan_, canh('g', (325, 478), (620, 80)) + chung)])
 
-def tach_mem(im, ds):
+def tach_mem(im, ds, day=None):
     """cat mot manh; phan duoi noi tiep ca mau lan do trong (hop voi nen nuoc, khoi ban trong suot)"""
     h, w = im.shape[:2]; m = L.mem(h, w, ds, .8); manh = im.copy(); manh[..., 3] *= m
     mk = cv2.dilate((m > .3).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
-    return chia(va(nhan(im), mk)).astype(np.float32), manh
+    than = chia(va(nhan(im), mk)).astype(np.float32)
+    if day is not None: than[..., 3] *= 1 - mk * (1 - L.mem(h, w, day, 1.5))  # ngoai than thi de trong, khong keo nen va ra khoang khong
+    return than, manh
 
 def rongbien():
     im = rongbien_goc(); h, w = im.shape[:2]; M = lambda ds, mo: L.mem(h, w, ds, mo)
@@ -98,6 +101,78 @@ def huyenquy():
     chung = [('than', (470, 400), (1 - doan(h, w, 560, 660, 1) * .85).astype(np.float32))]
     k_than = [('ham', (330, 205), ham), ('dau', (365, 265), dau), ('hamr', (105, 268), hamr), ('ran', (190, 195), ran), ('cuon', (450, 260), cuon), ('duoi', (760, 260), duoi), ('mai', (610, 380), mai), ('lua', (640, 180), lua), ('nuoc', (470, 620), nuoc)] + chung
     L.xuat('huyenquy', [('than', than, k_than), ('c1', m1, [('c1', (522, 405), 1.), ('nuoc', (470, 620), (nuoc * .4).astype(np.float32))] + chung), ('c2', m2, [('c2', (272, 425), 1.)] + chung)])
+
+def bau(x, y, rx, ry=None, do=0):
+    ry = rx if ry is None else ry; c, k = np.cos(np.radians(do)), np.sin(np.radians(do)); return [(x + rx * np.cos(a) * c - ry * np.sin(a) * k, y + rx * np.cos(a) * k + ry * np.sin(a) * c) for a in np.linspace(0, TAU, 36)]
+def roi(than, vat):
+    """tach cac vat troi (xu, may, ngoc...) thanh tung lop: vat: [(ten, da giac, mem)] -> (than con lai, [(ten, hinh, tam)])"""
+    ra = []
+    for ten, ds, mo in vat:
+        h, w = than.shape[:2]; m = L.mem(h, w, ds, mo); q = than.copy(); q[..., 3] *= m; ys, xs = np.where(m > .5); ra.append((ten, q, (float(xs.mean()), float(ys.mean()))))
+        mk = cv2.dilate((m > .25).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+        dac = cv2.morphologyEx(((than[..., 3] > 210) & (mk < .5)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)).astype(np.float32)
+        noi = chia(va(nhan(than), mk)); moi = than.copy(); moi[..., :3] = np.where(mk[..., None] > 0, noi[..., :3], than[..., :3]); moi[..., 3] = np.where(mk > 0, noi[..., 3] * dac, than[..., 3]); than = moi.astype(np.float32)
+    return than, ra
+def lat_dong_xu(im, x, y, rx, ry, do):
+    """hinh goc bi lat de quay sang trai: lat rieng dong xu trong mieng lai cho chu khong bi nguoc"""
+    c, k = np.cos(np.radians(do)), np.sin(np.radians(do)); R = np.array([[c, -k], [k, c]]); F = R @ np.diag([-1., 1.]) @ R.T; t = np.array([x, y]) - F @ np.array([x, y])
+    q = cv2.warpAffine(im, np.float32(np.c_[F, t]), (im.shape[1], im.shape[0]), flags=cv2.INTER_CUBIC); m = L.mem(im.shape[0], im.shape[1], bau(x, y, rx, ry, do), .8)[..., None]
+    return (im * (1 - m) + q * m).astype(np.float32)
+
+def cocvang():
+    im = lat_dong_xu(cocvang_goc(), 247, 307, 66, 38, -9); h, w = im.shape[:2]; M = lambda ds, mo: L.mem(h, w, ds, mo)
+    vat = [('v0', bau(128, 360, 28), 1.2), ('v1', bau(77, 410, 17), 1), ('v2', bau(260, 545, 30), 1.2), ('v3', bau(690, 110, 22), 1), ('v4', bau(853, 397, 27), 1.2),
+           ('v5', bau(667, 213, 20), 1), ('v6', bau(877, 162, 18), 1), ('v7', bau(792, 362, 30), 1.5), ('v8', bau(271, 487, 20), 1), ('thoi', bau(734, 575, 44, 36), 2)]
+    than, vats = roi(im, vat)
+    # qua lua: chi lay phan lua dac; quang mo o lai lop than nen khong lo cai dia toi khi lua bay
+    yy, xx = np.mgrid[0:h, 0:w]; ml = (1 - muot((np.hypot((xx - 108) / 95, (yy - 232) / 85) - .8) / .3)) * muot((than[..., 3] - 70) / 150)
+    lua = than.copy(); lua[..., 3] *= ml; than = than.copy(); than[..., 3] *= 1 - ml; vats = [('lua', lua, (108., 238.))] + vats
+    c_gan = [(448, 372), (500, 345), (560, 360), (572, 430), (540, 480), (478, 520), (440, 560), (405, 598), (360, 592), (312, 565), (305, 505), (370, 485), (420, 455)]
+    c_xa = [(100, 420), (180, 388), (245, 350), (285, 355), (285, 395), (240, 450), (232, 505), (170, 505), (100, 500)]
+    s_gan = [(668, 385), (720, 378), (790, 420), (818, 480), (870, 495), (915, 510), (893, 578), (805, 575), (795, 515), (730, 495), (670, 450)]
+    s_xa = [(505, 508), (600, 480), (660, 520), (690, 570), (610, 572), (570, 535), (505, 540)]
+    day = [(240, 200), (450, 150), (620, 240), (700, 360), (750, 430), (735, 490), (640, 520), (420, 515), (300, 440), (230, 320)]
+    than, l1 = tach_mem(than, c_gan, day); than, l2 = tach_mem(than, c_xa, day); than, l3 = tach_mem(than, s_gan, day); than, l4 = tach_mem(than, s_xa, day)
+    chung = [('than', (520, 450), 1.)]
+    dau = M([(215, 260), (230, 190), (270, 140), (285, 60), (400, 40), (480, 110), (465, 190), (500, 250), (450, 300), (330, 330), (240, 330)], 18)
+    mieng = M([(170, 262), (330, 262), (400, 250), (455, 300), (400, 350), (300, 375), (220, 345), (180, 345)], 9)
+    xa = doan(h, w, 640, 700).astype(np.float32)
+    day = []
+    for ten, ds in (('a', [(610, 290), (690, 292), (720, 215), (740, 158), (780, 135), (835, 150)]), ('b', [(620, 300), (720, 290), (775, 242), (850, 222), (900, 238), (960, 262)]), ('d', [(610, 305), (720, 320), (800, 298), (862, 308), (900, 340), (950, 362)])):
+        day.append(Chi(h, w, ten, ds, 42, 3, .25, .82))
+    gn = np.stack([c.d for c in day]).argmin(0); k_day = []
+    for i, c in enumerate(day): k_day += c.khop(muot((1.5 - c.d) / .4) * (gn == i) * xa)
+    k_than = k_day + [('ham', (430, 285), mieng), ('dau', (480, 285), dau), ('mao', (370, 150), M([(280, 40), (480, 55), (480, 160), (285, 165)], 14)), ('hong', (400, 390), M([(260, 340), (420, 330), (480, 420), (420, 490), (290, 450)], 34)),
+              ('chuoi', (330, 380), M([(265, 375), (410, 375), (410, 485), (265, 485)], 8)), ('quang', (540, 140), M([(420, 20), (660, 40), (660, 200), (600, 230), (470, 110), (420, 90)], 14))] + chung
+    ds = [(t, q, [(t, c, 1.)] + chung) for t, q, c in vats]
+    chan = [('s4', l4, [('s4', (545, 505), 1.)] + chung), ('s3', l3, [('s3', (690, 420), 1.)] + chung), ('c2', l2, [('c2', (270, 375), 1.)] + chung), ('c1', l1, [('c1', (510, 380), 1.)] + chung)]
+    L.xuat('cocvang', [('than', than, k_than), chan[0], chan[1], chan[2], chan[3]] + ds)
+
+def hoanglong():
+    im = hoanglong_goc(); h, w = im.shape[:2]; M = lambda ds, mo: L.mem(h, w, ds, mo)
+    vat = [('v0', bau(49, 320, 22), 1), ('v1', bau(460, 105, 24), 1), ('v2', bau(541, 309, 22), 1), ('v3', bau(421, 579, 26), 1), ('v4', bau(866, 520, 25), 1), ('v5', bau(935, 431, 23), 1), ('v6', bau(848, 333, 19), 1),
+           ('may1', [(560, 118), (620, 112), (645, 95), (690, 105), (700, 140), (745, 172), (690, 165), (630, 150)], 2)]
+    than, vats = roi(im, vat)
+    rau = Chi(h, w, 'r', [(150, 262), (195, 268), (245, 297), (300, 303), (345, 270), (385, 230), (430, 232), (470, 250)], 7, 3, .15, .75)
+    mr = ((rau.d < 1) & (rau.s > .03)).astype(np.float32); mr = cv2.GaussianBlur(mr, (0, 0), .7); l_rau = than.copy(); l_rau[..., 3] *= mr
+    than = chia(va(nhan(than), cv2.dilate((mr > .3).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32))).astype(np.float32)
+    v_gan = [(318, 440), (370, 440), (400, 470), (440, 480), (420, 510), (370, 520), (350, 560), (325, 615), (270, 610), (245, 560), (265, 538), (320, 520)]
+    v_ngoc = [(30, 380), (60, 350), (140, 350), (170, 400), (200, 440), (225, 470), (205, 500), (150, 475), (120, 465), (60, 470), (30, 430)]
+    v_sau = [(728, 428), (765, 440), (785, 500), (825, 540), (800, 580), (750, 578), (742, 530), (715, 480)]
+    than, l1 = tach_mem(than, v_gan); than, l2 = tach_mem(than, v_ngoc); than, l3 = tach_mem(than, v_sau)
+    chung = [('than', (480, 420), 1.)]
+    duoi = Chi(h, w, 'd', [(740, 455), (830, 460), (915, 430), (935, 350), (890, 280), (825, 225), (800, 170), (850, 130), (945, 103)], [55, 55, 55, 55, 55, 55, 75, 85, 60], 4, .12, .78)
+    m_duoi = (muot((1.7 - duoi.d) / .5) * np.maximum(doan(h, w, 735, 800), 1 - doan(h, w, 250, 300, 1))).astype(np.float32) * doan(h, w, 700, 740).astype(np.float32)
+    dau = M([(50, 180), (140, 40), (335, 30), (400, 120), (440, 200), (400, 265), (310, 280), (250, 310), (190, 355), (120, 340), (90, 290)], 20)
+    ham = M([(105, 272), (150, 278), (205, 270), (215, 320), (180, 352), (140, 320)], 7)
+    song = Chi(h, w, 'x', [(70, 262), (50, 285), (52, 250), (80, 225), (66, 203)], 16, 2, .2, .65)
+    k_than = duoi.khop(m_duoi) + song.khop(muot((1.4 - song.d) / .4).astype(np.float32) * (1 - M([(100, 240), (200, 240), (200, 300), (100, 300)], 2))) + [('ham', (215, 268), ham), ('dau', (300, 300), dau),
+        ('bom', (250, 180), M([(270, 60), (420, 140), (450, 230), (380, 300), (300, 250), (280, 160)], 14)), ('co', (330, 380), M([(200, 300), (330, 270), (400, 340), (360, 470), (270, 500), (210, 430)], 32)),
+        ('cuon', (560, 300), M([(420, 190), (520, 130), (640, 160), (720, 260), (715, 380), (620, 420), (470, 400), (420, 300)], 30)), ('bung', (560, 460), M([(380, 420), (600, 400), (720, 420), (730, 500), (560, 540), (380, 540)], 28))] + chung
+    ds = [(t, q, [(t, c, 1.)] + chung) for t, q, c in vats]
+    chan = [('c3', l3, [('c3', (728, 440), 1.)] + chung), ('c1', l1, [('c1', (360, 462), 1.)] + chung), ('c2', l2, [('ngoc', (95, 415), M(bau(100, 415, 95, 90), 10)), ('c2', (215, 470), 1.)] + chung)]
+    k_rau = rau.khop(np.ones((h, w), np.float32)) + [('ham', (215, 268), ham), ('dau', (300, 300), dau)] + chung
+    L.xuat('hoanglong', [('than', than, k_than)] + chan + [('rau', l_rau, k_rau)] + ds)
 
 if __name__ == '__main__':
     for t in sys.argv[1:] or ['bachtuoc', 'phuong', 'rongbien', 'huyenquy', 'cocvang', 'hoanglong']: globals()[t]()

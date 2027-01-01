@@ -40,5 +40,28 @@
     S('lua', 15, 80, .005, .009, 2.6 * p); S('nuoc', 10, 88, .0075, 0, 1.7 * p); S('nuoc', 6, 10, .003, .006, 2.4 * p);
     X('than', 2.6 * sin(p - .1) + 3 * b.r + 3 * h, 1, 1, 0, 10 * sin(2 * p + .1)); };
   LOAI.huyenquy = { nhip: .6, don: 9, nut: [1, .75, .2], tan: [.35, 1, .6] };
+  // Coc Vang: nhay lay da roi luot: 4 chan co duoi lech nhau, dau ngang, ham ngam xu, hong phong, ba chuoi xu bay, bao vat troi quanh
+  CU.cocvang = (b, X, S) => { const p = b.p, g = b.g, h = b.h, a = 1 + .18 * b.n(1), c = sin(p), d = sin(p - .22);
+    X('c1', 17 * a * sin(p - .05) - 16 * g + 8 * h, 1, 1, -12 * c, -16 * duong(sin(p + .2))); X('c2', 20 * a * sin(p - .18) + 14 * g, 1, 1, -10 * d, -18 * duong(sin(p + .05)));
+    X('s3', -18 * a * sin(p - .3) + 12 * g - 9 * h, 1 + .07 * sin(p - .3), 1, 12 * sin(p - .3)); X('s4', -22 * a * sin(p - .45) + 10 * h, 1, 1, 9 * sin(p - .45));
+    X('ham', -5 - 6 * sin(p * 2 - .1) * .6 - 12 * duong(g) - 4 * h); X('hong', 0, 1 + .06 * duong(sin(2 * p + .2)) + .07 * duong(g), 1 + .09 * duong(sin(2 * p + .2)) + .07 * duong(g));
+    X('mao', 5 * sin(p - .33) + 7 * h); X('dau', -6 * a * sin(p + .1) - 9 * h + 8 * g + 5 * b.r, 1, 1, -6 * duong(g), 6 * sin(p - .2)); X('chuoi', 13 * sin(p - .35) + 16 * h); S('quang', 3, 45, .008, .008, 2 * p);
+    chuoi(X, 'a', 3, 13 * a, p - .3, .17, 9 * h); chuoi(X, 'b', 3, 12 * a, p - .48, .17, -7 * g); chuoi(X, 'd', 3, 14 * a, p - .65, .17, 6 * h);
+    const q = p * .5; X('lua', 7 * sin(2 * p), 1 + .06 * sin(3 * p) + .08 * duong(g), 1 + .08 * sin(3 * p + .2) + .08 * duong(g), 10 * sin(q), 14 * sin(q + .25)); S('lua', 6, 20, .012, .02, 4 * p);
+    for (let i = 0; i < 9; i++) X('v' + i, 40 * sin(p * .5 + i * .23), Math.cos(TAU * (p * .35 + i * .19)) * .35 + .65, 1, 13 * sin(q + i * .31), 16 * sin(q + i * .31 + .25));
+    X('thoi', 7 * sin(p + .4), 1, 1, 10 * sin(q + .6), 12 * sin(p + .1));
+    X('than', -5 * sin(p + .22) + 5 * b.r + 3 * h, 1 + .035 * d, 1 - .05 * d, -5 * c, -24 * c - 12 * duong(g)); };
+  LOAI.cocvang = { nhip: .85, don: 7, nut: [1, .45, .1], tan: [1, .8, .25] };
+  // Hoang Long: dau rong va bom, ham gam, hai rau, than cuon uon, duoi 4 khop, ba vuot (vuot truoc cam ngoc lua), may va xu troi
+  CU.hoanglong = (b, X, S) => { const p = b.p, g = b.g, h = b.h, a = 1 + .22 * b.n(1), q = p * .5;
+    X('ham', -5 - 6 * sin(p * .5) - 18 * duong(g) + 5 * h); X('dau', -7 * a * sin(p + .15) - 9 * h + 9 * g + 5 * b.r, 1 + .05 * duong(g), 1 + .05 * duong(g), -14 * duong(g) + 9 * sin(p + .3), 11 * sin(p - .05));
+    chuoi(X, 'x', 2, 13, 2 * p, .2, 10 * h); chuoi(X, 'r', 3, 11 * a, p * 1.5 - .1, .18, -8 * h); S('bom', 9, 50, .007, .006, 2.4 * p);
+    chuoi(X, 'd', 4, 11 * a, p - .4, .14, 4 * g + 5 * h); S('co', 9, 5, 0, .0042, p - .1); S('cuon', 11, 75, .0045, .002, p); S('cuon', 5, -20, .002, .006, 2 * p); S('bung', 9, 92, .004, 0, p - .25);
+    X('c1', 16 * a * sin(p) - 13 * g, 1, 1, 10 * sin(p + .25), -14 * duong(sin(p + .2))); X('ngoc', 6 * sin(2 * p), 1 + .07 * sin(3 * p) + .1 * duong(g), 1 + .07 * sin(3 * p) + .1 * duong(g));
+    X('c2', 10 * a * sin(p - .3) + 12 * g - 7 * h, 1, 1, -10 * duong(g), 14 * sin(p - .2)); X('c3', 17 * a * sin(p - .55) + 9 * h, 1, 1, 7 * sin(p - .3), -12 * duong(sin(p - .3)));
+    for (let i = 0; i < 7; i++) X('v' + i, 30 * sin(q + i * .23), Math.cos(TAU * (p * .35 + i * .19)) * .35 + .65, 1, 12 * sin(q + i * .31), 15 * sin(q + i * .31 + .25));
+    X('may1', 0, 1, 1, 24 * sin(q), 7 * sin(p - .3));
+    X('than', 2.6 * sin(p - .1) + 5 * b.r + 3 * h, 1, 1, 0, 18 * sin(p + .1)); };
+  LOAI.hoanglong = { nhip: .68, don: 7, nut: [1, .25, .1], tan: [1, .75, .2] };
   LOAI.bachtuoc = { nhip: .62, don: 7, nut: [.75, .3, 1], tan: [.7, .35, 1] };
 })();
