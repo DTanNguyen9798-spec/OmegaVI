@@ -83,20 +83,21 @@
     if (nguoi()) try { const r = await fetch('/api/phongcuoc?tro=' + id, { signal: AbortSignal.timeout(6000) }); if (r.ok) return (await r.json()).phong; } catch {}
     return dsTai(id);
   }
-  // Hinh dai dien dong: dai 36 khung luoi 6x6 (0..21 dung yen, 22..35 dien khi bam), doi background-position nen nhe may
-  const YEN = 22, KHUNG = 36, tinh = () => !!(window.still?.() || matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const hinh = av => `<i class="pc-av" data-av="${av}" aria-hidden="true" style="background-image:url(dev/chuga/ban/${av}.webp)"></i>`;
-  const ve = (e, k) => { e.dataset.k = k; e.style.backgroundPosition = `${k % 6 * 20}% ${Math.floor(k / 6) * 20}%`; };
+  // Hinh dai dien dong: dai luoi 6 cot (vong dung yen roi 14 khung dien khi bam), doi background-position nen nhe may
+  // Vong dung yen 22 khung; rieng Tha Bi 36 khung (bi quay du vong, bi roi lien mach) nen dai co 9 hang
+  const DIEN = 14, yen = av => av.startsWith('thabi-') ? 36 : 22, soHang = av => Math.ceil((yen(av) + DIEN) / 6), tinh = () => !!(window.still?.() || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const hinh = av => `<i class="pc-av" data-av="${av}" aria-hidden="true" style="background-image:url(dev/chuga/ban/${av}.webp);background-size:600% ${soHang(av)}00%"></i>`;
+  const ve = (e, k) => { e.dataset.k = k; e.style.backgroundPosition = `${k % 6 * 20}% ${Math.floor(k / 6) * 100 / (soHang(e.dataset.av) - 1)}%`; };
   let nhipId = 0, nhip = 0, dienDang = null;
   const chayNhip = () => {
     clearInterval(nhipId); nhipId = 0;
-    if (!tinh()) nhipId = setInterval(() => { if (document.hidden) return; nhip++; document.querySelectorAll('.pc-av:not([data-dien])').forEach((e, i) => ve(e, (nhip + i * 5) % YEN)); }, 70);
+    if (!tinh()) nhipId = setInterval(() => { if (document.hidden) return; nhip++; document.querySelectorAll('.pc-av:not([data-dien])').forEach((e, i) => ve(e, (nhip + i * 5) % yen(e.dataset.av))); }, 70);
   };
   // Dien 14 khung (~0,6 giay) roi vao; cham lan nua (hay Enter) thi bo qua
   const dien = e => !e || tinh() ? Promise.resolve() : new Promise(xong => {
-    let k = YEN; e.dataset.dien = 1; e.closest('button')?.classList.add('pc-chon'); ve(e, k);
+    let k = yen(e.dataset.av); const het_ = k + DIEN; e.dataset.dien = 1; e.closest('button')?.classList.add('pc-chon'); ve(e, k);
     const het = () => { clearInterval(t); dienDang = null; xong(); };
-    const t = setInterval(() => { if (++k >= KHUNG) het(); else ve(e, k); }, 45);
+    const t = setInterval(() => { if (++k >= het_) het(); else ve(e, k); }, 45);
     dienDang = { het };
   });
   const hop = document.createElement('dialog'); hop.id = 'pcHop'; hop.setAttribute('aria-labelledby', 'pcTen'); document.body.append(hop);

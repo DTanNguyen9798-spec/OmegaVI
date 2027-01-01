@@ -161,12 +161,12 @@ def _mep():
     return Image.fromarray((np.minimum(u[None, :], u[:, None]) * 255).astype(np.uint8))
 MEP = _mep()
 
-def xuat(ten, hang, canh, mau=None, q=46):
+def xuat(ten, hang, canh, mau=None, q=46, yen=YEN):
     """canh(T, t, v, p): t pha 0..1 (vong kin), v: tien do khi bam (None: dung yen), p = sin(pi v)"""
     mau = mau or MAU[hang]; khung = []
-    for i in range(YEN + DIEN):
-        if i < YEN: t, v = i / YEN, None
-        else: v = (i - YEN) / (DIEN - 1); t = v
+    for i in range(yen + DIEN):
+        if i < yen: t, v = i / yen, None
+        else: v = (i - yen) / (DIEN - 1); t = v
         p = math.sin(math.pi * v) if v is not None else 0.0
         T = Tam()
         T.quang(.5, .55, .5, mau, .30 + .08 * math.sin(TAU * t) + .35 * p)
@@ -176,11 +176,11 @@ def xuat(ten, hang, canh, mau=None, q=46):
         if v is not None:
             T.vong(.5, .54, .14 + .34 * v, mau, (1 - v) ** .7 * .95, 14 * (1 - v) + 2)
             T.no(.5, .52, min(.999, v * .96 + .02), (255, 236, 190), 16 + 6 * hang, hat=hang + 2)
-            if i == YEN + 3: T.quang(.5, .52, .42, (255, 250, 230), .55)
+            if i == yen + 3: T.quang(.5, .52, .42, (255, 250, 230), .55)
         f = T.im.resize((RA, RA), Image.LANCZOS)
         f.putalpha(ImageChops.multiply(f.getchannel('A'), MEP))   # mep khung tan dan: khong co vet cat vuong
         khung.append(f)
-    o = Image.new('RGBA', (RA * 6, RA * 6), (0, 0, 0, 0))
+    o = Image.new('RGBA', (RA * 6, RA * math.ceil(len(khung) / 6)), (0, 0, 0, 0))
     for i, f in enumerate(khung): o.paste(f, (i % 6 * RA, i // 6 * RA))
     os.makedirs(os.path.join(G, 'chuga/ban'), exist_ok=True)
     o.save(os.path.join(G, f'chuga/ban/{ten}.webp'), 'WEBP', quality=q, alpha_quality=40, method=5)
@@ -326,86 +326,6 @@ def qua_bi(mau):
     vien = np.clip((r - 60) / 18, 0, 1) * np.clip((yy - 80) / 60, 0, 1) * 90; a[..., :3] += vien[..., None]
     a[..., 3] = np.clip(79 - r, 0, 1) * 255
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-def tha_bi(bi, so):
-    """bang chot: bi roi, nay qua tung hang chot, ve khay"""
-    def c(T, t, v, p):
-        d = ImageDraw.Draw(T.im)
-        d.rounded_rectangle([.10 * S, .10 * S, .90 * S, .93 * S], 26, fill=(14, 10, 34, 205), outline=(232, 194, 106, 255), width=4)
-        chot = []
-        for h in range(5):
-            for i in range(h + 2):
-                x, y = .5 + (i - (h + 1) / 2) * .125, .24 + h * .115
-                chot.append((x, y))
-        for i in range(6):
-            x = .5 + (i - 2.5) * .125
-            d.rounded_rectangle([(x - .055) * S, .80 * S, (x + .055) * S, .90 * S], 8, fill=[(190, 40, 60, 255), (214, 140, 30, 255), (40, 70, 130, 255)][min(i, 5 - i)])
-        bi_ds = []
-        for b in range(so if v is None else so + 2):
-            u = (t + b / so) % 1 if v is None else min(.999, max(0, v * 1.5 - b * .12))
-            if v is not None and u <= 0: continue
-            R = np.random.default_rng(b * 7 + 1); x = .5; buoc = u * 6; h = min(5, int(buoc)); du = buoc - int(buoc)
-            lech = [(.0625 if R.random() > .5 else -.0625) for _ in range(7)]
-            for k in range(h): x += lech[k]
-            x += lech[h] * du if h < 6 else 0
-            y = .14 + buoc * .115 - .045 * math.sin(math.pi * du) * (1 if h else 0)
-            bi_ds.append((min(.82, max(.18, x)), min(.82, y)))
-        for x, y in chot:
-            gan = min([math.hypot(x - a, y - b) for a, b in bi_ds] + [1])
-            r = 6 if gan > .08 else 10
-            d.ellipse([x * S - r, y * S - r, x * S + r, y * S + r], fill=(225, 240, 255, 255) if gan > .08 else (255, 236, 150, 255))
-        for x, y in bi_ds: T.quang(x, y, .09, (180, 220, 255), .45); T.dat(bi, x, y, .095)
-    return c
-
-def dieu_ve(mau, mau2, kieu):
-    """than dieu (khong kem duoi): 0 thoi, 1 buom, 2 chim canh cung, 3 bat giac"""
-    K = 512; im = Image.new('RGBA', (K, K), (0, 0, 0, 0)); d = ImageDraw.Draw(im); v = (246, 214, 130, 255); den = (40, 18, 24, 255)
-    def P(*a): return [(x * K, y * K) for x, y in a]
-    def mang(ds, m):
-        d.polygon(P(*ds), fill=m, outline=v, width=7)
-    if kieu == 0:
-        mang([(.5, .04), (.9, .38), (.5, .96), (.1, .38)], mau); mang([(.5, .04), (.9, .38), (.5, .38)], mau2); mang([(.5, .38), (.5, .96), (.1, .38)], mau2)
-    elif kieu == 1:
-        for s in (-1, 1):
-            mang([(.5, .34), (.5 + s * .47, .08), (.5 + s * .44, .46), (.5 + s * .1, .55)], mau)
-            mang([(.5, .52), (.5 + s * .36, .62), (.5 + s * .24, .92), (.5 + s * .04, .68)], mau2)
-            d.ellipse([(.5 + s * .27 - .07) * K, .20 * K, (.5 + s * .27 + .07) * K, .34 * K], fill=mau2, outline=v, width=5)
-    elif kieu == 2:
-        mang([(.5, .22), (.70, .30), (.98, .18), (.86, .50), (.60, .50), (.5, .70), (.40, .50), (.14, .50), (.02, .18), (.30, .30)], mau)
-        mang([(.5, .10), (.60, .36), (.5, .82), (.40, .36)], mau2)
-    else:
-        ds = [(.5 + .44 * math.cos(TAU * i / 8 - math.pi / 2), .5 + .44 * math.sin(TAU * i / 8 - math.pi / 2)) for i in range(8)]
-        mang(ds, mau)
-        for i in range(8): mang([(.5, .5), ds[i], ((ds[i][0] + ds[(i + 1) % 8][0]) / 2, (ds[i][1] + ds[(i + 1) % 8][1]) / 2)], mau2)
-        d.ellipse([.36 * K, .36 * K, .64 * K, .64 * K], fill=mau, outline=v, width=8)
-    d.line(P((.5, .06), (.5, .92)), fill=den, width=6); d.arc([.12 * K, .30 * K, .88 * K, .66 * K], 200, 340, fill=den, width=6)
-    d.ellipse([.45 * K, .33 * K, .55 * K, .43 * K], fill=v, outline=den, width=4)
-    # khoi sang toi va tho giay: dieu that, khong phang mot mau
-    a = np.asarray(im).astype(np.float32); yy, xx = np.mgrid[0:K, 0:K].astype(np.float32)
-    sang = 1.28 - .62 * np.clip((xx * .6 + yy) / (K * 1.45), 0, 1) - .22 * np.clip(np.hypot(xx - K * .42, yy - K * .34) / (K * .7), 0, 1)
-    tho = np.random.default_rng(kieu).normal(0, 7, (K, K)); goc = np.arctan2(yy - K * .38, xx - K * .5)
-    gan = 14 * np.sin(goc * 22) * np.clip(np.hypot(xx - K * .5, yy - K * .38) / (K * .4), 0, 1)
-    a[..., :3] = np.clip(a[..., :3] * sang[..., None] + (tho + gan)[..., None], 0, 255)
-    return Image.fromarray(a.astype(np.uint8))
-def dieu_canh(than, mau, may, trang):
-    def c(T, t, v, p):
-        T.dat(trang, .78, .22, .30, a=.85)
-        x = .5 + .05 * S1(t) + (.10 * S1(v) if v is not None else 0); y = .38 - .03 * S1(t, .25) - .10 * p
-        goc = 9 * S1(t, .1) + (360 * (1 - math.cos(math.pi * v)) / 2 if v is not None else 0)
-        d = ImageDraw.Draw(T.im)
-        d.line([(x * S, (y + .03) * S), ((.24 + x * .2) * S, .74 * S), (.16 * S, .99 * S)], fill=(240, 230, 210, 190), width=2)
-        for k, lech in enumerate((-.09, 0, .09)):
-            ds = []
-            for i in range(20):
-                u = i / 19
-                ds.append(((x + lech * (1 - u * .4) + .09 * u * S1(t * 2 - u * 1.4, k * .2) + .10 * u * u) * S, (y + .22 + u * (.36 if k == 1 else .28)) * S))
-            d.line(ds, fill=mau + (255,), width=7, joint='curve')
-            for i in range(4, 20, 5):
-                a, b = ds[i]; w = 13 * (1 + .4 * S1(t * 2, i * .1))
-                d.polygon([(a - w, b - 8), (a + w, b + 8), (a + w, b - 8), (a - w, b + 8)], fill=(246, 214, 130, 255))
-        T.dat(gon_song(than, t, .025, 1.0, doc=True, neo=.5), x, y, .58 * (1 + .06 * p), goc=goc, sx=1 - .10 * abs(S1(t, .35)))
-        T.dat(may, .2 + .05 * S1(t, .5), .87, .52, a=.9); T.dat(may, .82 - .05 * S1(t), .93, .46, a=.8)
-    return c
-
 def thuyen_bien(thuyen, song1, song2, trang, n=1, mau_buom=0.0):
     sp = doi_mau(thuyen, mau_buom) if mau_buom else thuyen
     h = sp.height; buom, than = sp.crop((0, 0, sp.width, int(h * .66))), sp
@@ -632,12 +552,9 @@ def canh_tro(tro):
         th = L(tro, 'thuyen'); s1, s2 = lay(tro, 'song1'), lay(tro, 'song2')
         s1, s2 = s1.crop(s1.getbbox()), s2.crop(s2.getbbox()); tr = anh('dieu/lop/dv_trang.webp')
         return [thuyen_bien(th, s1, s2, tr, 1, .55), thuyen_bien(th, s1, s2, tr, 1), thuyen_bien(th, s1, s2, tr, 2, .93), thuyen_bien(th, s1, s2, tr, 3)]
-    if tro == 'dieu':
-        may = L(tro, 'dv_may1'); tr = anh('dieu/lop/dv_trang.webp')
-        K = [((200, 52, 40, 255), (245, 150, 40, 255), 0), ((30, 150, 130, 255), (110, 60, 170, 255), 1), ((40, 90, 190, 255), (230, 180, 60, 255), 2), ((170, 24, 60, 255), (60, 20, 70, 255), 3)]
-        return [dieu_canh(dieu_ve(a, b, k), a[:3], may, tr) for a, b, k in K]
-    if tro == 'thabi':
-        return [tha_bi(qua_bi(m), n) for m, n in (((205, 120, 70), 1), ((60, 205, 160), 2), ((250, 190, 50), 3), ((245, 60, 120), 5))]
+    if tro in ('dieu', 'thabi'):   # tu khung chu du an gui (dieu_bi.py)
+        import dieu_bi
+        return dieu_bi.phong_dieu() if tro == 'dieu' else dieu_bi.phong_bi()
     if tro == 'caothe':
         khung = L(tro, 'the'); bac = lay(tro, 'phu'); m = Image.new('L', bac.size, 0)
         ImageDraw.Draw(m).rounded_rectangle([bac.width * .22, bac.height * .22, bac.width * .78, bac.height * .74], 30, fill=255); bac = bac.copy(); bac.putalpha(m)
@@ -734,6 +651,6 @@ if __name__ == '__main__':
         tong = 0
         for i, c in enumerate(canh_tro(tro)):
             if c is None: continue  # hang nay dung hinh chu du an gui san co (xem PHONG trong dev/phongcuoc-luat.js)
-            xuat(f'{tro}-{i + 1}', i, c)
+            xuat(f'{tro}-{i + 1}', i, c, yen=36 if tro == 'thabi' else YEN)
             tong += os.path.getsize(os.path.join(G, f'chuga/ban/{tro}-{i + 1}.webp'))
         print(tro, tong // 1024, 'KB', flush=True)

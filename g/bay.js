@@ -90,8 +90,17 @@ function dvSang(c, x, y, r, rgb, a) {
   c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
 }
 // Dieu sao: khung 0-23 phap phoi theo gio, 24-47 nhao lon khi dut day. (x, y) la cho buoc day
+/*{DEV*/// Dieu theo phong dang choi (khung chu du an gui, assets/generated/nguon/dieu_bi.py): cung bo cuc dai dv_dieu, da co dai lua ve san
+function dvDieuPhong() {
+  if (typeof Image === 'undefined') return null;
+  const n = { tapsu: 1, thuong: 2, caothu: 3, daigia: 4 }[$('pcNut')?.dataset.p] || 1;
+  let i = dvKho['phong' + n];
+  if (!i) { i = dvKho['phong' + n] = new Image(); i.onload = () => { if ($('dvSky')) dvDraw(); }; i.src = `assets/generated/cadev/lop/dieu${n}.webp`; }
+  return i.complete && i.naturalWidth ? i : null;
+}
+/*LIVE:}*/
 function dvVeDieu(c, x, y, s, rot, k, mood, t) {
-  const a = dvA('dieu');
+  const a = /*{DEV*/dvDieuPhong() || /*LIVE:}*/dvA('dieu');
   if (!a) return dvKite(c, x, y, s * .9, rot, t, mood);
   const w = 200 * s, h = 150 * s;
   c.save(); c.translate(x, y); c.rotate(rot);
@@ -260,7 +269,7 @@ function dvDraw() {
   // quang lua quanh dieu va hai dai lua o dau canh
   if (!lost) { c.globalCompositeOperation = 'lighter'; dvSang(c, kx, ky - 12 * s, (90 + Math.min(40, h * 18)) * s, won ? '255,214,120' : '255,140,50', won ? .55 : .3); c.globalCompositeOperation = 'source-over'; }
   const dai = (on ? 76 + Math.min(70, h * 40) : 58) * s, gio = lost ? -1.9 : 2.75 - (on ? 0 : .7);
-  for (const k of [-1, 1]) {
+  for (const k of /*{DEV*/dvDieuPhong() ? [] : /*LIVE:}*/[-1, 1]) {
     const dx = lost ? k * 14 * s : k * 80 * s, dy = lost ? 0 : -33 * s;
     dvLua(c, kx + dx * Math.cos(rot) - dy * Math.sin(rot), ky + dx * Math.sin(rot) + dy * Math.cos(rot), gio + k * .12, dai * (k < 0 ? 1.15 : .9), 4.5 * s, t, k * 2, k < 0 ? ['#ffd873', '#e0431f'] : ['#ff5a48', '#9a0c34']);
   }

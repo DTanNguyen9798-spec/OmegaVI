@@ -125,10 +125,10 @@ test('hình đại diện bàn: 36 khung khác nhau thật; bấm bàn thì di�
     const ra = {};
     for (const a of av) {
       const i = new Image(); i.src = `dev/chuga/ban/${a}.webp`; await i.decode();
-      const o = i.width / 6, cv = new OffscreenCanvas(48, 48), x = cv.getContext('2d', { willReadFrequently: true });
-      const k = Array.from({ length: 36 }, (_, n) => { x.clearRect(0, 0, 48, 48); x.drawImage(i, n % 6 * o, Math.floor(n / 6) * o, o, o, 0, 0, 48, 48); return x.getImageData(0, 0, 48, 48).data; });
+      const Y = a.startsWith('thabi-') ? 36 : 22, o = i.width / 6, cv = new OffscreenCanvas(48, 48), x = cv.getContext('2d', { willReadFrequently: true });
+      const k = Array.from({ length: Y + 14 }, (_, n) => { x.clearRect(0, 0, 48, 48); x.drawImage(i, n % 6 * o, Math.floor(n / 6) * o, o, o, 0, 0, 48, 48); return x.getImageData(0, 0, 48, 48).data; });
       const lech = (u, v) => u.reduce((s, q, j) => s + Math.abs(q - v[j]), 0) / u.length;
-      ra[a] = { vuong: i.width === i.height, yen: Math.min(...Array.from({ length: 22 }, (_, n) => lech(k[n], k[(n + 1) % 22]))), dien: Math.min(...Array.from({ length: 13 }, (_, n) => lech(k[22 + n], k[23 + n]))) };
+      ra[a] = { vuong: i.height === o * Math.ceil((Y + 14) / 6), yen: Math.min(...Array.from({ length: Y }, (_, n) => lech(k[n], k[(n + 1) % Y]))), dien: Math.min(...Array.from({ length: 13 }, (_, n) => lech(k[Y + n], k[Y + 1 + n]))) };
     }
     return ra;
   }, av);
