@@ -15,21 +15,22 @@
     X('than', 3.5 * sin(p - .12) + 5 * b.r + 3 * h, 1, 1, 0, 12 * sin(p + .15)); };
   LOAI.trephale = { nhip: .78, don: 8, nut: [.5, .85, 1], tan: [.7, .95, 1] };
 
-  // Kim Phuong (bay ngang): dap canh het tam, ba khuc canh tre dan (vai, khuyu, co tay) va long canh rung; co dau ngang nguoc nhip; hai chan co duoi
-  // va bop vuot; bay long duoi moi chiec mot song rieng chay tu goc ra ngon
-  CU.kimphuong = (b, X, S) => { const p = b.p, g = b.g, h = b.h, a = 1 + .16 * b.n(1), w = Math.min(1, a), dap = u => .5 - .5 * Math.cos(TAU * (u - .11 * sin(u))), s = dap(p), s2 = dap(p - .06), m = Math.sin(Math.PI * s);
-    // canh gan: dung truc canh thang dung (khop g), co ngan theo truc, quay toi goc vay (gq): khong bao gio dep thanh vach
-    X('g2', 20 * sin(p - .27) * a + 11 * h); X('g1', 13 * sin(p - .15) * a - 5 * g); X('g', -52, 1 + .06 * s, 1 - .5 * m - .14 * s + .06 * g); X('gq', 52 + (86 * s - 14) * w - 11 * g + 9 * h);
-    S('glong', 7, 55, .006, .006, 2 * p - .2);
-    const m2 = Math.sin(Math.PI * s2); X('x2', -18 * sin(p - .3) * a - 9 * h); X('x1', -11 * sin(p - .18) * a + 4 * g); X('x', 50, 1, 1 - .5 * m2 - .1 * s2 + .06 * g); X('xq', -50 + (8 - 50 * s2) * w + 9 * g - 7 * h);
-    S('xlong', 5, 120, .007, .007, 2 * p - .35);
-    const duoi = [['da', 4, 8.5, .18], ['db', 5, 8, .3], ['dc', 5, 8, .46], ['dd', 5, 7.5, .6], ['de', 4, 8.5, .74], ['df', 3, 10, .86], ['dg', 3, 11, .38]];
-    duoi.forEach(([t, n, bien, tre], i) => chuoi(X, t.slice(1), n, bien * a, p - tre, .13, (i % 2 ? 2.5 : -2.5) * sin(p * .5 + i * .17) + (i < 3 ? 5 : -4) * h - 4 * g + 2.5 * b.n(4 + i)));
-    X('mao', 4 * sin(p * 2 - .3) + 5 * h); X('ham', -3 - 4 * duong(sin(p * .5)) - 17 * duong(g) + 4 * h);
-    X('dau', 5.5 * a * sin(p - .16) + 11 * h - 7 * g, 1 + .05 * duong(g), 1 + .05 * duong(g)); X('co', -6 * a * sin(p - .06) - 6 * h + 5 * g + 5 * b.r, 1, 1, -11 * duong(g) + 5 * sin(p - .3), 9 * sin(p - .22));
-    X('nguc', 0, 1 + .02 * sin(p), 1 + .035 * sin(p - .1)); X('lung', 3.5 * sin(p - .2) + 3 * h);
-    X('mv', 11 * sin(p - .42) + 16 * g - 9 * h); X('m', 10 * a * sin(p - .22) + 12 * g - 15 * h); X('nv', 13 * sin(p - .6) + 19 * g - 10 * h); X('n', 11 * a * sin(p - .38) + 14 * g - 17 * h);
-    X('than', -3.5 * sin(p - .05) + 5 * b.r + 3 * h, 1, 1, 0, 30 * (.5 - dap(p - .07))); };
+  // Kim Phuong (bay ngang). Xem mythuat/boss2/CHUYEN-DONG.md. Moi canh la MOT dai cong 3 chieu (canh3): dap xuong nhanh, nang len cham, goc dap lay tre dan tu vai ra ngon;
+  // luc nang thi co sai canh, khep long, ngon ru xuong; luc dap thi vuon dai, quat ve truoc, mep sau van len. Than nang len khi dap; dau giu vung; chan, duoi keo theo
+  const { canh3, nhip } = BOSS_GL, kp = {};
+  const KP_GAN = canh3({ vai: [400, 335], X: [.95, .3], A: [.1, -1], B: [.3, .42], nghi: 66, dai: 470 }), KP_XA = canh3({ vai: [345, 292], X: [.93, .2], A: [.12, -1], B: [-.92, .2], nghi: 50, dai: 420, truoc: -1, sang: .05 });
+  const vo = (v, o) => { const { p, a, g, h, tre, giua, bien, quet } = kp, u = p - .03 * tre - (.145 * v) * (.55 + .45 * v), c = nhip(u), len = .5 - .5 * Math.sin(c - .35), l2 = len * len;
+    o[0] = giua + (bien * (.82 + .3 * v)) * a * Math.cos(c) - 12 * l2 * v * v + 12 * g * v - 8 * h * (1 - v); o[1] = 1.04 - .3 * l2 * (.3 + .7 * v) + .05 * g; o[2] = (.1 * l2 - quet * (.5 - .5 * Math.cos(c))) * v; o[3] = (-20 * Math.sin(c)) * v; o[4] = 1 - .2 * l2 * v; };
+  CU.kimphuong = (b, X, S, D, V) => { const p = b.p, g = b.g, h = b.h, a = 1 + .12 * b.n(1), c0 = nhip(p);
+    Object.assign(kp, { p, a, g, h, tre: 0, giua: 23, bien: 61, quet: .5 }); V('g', KP_GAN(vo)); Object.assign(kp, { tre: 1, giua: 14, bien: 47, quet: .1 }); V('x', KP_XA(vo));
+    // duoi: song chay lien tuc goc -> ngon, cong them luc keo theo nhip nhun cua than (tre theo s); moi chiec mot pha, mot nhip phu rieng
+    const duoi = [['da', 30, .1, .7], ['db', 35, .16, .55], ['dc', 35, .24, .5], ['dd', 31, .34, .55], ['de', 28, .44, .65], ['df', 24, .54, .7], ['dg', 20, .62, .8]];
+    duoi.forEach(([t, bien, tre, dai], i) => { const n = b.n(4 + i), k = i < 3 ? 1 : -1; D(t, s => { const e = s * (1.35 - .35 * s); return e * (bien * a * sin(p - tre - dai * s) + 9 * sin(p * .5 + i * .21 - .5 * s) * s + 6 * n + 7 * h * k - 6 * g); }); });
+    X('mao', 3 * sin(p - .45) + 2 * sin(2 * p - .2) + 5 * h); X('ham', -2 - 2 * duong(sin(p * .5)) - 17 * duong(g) + 4 * h);
+    X('dau', -4 * a * Math.cos(c0 - 1.9) + 11 * h - 7 * g, 1 + .05 * duong(g), 1 + .05 * duong(g)); X('co', 5 * a * Math.cos(c0 - 1.3) - 6 * h + 5 * g + 5 * b.r, 1, 1, -11 * duong(g) + 5 * Math.cos(c0 - 2.2), 15 * Math.cos(c0 - 1.25));
+    X('nguc', 0, 1 + .02 * Math.cos(c0 - 1.6), 1 + .03 * Math.cos(c0 - 1.6)); X('lung', 4 * Math.cos(c0 - 2) + 3 * h);
+    X('mv', 12 * Math.cos(c0 - 2.9) + 16 * g - 9 * h); X('m', 9 * a * Math.cos(c0 - 2) + 12 * g - 15 * h); X('nv', 13 * Math.cos(c0 - 3.4) + 19 * g - 10 * h); X('n', 10 * a * Math.cos(c0 - 2.5) + 14 * g - 17 * h);
+    X('than', 3.2 * Math.cos(c0 - 1.5) + 5 * b.r + 3 * h, 1, 1, 5 * Math.cos(c0 - 2.4), 24 * a * Math.cos(c0 - .95)); };
 
   // Bang Phuong (nhin truoc mat): dap canh hai khuc, than nhap nho nguoc nhip canh, 5 long duoi uon rieng
   CU.bangphuong = (b, X, S) => { const p = b.p, g = b.g, h = b.h, a = 1 + .18 * b.n(1), dap = u => .5 - .5 * Math.cos(TAU * (u - .11 * sin(u)));

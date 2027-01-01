@@ -35,8 +35,8 @@ def tach(im, ds, mo=1.2, bu=5, day=None):
     than[..., :3] = np.where(lo[..., None] > 0, rgb * .62, than[..., :3]); than[..., 3] = np.where(lo > 0, cv2.GaussianBlur(trong.astype(np.float32), (0, 0), 2) * 255, than[..., 3])
     return than, manh
 
-def xuat(ten, lop, chat=86, sao=None):
-    """lop: [(ten, hinh, [(khop, tam, trong so | so)])] theo thu tu ve. Moi khop la mot phep: xoay quanh tam hoac song; luong chuyen dong nam o boss-gl.js (CU[ten])"""
+def xuat(ten, lop, chat=86, sao=None, buoc=None):
+    """lop: [(ten, hinh, [(khop, tam, trong so | so[, duong xuong cho phep D])])] theo thu tu ve. Moi khop la mot phep: xoay quanh tam hoac song; luong chuyen dong nam o boss-gl.js (CU[ten])"""
     os.makedirs(RA, exist_ok=True); H, W = lop[0][1].shape[:2]; hop = []
     for _, im, _ in lop:
         ys, xs = np.where(im[..., 3] > 8); hop.append((max(0, xs.min() - 6), max(0, ys.min() - 6), min(W, xs.max() + 7), min(H, ys.max() + 7)))
@@ -48,7 +48,7 @@ def xuat(ten, lop, chat=86, sao=None):
     T = np.zeros((int(y + hang), int(rong), 4), np.float32); ra = dict(ten=ten, w=W, h=H, lop=[])
     for (ten_l, im, khop), (a, b, c, d), (x, y) in zip(lop, hop, cho):
         T[y:y + d - b, x:x + c - a] = im[b:d, a:c]
-        nx, ny = max(1, round((c - a) / BUOC)), max(1, round((d - b) / BUOC)); X, Y = np.linspace(a, c, nx + 1), np.linspace(b, d, ny + 1)
+        nx, ny = max(1, round((c - a) / (buoc or BUOC))), max(1, round((d - b) / (buoc or BUOC))); X, Y = np.linspace(a, c, nx + 1), np.linspace(b, d, ny + 1)
         co = cv2.dilate((im[..., 3] > 6).astype(np.uint8), np.ones((5, 5), np.uint8)); so = -np.ones((ny + 1, nx + 1), int); dinh = []; tg = []
         for j in range(ny):
             for i in range(nx):
@@ -57,9 +57,9 @@ def xuat(ten, lop, chat=86, sao=None):
                     if so[v, u] < 0: so[v, u] = len(dinh); dinh.append((X[u], Y[v]))
                 tg += [so[j, i], so[j, i + 1], so[j + 1, i], so[j, i + 1], so[j + 1, i + 1], so[j + 1, i]]
         D = np.array(dinh); ix, iy = D[:, 0].clip(0, W - 1).astype(int), D[:, 1].clip(0, H - 1).astype(int); K = []
-        for k, tam, m in khop:
+        for k, tam, m, *xuong in khop:
             w = np.full(len(D), m * 255.) if np.isscalar(m) else m[iy, ix] * 255; chon = np.where(w > 2)[0]
-            if len(chon): K.append(dict(k=k, tam=[round(float(v), 1) for v in tam], i=base64.b64encode(chon.astype('<u2').tobytes()).decode(), w=base64.b64encode(w[chon].round().clip(0, 255).astype(np.uint8).tobytes()).decode()))
+            if len(chon): K.append(dict(k=k, tam=[round(float(v), 1) for v in tam], i=base64.b64encode(chon.astype('<u2').tobytes()).decode(), w=base64.b64encode(w[chon].round().clip(0, 255).astype(np.uint8).tobytes()).decode(), **(dict(c=[[round(float(v), 1) for v in p] for p in xuong[0]]) if xuong else {})))
         ra['lop'].append(dict(ten=ten_l, lech=[int(x - a), int(y - b)], d=base64.b64encode((D * 8).round().astype('<u2').tobytes()).decode(), t=base64.b64encode(np.array(tg, '<u2').tobytes()).decode(), khop=K))
     ra['tw'], ra['th'] = T.shape[1], T.shape[0]
     Image.fromarray(T.clip(0, 255).round().astype(np.uint8)).save(f'{RA}/luoi-{ten}.webp', quality=chat, method=6, alpha_quality=92); json.dump(ra, open(f'{RA}/luoi-{ten}.json', 'w'), separators=(',', ':'))
