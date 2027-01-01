@@ -1,0 +1,32 @@
+/* Luat va he so (chi DEV, dev/nutluat.js): ban goc duoi ban bi an, ban sao nam trong bang noi mo bang icon nho */
+#dlg.nl-dev #body .rule,
+#dlg.nl-dev #body details.tl-rules,
+#dlg.nl-dev #body details.pm-rules,
+#dlg.nl-dev #body details.kndetail,
+#dlg.nl-dev #body details.bn-luat,
+#dlg.nl-dev #body details.lv-luat{display:none!important}
+
+/* Icon nho ngay duoi nut dong o goc tren ben phai (khong trung nut Nổ hũ, Thử kết quả o goc tren) */
+#dlg .nl-nut{position:absolute;z-index:40;top:56px;right:12px;width:32px;height:32px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid #e0b25c;background:radial-gradient(circle at 35% 30%,#6a2236,#1c0710);color:#ffe3a0;box-shadow:0 0 0 1px #3a1a00,0 3px 8px #000a;cursor:pointer;touch-action:manipulation}
+#dlg .nl-nut[hidden]{display:none}
+#dlg .nl-nut:hover,#dlg .nl-nut[aria-expanded=true]{background:radial-gradient(circle at 35% 30%,#8a2d46,#2a0c18);box-shadow:0 0 0 1px #3a1a00,0 0 10px #ffd978aa}
+#dlg .nl-nut:focus-visible{outline:2px solid #ffd978;outline-offset:2px}
+#dlg .nl-nut svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#dlg .nl-nut .nl-dot{fill:currentColor;stroke:none}
+
+/* Bang noi: dinh tren ban, khong day bo cuc; cuon ben trong khi dai */
+#dlg .nl-bang{position:absolute;z-index:45;top:96px;right:10px;width:min(440px,calc(100% - 20px));max-height:calc(100% - 110px);display:flex;flex-direction:column;border-radius:14px;border:2px solid #c9a566;background:linear-gradient(#2c0e1af7,#120409f7);box-shadow:0 14px 36px #000e,inset 0 1px 0 #ffffff1a;color:#f4e6cc;font-size:13px;line-height:1.45;text-align:left}
+#dlg .nl-bang[hidden]{display:none}
+#dlg .nl-bang>header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid #c9a56655}
+#dlg .nl-bang h3{margin:0;font-size:15px;letter-spacing:.3px;color:#ffd978}
+#dlg .nl-dong{width:28px;height:28px;margin:0;padding:0;border-radius:50%;border:1px solid #c9a566;background:#1b0a10;color:#ffe3a0;font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+#dlg .nl-noi{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 14px 12px;display:grid;gap:6px}
+#dlg .nl-noi>*{margin:0}
+#dlg .nl-noi details{margin:0}
+#dlg .nl-noi summary{color:#ffd978;font-weight:700;cursor:pointer;list-style-position:inside}
+#dlg .nl-noi .rule{margin:0;font-size:13px;line-height:1.45;color:inherit}
+#dlg .nl-noi ul{margin:4px 0 0 0;padding-left:18px}
+@media (max-width:600px){
+  #dlg .nl-nut{top:52px;right:8px;width:30px;height:30px}
+  #dlg .nl-bang{top:88px;right:8px;width:calc(100% - 16px);max-height:calc(100% - 100px);font-size:12.5px}
+}
