@@ -23,7 +23,7 @@ const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY } = JSON.parse(vm.ru
 // LIVE chi phuc vu tep co ten trong tep-live.js; so khop nguyen van, khong giai ma duong dan. DEV them moi tep trong g/ de thu nhanh
 const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
 const staticFile = (p, laDev) => { const f = p === '/' ? 'index.html' : p.slice(1); return HOP_LE.has(f) || (laDev && /^g\/[a-z0-9]+\.(js|css)$/.test(f)) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json'/*{DEV*/, '.json': 'application/json; charset=utf-8'/*LIVE:}*/ };
 // Chay LIVE thang tu ma nguon: bo khoi rieng cua ban DEV trong tep trinh duyet, giong dong-goi.js (goi da dong khong con khoi nao nen khong doi gi)
 const boDevTep = (f, d) => /\.(js|html)$/.test(f) ? d.toString().replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay) : d;
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----

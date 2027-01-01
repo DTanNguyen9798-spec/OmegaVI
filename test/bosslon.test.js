@@ -51,7 +51,7 @@ test('bảng loài trên client y hệt dev/boss-lon.js; hệ số, trọng số
   assert.deepEqual(bang.map(chot), BOSS_LOAI.map(chot));
   for (const f of BOSS_LOAI) assert.ok(Math.abs(bossRtp(f.m) - 0.955) < 1e-12, f.id);
   assert.equal(BOSS_LU_RTP, 955);
-  assert.deepEqual(BOSS_LOAI.map(f => f.m), [200, 300, 400, 600, 700, 800, 1000, 1200, 1500, 2000, 3000]); // thưởng cao hơn loài cao nhất của Mẻ Lưới (150), tăng dần
+  assert.deepEqual(BOSS_LOAI.map(f => f.m), [200, 300, 400, 450, 500, 550, 600, 650, 700, 800, 850, 900, 1000, 1000, 1200, 1300, 1500, 1600, 2000, 3000]); // thưởng cao hơn loài cao nhất của Mẻ Lưới (150), tăng dần
   for (const f of BOSS_LOAI) assert.ok(bossXacSuat(f.m) < bossXacSuat(150), f.id);
 });
 
