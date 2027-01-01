@@ -63,13 +63,13 @@ test('hinh boss: tep ton tai o cadev (DEV) voi ban bong, ban hong khi co; khung 
     for (const x of b.anh) assert.ok(fs.existsSync(path.join(A, 'cadev/lop', x + '.webp')), x);
     if (b.anh.length > 1) assert.ok(fs.existsSync(path.join(A, 'cadev/lop', b.anh[1] + '.webp')), 'ban hong');
   }
-  const ph = co('xathan/ldphuong.webp'); assert.equal(ph[0] % 4, 0); assert.equal(ph[1] % 2, 0);
+  const ph = co('xathan/ldphuong.webp'); assert.equal(ph[0] % 8, 0); assert.equal(ph[1] % 6, 0);
 });
 
 test('tro Xa Than: phuong hoang la boss, he so 300, mot con, tach khoi cac loai chim thuong', () => {
   const ma = fs.readFileSync(path.join(__dirname, '../dev/xathan.js'), 'utf8');
   assert.match(ma, /ldphuong: V\(/); assert.match(ma, /ldphuong: \{ m: 300, max: 1, wt: 2 \}/);
-  assert.match(ma, /h === 'ldphuong'/); assert.match(ma, /ldphuong: \[4, 7, 12, 336, 378/); // 7 khung: o thu 8 co dau sao
+  assert.match(fs.readFileSync(path.join(__dirname, '../dev/xathan-anh.js'), 'utf8'), /"ldphuong":\[8,48,30,302,340,/); // 48 khung bay ve lai (nguon/xathan_ld.py)
 });
 
 // ----- Goi LIVE: khong co boss o bat ky dau, tru khi la tep chung -----

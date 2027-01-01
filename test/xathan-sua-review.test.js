@@ -78,9 +78,10 @@ test('tran he so cua kiem toan: Xa Than 300, Vung Troi Thep 400, Chien Truong Th
   assert.equal(LUAT.luoi[0], 150); // Me Luoi Day khong doi
 });
 
-test('hinh boss ld*: 7 khung (bo o dau sao), phuong hoang dau sang trai, khung hong co tau xanh va xe tang', () => {
+test('hinh boss ld*: 7 khung (bo o dau sao; rieng phuong hoang ve lai 48 khung), phuong hoang dau sang trai, khung hong co tau xanh va xe tang', () => {
   const luoi = fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8'), xa = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8');
-  for (const id of ['ldbachtuoc', 'ldtauxanh', 'ldxetang', 'ldphuong']) assert.match(luoi + xa, new RegExp(`${id}: \\[7, `), id);
+  for (const id of ['ldbachtuoc', 'ldtauxanh', 'ldxetang']) assert.match(luoi, new RegExp(`${id}: \\[7, `), id);
+  assert.match(luoi, /ldphuong: \[48, 8, /);
   assert.match(luoi, /Object\.assign\(LU_NHIN, \{ ldbachtuoc: 0, ldphuong: -1, ldtauxanh: -1, ldxetang: -1 \}\)/);
   assert.match(luoi, /const LU_HONG = \['ldtauxanh', 'ldxetang'\]/);
   assert.match(xa, /B\('Phượng Hoàng Lửa', 'ldphuong', 4, \{ nhin: -1 \}\)/);
