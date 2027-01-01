@@ -137,6 +137,19 @@
     const o = s.cv.closest('.tile'); return o === chiO || dien.has(o);
   };
   ke.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') chiO = e.target.closest('.sm-o>.tile'); }); ke.addEventListener('pointerleave', () => { chiO = null; });
+  // Cham o tro: o nhun roi no vong sang va tia (0,32 giay, chi transform va opacity), xong moi mo tro. Lenh click() cua may thi mo ngay
+  let dangNo = false;
+  ke.addEventListener('click', e => {
+    const b = e.target.closest('.sm-o>.tile>.play');
+    if (!b || !e.isTrusted || w.calm || !b.animate) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (dangNo) return; dangNo = true;
+    const r = b.getBoundingClientRect(), no = tao('div', 'sm-no');
+    Object.assign(no.style, { left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px`, width: `${r.width}px`, height: `${r.width}px` });
+    no.append(tao('b'), ...Array.from({ length: 10 }, (_, i) => { const t = tao('i'); t.style.setProperty('--g', `${i * 36 + 12}deg`); return t; }));
+    document.body.append(no);
+    b.parentNode.animate([{ transform: 'none' }, { transform: 'scale(.9)', offset: .25 }, { transform: 'scale(1.12)', offset: .7 }, { transform: 'scale(1.06)' }], { duration: 320, easing: 'ease-out' });
+    setTimeout(() => { dangNo = false; b.click(); no.remove(); }, 320);
+  }, true);
   let luot = 0;
   const nghi = () => w.calm || document.hidden || document.getElementById('dlg').open;
   const loe = (e, khung, ms, them) => e?.isConnected && e.animate?.(khung, { duration: ms, easing: 'ease-in-out', ...them });
@@ -184,6 +197,8 @@
   window.noHu = x => { them(x); noHu0?.(x); };
   // khung.js dung bong chat sau lan ve sanh dau tien: dua no len thanh tren cho khoi de len ke tro
   document.addEventListener('DOMContentLoaded', () => { const bong = document.querySelector('.k-bong'); if (bong) (document.querySelector('.khung') || document.querySelector('.sm-dinh'))?.append(bong); });
+  // Rong Ho: g/ban.js gan canh bang rieng (dau thu ve phang); sanh DEV ve lai bang dung rong, ho trong tro (g/sanhsong.js ssLongHo, nhanh DEV)
+  document.addEventListener('DOMContentLoaded', () => { if (typeof SS_CANHS === 'object') SS_CANHS.longho = ssLongHo; });
   // O Boss Lon: hinh dai dien dong rieng (assets/generated/boss/o-bosslon.webp) thay cho ca dai khung phuong hoang cua tro
   document.addEventListener('DOMContentLoaded', () => { if (typeof ART === 'object' && ART.bosslon) { ART.bosslon = () => '<image href="dev/boss/o-bosslon.webp" width="160" height="160" preserveAspectRatio="xMidYMid slice"/>'; lobby(); } });
   document.addEventListener('DOMContentLoaded', () => { if (window.noHuGia) for (let i = 0; i < 4; i++) them(window.noHuGia()); });

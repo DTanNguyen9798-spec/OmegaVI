@@ -58,6 +58,7 @@
   if (window.MutationObserver && goc.every(e => e instanceof Node)) {
     const mo = new MutationObserver(ve);
     goc.forEach(e => mo.observe(e, { childList: true }));
-    setInterval(() => { if (nguon && !document.hidden) ve(); }, 700);
+    let lan = 0; // do hoa Nhe: ghi lai so 2,1 giay mot lan cho may yeu do phai tinh lai style
+    setInterval(() => { if (nguon && !document.hidden && (document.documentElement.dataset.dohoa !== 'nhe' || ++lan % 3 === 0)) ve(); }, 700);
   }
 })();

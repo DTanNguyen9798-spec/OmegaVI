@@ -332,6 +332,14 @@ Tự động (Vừa)|Otomatis (Sedang)
 Tự động (Nhẹ)|Otomatis (Rendah)
 Cao|Tinggi
 Nhẹ|Rendah
+Rất nhẹ|Sangat rendah
+Tự động (Rất nhẹ)|Otomatis (sangat rendah)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Perangkatmu tersendat, jadi grafis diturunkan ke Sedang.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Perangkatmu tersendat, jadi grafis diturunkan ke Rendah.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Perangkatmu tersendat, jadi grafis diturunkan ke Sangat rendah.
+Có thể chỉnh ở mục Đồ hoạ.|Bisa diubah di menu Grafis.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Peramban menggambar dengan perangkat lunak, jadi game bisa tersendat.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Aktifkan "akselerasi perangkat keras" di setelan peramban (Chrome: Setelan, Sistem) lalu buka lagi.
 Ngôn ngữ|Bahasa
 Trò này đang tạm đóng.|Permainan ini sementara ditutup.
 Trò này đang được làm, sẽ mở sau.|Permainan ini masih dibuat.

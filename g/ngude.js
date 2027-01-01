@@ -332,6 +332,14 @@ Tự động (Vừa)|Automatisch (Mittel)
 Tự động (Nhẹ)|Automatisch (Niedrig)
 Cao|Hoch
 Nhẹ|Niedrig
+Rất nhẹ|Sehr niedrig
+Tự động (Rất nhẹ)|Automatisch (sehr niedrig)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Dein Gerät ruckelt, daher wurde die Grafik auf Mittel gesenkt.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Dein Gerät ruckelt, daher wurde die Grafik auf Niedrig gesenkt.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Dein Gerät ruckelt, daher wurde die Grafik auf Sehr niedrig gesenkt.
+Có thể chỉnh ở mục Đồ hoạ.|Du kannst das unter Grafik ändern.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Dein Browser zeichnet per Software, daher können Spiele ruckeln.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Aktiviere die "Hardwarebeschleunigung" in den Browsereinstellungen (Chrome: Einstellungen, System) und öffne die Seite erneut.
 Ngôn ngữ|Sprache
 Trò này đang tạm đóng.|Dieses Spiel ist vorerst geschlossen.
 Trò này đang được làm, sẽ mở sau.|Dieses Spiel wird noch gebaut.

@@ -332,6 +332,14 @@ Tự động (Vừa)|Outomátiko (Medio)
 Tự động (Nhẹ)|Outomátiko (Abou)
 Cao|Haltu
 Nhẹ|Abou
+Rất nhẹ|Hopi abou
+Tự động (Rất nhẹ)|Outomátiko (hopi abou)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Bo aparato ta trankilí, p’esei a baha gráfiko na Mediano.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Bo aparato ta trankilí, p’esei a baha gráfiko na Abou.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Bo aparato ta trankilí, p’esei a baha gráfiko na Hopi abou.
+Có thể chỉnh ở mục Đồ hoạ.|Bo por kambié bou di Gráfiko.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Bo browser ta pinta ku software, p’esei wega por trankilí.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Sende "hardware acceleration" den ajuste di browser (Chrome: Ajuste, Sistema) i habri di nobo.
 Ngôn ngữ|Idioma
 Trò này đang tạm đóng.|E wega aki ta será pa awor.
 Trò này đang được làm, sẽ mở sau.|E wega aki ta den trahamentu ainda.

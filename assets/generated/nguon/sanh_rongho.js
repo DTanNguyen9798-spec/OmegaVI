@@ -39,7 +39,7 @@ F = F.replace('sin(p.x*9.+t)', 'sin(p.x*9.+t*1.5)');
       }
       return ra;
     }, { anh, c: CAU[ten], V, F, N, W0, CO, ten });
-    const ra = path.join(G, `assets/generated/chuga/lop/sanh_${ten}.webp`);
+    const ra = path.join(G, `assets/generated/cadev/lop/sanh_${ten}.webp`);
     execFileSync('python3', ['-c', `import sys,io,base64,json
 from PIL import Image
 ds=json.load(sys.stdin); C=${CO}; S=Image.new('RGBA',(C*6,C*${N / 6}))

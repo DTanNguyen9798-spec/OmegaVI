@@ -799,9 +799,9 @@ function ssDauThu(s, loai, x, y, h, lech) { // mot dau thu quay ra ngoai: tho ph
   }
   c.restore();
 }
-/*{DEV*/// sanh DEV: dung hinh va cu dong rong, ho trong tro, dai 24 khung that (6 cot x 4 hang) o chuga/lop (nguon/sanh_rongho.js)
+/*{DEV*/// sanh DEV: dung hinh va cu dong rong, ho trong tro, dai 24 khung that (6 cot x 4 hang) o cadev/lop (nguon/sanh_rongho.js)
 function ssThuDai(s, ten, x, y, canh, pha, mau) {
-  const i = ssImg('chuga/sanh_' + ten); if (!i) return;
+  const i = ssImg('cadev/sanh_' + ten); if (!i) return;
   const w = i.width / 6, k = (Math.floor(s.t * 12) + pha) % 24;
   ssSang(s.c, x, y, canh * .52, mau, .32 + .14 * Math.sin(s.t * 2.4 + pha));
   s.c.drawImage(i, k % 6 * w, Math.floor(k / 6) * w, w, w, x - canh / 2, y - canh / 2, canh, canh);

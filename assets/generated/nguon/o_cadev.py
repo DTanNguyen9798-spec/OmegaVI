@@ -13,10 +13,10 @@ for tro, ca in CA.items():
     bong.paste((0, 0, 0, 150), (x, y + 6), f.getchannel('A')); nen.alpha_composite(bong.filter(ImageFilter.GaussianBlur(6))); nen.alpha_composite(f, (x, y))
     nen.convert('RGB').save(f'{R}/cadev/lop/o_{tro}.webp', quality=82, method=6); print(tro, os.path.getsize(f'{R}/cadev/lop/o_{tro}.webp') // 1024, 'KB')
 
-# o Rong Ho: khung dau hai dai cua tro (chuga/lop, nguon/sanh_rongho.js), Ho trai tren, Rong phai duoi
+# o Rong Ho: khung dau hai dai cua tro (cadev/lop, nguon/sanh_rongho.js), Ho trai tren, Rong phai duoi
 nen = Image.open(f'{R}/longho/lop/nen.webp').convert('RGBA'); k = N / min(nen.size); nen = nen.resize((round(nen.width * k), round(nen.height * k)), Image.LANCZOS)
 nen = nen.crop(((nen.width - N) // 2, (nen.height - N) // 2, (nen.width + N) // 2, (nen.height + N) // 2)); nen = Image.blend(nen, Image.new('RGBA', nen.size, (10, 2, 20, 255)), .4)
 for ten, x, y in [('ho', .35, .32), ('rong', .64, .46)]:
-    d = Image.open(f'{R}/chuga/lop/sanh_{ten}.webp').convert('RGBA'); w = d.width // 6; f = d.crop((0, 0, w, w)).resize((round(N * .76), round(N * .76)), Image.LANCZOS)
+    d = Image.open(f'{R}/cadev/lop/sanh_{ten}.webp').convert('RGBA'); w = d.width // 6; f = d.crop((0, 0, w, w)).resize((round(N * .76), round(N * .76)), Image.LANCZOS)
     nen.alpha_composite(f, (round(N * x - f.width / 2), round(N * y - f.height / 2)))
 nen.convert('RGB').save(f'{R}/cadev/lop/o_longho.webp', quality=82, method=6)

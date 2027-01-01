@@ -332,6 +332,14 @@ Tự động (Vừa)|자동 (중간)
 Tự động (Nhẹ)|자동 (낮음)
 Cao|높음
 Nhẹ|낮음
+Rất nhẹ|매우 낮음
+Tự động (Rất nhẹ)|자동 (매우 낮음)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|기기가 버벅여 그래픽을 보통으로 낮췄습니다.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|기기가 버벅여 그래픽을 낮음으로 낮췄습니다.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|기기가 버벅여 그래픽을 매우 낮음으로 낮췄습니다.
+Có thể chỉnh ở mục Đồ hoạ.|그래픽 항목에서 바꿀 수 있습니다.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|브라우저가 소프트웨어로 그려 게임이 버벅일 수 있습니다.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|브라우저 설정(Chrome: 설정, 시스템)에서 "하드웨어 가속"을 켠 뒤 다시 여세요.
 Ngôn ngữ|언어
 Trò này đang tạm đóng.|이 게임은 지금 닫혀 있습니다.
 Trò này đang được làm, sẽ mở sau.|이 게임은 아직 제작 중입니다.
