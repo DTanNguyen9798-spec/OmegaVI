@@ -35,7 +35,12 @@ function ltMo(g, o) {
 
 // ===== Hinh dung 3D (assets/generated/nguon/catleo.py) =====
 const ltAnh = (n, w, h, lop = '') => `<svg ${lop}viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="assets/generated/leothap/lop/${n}.webp" width="${w}" height="${h}"/></svg>`;
-const LT_CUA = ltAnh('cua', 40, 30), LT_DEN = ltAnh('den', 40, 30), LT_BAY = ltAnh('bay', 40, 30);
+/*{DEV*/// Cong da va bay chong tu khung chu du an gui (assets/generated/nguon/thap_kho.py): dai ngang, moi khung 128 x 96, hien khung cuoi
+const ltDai = (n, so, lop = '') => `<svg ${lop}viewBox="0 0 128 96" aria-hidden="true"><image href="assets/generated/cadev/lop/${n}.webp" x="${-128 * (so - 1)}" width="${128 * so}" height="96"/></svg>`;
+const LT_CUA = ltDai('ltcua', 1), LT_DEN = ltAnh('den', 40, 30), LT_BAY = ltDai('ltbay', 11, 'class="lt-chong" ');
+// Gai troi len khi o bay vua lo
+const ltChongDam = () => { if (!hdTat()) document.querySelectorAll('.lt-mo.bay .lt-chong image').forEach(e => e.animate([{ transform: 'translateX(1280px)' }, { transform: 'translateX(0px)' }], { duration: 420, easing: 'steps(11, jump-none)' })); };
+/*LIVE:const LT_CUA = ltAnh('cua', 40, 30), LT_DEN = ltAnh('den', 40, 30), LT_BAY = ltAnh('bay', 40, 30);}*/
 const LT_NGUOI = ltAnh('leo', 40, 40, 'class="lt-nguoi" '); // nha leo thap: mu vang co den, khan do
 // Nap san den va bay de luc mo o hien ngay
 let ltNapRoi = false;
@@ -63,7 +68,7 @@ function ltDienChon(g, r, tu) {
   PLAY.leothap();
   const nguoi = document.querySelector('.lt-nguoi');
   if (nguoi) hdDen(nguoi, tu, { ms: 380, cong: 24 });
-  if (r === 'bay') { window.sfx?.('trap'); hdDien(800, 'lt-roi', -g.bet, g.bet); hdRung('.lt-thap', 8, 400, 120); return; }
+  if (r === 'bay') { /*{DEV*/ltChongDam(); /*LIVE:}*/window.sfx?.('trap'); hdDien(800, 'lt-roi', -g.bet, g.bet); hdRung('.lt-thap', 8, 400, 120); return; }
   window.sfx?.('gem', g.n);
   if (r === 'dinh') { celebrate(g.back - g.bet, g.bet); hdNo('.lt-nguoi', { n: 24, luc: 120 }); hdChip('.lt-nguoi', HD_VI, { n: 9 }); }
 }

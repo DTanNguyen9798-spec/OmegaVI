@@ -374,34 +374,6 @@ def the_cao(khung, bac, kihieu, xu):
         T.lap([(.28, .28), (.74, .66), (.70, .30)], t)
     return c
 
-def thap(thap_, treo_=None, may=None, trang=True, co=(200, 40, 60), nguoi=None, cong=None, chong=None, den=None):
-    def c(T, t, v, p):
-        if trang: T.quang(.76, .22, .16, (255, 240, 200), .8)
-        if thap_ is not None:
-            T.dat(thap_, .5, .56 - .02 * p, None or .46 * (1 + .06 * p), goc=1.2 * S1(t) * p)
-        if cong is not None:
-            mo = (.5 - .5 * math.cos(TAU * t)) * .35 if v is None else p
-            T.quang(.5, .58, .34, (255, 190, 80), .25 + .75 * mo)
-            T.dat(cong, .5 - .17 * mo, .58, .62, sx=max(.12, 1 - .75 * mo))
-        if chong is not None:
-            for i, x in enumerate((.26, .5, .74)):
-                u = max(0, S1(t, i * .33)) ** .5 if v is None else nhay(min(1, max(0, v * 1.5 - i * .15)))
-                T.dat(chong, x + (x - .5) * .16, .80 - .26 * u, .34)
-        if den is not None:
-            for j, x in enumerate((.16, .84)):
-                T.treo(den, x, .20, .17, 12 * S1(t, j * .4) + 20 * p * (1 if j else -1))
-                T.quang(x, .31, .14, (120, 255, 190), .35 + .25 * S1(t * 2, j * .3))
-        # co tren dinh thap
-        d = ImageDraw.Draw(T.im)
-        goc_x, goc_y = .5, .15 if thap_ is not None else .16
-        d.line([(goc_x * S, goc_y * S), (goc_x * S, (goc_y + .11) * S)], fill=(232, 194, 106, 255), width=4)
-        ds = [(goc_x + .19 * i / 10, goc_y + .02 * S1(t * 2 - i / 10 * 1.2) * i / 10) for i in range(11)]
-        d.polygon([(x * S, y * S) for x, y in ds] + [(x * S, (y + .075 * (1 - (x - goc_x) / .3)) * S) for x, y in reversed(ds)], fill=co + (255,))
-        if nguoi is not None:
-            T.dat(nguoi, .78 + .015 * S1(t * 2), .62 - .30 * (t if v is None else v) * .0 - .16 * p - .02 * abs(S1(t * 2)), .27, goc=14 * S1(t * 2))
-        T.lap([(.34, .40), (.64, .30), (.58, .72)], t)
-    return c
-
 def co_dua(mau, t):
     K = 300; im = Image.new('RGBA', (K, K), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.line([(30, 20), (30, 296)], fill=(232, 194, 106, 255), width=12)
@@ -422,27 +394,6 @@ def duong_dua(vat, mau):
             x = (i + ((t * 2) % 1 if v is None else (v * 5) % 1) * 2) * .12
             d.polygon([(x * S, .88 * S), ((x + .07) * S, .88 * S), ((x + .03) * S, .94 * S), ((x - .04) * S, .94 * S)], fill=(246, 214, 130, 210))
         T.lap([(.5, .34), (.36, .62), (.66, .66)], t)
-    return c
-
-def dao(nen_ruong, dua1, dua2, xu, may_, so_dua=2, ruong_w=.0, xeng=False):
-    def c(T, t, v, p):
-        d = ImageDraw.Draw(T.im)
-        d.ellipse([.08 * S, .70 * S, .92 * S, .94 * S], fill=(214, 168, 96, 255))
-        d.ellipse([.16 * S, .72 * S, .84 * S, .86 * S], fill=(240, 204, 132, 255))
-        for k in range(3):
-            u = (t + k / 3) % 1
-            d.arc([(.04 - .02 * u) * S, (.72 + .10 * u) * S, (.96 + .02 * u) * S, (.90 + .10 * u) * S], 20, 160, fill=(190, 235, 255, int(220 * math.sin(math.pi * u))), width=5)
-        for j, (cay, x) in enumerate([(dua1, .24), (dua2, .78)][:so_dua]):
-            goc = 6 * S1(t, j * .4) + 13 * p * (1 if j else -1); r = math.radians(goc); h = .58
-            T.dat(gon_song(cay, t + j * .3, .035, .8, neo=1), x + math.sin(r) * h / 2, .80 - math.cos(r) * h / 2, None or h * cay.width / cay.height * 1.12, goc=goc)
-        if nen_ruong is not None:
-            T.quang(.5, .66, .28, (255, 214, 110), .45 + .2 * S1(t * 2) + .4 * p)
-            T.dat(nen_ruong, .5, .72 - .17 * p, ruong_w * (1 + .1 * p), goc=7 * S1(v * 3) * p if v is not None else 2 * S1(t))
-        for i in range(6 if nen_ruong is not None else 3):
-            u = (t + i / 6) % 1 if v is None else min(.999, v * 1.1 + i % 3 * .04)
-            vx = ((i * 41 % 100) / 100 - .5) * .7
-            T.dat(xu, .5 + vx * u, .66 - (.34 + .2 * p) * math.sin(math.pi * u * .85), .09, sx=.25 + .75 * abs(math.cos(TAU * (u * 2 + i * .13))), a=min(1, math.sin(math.pi * u) * 2.4))
-        T.lap([(.4, .64), (.62, .74), (.3, .8)], t)
     return c
 
 # ---------- Song Nuoc Mien Tay: tu khung chu du an gui (mientay_khung.py, cung khung voi trong tro ban) ----------
@@ -562,13 +513,9 @@ def canh_tro(tro):
         o = o.resize((360, 360)); nen = Image.new('RGBA', (360, 360), (0, 0, 0, 0)); ImageDraw.Draw(nen).rounded_rectangle([4, 4, 355, 355], 40, fill=(58, 22, 92, 245), outline=(232, 194, 106, 255), width=12)
         xu = L(tro, 'h6')
         return [the_cao(nen, bac, L(tro, h), xu) for h in ('h6', 'h2', 'h1', 'h0')]
-    if tro == 'leothap':
-        th = L(tro, 'thap'); cua = L(tro, 'cua'); chong = L(tro, 'bay'); den = L(tro, 'den'); cuoc = L('movang', 'scuoc'); mu = L('movang', 'smu')
-        return [thap(None, cong=cua, co=(210, 120, 60)), thap(None, chong=chong, co=(30, 150, 110)), thap(th, nguoi=cuoc), thap(th, den=den, nguoi=mu, co=(220, 40, 90))]
-    if tro == 'khobau':
-        r = anh('khobau/lop/ruong.webp'); d1, d2 = L(tro, 'dua1'), L(tro, 'dua2'); xu = L('caothe', 'h6'); kl = anh('ruong/lop/ruong.webp')
-        xeng = L('movang', 'scuoc')
-        return [dao(None, d1, d2, xu, None, 2), dao(r, d1, d2, xu, None, 1, .40), dao(r, d1, d2, xu, None, 2, .46), dao(kl, d1, d2, xu, None, 2, .58)]
+    if tro in ('leothap', 'khobau'):   # tu khung chu du an gui (thap_kho.py)
+        import thap_kho
+        return thap_kho.phong_thap() if tro == 'leothap' else thap_kho.phong_kho(L('caothe', 'h6'))
     if tro == 'ruong':
         r = anh('ruong/lop/ruong.webp'); da = lay(tro, 'da')
         ng = [anh(f'khongoc/lop/{x}.webp') for x in ('s_do', 's_lam', 's_luc')]; xu = L('caothe', 'h6'); kc = L('caothe', 'h1')

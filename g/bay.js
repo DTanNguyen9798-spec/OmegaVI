@@ -412,9 +412,12 @@ const kbWhirl = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radi
 // Cua du: vo thep do, mat ruc lua
 const kbCrab = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="kbVo" cx=".4" cy=".25"><stop offset="0" stop-color="#ff6a4a"/><stop offset=".5" stop-color="#8a0f18"/><stop offset="1" stop-color="#220206"/></radialGradient></defs><g fill="none" stroke="#7a0d16" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M28 62 12 60 6 72M30 70 16 74 13 86M72 62l16-2 6 12M70 70l14 4 3 12M28 50 16 40M72 50l12-10"/></g><path d="M18 44Q2 30 14 10q2 10 10 12 2-8 10-8 2 20-16 30ZM82 44q16-14 4-34-2 10-10 12-2-8-10-8-2 20 16 30Z" fill="url(#kbVo)" stroke="#ff9a6a" stroke-width="1.4"/><path d="M22 58q4-20 28-20t28 20q-6 22-28 22T22 58Z" fill="url(#kbVo)" stroke="#ff9a6a" stroke-width="1.6"/><path d="M35 53l12 5-11 3ZM65 53l-12 5 11 3Z" fill="#ffe27a"/><path d="M38 70l5-4 4 4 3-4 3 4 4-4 5 4" stroke="#ffb07a" stroke-width="2" fill="none"/></svg>`;
 const kbSand = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>${kbKim}</defs><g fill="none" stroke="url(#kbKim)"><rect x="9" y="9" width="82" height="82" rx="9" stroke-width="2"/><circle cx="50" cy="50" r="25" stroke-width="2"/><circle cx="50" cy="50" r="19" stroke-width="1"/></g><path d="M50 18l6 26 26 6-26 6-6 26-6-26-26-6 26-6Z" fill="url(#kbKim)"/><path d="M50 18v32H18l26 6ZM50 82V50h32l-26-6Z" fill="#2a1604" opacity=".45"/><circle cx="50" cy="50" r="4.5" fill="#1a0c04" stroke="#ffe08a" stroke-width="1.4"/></svg>`;
+/*{DEV*/// O an toan: ruong vang mo nap (khung chu du an gui, nguon/thap_kho.py): dai 11 khung 128 x 128, hien khung mo to nhat
+const kbRuong = () => '<svg class="kb-ruong" viewBox="0 0 128 128" aria-hidden="true"><image href="assets/generated/cadev/lop/kbruong.webp" x="-1280" width="1408" height="128"/></svg>';
+/*LIVE:}*/
 function kbTile(g, i, fresh) {
   const opened = g && g.open.includes(i), trap = g && g.done && g.traps.includes(i), show = g && (opened || g.done);
-  const face = !show ? '' : trap ? (g.traps.indexOf(i) % 2 ? kbWhirl() : kbCrab()) : kbGemArt();
+  const face = !show ? '' : trap ? (g.traps.indexOf(i) % 2 ? kbWhirl() : kbCrab()) : /*{DEV*/kbRuong() || /*LIVE:}*/kbGemArt();
   const cls = [show && 'shown', trap && 'trap', show && !opened && 'rest', i === fresh && 'flip', g && g.done && i !== fresh && !opened && 'late', g && g.hit === i && 'boom'].filter(Boolean).join(' ');
   const label = !show ? 'ô chưa lật' : trap ? 'bẫy' : 'ngọc';
   return `<button class="kb-tile ${cls}" data-kb="${i}" style="--d:${(i % 5 + Math.floor(i / 5)) * 45}ms" aria-label="Hàng ${Math.floor(i / 5) + 1} cột ${i % 5 + 1}: ${label}" ${!g || g.done || opened ? 'disabled' : ''}><span><i class="kb-front">${kbSand()}</i><i class="kb-back">${face}</i></span></button>`;
@@ -426,7 +429,8 @@ function kbDien(i, r, g) {
   hdNo(o, { mau: HD_BUI, n: 16, luc: 74, to: 9, vong: false });
   if (r === 'trap') { hdSau(260, () => { hdNo(kbO(i), { mau: HD_LUA, n: 32, luc: 170, to: 12 }); hdRung('.kb-board', 13, 460); hdNay(kbO(i), 1.7); }); return; }
   hdSau(280, () => { hdNo(kbO(i), { mau: ['#fff', '#8ffff0', '#2fd0c8'], n: 12, luc: 62 }); hdNay(kbO(i), 1.18); });
-  if (r === 'gem') hdSau(300, () => { hdBay(kbGemArt(), kbO(i), hdDiem(...hdTam(hdO('#kbTake')), 22), { ms: 380, xoay: -90, mo: true, xong: () => hdNay('#kbTake', 1.08) }); });
+  /*{DEV*/if (!hdTat()) o?.querySelector('.kb-ruong image')?.animate([{ transform: 'translateX(1280px)' }, { transform: 'translateX(0px)' }], { duration: 520, delay: 220, fill: 'backwards', easing: 'steps(11, jump-none)' });
+  /*LIVE:}*/if (r === 'gem') hdSau(300, () => { hdBay(kbGemArt(), kbO(i), hdDiem(...hdTam(hdO('#kbTake')), 22), { ms: 380, xoay: -90, mo: true, xong: () => hdNay('#kbTake', 1.08) }); });
   hdNay('.kb-info span:last-child', 1.15, 350);
 }
 // Mang ngoc ve: tung vien da mo bay ve vi, chi khi nhan nhieu hon dat
