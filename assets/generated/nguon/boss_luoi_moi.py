@@ -6,7 +6,7 @@ from PIL import Image
 import boss_luoi as L
 from boss_luoi_goc import *
 from boss_dai import va
-from boss_lib import chong
+from boss_lib import chong, doc
 from boss_luoi_cu import bau, roi, tach_mem, doan
 
 L.RA = os.environ.get('RA', os.path.join(A, 'boss'))
@@ -109,5 +109,17 @@ def bangphuong():
           [('a', [(268, 410), (230, 462), (190, 500), (162, 530), (165, 565)], 30, 3), ('b', [(272, 425), (232, 490), (200, 550), (185, 600), (195, 640)], 40, 4), ('c', [(288, 440), (282, 530), (280, 610), (295, 660), (312, 710)], 45, 4),
            ('d', [(300, 430), (312, 500), (350, 580), (385, 615), (412, 640)], 40, 4), ('e', [(312, 415), (345, 450), (375, 470), (392, 510), (392, 560)], 28, 3)], nguong=(45, 130), quang=(70, 170, 255), dam=.38)
 
+def tinh():
+    """anh tinh du phong (may khong co WebGL2 thi nhap nho): quay sang TRAI nhu luoi, bo dau sao, canh dai toi da 420 px"""
+    def nguon(f, quay=False):
+        im = doc(f)
+        if im.shape[0] == 1024: im[850:960, 850:960, 3] = 0  # dau sao Gemini
+        return lat(im) if quay else im
+    ds = dict(trephale=trephale_goc(), longden=nguon('chuga/ca/long-den-to.webp'), tiemkich=nguon('chuga/xe/mb-tiem-kich.webp', True), bangphuong=bangphuong_goc(), phaodai=nguon('chuga/phao-dai-bay.webp', True),
+              mapmay=nguon('chuga/ca/map-may-to.webp'), kimphuong=kimphuong_goc(), xeden=nguon('chuga/xe/trum-xe-den.webp', True), xedo=nguon('chuga/xe/trum-xe-do.webp'))
+    for ten, im in ds.items():
+        im = got(im, 4); k = min(1, 420 / max(im.shape[:2])); q = Image.fromarray(to(im, k, .25).clip(0, 255).round().astype(np.uint8)); f = os.path.join(L.RA, f'tinh-{ten}.webp')
+        q.save(f, quality=84, method=6, alpha_quality=90); print(ten, q.size, os.path.getsize(f) // 1024, 'KB')
+
 if __name__ == '__main__':
-    for t in sys.argv[1:] or ['trephale', 'kimphuong', 'bangphuong']: globals()[t]()
+    for t in sys.argv[1:] or ['trephale', 'kimphuong', 'bangphuong', 'tinh']: globals()[t]()
