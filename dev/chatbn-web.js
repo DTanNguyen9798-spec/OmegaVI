@@ -78,7 +78,7 @@
     const cho = [['left', 11, 11], ['left', sauXt, 11], ['right', 57, 11], ['right', 105, 11], ['left', 11, 57], ['right', 11, 57], ['right', 47, 54], ['left', 58, 57], ['left', 11, 103], ['right', 11, 103]].filter(x => x[1]);
     const vuong = () => {
       const r = nut.getBoundingClientRect();
-      return [...dlg.querySelectorAll('button,input,select,label,a,h2,h3,p,b,small,.bc-ban span,[role=button]')].some(x => {
+      return [...dlg.querySelectorAll('button,input,select,label,a,h2,h3,p,b,small,.bc-ban span,.lu-hud span,[role=button]')].some(x => {
         if (x === nut || khung.contains(x)) return false;
         const v = x.getBoundingClientRect();
         if (!v.width || getComputedStyle(x).visibility === 'hidden') return false;
