@@ -146,6 +146,28 @@ test('banCa: hai người cùng hạ một con trong cùng khoảnh khắc chỉ
   assert.ok(c.tra > 0, 'loat bi huy khong ha duoc boss'); assert.deepEqual(c.kq.mat, []);
 });
 
+test('banCa: loạt bốc trúng nhưng bị giới hạn từ chối, rồi gửi lệnh khác cùng mã, không làm boss bị coi là đã chết', async t => {
+  const m = await mo(t), { app, goi } = m;
+  await goi('api/dev/seed', { n: 2 });
+  const ids = (await goi('api/dev/trang')).json.ds.map(x => x.id);
+  for (const id of ids) app.q('INSERT OR REPLACE INTO nr_dk(pid, can, da) VALUES(?, 1000000000, 0)').run(id);
+  const ti = JSON.parse(L('(() => { luVg = "bosslon"; try { return JSON.stringify(luLoai().map(luChet)); } finally { luVg = "luoi"; } })()'));
+  const phong = app.boss.phong('thuong'); phong.nhip(); const boss = phong.chup().con[0];
+  const vao = async pid => { await goi('api/dev/login', { pid }); return (await goi('api/state')).json; };
+  const ban = n => ({ viec: 'ban', ti, hu: null, dan: Array.from({ length: n }, () => [100, boss.id, 0]), con: Array(n).fill(boss.cid) });
+  const gui = (st, cuoc, ma) => goi('api/choi', { uid: st.user.id, ver: st.ver, ma, tro: 'bosslon', cuoc });
+  t.after(() => { boc = null; });
+  boc = () => 0;
+  const a = await vao(ids[0]), ma = crypto.randomUUID();
+  assert.equal((await goi('api/gioihan', { uid: ids[0], muc: { moiVan: 500 } })).st, 200);
+  const sau = (await goi('api/state')).json;
+  assert.equal((await gui(sau, ban(10), ma)).st, 403);
+  assert.equal((await gui(sau, { viec: 'keo' }, ma)).st, 200); // cung ma, khong ban vien nao: co dong van mang ma do
+  assert.equal(a.w.chip, (await goi('api/state')).json.w.chip);
+  const r = await gui(await vao(ids[1]), ban(1), crypto.randomUUID());
+  assert.equal(r.st, 200, r.chu); assert.ok(r.json.tra > 0, 'nguoi sau van duoc boc so'); assert.deepEqual(r.json.kq.mat, []);
+});
+
 test('banCa: boss rời sân còn sống vẫn bốc số như cũ; đã trúng thì chết, không trả lần hai', async t => {
   const { gui, body, ban, boss, he, phong, L_ } = await nguoi(t);
   t.after(() => { boc = null; });

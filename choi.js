@@ -645,7 +645,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
             const f = loai.get(ca);
 /*{DEV*/            if (coPhong && (trang[i] === 'chet' || daHa.has(con[i]))) return void kq.mat.push(i); // boss da bi ha: mat vien, khong boc so
             const trung = roll(f.m, i !== dau ? goc : r1, ca, ph ? g.phao.bat : 1);
-            if (coPhong && trung) { daHa.add(con[i]); choHa.set(con[i], [p.id, ma]); }
+            if (coPhong && trung) daHa.add(con[i]);
             if (con) { const bat = ph ? g.phao.bat : 1; baoPhong.push([con[i], Math.min(1, (bat === 1 ? tiTra : Math.round(tiTra * bat)) / (1000 * f.m)), ph ? gia(m, g.phao) : m, trung, trung ? m * f.m : 0]); } // co may ha: dung nhu luRoll
             if (!trung) return;
 /*LIVE:            if (!roll(f.m, goc, ca, ph ? g.phao.bat : 1)) return;
@@ -672,6 +672,8 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
 /*{DEV*/    if (s) xong_(s, ...vien1);
     // Bao phong SAU khi giao dich da ghi xong: viec nay chay khi giao dich (dong bo) da dong; bi huy thi khong co dong van nao va phong khong doi.
     // Gui trung ma khong toi day (choi tra lai van cu) nen phong khong cong hai lan
+    // Chi nho "da boc trung" khi van da duoc nhan (qua moi lenh chan): loat bi tu choi khong duoc de lai dau, neu khong lenh khac cung ma bien no thanh that
+    for (const x of baoPhong) if (x[3]) choHa.set(x[0], [p.id, ma]);
     if (baoPhong.length) queueMicrotask(() => {
       try { if (db.isOpen !== false && q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(p.id, ma)) for (const [cid, xs, muc, trung, thang] of baoPhong) bossPhong.vien(cid, xs, p.name, muc, trung, thang); } catch (e) { console.error('boss', e); }
       for (const [cid] of baoPhong) { const x = choHa.get(cid); if (x?.[0] === p.id && x[1] === ma) choHa.delete(cid); }
