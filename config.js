@@ -32,7 +32,7 @@ const GAMES = [
   { id: 'mientay', name: 'Sông Nước Miền Tây', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#5ad83a,#0a5aa0' },
   { id: 'vucsau', name: 'Vực Sâu', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#a84aff,#0c0a3c' },
   { id: 'sanquai', name: 'Săn Thủy Quái', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#e8381f,#14060c' },
-/*{DEV*/  { id: 'khongchien', name: 'Vùng Trời Thép', cat: 'fun', sec: 1, ready: 1, chiDev: 1, fresh: 1, bg: '#2a7ae8,#040c24' },
+/*{DEV*/  { id: 'khongchien', name: 'Bầu Trời Lửa', cat: 'fun', sec: 1, ready: 1, chiDev: 1, fresh: 1, bg: '#2a7ae8,#040c24' },
   { id: 'thietgiap', name: 'Chiến Trường Thép', cat: 'fun', sec: 1, ready: 1, chiDev: 1, fresh: 1, bg: '#e88a1a,#1c0c02' },
 /*LIVE:}*/  { id: 'longcung', name: 'Long Cung', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2ad8a0,#04363a' },
   { id: 'bangcuc', name: 'Biển Băng', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#8ae0ff,#1c4a78' },

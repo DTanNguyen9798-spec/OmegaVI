@@ -82,7 +82,7 @@ const LU_VUNG = {
     day: [{ n: 4, max: 3, wt: 9 }, { n: 3, max: 3, wt: 9 }, { n: 2, max: 3, wt: 10 }, { n: 2, max: 3, wt: 11 }, { max: 3, wt: 15 }, { max: 2, wt: 14 }, { max: 2, wt: 13 }, { max: 2, wt: 11 }, { max: 1, wt: 8 }, {}],
     loai: [['quyrang', 'Cá quỷ răng', 96], ['luondien', 'Lươn điện', 160], ['maoquy', 'Cá mao quỷ', 122], ['bogiap', 'Bọ giáp biển', 138], ['mapbua', 'Cá mập búa', 222], ['ruagai', 'Rùa gai', 206], ['mucma', 'Mực ma', 262], ['langbien', 'Thằn lằn biển', 300], ['giapco', 'Cá giáp cổ', 310], ['badau', 'Rắn biển ba đầu', 390]] },
 /*{DEV*/  // Ban may bay, xe tang (nguon/xe.py, xe_nen.py): 12 loai, chia bang he so giong het Me Luoi Day (luMuoiHai). xe: 'bay' | 'dat' -> ve bang luXeVe
-  khongchien: { ten: 'Vùng Trời Thép', thu: 'khongchien', xe: 'bay', tran: .6, canh: 'Vùng trời chiến sự', trum: 'Pháo đài bay tiến vào!', nuoc: '#0a1a38', song: 0, nhuom: '#2a5a9a24', toi: ['#06102a00', '#030818c8'], mang: [200, 225, 255], no: 'lua', luoi: '#5ac8ff', kinh: ['#e8f4ff', '#2a8aff', 14, 'set'], bac: ['Pháo Nòng Đơn', 'Pháo Nòng Kép', 'Pháo Ba Nòng', 'Pháo Sao Băng'],
+  khongchien: { ten: 'Bầu Trời Lửa', thu: 'khongchien', xe: 'bay', tran: .6, canh: 'Vùng trời chiến sự', trum: 'Pháo đài bay tiến vào!', nuoc: '#0a1a38', song: 0, nhuom: '#ff5a1a6a', toi: ['#2a0a0200', '#140408c8'], mang: [200, 225, 255], no: 'lua', luoi: '#5ac8ff', kinh: ['#e8f4ff', '#2a8aff', 14, 'set'], bac: ['Pháo Nòng Đơn', 'Pháo Nòng Kép', 'Pháo Ba Nòng', 'Pháo Sao Băng'],
     loai: [['bdrone', 'Máy bay không người lái', 70], ['btuan', 'Máy bay tuần tra', 76], ['btruc', 'Trực thăng nhẹ', 90], ['bcanh', 'Tiêm kích cánh quạt', 96], ['bthuy', 'Thủy phi cơ', 106], ['bphan', 'Tiêm kích phản lực', 126], ['bvutrang', 'Trực thăng vũ trang', 160], ['bvantai', 'Vận tải bốn động cơ', 165], ['bkhicau', 'Khí cầu bọc thép', 200], ['btang', 'Phản lực tàng hình', 195], ['boanhtac', 'Oanh tạc cơ hạng nặng', 215], ['bphaodai', 'Pháo đài bay', 260], ['ldtauxanh', 'Tàu xanh chiến hạm', 290, { m: 400, wt: 2, max: 1, spd: 30, n: 1, boss: 1 }]] },
   thietgiap: { ten: 'Chiến Trường Thép', thu: 'thietgiap', xe: 'dat', tran: .55, canh: 'Bãi chiến thiết giáp', trum: 'Pháo đài xích xuất trận!', nuoc: '#1a120a', song: 0, nhuom: '#c87a2a18', toi: ['#140c0400', '#0a0602c0'], mang: [255, 210, 160], no: 'lua', luoi: '#ff8a2a', kinh: ['#ffe8c8', '#ff6a10', 15, 'set'], bac: ['Pháo Chống Tăng', 'Pháo Nòng Đôi', 'Pháo Liên Hoàn', 'Đại Pháo Hỏa Thần'],
     loai: [['btrinhsat', 'Xe trinh sát', 68], ['bjeep', 'Xe jeep súng máy', 76], ['btai', 'Xe tải quân nhu', 98], ['bbanxich', 'Xe bán xích', 102], ['bbocthep', 'Xe bọc thép tám bánh', 118], ['btangnhe', 'Tăng hạng nhẹ', 130], ['btangchu', 'Tăng chủ lực', 165], ['bphaotu', 'Pháo tự hành', 165], ['btenlua', 'Tăng nòng đôi', 178], ['btangnang', 'Tăng hạng nặng', 215], ['btauhoa', 'Tàu hỏa bọc thép', 330], ['bphaoxich', 'Pháo đài xích', 280], ['ldxetang', 'Xe tăng hạng nặng', 260, { m: 600, wt: 2, max: 1, spd: 30, n: 1, boss: 1 }]] },
@@ -626,7 +626,7 @@ for (const [vung, ds] of Object.entries({
   thietgiap: { bjeep: [['tbuggy', 'Xe đột kích sa mạc', 80]], btai: [['tkep', 'Xe hai nòng lục', 100]], bbanxich: [['tnhen', 'Nhện máy đỏ', 112]], bbocthep: [['tdien', 'Xe sấm sét', 120], ['tgai1', 'Xích gai liên thanh', 130]], btangnhe: [['tluc', 'Tăng lục dã chiến', 130], ['tbang', 'Tăng băng giá', 134]], btangchu: [['tdo', 'Tăng đỏ hỏa lực', 165], ['tgai2', 'Xích gai tên lửa', 170]], bphaotu: [['txanh', 'Xe phóng hỏa tiễn', 166], ['tgai4', 'Xích gai khai hỏa', 168]], btenlua: [['ttim', 'Tăng tím plasma', 180], ['tlua', 'Tăng phun lửa', 178]], btangnang: [['tvang', 'Đại tăng hoàng kim', 220], ['tgai3', 'Xích gai hạng nặng', 210]], btauhoa: [['ttrum', 'Quỷ vương thép', 300], ['tgai5', 'Thiết giáp bốc cháy', 270]], bphaoxich: [['tbon', 'Siêu tăng bốn nòng', 260]] },
 })) for (const [goc, them] of Object.entries(ds)) (LU_BIENTHE[vung][goc] ||= []).push(...them);
 // xe30:dau (nguon/xe30.py ghi, dung sua tay)
-Object.assign(LU_ANH, {"bdrone": [1, 1, -54.43, -72.68, 108.87, 145.36], "btuan": [1, 1, -53.95, -69.82, 107.91, 139.64], "btruc": [1, 1, -54.26, -33.81, 108.52, 67.5], "bvutrang": [1, 1, -54.26, -33.81, 108.52, 67.5], "bphan": [1, 1, -53.41, -43.36, 106.82, 86.73], "bcanh": [1, 1, -53.39, -46.45, 106.77, 92.91], "bthuy": [1, 1, -53.59, -47.42, 107.19, 94.84], "kbang": [1, 1, -53.51, -55.4, 107.03, 110.81], "khoa": [1, 1, -53.56, -64.71, 107.13, 129.41], "bvantai": [1, 1, -53.4, -62.47, 106.79, 124.94], "bkhicau": [1, 1, -59.07, -58.12, 118.15, 116.24], "kbach": [1, 1, -53.41, -66.76, 106.81, 133.51], "btang": [1, 1, -53.79, -98.42, 107.57, 196.84], "bphaodai": [1, 1, -53.33, -67.78, 106.66, 135.57], "boanhtac": [1, 1, -52.42, -38.3, 104.83, 76.6], "bjeep": [1, 1, -53.61, -36.28, 107.22, 72.56], "btrinhsat": [1, 1, -53.61, -36.28, 107.22, 72.56], "btai": [1, 1, -53.48, -38.35, 106.95, 76.71], "bbanxich": [1, 1, -53.39, -48.17, 106.78, 96.35], "bbocthep": [1, 1, -53.22, -52.31, 106.45, 104.61], "btangnhe": [1, 1, -52.37, -27.23, 104.74, 54.46], "btangchu": [1, 1, -52.47, -27.6, 104.93, 55.2], "bphaotu": [1, 1, -52.45, -29.28, 104.9, 58.56], "btenlua": [1, 1, -52.45, -29.47, 104.9, 58.94], "btangnang": [1, 1, -52.45, -37.63, 104.9, 75.27], "btauhoa": [1, 1, -52.15, -12.83, 104.31, 25.66], "bphaoxich": [1, 1, -52.86, -25.82, 105.71, 51.63]});
+Object.assign(LU_ANH, {"bdrone": [1, 1, -54.43, -72.68, 108.87, 145.36], "btuan": [1, 1, -53.95, -69.82, 107.91, 139.64], "btruc": [1, 1, -54.26, -33.81, 108.52, 67.5], "bvutrang": [1, 1, -54.26, -33.81, 108.52, 67.5], "bphan": [1, 1, -53.41, -43.36, 106.82, 86.73], "bcanh": [1, 1, -53.39, -46.45, 106.77, 92.91], "bthuy": [1, 1, -53.59, -47.42, 107.19, 94.84], "kbang": [1, 1, -53.51, -55.4, 107.03, 110.81], "khoa": [1, 1, -53.56, -64.71, 107.13, 129.41], "bvantai": [1, 1, -53.4, -62.47, 106.79, 124.94], "bkhicau": [1, 1, -59.07, -58.12, 118.15, 116.24], "kbach": [1, 1, -53.41, -66.76, 106.81, 133.51], "btang": [1, 1, -53.79, -98.42, 107.57, 196.84], "bphaodai": [1, 1, -53.33, -67.78, 106.66, 135.57], "boanhtac": [1, 1, -52.42, -38.3, 104.83, 76.6], "bjeep": [1, 1, -53.61, -36.28, 107.22, 72.56], "btrinhsat": [1, 1, -53.61, -36.28, 107.22, 72.56], "btai": [1, 1, -53.48, -38.35, 106.95, 76.71], "bbanxich": [1, 1, -53.42, -49.33, 106.85, 98.66], "bbocthep": [1, 1, -53.22, -52.31, 106.45, 104.61], "btangnhe": [1, 1, -52.37, -27.23, 104.74, 54.46], "btangchu": [1, 1, -52.47, -27.6, 104.93, 55.2], "bphaotu": [1, 1, -52.45, -29.28, 104.9, 58.56], "btenlua": [1, 1, -52.45, -29.47, 104.9, 58.94], "btangnang": [1, 1, -52.45, -37.63, 104.9, 75.27], "btauhoa": [1, 1, -52.15, -12.83, 104.31, 25.66], "bphaoxich": [1, 1, -52.86, -25.82, 105.71, 51.63]});
 Object.assign(LU_XE, {
   bdrone: {"l": [[-48.35, 15.51, 5.47, 0], [-48.35, -14.9, 5.47, 0]], "den": [[-24.63, 68.12, "#ff3a2a"], [-24.63, -68.12, "#3aff7a"]], "loi": [[-3.95, 20.98, 9.12, "#ffb020"], [-3.95, -20.37, 9.12, "#ffb020"]], "ta": [[-22.81, -26.46, -8.21, -28.89, -11.86, -42.27, -27.67, -56.87], [-22.81, 26.46, -8.21, 28.89, -11.86, 42.27, -27.67, 56.87]], "mui0": [[50.78, 20.37], [50.78, -19.77]], "than": [0, 0, -52, -70.25, 104, 140.49]},
   btuan: {"q": [[33.93, 33.2, 19.53, 3], [33.93, -32.71, 19.53, 3]], "den": [[11.96, 65.18, "#ff3a2a"], [11.96, -65.67, "#3aff7a"]], "s": [[-4.64, 33.2], [-4.64, -32.71]], "ta": [[-0.24, -40.04, 9.03, -40.04, 11.96, -58.59, 4.64, -60.54], [-0.24, 40.53, 9.03, 40.53, 11.96, 59.08, 4.64, 61.03]], "than": [0, 0, -52, -67.87, 104, 135.74]},
@@ -643,11 +643,11 @@ Object.assign(LU_XE, {
   btang: {"l": [[-37.72, 18.52, 6.25, 2], [-37.72, -18.52, 6.25, 2]], "den": [[-29.68, 87.26, "#d070ff"], [-29.68, -87.26, "#d070ff"]], "loi": [[35.93, 4.24, 6.25, "#a050ff"], [35.93, -4.24, 6.25, "#a050ff"], [-2.9, 18.52, 4.02, "#a050ff"], [-2.9, -18.52, 4.02, "#a050ff"]], "ta": [[-43.97, -81.91, -37.72, -89.05, -23.43, -59.59, -25.22, -53.34], [-43.97, 81.91, -37.72, 89.05, -23.43, 59.59, -25.22, 53.34]], "than": [0, 0, -52, -96.64, 104, 193.27]},
   bphaodai: {"l": [[-22.1, 42.2, 3.99, 0], [-14.12, 24.59, 3.99, 0], [-39.04, 12.96, 4.32, 0], [-22.1, -42.2, 3.99, 0], [-14.12, -24.59, 3.99, 0], [-39.04, -12.96, 4.32, 0]], "loi": [[4.49, 0.0, 7.31, "#ff3020"]], "den": [[-3.16, 62.47, "#ff3a2a"], [-3.16, -62.47, "#3aff7a"]], "ta": [[-20.77, -57.81, -15.78, -57.81, -7.14, -37.21, -12.46, -35.22], [-20.77, 57.81, -15.78, 57.81, -7.14, 37.21, -12.46, 35.22]], "mui0": [[20.1, 45.85], [21.43, 39.87], [42.7, 11.3], [20.1, -45.85], [21.43, -39.87], [42.7, -11.3]], "than": [0, 0, -52, -66.29, 104, 132.58]},
   boanhtac: {"mon": [[0, 0, 57, 44, 17.0, 21.6, -15.98, -0.1, 0, 0.5, 0.0, 1, 0], [59, 0, 57, 44, 17.0, 21.6, 19.31, -0.1, 0, 0.5, 2.1, 1, 0], [118, 0, 57, 44, 17.0, 21.6, 32.8, -0.1, 0, 0.5, 4.2, 1, 0]], "mk": 0.22376, "mui": [[0, 7.68, -0.83, 22], [0, 7.68, 1.25, 22], [1, 7.68, -0.83, 22], [1, 7.68, 1.25, 22], [2, 7.68, -0.83, 22], [2, 7.68, 1.25, 22]], "q": [[15.36, 28.96, 4.77, 3], [21.8, 21.17, 4.77, 3], [27.82, 13.18, 4.77, 3], [27.82, -13.08, 4.77, 3], [21.8, -21.17, 4.77, 3], [15.36, -28.96, 4.77, 3]], "l": [[-12.25, 28.85, 2.08, 0], [-10.07, 20.86, 2.08, 0], [-10.07, -20.86, 2.08, 0], [-12.25, -28.85, 2.08, 0]], "s": [[-12.25, 20.86], [-12.25, -20.86]], "den": [[-3.43, 36.43, "#ff3a2a"], [-3.43, -36.43, "#3aff7a"], [-50.65, -0.21, "#ffffff"]], "than": [0, 0, -52, -37.26, 104, 74.52]},
-  bjeep: {"mon": [[0, 0, 87, 42, 16.6, 20.5, -8.06, -0.4, 0, 0.8, 0.0, 1, 0]], "mk": 0.62539, "mui": [[0, 38.7, 0.4, 16]], "xi": [3.63, 5, [[-45.95, -32.65, 21.77, 8.06, 0], [15.32, -32.65, 20.96, 8.06, 1], [-45.95, 24.99, 21.77, 8.47, 2], [15.32, 24.99, 20.96, 8.47, 3]]], "s": [[-52.4, -10.88]], "bui": [[-48.37, 28.62], [-48.37, -28.62]], "den": [[48.37, 16.53, "#fff0c0"], [48.37, -16.53, "#fff0c0"], [-49.18, 0.0, "#ff3a2a"]], "than": [0, 0, -52, -34.67, 104, 69.33]},
-  btrinhsat: {"mon": [[0, 0, 81, 39, 15.7, 19.3, -8.06, -0.4, 0, 0.8, 0.0, 1, 0]], "mk": 0.67751, "mui": [[0, 38.7, 0.4, 16]], "xi": [3.63, 5, [[-45.95, -32.65, 21.77, 8.06, 0], [15.32, -32.65, 20.96, 8.06, 1], [-45.95, 24.99, 21.77, 8.47, 2], [15.32, 24.99, 20.96, 8.47, 3]]], "s": [[-52.4, -10.88]], "bui": [[-48.37, 28.62], [-48.37, -28.62]], "den": [[48.37, 16.53, "#c0e8ff"], [48.37, -16.53, "#c0e8ff"]], "than": [0, 0, -52, -34.67, 104, 69.33]},
-  btai: {"mon": [[0, 0, 102, 57, 39.3, 28.7, -20.65, -11.43, 3, 1, 0, 1, 0], [104, 0, 102, 57, 39.3, 27.9, -20.65, 11.43, 3, 1, 1.3, 1, 0]], "mk": 0.4878, "mui": [[0, 25.82, 0.0, 22], [1, 25.82, 0.0, 22]], "xi": [3.32, 1, [[-49.42, -29.87, 5.9, 11.8, 0], [40.57, -29.87, 8.85, 11.8, 1], [-49.42, 20.28, 5.9, 12.54, 2], [40.57, 20.28, 8.85, 12.54, 3]]], "s": [[-49.42, 7.01], [-49.42, -7.01]], "bui": [[-47.94, 25.45], [-47.94, -26.92]], "den": [[42.78, 20.28, "#c0e8ff"], [42.78, -20.28, "#c0e8ff"], [-46.47, 0.0, "#ff3a2a"]], "than": [0, 0, -52, -36.88, 104, 73.76]},
-  bbanxich: {"mon": [[0, 0, 185, 108, 51.3, 55.1, -6.43, 0.87, 0, 0.3, 0.0, 1, 0]], "mk": 0.46019, "mui": [[0, 57.04, -8.35, 22], [0, 57.04, 8.7, 22]], "xi": [3.13, 3, [[-50.96, -34.96, 14.61, 11.83, 0], [29.74, -34.96, 11.83, 11.83, 1], [-50.96, 25.57, 14.61, 11.83, 2], [29.74, 25.57, 11.83, 11.83, 3]]], "s": [[-48.87, 12.0], [-48.87, -13.74]], "bui": [[-48.87, 32.17], [-48.87, -34.61]], "den": [[-34.96, -0.87, "#ff9a2a"]], "loi": [[-12.7, 30.09, 5.57, "#ff7a20"], [-12.7, -31.83, 5.57, "#ff7a20"]], "than": [0, 0, -52, -46.78, 104, 93.57]},
-  bbocthep: {"mon": [[0, 0, 103, 73, 33.5, 35.8, -8.26, -39.46, 0, 0.9, 0, 1, 0], [105, 0, 103, 75, 33.5, 38.1, -8.26, 39.46, 0, 0.9, 2.4, 1, 0], [210, 0, 114, 57, 16.7, 28.2, 13.76, 0.61, 3, 1, 3.4, 1, 0]], "mk": 0.39984, "mui": [[0, 22.64, -9.18, 18], [1, 22.64, 9.79, 18], [2, 34.87, 0.0, 30]], "xi": [3.57, 6, [[7.04, -40.68, 28.14, 12.24, 0], [-49.25, -40.68, 23.25, 12.24, 1], [7.04, 29.67, 28.14, 12.24, 2], [-49.25, 29.67, 23.25, 12.24, 3]]], "s": [[-47.41, 16.21], [-47.41, -14.99]], "bui": [[-46.19, 35.79], [-46.19, -35.79]], "loi": [[-7.65, -0.31, 10.4, "#ff2020"], [35.18, -0.61, 7.95, "#ff3030"]], "than": [0, 0, -52, -51.08, 104, 102.16]},
+  bjeep: {"mon": [[0, 0, 87, 42, 16.6, 20.5, -8.06, -0.4, 0, 0.8, 0.0, 1, 0]], "mk": 0.62539, "mui": [[0, 38.7, 0.4, 16]], "s": [[-52.4, -10.88]], "bui": [[-48.37, 28.62], [-48.37, -28.62]], "den": [[48.37, 16.53, "#fff0c0"], [48.37, -16.53, "#fff0c0"], [-49.18, 0.0, "#ff3a2a"]], "gai": [[-45.95, -32.65, 21.77, 8.06], [15.32, -32.65, 20.96, 8.06], [-45.95, 24.99, 21.77, 8.47], [15.32, 24.99, 20.96, 8.47]], "than": [0, 0, -52, -34.67, 104, 69.33]},
+  btrinhsat: {"mon": [[0, 0, 81, 39, 15.7, 19.3, -8.06, -0.4, 0, 0.8, 0.0, 1, 0]], "mk": 0.67751, "mui": [[0, 38.7, 0.4, 16]], "s": [[-52.4, -10.88]], "bui": [[-48.37, 28.62], [-48.37, -28.62]], "den": [[48.37, 16.53, "#c0e8ff"], [48.37, -16.53, "#c0e8ff"]], "gai": [[-45.95, -32.65, 21.77, 8.06], [15.32, -32.65, 20.96, 8.06], [-45.95, 24.99, 21.77, 8.47], [15.32, 24.99, 20.96, 8.47]], "than": [0, 0, -52, -34.67, 104, 69.33]},
+  btai: {"mon": [[0, 0, 102, 57, 39.3, 28.7, -20.65, -11.43, 3, 1, 0, 1, 0], [104, 0, 102, 57, 39.3, 27.9, -20.65, 11.43, 3, 1, 1.3, 1, 0]], "mk": 0.4878, "mui": [[0, 25.82, 0.0, 22], [1, 25.82, 0.0, 22]], "s": [[-49.42, 7.01], [-49.42, -7.01]], "bui": [[-47.94, 25.45], [-47.94, -26.92]], "den": [[42.78, 20.28, "#c0e8ff"], [42.78, -20.28, "#c0e8ff"], [-46.47, 0.0, "#ff3a2a"]], "gai": [[-49.42, -29.87, 5.9, 11.8], [40.57, -29.87, 8.85, 11.8], [-49.42, 20.28, 5.9, 12.54], [40.57, 20.28, 8.85, 12.54]], "than": [0, 0, -52, -36.88, 104, 73.76]},
+  bbanxich: {"mon": [[0, 0, 185, 110, 52.4, 56.3, -5.34, 0.89, 0, 0.3, 0.0, 1, 0]], "mk": 0.46019, "mui": [[0, 58.41, -8.55, 22], [0, 58.41, 8.9, 22]], "s": [[-48.79, 12.29], [-48.79, -14.07]], "bui": [[-48.79, 32.95], [-48.79, -35.44]], "den": [[-34.55, -0.89, "#ff9a2a"]], "loi": [[-11.75, 30.81, 5.7, "#ff7a20"], [-11.75, -32.59, 5.7, "#ff7a20"]], "gai": [[-50.93, -35.79, 14.96, 12.11], [31.7, -35.79, 12.11, 12.11], [-50.93, 26.18, 14.96, 12.11], [31.7, 26.18, 12.11, 12.11]], "than": [0, 0, -52, -47.9, 104, 95.81]},
+  bbocthep: {"mon": [[0, 0, 103, 73, 33.5, 35.8, -8.26, -39.46, 0, 0.9, 0, 1, 0], [105, 0, 103, 75, 33.5, 38.1, -8.26, 39.46, 0, 0.9, 2.4, 1, 0], [210, 0, 114, 57, 16.7, 28.2, 13.76, 0.61, 3, 1, 3.4, 1, 0]], "mk": 0.39984, "mui": [[0, 22.64, -9.18, 18], [1, 22.64, 9.79, 18], [2, 34.87, 0.0, 30]], "s": [[-47.41, 16.21], [-47.41, -14.99]], "bui": [[-46.19, 35.79], [-46.19, -35.79]], "loi": [[-7.65, -0.31, 10.4, "#ff2020"], [35.18, -0.61, 7.95, "#ff3030"]], "gai": [[7.04, -40.68, 28.14, 12.24], [-49.25, -40.68, 23.25, 12.24], [7.04, 29.67, 28.14, 12.24], [-49.25, 29.67, 23.25, 12.24]], "than": [0, 0, -52, -51.08, 104, 102.16]},
   btangnhe: {"mon": [[0, 0, 238, 114, 83.5, 57.1, 0.0, -0.12, 0, 0.55, 0.0, 1, 163]], "mk": 0.36955, "mui": [[0, 55.3, 0.0, 60]], "xi": [2.86, 6, [[-48.8, -26.12, 97.35, 2.46, 0], [-48.8, 24.03, 97.35, 2.46, 1]]], "s": [[-53.23, 5.18]], "bui": [[-50.77, 23.66], [-50.77, -24.15]], "den": [[-51.01, 18.73, "#ff3a2a"], [-51.01, -18.48, "#ff3a2a"], [48.43, 13.8, "#fff0c0"]], "than": [0, 0, -52, -26.55, 104, 53.11]},
   btangchu: {"mon": [[0, 0, 316, 130, 98.3, 65.0, 1.46, -0.12, 0, 0.55, 0.0, 1, 188]], "mk": 0.29386, "mui": [[0, 62.27, 0.0, 60]], "xi": [3.32, 6, [[-11.35, -26.9, 52.17, 1.98, 0], [-11.35, 24.92, 52.17, 1.98, 1]]], "s": [[-52.35, 7.22], [-52.35, -6.75]], "bui": [[-46.53, 23.53], [-46.53, -23.53]], "den": [[-51.18, 13.04, "#ff3a2a"], [46.64, 10.71, "#fff0c0"], [46.64, -10.71, "#fff0c0"]], "than": [0, 0, -52, -27.08, 104, 54.15]},
   bphaotu: {"mon": [[0, 0, 321, 128, 92.7, 67.2, 0.11, -0.11, 0, 0.55, 0.0, 1, 166]], "mk": 0.29036, "mui": [[0, 66.0, 0.0, 60]], "xi": [2.71, 6, [[-47.59, -28.49, 99.25, 3.73, 0], [-47.59, 24.87, 99.25, 3.73, 1]]], "s": [[-50.98, 1.36]], "bui": [[-47.37, 26.68], [-47.37, -26.68]], "den": [[-47.59, 13.79, "#ff3a2a"], [-47.59, -13.34, "#ff3a2a"], [51.66, 12.66, "#fff0c0"]], "than": [0, 0, -52, -28.83, 104, 57.65]},
@@ -675,7 +675,7 @@ for (const [id, them] of Object.entries({
   // tau xanh (mui trai, y len): lua day phut xuong, dong co lam, den cot, khoi ong, phao bao ban
   ldtauxanh: { lap: 9, muot: 1, l: [[-19, -12, 2.6, 1, 1.5708], [-12, -12, 2.6, 1, 1.5708], [23, -11, 2, 1, 1.5708], [31, -12, 2.6, 1, 1.5708]], s: [[19, 8]], den: [[17, 16, '#ff3a2a'], [12, 9, '#60d0ff'], [-38, 2, '#60d0ff'], [44, 4, '#3aff7a']], loi: [[25, -7, 7, '#30e0ff'], [-9, -6, 3, '#60d0ff']], mui0: [[-27, 2], [-12, 4]], ra: [[16, 13, 3.5]] },
   // xe tang hang nang (nhin cheo, mui trai): banh quay, khoi hai ong, chao ra-da quet, den pha, nong khai hoa
-  ldxetang: { lap: 10, muot: 1, s: [[28, 10], [38, 17]], bui: [[34, -38], [6, -40]], den: [[-25, -20, '#a0f0ff'], [-12, -19, '#a0f0ff']], banh: [[-20, -38, 5], [-7, -39, 5], [7, -39, 5], [21, -37, 5], [33, -34, 4]], ra: [[-5, 15, 6], [9, 16, 6]], mui0: [[-40, -3], [-40, -3]] },
+  ldxetang: { lap: 10, muot: 1, s: [[28, 10], [38, 17]], bui: [[34, -38], [6, -40]], den: [[-25, -20, '#a0f0ff'], [-12, -19, '#a0f0ff']], ra: [[-5, 15, 6], [9, 16, 6]], mui0: [[-40, -3], [-40, -3]] },
 })) LU_XE[id] = { ...LU_XE[id], ...them };
 // Khung dang ve: khai hoa moi 2,6 giay, chay vong theo dong ho, hay theo quang duong (dai xich, chan)
 const luXePha = (x, f, t) => x.ban ? (u => u < .9 ? u / .9 : 0)((t + f.ph) % 2.6) : x.lap ? t * x.lap / LU_ANH[luV(f.sp)][0] + f.ph : f.pha;
@@ -2366,7 +2366,7 @@ function luXich(c, ten, k, pha) {
 }
 // May bay, xe (nguon/xe30.py): than la mot anh, moi phan dong la mot lop rieng ve theo dong ho nen doi o moi khung man hinh:
 // mon = thap phao / nong giat / gian ten lua (<id>m.webp), ta = canh ta, l = lua dong co, q = canh quat, xi = xich / banh lan, den = den nhay, loi = loi nang luong,
-// mui = chop dau nong, s = khoi, bui = bui, banh = banh xe quay, ra = chao ra-da. Muc Nhe (tiet 2) chi giu than, thap, xich, canh quat, lua.
+// mui = chop dau nong, s = khoi, bui = bui, gai = gai lop / mat xich chay, ra = chao ra-da. Muc Nhe (tiet 2) chi giu than, thap, xich, canh quat, lua.
 const LU_LUA = ['#ffb030', '#30b0ff', '#c060ff', '#50ff90'];
 function luXeLua(c, x, k, t, it, ph) {
   c.save(); c.globalCompositeOperation = 'lighter';
@@ -2411,16 +2411,24 @@ function luXeDen(c, x, k, t, ph, m, bay) {
   (x.mui0 || []).forEach(([px, py], j) => { const u = (t * .8 + ph + (j >> 1) * .31) % 1.9; if (u > .34 || (u * 18 | 0) % 2) return; c.globalAlpha = .95; luDom(c, px * k, -py * k, 6 * k, '#ffc030'); c.fillStyle = '#fff4c0'; c.fillRect(px * k, -py * k - .7 * k, 13 * k, 1.4 * k); });
   (x.ra || []).forEach(([px, py, r], j) => { const a = t * 3 + j * 2; c.globalAlpha = .6; c.strokeStyle = '#6affc0'; c.lineWidth = Math.max(1, k * .9); c.beginPath(); c.ellipse(px * k, -py * k, r * k, r * .6 * k, 0, a, a + 1.5); c.stroke(); });
   c.restore();
-  (x.banh || []).forEach(([px, py, r], j) => { c.save(); c.translate(px * k, -py * k); c.strokeStyle = '#d8b070'; c.globalAlpha *= .75; c.lineWidth = Math.max(1, r * .2 * k); c.beginPath(); for (let i = 0; i < 3; i++) { const a = -t * 5 + j + i * 2.094; c.moveTo(0, 0); c.lineTo(Math.cos(a) * r * k, Math.sin(a) * r * k); } c.stroke(); c.restore(); });
+}
+// Gai lop, mat xich cua xe nhin tu tren: van toi sang chay trong khung banh theo quang duong da di
+function luXeGai(c, x, k, pha) {
+  const d = 5.2, le = ((pha * 7) % 1 + 1) % 1 * d;
+  for (const [px, py, w, h] of x.gai) {
+    c.save(); c.beginPath(); c.rect(px * k, py * k, w * k, h * k); c.clip();
+    for (let u = le - d; u < w; u += d) { c.fillStyle = '#04050699'; c.fillRect((px + u) * k, py * k, d * .36 * k, h * k); c.fillStyle = '#d8dce438'; c.fillRect((px + u + d * .36) * k, py * k, d * .16 * k, h * k); }
+    c.restore();
+  }
 }
 // Trung don roi thi mang vet chay va khoi toi luc no: xe khong tu lanh lai (f.trung chi tang)
 function luXeHong(c, f, m, k, t, it) {
   const n = Math.min(f.trung || 0, 5); if (!n || it > 1) return;
   for (let i = 0; i < n; i++) {
     const px = ((i * .61 + f.ph * .13) % 1 - .5) * m[4] * .6 * k, py = ((i * .37 + f.ph * .29) % 1 - .5) * m[5] * .4 * k;
-    c.globalAlpha = .75; luKhoi(c, px, py, (5 + i) * k, '#0c0806');
+    c.globalAlpha = 1; luKhoi(c, px, py, (10 + i) * k, '#000000'); luKhoi(c, px, py, (8 + i) * k, '#000000');
     if (i > 1) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .8; luDom(c, px, py, (3.4 + 1.4 * Math.sin(t * 17 + i * 3)) * k, '#ff6a10'); c.restore(); }
-    for (let j = 0; j < 2; j++) { const u = (t * .8 + j / 2 + i * .27) % 1; c.globalAlpha = .55 * (1 - u) * Math.min(1, u * 5); luKhoi(c, px - u * 26 * k, py - u * 12 * k, (4 + 11 * u) * k, '#2c2826'); }
+    for (let j = 0; j < 2; j++) { const u = (t * .8 + j / 2 + i * .27) % 1; c.globalAlpha = .95 * (1 - u) * Math.min(1, u * 5); luKhoi(c, px - u * 30 * k, py - u * 16 * k, (7 + 15 * u) * k, '#161210'); }
   }
   c.globalAlpha = 1;
 }
@@ -2453,6 +2461,7 @@ function luXeVe(c, f, img) {
   const hongH = LU_HONG.includes(ten) && LU_CA[ten + 'h'], hinh = hongH?.naturalWidth && (f.dead || f.trung > 0) ? hongH : img;
   const phaHinh = hinh === img ? pha : f.dead ? Math.min(gone, .999) : (Math.min(f.trung, 7) - 1) / 7 + .01;
   luKhung(c, hinh, m, phaHinh, k, 0, .7, 0, tron);
+  if (x.gai) luXeGai(c, x, k, f.pha);
   if (x.ta && !it && !f.dead && img.naturalWidth) luXeTa(c, img, m, x, k, t, f.ph);
   if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(ten, img), a = c.globalAlpha; c.globalAlpha = a * (f.dead ? .6 : sp.m >= 20 ? .28 : .5); luKhung(c, i, m, pha, k); c.globalAlpha = a; }
   luThap(c, ten, k, t + f.ph);
@@ -2465,20 +2474,56 @@ function luXeVe(c, f, img) {
   if (gone && bay) { for (let i = 0; i < 3; i++) { c.globalAlpha = (1 - gone) * .8; luKhoi(c, -dd * i * 16 * k, Math.sin(i * 9) * 8 * k, (14 + 6 * i) * k, '#2a2220'); } }
   c.restore();
 }
-// Lop troi giua nen va muc tieu: may bay vai dam may troi, chien truong co cot khoi va tan lua
+// Lop troi song giua nen va muc tieu. Bau Troi Lua: ba tang may troi lech toc, ria troi chay, tia lua bay, chop phao cao xa, set. Chien Truong Thep: lua, cot khoi,
+// den pha quet, tia dien, manh vo troi, no xa. Toan hinh nho ve san (luDom, luKhoi, luAnhVe) cho nhe; muc Vua bot mot nua, muc Nhe bo het, tat chuyen dong thi dung yen
+const LU_LUADAT = [[.06, .24], [.92, .37], [.34, .8], [.78, .9]];
 function luKhiTroi(c, t) {
-  const { W, H, s } = lu; if (luTiet() > 1) return;
+  const { W, H, s } = lu, it = luTiet(); if (it > 1) return;
+  if (still()) t = 1.3;
+  const q = (i, k) => (i * k % 1 + 1) % 1, lap = (v, d) => ((v % d) + d) % d;
   c.save();
-  if (LU_VUNG[luVg].xe === 'bay') for (let i = 0; i < (luTiet() ? 3 : 6); i++) {
-    const R = (70 + i * 29 % 60) * s, v = (16 + i * 7 % 23) * s, x = ((i * .371 * W - t * v) % (W + 3 * R) + W + 3 * R) % (W + 3 * R) - 1.5 * R, y = (i * .618 + .07) % 1 * H;
-    c.globalAlpha = .2; luKhoi(c, x, y, R, '#dce8fa'); luKhoi(c, x + R * .9, y + R * .18, R * .7, '#dce8fa');
+  if (LU_VUNG[luVg].xe === 'bay') {
+    c.globalCompositeOperation = 'lighter'; // ria troi chay hai ben
+    for (let i = 0; i < (it ? 2 : 4); i++) { c.globalAlpha = .2 + .07 * Math.sin(t * (1.3 + i * .4) + i * 2); luDom(c, i % 2 ? W : 0, H * (.2 + q(i, .37) * .75), (150 + 40 * (i % 3)) * s, i % 2 ? '#ff3a08' : '#ff7a10'); }
+    c.globalCompositeOperation = 'source-over';
+    for (let tang = 0; tang < (it ? 2 : 3); tang++) for (let i = 0; i < 3; i++) { // tang thap: nho, cham; tang cao: to, nhanh
+      const R = (46 + tang * 30 + i * 11) * s, v = (10 + tang * tang * 17 + i * 3) * s, x = lap(q(i + tang * 3, .371) * W - t * v, W + 3 * R) - 1.5 * R, y = q(i + tang * 3 + 1, .618) * H;
+      c.globalAlpha = .2 + tang * .03; luKhoi(c, x, y, R, ['#3a2030', '#c8603a', '#e8d0c8'][tang]); luKhoi(c, x + R * .9, y + R * .2, R * .7, ['#241420', '#8a3a2a', '#b8a8b0'][tang]);
+    }
+    for (let i = 0; i < (it ? 1 : 3); i++) { // chop phao cao xa: loe roi dong lai dum khoi den
+      const u = (t * .55 + i * .37) % 1, n = Math.floor(t * .55 + i * .37) + i * 7, x = q(n, .618) * W, y = q(n, .381) * H * .85;
+      c.globalAlpha = .5 * (1 - u); luKhoi(c, x, y, (10 + 22 * u) * s, '#141014');
+      if (u < .2) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - u * 5; luDom(c, x, y, (14 + 60 * u) * s, '#ffa030'); c.globalCompositeOperation = 'source-over'; }
+    }
+    c.globalCompositeOperation = 'lighter'; c.globalAlpha = .85;
+    for (let i = 0; i < (it ? 8 : 18); i++) { const u = (t * (.07 + i % 5 * .018) + i * .137) % 1; luDom(c, lap(q(i, .618) * W - u * 90 * s + Math.sin(t * 2 + i) * 10 * s, W), H * (1 - u), (2 + i % 3) * s, i % 3 ? '#ff8a30' : '#ffd070'); }
+    const set = t % 5.3; if (set < .22 && !it) { const n = Math.floor(t / 5.3); luXeSet(c, q(n, .618) * W, 0, q(n, .618) * W + (q(n, .29) - .5) * W * .4, H * (.25 + q(n, .53) * .3), n, s, '#b8d8ff'); }
   } else {
-    for (const [px, py] of [[.12, .22], [.83, .36], [.34, .78]]) for (let i = 0; i < 5; i++) { const u = (t * .16 + i / 5 + px) % 1; c.globalAlpha = .34 * (1 - u) * Math.min(1, u * 5); luKhoi(c, px * W + u * 70 * s, py * H - u * 110 * s, (14 + 46 * u) * s, '#2a2624'); }
+    const lua = LU_LUADAT.slice(0, it ? 2 : 4);
+    for (const [px, py] of lua) for (let i = 0; i < (it ? 3 : 5); i++) { const u = (t * .16 + i / 5 + px) % 1; c.globalAlpha = .75 * (1 - u) * Math.min(1, u * 5); luKhoi(c, px * W + u * 70 * s, py * H - u * 110 * s, (22 + 56 * u) * s, '#0c0a08'); }
     c.globalCompositeOperation = 'lighter';
-    for (const [px, py] of [[.12, .22], [.83, .36], [.34, .78]]) { c.globalAlpha = .5 + .2 * Math.sin(t * 7 + px * 9); luDom(c, px * W, py * H, 26 * s, '#ff6a10'); }
-    c.globalAlpha = .8; for (let i = 0; i < 14; i++) { const u = (t * (.09 + i % 4 * .02) + i * .137) % 1; luDom(c, (i * .618 % 1) * W + Math.sin(t + i) * 14 * s, H * (1 - u), (2.5 + i % 3) * s, '#ffb050'); }
+    for (const [px, py] of lua) for (let i = 0; i < 3; i++) { const u = (t * 1.7 + i / 3 + px * 7) % 1; c.globalAlpha = .75 * (1 - u); luDom(c, px * W + Math.sin(t * 9 + i * 2) * 5 * s, py * H - u * 24 * s, (26 - 18 * u) * s, i ? '#ff6a10' : '#ffb030'); }
+    c.globalAlpha = .8; for (let i = 0; i < (it ? 6 : 14); i++) { const u = (t * (.09 + i % 4 * .02) + i * .137) % 1; luDom(c, q(i, .618) * W + Math.sin(t + i) * 14 * s, H * (1 - u), (2 + i % 3) * s, '#ffb050'); }
+    const den = luAnhVe('denpha', 256, 128, 2, 64, g => { const d = g.createLinearGradient(0, 0, 254, 0); d.addColorStop(0, '#fff2c0aa'); d.addColorStop(1, '#fff2c000'); g.fillStyle = d; g.beginPath(); g.moveTo(0, -3); g.lineTo(254, -60); g.lineTo(254, 60); g.lineTo(0, 3); g.fill(); });
+    for (let i = 0; i < (it ? 1 : 2); i++) { c.save(); c.translate(i ? W : 0, H * (i ? .12 : .62)); c.rotate((i ? Math.PI : 0) + Math.sin(t * (.42 + i * .13) + i * 2) * .6); c.globalAlpha = .3; const L = Math.min(W, H) * .75; c.drawImage(den, 0, -L / 4, L, L / 2); c.restore(); }
+    const dien = t % 1.9; if (dien < .25 && !it) { const n = Math.floor(t / 1.9), px = q(n, .618) * W, py = q(n, .381) * H; luXeSet(c, px, py, px + (q(n, .29) - .5) * 150 * s, py + (q(n, .53) - .5) * 150 * s, n + Math.floor(t * 20), s, '#80e0ff'); }
+    for (let i = 0; i < (it ? 1 : 2); i++) { // no xa: chop sang, vong ap luc, dum khoi
+      const u = (t * .38 + i * .53) % 1, n = Math.floor(t * .38 + i * .53) + i * 11, x = q(n, .618) * W, y = q(n, .755) * H;
+      if (u < .45) { c.globalAlpha = .8 * (1 - u / .45); luDom(c, x, y, (20 + 80 * u) * s, '#ff8a20'); c.strokeStyle = '#ffd0a0'; c.lineWidth = 2 * s; c.globalAlpha *= .5; c.beginPath(); c.arc(x, y, (8 + 130 * u) * s, 0, 7); c.stroke(); }
+    }
+    c.globalCompositeOperation = 'source-over'; c.fillStyle = '#16100a';
+    for (let i = 0; i < (it ? 5 : 12); i++) { // manh vo, giay cuon theo gio nong
+      const v = (26 + i * 13 % 31) * s, x = lap(q(i, .618) * W + t * v, W + 20) - 10, y = lap(q(i, .377) * H - t * v * .35, H), r = (2 + i % 4) * s, g = t * (2 + i % 3) + i;
+      c.globalAlpha = .7; c.beginPath(); c.moveTo(x + Math.cos(g) * r, y + Math.sin(g) * r); c.lineTo(x + Math.cos(g + 2.2) * r * 1.6, y + Math.sin(g + 2.2) * r); c.lineTo(x + Math.cos(g + 4.1) * r, y + Math.sin(g + 4.1) * r * 1.5); c.fill();
+    }
   }
   c.restore();
+}
+// Tia set gay khuc giua hai diem, hinh theo so hat
+function luXeSet(c, x0, y0, x1, y1, hat, s, mau) {
+  c.save(); c.globalCompositeOperation = 'lighter'; c.beginPath(); c.moveTo(x0, y0);
+  for (let i = 1; i <= 8; i++) { const u = i / 8, d = i < 8 ? Math.sin(hat * 13.7 + i * 5.3) * 18 * s : 0; c.lineTo(x0 + (x1 - x0) * u + d, y0 + (y1 - y0) * u + d * .4); }
+  c.strokeStyle = mau; c.globalAlpha = .35; c.lineWidth = 6 * s; c.stroke(); c.globalAlpha = .9; c.lineWidth = 1.6 * s; c.strokeStyle = '#ffffff'; c.stroke(); c.restore();
 }
 /*LIVE:const luXeVe = () => {}, luThap = luXeVe, luKhiTroi = luXeVe;
 }*/// Hinh cua ky nang: don danh va ho tro

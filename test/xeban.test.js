@@ -37,7 +37,7 @@ test('số liệu trong g/luoi.js khớp nguon/xe.json; đủ ảnh, đủ khung
     for (const k of ['q', 'l', 's', 'bui', 't', 'tr', 'xi']) assert.deepEqual(x[k], j[k], `${f.id} ${k}`);
     for (const u of ['', 'b', ...(x.tr ? ['t'] : []), ...(x.xi ? ['x'] : []), ...(x.mon ? ['m'] : [])]) nang += fs.statSync(path.join(A, id, 'lop', f.id + u + '.webp')).size;
     const [w, h] = co(`${id}/lop/${f.id}.webp`), cot = m[1], hang = Math.ceil(m[0] / cot);
-    assert.equal(w % cot + h % hang, 0, f.id); assert.equal(m[0], id === 'thietgiap' && !x.xi ? 8 : 1, f.id); // xi: dai xich cuon luc ve (nguon/chuga.py)
+    assert.equal(w % cot + h % hang, 0, f.id); assert.equal(m[0], id === 'thietgiap' && !x.xi && !x.gai ? 8 : 1, f.id); // xi: dai xich cuon luc ve (nguon/chuga.py)
     assert.ok(w / cot >= m[4] / 100 * f.len * 1.85, `${f.id} mờ`);
   }
   assert.ok(nang < 3e6, `ảnh mục tiêu ${nang} byte`);
@@ -82,7 +82,7 @@ test('chỉ có ở DEV: máy chủ LIVE và gói LIVE không có hai trò; DEV 
   const ra = path.join(tam(), 'goi'); dongGoi(ra);
   for (const f of fs.readdirSync(ra, { recursive: true })) {
     assert.doesNotMatch(f, /khongchien|thietgiap|xeban/);
-    if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /khongchien|thietgiap|Vùng Trời Thép|Chiến Trường Thép/, f);
+    if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /khongchien|thietgiap|Vùng Trời Thép|Bầu Trời Lửa|Chiến Trường Thép/, f);
   }
   const mo = async (app, dev) => {
     t.after(async () => { app.server.closeAllConnections(); await app.close(); });

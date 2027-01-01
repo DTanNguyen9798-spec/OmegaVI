@@ -756,7 +756,7 @@ Tàu ngầm vàng|Kapal selam emas
 Thủy quái|Monster laut
 Thủy quái vực sâu trỗi dậy!|Monster laut dalam bangkit!
 Săn Thủy Quái|Buru Monster Laut
-Vùng Trời Thép|Langit Baja
+Bầu Trời Lửa|Langit Api
 Chiến Trường Thép|Medan Baja
 Cá quỷ răng|Ikan taring
 Lươn điện|Belut listrik

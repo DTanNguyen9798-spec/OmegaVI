@@ -757,7 +757,7 @@ Tàu ngầm vàng|ទូកមុជទឹកមាស
 Thủy quái|សត្វសមុទ្របិសាច
 Thủy quái vực sâu trỗi dậy!|សត្វសមុទ្របិសាចលេចឡើង!
 Săn Thủy Quái|ប្រមាញ់សត្វ
-Vùng Trời Thép|មេឃដែក
+Bầu Trời Lửa|មេឃភ្លើង
 Chiến Trường Thép|សមរភូមិដែក
 Cá quỷ răng|ត្រីធ្មេញវែង
 Lươn điện|ត្រីងាយអគ្គិសនី

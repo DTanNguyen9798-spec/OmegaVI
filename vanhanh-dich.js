@@ -1,7 +1,7 @@
 // Tieng Anh cho trang ho tro va cua hang mo phong (chi DEV). Cung dinh dang va co che voi g/en.js: "tieng Viet|English", so viet la #.
 // Nap sau g/en.js. Tep ngon ngu khac (g/ngu<ma>.js) nap sau se de len; khoa chua co thi hien tieng Anh.
 const VH_TU = `
-Vùng Trời Thép|Steel Skies
+Bầu Trời Lửa|Sky of Fire
 Chiến Trường Thép|Steel Battlefield
 Cửa hàng chip (mô phỏng)|Chip shop (simulation)
 Cửa hàng chip|Chip shop

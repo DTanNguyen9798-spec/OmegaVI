@@ -128,6 +128,7 @@ def rap(tro, id_, dai, a, mon=(), xich=(), mau=None, den_x=None, tam=None, be=No
     if xi: so['xi'] = xi
     for t, ds in xe.items():
         if t in ('q', 'l', 'loi'): so[t] = [[*P(z[0], z[1]), r2(z[2] * u), *z[3:]] for z in ds]
+        elif t == 'gai': so[t] = [[r2((x0 - cx) * u), r2((y0 - cy) * u), r2((x1 - x0) * u), r2((y1 - y0) * u)] for x0, y0, x1, y1 in ds]
         elif t == 'mui0': so[t] = [P(*z) for z in ds]
         elif t in ('s', 'bui', 'den', 'pha'): so[t] = [[*P(z[0], z[1]), *z[2:]] for z in ds]
         elif t == 'dia': so[t] = [[*P(z[0], z[1]), r2(z[2] * u), r2(z[3] * u), z[4]] for z in ds]
@@ -231,7 +232,7 @@ def xe_tang(id_, n, dai, rects, den_, s, bui):
 def xe_goc(id_, ten, i, dai, nguong=34, xoa=(), mon=(), nhuom_=None, banh=(), s=(), bui=(), den=(), loi=()):
     a, _ = o_(ten, i); t = sach(a, nguong, xoa=xoa)
     if nhuom_: t = nhuom(t, nhuom_, .8)
-    extra = xich_xe(t, banh, den=22, tu=7) if banh else {}
+    extra = dict(gai=[[x0, y0, x1, y1] for x0, y0, x1, y1 in banh])
     H, W = t.shape[:2]; cy = H / 2
     rap(XE, id_, dai, t, mon=mon, s=list(s), bui=list(bui), den=list(den), loi=list(loi), **extra)
 
@@ -246,7 +247,7 @@ def xe_may():
     gian = [dict(p=[[(58, 56), (172, 56), (172, 110), (58, 110)]], truc=(100, 84), kieu=3, bien=1, pha=0, mui=[(170, 84, 22)]), dict(p=[[(58, 119), (172, 119), (172, 173), (58, 173)]], truc=(100, 146), kieu=3, bien=1, pha=1.3, mui=[(170, 146, 22)])]
     xe_goc('btai', 'goc-16', 3, 100, mon=gian, banh=[(22, 34, 38, 66), (266, 34, 290, 66), (22, 170, 38, 204), (266, 170, 290, 204)], s=[[22, 96], [22, 134]], bui=[[26, 46], [26, 188]], den=[[272, 60, '#c0e8ff'], [272, 170, '#c0e8ff'], [30, 115, DO_]])
     nong = dict(p=[[(94, 92), (180, 92), (216, 118), (318, 118), (318, 192), (216, 192), (180, 214), (94, 214)]], truc=(152, 155), kieu=0, bien=.3, mui=[(316, 131, 22), (316, 180, 22)])
-    xe_goc('bbanxich', 'goc-36', 1, 106, 40, xoa=[(319, 100, 374, 210)], mon=[nong], banh=[(24, 52, 66, 86), (256, 52, 290, 86), (24, 226, 66, 260), (256, 226, 290, 260)], s=[[30, 118], [30, 192]], bui=[[30, 60], [30, 252]], den=[[70, 155, '#ff9a2a']], loi=[[134, 66, 16, '#ff7a20'], [134, 244, 16, '#ff7a20']])
+    xe_goc('bbanxich', 'goc-36', 1, 106, 40, xoa=[(312, 104, 374, 208)], mon=[nong], banh=[(24, 52, 66, 86), (256, 52, 290, 86), (24, 226, 66, 260), (256, 226, 290, 260)], s=[[30, 118], [30, 192]], bui=[[30, 60], [30, 252]], den=[[70, 155, '#ff9a2a']], loi=[[134, 66, 16, '#ff7a20'], [134, 244, 16, '#ff7a20']])
     be = lambda y0, y1, ph: dict(p=[[(124, y0), (178, y0), (236, y0 + 2), (238, y1 - 26), (186, y1), (124, y1)]] if y0 < 100 else [[(124, y0), (186, y0), (238, y0 + 26), (236, y1 - 2), (178, y1), (124, y1)]], truc=(158, (y0 + y1) / 2), kieu=0, bien=.9, pha=ph, mui=[(232, y0 + 8 if y0 < 100 else y1 - 8, 18)])
     chinh = dict(p=[[(218, 158), (336, 158), (346, 186), (336, 212), (218, 212)]], truc=(230, 185), kieu=3, bien=1, mui=[(344, 185, 30)])
     xe_goc('bbocthep', 'goc-36', 5, 122, 40, mon=[be(16, 92, 0), be(272, 352, 2.4), chinh], banh=[(208, 50, 300, 90), (24, 50, 100, 90), (208, 280, 300, 320), (24, 280, 100, 320)], s=[[30, 130], [30, 232]], bui=[[34, 66], [34, 300]], loi=[[160, 184, 34, '#ff2020'], [300, 185, 26, '#ff3030']])
