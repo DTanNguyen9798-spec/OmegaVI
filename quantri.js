@@ -494,7 +494,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     'GET /api/admin/qt/them': admin(async () => { const t = cfg().tile || {}; return { muc: t, lichsu: q('SELECT * FROM them_so ORDER BY id DESC LIMIT 200').all().map(x => ({ ...x, truoc: JSON.parse(x.truoc), sau: JSON.parse(x.sau) })), ...await luong.goi('them', { tile: t }) }; }),
     'POST /api/admin/qt/them': admin(async c => {
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
-      if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();/*{DEV*/if (Object.keys(d).some(k => /^ca:(xathan|bosslon):/.test(k))) bad('Xạ Thần và Boss Lớn không có tỉ lệ chết riêng từng loài.');/*LIVE:}*/
+      if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();/*{DEV*/if (Object.keys(d).some(k => /^ca:(xathan|bosslon):/.test(k) && d[k] !== null)) bad('Xạ Thần và Boss Lớn không có tỉ lệ chết riêng từng loài.');/*LIVE:}*/
       const giu = await kiemThem(d);
       return tx(() => c.conQuyen() ?? motLan(c, 'them', d, (key, ai) => {
         giu();

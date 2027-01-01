@@ -6,7 +6,7 @@ const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('la
 // Bon boss: tro, id, he so m (theo bang boss trong dev), chieu dai len, trong so wt, so con max, tep chinh/hong (h), ty le khung
 const BOSS = [
   { tro: 'vucsau', id: 'ldbachtuoc', m: 200, len: 200, wt: 3, max: 1, anh: ['ldbachtuoc'] },
-  { tro: 'khongchien', id: 'ldtauxanh', m: 400, len: 110, wt: 2, max: 1, anh: ['ldtauxanh', 'ldtauxanhh'] },
+  { tro: 'khongchien', id: 'ldtauxanh', m: 400, len: 290, wt: 2, max: 1, anh: ['ldtauxanh', 'ldtauxanhh'] },
   { tro: 'thietgiap', id: 'ldxetang', m: 600, len: 260, wt: 2, max: 1, anh: ['ldxetang', 'ldxetangh'] },
 ];
 const BASE_MAX = 150; // loai thuong cao nhat cua moi tro la 150 (rong / ran / Rong bien): boss phai cao hon

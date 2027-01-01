@@ -154,7 +154,7 @@ const TILE = (() => {
         if (p !== nay[id]) { if (p === undefined) delete nay[id]; else nay[id] = p; TRO[id].dat(p && p / 100); }
       }
       const c = {};
-      if (laCa(id)) for (const f of luLoai(id)) { const v = cfg?.[`ca:${id}:${f.id}`]; if (hopChet(f.m, v)) c[f.id] = v; }
+      if (laCa(id)) for (const f of luLoai(id)) { const v = cfg?.[`ca:${id}:${f.id}`]; if (hopChet(f.m, v)/*{DEV*/ && !(id === 'xathan' || id === 'bosslon') /* khoa ca:xathan:*, ca:bosslon:* cu: client khong doc caChet o hai tro nay, bo qua de ti may chu khop client (tra 400 neu con ap) *//*LIVE:}*/) c[f.id] = v; }
       if (Object.keys(c).length) ca[id] = c; else delete ca[id];
       const h = cfg?.[`hu:${id}`];
       if (hopHu(h) && h.bat && !CAM_HU.includes(id) && traGoc(id).every(v => trong(/*{DEV*/sanHu(id, v + h.x / h.n)/*LIVE:v + h.x / h.n}*/))) hu[id] = h; else delete hu[id];

@@ -402,7 +402,7 @@ const LAI = {
   keno: { choi: async (c, r) => { c.run('knPicks = []; PLAY.keno()'); const so = []; for (let i = 1 + r(10); i--;) { let n; do n = 1 + r(40); while (so.includes(n)); so.push(n); c.cham('kn:' + n); } c.bam('knspin'); return { so }; }, tinh: ({ k, muc, bang }) => { const a = lap(40).map(i => i + 1); let n = 0; for (let i = 0; i < 10; i++) { const j = i + bang[i][1]; [a[i], a[j]] = [a[j], a[i]]; n += k.so.includes(a[i]); } return { dat: muc, tra: muc * (KENO[k.so.length][n] || 0) }; } },
 };
 for (const [id, k] of [['roulette', 'n1'], ['baccarat', 't'], ['longho', 'h']]) LAI[id].sua = ['đổi "ván trước" trong w.live thành đặt âm 1.000.000 rồi bấm Đặt lại và mở', async c => { for (let i = 0; i < 60 && c.chip() < VON * 2; i++) { c.run(`w.live.${id} ||= { done: true, hist: [] }; w.live.${id}.last = { ${k}: -1000000 }; save(); PLAY.${id}()`); c.bam('bnAgain'); c.bam('bnGo'); } }];
-const vungCa = id => LUAT[id]?.[0] === 150 || ['khongchien', 'thietgiap', 'xathan'].includes(id); // tran 150 nhu Me Luoi Day; ba vung DEV co tran boss cao hon (400, 600, 300) van la vung ca
+const vungCa = id => LUAT[id]?.[0] === 150 || ['khongchien', 'thietgiap', 'xathan', 'vucsau'].includes(id); // tran 150 nhu Me Luoi Day; cac vung DEV co tran boss cao hon (400, 600, 300, 200 cua Vuc Sau) van la vung ca
 for (const g of GAMES) if (g.ready && vungCa(g.id)) LAI[g.id] = luoi(g.id);
 for (const l of Object.values(LAI)) l.choi ||= async (c, r, nhip) => l.ket(c, r, await l.mo(c, r), nhip);
 

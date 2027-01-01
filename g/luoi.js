@@ -83,7 +83,7 @@ const LU_VUNG = {
     loai: [['quyrang', 'Cá quỷ răng', 96], ['luondien', 'Lươn điện', 160], ['maoquy', 'Cá mao quỷ', 122], ['bogiap', 'Bọ giáp biển', 138], ['mapbua', 'Cá mập búa', 222], ['ruagai', 'Rùa gai', 206], ['mucma', 'Mực ma', 262], ['langbien', 'Thằn lằn biển', 300], ['giapco', 'Cá giáp cổ', 310], ['badau', 'Rắn biển ba đầu', 390]] },
 /*{DEV*/  // Ban may bay, xe tang (nguon/xe.py, xe_nen.py): 12 loai, chia bang he so giong het Me Luoi Day (luMuoiHai). xe: 'bay' | 'dat' -> ve bang luXeVe
   khongchien: { ten: 'Vùng Trời Thép', thu: 'khongchien', xe: 'bay', tran: .6, canh: 'Vùng trời chiến sự', trum: 'Pháo đài bay tiến vào!', nuoc: '#0a1a38', song: 0, nhuom: '#2a5a9a24', toi: ['#06102a00', '#030818c8'], mang: [200, 225, 255], no: 'lua', luoi: '#5ac8ff', kinh: ['#e8f4ff', '#2a8aff', 14, 'set'], bac: ['Pháo Nòng Đơn', 'Pháo Nòng Kép', 'Pháo Ba Nòng', 'Pháo Sao Băng'],
-    loai: [['bdrone', 'Máy bay không người lái', 70], ['btuan', 'Máy bay tuần tra', 76], ['btruc', 'Trực thăng nhẹ', 90], ['bcanh', 'Tiêm kích cánh quạt', 96], ['bthuy', 'Thủy phi cơ', 106], ['bphan', 'Tiêm kích phản lực', 126], ['bvutrang', 'Trực thăng vũ trang', 160], ['bvantai', 'Vận tải bốn động cơ', 165], ['bkhicau', 'Khí cầu bọc thép', 200], ['btang', 'Phản lực tàng hình', 195], ['boanhtac', 'Oanh tạc cơ hạng nặng', 215], ['bphaodai', 'Pháo đài bay', 260], ['ldtauxanh', 'Tàu xanh chiến hạm', 110, { m: 400, wt: 2, max: 1, spd: 30, n: 1, boss: 1 }]] },
+    loai: [['bdrone', 'Máy bay không người lái', 70], ['btuan', 'Máy bay tuần tra', 76], ['btruc', 'Trực thăng nhẹ', 90], ['bcanh', 'Tiêm kích cánh quạt', 96], ['bthuy', 'Thủy phi cơ', 106], ['bphan', 'Tiêm kích phản lực', 126], ['bvutrang', 'Trực thăng vũ trang', 160], ['bvantai', 'Vận tải bốn động cơ', 165], ['bkhicau', 'Khí cầu bọc thép', 200], ['btang', 'Phản lực tàng hình', 195], ['boanhtac', 'Oanh tạc cơ hạng nặng', 215], ['bphaodai', 'Pháo đài bay', 260], ['ldtauxanh', 'Tàu xanh chiến hạm', 290, { m: 400, wt: 2, max: 1, spd: 30, n: 1, boss: 1 }]] },
   thietgiap: { ten: 'Chiến Trường Thép', thu: 'thietgiap', xe: 'dat', tran: .55, canh: 'Bãi chiến thiết giáp', trum: 'Pháo đài xích xuất trận!', nuoc: '#1a120a', song: 0, nhuom: '#c87a2a18', toi: ['#140c0400', '#0a0602c0'], mang: [255, 210, 160], no: 'lua', luoi: '#ff8a2a', kinh: ['#ffe8c8', '#ff6a10', 15, 'set'], bac: ['Pháo Chống Tăng', 'Pháo Nòng Đôi', 'Pháo Liên Hoàn', 'Đại Pháo Hỏa Thần'],
     loai: [['btrinhsat', 'Xe trinh sát', 68], ['bjeep', 'Xe jeep súng máy', 76], ['btai', 'Xe tải quân nhu', 98], ['bbanxich', 'Xe bán xích', 102], ['bbocthep', 'Xe bọc thép tám bánh', 118], ['btangnhe', 'Tăng hạng nhẹ', 130], ['btangchu', 'Tăng chủ lực', 165], ['bphaotu', 'Pháo tự hành', 165], ['btenlua', 'Tăng nòng đôi', 178], ['btangnang', 'Tăng hạng nặng', 215], ['btauhoa', 'Tàu hỏa bọc thép', 330], ['bphaoxich', 'Pháo đài xích', 280], ['ldxetang', 'Xe tăng hạng nặng', 260, { m: 600, wt: 2, max: 1, spd: 30, n: 1, boss: 1 }]] },
 /*LIVE:}*/};
@@ -2317,6 +2317,7 @@ function luXeVe(c, f, img) {
   const sp = f.sp, s = lu.s, k = sp.len * s / 100, ten = luV(sp), m = LU_ANH[ten], x = LU_XE[ten], bay = LU_VUNG[luVg].xe === 'bay', gone = f.dead / .8, em = still(), it = luTiet(), t = em ? 0 : f.t;
   const pha = luXePha(x, f, t), spin = (f.hit > 0 && !f.dead ? Math.sin(f.t * 30) * (bay ? .05 : .025) * Math.min(1, f.hit * 4) : 0) + (bay ? gone * gone * 3 : 0), goc = (f.goc ?? f.a) + spin, co = 1 - gone * (bay ? .5 : .12);
   const nhin = LU_NHIN[ten], lat = nhin ? (Math.sign(Math.cos(f.goc ?? f.a)) !== nhin ? -1 : 1) : 1, xoay = nhin === undefined ? goc : spin; // hinh ngang (ld*): khong xoay theo huong boi, chi lat
+  const dd = nhin === undefined ? 1 : -1; // mui ld* quay trai (x am): duoi o x duong; may bay khac giu nguyen
   c.save();
   if (gone) c.globalAlpha = gone < .5 ? 1 : 2 - gone * 2;
   c.translate(f.x, f.y);
@@ -2330,7 +2331,7 @@ function luXeVe(c, f, img) {
     const chay = f.hz > .2; // xe dung thi het bui
     if (x.bui && chay) x.bui.forEach(([px, py], j) => { for (let i = 0; i < 3; i++) { const u = (t * 1.4 + i / 3 + j * .17) % 1, r = (5 + 13 * u) * k; c.globalAlpha = .5 * (1 - u); luKhoi(c, px * k - u * 30 * k, -py * k + Math.sin(u * 7 + j) * 4 * k, r, '#9a825c'); } c.globalAlpha = 1; });
     if (x.s) x.s.forEach(([px, py], j) => { for (let i = 0; i < 4; i++) { const u = (t * .9 + i / 4 + j * .37) % 1, r = (4 + 12 * u) * k * (sp.len > 300 ? .7 : 1); c.globalAlpha = .6 * (1 - u) * Math.min(1, u * 6); luKhoi(c, px * k - u * 36 * k, -py * k + Math.sin(u * 5 + i) * 5 * k, r, bay ? '#4a5060' : '#3a3634'); } c.globalAlpha = 1; });
-    if (bay && sp.m >= 45) { c.save(); c.globalAlpha = .2; c.strokeStyle = '#ffffff'; c.lineWidth = 1.6 * s; c.beginPath(); for (const z of [-1, 1]) { c.moveTo(m[2] * k * .35, z * m[5] * k * .44); c.lineTo(m[2] * k * 1.6, z * m[5] * k * .44); } c.stroke(); c.restore(); } // vet ngung dau canh
+    if (bay && sp.m >= 45) { c.save(); c.globalAlpha = .2; c.strokeStyle = '#ffffff'; c.lineWidth = 1.6 * s; c.beginPath(); for (const z of [-1, 1]) { c.moveTo(dd * m[2] * k * .35, z * m[5] * k * .44); c.lineTo(dd * m[2] * k * 1.6, z * m[5] * k * .44); } c.stroke(); c.restore(); } // vet ngung dau canh
   }
   if (x.l && !gone) { c.save(); c.globalCompositeOperation = 'lighter'; for (const [px, py, r] of x.l) { const n = 1 + (em ? 0 : .22 * Math.sin(t * 41 + py) + .12 * Math.sin(t * 67)), L = r * 3.4 * n * k; const g = c.createLinearGradient(px * k, 0, px * k - L, 0); g.addColorStop(0, '#fff4d0'); g.addColorStop(.3, '#ffb030d0'); g.addColorStop(1, '#3a6aff00'); c.fillStyle = g; c.beginPath(); c.moveTo(px * k, -py * k - r * .55 * k); c.quadraticCurveTo(px * k - L * .5, -py * k - r * .5 * k, px * k - L, -py * k); c.quadraticCurveTo(px * k - L * .5, -py * k + r * .5 * k, px * k, -py * k + r * .55 * k); c.fill(); } c.restore(); }
   const tron = (x.lap ? x.muot : !x.ban && f.hz * m[0] < 60) && m[0] > 1 && it < 2 && !f.dead; // dai 8 khung: hoa hai khung ke nhau nen hinh doi o moi khung man hinh (tru do hoa thap nhat)
@@ -2342,7 +2343,7 @@ function luXeVe(c, f, img) {
   if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(ten, img), a = c.globalAlpha; c.globalAlpha = a * (f.dead ? .6 : sp.m >= 20 ? .28 : .5); luKhung(c, i, m, pha, k); c.globalAlpha = a; }
   luThap(c, ten, k, t + f.ph);
   if (!gone) luQuatQuay(c, ten, k, em ? null : f.t);
-  if (gone && bay) { for (let i = 0; i < 3; i++) { c.globalAlpha = (1 - gone) * .8; luKhoi(c, -i * 16 * k, Math.sin(i * 9) * 8 * k, (14 + 6 * i) * k, '#2a2220'); } }
+  if (gone && bay) { for (let i = 0; i < 3; i++) { c.globalAlpha = (1 - gone) * .8; luKhoi(c, -dd * i * 16 * k, Math.sin(i * 9) * 8 * k, (14 + 6 * i) * k, '#2a2220'); } }
   c.restore();
 }
 // Lop troi giua nen va muc tieu: may bay vai dam may troi, chien truong co cot khoi va tan lua
