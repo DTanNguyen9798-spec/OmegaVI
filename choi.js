@@ -568,9 +568,10 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
 
   // Ban ca. Bang choi_do giu { me, phao }: me la me luoi dang do, phao la gia va ti le bat luc nguoi choi tra phi doi phao
   //   ban: { dan: [[muc, ca, phao 0|1], ...] } mot loat vien trung ca; phao: tra phi; keo: dong me, ghi lich su, rut hu (roi: 1 la roi ban, bo phao)
-  function banCa(c, p, ma, tro, cuoc) {
-/*{DEV*/    // Boss Lon: cuoc.con[i] la ma boss trong phong san (dev/phong-boss.js) ma vien dan[i] nham toi. Phong chi giu mau hien, khong dung toi boc so, tru hay tra chip:
-    // dan vao boss da bi ha van tru va boc so nhu thuong, khong hoan (chu du an chot)
+/*{DEV*/  const choHa = new Map(); // ma boss -> [pid, ma van] cua loat vua boc trung, cho toi khi phong Boss Lon cap nhat
+/*LIVE:}*/  function banCa(c, p, ma, tro, cuoc) {
+/*{DEV*/    // Boss Lon: cuoc.con[i] (bat buoc) la ma boss trong phong san (dev/phong-boss.js) ma vien dan[i] nham toi. Xac suat khong doc thanh mau.
+    // Dan toi boss DA BI HA thi mat (chu du an chot): van tru chip, khong boc so, khong tra; nen ti le tra thuc te cua Boss Lon thap hon 95,5%
     const baoPhong = [];
 /*LIVE:}*/    const viec = cuoc?.viec;
     if (!['ban', 'phao', 'keo'].includes(viec)) loi(400, 'Nước đi không hợp lệ.');
@@ -620,28 +621,37 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
           if (dat) { me.bet += dat; me.phi = (me.phi || 0) + dat; }
         } else {
           const { dan } = cuoc, loai = new Map(L('luLoai()').map(f => [f.id, f])), sanh = new Set(L('luSanhDs().flatMap(x => x.muc)')), gia = L('luGia'), roll = L('luRoll');
-/*{DEV*/          const con = cuoc.con, tiTra = con === undefined ? 0 : L('luTile()');
+/*{DEV*/          const con = tro === 'bosslon' && bossPhong ? cuoc.con : undefined, tiTra = con === undefined ? 0 : L('luTile()');
 /*LIVE:}*/          if (!Array.isArray(dan) || !dan.length || dan.length > CA_LOAT || !dan.every(v => Array.isArray(v) && v.length === 3 && loai.has(v[1]) && (v[2] === 0 || v[2] === 1))) loi(400, 'Loạt đạn không hợp lệ.');
           if (!dan.every(v => sanh.has(v[0]))) ngoaiSanh(p.id, tro, [...new Set(dan.map(v => v[0]))].filter(n => !sanh.has(n)), dungMuc, 'Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.');
           if (!g.phao && dan.some(v => v[2])) loi(400, 'Chưa đổi sang pháo.');
-/*{DEV*/          if (con !== undefined && !(tro === 'bosslon' && bossPhong && Array.isArray(con) && con.length === dan.length && con.every(Number.isSafeInteger))) loi(400, 'Loạt đạn không hợp lệ.');
+/*{DEV*/          const coPhong = tro === 'bosslon' && !!bossPhong;
+          if (coPhong ? !(Array.isArray(con) && con.length === dan.length && con.every(Number.isSafeInteger)) : cuoc.con !== undefined) loi(400, 'Loạt đạn không hợp lệ.');
+          // choHa: con vua bi mot loat khac boc trung ma phong chua kip cap nhat; chi tinh la chet khi van do da ghi that (giao dich bi huy thi khong co dong van)
+          const daGhi = x => !!x && !!q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(...x);
+          const trang = coPhong ? dan.map(([m, ca], i) => { const t = bossPhong.xet(con[i], ca, m); return t === 'song' && daGhi(choHa.get(con[i])) ? 'chet' : t; }) : [];
+          if (trang.includes(null)) loi(400, 'Boss này không còn trong phòng. Chờ sân cập nhật rồi bắn tiếp.', { boss: true });
+          const dau = coPhong ? trang.indexOf('song') : 0, daHa = new Set(); // dau: vien dau tien con duoc boc so
 /*LIVE:}*/          // Phao da mua theo muc cu: quan tri doi gia hay ti le bat thi thoi dung muc cu
           const nay = L('luPhaoSo()');
           if (dan.some(v => v[2]) && (nay.gia !== g.phao.gia || nay.bat !== g.phao.bat)) loi(400, 'Giá pháo vừa đổi. Đóng trò rồi mở lại.');
           for (const [m, , ph] of dan) dat += ph ? gia(m, g.phao) : m;
           if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
           if (!Number.isSafeInteger(w.chip - dat + tong(dan.map(([m, ca]) => m * loai.get(ca).m)))) loi(400, QUA_LON); // xet nhu trung ca loat, truoc khi rut
-          /*{DEV*/s = sap(tro, p.id, cuoc); const r1 = bocSo(s ? [...s.q] : [], goc); // kich ban DEV chi cho vien dau cua loat/*LIVE:}*/
+          /*{DEV*/s = dau < 0 ? null : sap(tro, p.id, cuoc); const r1 = bocSo(s ? [...s.q] : [], goc); // kich ban DEV chi cho vien dau duoc boc so cua loat
+          if (coPhong) kq.mat = []; // chi so cac vien bay vao boss da bi ha/*LIVE:}*/
           kq.trung = [];
           dan.forEach(([m, ca, ph], i) => {
             const f = loai.get(ca);
-            const trung = roll(f.m, /*{DEV*/i ? goc : r1/*LIVE:goc}*/, ca, ph ? g.phao.bat : 1);
-/*{DEV*/            if (con) { const bat = ph ? g.phao.bat : 1; baoPhong.push([con[i], ca, Math.min(1, (bat === 1 ? tiTra : Math.round(tiTra * bat)) / (1000 * f.m)), ph ? gia(m, g.phao) : m, trung, trung ? m * f.m : 0]); } // co may ha: dung nhu luRoll
+/*{DEV*/            if (coPhong && (trang[i] === 'chet' || daHa.has(con[i]))) return void kq.mat.push(i); // boss da bi ha: mat vien, khong boc so
+/*LIVE:}*/            const trung = roll(f.m, /*{DEV*/i !== dau ? goc : r1/*LIVE:goc}*/, ca, ph ? g.phao.bat : 1);
+/*{DEV*/            if (coPhong && trung) { daHa.add(con[i]); choHa.set(con[i], [p.id, ma]); }
+            if (con) { const bat = ph ? g.phao.bat : 1; baoPhong.push([con[i], Math.min(1, (bat === 1 ? tiTra : Math.round(tiTra * bat)) / (1000 * f.m)), ph ? gia(m, g.phao) : m, trung, trung ? m * f.m : 0]); } // co may ha: dung nhu luRoll
 /*LIVE:}*/            if (!trung) return;
             tra += m * f.m; me.got[ca] = (me.got[ca] || 0) + 1; kq.trung.push([i, m * f.m]);
           });
           me.bet += dat; me.back += tra; me.shots += dan.length;
-/*{DEV*/          if (s) { me.dev = { id: s.id, kb: s.kb }; const [m, , ph] = dan[0]; vien1 = [ph ? gia(m, g.phao) : m, kq.trung[0]?.[0] === 0 ? kq.trung[0][1] : 0]; }
+/*{DEV*/          if (s) { me.dev = { id: s.id, kb: s.kb }; const [m, , ph] = dan[dau]; vien1 = [ph ? gia(m, g.phao) : m, kq.trung[0]?.[0] === dau ? kq.trung[0][1] : 0]; }
 /*LIVE:}*/        }
         // Muc dang ap da khop voi muc nguoi choi thay nen me theo muc moi nhat
         delete me.tile; if (cfg.tile?.[tro] !== undefined) me.tile = cfg.tile[tro];
@@ -661,7 +671,10 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
 /*{DEV*/    if (s) xong_(s, ...vien1);
     // Bao phong SAU khi giao dich da ghi xong: viec nay chay khi giao dich (dong bo) da dong; bi huy thi khong co dong van nao va phong khong doi.
     // Gui trung ma khong toi day (choi tra lai van cu) nen phong khong cong hai lan
-    if (baoPhong.length) queueMicrotask(() => { try { if (db.isOpen !== false && q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(p.id, ma)) for (const [cid, ca, xs, muc, trung, thang] of baoPhong) bossPhong.vien(cid, ca, xs, p.name, muc, trung, thang); } catch (e) { console.error('boss', e); } });
+    if (baoPhong.length) queueMicrotask(() => {
+      try { if (db.isOpen !== false && q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(p.id, ma)) for (const [cid, xs, muc, trung, thang] of baoPhong) bossPhong.vien(cid, xs, p.name, muc, trung, thang); } catch (e) { console.error('boss', e); }
+      for (const [cid] of baoPhong) { const x = choHa.get(cid); if (x?.[0] === p.id && x[1] === ma) choHa.delete(cid); }
+    });
 /*LIVE:}*/    return ra1;
   }
 

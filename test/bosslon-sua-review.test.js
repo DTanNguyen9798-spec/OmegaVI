@@ -4,7 +4,9 @@ const { taoDev } = require('../dev.js'), { setAdmin } = require('../server.js'),
 const { batHuMacDinh } = require('../dev/nohu-macdinh.js'), { BOSS_LOAI } = require('../dev/boss-lon.js');
 const R = path.join(__dirname, '..');
 const MK = 'mat-khau-quan-tri-review';
-const LOAI = BOSS_LOAI[0].id; // bossbachtuoc, he so 200
+// n vien muc 100 vao mot boss dang o phong san Sanh Thuong (may chu bat buoc ma boss that)
+const loat = (app, n) => { const phong = app.boss.phong('thuong'); phong.nhip(Date.now() + 3600000 * ++gio); const b = phong.con.find(x => x.song && x.trong) ?? phong.con.find(x => x.song); return { dan: Array(n).fill([100, b.f.id, 0]), con: Array(n).fill(b.cid) }; };
+let gio = 0;
 
 // Mot tap muc tra cua moi vien Boss Lon ma may chu ap (nhu banCa). muc undefined = ban chung
 const TI = muc => JSON.parse(L(`(() => { luVg = 'bosslon'; TILE.ap(${JSON.stringify(muc === undefined ? {} : { bosslon: muc })}, 'bosslon'); try { return JSON.stringify(luLoai().map(luChet)); } finally { TILE.ap({}, 'bosslon'); luVg = 'luoi'; } })()`));
@@ -33,7 +35,7 @@ async function mo(t) {
 async function ban(goi, app, pid, ti, dan) {
   assert.equal((await goi('api/dev/login', { pid })).st, 200);
   const st = (await goi('api/state')).json;
-  return goi('api/choi', { uid: st.user.id, ver: st.ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, dan: dan ?? [[100, LOAI, 0]] } });
+  return goi('api/choi', { uid: st.user.id, ver: st.ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, ...loat(app, dan?.length ?? 1) } });
 }
 
 test('(1) nổ hũ mặc định bỏ qua Boss Lớn: không có hu:bosslon, bắn với hu:null vẫn 200, đổi tỉ lệ trò khác vẫn được', async t => {
@@ -59,10 +61,10 @@ test('(2) sổ chip: sau khi bắn và kéo Boss Lớn, chip + cho + live = so_c
   assert.equal((await goi('api/dev/seed', { n: 1 })).st, 200);
   const pid = (await goi('api/dev/trang')).json.ds[0].id;
   app.q('INSERT OR REPLACE INTO nr_dk(pid, can, da) VALUES(?, 1000000000, 0)').run(pid);
-  const ti = TI(undefined), dan = Array.from({ length: 10 }, (_, k) => [100, BOSS_LOAI[k % BOSS_LOAI.length].id, 0]);
+  const ti = TI(undefined);
   assert.equal((await goi('api/dev/login', { pid })).st, 200);
   let st = (await goi('api/state')).json, ver = st.ver;
-  const r = await goi('api/choi', { uid: st.user.id, ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, dan } });
+  const r = await goi('api/choi', { uid: st.user.id, ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, ...loat(app, 10) } });
   assert.equal(r.st, 200, r.chu); ver = r.json.ver;
   const keo = await goi('api/choi', { uid: st.user.id, ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'keo' } });
   assert.equal(keo.st, 200, keo.chu);

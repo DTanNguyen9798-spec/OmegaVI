@@ -35,9 +35,12 @@ function dangKy() {
 }
 // ----- Phong san boss: moi sanh cuoc mot phong (dev/phong-boss.js), phat qua SSE nhu live.js. Khong dung chip: chip chi doi trong choi.js banCa -----
 const GIU_NHIP = 60000; // phong trong qua 60 giay thi ngung nhip (mau boss van giu)
+const NHO_CHET = 20000; // so ma boss da chet con nho (moi ban ghi vai chuc byte; boss chet thua hon 1 con moi vai giay nen du nhieu gio)
 function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), nay = Date.now, rnd01 = () => crypto.randomInt(2 ** 30) / 2 ** 30, soMay = () => 300, nhipMs = 250 }) {
   let so = nay(), noi = 0, dung = false; // ma boss: duy nhat qua moi phong va ca lan chay lai may chu
-  const phongs = new Map(), sanhs = require('../choi.js').hopLuat('LU_SANH.map(s => ({ id: s.id, muc: s.muc[0] }))');
+  const phongs = new Map(), sanhs = require('../choi.js').hopLuat('LU_SANH.map(s => ({ id: s.id, muc: s.muc[0], ds: [...s.muc] }))');
+  const daChet = new Map(); // cid -> { ca, ds: muc dan cua phong }
+  const ghiChet = (cid, ca, ds) => { daChet.set(cid, { ca, ds }); if (daChet.size > NHO_CHET) daChet.delete(daChet.keys().next().value); };
   const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, nen: f.canh }));
   const goi = (ten, d) => `event: ${ten}\ndata: ${JSON.stringify(d)}\n\n`;
   const ghi = (k, chu) => { if (k.res.writableEnded || k.res.destroyed) return; if (k.res.writableLength > 1e6) return void k.res.destroy(); k.res.write(chu); }; // may nghe qua cham: ngat, noi lai se nhan 'chup'
@@ -46,8 +49,8 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
     if (P) return P;
     const s = sanhs.find(x => x.id === id);
     if (!s) return null;
-    P = { id, ds: new Set(), nhip: null, vang: 0, bangLuc: 0 };
-    P.phong = PHONG_BOSS.taoPhong({ loai, rnd01, nay, soMay, mucMay: s.muc, cidMoi: () => ++so, phat: (ten, d) => { const chu = goi(ten, d); for (const k of P.ds) ghi(k, chu); } });
+    P = { id, mucDs: s.ds, ds: new Set(), nhip: null, vang: 0, bangLuc: 0 };
+    P.phong = PHONG_BOSS.taoPhong({ loai, rnd01, nay, soMay, mucMay: s.muc, cidMoi: () => ++so, khiChet: (cid, ca) => ghiChet(cid, ca, s.ds), phat: (ten, d) => { const chu = goi(ten, d); for (const k of P.ds) ghi(k, chu); } });
     phongs.set(id, P);
     return P;
   }
@@ -89,12 +92,19 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
     ghi(k, `retry:${1000 + Math.floor(Math.random() * 2000)}\n${goi('chup', { ...P.phong.chup(), phong: P.id, ten: p.name, nguoi: soNguoi(P) })}`);
     chay(P);
   }
-  // choi.js banCa goi 'vien' SAU khi giao dich da ghi. Phong co boss cid con tren san, dung loai
-  const tim = (cid, ca) => { for (const P of phongs.values()) { const b = P.phong.conBan(cid); if (b) return b.f.id === ca ? P : null; } return null; };
+  // choi.js banCa hoi truoc khi boc so: 'song' (con song, tren san hay da roi san), 'chet', hay null (ma la, da quen, sai loai, boss cua sanh khac: choi.js tu choi ca loat, khong tru chip)
+  const tim = cid => { for (const P of phongs.values()) { const b = P.phong.conSong(cid); if (b) return [P, b]; } return null; };
+  function xet(cid, ca, muc) {
+    const s = tim(cid);
+    if (s) return s[1].f.id === ca && s[0].mucDs.includes(muc) ? 'song' : null;
+    const c = daChet.get(cid);
+    return c && c.ca === ca && c.ds.includes(muc) ? 'chet' : null;
+  }
   return {
     routes: { 'GET /api/dev/boss/nghe': player(0, nghe) },
-    // p: co may ha cua vien nay; muc: chip cua vien; trung: may chu da boc trung; thang: chip tra
-    vien: (cid, ca, p, ten, muc, trung, thang) => tim(cid, ca)?.phong.vien(cid, p, ten, muc, trung, thang) ?? null,
+    xet,
+    // Goi SAU khi giao dich da ghi. p: co may ha cua vien nay; muc: chip cua vien; trung: may chu da boc trung; thang: chip tra
+    vien: (cid, p, ten, muc, trung, thang) => tim(cid)?.[0].phong.vien(cid, p, ten, muc, trung, thang) ?? null,
     phong: id => lay(id)?.phong,
     dong() { dung = true; for (const P of phongs.values()) { clearInterval(P.nhip); P.nhip = null; for (const k of P.ds) { clearInterval(k.nhip); k.res.end(); } P.ds.clear(); } noi = 0; },
   };

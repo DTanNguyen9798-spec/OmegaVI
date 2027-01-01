@@ -18,7 +18,7 @@
   }
 
   // loai: [{ id, m, dat }] ; rnd01: nguon ngau nhien cua may chu ; phat(ten, goi): gui cho moi nguoi trong phong
-  function taoPhong({ loai, rnd01, phat = () => {}, san = 3, nay = Date.now, soMay = () => 300, cidMoi = null, mucMay = 100 }) { // cidMoi: ma boss dung chung nhieu phong; mucMay: muc dan quy doi cho may
+  function taoPhong({ loai, rnd01, phat = () => {}, san = 3, nay = Date.now, soMay = () => 300, cidMoi = null, mucMay = 100, khiChet = () => {} }) { // cidMoi: ma boss dung chung nhieu phong; mucMay: muc dan quy doi cho may
     const con = loai.map((f, i) => ({ f, cid: 0, L: 0, song: false, trong: false, hen: 0, luot: null, lan: 0, i })); let so = 0, truoc = nay(), henMau = 0, canh = null, hetCanh = 0;
     const st = new Map(); // ten -> [sat thuong (chip da ban), 1 neu la may] tu luc phong mo (bang xep)
     const ghiSt = (ten, n, may = 0) => { const x = st.get(ten); if (x) x[0] += n; else st.set(ten, [n, may]); };
@@ -30,7 +30,7 @@
     }
     function chet(b, ai, t, thang = 0) {
       const con_ = mau(b), g = { cid: b.cid, id: b.f.id, ai, thang, mau: +con_.toFixed(4), chiMang: con_ >= CHI_MANG, hat: b.luot.hat % 997, luc: t + 220 }; // luc: moi may no va vo man hinh dung cung thoi diem
-      b.song = b.trong = false; b.hen = t + 9000 + rnd01() * 12000; phat('ha', g); return g;
+      b.song = b.trong = false; b.hen = t + 9000 + rnd01() * 12000; khiChet(b.cid, b.f.id); phat('ha', g); return g;
     }
     // Goi 4 lan moi giay
     function nhip(t = nay()) {
@@ -50,13 +50,15 @@
       }
       if (t >= henMau) { henMau = t + 250; const ds = con.filter(dangSan).map(b => [b.cid, +mau(b).toFixed(4)]); if (ds.length) phat('mau', ds); }
     }
-    // Boss con tren san khong. Dan da ban KHONG hoan (chu du an chot): boss khong con thi chi la khong cong vao thanh mau
+    // Boss con tren san khong
     const conBan = cid => con.find(b => b.cid === cid && dangSan(b) && nay() < b.luot.t0 + b.luot.dai) ?? null; // het duong thi coi nhu da roi san, du chua toi nhip
     // Sau khi may ban ca da boc so: bao ket qua cho phong. trung: vien nay ha boss (may chu da quyet)
-    function vien(cid, p, ten, muc, trung, thang) { const b = conBan(cid); if (!b) return null; b.L += p; ghiSt(ten, muc); return trung ? chet(b, { ten }, nay(), thang) : null; }
+    // Boss da roi san ma con song: khong cong vao thanh mau, nhung trung thi van chet, de mot con khong bi tra thuong hai lan
+    function vien(cid, p, ten, muc, trung, thang) { const b = con.find(x => x.cid === cid && x.song); if (!b) return null; if (conBan(cid)) { b.L += p; ghiSt(ten, muc); } return trung ? chet(b, { ten }, nay(), thang) : null; }
     // 5 dong: nguoi that luon co cho (toi da 5), con lai la may; xep theo sat thuong. [ten, chip, 1 neu la may]
     const bang = () => { const ds = [...st].map(([ten, [n, may]]) => [ten, Math.round(n), may]).sort((a, b) => b[1] - a[1]), that = ds.filter(x => !x[2]).slice(0, 5); return [...that, ...ds.filter(x => x[2]).slice(0, 5 - that.length)].sort((a, b) => b[1] - a[1]); };
-    return { nhip, conBan, vien, con, mau, bang, stCua: ten => Math.round(st.get(ten)?.[0] ?? 0), xoaBang: () => st.clear(), chup: () => ({ nay: nay(), may: soMay(), con: con.filter(dangSan).map(goi) }) };
+    const conSong = cid => con.find(b => b.cid === cid && b.song) ?? null; // tren san hay da roi san
+    return { nhip, conBan, conSong, vien, con, mau, bang, stCua: ten => Math.round(st.get(ten)?.[0] ?? 0), xoaBang: () => st.clear(), chup: () => ({ nay: nay(), may: soMay(), con: con.filter(dangSan).map(goi) }) };
   }
   return { taoPhong, duong, mauTu, songTB, gianh, CHI_MANG };
 });

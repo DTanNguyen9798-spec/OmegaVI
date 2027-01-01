@@ -1,4 +1,4 @@
-// Boss Lon ban 2 (chi DEV): phong san chung (dev/phong-boss.js, dev/bosslon-may-chu.js) va cuoc.con cua banCa. Phong chi giu mau hien: khong doi xac suat, khong hoan chip.
+// Boss Lon ban 2 (chi DEV): phong san chung (dev/phong-boss.js, dev/bosslon-may-chu.js) va cuoc.con cua banCa. Khong doi xac suat; dan toi boss da bi ha thi mat.
 const test = require('node:test'), assert = require('node:assert'), crypto = require('node:crypto'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 // Ep so boc cua may chu (cam ket bam): boc = null thi boc that; n => so thi tra so do. Goc phai doi truoc khi nap dev.js
 const CB = require('../congbang.js'), goc_ = CB.taoCongBang; let boc = null; const daBoc = [];
@@ -23,7 +23,7 @@ test('phòng: máu chỉ giảm, không về 0 khi còn sống; rời sân rồi
   for (let i = 0; i < 2000; i++) { ph.vien(a.cid, .955 / 200, 'an', 100, false, 0); const m = ph.mau(ph.conBan(a.cid)); assert.ok(m < truoc && m > 0); truoc = m; }
   chay(a.dai + 250); // het duong: roi san, van song
   assert.equal(ph.conBan(a.cid), null);
-  assert.equal(ph.vien(a.cid, 1, 'an', 100, true, 1), null, 'boss roi san thi vien khong cong, khong ha');
+  const L0 = ph.con[0].L; ph.vien(a.cid, 1, 'an', 100, false, 0); assert.equal(ph.con[0].L, L0, 'boss roi san thi vien khong cong vao thanh mau');
   assert.ok(goi.some(([k, g]) => k === 'di' && g.cid === a.cid));
   chay(20000);
   const lai = goi.filter(([k, g]) => k === 'ra' && g.cid === a.cid);
@@ -106,18 +106,54 @@ test('banCa: giao dịch hỏng thì không trừ chip và phòng không đổi'
   assert.equal(L_(), 0); assert.equal(phong.chup().con.length, 1); assert.deepEqual(phong.bang().filter(x => !x[2]), []); assert.equal(await chip(), so.chip);
 });
 
-test('banCa: viên hạ boss đổi phòng; đạn bắn sau vào boss đã bị hạ vẫn trừ chip, không hoàn, vẫn bốc số như thường', async t => {
-  const { gui, body, ban, boss, he, so, chip, phong } = await nguoi(t);
-  await ep(true, async () => {
-    const r = await gui(body(ban(1))); assert.equal(r.st, 200, r.chu); assert.equal(r.json.tra, 100 * he);
-    assert.equal(phong.conBan(boss.cid), null); assert.equal(phong.chup().con.length, 0);
-  });
-  const giua = so.chip - 100 + 100 * he; assert.equal(await chip(), giua);
-  await ep(false, async () => {
-    const r = await gui(body(ban(4))); assert.equal(r.st, 200, r.chu);
-    assert.equal(r.json.dat, 400); assert.equal(r.json.tra, 0); assert.equal(r.json.kq.hoan, undefined);
-  });
+test('banCa: đạn tới boss đã bị hạ thì mất: trừ chip, không bốc số, không trả; viên sau trong chính loạt hạ boss cũng vậy', async t => {
+  const { gui, body, ban, boss, he, so, chip, phong, app } = await nguoi(t);
+  t.after(() => { boc = null; });
+  daBoc.length = 0; boc = () => 0; // moi vien duoc boc so deu trung
+  const r = await gui(body(ban(5))); assert.equal(r.st, 200, r.chu);
+  assert.equal(daBoc.length, 1); assert.deepEqual(r.json.kq.trung, [[0, 100 * he]]); assert.deepEqual(r.json.kq.mat, [1, 2, 3, 4]); assert.equal(r.json.dat, 500); assert.equal(r.json.tra, 100 * he);
+  assert.equal(phong.conBan(boss.cid), null);
+  const giua = so.chip - 500 + 100 * he; assert.equal(await chip(), giua);
+  daBoc.length = 0;
+  const b = body(ban(4)), sau = await gui(b); assert.equal(sau.st, 200, sau.chu);
+  assert.equal(daBoc.length, 0); assert.equal(sau.json.dat, 400); assert.equal(sau.json.tra, 0); assert.deepEqual(sau.json.kq.trung, []); assert.deepEqual(sau.json.kq.mat, [0, 1, 2, 3]);
   assert.equal(await chip(), giua - 400);
+  assert.equal((await gui(b)).json.lap, true); assert.equal(await chip(), giua - 400, 'gui trung khong tru lan hai');
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 2);
+});
+
+test('banCa: hai người cùng hạ một con trong cùng khoảnh khắc chỉ một người được trả; loạt bị hủy giao dịch không làm người sau mất đạn', async t => {
+  const m = await mo(t), { app, goi } = m;
+  await goi('api/dev/seed', { n: 2 });
+  const ids = (await goi('api/dev/trang')).json.ds.map(x => x.id);
+  for (const id of ids) app.q('INSERT OR REPLACE INTO nr_dk(pid, can, da) VALUES(?, 1000000000, 0)').run(id);
+  const ti = JSON.parse(L('(() => { luVg = "bosslon"; try { return JSON.stringify(luLoai().map(luChet)); } finally { luVg = "luoi"; } })()'));
+  const phong = app.boss.phong('thuong');
+  // Goi thang duong choi hai lan lien nhau, khong nhuong vong su kien: phong chua kip cap nhat giua hai giao dich
+  const ban = (pid, boss) => { const p = app.q('SELECT * FROM players WHERE id = ?').get(pid); return app.tx(() => app.routes['POST /api/choi'].fn({ player: p, body: { uid: pid, ver: p.ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, dan: [[100, boss.id, 0]], con: [boss.cid] } }, query: new URLSearchParams() })); };
+  t.after(() => { boc = null; });
+  boc = () => 0;
+  phong.nhip(); let boss = phong.chup().con[0];
+  const a = ban(ids[0], boss), b = ban(ids[1], boss);
+  assert.ok(a.tra > 0); assert.equal(b.tra, 0); assert.deepEqual(b.kq.mat, [0]); assert.equal(b.dat, 100);
+  await new Promise(r => setImmediate(r));
+  assert.equal(phong.conSong(boss.cid), null);
+  // Loat dau bi huy sau khi boc trung (giao dich ngoai hong): nguoi sau van duoc boc so
+  phong.nhip(Date.now() + 30000); boss = phong.con.find(x => x.song && x.trong); assert.ok(boss);
+  const b1 = { cid: boss.cid, id: boss.f.id }, p0 = app.q('SELECT * FROM players WHERE id = ?').get(ids[0]);
+  assert.throws(() => app.tx(() => { app.routes['POST /api/choi'].fn({ player: p0, body: { uid: ids[0], ver: p0.ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, dan: [[100, b1.id, 0]], con: [b1.cid] } }, query: new URLSearchParams() }); throw new Error('huy'); }), /huy/);
+  const c = ban(ids[1], b1);
+  assert.ok(c.tra > 0, 'loat bi huy khong ha duoc boss'); assert.deepEqual(c.kq.mat, []);
+});
+
+test('banCa: boss rời sân còn sống vẫn bốc số như cũ; đã trúng thì chết, không trả lần hai', async t => {
+  const { gui, body, ban, boss, he, phong, L_ } = await nguoi(t);
+  t.after(() => { boc = null; });
+  const b = phong.con.find(x => x.cid === boss.cid); b.trong = false;
+  daBoc.length = 0; boc = n => n - 1;
+  let r = await gui(body(ban(2))); assert.equal(r.st, 200, r.chu); assert.equal(daBoc.length, 2); assert.deepEqual(r.json.kq.mat, []); assert.equal(L_(), 0);
+  boc = () => 0; r = await gui(body(ban(1))); assert.equal(r.json.tra, 100 * he); assert.equal(phong.conSong(boss.cid), null);
+  r = await gui(body(ban(1))); assert.equal(r.json.tra, 0); assert.deepEqual(r.json.kq.mat, [0]);
 });
 
 test('banCa: xác suất không đọc thanh máu: L = 0 hay rất lớn thì ngưỡng trúng vẫn là số bốc < 955 trên 1000 × hệ số', async t => {
@@ -134,16 +170,17 @@ test('banCa: xác suất không đọc thanh máu: L = 0 hay rất lớn thì ng
   }
 });
 
-test('banCa: con sai dạng bị từ chối và không trừ chip; không gửi con hay sai loài thì phòng không đổi', async t => {
-  const { gui, body, ban, L_, so, chip, boss } = await nguoi(t);
-  for (const con of [[boss.cid], 'x', [boss.cid, '1'], [boss.cid, null], [boss.cid, 1.5]]) assert.equal((await gui(body({ ...ban(2), con }))).st, 400, JSON.stringify(con));
-  assert.equal(await chip(), so.chip);
-  await ep(false, async () => {
-    assert.equal((await gui(body(ban(2, null)))).st, 200);
-    const khac = BOSS_LOAI.find(f => f.id !== boss.id).id;
-    assert.equal((await gui(body({ ...ban(2), dan: [[100, khac, 0], [100, khac, 0]] }))).st, 200);
-  });
-  assert.equal(L_(), 0); assert.equal(await chip(), so.chip - 400);
+test('banCa: thiếu con, con sai dạng, mã bịa, sai loài hay boss của sảnh khác thì 400, không trừ chip', async t => {
+  const { app, gui, body, ban, so, chip, boss, pid } = await nguoi(t);
+  const lon = app.boss.phong('lon'); lon.nhip(); const b2 = lon.chup().con[0];
+  for (const con of [undefined, [boss.cid], 'x', [boss.cid, '1'], [boss.cid, null], [boss.cid, 1.5], [boss.cid, 0], [boss.cid, boss.cid + 12345]]) {
+    const r = await gui(body({ ...ban(2), con })); assert.equal(r.st, 400, JSON.stringify(con));
+  }
+  const khac = BOSS_LOAI.find(f => f.id !== boss.id).id;
+  assert.equal((await gui(body({ ...ban(1), dan: [[100, khac, 0]] }))).st, 400);
+  assert.equal((await gui(body({ ...ban(1), dan: [[100, b2.id, 0]], con: [b2.cid] }))).st, 400, 'muc 100 khong ban vao phong Sanh Lon');
+  assert.equal((await gui(body(ban(1, boss.cid, 1000)))).st, 400, 'muc 1000 khong ban vao phong Sanh Thuong');
+  assert.equal(await chip(), so.chip); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(pid).n, 0);
 });
 
 test('SSE: chup lúc vào, gói ha và mau tới người trong phòng; phải đăng nhập; LIVE không có', async t => {
