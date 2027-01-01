@@ -80,7 +80,8 @@
   const kep = (v, a, b) => Math.max(a, Math.min(b, v)), mem = v => { v = kep(v, 0, 1); return v * v * (3 - 2 * v); }, ngau = (a, b) => a + Math.random() * (b - a);
   const bam = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
   const mucDs = () => [...new Set((window.mucSanh?.(ID) ?? LU_SANH).flatMap(s => s.muc))].sort((a, b) => a - b);
-  const phongCua = muc => (window.mucSanh?.(ID) ?? LU_SANH).find(s => s.muc.includes(muc))?.id ?? 'thuong'; // mot phong moi sanh cuoc
+  // Phong san o may chu theo sanh LU_SANH. Khong hoi mucSanh: khi da chon phong cuoc (dev/phongcuoc-web.js) no tra id 'phong' ma may chu khong co
+  const phongCua = muc => LU_SANH.find(s => s.muc.includes(muc))?.id ?? 'thuong';
   const gon = m => m >= 1e6 ? `${String(m / 1e6).replace('.', ',')}M` : m >= 1000 ? `${String(m / 1000).replace('.', ',')}K` : String(m);
   const so = v => Math.round(v).toLocaleString('vi-VN');
 
