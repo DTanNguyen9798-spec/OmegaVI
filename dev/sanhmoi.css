@@ -222,3 +222,17 @@ html.sm .sm-o>.tile .play b:not(#_){padding-inline:2px}
   html.sm .sm-dinh:not(#_),html.sm .sm-dinh header:not(#_),html.sm .sm-dinh .khung:not(#_){flex-wrap:nowrap}
   html.sm .sm-dinh .khung .k-nut:not(#_),html.sm .sm-dinh .khung .k-dautu:not(#_){flex:0 1 auto;min-width:0;overflow:hidden}
 }
+
+/* Hinh tro luan phien o khung moi vao ban: chi may tinh (dien thoai khung hep, giu nhu cu) */
+html.sm .sm-khoe{display:none}
+@media(min-width:901px) and (min-height:501px){
+  html.sm .sm-logo{margin:6px auto;width:min(76%,150px)}
+  html.sm .sm-logo img{max-height:min(120px,17vh)}
+  html.sm .sm-khoe{position:relative;z-index:2;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 8px 8px;padding:8px 6px;border-radius:16px;border:1.5px solid #ffc62e88;background:radial-gradient(70% 55% at 50% 42%,#ffb42e55,#0000),linear-gradient(#2a0e66cc,#12042fee);color:#ffe27a;font:800 clamp(14px,1.2vw,19px)/1.2 inherit;font-family:inherit;cursor:pointer}
+  html.sm .sm-khoe:is(:hover,:focus-visible){border-color:#fff3b0;box-shadow:0 0 18px #ffb400aa;outline:none}
+  html.sm .sm-khoe img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #000b)}
+  html.sm .sm-khoe b{flex:none;text-align:center;text-shadow:0 2px 0 #000a}
+  html.sm .sm-cham{flex:none;display:flex;gap:5px}
+  html.sm .sm-cham i{width:7px;height:7px;border-radius:50%;background:#ffffff40}
+  html.sm .sm-cham i.on{background:#ffd23e}
+}

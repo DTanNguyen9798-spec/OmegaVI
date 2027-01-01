@@ -4,7 +4,23 @@
 #dlg.nl-dev #body details.pm-rules,
 #dlg.nl-dev #body details.kndetail,
 #dlg.nl-dev #body details.bn-luat,
-#dlg.nl-dev #body details.lv-luat{display:none!important}
+#dlg.nl-dev #body details.lv-luat,
+#dlg.nl-dev #body details.sl-help,
+#dlg.nl-dev #body details.qy-help,
+#dlg.nl-dev #body details.vt-help,
+#dlg.nl-dev.g-caothap #body details.ct-bang,
+#dlg.nl-dev #body ul.xd-an,
+#dlg.nl-dev #body .lo-bang,
+#dlg.nl-dev #body .bc-bang,
+#dlg.nl-dev.g-thantai #body div.pays{display:none!important}
+/* Cau goi y cach trung cua khe quay va moi doan .rule nam thang duoi ban ca: khong de duoi ban o ban DEV */
+#dlg #body .tq-cau,
+#dlg.lu-tro #body>.rule{display:none!important}
+#dlg .nl-noi .tq-cau{display:block}
+#dlg .nl-noi .tq-cau span{display:block;grid-area:auto;visibility:visible}
+#dlg .nl-noi .bn-luat>summary{display:none}
+#dlg .nl-noi .bn-luat .rule{position:static;inset:auto;width:auto;max-height:none;padding:0;border:0;background:none;box-shadow:none;transform:none}
+#dlg .lu-cam .nl-lu p{margin:6px 0 0;font-size:12.5px;line-height:1.4}
 
 /* Icon nho ngay duoi nut dong o goc tren ben phai (khong trung nut Nổ hũ, Thử kết quả o goc tren) */
 #dlg .nl-nut{position:absolute;z-index:40;top:56px;right:12px;width:32px;height:32px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid #e0b25c;background:radial-gradient(circle at 35% 30%,#6a2236,#1c0710);color:#ffe3a0;box-shadow:0 0 0 1px #3a1a00,0 3px 8px #000a;cursor:pointer;touch-action:manipulation}
@@ -30,3 +46,14 @@
   #dlg .nl-nut{top:52px;right:8px;width:30px;height:30px}
   #dlg .nl-bang{top:88px;right:8px;width:calc(100% - 16px);max-height:calc(100% - 100px);font-size:12.5px}
 }
+#dlg .nl-noi .xd-an{display:flex;flex-wrap:wrap;gap:5px;padding:0;list-style:none}
+#dlg .nl-noi .bc-bang{display:flex;gap:6px}
+#dlg .nl-noi .bc-bang span{flex:1;display:grid;text-align:center}
+
+/* Bien NO HU tren dien thoai: vien nho, vi tri do dev/nutluat.js chon (thang cac luat dat cho cu trong khung.css, khungman.css, nohu.css) */
+html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_){position:fixed;right:auto;bottom:auto;translate:none;transform:none;transition:opacity .25s,visibility 0s;flex-direction:row;justify-content:center;gap:6px;width:max-content;max-width:min(270px,calc(100vw - 16px));height:24px;min-height:0;margin:0;padding:0 9px;border-width:1px;border-radius:12px;font-size:11px}
+html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_) :is(.nh-hinh,u,p>span:last-child,p>span>b){display:none}
+html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_) p{display:block;flex:0 1 auto;font-size:11px;line-height:20px}
+html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_) strong{font-size:12px;line-height:20px}
+/* Man hep: hang Chip va Do hoa chua cho cho nut Luat o mep phai (Texas 360px bi de chu) */
+@media(max-width:420px){#dlg.nl-dev #body>h2+p:has(.dh-nut){padding-right:34px;padding-left:0}}

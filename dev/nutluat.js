@@ -3,9 +3,9 @@
 // Bam lai icon, bam ra ngoai, hoac Esc thi tat bang. Bang cuon ben trong, khong day bo cuc vi dung position absolute.
 (() => {
   const dlg = document.getElementById('dlg'); if (!dlg) return;
-  // Tro dung chung bang khac (dev/banchung*, dev/rongho*, dev/xathan*, dev/bosslon*, dev/sanh*) va tro co ngan luat rieng (skf) thi bo qua
-  const BO = /(^|\s)g-(taixiu|baucua|loto|longho|xathan|bosslon|sanh)/;
-  const GOC = 'details.tl-rules, details.pm-rules, details.kndetail, details.bn-luat, details.lv-luat', CHON = `.rule, ${GOC}`;
+  // Moi tro khong de chu thich duoi ban (ke ca tro ban chung va Rong Ho). Xa Than, Boss Lon, sanh co bang rieng; khe quay man ngang (skf) co nut ? rieng
+  const BO = /(^|\s)g-(xathan|bosslon|sanh)/;
+  const GOC = 'details.tl-rules, details.pm-rules, details.kndetail, details.bn-luat, details.lv-luat, details.sl-help, details.qy-help, details.vt-help, .g-caothap details.ct-bang', CHON = `.rule, .tq-cau, ${GOC}`;
   let nut = null, bang = null, noi = null, sig = '', hen = 0;
   const coTro = () => dlg.open && /(^|\s)g-\S/.test(dlg.className) && !dlg.classList.contains('skf') && !dlg.classList.contains('lu-tro') && !BO.test(dlg.className);
   function taoDom() {
@@ -35,19 +35,71 @@
     ghiAn(goc.length > 0);
     nut.hidden = goc.length === 0;
     if (!goc.length) { bat(false); sig = ''; return; }
-    const moi = goc.map(e => e.outerHTML).join('');
+    // So theo chu, khong theo the: cau goi y khe quay doi lop lien tuc
+    const moi = goc.map(e => e.textContent).join('|');
     if (moi === sig) return;
     sig = moi; noi.innerHTML = '';
     for (const e of goc) { const c = e.cloneNode(true); if (c.tagName === 'DETAILS') c.open = true; noi.append(c); }
   }
-  const lenVe = () => { if (!hen) hen = requestAnimationFrame(() => { hen = 0; ve(); }); };
+  // Ban ca va ban may bay (lu-tro) co nut Luat rieng tren canh: chep dong no hu, ti le duoi ban vao bang do (#lu-cam)
+  function veLu() {
+    const cam = dlg.classList.contains('lu-tro') && document.getElementById('lu-cam');
+    if (!cam || cam.hidden) return;
+    const chu = [...document.querySelectorAll('#body>.rule')].map(e => e.textContent);
+    let them = cam.querySelector('.nl-lu');
+    if (!them) { them = document.createElement('div'); them.className = 'nl-lu'; cam.append(them); }
+    const moi = chu.join('|');
+    if (them.dataset.sig === moi) return;
+    them.dataset.sig = moi; them.replaceChildren(...chu.map(t => Object.assign(document.createElement('p'), { textContent: t })));
+  }
+  const lenVe = () => { if (!hen) hen = requestAnimationFrame(() => { hen = 0; ve(); veLu(); }); };
   // Doi noi dung #body (tro ve lai, doi ban, doi mu tin) va doi trang thai mo cua #dlg
   const quanSat = new MutationObserver(lenVe);
-  const mo = () => { const body = document.getElementById('body'); if (body) quanSat.observe(body, { childList: true, subtree: true, characterData: true }); };
+  const mo = () => { const body = document.getElementById('body'); if (body) quanSat.observe(body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }); };
   new MutationObserver(() => { if (!dlg.open) bat(false); lenVe(); }).observe(dlg, { attributes: true, attributeFilter: ['class', 'open'] });
   mo();
   // Bam ra ngoai thi tat; Esc thi chi tat bang, khong dong ca tro
   document.addEventListener('pointerdown', e => { if (bang && !bang.hidden && !bang.contains(e.target) && !nut.contains(e.target)) bat(false); }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && bang && !bang.hidden) { e.preventDefault(); e.stopPropagation(); bat(false); } }, true);
   lenVe();
+})();
+
+// Bien bao NO HU tren dien thoai (chi DEV): thu gon thanh mot vien nho va dat vao cho TRONG dau tien tinh tu tren xuong,
+// khong che ten tro, nut dong, nut Luat, so chip hay nut nao. May tinh giu nguyen bien cu.
+(() => {
+  const dt = matchMedia('(max-width:599px), (max-height:500px)');
+  const CAN = 'h2,h3,button,summary,select,label,input,p,.lu-hud,.qy-bal,.bc-ban,.mp-hu,.dt-dau,.lh-dau,strong,b';
+  let thanh = null, hen = 0;
+  const bo = () => { clearInterval(hen); hen = 0; };
+  const hopCua = e => {
+    const s = getComputedStyle(e); if (s.visibility === 'hidden' || +s.opacity < .05) return null;
+    let r = e.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    if (/^(H2|H3|P)$/.test(e.tagName)) { const g = document.createRange(); g.selectNodeContents(e); r = g.getBoundingClientRect(); } // khoi chu rong ca hang: chi tinh phan co chu
+    return r.width && r.height && r.height < innerHeight * .4 ? r : null; // khung rat to (mat ban) khong tinh
+  };
+  function dat() {
+    if (!thanh.classList.contains('hien')) return bo(); // giu cho cu trong luc mo dan
+    const goc = thanh.parentElement, ds = [];
+    for (const e of goc.querySelectorAll(CAN)) if (!thanh.contains(e)) { const r = hopCua(e); if (r && r.bottom > 0 && r.top < innerHeight) ds.push(r); }
+    const W = thanh.offsetWidth, H = thanh.offsetHeight, le = 4;
+    const ngang = [(innerWidth - W) / 2, 6, innerWidth - W - 6, (innerWidth - W) / 4, (innerWidth - W) * .75];
+    const trong = (x, y) => !ds.some(r => x < r.right + 2 && x + W > r.left - 2 && y < r.bottom + 6 && y + H > r.top - 6);
+    // Cho dang dung con trong thi giu nguyen, khong nhay
+    if (thanh.style.top && trong(parseFloat(thanh.style.left), parseFloat(thanh.style.top))) return;
+    let cho = null;
+    for (let y = le; !cho && y <= innerHeight - H - le; y += 4) for (const x of ngang) if (trong(x, y)) { cho = [x, y]; break; }
+    const [x, y] = cho ?? [(innerWidth - W) / 2, innerHeight - H - le];
+    thanh.style.setProperty('left', `${Math.round(x)}px`, 'important'); thanh.style.setProperty('top', `${Math.round(y)}px`, 'important');
+  }
+  function doi() {
+    if (!dt.matches) { if (thanh.dataset.gon !== undefined) { delete thanh.dataset.gon; thanh.style.removeProperty('left'); thanh.style.removeProperty('top'); } return bo(); }
+    if (thanh.dataset.gon === undefined) thanh.dataset.gon = '';
+    if (thanh.classList.contains('hien') && !hen) { dat(); hen = setInterval(dat, 300); }
+  }
+  const theoDoi = () => {
+    thanh = document.getElementById('noHu'); if (!thanh) return;
+    new MutationObserver(() => { if (!thanh.classList.contains('hien') && !thanh.classList.contains('ra')) bo(); doi(); }).observe(thanh, { attributes: true, attributeFilter: ['class'] });
+    dt.addEventListener?.('change', doi); doi();
+  };
+  if (document.getElementById('noHu')) theoDoi(); else addEventListener('DOMContentLoaded', theoDoi);
 })();

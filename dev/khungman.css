@@ -32,6 +32,7 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
   #dlg.g-vongquay:not(#_) #body{display:grid;grid-template-columns:auto minmax(0,480px);grid-auto-rows:min-content;justify-content:center;align-content:center;column-gap:56px;min-height:calc(100dvh - 100px)}
   #dlg.g-vongquay:not(#_) #body>*{grid-column:2;min-width:0}
   #dlg.g-vongquay:not(#_) #body>.vq-khung{grid-column:1;grid-row:1/span 12;align-self:center}
+  #dlg.g-vongquay:not(#_) .vq-khung{overflow:clip;overflow-clip-margin:12px}
   #dlg.g-vongquay:not(#_) .vq-banh{--w:min(calc(100dvh - 165px),46vw,820px);margin:0}
 
   /* Cào Thẻ: thẻ to bên trái */
@@ -146,3 +147,37 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
   /* Lô Tô: bảng người lên đầu cột phải, chừa nút chat và đóng */
   #dlg.g-loto.bc-vong:not(#_) #body .bc-ban{grid-area:1/2;align-self:start;margin:0 92px 0 0}
 }
+
+/* ===== Vừa một màn (01/01/2027): 1366x768, 1900x900, 390x844 không phải cuộn. Bảng hệ số dưới bàn đã chuyển vào nút Luật (dev/nutluat.js) ===== */
+@media(min-width:900px) and (min-height:501px) and (min-aspect-ratio:1/1){
+  #dlg.g-thabi:not(#_) #body>#pegs{height:calc(100dvh - var(--db,0px) - 44px)}
+  #dlg.g-vongquay:not(#_) #body{min-height:0}
+  #dlg.g-vongquay:not(#_) .vq-khung{overflow:clip;overflow-clip-margin:12px}
+  #dlg.g-vongquay:not(#_) .vq-banh{--w:min(calc(100dvh - var(--db,0px) - 120px),46vw,820px)}
+  #dlg.g-xidach:not(#_) #body .xdban{height:clamp(300px,100dvh - 400px,560px)}
+  #dlg.pb.bb.g-tienlen:not(#_) #body>.tl-felt{height:clamp(264px,100dvh - 420px,400px)}
+  #dlg.pb.bb.g-tienlen:not(#_) .pb-ds ul{max-height:54px}
+  #dlg.pb.bb.g-tienlen:not(#_) #body>#pb-rieng{position:absolute;right:14px;bottom:12px;z-index:4}
+}
+@media(orientation:portrait) and (max-width:600px){
+  #dlg.g-poker:not(#_) #body{min-height:calc(100dvh - var(--db,0px) - 40px)}
+  :is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) .qy .qy-board:not(#_){max-width:min(100%,clamp(250px,100dvh - var(--db,0px) - 505px,400px))}
+  #dlg.g-sicbo.bc-chung:not(#_) .table.sbtable{--k:clamp(.36,calc((100dvh - var(--db,0px) - 760px)/204px),1.2)}
+  #dlg.g-sicbo.bc-chung:not(#_) .sbgrid .sbdoor{min-height:44px}
+}
+@media(orientation:portrait) and (max-width:600px) and (max-height:880px){
+  #dlg.g-baucua.bc-chung:not(#_) .vls .tk{display:none}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.vls{margin:2px 0 0}
+  #dlg.g-xocdia:not(#_) #body>.cs-cam{margin-top:0}
+}
+/* Thanh Thử kết quả của khe quay không đè nút Xem thử */
+@media(min-width:900px) and (min-height:501px){html #dlg.skf.skf>#devBang:not(#_){margin-left:12px}}
+/* Bàn chung trên máy tính: chừa mép phải cho nút Luật, không đè số ô cược và nút Máy đoán */
+@media(min-width:900px) and (min-height:501px){#dlg.bc-vong:is(.g-baucua,.g-duathu):not(#_){padding-right:52px}}
+/* Lô Tô, Đua Thú trên điện thoại: chừa một hàng cho Xem thử, đóng, chat; nút không đè hàng Chip */
+@media(orientation:portrait) and (max-width:600px){#dlg.bc-vong:is(.g-loto,.g-duathu):not(#_){padding-top:46px}}
+/* Boss Lớn: nút Xem thử không đè ô Chip */
+@media(max-width:600px){#dlg.bsl-dlg .bsl-hud:not(#_){margin:0 38px 0 50px;flex-wrap:wrap;row-gap:2px;gap:2px}#dlg.bsl-dlg .bsl-hud:not(#_) span{padding:0 5px}}
+/* Khe quay màn ngang: nút Luật cùng chỗ và cùng kiểu với các trò khác (góc phải trên, dưới nút đóng) */
+@media(min-width:900px) and (min-height:501px){html #dlg.skf.skf.skf .skf-mo:not(#_){left:auto;bottom:auto;right:12px;top:56px;width:32px;height:32px;border:2px solid #e0b25c;background:radial-gradient(circle at 35% 30%,#6a2236,#1c0710);font:italic 900 19px/1 Georgia,serif;font-size:0;z-index:40}
+html #dlg.skf.skf.skf .skf-mo:not(#_)::after{content:'i';font:900 18px/1 Georgia,serif;color:#ffe3a0}}
