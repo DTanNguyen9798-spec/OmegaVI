@@ -6,10 +6,17 @@ from PIL import Image
 import boss_luoi as L
 from boss_luoi_goc import *
 from boss_dai import va
-from boss_lib import chong, doc
+from boss_lib import doc
 from boss_luoi_cu import bau, roi, tach_mem, doan
 
 L.RA = os.environ.get('RA', os.path.join(A, 'boss'))
+
+def thu_tam(ten, tran=4.7e6):
+    """tam hinh vuot muc bo nho thiet ke thi thu nho anh (uv tinh theo ti le nen giu nguyen json)"""
+    f = os.path.join(L.RA, f'luoi-{ten}.webp'); im = Image.open(f).convert('RGBA'); k = (tran / (im.width * im.height * 4)) ** .5
+    if k < 1:
+        im = im.convert('RGBa').resize((int(im.width * k), int(im.height * k)), Image.LANCZOS).convert('RGBA'); im.save(f, quality=86, method=6, alpha_quality=92)
+        print(f'{ten}: thu tam con {im.width}x{im.height} = {im.width * im.height * 4 / 1e6:.1f} MB')
 
 def soi_manh(h, w, ten, ds, r=7, n=3):
     """rau / dai manh: lop rieng theo duong xuong; tra ve (mat na, Chi)"""
@@ -54,15 +61,12 @@ def trephale():
     ds = [(t, q, [(t, c, 1.)]) for t, q, c in bongs]
     L.xuat('trephale', [('than', than, k_than), ('nguc', vn, [('nguc', (322, 405), 1.), ('song', (420, 300), song)] + chung)] + lop_rau + ds, chat=84)
 
-def _chim(ten, im, vai_t, vai_p, canh_t, canh_p, dau, than_duoi, duoi, vong=None, nguong=(40, 120), quang=(255, 190, 80), dam=.5, bu=None):
+def _chim(ten, im, vai_t, vai_p, canh_t, canh_p, dau, than_duoi, duoi, nguong=(40, 120), quang=(255, 190, 80), dam=.5):
     """chim nhin truoc mat: hai canh (hai khuc), duoi nhieu long (chuoi khop), dau, nguc, chan"""
     h, w = im.shape[:2]; M = lambda ds, mo: L.mem(h, w, ds, mo)
     # quang mo ve san trong hinh se bi cat ngang khi canh vay (bong ma): bo het, ve lai mot vung sang tron sau lung
     im = im.copy(); im[..., 3] *= muot((im[..., 3] - nguong[0]) / (nguong[1] - nguong[0]))
-    goc = im; ds_vong = []
-    if vong is not None:
-        rm = cv2.GaussianBlur(((Chi(h, w, 'o', vong, 15, 1).d < 1)).astype(np.float32), (0, 0), 1.5)
-        q = im.copy(); q[..., 3] *= rm; goc = chia(va(nhan(im), (rm > .25).astype(np.float32))).astype(np.float32); ds_vong = [('vong', q, [('vong', (305, 530), 1.), ('than', (300, 330), 1.)])]
+    goc = im
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); sang = 1.
     chung = [('than', (300, 330), 1.)]; canhs = []; than = goc.copy()
     for t, ds, vai in (('t', canh_t, vai_t), ('p', canh_p, vai_p)):
@@ -72,11 +76,6 @@ def _chim(ten, im, vai_t, vai_p, canh_t, canh_p, dau, than_duoi, duoi, vong=None
         r = np.hypot(xx - vai[0], yy - vai[1]); k = muot(r / 70).astype(np.float32); ngoai = muot((r - 95) / 80).astype(np.float32); mut = muot((r - 165) / 70).astype(np.float32); duoi_canh = muot((yy - vai[1] - 20) / 60).astype(np.float32)
         xa = vai[0] + (-1 if t == 'p' else 1) * -1
         canhs.append((t, q, [(t + 'l', (vai[0], vai[1] + 110), duoi_canh), (t + '2', (vai[0] + (-110 if t == 't' else 110), vai[1] - 45), mut), (t + '1', (vai[0] + (-70 if t == 't' else 70), vai[1] - 20), ngoai), (t, vai, k)] + chung))
-    sau = None
-    if bu:  # tia sang sau than nam duoi canh: noi lai trong mot dia quanh than, de canh nang len khong lo khoang toi
-        cx, cy, R = bu; mk = np.clip(M(canh_t, 0) + M(canh_p, 0), 0, 1); nen = chia(va(nhan(goc), cv2.dilate(mk, np.ones((5, 5), np.uint8)))).astype(np.float32)
-        d = muot((R - np.hypot(xx - cx, yy - cy)) / 45) * muot((yy - cy + 95) / 40) * mk
-        nen[..., :3] = cv2.GaussianBlur(nen[..., :3], (0, 0), 3); nen[..., 3] = cv2.GaussianBlur(nen[..., 3], (0, 0), 4) * d; sau = nen
     # duoi
     trong = M(than_duoi, 0) > .5
     chis = [Chi(h, w, n, ds, r, k, .1, .8) for n, ds, r, k in duoi]
@@ -89,17 +88,63 @@ def _chim(ten, im, vai_t, vai_p, canh_t, canh_p, dau, than_duoi, duoi, vong=None
               ('nguc', (dau[0], dau[1] + 70), M(bau(dau[0], dau[1] + 80, 55, 75), 20)),
               ('chan', (dau[0], dau[1] + 120), M(bau(dau[0], dau[1] + 155, 65, 35), 12))] + chung
     r = np.hypot((xx - w / 2) / (w * .36), (yy - dau[1] - 95) / (h * .27)); q = np.zeros_like(im); q[..., :3] = quang; q[..., 3] = 255 * dam * muot(1 - r) ** 1.4
-    if sau is not None: q = chia(chong(nhan(q), nhan(sau))).astype(np.float32)
-    L.xuat(ten, [('quang', q, [('tho', (w / 2, dau[1] + 95), 1.), ('than', (300, 330), 1.)])] + canhs + ds_duoi + [('than', than, k_than)] + ds_vong)
+    L.xuat(ten, [('quang', q, [('tho', (w / 2, dau[1] + 95), 1.), ('than', (300, 330), 1.)])] + canhs + ds_duoi + [('than', than, k_than)])
 
 def kimphuong():
-    im = kimphuong_goc()
-    trai = [(25, 30), (150, 45), (160, 110), (205, 155), (232, 235), (278, 262), (272, 330), (248, 362), (180, 362), (105, 330), (60, 260), (25, 180)]
-    phai = [(610 - x, y) for x, y in trai]
-    _chim('kimphuong', im, (262, 275), (348, 275), trai, phai, (305, 245), [(0, 0), (611, 0), (611, 495), (450, 490), (375, 428), (335, 478), (278, 478), (235, 428), (165, 490), (0, 495)],
-          [('a', [(285, 420), (245, 500), (180, 540), (140, 600), (132, 665)], 45, 4), ('b', [(292, 440), (255, 530), (215, 610), (200, 690), (215, 765)], 45, 4), ('c', [(305, 450), (305, 540), (292, 640), (300, 740), (325, 830)], 55, 4),
-           ('d', [(318, 440), (355, 520), (345, 600), (352, 665), (338, 690)], 28, 3), ('e', [(325, 430), (370, 520), (405, 610), (405, 700), (388, 780)], 45, 4), ('f', [(335, 420), (390, 490), (445, 550), (470, 625), (478, 690)], 40, 4)],
-          vong=[(255, 622), (330, 612), (405, 594), (460, 568), (495, 540), (498, 510), (478, 500)], nguong=(105, 200), quang=(255, 192, 70), dam=.55, bu=(305, 360, 190))
+    """Kim Phuong moi (hinh bay ngang cua chu du an): canh xa, canh gan (vai, khuyu, co tay), co + dau + mo, hai chan co vuot, bay long duoi tung chiec"""
+    im = kimphuong_goc(); h, w = im.shape[:2]; M = lambda ds, mo: L.mem(h, w, ds, mo)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); r_ = lambda p: np.hypot(xx - p[0], yy - p[1])
+    canh_gan = [(386, 300), (418, 272), (448, 212), (500, 165), (548, 128), (575, 140), (650, 70), (725, 18), (760, 22), (822, 8), (885, 45), (870, 80), (895, 112), (850, 140), (868, 178), (805, 190), (815, 218), (755, 235),
+                (775, 250), (715, 262), (700, 292), (660, 318), (645, 350), (590, 368), (570, 390), (515, 398), (470, 386), (445, 392), (415, 368), (392, 345)]
+    canh_xa = [(0, 70), (36, 22), (78, 40), (135, 62), (176, 96), (240, 160), (290, 192), (350, 248), (390, 292), (375, 305), (330, 300), (300, 285), (262, 268), (245, 252), (200, 275), (145, 250), (90, 208), (42, 145)]
+    chan_gan = [(398, 500), (440, 503), (448, 522), (418, 535), (402, 552), (414, 578), (402, 586), (384, 570), (386, 610), (345, 608), (340, 585), (322, 578), (326, 555), (352, 538), (385, 520)]
+    chan_xa = [(298, 492), (350, 488), (350, 502), (325, 515), (328, 552), (308, 556), (298, 535), (276, 545), (268, 568), (248, 562), (248, 528), (268, 510), (292, 505)]
+    than_dg = [(140, 250), (300, 250), (400, 265), (420, 340), (470, 390), (520, 400), (560, 425), (505, 450), (480, 475), (470, 525), (420, 530), (380, 500), (300, 500), (250, 420), (140, 415)]
+    # canh: goc canh giu ca o than de khi vay khong ho
+    than, gan_ = tach_mem(im, canh_gan, [(320, 345), (395, 345), (420, 372), (470, 398), (520, 402), (560, 425), (505, 450), (470, 472), (380, 455)])
+    than = than.copy(); giu = muot(1 - (r_((400, 335)) - 34) / 16) * M(canh_gan, .8) * M(than_dg, 2)  # chi trong dang than: khong lo cui canh; than = (than * (1 - giu[..., None]) + im * giu[..., None]).astype(np.float32)
+    mx = M(canh_xa, 1.0); xa = than.copy(); xa[..., 3] *= mx; than[..., 3] *= 1 - mx * (1 - muot(1 - (r_((345, 292)) - 14) / 14) * M(than_dg, 2))
+    than, c1 = tach_mem(than, chan_gan, than_dg); than, c2 = tach_mem(than, chan_xa, than_dg)
+    # bo manh vun (vien canh con sot o lop than): chi giu mang lien lon nhat
+    def lon(q):
+        n, nh, tk, _ = cv2.connectedComponentsWithStats((q[..., 3] > 16).astype(np.uint8)); q = q.copy(); q[..., 3] *= cv2.dilate((nh == 1 + tk[1:, 4].argmax()).astype(np.uint8), np.ones((3, 3), np.uint8)); return q
+    than, xa = lon(than), lon(xa)
+    # goc canh xa ve them phan khuat sau dau (lay van long ngay canh do), de canh vay khong ho khe giua mao va canh
+    them = M([(212, 240), (262, 250), (345, 262), (385, 300), (370, 330), (300, 335), (262, 310), (225, 275)], 1.5) * muot((than[..., 3] - 200) / 50) * (xa[..., 3] < 60)
+    van = cv2.warpAffine(xa, np.float32([[1, 0, 22], [0, 1, 34]]), (w, h)); van2 = cv2.warpAffine(xa, np.float32([[1, 0, 44], [0, 1, 66]]), (w, h))
+    van = np.where(van[..., 3:] > 200, van, van2); k = (them * (van[..., 3] > 200))[..., None].astype(np.float32); van[..., :3] *= .82; xa = (xa * (1 - k) + van * k).astype(np.float32)
+    # bay long duoi: moi chiec mot lop, xuong 5 khop
+    duoi = muot((xx - 462) / 10) * muot((yy - 340) / 8) * (1 - M(than_dg, .7)) * (1 - M(canh_gan, 1.5)); duoi = np.clip(duoi, 0, 1)
+    # chiec long keo them vao duoi than (bi than che luc dung yen) de khi uon khong ho khe o goc
+    rong = cv2.dilate((duoi > .5).astype(np.uint8), np.ones((27, 27), np.uint8)) * (xx > 438)
+    d_img = than.copy(); d_img[..., 3] *= np.maximum(duoi, rong); than = than.copy(); than[..., 3] *= 1 - duoi
+    C = lambda *a: Chi(h, w, *a)
+    chi = [C('f', [(475, 480), (522, 545), (562, 570), (598, 592)], [22, 28, 28, 20], 3, .1, .75),
+           C('g', [(465, 465), (496, 505), (508, 540), (528, 556)], [16, 24, 24, 18], 3, .1, .75),
+           C('e', [(470, 470), (540, 528), (620, 558), (680, 574), (725, 588)], [24, 28, 32, 34, 22], 4, .08, .82),
+           C('d', [(475, 460), (570, 505), (660, 522), (760, 535), (815, 560), (850, 602)], [24, 30, 34, 38, 40, 22], 5, .08, .84),
+           C('a', [(500, 425), (580, 432), (640, 418), (685, 398), (715, 384)], [26, 24, 24, 30, 18], 4, .08, .82),
+           C('b', [(500, 440), (600, 455), (700, 442), (770, 408), (840, 384), (900, 395)], [28, 30, 34, 36, 38, 24], 5, .08, .84),
+           C('c', [(500, 455), (590, 485), (690, 488), (780, 462), (860, 478), (915, 510), (945, 538)], [28, 30, 34, 38, 42, 34, 20], 5, .08, .86)]
+    _, lop = tach_chi(d_img, [(0, 0), (436, 0), (436, h), (0, h)], chi, .08)
+    goc_duoi = (1 - muot((xx - 470) / 90)).astype(np.float32)  # goc long dinh vao than
+    chung = [('than', (400, 400), 1.)]
+    for q in lop:  # vun long lac sang chi khac se bay rieng thanh dom: bo
+        n, nh, tk, _ = cv2.connectedComponentsWithStats((q[..., 3] > 16).astype(np.uint8)); q[..., 3] *= cv2.dilate(np.isin(nh, [i for i in range(1, n) if tk[i, 4] > 220]).astype(np.uint8), np.ones((3, 3), np.uint8))
+    ds = [('d' + c.ten, q, c.khop() + chung) for c, q in zip(chi, lop)]
+    def canh(t, vai, mut):
+        L_ = np.hypot(mut[0] - vai[0], mut[1] - vai[1]); r = r_(vai) / L_; P = lambda k: (vai[0] + (mut[0] - vai[0]) * k, vai[1] + (mut[1] - vai[1]) * k)
+        goc = muot(r / .17).astype(np.float32)
+        return [(t + '2', P(.64), muot((r - .55) / .24).astype(np.float32)), (t + '1', P(.34), muot((r - .22) / .26).astype(np.float32)), (t, vai, goc), (t + 'q', vai, goc),
+                (t + 'long', vai, muot((r - .5) / .4).astype(np.float32))] + chung
+    co = np.clip(1 - muot((xx - 270) / 75), 0, 1) * muot(1 - (yy - 425) / 35) * muot((yy - 235) / 25); co = co.astype(np.float32)
+    dau = (np.clip(1 - muot((xx - 235) / 55), 0, 1) * M([(135, 250), (300, 250), (305, 330), (270, 400), (210, 420), (135, 415)], 8)).astype(np.float32)
+    k_than = [('mao', (235, 320), M([(140, 250), (255, 248), (270, 300), (200, 320), (150, 340)], 7)), ('ham', (205, 382), M([(140, 381), (170, 380), (205, 384), (200, 400), (165, 412), (140, 405)], 3)),
+              ('dau', (275, 355), dau), ('co', (350, 385), co), ('nguc', (370, 420), M(bau(365, 420, 55, 60), 20)), ('lung', (470, 420), M([(445, 385), (600, 410), (590, 460), (470, 470)], 16))] + chung
+    chan = lambda t, hong, co_: [(t + 'v', co_, muot((r_(hong) - np.hypot(co_[0] - hong[0], co_[1] - hong[1]) + 14) / 26).astype(np.float32)), (t, hong, muot((yy - hong[1] - 8) / 40).astype(np.float32))] + chung
+    L.xuat('kimphuong', [('xa', xa, canh('x', (345, 292), (30, 45)))] + ds + [('c2', c2, chan('m', (340, 478), (305, 515))), ('than', than, k_than), ('c1', c1, chan('n', (428, 488), (385, 538))),
+                         ('gan', gan_, canh('g', (400, 335), (835, 35)))], chat=84)
+    thu_tam('kimphuong')
 
 def bangphuong():
     im = bangphuong_goc()

@@ -39,7 +39,28 @@ def trephale_goc():
     return to(got(doc('chuga/ca/tre-pha-le-to.webp')), .95, .2)
 def _chim(f, i):
     s = rgb(f); w = s.shape[1] / 5; return to(got(nen_den(s[150:620, int(i * w):int((i + 1) * w)]), 14), 2.15, .45)
-def kimphuong_goc(): return _chim('chuga/dot2/chim/chim-01.webp', 0)
+def xoa_sao_hong(im, cx=1224, cy=636, r=52):
+    """dau sao mo (phu trang ban trong suot) de len nen hong va mep long duoi: nua DUOI nam tron tren nen hong nen do duoc do phu s, doi xung len
+    nua tren roi go phu ra (goc = (thay - s*255)/(1-s)), khong khoet vao long"""
+    q = im.copy(); o = q[cy - r:cy + r + 1, cx - r:cx + r + 1]; g = o[r:, :, 1]
+    s = np.clip((g - 4) / 251, 0, .5); s[s < .012] = 0; s[g > 150] = 0; s = np.vstack([s[::-1], s[1:]])[..., None]
+    q[cy - r:cy + r + 1, cx - r:cx + r + 1] = np.clip((o - s * 255) / (1 - s), 0, 255); return q
+def kimphuong_goc():
+    """hinh Kim Phuong moi cua chu du an (nguon/kimphuong-moi.webp, nen hong, quay trai)"""
+    im = tach_nen_hong(xoa_sao_hong(rgb('nguon/kimphuong-moi.webp'))); n, nh, tk, _ = cv2.connectedComponentsWithStats((im[..., 3] > 20).astype(np.uint8))
+    im[..., 3] *= np.isin(nh, [i for i in range(1, n) if tk[i, 4] > 60])
+    return to(got(im, 20), .86, .3)
+def tach_nen_hong(im):
+    """nhu boss_dai.tach_hong nhung khong khoet dia o goc phai duoi; long duoi mo tron voi hong duoc go mau thanh vang ban trong, khong am hong"""
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]; nen = np.median(np.concatenate([im[:30].reshape(-1, 3), im[:, :60].reshape(-1, 3)]), 0)
+    am = np.minimum(r, b) - g; a = np.clip(1 - (am - 14) / (min(nen[0], nen[2]) - nen[1] - 34), 0, 1); a[a < .07] = 0
+    mau = np.clip((im - (1 - a[..., None]) * nen) / np.maximum(a, .12)[..., None], 0, 255)
+    bien = cv2.erode((a > .95).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0
+    du = np.clip(np.minimum(mau[..., 0], mau[..., 2]) - mau[..., 1], 0, None); du = np.where(bien, du, du * .5)
+    mau[..., 0] -= du; mau[..., 2] -= du
+    mau[..., 2] = np.where(bien, np.minimum(mau[..., 2], mau[..., 1] * .72 + 6), mau[..., 2])  # mep khong con sac tim/hong
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; a[(np.hypot(xx - 1224, yy - 636) < 52) & (a < .35)] = 0  # tan du dau sao
+    return np.dstack([mau.clip(0, 255), a * 255]).astype(np.float32)
 def bangphuong_goc(): return _chim('chuga/dot2/chim/chim-02.webp', 3)
 
 # ===== Chi nhieu khop (xuc tu, duoi, chan, rau): moi chi mot lop rieng, n khop noi tiep nhu duoi Ngan Ho =====
