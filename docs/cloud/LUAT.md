@@ -13,6 +13,7 @@
 
 ## Luật hình chuyển động (chủ dự án chốt 01/01/2027)
 - Mỗi loài (cá, chim, máy bay, xe, boss) ít nhất 20 đến 30 khung chuyển động thật. Hình chủ dự án gửi chưa đủ khung thì vẽ thêm khung dựa vào chính hình đó; không bê nguyên một tấm vào, không chép lặp một khung cho đủ số.
+- Boss lớn và trùm phải nhiều khung hơn: vòng di chuyển ít nhất 48, trúng đòn 20, hạ hoặc nổ 30 (chủ dự án nhắc 01/01/2027; con số do Claude chọn).
 - Hình đại diện bàn, phòng: hình động, ít nhất 10 đến 15 khung.
 - Đầu, chân, cánh, vây, đuôi, xích, cánh quạt phải cử động riêng; không chỉ trượt, xoay hay uốn cả tấm.
 - Ưu tiên hình chủ dự án gửi, chia theo chủ đề từng trò. Loài mới phải có trong bảng hệ số của trò đó.
