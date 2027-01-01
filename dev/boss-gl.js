@@ -10,6 +10,8 @@
   // ===== Chuyen dong tung boss =====
   // b.p: pha (vong), chay nhanh theo van toc that; b.h: lo xo trung don (-1..1); b.g: don rieng (gam, tap, can...) -0,3..1; b.r: nga than khi doi huong; b.n(i): nhieu
   // X(khop, do, kx, ky, tx, ty): xoay quanh tam cua khop. S(khop, bien px, huong do, buoc song x, buoc song y, pha): song chay (vong tren px). Chua goi thi khop dung yen
+  // D(khop, goc): DAI lien tuc (duoi, rau, xuc tu). Khop phai co duong xuong (truong c trong json); goc(s) = do uon tai s (0 goc, 1 ngon). Khong co ranh dot nen khong gay khuc
+  // V(khop, f): ham tu do f(x, y, kq) ghi kq[0..2] = x, y moi va do sang them; dung voi canh3() cho canh
   const CU = {
     canhatang(b, X, S) { const p = b.p, a = 1 + .25 * b.n(1), g = b.g;
       S('lua', 15, 75, .005, 0, 2.3 * p); S('nuoc', 12, 75, .006, 0, 2 * p); X('vay2', -17 * a * sin(p + .2) - 12 * b.h); X('ham', -3 - 3 * sin(p * .5) + 15 * Math.max(0, g));
@@ -33,6 +35,24 @@
     canhatang: { nhip: .55, don: 9, nut: [.1, .8, 1], tan: [.2, .9, 1] }, nganho: { nhip: .78, don: 7, nut: [.3, .8, 1], tan: [.5, .9, 1] }, mapmay: { nhip: 1.15, don: 6, nut: [1, .25, .9], tan: [.3, .9, 1] },
     longden: { nhip: .75, don: 7, nut: [.2, 1, .6], tan: [.3, 1, .6] }, xedo: { nhip: .8, don: 0, nut: [1, .35, .08], tan: [1, .5, .1], may: 1 },
   };
+
+  // Canh 3 chieu, mot dai lien tuc: mat canh quay quanh duong goc canh (truc than X). Moi diem = vai + x*X + y*(huong sai canh); doc theo sai canh, goc dap lay tre pha
+  // dan tu vai ra ngon roi cong don (tich phan) nen canh cong tron, khong co khop. c: { vai, X, A (len troi), B (ra ngoai), nghi (goc luc hinh goc, do), dai }
+  // g(v, o): v = 0 vai .. 1 ngon, ghi o[0] goc dap (do), o[1] co sai canh, o[2] quat toi (+ ve duoi), o[3] van mep sau (do), o[4] khep long. tao mot lan, goi lai moi khung: khong cap phat
+  const NC = 40;
+  function canh3(c) {
+    const G = new Float32Array((NC + 2) * 8), o = [0, 1, 0, 0, 1], q0 = c.nghi * Math.PI / 180, D0 = [c.A[0] * Math.sin(q0) + c.B[0] * Math.cos(q0), c.A[1] * Math.sin(q0) + c.B[1] * Math.cos(q0)], [X0, X1] = c.X, det = X0 * D0[1] - X1 * D0[0], tr = c.truoc ?? 1;
+    return g => {
+      let px = 0, py = 0; const h = c.dai / NC;
+      for (let i = 0; i <= NC + 1; i++) { g(i / NC, o); const a = o[0] * Math.PI / 180, s = Math.sin(a), k = Math.cos(a), dx = (c.A[0] * s + c.B[0] * k + X0 * o[2]) * o[1], dy = (c.A[1] * s + c.B[1] * k + X1 * o[2]) * o[1], r = o[3] * Math.PI / 180, C = Math.cos(r) * o[4], S_ = Math.sin(r) * o[4], q = i * 8;
+        if (i) { px += (dx + G[q - 6]) * .5 * h; py += (dy + G[q - 5]) * .5 * h; } const ex = X0 * C - X1 * S_, ey = X0 * S_ + X1 * C, mat = (ex * dy - ey * dx) * tr / (Math.hypot(dx, dy) * Math.hypot(ex, ey) + 1e-4); // mat: 1 thay mat nay, -1 mat kia, 0 nhin nghieng
+        G[q] = px; G[q + 1] = py; G[q + 2] = dx; G[q + 3] = dy; G[q + 4] = ex; G[q + 5] = ey; G[q + 6] = .16 * (Math.abs(mat) - 1) + (c.sang ?? .1) * Math.min(1, Math.max(-1, -mat * 1.5)); }
+      return (x, y, kq) => { const u = x - c.vai[0], w = y - c.vai[1], e = (u * D0[1] - w * D0[0]) / det, f = (X0 * w - X1 * u) / det; if (f <= 0) { kq[0] = x; kq[1] = y; kq[2] = G[6] * Math.max(0, 1 + f / 40); return; }
+        const z = Math.min(NC, f / c.dai * NC), i = Math.floor(z), m = z - i, q = i * 8, r = q + 8, L = j => G[q + j] + (G[r + j] - G[q + j]) * m, du = f - z * c.dai / NC; kq[0] = c.vai[0] + L(0) + L(2) * du + L(4) * e; kq[1] = c.vai[1] + L(1) + L(3) * du + L(5) * e; kq[2] = L(6); };
+    };
+  }
+  // Nhip dap canh: 0 = canh cao nhat. Dap xuong chiem khoang .4 chu ky (nhanh, manh), nang len .6 (cham); tron tru moi bac
+  const nhip = u => TAU * u + .28 * (1 - Math.cos(TAU * u));
 
   // ===== Shader =====
   const VS = `#version 300 es
@@ -85,12 +105,13 @@
     const mau = {}; // ten -> { cho: Promise, M }
     function taiBoss(ten, goc) { return mau[ten]?.cho ?? (mau[ten] = { cho: (async () => {
       const [j, b] = await Promise.all([fetch(`${goc}luoi-${ten}.json`).then(r => r.json()), taiAnh(`${goc}luoi-${ten}.webp`)]), t = tex(b); b.close();
-      const lop = j.lop.map(l => ({ d: giai16(l.d), t: giai16(l.t), lech: l.lech, khop: l.khop.map(k => ({ k: k.k, tam: k.tam, i: giai16(k.i), w: Float32Array.from(giai(k.w), v => v / 255) })) }));
+      const lop = j.lop.map(l => ({ d: giai16(l.d), t: giai16(l.t), lech: l.lech, khop: l.khop.map(k => ({ k: k.k, tam: k.tam, c: k.c, i: giai16(k.i), w: Float32Array.from(giai(k.w), v => v / 255) })) }));
       const n = lop.reduce((s, l) => s + l.d.length / 2, 0), tinh = new Float32Array(n * 4), chi = []; let o = 0;
       for (const l of lop) { l.o = o; for (let i = 0; i < l.d.length; i += 2) { const x = l.d[i] / 8, y = l.d[i + 1] / 8, q = (o + i / 2) * 4; tinh[q] = x; tinh[q + 1] = y; tinh[q + 2] = (x + l.lech[0]) / j.tw; tinh[q + 3] = (y + l.lech[1]) / j.th; } for (const v of l.t) chi.push(v + o); o += l.d.length / 2; }
       const vb = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, tinh, gl.STATIC_DRAW); const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(chi), gl.STATIC_DRAW);
       return mau[ten].M = { ten, w: j.w, h: j.h, n, ni: chi.length, lop, tinh, t, vb, ib }; })().catch(e => { delete mau[ten]; throw e; }) }).cho; } // tai hong thi lan sau thu lai
     function boBoss(ten) { const m = mau[ten]?.M; if (!m) return; gl.deleteTexture(m.t); gl.deleteBuffer(m.vb); gl.deleteBuffer(m.ib); hinhTinh -= m.t.mb; delete mau[ten]; }
+    const KQ = [0, 0, 0], DG = new Float32Array(3 * 64);
     class Boss {
       constructor(M, hat = 1) { this.M = M; this.L = LOAI[M.ten] ?? { nhip: .7, don: 0, nut: [1, .6, .3], tan: [1, .6, .3] }; this.hat = hat; this.ra = new Float32Array(M.n * 3); this.va = gl.createVertexArray(); this.db = gl.createBuffer(); gl.bindVertexArray(this.va);
         gl.bindBuffer(gl.ARRAY_BUFFER, M.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
@@ -115,10 +136,15 @@
       trung(v, luc, dx, dy) { const i = this.ds = (this.ds + 1) % 6, D = this.don, s = this.M.tinh; if (D[i * 4 + 2] < .09) { this.hv += .3 * luc; return; } // qua day: gop vao lo xo, khong them vet
         D[i * 4] = s[v * 4]; D[i * 4 + 1] = s[v * 4 + 1]; D[i * 4 + 2] = 0; D[i * 4 + 3] = luc; const cx = s[v * 4] / this.M.w - .5, cy = s[v * 4 + 1] / this.M.h - .5; this.hv += kep((cx * dy - cy * dx) * 26 + 2.2, -9, 9) * luc; this.lvx += dx * 130 * luc; this.lvy += dy * 130 * luc; }
       khop() { // tinh vi tri moi dinh
-        const M = this.M, ra = this.ra, tam = {}; CU[M.ten](this, (k, d, kx = 1, ky = 1, tx = 0, ty = 0) => { const g = d * Math.PI / 180; tam[k] = [0, Math.cos(g), Math.sin(g), kx, ky, tx, ty]; }, (k, a, h, bx, by, p) => { const g = h * Math.PI / 180; tam[k] = [1, a * Math.cos(g), a * Math.sin(g), bx, by, p]; });
+        const M = this.M, ra = this.ra, tam = {}; CU[M.ten](this, (k, d, kx = 1, ky = 1, tx = 0, ty = 0) => { const g = d * Math.PI / 180; tam[k] = [0, Math.cos(g), Math.sin(g), kx, ky, tx, ty]; }, (k, a, h, bx, by, p) => { const g = h * Math.PI / 180; tam[k] = [1, a * Math.cos(g), a * Math.sin(g), bx, by, p]; }, (k, f) => { tam[k] = [2, f]; }, (k, f) => { tam[k] = [3, f]; });
         for (const l of M.lop) { const o = l.o; for (let i = 0, d = l.d, q = o * 3; i < d.length; i += 2, q += 3) { ra[q] = d[i] / 8; ra[q + 1] = d[i + 1] / 8; ra[q + 2] = 0; }
           for (const k of l.khop) { const c = tam[k.k]; if (!c) continue; const I = k.i, w = k.w;
-            if (c[0]) { const [, ax, ay, bx, by, p] = c; for (let i = 0; i < I.length; i++) { const q = (I[i] + o) * 3, f = (p - ra[q] * bx - ra[q + 1] * by) * TAU, s = Math.sin(f) * w[i]; ra[q] += ax * s; ra[q + 1] += ay * s; ra[q + 2] += Math.cos(f) * w[i] * .10; } }
+            if (c[0] === 3) { for (let i = 0; i < I.length; i++) { const q = (I[i] + o) * 3, m = w[i]; c[1](ra[q], ra[q + 1], KQ); ra[q] += (KQ[0] - ra[q]) * m; ra[q + 1] += (KQ[1] - ra[q + 1]) * m; ra[q + 2] += KQ[2] * m; } }
+            else if (c[0] === 2) { const P = k.c, n = P.length - 1; let px = P[0][0], py = P[0][1], a0 = c[1](0) * Math.PI / 180; DG[0] = px; DG[1] = py; DG[2] = a0; // cong don huong xuong da uon: dai cong tron
+              for (let j = 1; j <= n; j++) { const a1 = c[1](j / n) * Math.PI / 180, a = (a0 + a1) / 2, ex = P[j][0] - P[j - 1][0], ey = P[j][1] - P[j - 1][1]; px += ex * Math.cos(a) - ey * Math.sin(a); py += ex * Math.sin(a) + ey * Math.cos(a); DG[j * 3] = px; DG[j * 3 + 1] = py; DG[j * 3 + 2] = a0 = a1; }
+              for (let i = 0; i < I.length; i++) { const q = (I[i] + o) * 3, z = Math.min(n - 1e-4, w[i] * n), j = Math.floor(z), m = z - j, r = j * 3, x = ra[q] - P[j][0] - (P[j + 1][0] - P[j][0]) * m, y = ra[q + 1] - P[j][1] - (P[j + 1][1] - P[j][1]) * m, a = DG[r + 2] + (DG[r + 5] - DG[r + 2]) * m, C = Math.cos(a), S = Math.sin(a);
+                ra[q] = DG[r] + (DG[r + 3] - DG[r]) * m + x * C - y * S; ra[q + 1] = DG[r + 1] + (DG[r + 4] - DG[r + 1]) * m + x * S + y * C; } }
+            else if (c[0]) { const [, ax, ay, bx, by, p] = c; for (let i = 0; i < I.length; i++) { const q = (I[i] + o) * 3, f = (p - ra[q] * bx - ra[q + 1] * by) * TAU, s = Math.sin(f) * w[i]; ra[q] += ax * s; ra[q + 1] += ay * s; ra[q + 2] += Math.cos(f) * w[i] * .10; } }
             else { const [, C, S, kx, ky, tx, ty] = c, [cx, cy] = k.tam; for (let i = 0; i < I.length; i++) { const q = (I[i] + o) * 3, x = ra[q] - cx, y = ra[q + 1] - cy, m = w[i], nx = (x * C - y * S) * kx + tx, ny = (x * S + y * C) * ky + ty; ra[q] += (nx - x) * m; ra[q + 1] += (ny - y) * m; } } } } }
       tl() { return this.rong / this.M.w; }
       diem(v) { // vi tri tren san cua dinh v (dung cho dan bay toi, tia lua, khoi)
@@ -162,5 +188,5 @@
       moKhung(w, h, d) { W = w; H = h; const a = Math.round(w * d), b = Math.round(h * d); if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } gl.viewport(0, 0, a, b); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); so.ve = so.dinh = 0; tl = null; nl = 0; },
       dong() { for (const t in mau) boBoss(t); gl.getExtension('WEBGL_lose_context')?.loseContext(); } };
   }
-  window.BOSS_GL = { tao, CU, LOAI, nhieu, bam, mem };
+  window.BOSS_GL = { tao, CU, LOAI, nhieu, bam, mem, canh3, nhip };
 })();
