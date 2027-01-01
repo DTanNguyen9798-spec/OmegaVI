@@ -33,7 +33,9 @@ const LUAT = {
   xocdia: { cua: Object.keys(XD), rut: r => ({ d: [r(2), r(2), r(2), r(2)] }), ma: k => tong(k.d), tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + (XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0), 0), dien: () => 2800 },
 };
 for (const l of Object.values(LUAT)) l.cua = new Set(l.cua);
-
+/*{DEV*/// Long Ho Dai Chien (chi DEV): tro rieng (so, dong mo, muc cuoc rieng), chia nhu Rong Ho; chi khac cua Hoa tra x12,8 (95,61%, khong qua 96%)
+LUAT.longhoni = { ...LUAT.longho, cua: new Set(LUAT.longho.cua), tra: (b, k) => k.win === 'h' ? Math.floor((b.h || 0) * 128 / 10) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : (b[k.win] || 0) * 2 };
+/*LIVE:}*/
 const BANG = `
   CREATE TABLE IF NOT EXISTS lv_vi(pid INTEGER PRIMARY KEY, chip INTEGER NOT NULL DEFAULT 0 CHECK(chip >= 0), nap INTEGER NOT NULL DEFAULT 0, rut INTEGER NOT NULL DEFAULT 0, dat INTEGER NOT NULL DEFAULT 0, tra INTEGER NOT NULL DEFAULT 0);
   CREATE TABLE IF NOT EXISTS lv_van(van INTEGER NOT NULL, ban TEXT NOT NULL, kq TEXT NOT NULL, nguoi INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, PRIMARY KEY(van, ban)) WITHOUT ROWID;
@@ -48,8 +50,6 @@ const BANG = `
 /*{DEV*/const BN_WHEEL = L('BN_WHEEL');
 // Cua ghe may hay dat (chi de ban co nguoi)
 const MAY_CUA = { longho: ['d', 't', 'd', 't', 'h'], baccarat: ['p', 'b', 'p', 'b', 't'], roulette: ['red', 'black', 'odd', 'even', 'low', 'high', 'd1', 'd2', 'c1', 'n7', 'n17'], sicbo: ['tai', 'xiu', 'tai', 'xiu', 'chan', 'le'], xocdia: ['chan', 'le', 'chan', 'le', 'do3', 'trang3'] };
-// Long Ho Dai Chien (chi DEV): tro rieng (so, dong mo, muc cuoc rieng), chia nhu Rong Ho; chi khac cua Hoa tra x12,8 (95,61%, khong qua 96%)
-LUAT.longhoni = { ...LUAT.longho, cua: new Set(LUAT.longho.cua), tra: (b, k) => k.win === 'h' ? Math.floor((b.h || 0) * 128 / 10) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : (b[k.win] || 0) * 2 };
 MAY_CUA.longhoni = MAY_CUA.longho; MUC_BAN.longhoni = [1000, 1e7];
 /*LIVE:}*/function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN/*{DEV*/, mucNguoi = null, huHop = () => true, thu = null, vong = null, phu = null/*LIVE:}*/ }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };

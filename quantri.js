@@ -4,7 +4,10 @@
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js'), PT = require('./phongthu.js');
 const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT } = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';({ SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT })', { structuredClone, localStorage: { getItem: () => null } });
 const KHONG_CHINH = ['xidach', 'lieng', 'maubinh', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
-const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', /*{DEV*/epbai: 'Ván thử bị ép kết quả (DEV)', /*LIVE:}*/cuahang: 'Cửa hàng chip (mô phỏng)' };
+/*{DEV*/const CO_DINH = 'Tỉ lệ Long Hổ Đại Chiến cố định (Rồng, Hổ 96,27%, Hòa 95,61%): không chỉnh được, không có hũ.';
+// Trang quan tri: Long Ho Dai Chien nam o bang "khong chinh duoc", khong co dong no hu
+const anCoDinh = r => { if (r.bang?.longhoni) { delete r.bang.longhoni; delete r.macdinh.longhoni; r.khong = { ...r.khong, longhoni: CO_DINH }; } delete r.hu?.longhoni; return r; };
+/*LIVE:}*/const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', /*{DEV*/epbai: 'Ván thử bị ép kết quả (DEV)', /*LIVE:}*/cuahang: 'Cửa hàng chip (mô phỏng)' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 // Anh dai dien co san (assets/generated/avatar/lop, ten hien o g/sanhqt.js); nguoi choi khong tai anh len duoc
 const ANH_DD = ['ho', 'trau', 'meo', 'cho', 'tho', 'heo', 'ga', 'vit', 'ech', 'voi', 'khi', 'cu', 'rua', 'sen', 'den'];
@@ -468,16 +471,16 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Ti le tra -----
-    'GET /api/admin/qt/tile': admin(async () => { const t = cfg().tile || {}, tr = q('SELECT t.*, (SELECT COUNT(*) FROM tile_so) n FROM tile_so t ORDER BY id DESC LIMIT 60').all(); return { muc: t, gioiHan: MUC, lichsu: tr, ...await luong.goi('bang', { tile: t }), macdinh: (await luong.goi('bang', { tile: {} })).bang }; }),
+    'GET /api/admin/qt/tile': admin(async () => { const t = cfg().tile || {}, tr = q('SELECT t.*, (SELECT COUNT(*) FROM tile_so) n FROM tile_so t ORDER BY id DESC LIMIT 60').all(); return /*{DEV*/anCoDinh(/*LIVE:}*/{ muc: t, gioiHan: MUC, lichsu: tr, ...await luong.goi('bang', { tile: t }), macdinh: (await luong.goi('bang', { tile: {} })).bang }/*{DEV*/)/*LIVE:}*/; }),
     // Bang ti le tinh bang cong thuc cho ca bo muc dang dinh luu, chua ap gi
-    'POST /api/admin/qt/tile/bang': admin(c => { const d = c.body.doi || {}, t = { ...cfg().tile }; for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(m); if (m === null) delete t[id]; else t[id] = m; } return luong.goi('bang', { tile: t }); }),
+    'POST /api/admin/qt/tile/bang': admin(c => { const d = c.body.doi || {}, t = { ...cfg().tile }; for (const [id, m] of Object.entries(d)) { /*{DEV*/if (id === 'longhoni') bad(CO_DINH); /*LIVE:}*/if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(m); if (m === null) delete t[id]; else t[id] = m; } return luong.goi('bang', { tile: t }); }),
     'POST /api/admin/qt/tile/xem': admin(async c => {
-      const { id, muc } = c.body; if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(muc); lim.take(`tile:${c.admin.id}`, 200, 600000);
+      const { id, muc } = c.body; /*{DEV*/if (id === 'longhoni') bad(CO_DINH); /*LIVE:}*/if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(muc); lim.take(`tile:${c.admin.id}`, 200, 600000);
       return luong.goi('xem', { id, muc, van: 3e5, ms: 1500, them: Object.fromEntries(Object.entries(cfg().tile || {}).filter(([k]) => k.startsWith(`ca:${id}:`))) });
     }),
     'POST /api/admin/qt/tile': admin(async c => {
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
-      for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad(`${ten[id] ?? 'Trò này'} không chỉnh được.`); kiemMuc(m); }
+      for (const [id, m] of Object.entries(d)) { /*{DEV*/if (id === 'longhoni') bad(CO_DINH); /*LIVE:}*/if (!CHINH.includes(id)) bad(`${ten[id] ?? 'Trò này'} không chỉnh được.`); kiemMuc(m); }
       const giu = await kiemThem(d);
       return tx(() => c.conQuyen() ?? motLan(c, 'tile', d, (key, ai) => {
         giu();
@@ -491,10 +494,11 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Ca ban (ti le chet tung loai) va no hu: khoa 'ca:<tro>:<ca>', 'hu:<tro>' nam chung trong cfg.tile -----
-    'GET /api/admin/qt/them': admin(async () => { const t = cfg().tile || {}; return { muc: t, lichsu: q('SELECT * FROM them_so ORDER BY id DESC LIMIT 200').all().map(x => ({ ...x, truoc: JSON.parse(x.truoc), sau: JSON.parse(x.sau) })), ...await luong.goi('them', { tile: t }) }; }),
+    'GET /api/admin/qt/them': admin(async () => { const t = cfg().tile || {}; return /*{DEV*/anCoDinh(/*LIVE:}*/{ muc: t, lichsu: q('SELECT * FROM them_so ORDER BY id DESC LIMIT 200').all().map(x => ({ ...x, truoc: JSON.parse(x.truoc), sau: JSON.parse(x.sau) })), ...await luong.goi('them', { tile: t }) }/*{DEV*/)/*LIVE:}*/; }),
     'POST /api/admin/qt/them': admin(async c => {
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
-      if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();/*{DEV*/if (Object.keys(d).some(k => /^ca:(xathan|bosslon):/.test(k) && d[k] !== null)) bad('Xạ Thần và Boss Lớn không có tỉ lệ chết riêng từng loài.');/*LIVE:}*/
+/*{DEV*/      if (Object.keys(d).some(k => k.split(':')[1] === 'longhoni')) bad(CO_DINH);
+/*LIVE:}*/      if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();/*{DEV*/if (Object.keys(d).some(k => /^ca:(xathan|bosslon):/.test(k) && d[k] !== null)) bad('Xạ Thần và Boss Lớn không có tỉ lệ chết riêng từng loài.');/*LIVE:}*/
       const giu = await kiemThem(d);
       return tx(() => c.conQuyen() ?? motLan(c, 'them', d, (key, ai) => {
         giu();

@@ -14,5 +14,6 @@
   const LOAI = { tai: 'Tài', xiu: 'Xỉu', chan: 'Chẵn', le: 'Lẻ', s0: 'bích', s1: 'chuồn', s2: 'rô', s3: 'cơ', do: 'Đỏ', den: 'Đen', tdo: 'thắng Đỏ', tden: 'thắng Đen' };
   const ten = k => CUA.includes(k) ? `${k[0] === 'd' ? 'Rồng' : 'Hổ'} ${LOAI[k.slice(2)]}` : undefined;
   const P = { HE, CUA, trung, tra, dat, ten };
+  P.LONGHONI = { ...P, CUA: CUA.filter(k => !/_(chan|le|tdo|tden)$/.test(k)) }; // Long Ho Dai Chien: may chu chi nhan dung cac cua phu co ve tren ban
   if (typeof module === 'object' && module.exports) module.exports = P; else g.rhPhu = P;
 })(typeof self !== 'undefined' ? self : this);

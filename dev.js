@@ -200,7 +200,7 @@ function gan(captcha, canSoi, hanNghi, thoiPhong) { // canSoi: tu ngung nhan cuo
     mucBan: store => require('./dev/mucban.js').doc(store), // muc cuoc tung ban Live, chinh o trang quan tri
     // Ban chung (live.js): so ghe may va ket qua sap san cua quan tri
     banThu: store => { const cc = congCu(store); return { may: require('./dev/banmay.js').doc(store), ep: (tro, cua) => { const s = cc.batDau(tro, null); if (!s.kb) return null; xepLaiShoe(); return kbSo(tro, s.kb, { cua }); }, xong: (pid, so) => nguonEp(pid, 'epbai', 'chip', so) }; }, // xepLaiShoe: kich ban tim la trong giay cua choi.js, phai cung thu tu voi giay live.js vua xep lai
-    phu: { longho: require('./dev/rongho-luat.js'), longhoni: require('./dev/rongho-luat.js') }, // cua phu Rong Ho, Long Ho Dai Chien, chi DEV
+    phu: { longho: require('./dev/rongho-luat.js'), longhoni: require('./dev/rongho-luat.js').LONGHONI }, // cua phu Rong Ho, Long Ho Dai Chien, chi DEV
     vong: require('./dev/banchung-luat.js').VONG, // vong chung cua Tai Xiu, Bau Cua, Dua Thu, Lo To
     cbLive(store) { // cam ket bam cua Casino Live, server.js goi luc tao ban
       // Van Live bi ngat duoc hoan ngay sau day, truoc khi co gioi han: ghi phan hoan trong chinh giao dich hoan. Chua co bang (nang cap) thi thoi, taoGioiHan lay lai tu so van, da gom phan hoan

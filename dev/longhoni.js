@@ -127,10 +127,26 @@
   };
 
   // ----- Phan ban chung can: ten cua, ket qua, dien lai -----
+  // dev/banchung-tro.js coi moi tro THEM la "mot muc tra cho ca ban". Ban nay thi khac: may chu tra theo muc rieng cua tung nguoi (khuyen mai nap) nhu
+  // Rong Ho, nen trang phai ap va gui dung muc do (khong thi may chu tu choi moi lenh dat), va noi ro so nhan lai that
+  function mucRieng() {
+    const mo = window.bcMucChung, ghi = window.bcGhiMuc;
+    if (!mo || mo.lh) return;
+    window.bcMucChung = Object.assign(id => id === ID ? TILE.ap({ ...CFG.tile, ...CFG.kmTile?.tile }, ID) : mo(id), { lh: true });
+    window.bcGhiMuc = id => {
+      if (id !== ID) return ghi(id);
+      const L = CFG.kmTile?.tile?.[ID];
+      let p = document.querySelector('#body .km-chu');
+      if (L === undefined) return p?.remove();
+      TILE.ap({ ...CFG.tile, ...CFG.kmTile.tile }, ID);
+      if (!p) { p = document.createElement('p'); p.className = 'rule km-chu'; document.querySelector('#body .lh .msg')?.after(p); }
+      p.textContent = `Khuyến mãi nạp của bạn: Rồng, Hổ nhận lại ${TILE.heLive(ID, 'd')}, Hòa ${TILE.heLive(ID, 'h')} (trả về khoảng ${String(L).replace('.', ',')}%), thay cho số ghi trên cửa. Cửa phụ không đổi.`;
+    };
+  }
   window.bcTro[ID] = {
     ten: k => BEN[k] ?? PHU.ten(k) ?? k,
     noi: noiKq,
-    gan(cua, s) { banS = s; cuaMinh = { ...cua }; },
+    gan(cua, s) { mucRieng(); banS = s; cuaMinh = { ...cua }; },
     sau() { },
     dien(kq, cua, dat, tra) {
       PLAY[ID]({ res: kq, shown: cua, tra, msg: `${noiKq(kq)}. ${outcome(tra - dat)}` });

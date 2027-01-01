@@ -285,7 +285,7 @@ test('trang /toi: sua ket qua, tien tra hay no hu trong co so du lieu ma giu hat
 
 test('Casino Live: tinh lai tung ban theo muc luc mo van; chip le lam tron ngoai day so thi noi ro khoang; sua thi lo', () => {
   const V = require('../live.js'), { PHIEN } = require('../tinhlai.js'); let le = 0;
-  const cua = { longho: { d: 105, h: 11 }, baccarat: { p: 105, b: 33, t: 11 }, roulette: { red: 105, n5: 11 }, sicbo: { tai: 105, s1: 11 }, xocdia: { chan: 105, do3: 11 } };
+  const cua = { longho: { d: 105, h: 11 }, longhoni: { d: 105, h: 11 }, baccarat: { p: 105, b: 33, t: 11 }, roulette: { red: 105, n5: 11 }, sicbo: { tai: 105, s1: 11 }, xocdia: { chan: 105, do3: 11 } };
   for (const ban of Object.keys(V.LUAT)) for (const tile of [undefined, 90]) for (const hu of [null, { n: 10, x: 2 }]) for (let i = 0; i < 12; i++) {
     const hat = `${ban}-${tile}-${!hu}-${i}`, rut = [], so = n => { const v = soThu(hat, 'h', rut.length, n); rut.push([n, v]); return v; }, dat = Object.values(cua[ban]).reduce((a, b) => a + b);
     V.xepLaiShoe(); const kq = V.LUAT[ban].rut(so), tra = tile ? V.traTheo(ban, tile, cua[ban], kq) : V.LUAT[ban].tra(cua[ban], kq);

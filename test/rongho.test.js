@@ -239,3 +239,61 @@ test('Long Hổ Đại Chiến: đủ cửa trên bàn, trang DEV nạp tệp, d
   assert.deepEqual([js, css, ...anh].map(x => x.st), [200, 200, 200, 200, 200]);
   const [, liveJs] = await lay(t, create, '/', '/dev/longhoni.js'); assert.equal(liveJs.st, 404);
 });
+
+test('Long Hổ Đại Chiến: cửa không có trên bàn bị từ chối; biên lai tính lại khớp', async t => {
+  const b = await ban(t, taoDev, { ma: 'longhoni' }), v = await b.cho('van');
+  for (const k of ['d_chan', 't_le', 'd_tdo', 't_tden']) assert.equal((await b.dat(v.van, { [k]: 1000 })).st, 400, k);
+  assert.equal(b.chip(), 100000);
+  assert.equal((await b.dat(v.van, { h: 1000, d: 1000, d_tai: 1000 })).st, 200);
+  await b.cho('mo', g => g.van === v.van);
+  const bl = await b.goi('GET', `bienlai/mot?van=live:longhoni:${v.van}`); assert.equal(bl.st, 200);
+  const x = tinhLai(bl.j); assert.deepEqual([x.tt, x.lech], ['khop', []]);
+});
+
+test('Long Hổ Đại Chiến: khuyến mãi giảm tỉ lệ áp cả bàn này; cầu dao và dò thắng bất thường thấy trò', t => {
+  const app = taoDev({ dir: thuMuc(t, 'lh-km-') }); t.after(() => app.close()); const q = app.q, KM = require('../dev/kmtile.js'), { traTheo } = require('../live.js');
+  for (const id of [1, 2, 3]) q("INSERT INTO players(id, name, key, salt, hash, w, created, seen, loai) VALUES(?, ?, ?, ?, ?, '{}', 0, 0, 'nguoi')").run(id, 'a' + id, 'a' + id, Buffer.alloc(16), Buffer.alloc(32));
+  q("INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(1, 1, 1, 1000, 1000, 10000, 0, 'dang', 1)").run();
+  const cfg = { ...JSON.parse(q('SELECT json FROM config').get().json), kmTile: { bat: true, diem: 10 } }; q('UPDATE config SET json = ?').run(JSON.stringify(cfg));
+  assert.equal(KM.mucNguoi(app, cfg, 1, 'longhoni'), 85.5);
+  assert.equal(KM.mucNguoi(app, cfg, 2, 'longhoni'), undefined);
+  // muc 85,5%: Hoa x11,44, Rong x1,67 (tron ngau nhien phan le), thap hon mac dinh x12,8 va x2
+  const h = traTheo('longhoni', 85.5, { h: 100000 }, { win: 'h' }), d = traTheo('longhoni', 85.5, { d: 100000 }, { win: 'd' });
+  assert.ok(h > 1.13e6 && h < 1.16e6, String(h)); assert.ok(d > 175000 && d < 179000, String(d));
+  assert.equal(traTheo('longhoni', undefined, { h: 1000 }, { win: 'h' }), 12800);
+});
+
+test('Long Hổ Đại Chiến: cầu dao và dò thắng bất thường thấy trò khi trả quá cao', async t => {
+  const app = taoDev({ dir: thuMuc(t, 'lh-cd-') }); t.after(() => app.close()); const q = app.q;
+  q("INSERT INTO players(id, name, key, salt, hash, w, created, seen, loai) VALUES(1, 'a1', 'a1', ?, ?, '{}', 0, 0, 'nguoi')").run(Buffer.alloc(16), Buffer.alloc(32));
+  q("WITH RECURSIVE s(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM s WHERE i < 29999) INSERT INTO lv_cuoc(van, ban, pid, cua, dat, tra, hoan) SELECT ? + i * 1000, 'longhoni', 1, '{\"d\":1000}', 1000, CASE WHEN i % 4 THEN 2000 ELSE 0 END, 0 FROM s").run(Date.now() - 9 * 864e5);
+  const run = require('../maychoi.js').nap(), kq = require('../minhbach.js').tinh(q, run, { banThem: require('../naprut.js').BAN }), bao = [];
+  const cd = require('../dev/caudao.js').gan({ store: app, them: [{ soDo: async () => kq }], bao: (...x) => bao.push(x) }); await cd.soi(); cd.dong();
+  assert.deepEqual(bao.map(x => x[0]), ['tra_lech:longhoni']);
+  assert.ok(require('../datk.js').soiHet(app.db, run).thang.some(x => x.id === 1 && x.dau.some(d => d.tro === 'longhoni')));
+});
+
+test('Long Hổ Đại Chiến: quản trị không đổi được tỉ lệ hay hũ, báo rõ là cố định', async t => {
+  const b = await ban(t, taoDev, { ma: 'longhoni' }); await setAdmin(b.app, 'chu_nha', MK); let ck = ''; const g = `http://127.0.0.1:${b.app.server.address().port}`;
+  const qt = async (m, p, body) => { const x = await fetch(`${g}/api/${p}`, { method: m, headers: { cookie: ck, origin: g, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }); ck = x.headers.getSetCookie().map(c => c.split(';')[0]).join('; ') || ck; return { st: x.status, j: await x.json() }; };
+  assert.equal((await qt('POST', 'admin/login', { name: 'chu_nha', pass: MK })).st, 200);
+  for (const [p, doi] of [['tile', { longhoni: 90 }], ['them', { 'hu:longhoni': { bat: true, n: 1000, x: 3 } }]]) {
+    const r = await qt('POST', 'admin/qt/' + p, { doi, reason: 'kiem thu doi', key: require('node:crypto').randomUUID() });
+    assert.equal(r.st, 400); assert.match(r.j.error, /cố định/, p);
+  }
+  const ti = await qt('GET', 'admin/qt/tile'), them = await qt('GET', 'admin/qt/them');
+  assert.equal(ti.j.bang.longhoni, undefined); assert.match(ti.j.khong.longhoni, /cố định/); assert.equal(them.j.hu.longhoni, undefined);
+});
+
+test('Long Hổ Đại Chiến: người đang khuyến mãi đặt ở mức 85,5%, cược ghi đúng mức, biên lai tính lại khớp', async t => {
+  const b = await ban(t, taoDev, { ma: 'longhoni' }), q = b.app.q;
+  q("INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(1, ?, 1, 1000, 1000, 10000, 0, 'dang', 1)").run(b.uid);
+  q('UPDATE config SET json = ?').run(JSON.stringify({ ...JSON.parse(q('SELECT json FROM config').get().json), kmTile: { bat: true, diem: 10 } }));
+  const v = await b.cho('van'), cua = { d: 1000, t: 1000, h: 1000 };
+  assert.equal((await b.dat(v.van, cua)).st, 400, 'khong ghi muc thi tu choi');
+  assert.equal((await b.dat(v.van, cua, { tile: 85.5 })).st, 200);
+  await b.cho('mo', g => g.van === v.van);
+  assert.equal(q('SELECT tile FROM lv_cuoc').get().tile, 85.5);
+  const x = tinhLai((await b.goi('GET', `bienlai/mot?van=live:longhoni:${v.van}`)).j); assert.deepEqual([x.tt, x.lech], ['khop', []]);
+  assert.deepEqual(b.app.casino.kiem(), []);
+});
