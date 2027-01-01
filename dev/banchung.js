@@ -121,7 +121,7 @@
     if (window.cuocAo) {
       const nutDoan = document.createElement('button'); nutDoan.type = 'button'; nutDoan.className = 'bc-doan'; nutDoan.textContent = '🔮 MÁY ĐOÁN';
       nutDoan.title = 'Máy chọn ngẫu nhiên, trúng hay trật là hên xui';
-      nutDoan.onclick = () => window.bcHieuUng.doan(k => tenCua(s.id, k));
+      nutDoan.onclick = () => window.bcHieuUng.doan(k => tenCua(s.id, k), s.van);
       hangChip.append(nutDoan);
     }
     const dockBai = trong.querySelector('.bn-dock'), dock = trong.querySelector('.sbfoot') ?? trong.querySelector('.acts, .dt-cua, .lo-nut');

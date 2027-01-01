@@ -39,5 +39,11 @@
   // So nguoi o mot cua, chia tu dam dong theo do dong cua cua do (cung khong dung toi ket qua)
   // Moi van mot cua dong, mot cua thua khac nhau (bam theo ban, van, cua), khong dinh gi toi ket qua
   const nguoiCua = (tro, van, k) => { const d = dsCua(tro), nang = c => d[c] * (.3 + 1.4 * bam(`${tro}|${van}|${c}|ng`)), t = Object.keys(d).reduce((a, c) => a + nang(c), 0); return d[k] ? Math.max(1, Math.round(nguoi(tro, van, n) * nang(k) / t)) : 0; };
-  window.cuocAo = { so, nguoi, nguoiCua, nhip, cong, cua: dsCua };
+  // May doan MOT cua moi van: cung van (khoa = phong|van) thi tra ve cua da chon, bam lai chi nhay lai; sang van moi moi doan lai.
+  // nho: { khoa, k } da luu (vd. sessionStorage, de dong mo tro hay tai lai trang van do van ra dung cua do). Tra { k, nho } de ghi lai.
+  const chonDoan = (khoa, cac, nho, ngau = Math.random) => {
+    if (nho && nho.khoa === khoa && cac.includes(nho.k)) return { k: nho.k, nho };
+    const k = cac[Math.floor(ngau() * cac.length)]; return { k, nho: { khoa, k } };
+  };
+  window.cuocAo = { so, nguoi, nguoiCua, nhip, cong, cua: dsCua, chonDoan };
 })();

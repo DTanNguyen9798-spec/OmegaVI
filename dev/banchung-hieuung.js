@@ -26,16 +26,24 @@
     $('dlg').removeEventListener('scroll', datCho, true); removeEventListener('resize', datCho);
   }
   // Chip bay tu a toi b. Gioi han so chip dang bay de may yeu khong giat
+  // Khung bay: chip vao cung cong, lat dong xu (rotateY), cham cua thi nay va bep nhe. Nhe (may yeu/giam chuyen dong) thi it khung
+  const KHUNG_BAY = (a, b, lx, ly, cao, du) => {
+    const n = du ? 14 : 5, k = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, ham = Math.sin(Math.PI * t), x = a[0] + (b[0] + lx - a[0]) * t, y = a[1] + (b[1] + ly - a[1]) * t - ham * cao;
+      const bep = t > .94 ? .8 : 1; // cham cua thi bep
+      k.push({ transform: `translate(${x}px,${y}px) rotateY(${Math.round(t * 1080)}deg) scaleY(${bep}) scale(${t < .1 ? .8 + t * 2 : 1})`, opacity: t < .08 ? t * 12 : 1, offset: t });
+    }
+    return k;
+  };
   function bay(a, b, n = 1, tre = 0) {
     if (!lop || tinh()) return;
-    const tran = nhe() ? 12 : 70;
+    const du = !nhe(), h = +window.DH?.cfg?.().hat, tran = Math.round((nhe() ? 12 : 70) * (h > 0 ? Math.min(1, h) : 1));
     for (let i = 0; i < n && dang < tran; i++) {
       const c = document.createElement('i'); c.className = 'hu-chip'; lop.append(c); dang++;
       const lx = (Math.random() - .5) * 26, ly = (Math.random() - .5) * 16, cao = -40 - Math.random() * 40;
-      const h = c.animate([{ transform: `translate(${a[0]}px,${a[1]}px) scale(.8)`, opacity: 0 }, { opacity: 1, offset: .12 },
-        { transform: `translate(${(a[0] + b[0]) / 2 + lx}px,${Math.min(a[1], b[1]) + cao}px) scale(1.2) rotate(180deg)`, offset: .55 },
-        { transform: `translate(${b[0] + lx}px,${b[1] + ly}px) scale(.9) rotate(360deg)`, opacity: 1 }], { duration: 520 + Math.random() * 160, delay: tre + i * 40, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'both' });
-      h.onfinish = () => { c.remove(); dang--; };
+      const h2 = c.animate(KHUNG_BAY(a, b, lx, ly, cao, du), { duration: (du ? 520 : 300) + Math.random() * 160, delay: tre + i * 40, easing: 'linear', fill: 'both' });
+      h2.onfinish = () => { c.remove(); dang--; };
     }
   }
   const noi = (p, chu, lopThem = '') => {
@@ -112,7 +120,7 @@
     let con = false;
     for (const v of o.values()) {
       if (v.hien === v.dich) continue;
-      v.hien = tinh() || nhe() || Math.abs(v.dich - v.hien) < 2 ? v.dich : v.hien + Math.ceil((v.dich - v.hien) * .18);
+      v.hien = tinh() || nhe() || Math.abs(v.dich - v.hien) < 2 ? v.dich : v.hien + Math.ceil((v.dich - v.hien) * .32);
       if (v.r) coChu(v, v.r); else v.so.textContent = gon(v.hien); con = true; // o rong do datCho nho lai: khong do lai moi khung hinh
     }
     raf = con ? requestAnimationFrame(chay) : 0;
@@ -183,21 +191,30 @@
   // May doan cua: chon ngau nhien thuan (Math.random), khong nhin ket qua, lich su hay cuoc cua ai; khong tu dat chip. ten(k): ten cua de hien
   let doanHen = 0;
   const xoaDoan = () => { clearTimeout(doanHen); lop?.querySelectorAll('.hu-doan').forEach(e => e.remove()); };
-  function doan(ten) {
-    const ds = lop ? Object.keys(window.cuocAo?.cua(id) ?? {}).filter(thay) : [];
+  // Moi van may doan dung MOT cua: chon qua cuocAo.chonDoan, nho vao sessionStorage de bam lai, dong mo hay tai trang van do van ra dung cua do
+  const DOAN_NHO = 'omegavi_mayDoan';
+  function doan(ten, van) {
+    const tat = Object.keys(window.cuocAo?.cua(id) ?? {});
+    if (!lop || !tat.length) return;
+    let nho = null; try { nho = JSON.parse(sessionStorage.getItem(DOAN_NHO) || 'null'); } catch { }
+    const { k, nho: moi } = window.cuocAo.chonDoan(`${id}|${van}`, tat, nho);
+    try { sessionStorage.setItem(DOAN_NHO, JSON.stringify(moi)); } catch { }
+    const ds = tat.filter(thay);
     if (!ds.length) return;
     xoaDoan();
-    const chon = Math.floor(Math.random() * ds.length), vien = document.createElement('u'), chu = document.createElement('em');
+    const vien = document.createElement('u'), chu = document.createElement('em');
     vien.className = 'hu-doan'; chu.className = 'hu-doan hu-doan-chu'; lop.append(vien, chu);
-    const toi = (k, xong) => {
-      const r = khung(oCua(k)); if (!r) return xoaDoan();
+    const toi = (kk, xong) => {
+      const r = khung(oCua(kk)); if (!r) return xoaDoan();
       Object.assign(vien.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-      chu.textContent = xong ? `🔮 Máy đoán: ${ten(k)}` : '🔮 …';
+      chu.textContent = xong ? `🔮 Máy đoán: ${ten(kk)}` : '🔮 …';
       Object.assign(chu.style, { left: Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px', top: Math.max(30, r.top + r.height * .5) + 'px' });
       if (xong) { vien.classList.add('chot'); window.sfx?.('chip'); doanHen = setTimeout(xoaDoan, 4000); }
     };
-    let buoc = tinh() ? 0 : 6; // chay qua vai cua roi dung o cua da chon
-    const chay = () => { toi(ds[((chon - buoc) % ds.length + ds.length) % ds.length], !buoc); if (buoc--) doanHen = setTimeout(chay, 340); };
+    // Chay qua vai cua roi dung o cua da chon (cua do luon la cua trong van nay, khong doi khi bam lai)
+    const vi = ds.indexOf(k);
+    let buoc = tinh() || vi < 0 ? 0 : 6;
+    const chay = () => { toi(buoc ? ds[((vi - buoc) % ds.length + ds.length) % ds.length] : k, !buoc); if (buoc--) doanHen = setTimeout(chay, 340); };
     chay();
   }
   const don = () => { if (!lop) return; xoaDoan(); for (const v of o.values()) { v.e.remove(); v.dong?.remove(); } o = new Map(); lop.querySelectorAll('.hu-an, .hu-noi').forEach(e => e.remove()); };
