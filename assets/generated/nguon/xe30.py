@@ -66,7 +66,7 @@ def rap(tro, id_, dai, a, mon=(), xich=(), mau=None, den_x=None, tam=None, be=No
     xich: [x0, y0, x1, y1, hang]; mau: [RGBA, moi hang (x0, y0, x1, y1) gom dung n mat] ; tam, be: tam than va be dai than (mac dinh theo hinh)"""
     H, W = a.shape[:2]; al = a[..., 3]; ys, xs = np.where(al > 120)
     x0, x1 = (xs.min(), xs.max() + 1) if be is None else be; cy = tam if tam is not None else (ys.min() + ys.max() + 1) / 2; cx = (x0 + x1) / 2
-    u = 104 / (x1 - x0); k = dai * net_ / 100 * u
+    u = float(104 / (x1 - x0)); k = dai * net_ / 100 * u; cx, cy = float(cx), float(cy)
     r2 = lambda v: round(float(v), 2); P = lambda x, y: [r2((x - cx) * u), r2((cy - y) * u)]
     cat = []; than = a.copy()
     for q in mon:
@@ -172,8 +172,7 @@ def may_bay():
     a, n = o_('goc-14', 1); cy = 134  # phan luc lam dien va ban dem do den
     f = lambda: sach(a, 34, [(0, 100, 79, 169)])
     jet = dict(l=[[80, 116, 11, LAM], [80, 152, 11, LAM]], den=den2(137, cy, 110), ta=doi_g([[(122, 86), (143, 84), (139, 36), (124, 34)], [(66, 92), (82, 98), (84, 74), (66, 66)]], cy), mui0=[[203, 50], [203, 218]])
-    rap(BAY, 'klam', 130, f(), tam=cy, **jet)
-    dem = nhuom(f(), (74, 70, 84), .9); rap(BAY, 'kdem', 134, dem, tam=cy, **{**jet, 'l': [[80, 116, 12, CAM], [80, 152, 12, CAM]]})
+    rap(BAY, 'bphan', 132, f(), tam=cy, **jet)
     a, n = o_('goc-14', 2); cy = 145
     rap(BAY, 'bcanh', 102, sach(a, 34, [(0, 104, 78, 186)]), tam=cy, l=[[79, 126, 11, CAM], [79, 164, 11, CAM]], den=den2(127, cy, 122), ta=doi_g([[(127, 92), (146, 94), (146, 46), (127, 34)], [(64, 96), (84, 104), (84, 78), (64, 70)]], cy), mui0=[[192, 53], [192, 237]])
     a, n = o_('goc-36', 0); cy = 130
@@ -185,19 +184,102 @@ def may_bay():
     a, n = o_('goc-35', 3); cy = 191
     rap(BAY, 'bvantai', 166, sach(a, 40, doi_o([(0, 24, 149, 98), (86, 98, 149, 114), (68, 96, 100, 104)], cy)), tam=cy, l=doi([[150, 54, 11, LUC], [150, 93, 11, LUC]], cy), s=[[150, 54], [150, 328]], den=den2(185, cy, 170), ta=doi_g([[(174, 84), (192, 84), (188, 36), (172, 36)], [(44, 160), (60, 160), (60, 128), (44, 128)]], cy), mui0=[[250, 54], [250, 328], [338, 169], [338, 212]])
     a, n = o_('goc-35', 4); cx, cy = 174.5, 172
-    rap(BAY, 'bkhicau', 176, sach(a, 58, lo=3000), tam=cy, be=(cx - 136, cx + 136), xoay=.7, loi=[[cx, cy, 36, '#d040ff'], *[[cx + 126 * np.cos(i * np.pi / 4), cy + 126 * np.sin(i * np.pi / 4), 20, '#d040ff'] for i in range(8)]])
+    rap(BAY, 'bkhicau', 200, sach(a, 58, lo=3000), tam=cy, be=(cx - 136, cx + 136), xoay=.7, loi=[[cx, cy, 36, '#d040ff'], *[[cx + 126 * np.cos(i * np.pi / 4), cy + 126 * np.sin(i * np.pi / 4), 20, '#d040ff'] for i in range(8)]])
     a, n = o_('goc-35', 5); cy = 206
     rap(BAY, 'kbach', 280, sach(a, 58, doi_o([(0, 88, 58, 206), (0, 40, 127, 93), (0, 93, 72, 135)], cy)), tam=cy, l=doi([[128, 71, 12, CAM], [60, 157, 17, CAM]], cy) + [[76, 122, 10, CAM, -.5], [76, 290, 10, CAM, .5]], loi=[[177, 206, 30, '#fff0b0'], *doi([[162, 71, 12, '#60d0ff'], [177, 126, 12, '#60d0ff'], [275, 138, 16, '#40d8ff']], cy)], den=den2(140, cy, 178), mui0=doi([[246, 67], [276, 107], [276, 117], [246, 78]], cy), ta=doi_g([[(150, 128), (164, 140), (150, 98), (136, 92)]], cy))
     a, n = o_('goc-14', 4, 18); cy = 231.5
-    rap(BAY, 'btang', 180, sach(a, 21, doi_o([(0, 168, 79, 214)], cy)), tam=cy, l=[[80, 190, 14, TIM], [80, 273, 14, TIM]], den=[[98, 36, '#d070ff'], [98, 427, '#d070ff']], loi=[[245, 222, 14, '#a050ff'], [245, 241, 14, '#a050ff'], [158, 190, 9, '#a050ff'], [158, 273, 9, '#a050ff']], ta=doi_g([[(66, 48), (80, 32), (112, 98), (108, 112)]], cy))
+    rap(BAY, 'btang', 196, sach(a, 21, doi_o([(0, 168, 79, 214)], cy)), tam=cy, l=[[80, 190, 14, TIM], [80, 273, 14, TIM]], den=[[98, 36, '#d070ff'], [98, 427, '#d070ff']], loi=[[245, 222, 14, '#a050ff'], [245, 241, 14, '#a050ff'], [158, 190, 9, '#a050ff'], [158, 273, 9, '#a050ff']], ta=doi_g([[(66, 48), (80, 32), (112, 98), (108, 112)]], cy))
     a, n = o_('goc-14', 5); cy = 216  # kim ung: lua sau ong phut
     ong = [[123, 89, 12], [147, 142, 12], [72, 177, 13]]
     t = sach(a, 50, doi_o([(50, 64, 120, 116), (78, 118, 145, 166), (0, 156, 70, 200)], cy))
-    rap(BAY, 'kkim', 232, t, tam=cy, l=[[x, y, g, CAM] for x, y, g in ong] + [[x, 2 * cy - y, g, CAM] for x, y, g in ong], loi=[[203, 216, 22, '#ff3020']], den=den2(180, cy, 188), ta=doi_g([[(127, 42), (142, 42), (168, 104), (152, 110)]], cy), mui0=doi([[250, 78], [254, 96], [318, 182]], cy))
-    # chien ham hoang kim: dai 8 khung cua chu du an, lay khung giua lam than, tach lua ra
-    ds = X.can(X.cat_hang('goc-22', 8)); d = np.rot90(ds[0], -1).copy(); m = d.max(2) > 60; xs = np.where(m.sum(0) > 4)[0]; ys = np.where(m.sum(1) > 4)[0]; d = d[max(0, ys[0] - 8):ys[-1] + 9, max(0, xs[0] - 8):xs[-1] + 9]
-    Image.fromarray(d.astype(np.uint8)).save('/tmp/claude-0/s/469032097121/scratchpad/xe-tam/kvang.png') if os.environ.get('XEM') else 0
-    return d
+    rap(BAY, 'bphaodai', 264, t, tam=cy, l=[[x, y, g, CAM] for x, y, g in ong] + [[x, 2 * cy - y, g, CAM] for x, y, g in ong], loi=[[203, 216, 22, '#ff3020']], den=den2(180, cy, 188), ta=doi_g([[(127, 42), (142, 42), (168, 104), (152, 110)]], cy), mui0=doi([[250, 78], [254, 96], [318, 182]], cy))
+    # oanh tac co nem bom cua chu du an: bo dia canh quat in san (game ve canh quay), thap sung tren lung xoay
+    a = np.array(Image.open(os.path.join(G, 'xe', 'mb-nem-bom.webp')).convert('RGBA')).astype(float); a[560:, 1100:] = 0
+    canh = [(811, 102), (873, 177), (931, 254), (931, 507), (873, 585), (811, 660)]
+    for x, y in canh:
+        for y0, y1 in ((y - 50, y - 9), (y + 9, y + 50)): a[max(0, y0):y1, x - 9:x + 9, 3] = 0
+    thap = [dict(p=[[(x - 30, 350), (x + 5, 344), (x + 70, 362), (x + 70, 402), (x + 5, 416), (x - 30, 408)]], truc=(x - 4, 380), kieu=0, bien=.5, pha=i * 2.1, mui=[(x + 70, 372, 22), (x + 70, 392, 22)]) for i, x in enumerate((513, 853, 983))]
+    rap(BAY, 'boanhtac', 218, a, mon=thap, tam=381, q=[[x, y, 46, 3] for x, y in canh], l=[[545, 103, 20, CAM], [566, 180, 20, CAM], [566, 582, 20, CAM], [545, 659, 20, CAM]], s=[[545, 180], [545, 582]], den=[[630, 30, DO_], [630, 732, XANH_], [175, 383, TRANG]])
+
+# ---------- xe ----------
+def rgba(p, bo=(850, 840)):
+    a = np.array(Image.open(p).convert('RGBA')).astype(float); a[bo[1]:, bo[0]:] = 0; return a
+
+def thap(n, truc, vi, ti, mui, nong, **k):
+    a = rgba(os.path.join(G, 'xe', 'xe%d-thap.webp' % n))
+    return dict(ve=(a, truc, vi, ti), truc=truc, kieu=0, bien=.55, nong=nong, mui=[(x, y, 60) for x, y in mui], **k)
+
+THAP = {1: ((392, 512), .85, [(920, 512)], 672), 2: ((300, 512), .82, [(1012, 512)], 530), 3: ((353, 511), .85, [(982, 511)], 620),
+        4: ((334, 512), .85, [(975, 467), (975, 559)], 602), 5: ((457, 510), .8, [(968, 421), (968, 512), (968, 604)], 731)}
+def thap_(n, vi, ti=1.0, **k):
+    truc, s, mui, nong = THAP[n]; return thap(n, truc, vi, s * ti, mui, nong, **k)
+
+def mau_xich(a, rects, den=34, tu=10):
+    """mau mat xich lay ngay tren anh: moi dai mot hang, n mat"""
+    g = a[..., :3].mean(2); n = 4
+    P = float(np.mean([CG.buoc(g, int(x0), int(x1), int(y0), int(y1), tu, den) if x1 - x0 > 80 else 9.0 for x0, y0, x1, y1, *_ in rects[:2]]))
+    n = max(1, min(6, int((rects[0][2] - rects[0][0]) / P) - 1))
+    return [a, [((x0 + x1) / 2 - P * n / 2, y0, (x0 + x1) / 2 + P * n / 2, y1) for x0, y0, x1, y1, *_ in rects], n]
+
+def xich_xe(a, rects, **k):
+    r = [[*q, i] for i, q in enumerate(rects)]; return dict(xich=r, mau=mau_xich(a, r, **k))
+
+def xe_tang(id_, n, dai, rects, den_, s, bui):
+    a = rgba(os.path.join(G, 'xe', 'xe%d-than.webp' % n))
+    rap(XE, id_, dai, a, mon=[thap_(n, (512, 511))], tam=512, s=s, bui=bui, den=den_, **xich_xe(a, rects))
+
+def xe_goc(id_, ten, i, dai, nguong=34, xoa=(), mon=(), nhuom_=None, banh=(), s=(), bui=(), den=(), loi=()):
+    a, _ = o_(ten, i); t = sach(a, nguong, xoa=xoa)
+    if nhuom_: t = nhuom(t, nhuom_, .8)
+    extra = xich_xe(t, banh, den=22, tu=7) if banh else {}
+    H, W = t.shape[:2]; cy = H / 2
+    rap(XE, id_, dai, t, mon=mon, s=list(s), bui=list(bui), den=list(den), loi=list(loi), **extra)
+
+def xe_may():
+    nau = [[-1, 0, 0]]
+    # ba xe nhe, hai xe giap: hinh nhin tu tren chu du an gui (dot 2)
+    banh = [(30, 20, 84, 40), (182, 20, 234, 40), (30, 163, 84, 184), (182, 20 + 143, 234, 184)]
+    sung = lambda: dict(p=[[(108, 84), (134, 78), (150, 92), (222, 95), (222, 108), (150, 112), (134, 122), (108, 118)]], truc=(124, 100), kieu=0, bien=.8, mui=[(220, 101, 16)])
+    nhe = dict(banh=banh, s=[[14, 128]], bui=[[24, 30], [24, 172]])
+    xe_goc('bjeep', 'goc-16', 0, 78, mon=[sung()], den=[[264, 60, '#fff0c0'], [264, 142, '#fff0c0'], [22, 101, DO_]], **nhe)
+    xe_goc('btrinhsat', 'goc-16', 0, 72, mon=[sung()], nhuom_=(96, 118, 100), den=[[264, 60, '#c0e8ff'], [264, 142, '#c0e8ff']], **nhe)
+    gian = [dict(p=[[(58, 56), (172, 56), (172, 110), (58, 110)]], truc=(100, 84), kieu=3, bien=1, pha=0, mui=[(170, 84, 22)]), dict(p=[[(58, 119), (172, 119), (172, 173), (58, 173)]], truc=(100, 146), kieu=3, bien=1, pha=1.3, mui=[(170, 146, 22)])]
+    xe_goc('btai', 'goc-16', 3, 100, mon=gian, banh=[(22, 34, 38, 66), (266, 34, 290, 66), (22, 170, 38, 204), (266, 170, 290, 204)], s=[[22, 96], [22, 134]], bui=[[26, 46], [26, 188]], den=[[272, 60, '#c0e8ff'], [272, 170, '#c0e8ff'], [30, 115, DO_]])
+    nong = dict(p=[[(94, 92), (180, 92), (216, 118), (318, 118), (318, 192), (216, 192), (180, 214), (94, 214)]], truc=(152, 155), kieu=0, bien=.3, mui=[(316, 131, 22), (316, 180, 22)])
+    xe_goc('bbanxich', 'goc-36', 1, 106, 40, xoa=[(319, 100, 374, 210)], mon=[nong], banh=[(24, 52, 66, 86), (256, 52, 290, 86), (24, 226, 66, 260), (256, 226, 290, 260)], s=[[30, 118], [30, 192]], bui=[[30, 60], [30, 252]], den=[[70, 155, '#ff9a2a']], loi=[[134, 66, 16, '#ff7a20'], [134, 244, 16, '#ff7a20']])
+    be = lambda y0, y1, ph: dict(p=[[(124, y0), (178, y0), (236, y0 + 2), (238, y1 - 26), (186, y1), (124, y1)]] if y0 < 100 else [[(124, y0), (186, y0), (238, y0 + 26), (236, y1 - 2), (178, y1), (124, y1)]], truc=(158, (y0 + y1) / 2), kieu=0, bien=.9, pha=ph, mui=[(232, y0 + 8 if y0 < 100 else y1 - 8, 18)])
+    chinh = dict(p=[[(218, 158), (336, 158), (346, 186), (336, 212), (218, 212)]], truc=(230, 185), kieu=3, bien=1, mui=[(344, 185, 30)])
+    xe_goc('bbocthep', 'goc-36', 5, 122, 40, mon=[be(16, 92, 0), be(272, 352, 2.4), chinh], banh=[(208, 50, 300, 90), (24, 50, 100, 90), (208, 280, 300, 320), (24, 280, 100, 320)], s=[[30, 130], [30, 232]], bui=[[34, 66], [34, 300]], loi=[[160, 184, 34, '#ff2020'], [300, 185, 26, '#ff3030']])
+    # nam xe tang than / thap rieng cua chu du an: xich cuon duoi than, thap quet va giat nong
+    xe_tang('btangnhe', 1, 132, [(116, 300, 906, 320), (116, 707, 906, 727)], [[98, 360, DO_], [98, 662, DO_], [905, 400, '#fff0c0']], [[80, 470]], [[100, 320], [100, 708]])
+    xe_tang('btangchu', 3, 166, [(402, 281, 850, 298), (402, 726, 850, 743)], [[60, 400, DO_], [900, 420, '#fff0c0'], [900, 604, '#fff0c0']], [[50, 450], [50, 570]], [[100, 310], [100, 714]])
+    xe_tang('bphaotu', 2, 168, [(90, 260, 968, 293), (90, 732, 968, 765)], [[90, 390, DO_], [90, 630, DO_], [968, 400, '#fff0c0']], [[60, 500]], [[92, 276], [92, 748]])
+    xe_tang('btenlua', 4, 180, [(86, 259, 966, 300), (86, 720, 966, 766)], [[905, 390, '#fff0c0'], [905, 640, '#fff0c0'], [90, 512, DO_]], [[50, 458], [50, 566]], [[90, 290], [90, 735]])
+    xe_tang('btangnang', 5, 216, [(54, 268, 134, 346), (890, 268, 968, 346), (54, 678, 134, 756), (890, 678, 968, 756)], [[240, 215, DO_], [240, 815, DO_], [930, 400, '#fff0c0'], [930, 624, '#fff0c0']], [[45, 425], [45, 590]], [[55, 300], [55, 724]])
+    tau_hoa(); phao_dai_xich()
+
+def tau_hoa():
+    """tau hoa boc thep: ba toa ghep tu than xe cua chu du an, moi toa mot thap phao rieng, khoi dau may"""
+    W, H = 2760, 1024; S = Image.new('RGBA', (W, H)); rects = []; tru = []
+    for j, (n, x0) in enumerate(((4, 0), (4, 930), (5, 1860))):
+        a = rgba(os.path.join(G, 'xe', 'xe%d-than.webp' % n)); S.alpha_composite(im(a).crop((0, 0, 1024, 1024)), (x0 - 40 if j else 0, 0))
+    a = np.array(S).astype(float); d = ImageDraw.Draw(S)
+    noi = Image.new('RGBA', (W, H)); g = ImageDraw.Draw(noi)
+    for x in (880, 1800):
+        for y in (440, 560): g.rounded_rectangle([x, y, x + 150, y + 34], 12, fill=(58, 56, 54, 255), outline=(16, 14, 12, 255), width=6)
+    noi.alpha_composite(S); a = np.array(noi).astype(float)
+    rects = [(x + 86, 259, x + 870, 300) for x in (0, 890)] + [(x + 86, 720, x + 870, 766) for x in (0, 890)]
+    rap(XE, 'btauhoa', 332, a, mon=[thap_(4, (512, 512), .9, pha=0), thap_(2, (1402, 512), .9, pha=2), thap_(5, (2332, 510), .95, pha=4)], net_=1.9, tam=512,
+        s=[[1990, 440], [1990, 590], [1930, 512]], bui=[[100, 290], [100, 735]], den=[[2750, 420, '#fff0c0'], [2750, 600, '#fff0c0'], [60, 512, DO_], [950, 300, '#ffb020'], [950, 724, '#ffb020']], **xich_xe(a, rects))
+
+def phao_dai_xich():
+    """trum phao dai xich: than gai + thap phao hai nong trong bang thao roi cua chu du an, them hai thap con"""
+    b = Image.open(os.path.join(G, 'xe', 'bang-01.webp')).convert('RGBA').crop((0, 0, 672, 440)).resize((1344, 880), Image.LANCZOS); a = np.array(b).astype(float)
+    than_ = a.copy(); than_[462:] = 0; than_[:, 940:] = 0
+    tp = a.copy(); tp[:470] = 0; tp[:, 830:] = 0; tp[765:] = 0
+    chinh = dict(ve=(tp, (300, 622), (425, 205), .86), truc=(300, 622), kieu=0, bien=.5, nong=500, mui=[(795, 597, 60), (795, 647, 60)])
+    con = [dict(ve=(tp, (300, 622), v, .34), truc=(300, 622), kieu=0, bien=1.1, pha=ph, nong=500, mui=[(795, 622, 40)]) for v, ph in (((205, 128), 1.5), ((205, 322), 3.6), ((665, 128), 5.1), ((665, 322), .4))]
+    rap(XE, 'bphaoxich', 282, than_, mon=[chinh, *con], s=[[96, 190], [96, 285]], bui=[[130, 90], [130, 420]], den=[[140, 105, '#ff7a20'], [140, 395, '#ff7a20'], [880, 150, DO_], [880, 360, DO_]], loi=[[225, 90, 40, '#ff5a20'], [225, 320, 40, '#ff5a20'], [690, 190, 34, '#ff6a20'], [690, 275, 34, '#ff6a20']], **xich_xe(than_, [(200, 420, 720, 448), (200, 66, 720, 86)], den=40))
 
 def xem_mon(id_, tro, to=3, nen=(90, 80, 110)):
     a = Image.open(os.path.join(A, tro, 'lop', id_ + '.webp')).convert('RGBA'); p = os.path.join(A, tro, 'lop', id_ + 'm.webp')
@@ -207,4 +289,12 @@ def xem_mon(id_, tro, to=3, nen=(90, 80, 110)):
     return S
 
 if __name__ == '__main__':
-    may_bay()
+    may_bay(); xe_may()
+    json.dump(J, open(os.path.join(N, 'xe30.json'), 'w'), separators=(',', ':'), default=lambda v: round(float(v), 2))
+    gon = lambda o: json.dumps(o, separators=(', ', ': '), default=lambda v: round(float(v), 2))
+    doan = '// xe30:dau (nguon/xe30.py ghi, dung sua tay)\nObject.assign(LU_ANH, ' + gon({k: v['anh'] for k, v in J.items()}) + ');\nObject.assign(LU_XE, {\n' + ''.join('  %s: %s,\n' % (k, gon({a: b for a, b in v.items() if a not in ('anh', 'len', 'tro', 'cao') and b != []})) for k, v in J.items()) + '});\n// xe30:cuoi\n'
+    js = os.path.join(N, '..', '..', '..', 'g', 'luoi.js'); t = open(js, encoding='utf-8').read()
+    if '// xe30:dau' in t: t = t[:t.index('// xe30:dau')] + doan + t[t.index('// xe30:cuoi\n') + 13:]
+    else: m = '// Khung dang ve: khai hoa moi 2,6 giay'; t = t.replace(m, doan + m)
+    open(js, 'w', encoding='utf-8').write(t)
+    print('tong byte', sum(os.path.getsize(os.path.join(A, v['tro'], 'lop', k + u + '.webp')) for k, v in J.items() for u in ('', 'b', 'm', 'x') if os.path.exists(os.path.join(A, v['tro'], 'lop', k + u + '.webp'))))
