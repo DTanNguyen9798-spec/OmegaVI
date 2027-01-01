@@ -14,14 +14,12 @@ def to(im, k, net=.5): return chia(phong(nhan(im), k, net)).astype(np.float32)
 def lat(im): return im[:, ::-1].copy()
 
 def nen_den(im):
-    """nen den co quang -> trong suot: than dac (kin lo ben trong), quang nhat dan"""
-    mx = im.max(2); dac = cv2.morphologyEx((mx > 70).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    ct = cv2.findContours(dac, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]; cv2.drawContours(dac, ct, -1, 1, -1)
-    n, nh, tk, _ = cv2.connectedComponentsWithStats(dac); dac = (nh == 1 + tk[1:, 4].argmax()).astype(np.float32)
-    dac = cv2.GaussianBlur(cv2.erode(dac, np.ones((3, 3), np.uint8)), (0, 0), .8)
-    gan = cv2.GaussianBlur(cv2.dilate(dac, np.ones((25, 25), np.uint8)), (0, 0), 6)
-    a = np.maximum(dac, np.clip((mx - 14) / 190, 0, 1) * gan); c = np.clip(im / np.maximum(a, .25)[..., None], 0, 255)
-    c = c * (1 - dac[..., None]) + im * dac[..., None]
+    """nen den co quang -> trong suot theo do sang; than dac o cho sang, chi lap lo nho ben trong (khong lap nen giua canh va duoi)"""
+    mx = cv2.GaussianBlur(im.max(2), (0, 0), .6); a = np.clip((mx - 34) / 110, 0, 1); dac = (mx > 92).astype(np.uint8)
+    n, nh, tk, _ = cv2.connectedComponentsWithStats(1 - dac, connectivity=4); nho = np.isin(nh, [i for i in range(1, n) if tk[i, 4] < 60]); dac = np.maximum(dac, nho.astype(np.uint8))
+    n, nh, tk, _ = cv2.connectedComponentsWithStats(cv2.dilate(dac, np.ones((3, 3), np.uint8))); lon = nh == 1 + tk[1:, 4].argmax()
+    a = np.maximum(a, (dac & lon) * 1.0); a *= np.clip(cv2.GaussianBlur(cv2.dilate(lon.astype(np.float32), np.ones((21, 21), np.uint8)), (0, 0), 5) * 1.2, 0, 1)
+    c = np.clip(im / np.maximum(a, .3)[..., None], 0, 255); c = c * (1 - (dac & lon)[..., None]) + im * (dac & lon)[..., None]
     return np.dstack([c, a * 255]).astype(np.float32)
 
 def bachtuoc_goc():
