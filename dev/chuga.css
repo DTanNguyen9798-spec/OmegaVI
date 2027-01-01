@@ -30,6 +30,8 @@
 /* An o chon sanh va thanh dan khi man chon sanh dang mo: khong lot phim Tab xuong duoi */
 #body:has(>.cg-sanh)>:not(.cg-sanh){visibility:hidden}
 #dlg:has(.cg-sanh)>.x{z-index:31}#dlg:has(.cg-sanh)>:is(#close,.xt-nut,#chbnNut){z-index:31}#dlg:has(.cg-sanh)>#noHu{display:none!important}
+/* Nut Sanh chinh (.cg-ve, dev/phongcuoc-web.js) o goc trai tren: tren may tinh doi Xem thu sang phai, khong de len */
+@media(min-width:900px) and (min-height:501px){html #dlg:has(.cg-sanh)>.xt-nut:not(#_):not(#_){left:134px;right:auto}}
 
 /* Xoc Dia: nguoi chia bai dung ben dia, tho nhe */
 #dlg.g-xocdia #body>.table{position:relative}

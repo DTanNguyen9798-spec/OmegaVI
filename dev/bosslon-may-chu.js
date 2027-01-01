@@ -103,6 +103,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
   return {
     routes: { 'GET /api/dev/boss/nghe': player(0, nghe) },
     xet,
+    cauMat: 'Boss này không còn trong phòng. Chờ sân cập nhật rồi bắn tiếp.',
     // Goi SAU khi giao dich da ghi. p: co may ha cua vien nay; muc: chip cua vien; trung: may chu da boc trung; thang: chip tra
     vien: (cid, p, ten, muc, trung, thang) => tim(cid)?.[0].phong.vien(cid, p, ten, muc, trung, thang) ?? null,
     phong: id => lay(id)?.phong,

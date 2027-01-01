@@ -630,7 +630,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
           // choHa: con vua bi mot loat khac boc trung ma phong chua kip cap nhat; chi tinh la chet khi van do da ghi that (giao dich bi huy thi khong co dong van)
           const daGhi = x => !!x && !!q('SELECT 1 FROM choi_van WHERE pid = ? AND ma = ?').get(...x);
           const trang = coPhong ? dan.map(([m, ca], i) => { const t = bossPhong.xet(con[i], ca, m); return t === 'song' && daGhi(choHa.get(con[i])) ? 'chet' : t; }) : [];
-          if (trang.includes(null)) loi(400, 'Boss này không còn trong phòng. Chờ sân cập nhật rồi bắn tiếp.', { boss: true });
+          if (trang.includes(null)) loi(400, bossPhong.cauMat, { boss: true }); // cau o dev/bosslon-may-chu.js: chi DEV, khong can ban dich
           const dau = coPhong ? trang.indexOf('song') : 0, daHa = new Set(); // dau: vien dau tien con duoc boc so
 /*LIVE:}*/          // Phao da mua theo muc cu: quan tri doi gia hay ti le bat thi thoi dung muc cu
           const nay = L('luPhaoSo()');
@@ -644,11 +644,12 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
           dan.forEach(([m, ca, ph], i) => {
             const f = loai.get(ca);
 /*{DEV*/            if (coPhong && (trang[i] === 'chet' || daHa.has(con[i]))) return void kq.mat.push(i); // boss da bi ha: mat vien, khong boc so
-/*LIVE:}*/            const trung = roll(f.m, /*{DEV*/i !== dau ? goc : r1/*LIVE:goc}*/, ca, ph ? g.phao.bat : 1);
-/*{DEV*/            if (coPhong && trung) { daHa.add(con[i]); choHa.set(con[i], [p.id, ma]); }
+            const trung = roll(f.m, i !== dau ? goc : r1, ca, ph ? g.phao.bat : 1);
+            if (coPhong && trung) { daHa.add(con[i]); choHa.set(con[i], [p.id, ma]); }
             if (con) { const bat = ph ? g.phao.bat : 1; baoPhong.push([con[i], Math.min(1, (bat === 1 ? tiTra : Math.round(tiTra * bat)) / (1000 * f.m)), ph ? gia(m, g.phao) : m, trung, trung ? m * f.m : 0]); } // co may ha: dung nhu luRoll
-/*LIVE:}*/            if (!trung) return;
-            tra += m * f.m; me.got[ca] = (me.got[ca] || 0) + 1; kq.trung.push([i, m * f.m]);
+            if (!trung) return;
+/*LIVE:            if (!roll(f.m, goc, ca, ph ? g.phao.bat : 1)) return;
+}*/            tra += m * f.m; me.got[ca] = (me.got[ca] || 0) + 1; kq.trung.push([i, m * f.m]);
           });
           me.bet += dat; me.back += tra; me.shots += dan.length;
 /*{DEV*/          if (s) { me.dev = { id: s.id, kb: s.kb }; const [m, , ph] = dan[dau]; vien1 = [ph ? gia(m, g.phao) : m, kq.trung[0]?.[0] === dau ? kq.trung[0][1] : 0]; }
