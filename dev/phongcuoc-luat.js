@@ -40,6 +40,8 @@
   };
   // cuoc: { muc } hay { cua: { cua: chip } }; da: so da dat truoc do trong van (ban chung)
   const hop = (p, cuoc, da = 0) => {
+    // muc luon phai trong khoang ban, ke ca khi lenh kem theo cua (cua rong khong duoc mo loi lach)
+    if (cuoc.muc !== undefined && !(cuoc.muc >= p.it && cuoc.muc <= p.toi)) return false;
     if (cuoc.cua && typeof cuoc.cua === 'object') { const v = Object.values(cuoc.cua); return v.every(n => n >= p.it && (p.thang || n <= p.toi)) && (!p.thang || v.reduce((a, b) => a + b, da) <= p.toi); }
     return cuoc.muc === undefined || cuoc.muc >= p.it && cuoc.muc <= p.toi;
   };

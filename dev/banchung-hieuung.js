@@ -192,13 +192,13 @@
   let doanHen = 0;
   const xoaDoan = () => { clearTimeout(doanHen); lop?.querySelectorAll('.hu-doan').forEach(e => e.remove()); };
   // Moi van may doan dung MOT cua: chon qua cuocAo.chonDoan, nho vao sessionStorage de bam lai, dong mo hay tai trang van do van ra dung cua do
-  const DOAN_NHO = 'omegavi_mayDoan';
+  const DOAN_NHO = () => `omegavi_mayDoan|${id}`; // nho rieng tung ban
   function doan(ten, van) {
     const tat = Object.keys(window.cuocAo?.cua(id) ?? {});
     if (!lop || !tat.length) return;
-    let nho = null; try { nho = JSON.parse(sessionStorage.getItem(DOAN_NHO) || 'null'); } catch { }
+    let nho = null; try { nho = JSON.parse(sessionStorage.getItem(DOAN_NHO()) || 'null'); } catch { }
     const { k, nho: moi } = window.cuocAo.chonDoan(`${id}|${van}`, tat, nho);
-    try { sessionStorage.setItem(DOAN_NHO, JSON.stringify(moi)); } catch { }
+    try { sessionStorage.setItem(DOAN_NHO(), JSON.stringify(moi)); } catch { }
     const ds = tat.filter(thay);
     if (!ds.length) return;
     xoaDoan();

@@ -19,6 +19,7 @@ test('mọi trò trừ bắn cá có bàn chọn; mỗi mức bài là một bà
   assert.deepEqual(x.map(p => [p.it, p.toi]), [[10, 100], [100, 1000], [1000, 10000], [10000, 1e5]]);
   assert.equal(L.hop(x[1], { muc: 100 }), true); assert.equal(L.hop(x[1], { muc: 99 }), false);
   assert.equal(L.hop(x[1], { cua: { a: 500, b: 500 } }), true); assert.equal(L.hop(x[1], { cua: { a: 500, b: 600 } }), false); assert.equal(L.hop(x[1], { cua: { a: 500 } }, 600), false);
+  assert.equal(L.hop(x[1], { muc: 5e6, cua: {} }), false); assert.equal(L.hop(x[1], { muc: 5e6, cua: { a: 500 } }), false);
   // moi nhom tro mot bo bon hinh dai dien; tran la CUOC_MAX cua tro choi rieng
   for (const [k, n] of Object.entries(L.NHOM)) {
     assert.equal(n.ban.length, 4, k);
