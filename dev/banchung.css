@@ -199,3 +199,13 @@
 .hu-doan.chot{animation:huAn .45s ease-in-out infinite alternate}
 .hu-doan-chu{inset:auto;box-shadow:none;border-radius:999px;transform:translate(-50%,-50%);padding:4px 14px;white-space:nowrap;font:900 22px/1.3 'Baloo 2',sans-serif;font-style:normal;color:#fff;background:#b0107acc;text-shadow:0 2px 4px #000}
 @media(prefers-reduced-motion:reduce){.bc-chip button.bc-doan,.bc-chip button.bc-doan::after,.hu-doan.chot{animation:none}}
+
+/* Cuoc cua minh (Bau Cua ban chung): chong chip to nam giua bieu tuong, so to, vien sang; bieu tuong van nhin thay quanh mep chip. Chi hinh, khong doi luat */
+#dlg.g-baucua.bc-chung:not(#_) .bc{gap:16px}
+#dlg.g-baucua.bc-chung:not(#_) .bc button{position:relative;overflow:visible}
+#dlg.g-baucua.bc-chung:not(#_) .bc button>small:not(:empty){position:absolute;left:50%;top:40%;translate:-50% -50%;z-index:3;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;min-width:clamp(50px,8.5dvh,70px);height:clamp(50px,8.5dvh,70px);margin:0;padding:0 10px;border-radius:999px;border:3px dashed #fff3c8;background:radial-gradient(circle at 34% 26%,#fffbe0 0,#ffd86b 24%,#d98f10 60%,#7a4206 100%);color:#2a1400;font-family:'OvCua',Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(15px,2.5dvh,20px);font-weight:900;line-height:1;letter-spacing:.2px;white-space:nowrap;text-shadow:0 1px 0 #fff8;box-shadow:0 3px 0 #8a5010,0 6px 0 #6b3a08,0 9px 0 #4d2a05,0 14px 18px #000c,0 0 16px #ffd76a99;pointer-events:none;animation:bc-cuoc-sang 1.6s ease-in-out infinite alternate}
+@keyframes bc-cuoc-sang{from{filter:brightness(1)}to{filter:brightness(1.16) drop-shadow(0 0 6px #ffe27a)}}
+@media(prefers-reduced-motion:reduce){#dlg.g-baucua.bc-chung:not(#_) .bc button>small:not(:empty){animation:none}}
+/* Khay chip to hon, chip dang chon co vong sang */
+#dlg.bc-chung:not(#_) .bc-chip button{min-width:64px;min-height:54px;font-size:17px;border-width:3px;transition:transform .12s,box-shadow .12s}
+#dlg.bc-chung:not(#_) .bc-chip button[aria-pressed=true]{box-shadow:0 0 0 3px #fff3b0,0 0 0 6px #ffb52e,0 0 22px 8px #ffb52e99;transform:translateY(-3px) scale(1.06)}
