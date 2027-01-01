@@ -800,20 +800,21 @@ function ssDauThu(s, loai, x, y, h, lech) { // mot dau thu quay ra ngoai: tho ph
   c.restore();
 }
 /*{DEV*/// sanh DEV: logo dong chu du an tu lam (nguon/sanh_rhlogo.py), chi tai khi canh duoc ve (o, bang dang thay). longhoni: tro Long Ho Dai Chien (chua co ma tro thi khong ai goi)
-const SS_LOGO = { longho: ['cadev/sanh_rh', 5, 15, 1, 10, '#1a0a08', '#8a3014'], longhoni: ['cadev/sanh_rhni', 4, 12, 336 / 252, 9, '#06221e', '#1c7a64'] };
+const SS_LOGO = { longho: ['cadev/sanh_rh', 5, 15, 1, 10, '#1a0a08', '#6a2412'], longhoni: ['cadev/sanh_rhni', 4, 12, 336 / 252, 9, '#06221e', '#1c7a64'] };
 function ssLogo(s) {
   const c = s.c, [tep, cot, n, ti, toc, toi, sang] = SS_LOGO[s.id], W = s.W, H = s.H, r = s.rong, x = r ? s.B.x + s.B.w * .62 : W / 2;
   ssNen(s, 'logo' + s.id, k => { const g = k.createRadialGradient(x, H * .4, 0, x, H * .4, Math.max(W, H) * .75); g.addColorStop(0, sang); g.addColorStop(1, toi); k.fillStyle = g; k.fillRect(0, 0, W, H); });
-  if (r && s.id === 'longho') { // logo lon, cu 2,4 giay vet cao chop hai cai roi loe sang
-    const u = s.t % 2.4, cao = (u > 1.8 && u < 1.95) || (u > 2.05 && u < 2.3), i = (cao && ssImg('cadev/sanh_rhqc_cao')) || ssImg('cadev/sanh_rhqc'), d = H * 1.18 * (1 + .04 * (cao ? 1 : Math.sin(s.t * 2)));
+  if (r && s.id === 'longho' && s.t % 4.5 > 2.8) { // quang cao: 2,8 giay 15 khung, roi 1,7 giay logo lon voi hai cu cao chop
+    const u = s.t % 4.5 - 2.8, cao = (u > .6 && u < .75) || (u > .85 && u < 1.15), i = (cao && ssImg('cadev/sanh_rhqc_cao')) || ssImg('cadev/sanh_rhqc'), d = H * 1.08 * (1 + .04 * (cao ? 1 : Math.sin(s.t * 2)));
     ssSang(c, x, H * .5, H * .9, '#ff9a20', .28 + .12 * Math.sin(s.t * 3));
     if (i) c.drawImage(i, x - d / 2, H * .52 - d / 2, d, d);
     if (cao) ssSang(c, x, H * .4, H * .7, '#fff3c0', .35);
     return;
   }
   const i = ssImg(tep); if (!i) return;
-  const w = i.width / cot, h = w / ti, k = Math.floor(s.t * toc) % n, dai = ssDai(s);
-  const rongVe = Math.min(W * 1.1, H * (r ? 1.15 : dai ? .66 : .74) * ti), caoVe = rongVe / ti;
+  const w = i.width / cot, h = w / ti, f = Math.floor(s.t * toc), k = f < n || s.id !== 'longho' ? f % n : 1 + (f - n) % (n - 1), // khung 01 toi: chi mo man mot lan
+    dai = ssDai(s);
+  const rongVe = Math.min(W * 1.1, H * (r ? 1.02 : dai ? .66 : .74) * ti), caoVe = rongVe / ti;
   c.drawImage(i, k % cot * w, Math.floor(k / cot) * h, w, h, x - rongVe / 2, r ? (H - caoVe) / 2 : dai ? H * .01 + (H * .62 - caoVe) / 2 : H * .42 - caoVe / 2, rongVe, caoVe);
 }
 /*LIVE:}*/function ssLongHo(s) { // o sanh va bang quang cao: rong va ho (LIVE: hai dau thu quay lung vao nhau; DEV ve bang ssLogo), bang them hai la bai

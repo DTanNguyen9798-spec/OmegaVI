@@ -1,11 +1,11 @@
 # Logo Rong Ho chu du an tu lam (nguon/rongho-*.webp) cho o sanh va bang quang cao ban DEV; xoa dau sao mo goc phai.
-#  sanh_rh.webp    15 khung 240x240 (5x3): o tro Rong Ho (bo so khung va vien o cua tam goc)
+#  sanh_rh.webp    15 khung 240x240 (5x3): o tro Rong Ho (tam 5x3: rong vang, ho tim; khung 01 toi de mo man)
 #  sanh_rhni.webp  12 khung 336x252 (4x3), nen trong: o tro moi "Long Ho Dai Chien"
-#  sanh_rhqc.webp, sanh_rhqc_cao.webp  logo lon 400px: bang quang cao (cao: vet cao chop)
+#  sanh_rhqc.webp, sanh_rhqc_cao.webp  logo lon 400px: nhip cao chop cua bang quang cao
 #  o_longho.webp, o_longhoni.webp      anh tinh truoc khi canh song ve xong
 # Chay o thu muc goc: python3 assets/generated/nguon/sanh_rhlogo.py
 import os, numpy as np, cv2
-from PIL import Image
+from PIL import Image, ImageChops
 R = os.path.join(os.path.dirname(__file__), '..'); N = f'{R}/nguon'; L = f'{R}/cadev/lop'
 def doc(t): return np.array(Image.open(f'{N}/{t}.webp').convert('RGBA'))
 def xoa_sao(a, x, y, r):  # dau sao bon canh: to lai bang inpaint
@@ -20,10 +20,28 @@ def mep(w, h, v):  # alpha mo dan o bon mep
 def luu(im, t, q=78):
     p = f'{L}/{t}.webp'; im.save(p, quality=q, alpha_quality=80, method=6); print(t, im.size, os.path.getsize(p) // 1024, 'KB')
 
-a = Image.fromarray(va(doc('rongho-logo-15khung'), 1236, 634, 46, 0, -240)); ds = []
-for i in range(15):  # cac o cach nhau 261,6 x 240,3
-    cx, cy = 149 + 261.6 * (i % 5), 137 + 240.3 * (i // 5)
-    o = a.crop((round(cx - 109), round(cy - 109), round(cx + 109), round(cy + 109))).resize((240, 240), Image.LANCZOS); o.putalpha(mep(240, 240, 14)); ds.append(o)
+a = np.ascontiguousarray(doc('rongho-logo-15khung')[..., :3]); o15 = []
+for i in range(15):  # o 269 x 252, bo so khung (duoi y 228) va duong ke
+    x, y = 134 + 269 * (i % 5) - 114, 2 + 252 * (i // 5); o15.append(a[y:y + 227, x:x + 228].copy())
+def khop(i, j):  # do lech cua o i so voi o j (theo dai ruy bang), de dan mieng tu o j sang
+    t = o15[j][176:206, 40:188]; r = cv2.matchTemplate(o15[i][164:218, 26:202], t, cv2.TM_CCOEFF_NORMED); _, _, _, (u, v) = cv2.minMaxLoc(r)
+    return u + 26 - 40, v + 164 - 176
+def dan(i, j, mat):  # tron o j (da doi cho khop) vao o i theo mat na
+    dx, dy = khop(i, j); g = cv2.warpAffine(o15[j], np.float32([[1, 0, dx], [0, 1, dy]]), (228, 227), borderMode=cv2.BORDER_REPLICATE)
+    k = mat[..., None]; o15[i] = (o15[i] * (1 - k) + g * k).astype(np.uint8)
+def mat(x0, y0, x1, y1):
+    m = np.zeros((227, 228), np.float32); m[y0:y1, x0:x1] = 1; return cv2.GaussianBlur(m, (7, 7), 2)
+# khung 09: vach toc do xam tran o. Ngoai dang huy hieu (lay tu khung 10) thay bang khung 10
+hh = cv2.morphologyEx((o15[9].max(axis=2) > 60).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+hh = cv2.GaussianBlur(cv2.dilate(hh, np.ones((5, 5), np.uint8)).astype(np.float32), (9, 9), 3); dan(8, 9, 1 - hh)
+for i in range(15):  # chu tren ruy bang cua tam goc sai o nhieu khung (RAI, BAI): dung chung ruy bang cua khung 02 de chu dung va khong nhay
+    if i != 1: dan(i, 1, mat(36, 180, 192, 201))
+ds = []
+for o in o15:
+    v = o.max(axis=2).astype(np.float32); _, vung = cv2.connectedComponents((v < 52).astype(np.uint8), connectivity=4)  # nen den noi voi mep: trong dan theo do sang
+    ria = np.unique(np.concatenate([vung[0], vung[-1], vung[:, 0], vung[:, -1]])); nenden = np.isin(vung, ria[ria > 0])
+    al = Image.fromarray((np.where(nenden, np.clip((v - 24) / 28, 0, 1), 1) * 255).astype(np.uint8)).resize((240, 240), Image.LANCZOS)
+    o = Image.fromarray(o).resize((240, 240), Image.LANCZOS).convert('RGBA'); o.putalpha(ImageChops.multiply(al, mep(240, 240, 8))); ds.append(o)
 S = Image.new('RGBA', (1200, 720))
 for i, o in enumerate(ds): S.paste(o, (i % 5 * 240, i // 5 * 240))
 luu(S, 'sanh_rh')
@@ -41,5 +59,5 @@ for t, ra in [('rongho-logo-lon', 'sanh_rhqc'), ('rongho-logo-cao', 'sanh_rhqc_c
 def nen(mau, sang):
     yy, xx = np.mgrid[0:384, 0:384]; k = np.clip(1 - np.hypot(xx - 192, yy - 150) / 300, 0, 1)[..., None]
     return Image.fromarray((np.array(mau) + (np.array(sang) - mau) * k).astype(np.uint8)).convert('RGBA')
-for t, o, mau, sang in [('o_longho', ds[9].resize((350, 350), Image.LANCZOS), (26, 10, 8), (138, 48, 20)), ('o_longhoni', Bi.crop((0, 0, 336, 252)).resize((380, 285), Image.LANCZOS), (6, 34, 30), (28, 122, 100))]:
+for t, o, mau, sang in [('o_longho', ds[9].resize((370, 370), Image.LANCZOS), (26, 10, 8), (130, 44, 20)), ('o_longhoni', Bi.crop((0, 0, 336, 252)).resize((380, 285), Image.LANCZOS), (6, 34, 30), (28, 122, 100))]:
     n = nen(mau, sang); n.alpha_composite(o, ((384 - o.width) // 2, max(0, 160 - o.height // 2))); luu(n.convert('RGB'), t, 82)
