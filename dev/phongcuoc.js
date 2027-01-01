@@ -8,7 +8,7 @@ function gan({ store, Err, player, cfg, phongDs = () => null }) {
   const chon = new Map(), mucBan = doc(store);
   // Tro co ban choi chung mo tu sanh: Xoc Dia va cac vong chung. Roulette, Baccarat, Rong Ho, Sicbo mo tu sanh la choi rieng (tran CUOC_MAX);
   // muc cua ban Casino Live (MUC_BAN) la chuyen cua Casino Live, phong chon o sanh khong chan sang do
-  const coBan = tro => tro === 'xocdia' || tro === 'longhoni' /* chi co ban chung: phong theo muc ban */ || Object.hasOwn(VONG.MUC, tro);
+  const coBan = tro => tro === 'xocdia' || tro === 'longhoni' || tro === 'longho' /* ban chung doi toi thieu theo muc ban (1.000): phong phai theo muc ban, khong thi phong nho khong dat duoc */ || Object.hasOwn(VONG.MUC, tro);
   const sanh = hopLuat('SANH');
   // Danh sach phong cua tro voi nguoi da dang nhap (ban chung thi theo muc ban)
   const ds = tro => { const c = cfg().sanh?.[tro]; return phong(tro, { ban: coBan(tro) ? mucBan(tro) : undefined, rieng: c && !hopLuat('kiemSanh')(tro, c) ? Object.values(c).flat() : undefined, SANH: sanh, chung: true }); };
