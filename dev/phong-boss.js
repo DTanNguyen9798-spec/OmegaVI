@@ -5,16 +5,23 @@
 //   Mau khong bao gio bang 0 khi boss con song (L huu han); chet luc mau con cao thi dien thanh don chi mang.
 // Dung duoc ca o may chu (require) lan ban mau trong trinh duyet.
 ((goc, lam) => { if (typeof module === 'object') module.exports = lam(); else goc.PHONG_BOSS = lam(); })(globalThis, () => {
-  const mauTu = L => (1 + L) ** -3, CHI_MANG = .4;
+  const mauTu = L => (1 + L) ** -3, CHI_MANG = .4, CHUYEN = 3500; // CHUYEN: ms boss moi vao truoc khi boss cu ra
   // Thoi gian song trung binh tren san neu chi co may ban (giay): boss nho 40, boss lon nhat 170
   const songTB = m => 40 + 130 * Math.min(1, Math.log(m / 200) / Math.log(15));
   const gianh = mau => 1 + 1.6 * (1 - mau) ** 2; // mau cang thap may ban cang day (toi 2,6 lan)
-  // Duong di: 9 diem dieu khien tu hat, noi bang B-spline bac 3 (gia toc lien tuc): moi may tinh ra cung mot duong tu (hat, luc). x, y theo phan san, x ngoai 0..1 la ngoai man
+  // Duong di tu (hat, luc): may nao cung ra cung mot cho o cung thoi diem. x, y theo phan san, x ngoai 0..1 la ngoai man.
+  // x: boi vao nhanh (toi da 1,8 giay), luot cham qua san (luc rap luc tha), roi phong ra: ngoai man rat ngan, trong man gan het thoi gian o san.
+  // nua: nua be ngang boss theo phan be ngang san (may ve tu do theo co man) de luc dau va cuoi duong boss nam han ngoai man; y: B-spline bac 3 qua 9 diem tu hat
   const bam = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
-  function duong(hat, u, dat) {
-    const c = bam(hat) < .5 ? 1 : -1, N = 9, D = i => { const k = (i - 1) / (N - 3), r = bam(hat * 3.1 + i * 7.7), q = bam(hat * 5.3 + i * 11.9); return [c > 0 ? -.45 + 1.9 * k + (i > 1 && i < N - 2 ? (r - .5) * .2 : 0) : 1.45 - 1.9 * k + (i > 1 && i < N - 2 ? (r - .5) * .2 : 0), dat ? .58 + q * .2 : .24 + q * .48]; };
-    const s = Math.max(0, Math.min(.99999, u)) * (N - 3), i = Math.floor(s), t = s - i, B = [(1 - t) ** 3 / 6, (3 * t ** 3 - 6 * t * t + 4) / 6, (-3 * t ** 3 + 3 * t * t + 3 * t + 1) / 6, t ** 3 / 6], V = [-((1 - t) ** 2) / 2, (3 * t * t - 4 * t) / 2, (-3 * t * t + 2 * t + 1) / 2, t * t / 2];
-    let x = 0, y = 0, vx = 0, vy = 0; for (let k = 0; k < 4; k++) { const [a, b] = D(i + k); x += a * B[k]; y += b * B[k]; vx += a * V[k]; vy += b * V[k]; } return { x, y, vx: vx * (N - 3), vy: vy * (N - 3) };
+  const MEP = .14;
+  function duong(hat, u, dat, nua = .3, dai = 20000) {
+    const c = bam(hat) < .5 ? 1 : -1, N = 9, D = i => { const q = bam(hat * 5.3 + i * 11.9); return dat ? .58 + q * .2 : .24 + q * .48; };
+    const v = Math.max(0, Math.min(1, u)), e = Math.min(.25, 1800 / dai), ra = MEP + nua + .03, w = 6 * Math.PI, pha = bam(hat * 2.7) < .5 ? 1 : -1;
+    let x = MEP + (1 - 2 * MEP) * (v + pha * .4 * Math.sin(w * v) / w), vx = (1 - 2 * MEP) * (1 + pha * .4 * Math.cos(w * v));
+    const q = v < e ? 1 - v / e : v > 1 - e ? 1 - (1 - v) / e : 0, h = v < e ? -1 : 1; x += h * ra * q ** 3; vx += 3 * ra * q * q / e;
+    const s = Math.min(.99999, v) * (N - 3), i = Math.floor(s), t = s - i, B = [(1 - t) ** 3 / 6, (3 * t ** 3 - 6 * t * t + 4) / 6, (-3 * t ** 3 + 3 * t * t + 3 * t + 1) / 6, t ** 3 / 6], V = [-((1 - t) ** 2) / 2, (3 * t * t - 4 * t) / 2, (-3 * t * t + 2 * t + 1) / 2, t * t / 2];
+    let y = 0, vy = 0; for (let k = 0; k < 4; k++) { y += D(i + k) * B[k]; vy += D(i + k) * V[k]; }
+    return { x: c > 0 ? x : 1 - x, y, vx: c * vx, vy: vy * (N - 3) };
   }
 
   // loai: [{ id, m, dat }] ; rnd01: nguon ngau nhien cua may chu ; phat(ten, goi): gui cho moi nguoi trong phong
@@ -26,7 +33,7 @@
     const goi = b => ({ cid: b.cid, id: b.f.id, mau: +mau(b).toFixed(4), lan: b.lan, ...b.luot });
     function vao(b, t) { // vao san: con song thi giu nguyen L (mau cu), chet roi thi con moi, mau day
       if (!b.song) { b.cid = cidMoi ? cidMoi() : ++so; b.L = 0; b.song = true; b.lan = 0; } b.lan++; b.trong = true;
-      b.luot = { hat: 1 + Math.floor(rnd01() * 1e6), t0: t, dai: Math.max(9000, Math.min(Math.round((17 + 9 * rnd01()) * 1000), hetCanh + 2000 - t)) }; phat('ra', goi(b)); // cuoi dot thi ca dan roi san gan nhau, khong de mot con le loi
+      b.luot = { hat: 1 + Math.floor(rnd01() * 1e6), t0: t, dai: Math.max(7000, Math.min(Math.round((17 + 9 * rnd01()) * 1000), hetCanh - t)) }; phat('ra', goi(b)); // cuoi dot thi ca dan roi san gan nhau, dot sau vao ngay
     }
     function chet(b, ai, t, thang = 0) {
       const con_ = mau(b), g = { cid: b.cid, id: b.f.id, ai, thang, mau: +con_.toFixed(4), chiMang: con_ >= CHI_MANG, hat: b.luot.hat % 997, luc: t + 220 }; // luc: moi may no va vo man hinh dung cung thoi diem
@@ -42,14 +49,15 @@
         const ten = 'Máy ' + (1 + Math.floor(rnd01() * soMay())); ghiSt(ten, r * b.f.m / .955 * mucMay, 1);
         if (rnd01() < 1 - Math.exp(-r)) chet(b, { may: 1, ten }, t);
       }
-      const tren = con.filter(dangSan), moi = Math.max(0, ...tren.map(b => b.luot.t0));
-      const som = tren.filter(b => t - b.luot.t0 < b.luot.dai * .6).length; // con chua sap roi san
-      if (tren.length < san + 1 && som < san && (!tren.length || t - moi > (som < 2 ? 900 : 2000))) { // uu tien con dang mat mau quay lai de thay thanh mau duoc giu
-        // Mot dot (60 toi 90 giay) chi co boss cung canh nen: xe tang khong ra giua day bien. Het dot thi doi san trong roi moi doi canh
-        const cg = b => b.f.nen ?? '', san_ = con.filter(b => !b.trong && t >= b.hen); if (canh === null || (!tren.length && (t > hetCanh || !san_.some(b => cg(b) === canh)))) { const K = [...new Set(san_.map(cg))], L_ = K.filter(k => k !== canh); if (K.length) { canh = (L_.length ? L_ : K)[Math.floor(rnd01() * (L_.length || K.length))]; hetCanh = t + 60000 + rnd01() * 30000; } }
-        let ds = t > hetCanh - 7000 ? [] : san_.filter(b => cg(b) === canh);
-        // San thua (duoi 2 con con lau moi roi): canh it boss thi goi lai som, khong doi het gio nghi (roi san it nhat 3 giay). Chi doi lich ra san, khong dung toi xac suat
-        if (!ds.length && som < 2 && t <= hetCanh - 7000) ds = con.filter(b => !b.trong && cg(b) === canh && t - (b.di ?? -1e9) >= 3000);
+      // San luon du nguoi nhin: "ben" = con con o san hon CHUYEN ms. Con moi boi vao truoc khi con cu boi ra; toi da 4 con tren san; con moi cach con truoc 0,3 giay (duoi 2 con ben thi khong cho)
+      const tren = con.filter(dangSan), moi = Math.max(0, ...tren.map(b => b.luot.t0)), ben = tren.filter(b => b.luot.t0 + b.luot.dai - t > CHUYEN).length;
+      if (ben < san && tren.length < san + 1 && (ben < 2 || t - moi > 300)) { // uu tien con dang mat mau quay lai de thay thanh mau duoc giu
+        // Mot dot (60 toi 90 giay) chi co boss cung canh nen: xe tang khong ra giua day bien. Gan het dot thi goi dot canh moi vao trong luc dot cu boi ra
+        const cg = b => b.f.nen ?? '', cho = con.filter(b => !b.trong && t >= b.hen);
+        if (canh === null || t > hetCanh - CHUYEN) { const K = [...new Set(cho.map(cg))].filter(k => k !== canh); if (K.length) { canh = K[Math.floor(rnd01() * K.length)]; hetCanh = t + 60000 + rnd01() * 30000; } else if (canh !== null) hetCanh = t + 60000 + rnd01() * 30000; }
+        let ds = cho.filter(b => cg(b) === canh);
+        // San thua (chua du 3 con ben): canh it boss thi goi lai som, khong doi het gio nghi (roi san it nhat 1,5 giay). Chi doi lich ra san, khong dung toi xac suat
+        if (!ds.length && ben < san) ds = con.filter(b => !b.trong && cg(b) === canh && t - (b.di ?? -1e9) >= 1500);
         const W = b => (b.song ? 3 : 1) * 30 / Math.sqrt(b.f.m); let r = rnd01() * ds.reduce((s, b) => s + W(b), 0); const b = ds.find(x => (r -= W(x)) <= 0) ?? ds[0]; if (b) vao(b, t);
       }
       if (t >= henMau) { henMau = t + 250; const ds = con.filter(dangSan).map(b => [b.cid, +mau(b).toFixed(4)]); if (ds.length) phat('mau', ds); }

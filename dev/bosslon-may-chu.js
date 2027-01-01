@@ -41,7 +41,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
   const phongs = new Map(), sanhs = require('../choi.js').hopLuat('LU_SANH.map(s => ({ id: s.id, muc: s.muc[0], ds: [...s.muc] }))');
   const daChet = new Map(); // cid -> { ca, ds: muc dan cua phong }
   const ghiChet = (cid, ca, ds) => { daChet.set(cid, { ca, ds }); if (daChet.size > NHO_CHET) daChet.delete(daChet.keys().next().value); };
-  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, nen: f.canh === 'vang' ? 'lua' : f.canh })); // canh vang chi co 2 boss: gop dot voi canh lua cho san khong thua
+  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, nen: f.canh === 'vang' || f.canh === 'tuyet' ? 'lua' : f.canh })); // canh vang (2 boss) va tuyet (3 boss) it con: gop dot voi canh lua cho san khong thua
   const goi = (ten, d) => `event: ${ten}\ndata: ${JSON.stringify(d)}\n\n`;
   const ghi = (k, chu) => { if (k.res.writableEnded || k.res.destroyed) return; if (k.res.writableLength > 1e6) return void k.res.destroy(); k.res.write(chu); }; // may nghe qua cham: ngat, noi lai se nhan 'chup'
   function lay(id) {

@@ -65,12 +65,12 @@
   };
   // co: be ngang boss so voi be ngang san dien thoai; chu de nen; lat: quay mat theo huong boi (hinh goc quay sang trai); dat: xe, coc di thap va it nhap nho
   const KIEU = {
-    bachtuoc: { co: .42, nen: 'bien', lat: 1 }, phuong: { co: .48, nen: 'lua', lat: 1 }, tauxanh: { co: .66, nen: 'tran', lat: 1 }, xetang: { co: .58, nen: 'tran', lat: 1, dat: 1 },
+    bachtuoc: { co: .42, nen: 'bien', lat: 1 }, phuong: { co: .48, nen: 'lua', lat: 1, am: 1 }, tauxanh: { co: .66, nen: 'tran', lat: 1 }, xetang: { co: .58, nen: 'tran', lat: 1, dat: 1 },
     tauxanh2: { co: .7, nen: 'tran', lat: 1 }, rongbien: { co: .84, nen: 'bien', lat: 1 }, huyenquy: { co: .66, nen: 'bien', lat: 1 }, nganho: { co: .68, nen: 'tuyet', lat: 1 },
-    cocvang: { co: .86, nen: 'vang', lat: 1, dat: 1 }, hoanglong: { co: .84, nen: 'vang', lat: 1 }, canhatang: { co: .9, nen: 'bien', lat: 1 },
+    cocvang: { co: .86, nen: 'vang', lat: 1, dat: 1, am: 1 }, hoanglong: { co: .84, nen: 'vang', lat: 1, am: 1 }, canhatang: { co: .9, nen: 'bien', lat: 1 },
     // 9 boss moi: chi ve bang luoi (dev/boss-gl.js), chua co luoi thi anh tinh
-    mapmay: { co: .74, nen: 'bien' }, longden: { co: .58, nen: 'bien' }, xedo: { co: .74, nen: 'tran', dat: 1 }, tre: { co: .6, nen: 'tuyet' }, tiemkich: { co: .6, nen: 'tran' },
-    bangphuong: { co: .62, nen: 'tuyet' }, phaodai: { co: .8, nen: 'tran', bong: 1 }, kimphuong: { co: .7, nen: 'lua' }, xeden: { co: .72, nen: 'tran', dat: 1 },
+    mapmay: { co: .74, nen: 'bien' }, longden: { co: .58, nen: 'bien' }, xedo: { co: .74, nen: 'tran', dat: 1, am: 1 }, tre: { co: .6, nen: 'tuyet', toi: 'tuyet' }, tiemkich: { co: .6, nen: 'tran' },
+    bangphuong: { co: .62, nen: 'tuyet' }, phaodai: { co: .8, nen: 'tran', bong: 1 }, kimphuong: { co: .7, nen: 'lua', am: 1 }, xeden: { co: .72, nen: 'tran', dat: 1 },
   };
   const loaiCua = id => BOSS_BANG.find(f => f.id === id);
   const tenCua = f => f.id.slice(4);
@@ -199,12 +199,12 @@
     function diChuyen(b, dt) {
       const B = window.PHONG_BOSS, tre = ky.bang.con > 0 && !b.chet;
       b.lech = tre ? b.lech + dt * 940 : Math.max(0, b.lech - dt * 700); // dong bang chi lam cham hinh tren may nay, het thi duoi kip
-      const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat);
       const dai = DAI[b.ten], g = b.gl, ti = g ? g.M.h / g.M.w : dai ? dai.di[3] / dai.di[2] : .75;
       b.rong = Math.min(g || !dai ? R * b.K.co * (W > H ? (b.K.dat ? .66 : .78) : 1) : R * b.K.co * (W > H ? .82 : 1), (H - coSung()) * .8 / ti); b.cao = b.rong * ti;
+      const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, b.rong / 2 / W, b.dai); // duong tinh theo co boss tren man nay
       const tren = H * .09 + b.cao * .5, duoi = H - R * .2 - b.cao * .42;
       b.x = D.x * W; b.y = b.K.dat ? H - R * .2 - b.cao * .46 - (.78 - D.y) * H * .25 : tren + (D.y - .24) / .48 * Math.max(20, duoi - tren);
-      b.vx = D.vx * 1000 / b.dai / .08; b.vy = D.vy * 1000 / b.dai / .09;
+      b.vx = D.vx * 1000 / b.dai / .036; b.vy = D.vy * 1000 / b.dai / .09;
       const huong = D.vx > 0 ? 1 : -1; b.mat ||= huong; b.mat += kep(huong - b.mat, -dt * 3.5, dt * 3.5);
       const d = Math.min(dt, .034); // lo xo lui khi trung don (boss ve bang dai khung): chi cong them vao duong di, khong bao gio dung boi
       b.lvx += (-b.lx * 120 - b.lvx * 11) * d; b.lx = kep(b.lx + b.lvx * d, -22, 22); b.lvy += (-b.ly * 120 - b.lvy * 11) * d; b.ly = kep(b.ly + b.lvy * d, -18, 18);
@@ -355,7 +355,7 @@
       }
       if (toi) { xu = xu.filter(q => !q.het); window.sfx?.('chip'); o.hud(); }
       if (dem.tong) { dem.hien = Math.min(dem.tong, dem.hien + Math.max((dem.tong - dem.hien) * dt * 10, dt * 60)); if (!xu.length && dem.hien === dem.tong && (dem.tat += dt) > 2.5) dem = { tong: 0, hien: 0, tat: 0 }; }
-      const lon = [...bos.values()].filter(b => !b.chet).sort((a, b) => b.K.co - a.K.co)[0]; if (lon) datNen(lon.K.nen); else if (!nenTen) datNen('bien');
+      const lon = [...bos.values()].filter(b => !b.chet).sort((a, b) => (b.t0 + b.dai - nay > 3500) - (a.t0 + a.dai - nay > 3500) || b.K.co - a.K.co)[0]; if (lon) datNen(lon.K.nen); else if (!nenTen) datNen('bien');
       nenMo = Math.min(1, nenMo + dt * 1.8);
       donLuoi();
     }
@@ -380,7 +380,11 @@
       if (b.K.dat && !b.chet?.no) M.anh(M.cham, [0, 0, 64, 64], x, y + b.cao * .36, b.rong * 1.1, b.cao * .5, 0, .75, false, 0); // bong tiep dat
       if (b.K.bong && !b.chet?.no) M.anh(M.cham, [0, 0, 64, 64], x + b.rong * .06, H - R * .13, b.rong * .85, b.rong * .16, 0, .5, false, 0); // bay cao: bong nam duoi dat
       if (ky.bang.con > 0 && !b.chet) M.anh(M.cham, [0, 0, 64, 64], x, y, b.rong * 1.15, b.cao * 1.15, 0, .35, true, 0xffc85a);
-      if (b.gl) { Object.assign(b.gl, { x, y, rong: b.rong }); b.gl.ve(); return; }
+      // Boss tong am (lua, vang) tren nen lua/vang bi chim: quang toi sau lung va (may ve luoi) vien sang lanh; khong doi hinh goc
+      const am = b.K.am && (nenTen === 'lua' || nenTen === 'vang') && !b.chet;
+      const toi = am ? .72 : b.K.toi === nenTen && !b.chet ? .45 : 0; // Ca Tre trong suot tren nen tuyet trang: chi can quang toi
+      if (toi) M.anh(M.cham, [0, 0, 64, 64], x, y, b.rong * 1.35, b.cao * 1.4, 0, toi, false, 0);
+      if (b.gl) { Object.assign(b.gl, { x, y, rong: b.rong, vien: am ? 1 : 0 }); b.gl.ve(); return; }
       const dai = DAI[b.ten], lat = -(Math.abs(b.mat) < .12 ? (b.mat < 0 ? -.12 : .12) : b.mat), nghieng = kep(b.vy, -1, 1) * .12 * -lat * (b.K.dat ? .2 : 1);
       const bx = x + b.lx, by = y + b.ly, a = b.chet ? kep(1.3 - b.het, 0, 1) : 1;
       if (!dai) { const h = tex[b.urls?.[0]]?.t; if (h) { const tho = 1 + Math.sin(b.t * 2.2) * .02; M.anh(h, [0, 0, h.w, h.h], bx, by + Math.sin(b.t * 1.7) * b.cao * .025, b.rong * lat, b.rong * h.h / h.w * tho, nghieng, a); if (b.loe > 0) M.anh(h, [0, 0, h.w, h.h], bx, by, b.rong * lat, b.rong * h.h / h.w, nghieng, b.loe * .6, true); } return; }
