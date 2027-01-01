@@ -54,7 +54,7 @@
 .tile .play:is([data-game=khongchien],[data-game=thietgiap],[data-game=bosslon],[data-game=xathan])>b:not(#_){transform:skewX(-9deg)}
 
 /* ===== 3. Ten tro dau man choi ===== */
-#dlg[class*=g-] :is(#body>h2,#body>div>h2,.bn-tren>h2,.rh-tren>h2):not(#_){font-family:var(--ov-p),'Baloo 2',sans-serif;font-weight:800;font-style:normal;text-transform:none;letter-spacing:var(--ov-g);padding:.26em .2em .1em;background:var(--ov-m);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 var(--ov-v)) drop-shadow(0 2px 2px #000);transform:rotate(-2deg);line-height:1.15}
+#dlg[class*=g-] :is(#body>h2,#body>div>h2,.bn-tren>h2,.rh-tren>h2,.skf-tren>h2):not(#_){font-family:var(--ov-p),'Baloo 2',sans-serif;font-weight:800;font-style:normal;text-transform:none;letter-spacing:var(--ov-g);padding:.26em .2em .1em;background:var(--ov-m);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 var(--ov-v)) drop-shadow(0 2px 2px #000);transform:rotate(-2deg);line-height:1.15}
 
 #dlg.g-longho #body .rh-tren>h2:not(#_){font-size:30px;line-height:1.05;padding:.16em .2em .06em}
 /* man chon phong, muc cuoc (dev/phongcuoc-web.js) */

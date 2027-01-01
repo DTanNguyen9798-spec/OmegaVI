@@ -83,7 +83,7 @@
     for (const e of goc.querySelectorAll(CAN)) if (!thanh.contains(e)) { const r = hopCua(e); if (r && r.bottom > 0 && r.top < innerHeight) ds.push(r); }
     const W = thanh.offsetWidth, H = thanh.offsetHeight, le = 4;
     const ngang = [(innerWidth - W) / 2, 6, innerWidth - W - 6, (innerWidth - W) / 4, (innerWidth - W) * .75];
-    const trong = (x, y) => !ds.some(r => x < r.right + 2 && x + W > r.left - 2 && y < r.bottom + 2 && y + H > r.top - 2);
+    const trong = (x, y) => !ds.some(r => x < r.right + 2 && x + W > r.left - 2 && y < r.bottom + 6 && y + H > r.top - 6);
     // Cho dang dung con trong thi giu nguyen, khong nhay
     if (thanh.style.top && trong(parseFloat(thanh.style.left), parseFloat(thanh.style.top))) return;
     let cho = null;

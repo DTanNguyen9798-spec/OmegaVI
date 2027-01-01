@@ -23,6 +23,24 @@
   // O moi vao ban: chu moi va logo, khong hinh nguoi (chu du an bao bo)
   chao.innerHTML = '<p class="sm-loi"></p><button type="button" class="sm-logo" data-game="luoi" aria-label="Mẻ Lưới Đầy"><img src="dev/chuga/logo-me-luoi.webp" alt="" draggable="false"></button>';
   chao.querySelector('.sm-loi').textContent = MOI;
+  // Khung moi vao ban tren may tinh: luan phien hinh cac tro co san (khong co nguoi), bam la mo dung tro. Hinh chi nap khi toi luot
+  const KHOE = [['longho', 'dev/rongho/rong.webp'], ['bosslon', 'dev/boss/o-bosslon.webp'], ['xathan', 'dev/chuga/linh-phuong.webp'], ['vucsau', 'dev/chuga/ca-nha-tang.webp'], ['longhoni', 'dev/rongho/ho.webp']];
+  const khoe = tao('button', 'sm-khoe'), hinhKhoe = tao('img'), chuKhoe = tao('b'), cham = tao('span', 'sm-cham');
+  khoe.type = 'button'; hinhKhoe.alt = ''; hinhKhoe.draggable = false; cham.append(...KHOE.map(() => tao('i'))); khoe.append(hinhKhoe, chuKhoe, cham); chao.append(khoe);
+  let soKhoe = 0, dongHo = 0;
+  function veKhoe(k) {
+    const [id, anh] = KHOE[soKhoe = k % KHOE.length], ten = GAMES.find(g => g.id === id)?.name || id;
+    khoe.dataset.game = id; khoe.setAttribute('aria-label', ten); chuKhoe.textContent = ten; hinhKhoe.src = anh;
+    [...cham.children].forEach((c, i) => c.classList.toggle('on', i === soKhoe));
+  }
+  // Muc Nhe, giam chuyen dong: dung yen o hinh dau. Khuat man, dang mo tro, tab an: khong doi
+  setInterval(() => {
+    const dh = document.documentElement.dataset.dohoa || 'cao';
+    if (dh === 'nhe' || w.calm || document.hidden || document.getElementById('dlg').open || !khoe.offsetParent || ++dongHo % (dh === 'cao' ? 1 : 2)) return;
+    veKhoe(soKhoe + 1);
+    hinhKhoe.animate?.([{ opacity: 0, transform: 'translateY(14px) scale(.86)' }, { opacity: 1, transform: 'translateY(-4px) scale(1.04)', offset: .6 }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'ease-out' });
+  }, 4200);
+  veKhoe(0);
   const LOAI = { all: '✦', dice: '⚄', card: '♠', reel: '7', table: '◎', fun: '★' };
   cot.setAttribute('role', 'group'); cot.setAttribute('aria-label', 'Thể loại');
   for (const [k, ten] of Object.entries(CATS)) { const b = nut('sm-loai', '', { cat: k }); b.append(tao('i', '', LOAI[k]), tao('span', '', ten)); cot.append(b); }

@@ -16,7 +16,10 @@
 /* Cau goi y cach trung cua khe quay va moi doan .rule nam thang duoi ban ca: khong de duoi ban o ban DEV */
 #dlg #body .tq-cau,
 #dlg.lu-tro #body>.rule{display:none!important}
-#dlg .nl-noi .tq-cau span{display:block;visibility:visible}
+#dlg .nl-noi .tq-cau{display:block}
+#dlg .nl-noi .tq-cau span{display:block;grid-area:auto;visibility:visible}
+#dlg .nl-noi .bn-luat>summary{display:none}
+#dlg .nl-noi .bn-luat .rule{position:static;inset:auto;width:auto;max-height:none;padding:0;border:0;background:none;box-shadow:none;transform:none}
 #dlg .lu-cam .nl-lu p{margin:6px 0 0;font-size:12.5px;line-height:1.4}
 
 /* Icon nho ngay duoi nut dong o goc tren ben phai (khong trung nut Nổ hũ, Thử kết quả o goc tren) */

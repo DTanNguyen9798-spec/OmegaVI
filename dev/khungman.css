@@ -178,3 +178,6 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
 @media(orientation:portrait) and (max-width:600px){#dlg.bc-vong:is(.g-loto,.g-duathu):not(#_){padding-top:46px}}
 /* Boss Lớn: nút Xem thử không đè ô Chip */
 @media(max-width:600px){#dlg.bsl-dlg .bsl-hud:not(#_){margin:0 38px 0 50px;flex-wrap:wrap;row-gap:2px;gap:2px}#dlg.bsl-dlg .bsl-hud:not(#_) span{padding:0 5px}}
+/* Khe quay màn ngang: nút Luật cùng chỗ và cùng kiểu với các trò khác (góc phải trên, dưới nút đóng) */
+@media(min-width:900px) and (min-height:501px){html #dlg.skf.skf.skf .skf-mo:not(#_){left:auto;bottom:auto;right:12px;top:56px;width:32px;height:32px;border:2px solid #e0b25c;background:radial-gradient(circle at 35% 30%,#6a2236,#1c0710);font:italic 900 19px/1 Georgia,serif;font-size:0;z-index:40}
+html #dlg.skf.skf.skf .skf-mo:not(#_)::after{content:'i';font:900 18px/1 Georgia,serif;color:#ffe3a0}}
