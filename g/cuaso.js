@@ -9,7 +9,7 @@
   let nguon = null;
   const tao = (cha, cls, html) => { let e = cha.querySelector(':scope>.' + cls); if (!e) { e = document.createElement('span'); e.className = cls; e.innerHTML = html; cha.append(e); } return e; };
   // Chi ghi khi doi (ghi lai y nguyen cung lam cac bo theo doi DOM chay); doi so thi nhay mot cai
-  const ghi = (e, t) => { if (!e || e.textContent === t) return; const cu = e.textContent; e.textContent = t; if (cu) e.animate?.([{ filter: 'brightness(2)', transform: 'translateY(2px)' }, { filter: 'none', transform: 'none' }], 260); };
+  const ghi = (e, t) => { if (!e || e.textContent === t) return; const cu = e.textContent; e.textContent = t; if (cu/*{DEV*/ && !document.documentElement.classList.contains('sm')/*LIVE:}*/) e.animate?.([{ filter: 'brightness(2)', transform: 'translateY(2px)' }, { filter: 'none', transform: 'none' }], 260); };
   const so = (goc, d, cua) => {
     for (const [k] of cua) {
       const [tong, nguoi] = d.cua[k] ?? [];
@@ -28,7 +28,7 @@
       : `<span class="cs-dau">${nguoi(cua[0][0])}${giua}${nguoi(cua[1][0])}</span>${cua.map(c => `<span class="cs-h cs-k-${c[0]}">${o(c)}</span>`).join('')}`;
     for (const nut of document.querySelectorAll(`.tile>.play[data-game="${tro}"]`)) {
       const e = tao(nut, 'cs-o', html);
-      e.dataset.tro = tro;
+      if (e.dataset.tro !== tro) e.dataset.tro = tro;
       so(e, d, cua);
       ghi(e.querySelector('.cs-gio'), d.con === null ? 'Đang mở' : d.con + 's');
       const ca = e.querySelector('.cs-ca');
@@ -58,6 +58,7 @@
   if (window.MutationObserver && goc.every(e => e instanceof Node)) {
     const mo = new MutationObserver(ve);
     goc.forEach(e => mo.observe(e, { childList: true }));
-    setInterval(() => { if (nguon && !document.hidden) ve(); }, 700);
+    let lan = 0; // do hoa Nhe: ghi lai so 2,1 giay mot lan cho may yeu do phai tinh lai style
+    setInterval(() => { if (nguon && !document.hidden && (document.documentElement.dataset.dohoa !== 'nhe' || ++lan % 3 === 0)) ve(); }, 700);
   }
 })();

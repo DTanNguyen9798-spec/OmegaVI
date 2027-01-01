@@ -26,11 +26,13 @@
   };
   const sanh = bien(), trong = bien();
   $('lobby')?.before(sanh); $('body')?.before(trong);
+  let lanSanh = -1e4;
   function ve() {
-    const dlg = $('dlg'), tro = dlg?.open && /(?:^| )g-(\w+)/.exec(dlg.className)?.[1];
+    const dlg = $('dlg'); if (!dlg?.open) { if (performance.now() - lanSanh < 980) return; lanSanh = performance.now(); } // sanh: doi so moi giay mot lan cho may nhe viec
+    const tro = dlg?.open && /(?:^| )g-(\w+)/.exec(dlg.className)?.[1];
     const cho = dlg?.open && $('skfHu'); // khung tro quay man ngang (dev/slotkhung.js) danh san cho cho hu; #body ve lai thi cho cu mat, gan lai
     if (cho) { if (trong.parentNode !== cho) cho.append(trong); } else if (trong.parentNode !== dlg) $('body')?.before(trong);
-    sanh.hidden = !cai.hu; trong.hidden = !cai.hu || !TRO_HU.includes(tro);
+    for (const [e, an] of [[sanh, !cai.hu], [trong, !cai.hu || !TRO_HU.includes(tro)]]) if (e.hidden !== an) e.hidden = an; // chi ghi khi doi
     if (document.hidden || !cai.hu) return;
     const chu = fmt(huSo());
     for (const e of [sanh, trong]) if (!e.hidden) e.lastChild.textContent = chu;

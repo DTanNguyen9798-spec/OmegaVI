@@ -75,7 +75,7 @@ function dongGoi(ra) {
   chep('dev/chuga.js'); chep('dev/chuga.css'); ghi('dev/chuga/khung-hu.webp', fs.readFileSync(path.join(ROOT, 'dev/chuga/khung-hu.webp'))); for (const f of ['bach-tuoc', 'ca-nha-tang', 'chia-aodai', 'chia-do', 'coc-vang', 'logo-me-luoi']) ghi(`dev/chuga/${f}.webp`, fs.readFileSync(path.join(ROOT, `assets/generated/chuga/${f}.webp`))); // hinh chu du an gui
   for (const f of ['khung-jackpot', 'ban-ni']) ghi(`dev/chuga/${f}.webp`, fs.readFileSync(path.join(ROOT, `dev/chuga/${f}.webp`)));
   for (const [f, goc] of [['chia-ghe-do', 'co-gai-ghe-do'], ['bach-tuoc-lon', 'bach-tuoc-lon'], ['coc-vang-lon', 'coc-vang-lon'], ['chia-ao-do', 'co-gai-ao-do'], ['chia-vay-do', 'co-gai-vay-do'], ['linh-quy', 'huyen-quy'], ['linh-ho', 'ngan-ho'], ['linh-rong', 'hoang-long'], ['linh-phuong', 'phuong-bay'], ['linh-phuong-dung', 'phuong-dung']]) ghi(`dev/chuga/${f}.webp`, fs.readFileSync(path.join(ROOT, `assets/generated/chuga/linh/${goc}.webp`)));
-  chep('dev/khungman.css'); // khung man: phu kin man may tinh, khong de; nap sau cung
+  chep('dev/khungdoc.js'); trang = sua(trang, '<head>', '<head><script src="dev/khungdoc.js"></script>'); chep('dev/khungman.css'); // khung man: phu kin man may tinh, khong de; nap sau cung
   for (const f of fs.readdirSync(path.join(ROOT, 'assets/generated/chuga/ban'))) ghi(`dev/chuga/ban/${f}`, fs.readFileSync(path.join(ROOT, 'assets/generated/chuga/ban', f))); // hinh dai dien ban (dev/phongcuoc-web.js)
   chep('dev/sanhmoi.js'); chep('dev/sanhmoi.css'); // sanh chinh kieu moi, nap sau chuga.js
   ghi('dev/luat-goi.js', luatGoi());

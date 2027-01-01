@@ -332,6 +332,14 @@ Tự động (Vừa)|Automático (Médio)
 Tự động (Nhẹ)|Automático (Baixo)
 Cao|Alto
 Nhẹ|Baixo
+Rất nhẹ|Muito baixo
+Tự động (Rất nhẹ)|Automático (muito baixo)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Seu aparelho está travando, então os gráficos foram reduzidos para Médio.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Seu aparelho está travando, então os gráficos foram reduzidos para Baixo.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Seu aparelho está travando, então os gráficos foram reduzidos para Muito baixo.
+Có thể chỉnh ở mục Đồ hoạ.|Você pode mudar em Gráficos.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Seu navegador está desenhando por software, os jogos podem travar.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Ative a "aceleração de hardware" nas configurações do navegador (Chrome: Configurações, Sistema) e abra de novo.
 Ngôn ngữ|Idioma
 Trò này đang tạm đóng.|Este jogo está fechado por enquanto.
 Trò này đang được làm, sẽ mở sau.|Este jogo ainda está sendo feito.

@@ -488,7 +488,9 @@ function ssVong(c, x, y, r, p, mau) { // song gam lan ra
 const ssNhip = (t, chu, tu, dai) => { const p = (t % chu - tu) / dai; return p > 0 && p < 1 ? p : 0; };
 // O sanh tro dat cua co dai so (g/cuaso.js): ten len dinh, dai so che day, hinh phai thu vao khoang giua
 const ssDai = s => !s.rong && !!s.cv.closest?.('.play')?.querySelector(':scope>.cs-o');
-function ssVat(s, id) {
+/*{DEV*/// o tro ca sanh DEV: mot hinh chinh la ca chu du an gui, dai 30 khung that (6 cot x 5 hang) o cadev/lop
+const SS_CADEV = { luoi: 'cduoiquat', vucsau: 'clongden', sanquai: 'cmapmay', bangcuc: 'ctre', longcung: 'ckimlong' };
+/*LIVE:}*/function ssVat(s, id) {
   const c = s.c, v = SS_VAT[id], t = s.t, rong = s.rong;
   let d = s.H * 1.06, x0 = s.cx - d / 2, y0 = rong ? -s.H * (id === 'taixiu' || id === 'baucua' || id === 'xocdia' ? 0 : .03) : 0, tx = s.cx, ty = y0 + d * .41;
   if (!rong) { // o sanh: phong vat cho gan kin cho trong
@@ -531,7 +533,10 @@ function ssVat(s, id) {
     ve('bat', -.06 * up + Math.sin(t * 34) * .035 * rung, .2 * up - Math.abs(Math.sin(t * 17)) * .05 * rung, 1 + .12 * up, .22 * (1 - up) + Math.sin(t * 27) * .1 * rung);
     ssSang(c, x0 + d * .5, y0 + d * .52, d * .34, '#fff0b0', .28 * (1 - up) * ssTron(u, 1.3, .2) * (1 - ssTron(u, 1.8, .8)));
     no(ssNhip(t, 4, 1.45, 1.1), .5, .46, .3, 5);
-  } else if (v.bot) { // con thu: tho, roi lao toi gam
+  /*{DEV*/} else if (SS_CADEV[id]) { // mot vong boi 30 khung trong 2 giay
+    const i = ssImg('cadev/' + SS_CADEV[id]), k = Math.floor(t * 15) % 30;
+    if (i) { const w = i.width / 6, h = i.height / 5, cao = d * Math.min(1.14 / w, .82 / h); c.drawImage(i, k % 6 * w, Math.floor(k / 6) * h, w, h, tx - w * cao / 2, ty + Math.sin(t * 2.1) * d * .015 - h * cao / 2, w * cao, h * cao); }
+  /*LIVE:}*/} else if (v.bot) { // con thu: tho, roi lao toi gam
     const p = ssNhip(t, 3.4, 2.3, .75), lao = Math.sin(p * Math.PI), rung = lao * .012;
     ssVong(c, tx, ty + d * .05, d * .55, ssNhip(t, 3.4, 2.45, .8), v.hat);
     ve('chu', Math.sin(t * 77) * rung, Math.sin(t * 1.9) * .022 + Math.cos(t * 63) * rung, 1.01 + .045 * Math.sin(t * 2.1) + .15 * lao, Math.sin(t * 1.3) * .035, () => {
@@ -794,7 +799,25 @@ function ssDauThu(s, loai, x, y, h, lech) { // mot dau thu quay ra ngoai: tho ph
   }
   c.restore();
 }
-function ssLongHo(s) { // o sanh va bang quang cao: rong vang va ho bac lech cheo, quay lung vao nhau (khong dau dau), bang them hai la bai
+/*{DEV*/// sanh DEV: logo dong chu du an tu lam (nguon/sanh_rhlogo.py), chi tai khi canh duoc ve (o, bang dang thay). longhoni: tro Long Ho Dai Chien (chua co ma tro thi khong ai goi)
+const SS_LOGO = { longho: ['cadev/sanh_rh', 5, 15, 1, 10, '#1a0a08', '#6a2412'], longhoni: ['cadev/sanh_rhni', 4, 12, 336 / 252, 9, '#06221e', '#1c7a64'] };
+function ssLogo(s) {
+  const c = s.c, [tep, cot, n, ti, toc, toi, sang] = SS_LOGO[s.id], W = s.W, H = s.H, r = s.rong, x = r ? s.B.x + s.B.w * .62 : W / 2;
+  ssNen(s, 'logo' + s.id, k => { const g = k.createRadialGradient(x, H * .4, 0, x, H * .4, Math.max(W, H) * .75); g.addColorStop(0, sang); g.addColorStop(1, toi); k.fillStyle = g; k.fillRect(0, 0, W, H); });
+  if (r && s.id === 'longho' && s.t % 4.5 > 2.8) { // quang cao: 2,8 giay 15 khung, roi 1,7 giay logo lon voi hai cu cao chop
+    const u = s.t % 4.5 - 2.8, cao = (u > .6 && u < .75) || (u > .85 && u < 1.15), i = (cao && ssImg('cadev/sanh_rhqc_cao')) || ssImg('cadev/sanh_rhqc'), d = H * 1.08 * (1 + .04 * (cao ? 1 : Math.sin(s.t * 2)));
+    ssSang(c, x, H * .5, H * .9, '#ff9a20', .28 + .12 * Math.sin(s.t * 3));
+    if (i) c.drawImage(i, x - d / 2, H * .52 - d / 2, d, d);
+    if (cao) ssSang(c, x, H * .4, H * .7, '#fff3c0', .35);
+    return;
+  }
+  const i = ssImg(tep); if (!i) return;
+  const w = i.width / cot, h = w / ti, f = Math.floor(s.t * toc), k = f < n || s.id !== 'longho' ? f % n : 1 + (f - n) % (n - 1), // khung 01 toi: chi mo man mot lan
+    dai = ssDai(s);
+  const rongVe = Math.min(W * 1.1, H * (r ? 1.02 : dai ? .66 : .74) * ti), caoVe = rongVe / ti;
+  c.drawImage(i, k % cot * w, Math.floor(k / cot) * h, w, h, x - rongVe / 2, r ? (H - caoVe) / 2 : dai ? H * .01 + (H * .62 - caoVe) / 2 : H * .42 - caoVe / 2, rongVe, caoVe);
+}
+/*LIVE:}*/function ssLongHo(s) { // o sanh va bang quang cao: rong va ho (LIVE: hai dau thu quay lung vao nhau; DEV ve bang ssLogo), bang them hai la bai
   ssCanh(s, 'longho/nen', .42);
   const c = s.c, rong = s.rong, u = rong ? s.H * 1.05 : s.u, T = 3.2, v = s.t % T, n = Math.floor(s.t / T);
   const dai = ssDai(s), cx = rong ? s.B.x + s.B.w * .5 : s.cx, h = u * (rong ? .66 : dai ? .43 : .59), dx = rong ? Math.min(u * .42, s.W - cx - h * .46) : u * .2; // bang hep: khong de dau ho tran mep
@@ -881,7 +904,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     });
     ssTen_o();
   };
-  new MutationObserver(nap).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(l => { if (l.some(m => [...m.addedNodes].some(n => n.nodeType === 1))) nap(); }).observe(document.body, { childList: true, subtree: true }); // chi doi chu thi khong do lai ca sanh
   const vong = ms => {
     khung++;
     if (document.hidden || $('dlg').open) return;
@@ -889,7 +912,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     if (!ssNhe && khung % 5 === 0) { const ds = document.querySelectorAll('.anh img'); ssNhe = ssTinhDu(ds); }
     if (dung && khung % 20) return;
     if (!ssNhe) return; // mang danh cho hinh tinh truoc
-    const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
+    const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on'))/*{DEV*/ && (!window.ssLoc || ssLoc(s, ms))/*LIVE:}*/);
     const bat = performance.now();
     ds.forEach((s, i) => {
       // may yeu: chia doi so o moi khung cho khoi giat
@@ -912,7 +935,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
   DH.khiDoi(() => { for (const s of san.values()) s.W = 0; ssTen_o(); });
   // phong chu toi sau (phong.js): bo la bai da ve bang phong cua may
   document.fonts?.addEventListener?.('loadingdone', () => { for (const k in SS_LA) delete SS_LA[k]; ssMoi++; for (const b of document.querySelectorAll('.tile>.play>b')) delete b.dataset.vua; ssTen_o(); });
-  DH.vong(vong, () => DH.cfg().song);
+  DH.vong(vong, () => /*{DEV*/window.ssLoc ? Math.min(15, DH.cfg().song) : /*LIVE:}*/DH.cfg().song);
 }
 // Co mang lai: bo cac hinh da tai hong de tai lai, khong thi o tro den toi khi tai lai trang
 addEventListener('online', () => {

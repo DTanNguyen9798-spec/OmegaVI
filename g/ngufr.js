@@ -332,6 +332,14 @@ Tự động (Vừa)|Automatique (Moyen)
 Tự động (Nhẹ)|Automatique (Faible)
 Cao|Élevé
 Nhẹ|Faible
+Rất nhẹ|Très faible
+Tự động (Rất nhẹ)|Automatique (très faible)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Votre appareil saccade : les graphismes sont passés à Moyen.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Votre appareil saccade : les graphismes sont passés à Faible.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Votre appareil saccade : les graphismes sont passés à Très faible.
+Có thể chỉnh ở mục Đồ hoạ.|Vous pouvez le modifier dans Graphismes.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Votre navigateur dessine en mode logiciel, les jeux peuvent saccader.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Activez l’"accélération matérielle" dans les réglages du navigateur (Chrome : Paramètres, Système) puis rouvrez.
 Ngôn ngữ|Langue
 Trò này đang tạm đóng.|Ce jeu est fermé pour le moment.
 Trò này đang được làm, sẽ mở sau.|Ce jeu est encore en préparation.

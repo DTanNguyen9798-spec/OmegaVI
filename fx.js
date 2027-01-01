@@ -27,7 +27,7 @@ function boom() {
   for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = rand(60, 190); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(.9, 1.6), t: 0, h: hue + rand(-25, 25) }); }
 }
 function frame(t) {
-  const s = still() || !DH.cfg().nen;
+  const s = still() || !DH.cfg().nen/*{DEV*/ || document.documentElement.classList.contains('sm')/*LIVE:}*/;
   // Dang mo ban choi, tab an hoac giam chuyen dong thi khong ve lai
   if (document.hidden || $('dlg').open || (s && drawn)) { prev = t; return; }
   const dt = Math.min(.05, (t - prev) / 1000); prev = t; drawn = true;

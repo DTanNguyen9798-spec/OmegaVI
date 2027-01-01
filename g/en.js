@@ -335,6 +335,14 @@ Tự động (Vừa)|Automatic (Medium)
 Tự động (Nhẹ)|Automatic (Low)
 Cao|High
 Nhẹ|Low
+Rất nhẹ|Very low
+Tự động (Rất nhẹ)|Automatic (Very low)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Your device is lagging, so graphics were lowered to Medium.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Your device is lagging, so graphics were lowered to Low.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Your device is lagging, so graphics were lowered to Very low.
+Có thể chỉnh ở mục Đồ hoạ.|You can change this under Graphics.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Your browser is drawing in software, so games may stutter.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Turn on "hardware acceleration" in your browser settings (Chrome: Settings, System) and reopen.
 Ngôn ngữ|Language
 Trò này đang tạm đóng.|This game is closed for now.
 Trò này đang được làm, sẽ mở sau.|This game is still being made.

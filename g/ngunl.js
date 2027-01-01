@@ -332,6 +332,14 @@ Tự động (Vừa)|Automatisch (Midden)
 Tự động (Nhẹ)|Automatisch (Laag)
 Cao|Hoog
 Nhẹ|Laag
+Rất nhẹ|Zeer laag
+Tự động (Rất nhẹ)|Automatisch (zeer laag)
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|Je apparaat hapert, dus de graphics zijn verlaagd naar Gemiddeld.
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|Je apparaat hapert, dus de graphics zijn verlaagd naar Laag.
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|Je apparaat hapert, dus de graphics zijn verlaagd naar Zeer laag.
+Có thể chỉnh ở mục Đồ hoạ.|Je kunt dit aanpassen bij Graphics.
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|Je browser tekent via software, dus spellen kunnen haperen.
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|Zet "hardwareversnelling" aan in de browserinstellingen (Chrome: Instellingen, Systeem) en open opnieuw.
 Ngôn ngữ|Taal
 Trò này đang tạm đóng.|Dit spel is voorlopig dicht.
 Trò này đang được làm, sẽ mở sau.|Dit spel wordt nog gemaakt.

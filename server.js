@@ -756,7 +756,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   async function handle(req, res) {
     for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
     if (dev?.csp) res.setHeader('Content-Security-Policy', HEADERS['Content-Security-Policy'] + dev.csp);
-    if (https) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+/*{DEV*/    if (dev?.nhungMinh) { res.setHeader('X-Frame-Options', 'SAMEORIGIN'); res.setHeader('Content-Security-Policy', res.getHeader('Content-Security-Policy').replace("frame-ancestors 'none'", "frame-ancestors 'self'")); } // khung doc dev/khungdoc.js: chi cung nguon
+/*LIVE:}*/    if (https) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     // Ban DEV khong hoi mat khau: yeu cau tu may khac, hay di qua duong ham, proxy ra mang thi tu choi, ke ca khi Host da doi thanh localhost
     if (dev && PT.devBiMo(req)) throw new Err(403, 'Bản DEV chỉ mở trên chính máy đang chạy nó, không cho đi qua mạng, proxy hay đường hầm.');
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');

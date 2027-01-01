@@ -20,6 +20,14 @@ test('DEV nạp sảnh mới; máy chủ LIVE và gói LIVE không có; gói DEV
   assert.ok(fs.existsSync(path.join(ra, 'dev/sanhmoi.js')) && fs.existsSync(path.join(ra, 'dev/sanhmoi.css')));
 });
 
+test('khung dọc (dev/khungdoc.js): chỉ DEV nạp và cho tự nhúng cùng nguồn; LIVE vẫn cấm nhúng', async t => {
+  const dev = await mo(t, taoDev), live = await mo(t, create), d = await fetch(dev), l = await fetch(live);
+  assert.match(await d.text(), /<head><script src="\/dev\/khungdoc\.js">/); assert.doesNotMatch(await l.text(), /khungdoc/);
+  assert.match(d.headers.get('content-security-policy'), /frame-ancestors 'self'.*frame-src 'self'/); assert.equal(d.headers.get('x-frame-options'), 'SAMEORIGIN');
+  assert.match(l.headers.get('content-security-policy'), /frame-ancestors 'none'/); assert.equal(l.headers.get('x-frame-options'), 'DENY');
+  assert.equal((await fetch(dev + 'dev/khungdoc.js')).status, 200); assert.equal((await fetch(live + 'dev/khungdoc.js')).status, 404);
+});
+
 const CHROME = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(f => { try { return f && fs.statSync(f).isFile(); } catch { return false; } });
 const nghi = ms => new Promise(r => setTimeout(r, ms));
 async function moChrome(t) {

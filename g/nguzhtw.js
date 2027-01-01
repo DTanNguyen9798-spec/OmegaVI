@@ -332,6 +332,14 @@ Tự động (Vừa)|自動(中)
 Tự động (Nhẹ)|自動(低)
 Cao|高
 Nhẹ|低
+Rất nhẹ|極低
+Tự động (Rất nhẹ)|自動（極低）
+Máy đang giật nên đã giảm đồ hoạ xuống Vừa.|裝置卡頓，畫質已降為中。
+Máy đang giật nên đã giảm đồ hoạ xuống Nhẹ.|裝置卡頓，畫質已降為低。
+Máy đang giật nên đã giảm đồ hoạ xuống Rất nhẹ.|裝置卡頓，畫質已降為極低。
+Có thể chỉnh ở mục Đồ hoạ.|可在畫質選項中調整。
+Trình duyệt đang vẽ bằng phần mềm nên game dễ giật.|瀏覽器正在用軟體繪圖，遊戲可能卡頓。
+Hãy bật "tăng tốc phần cứng" trong cài đặt trình duyệt (Chrome: Cài đặt, Hệ thống) rồi mở lại.|請在瀏覽器設定中開啟「硬體加速」（Chrome：設定、系統）後重新開啟。
 Ngôn ngữ|語言
 Trò này đang tạm đóng.|本遊戲暫時關閉。
 Trò này đang được làm, sẽ mở sau.|本遊戲仍在製作中。

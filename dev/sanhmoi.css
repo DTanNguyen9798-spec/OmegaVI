@@ -19,7 +19,7 @@ html.sm .sm-hang{display:flex;gap:8px;align-items:center;flex:none;min-width:0}
 html.sm .sm-thang{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:28px;padding:0 10px;border-radius:14px;background:#12042fd9;border:1px solid #7a4fd0;font-size:13px}
 html.sm .sm-thang>b{flex:none;color:#ffd23e;text-transform:uppercase;font-size:12px}
 html.sm .sm-dong{flex:1;overflow:hidden;min-width:0}
-html.sm .sm-chay{display:inline-flex;gap:28px;white-space:nowrap;padding-right:28px;animation:sm-chay 30s linear infinite;will-change:transform}
+html.sm .sm-chay{display:inline-flex;gap:28px;white-space:nowrap;padding-right:28px}
 html.sm .sm-tin{display:inline-flex;gap:6px;align-items:baseline;color:#e9dcff}
 html.sm .sm-tin em{font-style:normal;color:#9fe8ff}
 html.sm .sm-tin strong{color:#ffe27a}
@@ -28,11 +28,11 @@ html.sm .sm-tin small{font-size:10px;opacity:.65;border:1px solid #fff4;border-r
 /* Than: nhan vat | cot loai | bang + hu | ke tro */
 html.sm .sm-than{flex:1;min-height:0;display:grid;gap:8px;grid-template-columns:minmax(0,clamp(200px,15vw,270px)) 112px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:'chao cot noi' 'chao cot ke'}
 html.sm .sm-chao{grid-area:chao;position:relative;min-height:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1.5px solid #ffc62e88;background:radial-gradient(circle at 50% 30%,#8a35b8,#2a0a5c 70%,#12042f)}
-html.sm .sm-chao:before{content:'';position:absolute;left:50%;top:34%;width:520px;height:520px;margin:-260px;background:repeating-conic-gradient(#ffd86a22 0 8deg,#0000 8deg 22deg);animation:sm-xoay 40s linear infinite}
-html.sm .sm-loi{position:relative;z-index:2;margin:8px 8px 0;padding:4px 8px;border-radius:12px;background:#fff;color:#3a0a5c;font-weight:800;font-size:13px;text-align:center;line-height:1.2;animation:sm-noi 3.2s ease-in-out infinite}
+html.sm .sm-chao:before{content:'';position:absolute;left:50%;top:34%;width:520px;height:520px;margin:-260px;background:repeating-conic-gradient(#ffd86a22 0 8deg,#0000 8deg 22deg)}
+html.sm .sm-loi{position:relative;z-index:2;margin:8px 8px 0;padding:4px 8px;border-radius:12px;background:#fff;color:#3a0a5c;font-weight:800;font-size:13px;text-align:center;line-height:1.2}
 html.sm .sm-nguoi{position:relative;flex:1;min-height:0}
-html.sm .sm-nguoi img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:sm-tho 4.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px #000a)}
-html.sm .sm-logo{position:relative;z-index:2;flex:none;padding:0;margin:-18px auto 4px;width:min(78%,150px);background:none;border:0;cursor:pointer;animation:sm-noi 2.6s ease-in-out infinite}
+html.sm .sm-nguoi img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 6px 10px #000a)}
+html.sm .sm-logo{position:relative;z-index:2;flex:none;padding:0;margin:-18px auto 4px;width:min(78%,150px);background:none;border:0;cursor:pointer}
 html.sm .sm-logo img{display:block;width:100%;height:auto;max-height:110px;object-fit:contain}
 
 html.sm .sm-cot{grid-area:cot;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none}
@@ -68,7 +68,7 @@ html.sm .sm-dinh{flex-wrap:wrap}
 html.sm .sm-dinh>header:not(#_){flex-wrap:wrap;row-gap:3px}
 html.sm .sm-dinh header .wallet{max-width:100%;min-width:0}
 html.sm .sm-o>.lvs h2.sec{margin-top:0}
-html.sm .sm-tia{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 2px #fff,inset 0 0 22px 6px #ffe27a;animation:sm-loe 6s ease-in-out infinite;animation-delay:calc(var(--n,0)*.85s)}
+html.sm .sm-tia{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;right:auto;width:30%;background:linear-gradient(90deg,#fff0,#fff9,#fff0)}
 html.sm .sm-vao>.tile{animation:sm-vao .36s ease-out backwards;animation-delay:calc(var(--i,0)*28ms)}
 html.sm .sm-mui{position:absolute;top:50%;z-index:6;width:34px;height:64px;margin-top:-32px;padding:0;border-radius:12px;border:2px solid #ffd23e;background:#1a0745e6;color:#ffe27a;font:800 26px/1 system-ui,sans-serif;cursor:pointer}
 html.sm .sm-mui.lui{left:0}html.sm .sm-mui.toi{right:0}
@@ -148,6 +148,7 @@ html.sm body .bottom nav:not(#_){flex:0 1 720px}
   html.sm .sm-noi>.banner:not(#_){height:96px}
   html.sm .sm-noi>.banner strong{font-size:16px}
   html.sm .sm-noi>.banner .sl>span:not(.tile3d){font-size:11px}
+  html.sm .sm-noi>.banner strong{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(13px,3.9vw,16px)}
   html.sm .sm-noi>.mp-hu:not(#_){max-width:175px;padding-top:8px}
   html.sm .sm-noi>.mp-hu:not(#_) b{font-size:17px}
   html.sm .sm-noi>.mp-hu small{font-size:8px}
@@ -174,16 +175,22 @@ html.sm body .bottom nav:not(#_){flex:0 1 720px}
   html.sm .sm-dinh header .wallet b{font-size:13px}
 }
 
-.calm .sm-chay{animation:none!important}.calm .sm-lap{display:none}
-.calm :is(.sm-tia,.sm-vao>.tile,.sm-nguoi img,.sm-logo,.sm-loi,.sm-chao:before){animation:none!important}
-html:is([data-dohoa=vua],[data-dohoa=nhe]) :is(.sm-tia,.sm-chao:before){animation:none!important}
-@media(prefers-reduced-motion:reduce){html.sm :is(.sm-chay,.sm-tia,.sm-vao>.tile,.sm-nguoi img,.sm-logo,.sm-loi,.sm-chao:before){animation:none!important}html.sm .sm-lap{display:none}}
+.calm .sm-lap{display:none}.calm .sm-vao>.tile{animation:none!important}
+@media(prefers-reduced-motion:reduce){html.sm .sm-vao>.tile{animation:none!important}html.sm .sm-lap{display:none}}
+/* Sanh dung yen thi khong hoat canh CSS nao chay mai (GPU onboard): dev/sanhmoi.js loe tung cho mot, ngan. Vien quay, quang quay co mat na tren moi o la thu nang nhat */
+html.sm .vinh,html.sm main :not(.sm-vao>.tile),html.sm main ::before,html.sm main ::after,html.sm .bottom *,html.sm .bottom ::before,html.sm .bottom ::after{animation:none!important}
+html.sm .tile:is(:before,:after),html.sm .tile .vien,html.sm .banner button:before{content:none;display:none}
+html.sm .banner .sl:not(.on){visibility:hidden}
+html.sm .play svg{will-change:auto}
 
-@keyframes sm-chay{to{transform:translateX(-50%)}}
-@keyframes sm-tho{50%{transform:scale(1.012,1.022)}}
-@keyframes sm-noi{50%{transform:translateY(-4px)}}
-@keyframes sm-xoay{to{transform:rotate(1turn)}}
-@keyframes sm-loe{0%,70%,100%{opacity:0}80%{opacity:.85}}
+/* Logo Rong Ho co san ten: chu tren o chi de cho trinh doc man hinh. Long Ho Dai Chien (hinh ghi "Rong vs Ho") van hien ten */
+html.sm .sm-o>.tile>.play[data-game=longho]:has(canvas.song)>b:not(#_){opacity:0}
+/* Cu no khi cham o tro (dev/sanhmoi.js) */
+.sm-no{position:fixed;z-index:60;translate:-50% -50%;pointer-events:none}
+.sm-no b{position:absolute;inset:0;border-radius:50%;border:4px solid #ffe27a;background:radial-gradient(closest-side,#fffbe8,#ffd23e88 40%,#0000 70%);animation:sm-no .32s ease-out forwards}
+.sm-no i{position:absolute;left:calc(50% - 3px);top:calc(50% - 14px);width:6px;height:28px;border-radius:3px;background:linear-gradient(#fff,#ffc62e);animation:sm-tia .32s ease-out forwards}
+@keyframes sm-no{from{opacity:1;transform:scale(.25)}to{opacity:0;transform:scale(1.5)}}
+@keyframes sm-tia{from{opacity:1;transform:rotate(var(--g)) translateY(-12px) scaleY(.5)}to{opacity:0;transform:rotate(var(--g)) translateY(-92px) scaleY(1.2)}}
 @keyframes sm-vao{from{opacity:0;transform:translateX(34px) scale(.92)}}
 /* O hep: chu it le hai ben de ten mot tu (Blackjack) khong gay giua chu */
 html.sm .sm-o>.tile .play b:not(#_){padding-inline:2px}
