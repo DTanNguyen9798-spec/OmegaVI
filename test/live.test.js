@@ -207,8 +207,8 @@ test('baccarat cua phu: ban Live nhan dat, tra theo la bai cua van, dung mot lan
 test('muc cuoc tung ban: cua duoi muc thi bi tu choi, tren muc toi da thi bi tu choi, dung muc thi nhan', async t => {
   const { MUC_BAN } = require('../live.js'), { app, nguoi } = await mo(t, { mucBan: MUC_BAN }), a = await nguoi('Lan', 2000000, 2000000);
   const rong = await a.nghe('longho'), vr = await vanMoi(rong);
-  assert.equal((await a.dat('longho', vr.van, { d: 100 })).status, 400, 'Rong Ho duoi 1.000 bi tu choi');
-  assert.equal((await a.dat('longho', vr.van, { d: 1000, t: 1000 })).status, 200, 'Rong Ho dung muc thi nhan');
+  assert.equal((await a.dat('longho', vr.van, { d: 9 })).status, 400, 'Rong Ho duoi 10 bi tu choi');
+  assert.equal((await a.dat('longho', vr.van, { d: 10, t: 10 })).status, 200, 'Rong Ho dung muc thi nhan');
   const xd = await a.nghe('xocdia'), vx = await vanMoi(xd);
   assert.equal((await a.dat('xocdia', vx.van, { chan: 5 })).status, 400, 'Xoc Dia duoi 10 bi tu choi');
   assert.equal((await a.dat('xocdia', vx.van, { chan: 100000, le: 10 })).status, 400, 'Xoc Dia vuot 100.000 mot van bi tu choi');

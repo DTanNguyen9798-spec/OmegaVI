@@ -67,8 +67,8 @@ test('lưu, nhật ký mỗi lần đổi, về mặc định, còn nguyên sau 
   assert.deepEqual(await muc(), { ...MUC_BAN, ...MUC_VONG, longho: [500, 2000], xocdia: [20, 100] });
   assert.equal((await doi(chu2, { longho: null })).st, 200); assert.deepEqual((await muc()).longho, MUC_BAN.longho);
   const l = nk(n.app); assert.equal(l.length, 2); assert.equal(l[0].admin, 'sep');
-  assert.match(l[0].detail, /Rồng Hổ: 1\.000 đến 10\.000\.000 → 500 đến 2\.000; Xóc Đĩa: 10 đến 100\.000 → 20 đến 100\. Lý do: thử đổi mức/);
-  assert.match(l[1].detail, /Rồng Hổ: 500 đến 2\.000 → 1\.000 đến 10\.000\.000 \(mặc định\)/);
+  assert.match(l[0].detail, /Rồng Hổ: 10 đến 10\.000\.000 → 500 đến 2\.000; Xóc Đĩa: 10 đến 100\.000 → 20 đến 100\. Lý do: thử đổi mức/);
+  assert.match(l[1].detail, /Rồng Hổ: 500 đến 2\.000 → 10 đến 10\.000\.000 \(mặc định\)/);
   await n.tat();
 });
 
