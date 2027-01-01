@@ -1,9 +1,9 @@
 // Dat hai cua doi nhau: mot nguoi (ruiRo) va nhieu tai khoan cung van (soiDoi). CHI ban DEV: khuyennap.js goi, LIVE khong chep tep nay.
 // Khong viet tay bang "cua nao doi cua nao": lay chinh luat tro (choi.js LUAT), liet ke moi ket qua roi xem moi cua an thua ra sao. Tro them cua moi thi tu dung.
 const { LUAT, xepLaiShoe } = require('./choi.js'), { VONG } = require('./dev/banchung-luat.js'), PHU = require('./dev/rongho-luat.js'); // PHU: cua phu Rong Ho
-const CUA_TRO = ['baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'duathu']; // tro mot van dat duoc nhieu cua
+const CUA_TRO = ['baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'duathu', 'longhoni']; // tro mot van dat duoc nhieu cua
 const DOC = 1e4, LAY_MAU = 4000, nho = new Map();
-const gocTro = tro => require('./naprut.js').BAN[tro] ?? tro; // ban VIP theo luat ban chung. Goi muon: naprut.js nap tep nay
+const gocTro = tro => tro === 'longhoni' ? 'longho' : require('./naprut.js').BAN[tro] ?? tro; // ban VIP theo luat ban chung. Goi muon: naprut.js nap tep nay
 
 // Moi ket qua cua tro voi xac suat bang nhau. It ket qua thi liet ke het; nhieu (xao bai) thi lay mau co dinh, khong doi giua cac lan chay
 function ketQua(rut) {

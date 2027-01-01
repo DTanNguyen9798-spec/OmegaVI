@@ -9,7 +9,7 @@ const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']; // t
 test('mọi trò trừ bắn cá có bàn chọn; mỗi mức bài là một bàn, trò khác bốn phòng không vượt trần', () => {
   const ids = require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../config.js'), 'utf8').match(/const GAMES = \[[\s\S]*?\n\];/)[0] + ';GAMES.filter(g => !g.chiDev).map(g => g.id)');
   assert.deepEqual(ids.filter(id => !L.TRO.includes(id)).sort(), [...CA].sort());
-  assert.deepEqual(L.TRO.filter(id => id !== 'texas' && !ids.includes(id)), []);
+  assert.deepEqual(L.TRO.filter(id => !['texas', 'longhoni'].includes(id) && !ids.includes(id)), []);
   assert.equal(new Set(L.TRO).size, L.TRO.length);
   const SANH = { tienlen: [{ muc: [10, 50, 100, 500] }], demla: [{ muc: [10, 50, 100, 500] }] };
   assert.deepEqual(L.phong('tienlen', { SANH }).map(p => [p.it, p.toi, p.can]), [[10, 10, 10], [50, 50, 50], [100, 100, 100], [500, 500, 500]]);

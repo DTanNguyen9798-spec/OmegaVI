@@ -2,7 +2,7 @@
 // mo xong o thang sang, chip o thua bi vet di, chip thang bay ve nguoi trung. Chi de nhin: so lay tu goi ban, khong dung toi vi hay ket qua.
 // Lop phu nam ngoai #body va khong nhan cu cham (pointer-events: none). Chi chuyen dong transform, opacity. Giam chuyen dong: chi hien so.
 (() => {
-  const MAU = { longho: ['#ff2a3c', '#ffd23e'], baccarat: ['#00d68f', '#8dffcf'], roulette: ['#ff1f6b', '#ff9ec4'], sicbo: ['#ff8a00', '#ffd23e'], xocdia: ['#c13bff', '#e9b0ff'], taixiu: ['#ff2a3c', '#ffe27a'], baucua: ['#1e90ff', '#8fe0ff'], duathu: ['#7ed321', '#d9ff6a'], loto: ['#ff5a1f', '#ffb37a'] };
+  const MAU = { longho: ['#ff2a3c', '#ffd23e'], longhoni: ['#ff2a3c', '#ffd23e'], baccarat: ['#00d68f', '#8dffcf'], roulette: ['#ff1f6b', '#ff9ec4'], sicbo: ['#ff8a00', '#ffd23e'], xocdia: ['#c13bff', '#e9b0ff'], taixiu: ['#ff2a3c', '#ffe27a'], baucua: ['#1e90ff', '#8fe0ff'], duathu: ['#7ed321', '#d9ff6a'], loto: ['#ff5a1f', '#ffb37a'] };
   let lop = null, id = '', o = new Map(), dang = 0, raf = 0, demCu = '';
   const nhe = () => document.documentElement.dataset.dohoa === 'nhe';
   const manNho = () => innerHeight <= 500 || innerWidth <= 560; // dien thoai ngang hoac doc

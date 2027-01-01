@@ -33,7 +33,7 @@
 :is(#dlg.g-baccarat,#dlg.g-roulette,#dlg.g-keno),
 .tile .play:is([data-game=baccarat],[data-game=roulette],[data-game=keno]){--ov-p:'OvBai';--ov-m:linear-gradient(#fffdf2 20%,#f9e3a4 52%,#c98b2a 90%);--ov-v:#1a0620;--ov-n:-3deg;--ov-g:.01em}
 /* Rong Ho: but long */
-#dlg.g-longho,.tile .play[data-game=longho]{--ov-p:'OvRongHo';--ov-m:linear-gradient(#fff6c8 10%,#ffc42e 45%,#ff4a12 88%);--ov-v:#3a0030;--ov-n:-5deg}
+#dlg.g-longho,#dlg.g-longhoni,.tile .play:is([data-game=longho],[data-game=longhoni]){--ov-p:'OvRongHo';--ov-m:linear-gradient(#fff6c8 10%,#ffc42e 45%,#ff4a12 88%);--ov-v:#3a0030;--ov-n:-5deg}
 /* Quay hinh */
 :is(#dlg.g-denlong,#dlg.g-rongbien,#dlg.g-xuongkeo,#dlg.g-ruong,#dlg.g-trungthu,#dlg.g-vuontrai,#dlg.g-thantai,#dlg.g-khongoc),
 .tile .play:is([data-game=denlong],[data-game=rongbien],[data-game=xuongkeo],[data-game=ruong],[data-game=trungthu],[data-game=vuontrai],[data-game=thantai],[data-game=khongoc]){--ov-p:'OvQuay';--ov-m:linear-gradient(#fff 14%,#ffe27a 48%,#ff5f8a 90%);--ov-v:#3c0532;--ov-n:-5deg}

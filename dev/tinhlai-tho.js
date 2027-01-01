@@ -75,7 +75,7 @@
   }
   // Casino Live: chip le lam tron bang so rieng cua may chu, khong nam trong day so, nen tien tra chi biet trong khoang [tra, traMax]
   function live(b, ap, r) {
-    const luat = LIVE[b.tro], [{ cuoc: { cua } }] = b.buoc, i = b.tro, vao = Object.entries(cua), phu = i === 'longho' ? RH : null;
+    const luat = LIVE[b.tro], [{ cuoc: { cua } }] = b.buoc, i = b.tro, vao = Object.entries(cua), phu = i === 'longho' || i === 'longhoni' ? RH : null;
     if (!vao.length || !vao.every(([k, v]) => (luat.cua.has(k) || phu?.CUA.includes(k)) && Number.isSafeInteger(v) && v > 0)) throw new Lech('lenh');
     V.xepLaiShoe();
     const kq = luat.rut(r), dat = vao.reduce((s, [, v]) => s + v, 0), rut = b.congBang.rut, huThu = b.congBang.huThu;

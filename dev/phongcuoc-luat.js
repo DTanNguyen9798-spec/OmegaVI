@@ -7,7 +7,7 @@
     dice: { tro: ['taixiu', 'baucua', 'xocdia', 'hainhip', 'sicbo'], ten: 'Tứ Linh Hội', ban: [['linh-phuong', 'Xích Phượng'], ['linh-quy', 'Huyền Quy'], ['linh-ho', 'Ngân Hổ'], ['linh-rong', 'Hoàng Long']] },
     card: { tro: ['xidach', 'caothap', 'tienlen', 'samloc', 'demla', 'phom', 'lieng', 'maubinh', 'baicao', 'poker', 'texas', 'pokerdoi'], ten: 'Sòng Bài Thượng Lưu', ban: [['bai-1', 'Lục Ngọc'], ['bai-2', 'Hồng Nhung'], ['bai-3', 'Kim Toạ'], ['bai-4', 'Xích Diễm']] },
     reel: { tro: ['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'vuontrai', 'thantai', 'khongoc'], ten: 'Phát Tài Môn', ban: [['quay-1', 'Thất Sắc Ngư'], ['quay-2', 'Thủy Tinh Long'], ['quay-3', 'Dạ Minh Ngư'], ['quay-4', 'Kim Thiềm']] },
-    table: { tro: ['loto', 'duathu', 'vongquay', 'roulette', 'baccarat', 'longho', 'keno'], ten: 'Đại Dương Hội', ban: [['ban-1', 'Cơ Giáp Sa'], ['ban-4', 'Chiến Hạm'], ['ban-2', 'Kình Ngư'], ['ban-3', 'Bạch Tuộc Chúa']] },
+    table: { tro: ['loto', 'duathu', 'vongquay', 'roulette', 'baccarat', 'longho', 'longhoni', 'keno'], ten: 'Đại Dương Hội', ban: [['ban-1', 'Cơ Giáp Sa'], ['ban-4', 'Chiến Hạm'], ['ban-2', 'Kình Ngư'], ['ban-3', 'Bạch Tuộc Chúa']] },
     fun: { tro: ['dieu', 'thabi', 'thuyen', 'leothap', 'caothe', 'khobau'], ten: 'Binh Chủng Hội', ban: [['phi-2', 'Tiêm Kích'], ['phi-1', 'Pháo Đài Bay'], ['phi-3', 'Chiến Xa Đỏ'], ['phi-4', 'Chiến Xa Đen']] },
   };
   const ID = ['tapsu', 'thuong', 'caothu', 'daigia'];

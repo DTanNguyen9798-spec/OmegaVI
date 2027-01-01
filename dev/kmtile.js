@@ -22,7 +22,7 @@ const troSanh = () => moiTro ??= JSON.parse(nap()('JSON.stringify(GAMES.filter(g
 // nhan theo ti le muc/goc (g/tile.js KM_BAI). Sam Loc: muc la ti le cua nguoi gioi nhat. test/kmtile-moi.test.js doi voi bang tra that
 // xathan (Xa Than, dev/xathan-may-chu.js): ban ca nhu cac vung kia; GOC lay tu CA nen co muc 95,5 luon
 const CA = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'khongchien', 'thietgiap', 'xathan', 'bosslon'];
-const GOC = { xocdia: [93.5, 95], thabi: [94, 96.5], thuyen: [96, 96], longho: [96, 97.5], sicbo: [96, 97.5], keno: [94.5, 96.5], duathu: [95, 96], samloc: [95, 95.5],
+const GOC = { xocdia: [93.5, 95], thabi: [94, 96.5], thuyen: [96, 96], longho: [96, 97.5], longhoni: [95.5, 96.5], sicbo: [96, 97.5], keno: [94.5, 96.5], duathu: [95, 96], samloc: [95, 95.5],
   tienlen: [95, 95], demla: [95, 95], phom: [95, 95], lieng: [95, 95], xidach: [96, 96], maubinh: [97, 97], ...Object.fromEntries(CA.map(t => [t, [95.5, 95.5]])) };
 // Muc chung cua tro luc chua giam: quan tri dat, khong thi mac dinh, khong thi goc theo chieu cua diem
 const chungCua = (cfg, tro, s) => cfg.tile?.[tro] ?? macDinh()[tro] ?? GOC[tro]?.[s < 0 ? 1 : 0] ?? null;

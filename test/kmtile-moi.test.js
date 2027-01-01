@@ -189,7 +189,8 @@ test('hu cua Xi Dach, Phom tinh tren muc rieng: chu hu va tran 99%', () => {
 test('tro nhieu cua chua co muc chung: noi ro thap hon ca khoang vi khuyen mai; bang quan tri hien khoang', async t => {
   const { nguoi, cfg } = await mo(t); cfg({ kmTile: { bat: true, diem: 2 } });
   const a = await nguoi('nc_a', true), k = await a.kmTile(), m = manGia(), NHIEU = ['xocdia', 'thabi', 'longho', 'sicbo', 'keno', 'duathu'], bang = KT.kmBang({}, 2).bang;
-  assert.deepEqual(Object.keys(k.khoang).sort(), [...NHIEU].sort()); assert.equal(k.giam.samloc, 2.24, 'Sam Loc: so voi muc that 95,24');
+  assert.deepEqual(Object.keys(k.khoang).sort(), [...NHIEU, 'longhoni'].sort()); assert.deepEqual(k.khoang.longhoni, KT.GOC.longhoni); // longhoni (chi DEV): khong co trong bang quan tri va PLAY cua may chu
+  assert.equal(k.giam.samloc, 2.24, 'Sam Loc: so voi muc that 95,24');
   assert.ok(Math.abs(95.24 - nap()('TILE.TRO.samloc.cua().at(-1)[1]') * 100) < .01);
   for (const id of NHIEU) {
     assert.deepEqual([k.khoang[id], k.vi[id]], [KT.GOC[id], 1], id); m.dat({ kmTile: k }); m.L(`PLAY.${id}()`);

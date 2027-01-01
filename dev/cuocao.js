@@ -6,7 +6,7 @@
   const NHIP = 350; // ms mot nhip nguoi vao
   // Cua co dam dong va do dong tuong doi (co dinh theo luat cua tro, khong theo van)
   const CUA = {
-    longho: { d: 1, t: 1, h: .08 }, baccarat: { p: 1, b: 1, t: .12, pp: .05, bp: .05 }, taixiu: { tai: 1, xiu: 1 },
+    longho: { d: 1, t: 1, h: .08 }, longhoni: { d: 1, t: 1, h: .08 }, baccarat: { p: 1, b: 1, t: .12, pp: .05, bp: .05 }, taixiu: { tai: 1, xiu: 1 },
     sicbo: { tai: 1, xiu: 1, chan: .4, le: .4 }, xocdia: { chan: 1, le: 1 },
     roulette: { red: 1, black: 1, even: .5, odd: .5, low: .5, high: .5, d1: .25, d2: .25, d3: .25 },
     baucua: null, duathu: null, loto: { to: 1 }, // null: moi cua nhu nhau, lay theo cac cua cua tro

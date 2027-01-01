@@ -242,12 +242,12 @@ test('trang quản trị (DEV): vẽ bảng, chỉ gửi bàn đã đổi, số 
     document: { createElement: () => ({ dataset: {} }), querySelector: s => { const k = /data-mb="(\w+)"\]\[data-i="(\d)/.exec(s); return k ? oNhap(k[1], k[2]) : { after() {} }; }, addEventListener: (ten, f) => { nghe[ten] = f; } } };
   require('node:vm').runInNewContext(doc('dev/mucban-quantri.js'), c);
   const html = await c.pages.mucban(); for (const [, id, i, v] of html.matchAll(/data-mb="(\w+)" data-i="(\d)" value="(\d+)"/g)) oNhap(id, i).value = v;
-  assert.equal(o.size, 18); assert.equal(oNhap('sicbo', 0).value, '200'); assert.equal(c.TRANG_CAN.mucban, 'GET mucban');
+  assert.equal(o.size, 20); assert.equal(oNhap('sicbo', 0).value, '200'); assert.equal(c.TRANG_CAN.mucban, 'GET mucban');
   const luu = () => nghe.submit({ preventDefault() {}, target: { id: 'mbForm', elements: { reason: { value: LY } }, querySelector: s => s === '.err' ? loi : {} } });
   await luu(); assert.equal(loi.textContent, 'Chưa đổi gì.');
   oNhap('longho', 0).value = '9000'; oNhap('longho', 1).value = '100'; await luu(); assert.match(loi.textContent, /Rồng Hổ: mức tối đa/); assert.equal(gui.length, 0);
   oNhap('longho', 1).value = '20000';
   nghe.click({ target: { closest: () => ({ dataset: { mbmd: 'sicbo' } }) } }); await luu();
   assert.deepEqual(JSON.parse(JSON.stringify(gui)), [{ doi: { longho: [9000, 20000], sicbo: null }, reason: LY }]);
-  assert.deepEqual((await chu('GET', 'admin/mucban')).j.ban.map(b => b.muc), [[9000, 20000], MUC_BAN.baccarat, MUC_BAN.roulette, MUC_BAN.sicbo, MUC_BAN.xocdia, ...Object.values(MUC_VONG)]);
+  assert.deepEqual((await chu('GET', 'admin/mucban')).j.ban.map(b => b.muc), [[9000, 20000], MUC_BAN.baccarat, MUC_BAN.roulette, MUC_BAN.sicbo, MUC_BAN.xocdia, MUC_BAN.longhoni, ...Object.values(MUC_VONG)]);
 });

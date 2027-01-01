@@ -341,7 +341,8 @@ test('trộn mọi đường đổi chip: sổ luôn khớp', async t => {
   }
   if (TRON_HAT) { const l = taoLenh(+TRON_HAT, +TRON_LENH || 1500), chi = TRON_CHI && new Set(TRON_CHI.split(',').map(Number)); await thu(t, +TRON_HAT, chi ? l.filter(x => chi.has(x.i)) : l, Infinity); return; }
   const het = Date.now() + 20000, co = new Set(), duoc = {}; let du = true, tuCong = 0, tiGia = 0;
-  for (const h of [1, 2, 3]) { const x = await thu(t, h, taoLenh(h, 500), het); du &&= x.xong === 500; tuCong += x.tuCong; tiGia += x.tiGia; x.lydo.forEach(l => co.add(l)); for (const [k, [n]] of Object.entries(x.thongKe)) duoc[k] = (duoc[k] || 0) + n; if (Date.now() > het) { du &&= h === 3; break; } }
+  for (const h of [1, 2, 3, 8]) { const x = await thu(t, h, taoLenh(h, 500), het); du &&= x.xong === 500; tuCong += x.tuCong; tiGia += x.tiGia; x.lydo.forEach(l => co.add(l)); for (const [k, [n]] of Object.entries(x.thongKe)) duoc[k] = (duoc[k] || 0) + n; if (Date.now() > het) { du &&= h === 8; break; } }
+  // Hạt 8: thêm để live.xoa có lúc trúng bàn đang nhận cược (hạt 1-3 chỉ gặp bàn đã khóa từ khi có thêm bàn longhoni)
   if (!du) return t.diagnostic('Máy chậm: dừng sớm theo giờ, bỏ qua phần kiểm độ phủ');
   // Bo thu phai that su cham toi moi nguon chip: duong nao toan bi tu choi thi la bo thu hong
   for (const l of ['dau', 'dev', 'quantri', 'chuyen', 'capmay', 'doithuong', 'doidiem', 'diemdanh', 'vongquay', 'qua', 'ma', 'khuyenmai', 'gioithieu', 'dautu', 'cuahang', 'napgia', 'rutgia', 'live', 'van:may', 'xoa']) assert.ok(co.has(l), `chưa chạm nguồn ${l}`);

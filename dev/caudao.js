@@ -15,10 +15,10 @@ const NHIP = 3 * 36e5, DAU = 2 * 60000;
 // Do lech chuan mot van (lan muc cuoc) o cua dao dong manh nhat cua tung tro, lam tron len; tinh tu bang tra hoac choi thu bang maychoi.js.
 // Chi dung cho chieu tra thap: giai lon chua ra thi mau nhin em hon that va ti le do thap, tin sai so cua mau se bao nham. Du mau (NGHIENG) thi moi dung sai so cua mau.
 // Tro khong co ten o day chi bao khi tra cao: nguoi choi tu quyet (giu bai, dung luc nao) thi thu ve thap hon muc cong bo la binh thuong; ban ca thi vi phi doi phao tinh vao chip dat
-const DAO_DONG = { taixiu: 1, hainhip: 2, baucua: 1.2, xocdia: 3.7, poker: 4.2, thabi: 2.7, ruong: 3.5, thantai: 5, khongoc: 3, baicao: 1, vongquay: 2, loto: 4, duathu: 4.4, caothe: 4, roulette: 6, baccarat: 4.7, longho: 3.6, sicbo: 14.5, keno: 11,
+const DAO_DONG = { taixiu: 1, hainhip: 2, baucua: 1.2, xocdia: 3.7, poker: 4.2, thabi: 2.7, ruong: 3.5, thantai: 5, khongoc: 3, baicao: 1, vongquay: 2, loto: 4, duathu: 4.4, caothe: 4, roulette: 6, baccarat: 4.7, longho: 3.6, longhoni: 3.6, sicbo: 14.5, keno: 11,
   denlong: 3.5, trungthu: 3, vuontrai: 3.8, caoboi: 4.3, movang: 15, rongbien: 4, xuongkeo: 2.6 };
 const NGHIENG = 60; // can (60 x do lech chuan)^2 van quy doi; mot tro lech 3 diem van can nhieu hon the nen khong cham them
-const BO_LE = ['hainhip', 'baccarat', 'longho']; // tra bo phan le (Math.floor), cac tro khac lam tron cong bang: moi van mat duoi 1 chip, cuoc 10 chip thi thay ngay trong ti le do
+const BO_LE = ['hainhip', 'baccarat', 'longho', 'longhoni']; // tra bo phan le (Math.floor), cac tro khac lam tron cong bang: moi van mat duoi 1 chip, cuoc 10 chip thi thay ngay trong ti le do
 
 // Khoang ti le tra dung luat cua tro x (mot dong trong ket qua cua minhbach.js); null: tro khong co muc cong bo
 function khoang(x) {
@@ -46,7 +46,7 @@ function gan({ store, them, bao, Err, admin, reason }, { nhip = NHIP, dau = DAU 
   db.exec('CREATE TABLE IF NOT EXISTS cau_dao(tro TEXT PRIMARY KEY, chieu INTEGER NOT NULL, luc INTEGER NOT NULL)'); // cac dot lech dang mo, giu qua lan mo may. tro: ma tro, hoac 'ma tro:muc...' cho nhom van o muc rieng (khoa cua doVan, minhbach.js)
   // co: ly do dang ngung, NULL la dang nhan cuoc. mo: lan Chu mo lai gan nhat, tu do chi xet cac van sau luc ay (khong thi van cu trong 28 ngay lam ngung lai ngay)
   db.exec('CREATE TABLE IF NOT EXISTS ngung_tro(tro TEXT PRIMARY KEY, co TEXT, luc INTEGER, mo INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS ngung_tro_bat(id INTEGER PRIMARY KEY CHECK(id = 1), bat INTEGER NOT NULL); INSERT OR IGNORE INTO ngung_tro_bat VALUES(1, 0)');
-  const bat = () => !!q('SELECT bat FROM ngung_tro_bat').get().bat, ngungTro = () => q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL').all().map(x => x.tro), tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
+  const bat = () => !!q('SELECT bat FROM ngung_tro_bat').get().bat, ngungTro = () => q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL').all().map(x => x.tro), tenTro = id => GAMES.find(g => g.id === id)?.name ?? (id === 'longhoni' ? 'Long Hổ Đại Chiến' : id);
   // Cau noi so do, dung chung cho canh bao va ly do ngung
   const cauDo = (s, k) => { const { tiLe, sai } = uocLuong(s); return `đo được ${pt(tiLe)}${sai === null ? '' : ` (sai số ${pt(sai)})`} qua ${s.n.toLocaleString('vi-VN')} ván, ${k.goi} ${k.thap === null ? 'cao nhất ' : k.thap === k.cao ? '' : `${pt(k.thap)} đến `}${pt(k.cao)}`; };
   // Goi trong giao dich cua soi()

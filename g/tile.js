@@ -26,7 +26,9 @@ const TILE = (() => {
   // ----- Tro nhan he so theo cua -----
   // dat(L): L la ti le (0,95) hoac undefined de ve mac dinh; cua(): [[ten cua, ti le that]] tinh lai tu chinh bang dang ap
   let tx, bc, bac, lh, so36 = 36; // he so dang ap cua tro khong co bang rieng
-  tt('taixiu', { dat: L => { tx = L && lam(L / (105 / 216)); }, cua: () => [['Tài hoặc Xỉu', 105 / 216 * (tx ?? 2)]], chu: () => [['Thắng ăn 1:1', `Thắng nhận lại x${tx} mức đặt`]] });
+/*{DEV*/let lhn;
+  const lhnBack = (b, win) => win === 'h' ? (lhn ? tron((b.h || 0) * lhn.h) : Math.floor((b.h || 0) * 128 / 10)) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : lhn ? tron((b[win] || 0) * lhn.d) : (b[win] || 0) * 2;
+/*LIVE:}*/  tt('taixiu', { dat: L => { tx = L && lam(L / (105 / 216)); }, cua: () => [['Tài hoặc Xỉu', 105 / 216 * (tx ?? 2)]], chu: () => [['Thắng ăn 1:1', `Thắng nhận lại x${tx} mức đặt`]] });
   tt('baucua', { dat: L => { const k = L / tong([1, 2, 3].map(n => BC_P[n] * (n + 1))); bc = L && { 1: lam(2 * k), 2: lam(3 * k), 3: lam(4 * k) }; }, cua: () => [['Mỗi con vật', tong([1, 2, 3].map(n => BC_P[n] * (bc?.[n] ?? n + 1)))]],
     chu: () => [['thì ăn 1, 2, 3 lần tiền đặt', `thì nhận lại x${bc[1]}, x${bc[2]}, x${bc[3]} tiền đặt`]] });
   const goc = o => structuredClone(o);
@@ -73,7 +75,11 @@ const TILE = (() => {
     tt('longho', { dat: L => { lh = L && { d: lam((L - LH / 2) / ((1 - LH) / 2)), h: lam(L / LH) }; }, cua: () => { const m = lh || { d: 2, h: 13 }; return [['Rồng, Hổ', (1 - LH) / 2 * m.d + LH / 2], ['Hòa', LH * m.h]]; },
       chu: () => [[/^ăn 1:1$/, `nhận x${lh.d}`], [/^ăn 12:1$/, `nhận x${lh.h}`], [/<br>[\s\S]*$/, '']] });
 
-    // ----- Sicbo, Keno -----
+/*{DEV*/    // Long Ho Dai Chien (dev/longhoni.js): nhu Rong Ho, rieng cua Hoa tra x12,8 (LUAT.longhoni o live.js). Muc rieng (khuyen mai) dua moi cua chinh ve dung L.
+    // Ti le co dinh: quan tri khong chinh, khong co hu
+    tt('longhoni', { dat: L => { lhn = L && { d: lam((L - LH / 2) / ((1 - LH) / 2)), h: lam(L / LH) }; }, cua: () => { const m = lhn || { d: 2, h: 12.8 }; return [['Rồng, Hổ', (1 - LH) / 2 * m.d + LH / 2], ['Hòa', LH * m.h]]; },
+      chu: () => [[/^ăn 1:1$/, `nhận x${lhn.d}`], [/^ăn 11,8:1$/, `nhận x${lhn.h}`], [/<br>[\s\S]*$/, '']] });
+/*LIVE:}*/    // ----- Sicbo, Keno -----
     const sbG = Object.fromEntries(Object.keys(SB).map(k => [k, [SB[k].m, SB[k].mul]])), donG = [...SB_SINGLE], tabG = goc(SB_TABS), sbP = {};
     const don = [0, 75 / 216, 15 / 216, 1 / 216], donT = () => tong(don.map((p, i) => p * SB_SINGLE[i])), motMat = k => k[0] === 's';
     for (const k in SB) if (!motMat(k)) sbP[k] = XX.filter(d => sbG[k][1](d)).length / 216;
@@ -120,7 +126,7 @@ const TILE = (() => {
 
   const KHOANG = [.85, .99], NEN = { xidach: .963, lieng: .95, maubinh: .97, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
   // Chua do duoc duoi 100% voi nguoi choi gioi (docs/cloud/hang-cho.md) thi khong bat hu: hu chi lam ti le tang them
-  const CAM_HU = ['tienlen', 'demla', 'lieng', 'samloc', 'maubinh']; // lieng, maubinh: ti le do khong tinh hu
+  const CAM_HU = ['tienlen', 'demla', 'lieng', 'samloc', 'maubinh'/*{DEV*/, 'longhoni'/*LIVE:}*/]; // lieng, maubinh: ti le do khong tinh hu
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;
   const moiTro = () => [...Object.keys(TRO), ...Object.keys(KHONG)];
   const laCa = id => typeof luLoai === 'function' && Object.hasOwn(LU_VUNG, id) && Object.hasOwn(TRO, id);
@@ -325,9 +331,9 @@ const TILE = (() => {
     ap(/*{DEV*/kmCfg() ?? /*LIVE:}*/CFG.tile);
   }
   // ----- Ban chung Casino Live: may chu (live.js) tra bang ban(), giao dien (g/live.js) hien bang heLive() va luatLive() -----
-  const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k) : id === 'sicbo' ? sbBack(b, k.d)
+  const ban = (id, b, k) => /*{DEV*/id === 'longhoni' ? lhnBack(b, k.win) : /*LIVE:}*/id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k) : id === 'sicbo' ? sbBack(b, k.d)
     : tong(Object.entries(b).map(([c, v]) => id === 'xocdia' ? XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0 : c[0] === 'n' ? +c.slice(1) === k.n ? tron(v * so36) : 0 : tron(v * bnRouMul(c, k.n))));
-  const heLive = (id, k) => { const m = id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
+  const heLive = (id, k) => { const m = /*{DEV*/id === 'longhoni' ? lhn : /*LIVE:}*/id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
   const luatLive = (id, s) => { const phu = id === 'baccarat' ? ' ' + bnLuatPhu(nay[id] === undefined ? undefined : k => `nhận ${heLive(id, k)}`) : ''; if (nay[id] === undefined) return s + phu; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
 /*{DEV*/    if (kmDung[id] !== undefined) return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|8:1|ăn 2:1)\./, cua) : s}${phu} Tỉ lệ trả thật của bạn ở trò này: khoảng ${vi(nay[id])}%.${kmVi(id)} Chỉ áp cho tài khoản của bạn. ${LE}`;
 /*LIVE:}*/    return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|8:1|ăn 2:1)\./, cua) : s}${phu} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };

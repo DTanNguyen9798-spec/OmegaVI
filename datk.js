@@ -6,7 +6,7 @@ const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = 
 const XM = require('./xacminhkm.js'), NGAY = 864e5, GIU = 30; // cookie may song mot nam (XM.cookieMay) de xoa tai khoan roi cho qua thang van nhan ra; dau trong dtk_dau van chi 30 ngay
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
-const DOI = { taixiu: [['tai', 'xiu']], baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['t_tai', 't_xiu'], ['t_do', 't_den']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
+const DOI = { taixiu: [['tai', 'xiu']], baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't'], ['d_tai', 'd_xiu'], ['d_do', 'd_den'], ['d_chan', 'd_le'], ['t_tai', 't_xiu'], ['t_do', 't_den'], ['t_chan', 't_le']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
 const MUC = { cao: 3, vua: 2, thap: 1 };
 const ngayCua = t => new Date(t).toLocaleDateString('sv');
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);
@@ -218,10 +218,10 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
         const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0, chip: 0, chipDoi: 0, phu: { doi: 0, chip: 0, chipDoi: 0 } }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
         o.chung++; o.chip += x.dat;
         // So phan LECH giua hai cua: dat them vai chip o cua ben kia khong che duoc
-        const n = (DOI[BAN[x.ban] ?? x.ban] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
+        const goc = x.ban === 'longhoni' ? 'longho' : BAN[x.ban] ?? x.ban, n = (DOI[goc] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
         if (n) { o.doi++; o.chipDoi += n; }
         // Van co cua phu Rong Ho (khoa d_*, t_*): nhieu cap cua nen nguoi dat ngau nhien cung hay trung mot cap nguoc, dem them rieng de xet theo chip
-        if ((BAN[x.ban] ?? x.ban) === 'longho' && Object.keys({ ...a, ...b }).some(c => c[1] === '_')) { o.phu.chip += x.dat; o.phu.chipDoi += n; if (n) o.phu.doi++; }
+        if (goc === 'longho' && Object.keys({ ...a, ...b }).some(c => c[1] === '_')) { o.phu.chip += x.dat; o.phu.chipDoi += n; if (n) o.phu.doi++; }
       }
       for (const [k, o] of cap) {
         const quen = chungDau.has(k) || dayChuyen(...o.ids);

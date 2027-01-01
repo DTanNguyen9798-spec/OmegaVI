@@ -5,7 +5,7 @@ const IDS = J('Object.keys(TILE.TRO)'), tatCa = p => run(`TILE.ap(Object.fromEnt
 const ANH = 'JSON.stringify([XD, PK, TB, SB_SINGLE, SB_TABS, KN_PAY, BN_OUT, SL_DL, SL_TT, QY_CB, QY_MV, QY_RB, QY_XK, QY_MVVAL, Object.values(RV).map(x => x[2]), Object.values(SB).map(x => x.m), Object.values(QY).map(x => x.rtp), TILE.bang()])';
 
 test('mọi trò: chỉnh được hoặc nói rõ lý do không', () => {
-  assert.deepEqual([...IDS, ...J('Object.keys(TILE.KHONG)')].sort(), J('GAMES.map(g => g.id)').sort());
+  assert.deepEqual([...IDS, ...J('Object.keys(TILE.KHONG)')].sort(), [...J('GAMES.map(g => g.id)'), 'longhoni'].sort()); // longhoni: chi ban DEV, khong nam trong GAMES
   assert.deepEqual(J('Object.keys(TILE.KHONG)').sort(), ['demla', 'lieng', 'maubinh', 'phom', 'tienlen', 'xidach']);
 });
 test('đặt rồi về mặc định thì mọi bảng trả y như cũ', () => {

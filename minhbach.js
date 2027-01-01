@@ -77,7 +77,8 @@ function tinh(q, run, { banThem = {}, luc = Date.now() } = {}) {
   run(`CFG.phao = ${JSON.stringify(phao)}`);
   const goc = bang({}), nay = bang(tile), hu = J('Object.fromEntries(Object.entries(TILE.hu).map(([k, h]) => [k, { n: h.n, x: h.x }]))'), ca = J(`TILE.bangThem(${JSON.stringify(tile)}).ca`), PHAO = J('PHAO_GOC');
   const tro = J('GAMES.filter(g => g.ready).map(g => ({ id: g.id, ten: g.name }))');
-  run('TILE.ap({}); CFG.phao = {}');
+/*{DEV*/  if (goc.longhoni) tro.push({ id: 'longhoni', ten: 'Long Hổ Đại Chiến' }); // ban ni rieng, khong nam trong GAMES cua may chu
+/*LIVE:}*/  run('TILE.ap({}); CFG.phao = {}');
   const hep = l => { const a = l.map(x => x[1]); return [phanTram(Math.min(...a)), phanTram(Math.max(...a))]; };
 
   // Lich su: chi ngay, muc cu, muc moi
