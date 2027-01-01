@@ -4,7 +4,9 @@
 const TRO = { id: 'xathan', name: 'Xạ Thần' };
 // 12 loai goc cua Me Luoi Day, theo thu tu luMuoiHai() (g/luoi.js): ten va chieu dai, he so lay tu bang goc
 const LOAI_XA_GOC = [['com', 'Cá cơm', 64], ['neon', 'Cá neon', 70], ['he', 'Cá hề', 86], ['xanh', 'Cá đuôi vàng', 92], ['buom', 'Cá bướm', 98], ['noc', 'Cá nóc', 106], ['duoi', 'Cá đuối', 170], ['rua', 'Rùa biển', 170], ['muc', 'Mực ống', 188], ['kiem', 'Cá kiếm', 246], ['map', 'Cá mập', 296], ['rong', 'Rồng biển', 150]];
-const ANH = require('node:fs').readdirSync(require('node:path').join(__dirname, '../assets/generated/xathan')).filter(f => f.endsWith('.webp'));
+// nhe/: ban 65% cua cac dai khung cho dien thoai va may yeu
+const THU_MUC = require('node:path').join(__dirname, '../assets/generated/xathan'), webp = d => require('node:fs').readdirSync(require('node:path').join(THU_MUC, d)).filter(f => f.endsWith('.webp')).map(f => d + f);
+const ANH = [...webp(''), ...webp('nhe/')];
 const TEP = { '/dev/xathan.js': 'dev/xathan.js', '/dev/xathan-anh.js': 'dev/xathan-anh.js', '/dev/xathan.css': 'dev/xathan.css', ...Object.fromEntries(ANH.map(n => [`/dev/xathan/${n}`, `assets/generated/xathan/${n}`])) };
 function dangKy() {
   const { CA_THEM, hopLuat } = require('../choi.js'), { LUAT } = require('../soi.js');

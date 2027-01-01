@@ -82,7 +82,7 @@ test('hinh boss ld*: 7 khung (bo o dau sao; rieng phuong hoang ve lai 48 khung),
   const luoi = fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8'), xa = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8');
   assert.match(luoi, /ldbachtuoc: \[48, /); // bach tuoc: 48 khung boi (nguon/ca_trum.py), dai trung don rieng
   for (const id of ['ldtauxanh', 'ldxetang']) assert.match(luoi, new RegExp(`${id}: \\[7, `), id);
-  assert.match(luoi, /ldphuong: \[48, 8, /);
+  assert.match(luoi, /ldphuong: \[72, 9, /);
   assert.match(luoi, /Object\.assign\(LU_NHIN, \{ ldbachtuoc: 0, ldphuong: -1, ldtauxanh: -1, ldxetang: -1 \}\)/);
   assert.match(luoi, /const LU_HONG = \['ldtauxanh', 'ldxetang'\]/);
   assert.match(xa, /B\('Phượng Hoàng Lửa', 'ldphuong', 4, \{ nhin: -1 \}\)/);

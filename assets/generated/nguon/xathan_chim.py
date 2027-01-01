@@ -1,10 +1,11 @@
 # Dai khung chim cua tro Xa Than (chi DEV). Moi loai lay MOT tu the xoe canh dep nhat trong hinh chu du an gui (chuga/dot2/chim/) lam goc, tach thanh
 # canh trai, canh phai va than (dau, co, than, duoi, chan), roi dung xuong: canh gap o vai va co tay, rut ngan khi lat canh, duoi luon song tre, co va chan dua rieng.
-#   c-<ten>.webp   30 khung vo canh, vong khep kin         c-<ten>h.webp   10 khung trung don
-#   phuong.webp    trum Phuong Hoang Chua: 48 khung bay    phuongh 20 khung trung don    phuongx 30 khung ha
+#   c-<ten>.webp   48 khung vo canh, vong khep kin         c-<ten>h.webp   25 khung trung don
+#   phuong.webp    trum Phuong Hoang Chua: 72 khung bay    phuongh 35 khung trung don    phuongx 30 khung ha
+# Moi dai co them ban nhe trong xathan/nhe/ (65% kich thuoc, du khung) cho dien thoai va may yeu
 # Phuong Hoang Lua (ldphuong, hinh nghieng) nam o xathan_ld.py. Bang so khung ghi vao dev/xathan-anh.js. Can numpy, pillow, opencv.
 # Chay: python3 xathan_chim.py [ten ...]   (khong ghi ten: lam het)
-import os, sys, json, re
+import os, sys, json, re, fcntl
 import cv2, numpy as np
 from PIL import Image
 
@@ -111,15 +112,18 @@ class Chim:
             ra.append(f)
         return ra
     def don(s, n):
-        """trung don: canh giat xo lech hai ben, dau bat ra sau, duoi quat; tat dan ve tu the bay"""
+        """trung don: loe sang, dau giat bat, canh xoe banh, long vu bung ra, roi run va vo lay da; khung cuoi khop lai voi vong bay"""
         ra = []
         for k in range(n):
-            u = k / (n - 1); e = (1 - u) ** 1.4 * min(1, u * n / 1.5 + .25); w = np.sin(u * PI * 5); t = 2 * PI * u; f = s.trong()
+            u = k / (n - 1); e = (1 - u) ** 1.5 * min(1, (k + 1) / 3); w = np.sin(u * PI * 9) * (1 - u); t = 2 * PI * u * u * (2 - u) ; f = s.trong()
+            p = t + .35 * np.sin(t); lat = .2 + .72 * np.cos(p); goc = np.radians(6 + 27 * np.cos(p - .55)); gap = np.radians(10 + 32 * np.clip(-np.sin(p - .25), 0, 1) ** 1.2 + 10 * np.cos(p + 2.6))
+            xo = min(1, e * 1.5)  # muc xoe banh
             for i in (0, 1):
-                l = 1 if i else -1; s.ve_canh(f, i, np.radians(6 + 27 * np.cos(t - .55)) * (1 - e) + np.radians(24 - 20 * l * w) * e, (.2 + .72 * np.cos(t)) * (1 - e) + (-.35 + .7 * w * l) * e, np.radians(12) + np.radians(26 * (1 + l * w)) * e, 1 + .25 * e)
-            s.ve_than(f, t + 2.5 * e, 1 + 1.1 * e, 2 * np.sin(t + .5) * (1 - e) + 8 * w * e, np.sin(t - .9) * (1 - e), .22 * e, 7 * e)
-            f[..., :3] = np.minimum(f[..., :3] * (1 + .3 * e), f[..., 3:]); ra.append(f)
-        return ra
+                l = 1 if i else -1
+                s.ve_canh(f, i, goc * (1 - xo) + np.radians(40 + 11 * l * w) * xo, lat * (1 - xo) + (-.12 + .55 * l * w) * xo, gap * (1 - xo) + np.radians(3 + 22 * abs(w)) * xo, 1 + .2 * e)
+            s.ve_than(f, t + 2.5 * e, 1 + 1.3 * e, 2.1 * np.sin(t + .5) * (1 - e) + 12 * w * min(1, e * 2) + 5 * e, np.sin(t - .9) * (1 - e), .3 * e, 13 * e)
+            ra.append(f)
+        return hieu_trung(ra, (s.cx, s.vy), s.Z)
     def ha(s, n, hat=1):
         """trum bi ha: gong canh, guc xuong, than chay thanh than hong roi tan theo nhieu tu ngon canh, ngon duoi vao nguc"""
         r = np.random.default_rng(hat); nh = sum(cv2.resize(r.random((q, q)).astype(np.float32), (s.W, s.H), interpolation=cv2.INTER_CUBIC) * v for q, v in ((9, .5), (26, .3), (70, .2)))
@@ -146,6 +150,42 @@ class Chim:
 
 def chong(ra, o): ra *= (1 - o[..., 3:] / 255); ra += o
 
+def hieu_trung(ra, tam, Z, hat=7, so=34):
+    """them vao dai trung don: chop trang vai khung dau, tia sang no tai nguc, long vu (mau lay tu chinh con chim) bung ra roi roi xoay"""
+    r = np.random.default_rng(hat); n = len(ra); H, W = ra[0].shape[:2]
+    al0 = ra[-1][..., 3]; ys, xs = np.nonzero(al0 > 120); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); R = max(x1 - x0, y1 - y0) / 2
+    cx, cy = tam[0], tam[1] + (y1 - y0) * .04
+    long_ = []
+    for i in range(so):
+        j = r.integers(len(xs)); x, y = xs[j] * .55 + cx * .45, ys[j] * .55 + cy * .45
+        c = ra[-1][ys[j], xs[j]]; mau = tuple(float(min(255, v * 255 / max(c[3], 1) * 1.15 + 35)) for v in c[:3])
+        g = np.arctan2(y - cy, x - cx) + r.uniform(-.6, .6); v = r.uniform(.25, .7) * R
+        long_.append((x, y, np.cos(g) * v, np.sin(g) * v - .25 * R, mau, r.uniform(.05, .095) * R, r.uniform(0, 7), r.uniform(-11, 11), int(r.integers(1, max(2, n // 5)))))
+    for k, f in enumerate(ra):
+        fl = [.62, .8, .55, .36, .22, .12, .05]
+        if k < len(fl): f[..., :3] = f[..., :3] + (f[..., 3:] - f[..., :3]) * fl[k] * np.float32([1, .93, .75])
+        if k < 8:  # tia sang sao tai cho trung
+            lop = np.zeros((H, W), np.float32); a = 1 - k / 8; L = R * (.25 + .5 * min(1, k / 3))
+            for m in range(8):
+                g = m * PI / 4 + .25 + .06 * k; d = L * (1 if m % 2 == 0 else .55); w_ = R * .028 * a
+                cv2.fillConvexPoly(lop, np.int32([[cx + np.cos(g) * d, cy + np.sin(g) * d], [cx - np.sin(g) * w_, cy + np.cos(g) * w_], [cx + np.sin(g) * w_, cy - np.cos(g) * w_]]), 1.0, cv2.LINE_AA)
+            cv2.circle(lop, (int(cx), int(cy)), max(1, int(R * .09 * (1 + k * .25))), 1.0, -1, cv2.LINE_AA)
+            lop = np.clip(cv2.GaussianBlur(lop, (0, 0), R * .012 + .5) + cv2.GaussianBlur(lop, (0, 0), R * .06) * .9, 0, 1) * a * (f[..., 3] / 255 * .55 + .45)
+            f[:] = np.clip(f + lop[..., None] * np.float32([255, 232, 160, 255]) * (1 - f / 255), 0, 255)
+        for x, y, vx, vy, mau, L, g0, xoay, sinh in long_:
+            if k < sinh: continue
+            tg = (k - sinh) / (n - 1); song_ = 1 - tg / .85
+            if song_ <= 0: continue
+            px = x + vx * (1 - np.exp(-4 * tg)) / 1.4; py = y + vy * (1 - np.exp(-4 * tg)) / 1.4 + R * 1.1 * tg * tg
+            if not (x0 + L < px < x1 - L and y0 + L < py < y1 - L): continue
+            g = g0 + xoay * tg; lop = np.zeros_like(f); a = float(min(1, song_ * 1.8))
+            u_ = np.array([np.cos(g), np.sin(g)]); v_ = np.array([-u_[1], u_[0]]) * L * .24 * (abs(np.cos(g * 1.7)) * .75 + .25); o_ = np.array([px, py])
+            canh_ = [o_ + u_ * L * t_ + v_ * w_ for t_, w_ in ((-1, 0), (-.5, .8), (.1, 1), (.65, .6), (1.1, 0), (.55, -.35), (0, -.65), (-.55, -.4))]  # long vu thuon, dau nhon
+            cv2.fillPoly(lop, [np.int32(np.array(canh_) * 8)], (mau[0] * a, mau[1] * a, mau[2] * a, 255 * a), cv2.LINE_AA, 3)
+            cv2.line(lop, tuple(int(q_) for q_ in o_ - u_ * L * 1.25), tuple(int(q_) for q_ in o_ + u_ * L * .8), (255 * a, 240 * a, 210 * a, 255 * a), max(1, int(Z * .6)), cv2.LINE_AA)
+            chong(f, lop)
+    return ra
+
 def luoi_ve(mx, my, DX, DY, gx, gy, al=None):
     """ve luoi o vuong da doi cho: moi tam giac ghi lai toa do nguon vao ban do remap"""
     H, W = mx.shape; h, w = DX.shape
@@ -170,8 +210,17 @@ def thuong(f):
     """bo nhan truoc alpha -> RGBA 8 bit"""
     al = f[..., 3:]; return np.dstack([np.clip(f[..., :3] * 255 / np.maximum(al, 1), 0, 255), np.clip(al, 0, 255)]).round().astype(np.uint8)
 
-def dai(ten, nhom, cao, fps, tam=None, q=None):
-    q = q or (56 if cao >= 250 else 62 if cao >= 210 else 78)  # dai to thi nen manh hon cho nhe
+NHE = .65
+def luu(to, ten, cot, so, w, h, q, aq):
+    """luu ban thuong va ban nhe (cung so cot, so khung)"""
+    p = os.path.join(RA, ten + '.webp'); to.save(p, quality=q, method=6, alpha_quality=aq)
+    os.makedirs(os.path.join(RA, 'nhe'), exist_ok=True); w2, h2 = round(w * NHE), round(h * NHE); n = Image.new('RGBA', (w2 * cot, h2 * ((so + cot - 1) // cot)))
+    for i in range(so): n.paste(to.crop((i % cot * w, i // cot * h, (i % cot + 1) * w, (i // cot + 1) * h)).resize((w2, h2), Image.LANCZOS), (i % cot * w2, i // cot * h2))
+    p2 = os.path.join(RA, 'nhe', ten + '.webp'); n.save(p2, quality=q, method=6, alpha_quality=aq)
+    print(ten, so, 'khung', (w, h), os.path.getsize(p) // 1024, 'KB, nhe', os.path.getsize(p2) // 1024, 'KB', flush=True)
+
+def dai(ten, nhom, cao, fps, tam=None, q=None, fps_h=None):
+    q = q or (38 if cao >= 250 else 44 if cao >= 210 else 58)  # dai to thi nen manh hon cho nhe
     """nhom: {duoi ten: (khung, cot)}. Ca nhom chung mot o va mot tam nen doi dai khong bi giat cho. cao: chieu cao o. Tra ve muc ghi vao XATHAN_DAI"""
     tat = [f for ks, _ in nhom.values() for f in ks]; goc = nhom[''][0]
     al = np.maximum.reduce([f[..., 3] for f in tat]); ys, xs = np.nonzero(al > 26); cx = tam if tam is not None else al.shape[1] / 2
@@ -182,14 +231,15 @@ def dai(ten, nhom, cao, fps, tam=None, q=None):
         for i, f in enumerate(ks):
             g = cv2.resize(f[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA); net = g + .35 * (g - cv2.GaussianBlur(g, (0, 0), 1.1)); net[..., 3] = g[..., 3]; net[..., :3] = np.clip(net[..., :3], 0, np.maximum(net[..., 3:], 0))
             to.paste(Image.fromarray(thuong(net)), (i % cot * w, i // cot * h))
-        p = os.path.join(RA, ten + d + '.webp'); to.save(p, quality=q, method=5, alpha_quality=80); muc[d] = [cot, len(ks)]; print(ten + d, len(ks), 'khung', (w, h), os.path.getsize(p) // 1024, 'KB', flush=True)
+        muc[d] = [cot, len(ks)]; luu(to, ten + d, cot, len(ks), w, h, q, 60)
     # phan o ma con vat chiem: trung binh ca vong bay
     tb = np.mean([f[y0:y1, x0:x1, 3] > 90 for f in goc], 0); cxs, cys = tb.sum(0), tb.sum(1)
     chiem = lambda v: (lambda c: round(float(np.searchsorted(c, c[-1] * .93) - np.searchsorted(c, c[-1] * .07)) / len(v), 2))(np.cumsum(v))
-    return {ten: [*muc[''], fps, w, h, chiem(cxs), chiem(cys)], **{ten + d: [*m, fps, w, h] for d, m in muc.items() if d}}
+    return {ten: [*muc[''], fps, w, h, chiem(cxs), chiem(cys)], **{ten + d: [*m, fps_h if d == 'h' and fps_h else fps, w, h] for d, m in muc.items() if d}}
 
 def ghi(them):
     """gop muc moi vao dev/xathan-anh.js"""
+    khoa = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.xathan.lock'), 'w'); fcntl.flock(khoa, fcntl.LOCK_EX)
     cu = json.loads(re.search(r'= (\{.*\});', open(BANG).read()).group(1)) if os.path.exists(BANG) else {}
     cu.update(them); cu = {k: v for k, v in sorted(cu.items()) if os.path.exists(os.path.join(RA, k + '.webp')) and k not in CU_BO}
     with open(BANG, 'w') as f:
@@ -226,11 +276,11 @@ def lay(tam, cot, hang, o): a = mo(tam); return hop((cat(a, cot) if hang == 1 el
 def trum():
     a = np.array(Image.open(os.path.join(A, 'chuga', 'linh', 'phuong-dai.jpg')).convert('RGB')); o = hop(a[0:376, 0:268])
     c = Chim(o, 134 - TRUM_LECH, (20, 100), 27, [(20, 150), (60, 160), (136, 175)], 172, [(13, 163)])
-    return dai('phuong', {'': (c.bay(48), 8), 'h': (c.don(20), 7), 'x': (c.ha(30), 6)}, 360, 30, c.cx, 62)
+    return dai('phuong', {'': (c.bay(72), 9), 'h': (c.don(35), 7), 'x': (c.ha(30), 6)}, 340, 45, c.cx, 40, 45)
 TRUM_LECH = 0
 
 if __name__ == '__main__':
     for t in sys.argv[1:] or [*LOAI, 'phuong']:
         if t == 'phuong': ghi(trum()); continue
         tam, cot, hang, o, cao, fps, (a, k) = LOAI[t]; c = Chim(lay(tam, cot, hang, o), *a, **k)
-        ghi(dai('c-' + t, {'': (c.bay(30), 6), 'h': (c.don(10), 5)}, cao, fps, c.cx))
+        ghi(dai('c-' + t, {'': (c.bay(48), 8), 'h': (c.don(25), 5)}, min(cao, 230), min(56, round(fps * 1.6)), c.cx, fps_h=40))
