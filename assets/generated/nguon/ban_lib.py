@@ -5,7 +5,7 @@ import cv2, numpy as np
 from PIL import Image
 
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G = os.path.join(A, 'chuga'); RA = os.path.join(G, 'ban')
-YEN, DIEN, COT, O = 22, 14, 6, 272
+YEN, DIEN, COT, O = 22, 14, 6, 240
 TAU = 2 * np.pi
 
 def doc(p, W=None, khung=None):
@@ -136,7 +136,7 @@ def bien_hinh(a, k=1., goc=0., tam=None, dx=0., dy=0., bep=1.):
     return cv2.warpAffine(a, M, (w, h), flags=cv2.INTER_LINEAR)
 def em(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 def nhoe(a, k): """loe sang toan than"""; r = a.copy(); r[..., :3] = np.minimum(a[..., 3:], a[..., :3] * (1 + k) + a[..., 3:] * k * .25); return r
-def mep(a, le=6):
+def mep(a, le=14):
     """mo dan o mep o: hieu ung tran ra khong bi cat thang"""
     h, w = a.shape[:2]; y, x = luoi(a); m = np.clip(np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / le, 0, 1); return a * m[..., None]
 

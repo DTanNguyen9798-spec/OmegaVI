@@ -41,11 +41,11 @@ def phuong():
         k = cong(k, mau(hat_bay(a, t, 26, 5, (60, W - 60), H - 20, 20), (1, .5, .12))); ra.append(dat(k))
     for i in range(DIEN):
         t = i / (DIEN - 1); thu = em(t / .22) * (1 - em((t - .22) / .16)); bung = em((t - .2) / .25)
-        k = ve(t * 9, -4 + 58 * thu - 12 * bung, 20 * thu - 14 * bung, 1 + .0 * t, 1 + bung, 20 * thu - 14 * bung); k = bien_hinh(k, 1 - .1 * thu + .2 * bung)
+        k = ve(t * 9, -4 + 58 * thu - 12 * bung, 20 * thu - 14 * bung, 1 + .0 * t, 1 + bung, 20 * thu - 14 * bung); k = bien_hinh(k, 1 - .1 * thu + .06 * bung, dy=12 * bung)
         k = chay(k, t * 1.7, .9 + .5 * bung, .95); sau = lua(a, np.clip(1.25 - np.hypot((x - W / 2) / (W * .5), (y - H * .42) / (H * .46)) / max(.05, bung * 1.15), 0, 1) * (bung > .02), t * 2.1, to=.7, gat=1.5)
         k = phu(sau * (1 - .6 * em((t - .75) / .25)), k); k = cong(k, mau(no(a, W / 2, H * .4, W * .6, max(0, t - .25) / .75, hat=3) * (t > .25), (1, .65, .2)))
         ra.append(dat(nhoe(k, .9 * np.exp(-((t - .42) / .12) ** 2))))
-    xuat('linh-phuong', ra, 70)
+    xuat('linh-phuong', ra, 66)
 
 def quy():
     S = .625; a = doc('chuga/linh/huyen-quy.webp', 640); W, H = 640, 640; y, x = luoi(a); p = lambda *d: P(S, *d)
@@ -81,7 +81,7 @@ def quy():
         if cao > 6: k = phu(phu(tuong(t, cao * 1.12, 2.), k, .96), tuong(t, cao * .62, 5.), .92)
         k = cong(k, mau(hat_bay(a, t * .9, 70, 12, (20, 620), 520, 40, (1.5, 5), 46) * b, (.75, 1, .92))); k = cong(k, mau(no(a, W / 2, H * .55, 380, max(0, t - .3) / .7, hat=5) * .7 * (t > .3), (.4, 1, .75)))
         ra.append(dat(nhoe(k, .5 * np.exp(-((t - .5) / .12) ** 2)), co=.92))
-    xuat('linh-quy', ra, 66)
+    xuat('linh-quy', ra, 56)
 
 def ho():
     S = .625; a = doc('chuga/linh/ngan-ho.webp', 640); W = H = 640; y, x = luoi(a); p = lambda *d: P(S, *d)
@@ -115,7 +115,7 @@ def ho():
                 for q_ in range(z, max(z, n - 1)): cv2.line(m, tuple(int(r * 8) for r in c[q_]), tuple(int(r * 8) for r in c[q_ + 1]), 1., max(1, int(15 * np.sin(np.pi * q_ / 59))), cv2.LINE_AA, 3)
             k = cong(k, mau(m * 1.5 + cv2.GaussianBlur(m, (0, 0), 9) * 1.2, (.55, .92, 1)), 1 - .7 * u)
         ra.append(dat(k))
-    xuat('linh-ho', ra, 68)
+    xuat('linh-ho', ra, 62)
 
 def rong():
     S = .625; a = doc('chuga/linh/hoang-long.webp', 1024); bo_sao(a, 150, 418, 33, 8)
@@ -158,7 +158,7 @@ def rong():
         if b > .02:
             dai = 420 * em((t - .24) / .26); fl = phun(a, M, 90, 40, dai, t * 1.25); k = phu(k, fl); k = cong(k, fl, .35); k = cong(k, mau(dom(a, M[0], M[1] + 30, 50) * b * 1.2, (1, .8, .35)))
         ra.append(dat(nhoe(k, .45 * b)))
-    xuat('linh-rong', ra, 68)
+    xuat('linh-rong', ra, 58)
 
 if __name__ == '__main__':
     for t in sys.argv[1:] or ['phuong', 'quy', 'ho', 'rong']: globals()[t]()
