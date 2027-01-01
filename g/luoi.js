@@ -948,7 +948,7 @@ function luDoiHen(dt, live) {
   return 2;
 }
 // So ca cung luc theo dien tich san choi; muc do hoa Vua, Nhe thi bot
-const luTran = dt => Math.round((LU_VUNG[luVg].tran || 1) * (dt < 250000 ? 46 : dt < 500000 ? 56 : 66) * [1, .85, .7][luTiet()]);
+const luTran = dt => Math.round((LU_VUNG[luVg].tran || 1) * (dt < 250000 ? 46 : dt < 500000 ? 56 : 66) * [1, .85, .7, .6][luTiet()]);
 function luStock(dt) {
   const live = lu.fish.filter(f => !f.dead);
   if ((lu.bossIn -= dt) <= 0 && !live.some(f => f.sp.m === 150)) {

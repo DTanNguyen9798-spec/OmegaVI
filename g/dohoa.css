@@ -12,6 +12,14 @@ html:is([data-dohoa=vua],[data-dohoa=nhe]) :is(.tile,.tile3d) .vien{display:none
 html[data-dohoa=nhe] :is(main,.bottom) *,html[data-dohoa=nhe] :is(main,.bottom) *:before,html[data-dohoa=nhe] :is(main,.bottom) *:after{animation:none!important}
 html[data-dohoa=nhe] .ticker span{padding-left:0}
 
+/* Nhe va Rat nhe, toan trang: moi vong lap animation chi chay mot lan roi dung (tru luc dang cho ket qua, #body.busy);
+   hoat canh mot lan (cuon, lat, lac ket qua) van chay. Bo lam mo nen. Rat nhe: bo han nen troi */
+html[data-dohoa=nhe] :not(#body.busy *),html[data-dohoa=nhe] :not(#body.busy *):before,html[data-dohoa=nhe] :not(#body.busy *):after{animation-iteration-count:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-dohoa-rat] #sky{display:none}
+
+/* Loi nhan tu giam do hoa */
+.dh-bao{position:fixed;z-index:2147483000;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));translate:-50% 0;box-sizing:border-box;width:max-content;max-width:min(92vw,460px);padding:9px 14px;border:1px solid #ffd23e;border-radius:14px;background:#1c0b03f2;color:#ffe9a8;font:700 14px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none}
+
 /* Nut Do hoa, mot kieu cho moi tro (DH.napNut): vien vang, nen vang nau, muc dang chon nam trong o sam co mui ten.
    O <select> trong suot cao 44px phu len ca nut. Le am de thanh thong tin khong cao them */
 #dlg .dh-nut{position:relative;z-index:2;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;height:34px;margin:-6px 0 -6px 8px;padding:0 3px 0 8px;border:2px solid #ffe08a;border-radius:18px;background:linear-gradient(#fff0bd,#f7cd62 42%,#e3a030 70%,#a5630f);box-shadow:0 0 0 1px #3a1c04,0 3px 6px #000a,inset 0 1px 0 #fffbe0;color:#2c1301;white-space:nowrap;vertical-align:middle;cursor:pointer;transition:box-shadow .15s,filter .15s}
