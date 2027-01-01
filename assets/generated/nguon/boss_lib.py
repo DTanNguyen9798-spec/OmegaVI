@@ -63,7 +63,7 @@ class Dai:
     def __init__(s, im, pts, r, dinh=.12, n=48):
         h, w = im.shape[:2]; s.C, s.L = duong(pts, n); s.N = phap(s.C); s.n = n; s.dinh = dinh
         S, D, d = gan(s.C, h, w); r = [r, r] if np.isscalar(r) else r; s.r = np.interp(np.linspace(0, len(r) - 1, n), np.arange(len(r)), r); R = np.interp(S, np.arange(n), s.r)
-        t0 = s.C[1] - s.C[0]; t0 /= np.linalg.norm(t0); yy, xx = np.mgrid[0:h, 0:w]; truoc = (xx - s.C[0][0]) * t0[0] + (yy - s.C[0][1]) * t0[1] > 0
+        t0 = s.C[1] - s.C[0]; t0 /= np.linalg.norm(t0); yy, xx = np.mgrid[0:h, 0:w]; truoc = ((xx - s.C[0][0]) * t0[0] + (yy - s.C[0][1]) * t0[1] > 0) | (S > 3)  # chi cat phia sau goc, khong cat duoi cuon vong lai
         s.mat = (np.clip(R - d + .5, 0, 1) * truoc).astype(np.float32); s.anh = im * s.mat[..., None]; s.xoa = s.mat * (S / (n - 1) > dinh * .6)
     def ve(s, C2):
         h, w = s.anh.shape[:2]; S, D, d = gan(C2, h, w); g = lay(s.C, S) + lay(s.N, S) * D[..., None]

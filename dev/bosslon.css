@@ -42,7 +42,9 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
 @media(max-width:560px){
   dialog.bsl-dlg{height:98dvh;max-height:98dvh;padding:6px}
   .bsl h2{display:none}
-  .bsl-hud{font-size:11.5px;gap:3px;margin:0 36px}.bsl-hud span{padding:1px 7px}
-  .bsl-thanh{gap:4px}.bsl-ky{gap:4px;width:100%;order:-1}.bsl-ky button{flex:1}
-  .bsl-thanh button{min-height:38px;font-size:13px;padding:3px 9px}
+  .bsl-hud{font-size:11px;gap:3px;margin:0 44px 0 0;flex-wrap:nowrap}.bsl-hud span{padding:1px 6px}.bsl-hud b{font-size:13px}
+  .bsl-thanh{gap:4px}.bsl-ky{display:contents}
+  .bsl-thanh button{min-height:38px;font-size:13px;padding:3px 7px;min-width:36px}
+  .bsl-thanh .bsl-ky button{order:-2;flex:1}.bsl-thanh #bsl-xem{order:-2}.bsl-thanh::after{content:'';width:100%;order:-1}
+  .bsl-muc{gap:2px}.bsl-muc output{min-width:46px;font-size:15px}
 }
