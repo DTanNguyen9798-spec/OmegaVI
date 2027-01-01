@@ -52,3 +52,5 @@ html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_){position:fix
 html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_) :is(.nh-hinh,u,p>span:last-child,p>span>b){display:none}
 html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_) p{display:block;flex:0 1 auto;font-size:11px;line-height:20px}
 html body #noHu[data-gon][data-gon]:not(#_):not(#_):not(#_):not(#_) strong{font-size:12px;line-height:20px}
+/* Man hep: hang Chip va Do hoa chua cho cho nut Luat o mep phai (Texas 360px bi de chu) */
+@media(max-width:420px){#dlg.nl-dev #body>h2+p:has(.dh-nut){padding-right:34px;padding-left:0}}

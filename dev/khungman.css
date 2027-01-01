@@ -170,3 +170,11 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
   #dlg.g-baucua.bc-chung:not(#_) #body>.vls{margin:2px 0 0}
   #dlg.g-xocdia:not(#_) #body>.cs-cam{margin-top:0}
 }
+/* Thanh Thử kết quả của khe quay không đè nút Xem thử */
+@media(min-width:900px) and (min-height:501px){html #dlg.skf.skf>#devBang:not(#_){margin-left:12px}}
+/* Bàn chung trên máy tính: chừa mép phải cho nút Luật, không đè số ô cược và nút Máy đoán */
+@media(min-width:900px) and (min-height:501px){#dlg.bc-vong:is(.g-baucua,.g-duathu):not(#_){padding-right:52px}}
+/* Lô Tô, Đua Thú trên điện thoại: chừa một hàng cho Xem thử, đóng, chat; nút không đè hàng Chip */
+@media(orientation:portrait) and (max-width:600px){#dlg.bc-vong:is(.g-loto,.g-duathu):not(#_){padding-top:46px}}
+/* Boss Lớn: nút Xem thử không đè ô Chip */
+@media(max-width:600px){#dlg.bsl-dlg .bsl-hud:not(#_){margin:0 38px 0 50px;flex-wrap:wrap;row-gap:2px;gap:2px}#dlg.bsl-dlg .bsl-hud:not(#_) span{padding:0 5px}}

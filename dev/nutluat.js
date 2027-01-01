@@ -78,7 +78,7 @@
     return r.width && r.height && r.height < innerHeight * .4 ? r : null; // khung rat to (mat ban) khong tinh
   };
   function dat() {
-    if (!thanh.classList.contains('hien')) { thanh.style.removeProperty('top'); thanh.style.removeProperty('left'); return bo(); }
+    if (!thanh.classList.contains('hien')) return bo(); // giu cho cu trong luc mo dan
     const goc = thanh.parentElement, ds = [];
     for (const e of goc.querySelectorAll(CAN)) if (!thanh.contains(e)) { const r = hopCua(e); if (r && r.bottom > 0 && r.top < innerHeight) ds.push(r); }
     const W = thanh.offsetWidth, H = thanh.offsetHeight, le = 4;
@@ -94,7 +94,7 @@
   function doi() {
     if (!dt.matches) { if (thanh.dataset.gon !== undefined) { delete thanh.dataset.gon; thanh.style.removeProperty('left'); thanh.style.removeProperty('top'); } return bo(); }
     if (thanh.dataset.gon === undefined) thanh.dataset.gon = '';
-    if (thanh.classList.contains('hien') && !hen) { dat(); hen = setInterval(dat, 700); }
+    if (thanh.classList.contains('hien') && !hen) { dat(); hen = setInterval(dat, 300); }
   }
   const theoDoi = () => {
     thanh = document.getElementById('noHu'); if (!thanh) return;
