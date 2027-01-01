@@ -80,18 +80,18 @@ test('tran he so cua kiem toan: Xa Than 300, Vung Troi Thep 400, Chien Truong Th
 
 test('hinh boss ld*: 7 khung (bo o dau sao), phuong hoang dau sang trai, khung hong co tau xanh va xe tang', () => {
   const luoi = fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8'), xa = fs.readFileSync(path.join(R, 'dev/xathan.js'), 'utf8');
-  for (const id of ['ldbachtuoc', 'ldtauxanh', 'ldxetang', 'ldphuong']) assert.match(luoi + xa, new RegExp(`${id}: \\[7, `), id);
+  assert.match(luoi, /ldbachtuoc: \[48, /); // bach tuoc: 48 khung boi (nguon/ca_trum.py), dai trung don rieng
+  for (const id of ['ldtauxanh', 'ldxetang', 'ldphuong']) assert.match(luoi + xa, new RegExp(`${id}: \\[7, `), id);
   assert.match(luoi, /Object\.assign\(LU_NHIN, \{ ldbachtuoc: 0, ldphuong: -1, ldtauxanh: -1, ldxetang: -1 \}\)/);
   assert.match(luoi, /const LU_HONG = \['ldtauxanh', 'ldxetang'\]/);
   assert.match(xa, /B\('Phượng Hoàng Lửa', 'ldphuong', 4, \{ nhin: -1 \}\)/);
-  assert.doesNotMatch(luoi, /ldbachtuoch/); // khong con tim tep khung hong bach tuoc (khong co)
 });
 
 test('tep khung ld* co that: cadev/lop cho cac hinh ld*, xathan/ldphuong.webp; canho khong co tep ld*', () => {
   const A = path.join(R, 'assets/generated');
-  for (const n of ['ldbachtuoc', 'ldbachtuocb', 'ldtauxanh', 'ldtauxanhb', 'ldtauxanhh', 'ldxetang', 'ldxetangb', 'ldxetangh']) assert.ok(fs.existsSync(path.join(A, 'cadev/lop', n + '.webp')), n);
+  for (const n of ['ldbachtuoc', 'ldbachtuocb', 'ldbachtuoch', 'ldbachtuocz', 'ldtauxanh', 'ldtauxanhb', 'ldtauxanhh', 'ldxetang', 'ldxetangb', 'ldxetangh']) assert.ok(fs.existsSync(path.join(A, 'cadev/lop', n + '.webp')), n);
   assert.ok(fs.existsSync(path.join(A, 'xathan/ldphuong.webp')));
   const tile = fs.readFileSync(path.join(R, 'g/tile.js'), 'utf8');
   assert.match(tile, /h === 'ldphuong' \? `\/dev\/xathan\/\$\{h\}\.webp`/);
-  assert.doesNotMatch(fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8'), /ldbachtuoch|canho\/lop\/ldbachtuoc/);
+  assert.doesNotMatch(fs.readFileSync(path.join(R, 'g/luoi.js'), 'utf8'), /canho\/lop\/ldbachtuoc/);
 });
