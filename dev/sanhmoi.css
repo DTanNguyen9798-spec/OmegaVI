@@ -31,7 +31,7 @@ html.sm .sm-chao{grid-area:chao;position:relative;min-height:0;display:flex;flex
 html.sm .sm-chao:before{content:'';position:absolute;left:50%;top:34%;width:520px;height:520px;margin:-260px;background:repeating-conic-gradient(#ffd86a22 0 8deg,#0000 8deg 22deg)}
 html.sm .sm-loi{position:relative;z-index:2;margin:8px 8px 0;padding:4px 8px;border-radius:12px;background:#fff;color:#3a0a5c;font-weight:800;font-size:13px;text-align:center;line-height:1.2}
 html.sm .sm-nguoi{position:relative;flex:1;min-height:0}
-html.sm .sm-nguoi img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px #000a)}
+html.sm .sm-nguoi img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 6px 10px #000a)}
 html.sm .sm-logo{position:relative;z-index:2;flex:none;padding:0;margin:-18px auto 4px;width:min(78%,150px);background:none;border:0;cursor:pointer}
 html.sm .sm-logo img{display:block;width:100%;height:auto;max-height:110px;object-fit:contain}
 

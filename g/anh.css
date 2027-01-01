@@ -98,5 +98,3 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 #body:has(>.o-dong){display:block!important;min-height:0!important}
 #body:has(>.o-dong)>h2{display:block!important;margin-inline:46px}
 .o-dong img:is([src*="caothap/lop/o_cao"],[src*="caothap/lop/o_thap"]){display:none} /* hai bien Cao, Thap bi cat chu o khung vuong */
-/* bieu tuong ca moi o goc o sanh: the nay chi ban DEV chen (g/anh.js) */
-.tile .anh canvas~img.bieu,.tile .anh img.bieu{visibility:visible!important;inset:auto;left:0;top:19%;width:56%;height:52%;margin:0;object-fit:contain;z-index:3;visibility:visible;filter:drop-shadow(0 2px 5px #000c);-webkit-mask:none;mask:none}

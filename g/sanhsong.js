@@ -488,7 +488,9 @@ function ssVong(c, x, y, r, p, mau) { // song gam lan ra
 const ssNhip = (t, chu, tu, dai) => { const p = (t % chu - tu) / dai; return p > 0 && p < 1 ? p : 0; };
 // O sanh tro dat cua co dai so (g/cuaso.js): ten len dinh, dai so che day, hinh phai thu vao khoang giua
 const ssDai = s => !s.rong && !!s.cv.closest?.('.play')?.querySelector(':scope>.cs-o');
-function ssVat(s, id) {
+/*{DEV*/// o tro ca sanh DEV: mot hinh chinh la ca chu du an gui, dai 30 khung that (6 cot x 5 hang) o cadev/lop
+const SS_CADEV = { luoi: 'cduoiquat', vucsau: 'clongden', sanquai: 'cmapmay', bangcuc: 'ctre', longcung: 'ckimlong' };
+/*LIVE:}*/function ssVat(s, id) {
   const c = s.c, v = SS_VAT[id], t = s.t, rong = s.rong;
   let d = s.H * 1.06, x0 = s.cx - d / 2, y0 = rong ? -s.H * (id === 'taixiu' || id === 'baucua' || id === 'xocdia' ? 0 : .03) : 0, tx = s.cx, ty = y0 + d * .41;
   if (!rong) { // o sanh: phong vat cho gan kin cho trong
@@ -531,7 +533,10 @@ function ssVat(s, id) {
     ve('bat', -.06 * up + Math.sin(t * 34) * .035 * rung, .2 * up - Math.abs(Math.sin(t * 17)) * .05 * rung, 1 + .12 * up, .22 * (1 - up) + Math.sin(t * 27) * .1 * rung);
     ssSang(c, x0 + d * .5, y0 + d * .52, d * .34, '#fff0b0', .28 * (1 - up) * ssTron(u, 1.3, .2) * (1 - ssTron(u, 1.8, .8)));
     no(ssNhip(t, 4, 1.45, 1.1), .5, .46, .3, 5);
-  } else if (v.bot) { // con thu: tho, roi lao toi gam
+  /*{DEV*/} else if (SS_CADEV[id]) { // mot vong boi 30 khung trong 2 giay
+    const i = ssImg('cadev/' + SS_CADEV[id]), k = Math.floor(t * 15) % 30;
+    if (i) { const w = i.width / 6, h = i.height / 5, cao = d * Math.min(1.14 / w, .82 / h); c.drawImage(i, k % 6 * w, Math.floor(k / 6) * h, w, h, tx - w * cao / 2, ty + Math.sin(t * 2.1) * d * .015 - h * cao / 2, w * cao, h * cao); }
+  /*LIVE:}*/} else if (v.bot) { // con thu: tho, roi lao toi gam
     const p = ssNhip(t, 3.4, 2.3, .75), lao = Math.sin(p * Math.PI), rung = lao * .012;
     ssVong(c, tx, ty + d * .05, d * .55, ssNhip(t, 3.4, 2.45, .8), v.hat);
     ve('chu', Math.sin(t * 77) * rung, Math.sin(t * 1.9) * .022 + Math.cos(t * 63) * rung, 1.01 + .045 * Math.sin(t * 2.1) + .15 * lao, Math.sin(t * 1.3) * .035, () => {
@@ -794,12 +799,25 @@ function ssDauThu(s, loai, x, y, h, lech) { // mot dau thu quay ra ngoai: tho ph
   }
   c.restore();
 }
-function ssLongHo(s) { // o sanh va bang quang cao: rong vang va ho bac lech cheo, quay lung vao nhau (khong dau dau), bang them hai la bai
+/*{DEV*/// sanh DEV: dung hinh va cu dong rong, ho trong tro, dai 24 khung that (6 cot x 4 hang) o chuga/lop (nguon/sanh_rongho.js)
+function ssThuDai(s, ten, x, y, canh, pha, mau) {
+  const i = ssImg('chuga/sanh_' + ten); if (!i) return;
+  const w = i.width / 6, k = (Math.floor(s.t * 12) + pha) % 24;
+  ssSang(s.c, x, y, canh * .52, mau, .32 + .14 * Math.sin(s.t * 2.4 + pha));
+  s.c.drawImage(i, k % 6 * w, Math.floor(k / 6) * w, w, w, x - canh / 2, y - canh / 2, canh, canh);
+}
+function ssHaiThu(s, dai) { // Ho trai, Rong phai nhu trong tro
+  const W = s.W, H = s.H, r = s.rong, d = r ? Math.min(H * 1.3, s.B.w * .56) : s.u * (dai ? .74 : .82);
+  ssThuDai(s, 'ho', r ? s.B.x + s.B.w * .27 : W * .35, H * (r ? .52 : dai ? .3 : .33), d, 0, '#a040ff');
+  ssThuDai(s, 'rong', r ? s.B.x + s.B.w * .73 : W * .64, H * (r ? .52 : dai ? .44 : .55), d, 9, '#ffa51c');
+}
+/*LIVE:}*/function ssLongHo(s) { // o sanh va bang quang cao: rong va ho (DEV: hinh trong tro; LIVE: hai dau thu quay lung vao nhau), bang them hai la bai
   ssCanh(s, 'longho/nen', .42);
   const c = s.c, rong = s.rong, u = rong ? s.H * 1.05 : s.u, T = 3.2, v = s.t % T, n = Math.floor(s.t / T);
   const dai = ssDai(s), cx = rong ? s.B.x + s.B.w * .5 : s.cx, h = u * (rong ? .66 : dai ? .43 : .59), dx = rong ? Math.min(u * .42, s.W - cx - h * .46) : u * .2; // bang hep: khong de dau ho tran mep
-  ssDauThu(s, 'rong', cx - dx, s.H * (rong ? .46 : dai ? .32 : .26), h, 0);
-  ssDauThu(s, 'ho', cx + dx, s.H * (dai ? .42 : .5), h, 1.8);
+  /*{DEV*/if (window.ssLoc) ssHaiThu(s, dai); else {
+  /*LIVE:}*/ssDauThu(s, 'rong', cx - dx, s.H * (rong ? .46 : dai ? .32 : .26), h, 0);
+  ssDauThu(s, 'ho', cx + dx, s.H * (dai ? .42 : .5), h, 1.8);/*{DEV*/ }/*LIVE:}*/
   if (!rong) return;
   const lh = s.H * .34, ra = ssEm(ssTron(v, T - .4, .4)), la = [['*Ks', '*9h'], ['*4d', '*Qs'], ['*Jh', '*7c']][n % 3];
   [-1, 1].forEach((ben, i) => ssBay(c, la[i], [cx, s.H + lh], [cx + ben * u * .09, s.H * .72 + ra * s.H * .4], lh, ssTron(v, .15 + i * .15, .35), ssTron(v, .8 + i * .45, .3), ben * .09));

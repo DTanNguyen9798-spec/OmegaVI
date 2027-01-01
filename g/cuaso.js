@@ -9,7 +9,7 @@
   let nguon = null;
   const tao = (cha, cls, html) => { let e = cha.querySelector(':scope>.' + cls); if (!e) { e = document.createElement('span'); e.className = cls; e.innerHTML = html; cha.append(e); } return e; };
   // Chi ghi khi doi (ghi lai y nguyen cung lam cac bo theo doi DOM chay); doi so thi nhay mot cai
-  const ghi = (e, t) => { if (!e || e.textContent === t) return; const cu = e.textContent; e.textContent = t; if (cu) e.animate?.([{ filter: 'brightness(2)', transform: 'translateY(2px)' }, { filter: 'none', transform: 'none' }], 260); };
+  const ghi = (e, t) => { if (!e || e.textContent === t) return; const cu = e.textContent; e.textContent = t; if (cu/*{DEV*/ && !document.documentElement.classList.contains('sm')/*LIVE:}*/) e.animate?.([{ filter: 'brightness(2)', transform: 'translateY(2px)' }, { filter: 'none', transform: 'none' }], 260); };
   const so = (goc, d, cua) => {
     for (const [k] of cua) {
       const [tong, nguoi] = d.cua[k] ?? [];
