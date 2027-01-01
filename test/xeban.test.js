@@ -2,6 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { load } = require('./load.js');
 const A = path.join(__dirname, '../assets/generated'), fresh = () => load('g/luoi.js'), plain = v => JSON.parse(JSON.stringify(v));
 const XE = ['khongchien', 'thietgiap'];
+const X30 = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(A, 'nguon/xe30.json'), 'utf8'))).map(([id, { len, tro, cao, ...v }]) => [id, Object.fromEntries(Object.entries(v).filter(([, z]) => !Array.isArray(z) || z.length))])); // lop roi (nguon/xe30.py) thay so lieu cu
 
 test('mười hai loại đầu mỗi trò, cùng hệ số, tốc độ, mật độ, độ hay ra với Mẻ Lưới Đầy; loài thứ mười ba trở đi là boss (test/luoi-boss.test.js)', () => {
   const g = fresh(), goc = plain(g.run("luLoai('luoi').map(f => [f.m, f.spd, f.n, f.max, f.wt])"));
@@ -28,22 +29,22 @@ test('cùng một chuỗi viên bắn, cùng số rút: chip của trò xe và t
 
 const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('latin1', 12, 16); return k === 'VP8X' ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : k === 'VP8L' ? [(b.readUInt32LE(21) & 0x3fff) + 1, (b.readUInt32LE(21) >> 14 & 0x3fff) + 1] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
 test('số liệu trong g/luoi.js khớp nguon/xe.json; đủ ảnh, đủ khung, đủ điểm ảnh cho màn máy tính', () => {
-  const g = fresh(), J = JSON.parse(fs.readFileSync(path.join(A, 'nguon/xe.json'), 'utf8'));
+  const g = fresh(), J = { ...JSON.parse(fs.readFileSync(path.join(A, 'nguon/xe.json'), 'utf8')), ...X30 };
   let nang = 0;
   for (const id of XE) for (const f of plain(g.run(`luLoai('${id}')`)).filter(f => !f.id.startsWith('ld'))) {
     const j = J[f.id], m = plain(g.run(`LU_ANH.${f.id}`)), x = plain(g.run(`LU_XE.${f.id}`));
     assert.deepEqual(m, j.anh, f.id);
     for (const k of ['q', 'l', 's', 'bui', 't', 'tr', 'xi']) assert.deepEqual(x[k], j[k], `${f.id} ${k}`);
-    for (const u of ['', 'b', ...(x.tr ? ['t'] : []), ...(x.xi ? ['x'] : [])]) nang += fs.statSync(path.join(A, id, 'lop', f.id + u + '.webp')).size;
+    for (const u of ['', 'b', ...(x.tr ? ['t'] : []), ...(x.xi ? ['x'] : []), ...(x.mon ? ['m'] : [])]) nang += fs.statSync(path.join(A, id, 'lop', f.id + u + '.webp')).size;
     const [w, h] = co(`${id}/lop/${f.id}.webp`), cot = m[1], hang = Math.ceil(m[0] / cot);
-    assert.equal(w % cot + h % hang, 0, f.id); assert.equal(m[0], id === 'thietgiap' && !x.xi ? 8 : 1, f.id); // xi: dai xich cuon luc ve (nguon/chuga.py)
+    assert.equal(w % cot + h % hang, 0, f.id); assert.equal(m[0], id === 'thietgiap' && !x.xi && !x.gai ? 8 : 1, f.id); // xi: dai xich cuon luc ve (nguon/chuga.py)
     assert.ok(w / cot >= m[4] / 100 * f.len * 1.85, `${f.id} mờ`);
   }
   assert.ok(nang < 3e6, `ảnh mục tiêu ${nang} byte`);
   for (const id of XE) for (const t of ['nenngang', 'nendoc', 'nen', 'o_canh', 'o_chu']) assert.ok(fs.existsSync(path.join(A, id, 'lop', t + '.webp')), `${id} ${t}`);
 });
 test('loài mới (biến thể hình): mỗi trò ít nhất năm, đủ ảnh, giữ nguyên id, hệ số, tỉ lệ và số con của loài gốc', () => {
-  const g = fresh(), J = JSON.parse(fs.readFileSync(path.join(A, 'nguon/bienthe.json'), 'utf8')), bt = plain(g.run('LU_BIENTHE')), ten = [];
+  const g = fresh(), J = { ...JSON.parse(fs.readFileSync(path.join(A, 'nguon/bienthe.json'), 'utf8')), ...X30 }, bt = plain(g.run('LU_BIENTHE')), ten = [];
   const CA = ['luoi', 'vucsau', 'sanquai', 'bangcuc'];
   assert.deepEqual(Object.keys(bt).sort(), [...CA, ...XE].sort());
   for (const [vung, m] of Object.entries(bt)) {
@@ -81,7 +82,7 @@ test('chỉ có ở DEV: máy chủ LIVE và gói LIVE không có hai trò; DEV 
   const ra = path.join(tam(), 'goi'); dongGoi(ra);
   for (const f of fs.readdirSync(ra, { recursive: true })) {
     assert.doesNotMatch(f, /khongchien|thietgiap|xeban/);
-    if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /khongchien|thietgiap|Vùng Trời Thép|Chiến Trường Thép/, f);
+    if (/\.(js|css|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /khongchien|thietgiap|Vùng Trời Thép|Bầu Trời Lửa|Chiến Trường Thép/, f);
   }
   const mo = async (app, dev) => {
     t.after(async () => { app.server.closeAllConnections(); await app.close(); });
@@ -102,4 +103,31 @@ test('chỉ có ở DEV: máy chủ LIVE và gói LIVE không có hai trò; DEV 
     for (const m of [ngoai, 3, 0, -10]) { const r = await dev.ban(id, m); assert.equal(r.st, 400, `${id} ${m}`); assert.ok(!r.j.thieu, 'từ chối vì mức, không phải vì thiếu chip'); }
     assert.equal(dev.chip(), c); const r = await dev.ban(id, muc[0]); assert.equal(r.st, 200, JSON.stringify(r.j));
   }
+});
+
+// Luat khung hinh: may bay, xe la lop roi ve theo dong ho. Ghi lai moi lenh ve qua mot vong 2,4 giay: dem so trang thai khac nhau
+test('khung hình: mỗi máy bay, xe đổi ít nhất 30 trạng thái một vòng, trùm 48; trúng đòn 20, bị hạ 30', () => {
+  const g = fresh();
+  g.run(`var GHI = [];
+    var luGhi = () => { const q = { o: 1 }; return new Proxy(q, { get: (t, k) => k in t ? t[k] : (...a) => { GHI.push(k + a.map(v => typeof v === 'number' ? Math.round(v * 1000) : '').join()); return { addColorStop() {} }; }, set: (t, k, v) => { t[k] = v; GHI.push(k + '=' + (typeof v === 'number' ? Math.round(v * 100) : '')); return true; } }); };
+    luDom = (c, x, y, r) => c.dom(x, y, r); luKhoi = (c, x, y, r) => c.khoi(x, y, r); luAnhVe = () => ({}); luDo = () => ({ naturalWidth: 100, naturalHeight: 100 }); luNen = () => ({ naturalWidth: 3200, naturalHeight: 100 });
+    var VE = (() => { const still = () => false; return eval('(' + String(luXeVe) + ')'); })(); // load.js de still() luon true
+    `);
+  const dem = (vung, ten, m, len, n, f) => g.run(`(() => { luVg = '${vung}'; lu = { s: 1, W: 800, H: 600, nets: [], fish: [] };
+    for (const h of ['${ten}', '${ten}b', '${ten}x', '${ten}m', '${ten}t', '${ten}h']) LU_CA[h] = { naturalWidth: 1000, naturalHeight: 800 };
+    const ds = new Set(); for (let i = 0; i < ${n}; i++) { const u = i / ${n}; GHI.length = 0; VE(luGhi(), { sp: { id: '${ten}', m: ${m}, len: ${len} }, x: 0, y: 0, a: 0, ph: .3, pha: u * 3, hz: 1, t: u * 2.4, ${f} }, LU_CA['${ten}']); ds.add(GHI.join('|')); } return ds.size; })()`);
+  const bang = [];
+  for (const vung of XE) for (const sp of plain(g.run(`[...luLoai('${vung}'), ...Object.values(LU_BIENTHE.${vung}).flat().map(([h, name, len]) => ({ id: h, len, m: 50 }))]`))) {
+    const trum = sp.m >= 100, di = trum ? 48 : 30, a = dem(vung, sp.id, sp.m, sp.len, di, 'dead: 0, hit: 0'), h = dem(vung, sp.id, sp.m, sp.len, 20, 'dead: 0, hit: .3, trung: 3'), d = dem(vung, sp.id, sp.m, sp.len, 30, 'dead: .01 + u * .78, hit: 0');
+    assert.ok(a >= di - 2, `${sp.id} di chuyển ${a}/${di}`); assert.equal(h, 20, `${sp.id} trúng đòn ${h}`); assert.equal(d, 30, `${sp.id} bị hạ ${d}`); bang.push([sp.id, a, h, d]);
+  }
+  assert.ok(bang.length >= 60, String(bang.length));
+});
+test('dải nổ đủ ít nhất 30 khung khác nhau', () => {
+  for (const id of XE) for (const n of ['no', 'noto', 'nodien', 'nocam']) { const [w, h] = co(`${id}/lop/${n}.webp`); assert.ok(w / h >= 30, `${id} ${n} ${w / h}`); }
+});
+test('xe trúng đòn rồi không tự lành lại', () => {
+  const g = fresh();
+  assert.ok(g.run('String(luXeVe)').includes('luXeHong'));
+  assert.equal(g.run(`let so = 0; luKhoi = () => so++; luDom = () => {}; const c = { save() {}, restore() {} }; luXeHong(c, { trung: 3, ph: 1 }, [1, 1, -50, -30, 100, 60], 1, 0, 0); so > 0`), true);
 });

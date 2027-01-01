@@ -756,7 +756,7 @@ Tàu ngầm vàng|Sous-marin doré
 Thủy quái|Monstre marin
 Thủy quái vực sâu trỗi dậy!|Le monstre des profondeurs surgit !
 Săn Thủy Quái|Chasse aux monstres
-Vùng Trời Thép|Ciel d'acier
+Bầu Trời Lửa|Ciel de feu
 Chiến Trường Thép|Front d'acier
 Cá quỷ răng|Poisson-ogre
 Lươn điện|Anguille électrique

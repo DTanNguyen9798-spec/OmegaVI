@@ -756,7 +756,7 @@ Tàu ngầm vàng|غواصة ذهبية
 Thủy quái|وحش البحر
 Thủy quái vực sâu trỗi dậy!|نهض وحش الأعماق!
 Săn Thủy Quái|صيد الوحوش
-Vùng Trời Thép|سماء الفولاذ
+Bầu Trời Lửa|سماء النار
 Chiến Trường Thép|ميدان الفولاذ
 Cá quỷ răng|سمكة الأنياب
 Lươn điện|أنقليس كهربائي

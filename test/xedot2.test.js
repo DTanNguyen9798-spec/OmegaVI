@@ -1,6 +1,7 @@
 // Hinh dot 2 cua hai tro ban may bay, xe tang (nguon/xedot2.py, CHI DEV): so lieu trong g/luoi.js khop nguon/bienthe.json, du anh
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { load } = require('./load.js');
 const A = path.join(__dirname, '../assets/generated');
+const X30 = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(A, 'nguon/xe30.json'), 'utf8'))).map(([id, { len, tro, cao, ...v }]) => [id, Object.fromEntries(Object.entries(v).filter(([, z]) => !Array.isArray(z) || z.length))])); // lop roi (nguon/xe30.py) thay so lieu cu
 
 test('loài mới đợt 2: LU_XE khớp nguon/bienthe.json, hộp va chạm không tính lửa khói', () => {
   const g = load('g/luoi.js'), J = JSON.parse(fs.readFileSync(path.join(A, 'nguon/bienthe.json'), 'utf8'));
@@ -9,7 +10,7 @@ test('loài mới đợt 2: LU_XE khớp nguon/bienthe.json, hộp va chạm kh�
   for (const [h, anh, xe, dang] of ds) {
     assert.ok(anh && xe && dang, h);
     if (!xe.than) continue;
-    moi++; const { anh: a, ...x } = J[h];
+    moi++; const { anh: a, ...x } = X30[h] || J[h];
     assert.deepEqual(anh, a, h); assert.deepEqual(xe, x, h);
     assert.ok(xe.than[4] <= anh[4] + .01 && xe.than[4] <= 105, h);
   }

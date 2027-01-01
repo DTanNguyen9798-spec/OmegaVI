@@ -757,7 +757,7 @@ Tàu ngầm vàng|ເຮືອດຳນ້ຳທອງ
 Thủy quái|ສັດທະເລປີສາດ
 Thủy quái vực sâu trỗi dậy!|ສັດທະເລປີສາດລອຍຂຶ້ນ!
 Săn Thủy Quái|ລ່າສັດທະເລ
-Vùng Trời Thép|ທ້ອງຟ້າເຫຼັກ
+Bầu Trời Lửa|ທ້ອງຟ້າໄຟ
 Chiến Trường Thép|ສະໜາມຮົບເຫຼັກ
 Cá quỷ răng|ປາເຂີ້ວໃຫຍ່
 Lươn điện|ປາໄຫຼໄຟຟ້າ
