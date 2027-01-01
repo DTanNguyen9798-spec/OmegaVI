@@ -5,7 +5,7 @@
   const giai = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), giai16 = s => new Uint16Array(giai(s).buffer);
   // Nhieu muot 1 chieu, khong lap lai: bien do va nhip khong bao gio deu nhu may
   const bam = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
-  const nhieu = x => { const i = Math.floor(x); return (bam(i) + (bam(i + 1) - bam(i)) * mem(x - i)) * 2 - 1; };
+  const nhieu = x => { const i = Math.floor(x); const u = x - i; return (bam(i) + (bam(i + 1) - bam(i)) * u * u * u * (u * (u * 6 - 15) + 10)) * 2 - 1; }; // bac 5: gia toc cung lien tuc
 
   // ===== Chuyen dong tung boss =====
   // b.p: pha (vong), chay nhanh theo van toc that; b.h: lo xo trung don (-1..1); b.g: don rieng (gam, tap, can...) -0,3..1; b.r: nga than khi doi huong; b.n(i): nhieu
@@ -37,22 +37,26 @@
   };
 
   // Canh 3 chieu, mot dai lien tuc: mat canh quay quanh duong goc canh (truc than X). Moi diem = vai + x*X + y*(huong sai canh); doc theo sai canh, goc dap lay tre pha
-  // dan tu vai ra ngon roi cong don (tich phan) nen canh cong tron, khong co khop. c: { vai, X, A (len troi), B (ra ngoai), nghi (goc luc hinh goc, do), dai }
+  // dan tu vai ra ngon roi cong don (tich phan) nen canh cong tron, khong co khop. c: { vai, X, A (len troi), B (ra ngoai), nghi (goc luc hinh goc, do), dai,
+  // vom: do khum (px) de canh khong dep thanh soi khi nhin nghieng, giua: [e0, e1, nua rong]: duong giua be ngang canh = e0 + e1*v (px doc X). Hinh goc (goc nghi) khong bi khum }
   // g(v, o): v = 0 vai .. 1 ngon, ghi o[0] goc dap (do), o[1] co sai canh, o[2] quat toi (+ ve duoi), o[3] van mep sau (do), o[4] khep long. tao mot lan, goi lai moi khung: khong cap phat
   const NC = 40;
   function canh3(c) {
-    const G = new Float32Array((NC + 2) * 8), o = [0, 1, 0, 0, 1], q0 = c.nghi * Math.PI / 180, D0 = [c.A[0] * Math.sin(q0) + c.B[0] * Math.cos(q0), c.A[1] * Math.sin(q0) + c.B[1] * Math.cos(q0)], [X0, X1] = c.X, det = X0 * D0[1] - X1 * D0[0], tr = c.truoc ?? 1;
+    const G = new Float32Array((NC + 2) * 10), o = [0, 1, 0, 0, 1], q0 = c.nghi * Math.PI / 180, D0 = [c.A[0] * Math.sin(q0) + c.B[0] * Math.cos(q0), c.A[1] * Math.sin(q0) + c.B[1] * Math.cos(q0)], [X0, X1] = c.X, det = X0 * D0[1] - X1 * D0[0], tr = c.truoc ?? 1, vom = c.vom ?? 0, [e0, e1, e2] = c.giua ?? [0, 0, 100], qn = Math.atan(-(X0 * c.B[1] - X1 * c.B[0]) / (X0 * c.A[1] - X1 * c.A[0])); // qn: goc ma canh nam ngang tam nhin
+    const h = c.dai / NC, h1 = h;
     return g => {
-      let px = 0, py = 0; const h = c.dai / NC;
-      for (let i = 0; i <= NC + 1; i++) { g(i / NC, o); const a = o[0] * Math.PI / 180, s = Math.sin(a), k = Math.cos(a), dx = (c.A[0] * s + c.B[0] * k + X0 * o[2]) * o[1], dy = (c.A[1] * s + c.B[1] * k + X1 * o[2]) * o[1], r = o[3] * Math.PI / 180, C = Math.cos(r) * o[4], S_ = Math.sin(r) * o[4], q = i * 8;
-        if (i) { px += (dx + G[q - 6]) * .5 * h; py += (dy + G[q - 5]) * .5 * h; } const ex = X0 * C - X1 * S_, ey = X0 * S_ + X1 * C, mat = (ex * dy - ey * dx) * tr / (Math.hypot(dx, dy) * Math.hypot(ex, ey) + 1e-4); // mat: 1 thay mat nay, -1 mat kia, 0 nhin nghieng
-        G[q] = px; G[q + 1] = py; G[q + 2] = dx; G[q + 3] = dy; G[q + 4] = ex; G[q + 5] = ey; G[q + 6] = .16 * (Math.abs(mat) - 1) + (c.sang ?? .1) * Math.min(1, Math.max(-1, -mat * 1.5)); }
+      let px = 0, py = 0;
+      for (let i = 0; i <= NC + 1; i++) { g(i / NC, o); const a = o[0] * Math.PI / 180, s = Math.sin(a), k = Math.cos(a), dx = (c.A[0] * s + c.B[0] * k + X0 * o[2]) * o[1], dy = (c.A[1] * s + c.B[1] * k + X1 * o[2]) * o[1], r = o[3] * Math.PI / 180, C = Math.cos(r) * o[4], S_ = Math.sin(r) * o[4], q = i * 10;
+        if (i) { px += (dx + G[q - 8]) * .5 * h; py += (dy + G[q - 7]) * .5 * h; } const ex = X0 * C - X1 * S_, ey = X0 * S_ + X1 * C, mat = (ex * dy - ey * dx) * tr / (Math.hypot(dx, dy) * Math.hypot(ex, ey) + 1e-4); // mat: 1 thay mat nay, -1 mat kia, 0 nhin nghieng
+        G[q] = px; G[q + 1] = py; G[q + 2] = dx; G[q + 3] = dy; G[q + 4] = ex; G[q + 5] = ey; G[q + 6] = .16 * (Math.abs(mat) - 1) + (c.sang ?? .1) * Math.min(1, Math.max(-1, -mat * 1.5)); const v1 = Math.min(1, i / NC), cao = vom * Math.exp(-(((a - qn) / .5) ** 2)) * (.1 + 2.7 * v1 * (1 - v1) ** 1.5 + .2 * v1); G[q + 7] = (c.A[0] * k - c.B[0] * s) * cao; G[q + 8] = (c.A[1] * k - c.B[1] * s) * cao; }
       return (x, y, kq) => { const u = x - c.vai[0], w = y - c.vai[1], e = (u * D0[1] - w * D0[0]) / det, f = (X0 * w - X1 * u) / det; if (f <= 0) { kq[0] = x; kq[1] = y; kq[2] = G[6] * Math.max(0, 1 + f / 40); return; }
-        const z = Math.min(NC, f / c.dai * NC), i = Math.floor(z), m = z - i, q = i * 8, r = q + 8, L = j => G[q + j] + (G[r + j] - G[q + j]) * m, du = f - z * c.dai / NC; kq[0] = c.vai[0] + L(0) + L(2) * du + L(4) * e; kq[1] = c.vai[1] + L(1) + L(3) * du + L(5) * e; kq[2] = L(6); };
+        const v = f / c.dai, z = Math.min(NC, v * NC), i = Math.floor(z), m = z - i, n = 1 - m, q = i * 10, r = q + 10, du = f - z * h1, u1 = (e - e0 - e1 * v) / e2, vg = 1 - u1 * u1; // long canh khum: nhin nghieng van con be day, khong dep thanh soi
+        kq[0] = c.vai[0] + G[q] * n + G[r] * m + (G[q + 2] * n + G[r + 2] * m) * du + (G[q + 4] * n + G[r + 4] * m) * e + (G[q + 7] * n + G[r + 7] * m) * vg;
+        kq[1] = c.vai[1] + G[q + 1] * n + G[r + 1] * m + (G[q + 3] * n + G[r + 3] * m) * du + (G[q + 5] * n + G[r + 5] * m) * e + (G[q + 8] * n + G[r + 8] * m) * vg; kq[2] = G[q + 6] * n + G[r + 6] * m; };
     };
   }
   // Nhip dap canh: 0 = canh cao nhat. Dap xuong chiem khoang .4 chu ky (nhanh, manh), nang len .6 (cham); tron tru moi bac
-  const nhip = u => TAU * u + .28 * (1 - Math.cos(TAU * u));
+  const nhip = (u, lech = .28) => TAU * u + lech * (1 - Math.cos(TAU * u));
 
   // ===== Shader =====
   const VS = `#version 300 es
@@ -85,8 +89,8 @@
   void main(){ float m=min(min(k.x,k.y),min(k.z,k.w)), w=fwidth(m)*1.4, canh=1.-smoothstep(0.,w,m), xien=1.-smoothstep(0.,w*4.,m); vec2 u=vec2(v.x,1.-v.y)+s.z*s.x*vec2(.006,-.006); vec3 c=vec3(texture(hinh,u+s.x*xien*vec2(.0025,0.)).r,texture(hinh,u).g,texture(hinh,u-s.x*xien*vec2(.0025,0.)).b);
     c*=1.+s.x*s.z*.22; c+=vec3(.75,.92,1.)*(canh*.75+xien*.13)*s.x; c+=vec3(1.)*pow(max(0.,s.z*step(.001,s.y)),6.)*2.; float a=1.-smoothstep(.55,1.05,s.y); ra=vec4(c*a,a); }`;
 
-  function tao(cv) {
-    const gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false }); if (!gl) return null;
+  function tao(cv, { muot = true } = {}) { // muot: khu rang cua mep luoi (MSAA cua trinh duyet); may yeu (muc nhe) truyen false
+    const gl = cv.getContext('webgl2', { alpha: false, antialias: muot, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false }); if (!gl) return null;
     let W = 1, H = 1, mat = false, hinhTinh = 0; const so = { ve: 0, dinh: 0 };
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); mat = true; });
     const dung = (vs, fs) => { const p = gl.createProgram(); for (const [l, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(l); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const k = gl.getActiveUniform(p, i).name; u[k.replace('[0]', '')] = gl.getUniformLocation(p, k); } return { p, u }; };

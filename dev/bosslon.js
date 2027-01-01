@@ -279,7 +279,7 @@
     // ---- Kich thuoc, may ve ----
     function dungMay() {
       M = null; gl2 = false;
-      if (window.BOSS_GL) { try { M = window.BOSS_GL.tao(cv); gl2 = !!M; } catch (e) { console.warn('boss-gl', e); } }
+      if (window.BOSS_GL) { try { M = window.BOSS_GL.tao(cv, { muot: document.documentElement.dataset.dohoa !== 'nhe' }); gl2 = !!M; } catch (e) { console.warn('boss-gl', e); } }
       if (!M) { let k = cv; if (cv.getContext('webgl2')) { k = cv.cloneNode(); cv.replaceWith(k); cv = k; } M = may2d(cv); }
       if (!M) return; // trinh duyet khong ve duoc canvas
       for (const k in tex) delete tex[k]; for (const k in T) delete T[k]; nen = nenCu = null; nenTen = '';

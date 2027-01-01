@@ -10,7 +10,7 @@ const TRO = { id: 'bosslon', name: 'Boss Lớn' };
 const THU_MUC = 'assets/generated/boss';
 const HINH = fs.readdirSync(path.join(__dirname, '..', THU_MUC)).filter(f => /\.(webp|json)$/.test(f)); // json: luoi boss (boss-gl.js)
 // Ma trinh duyet cua Boss Lon theo thu tu nap: tep nao co trong kho thi phuc vu va chen vao trang (may ve va luoi boss do phan khac them)
-const MA = ['phong-boss', 'boss-gl', 'boss-cu-1', 'boss-cu-2', 'boss-cu-3', 'boss-v3-may', 'boss-v3-sv', 'bosslon'].filter(n => fs.existsSync(path.join(__dirname, `${n}.js`)));
+const MA = ['phong-boss', 'boss-gl', 'boss-cu-1', 'boss-cu-2', 'boss-cu-3', 'boss-v3-muot', 'boss-v3-may', 'boss-v3-sv', 'bosslon'].filter(n => fs.existsSync(path.join(__dirname, `${n}.js`)));
 const SCRIPT = MA.map(n => `<script src="/dev/${n}.js"></script>`).join('');
 // Bang quan tri (g/tile.js bangThem) tim hinh loai theo id: assets/generated/<thu>/lop/<id>.webp. Boss khong co lop/ rieng: tro duong dan do ve tep chinh cua loai.
 const LOP = Object.fromEntries(BOSS_LOAI.map(f => [`assets/generated/boss/lop/${f.id}.webp`, `assets/generated/${f.nguon}`]));
@@ -41,7 +41,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
   const phongs = new Map(), sanhs = require('../choi.js').hopLuat('LU_SANH.map(s => ({ id: s.id, muc: s.muc[0], ds: [...s.muc] }))');
   const daChet = new Map(); // cid -> { ca, ds: muc dan cua phong }
   const ghiChet = (cid, ca, ds) => { daChet.set(cid, { ca, ds }); if (daChet.size > NHO_CHET) daChet.delete(daChet.keys().next().value); };
-  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, nen: f.canh }));
+  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, nen: f.canh === 'vang' ? 'lua' : f.canh })); // canh vang chi co 2 boss: gop dot voi canh lua cho san khong thua
   const goi = (ten, d) => `event: ${ten}\ndata: ${JSON.stringify(d)}\n\n`;
   const ghi = (k, chu) => { if (k.res.writableEnded || k.res.destroyed) return; if (k.res.writableLength > 1e6) return void k.res.destroy(); k.res.write(chu); }; // may nghe qua cham: ngat, noi lai se nhan 'chup'
   function lay(id) {

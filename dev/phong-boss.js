@@ -26,27 +26,31 @@
     const goi = b => ({ cid: b.cid, id: b.f.id, mau: +mau(b).toFixed(4), lan: b.lan, ...b.luot });
     function vao(b, t) { // vao san: con song thi giu nguyen L (mau cu), chet roi thi con moi, mau day
       if (!b.song) { b.cid = cidMoi ? cidMoi() : ++so; b.L = 0; b.song = true; b.lan = 0; } b.lan++; b.trong = true;
-      b.luot = { hat: 1 + Math.floor(rnd01() * 1e6), t0: t, dai: Math.round((17 + 9 * rnd01()) * 1000) }; phat('ra', goi(b));
+      b.luot = { hat: 1 + Math.floor(rnd01() * 1e6), t0: t, dai: Math.max(9000, Math.min(Math.round((17 + 9 * rnd01()) * 1000), hetCanh + 2000 - t)) }; phat('ra', goi(b)); // cuoi dot thi ca dan roi san gan nhau, khong de mot con le loi
     }
     function chet(b, ai, t, thang = 0) {
       const con_ = mau(b), g = { cid: b.cid, id: b.f.id, ai, thang, mau: +con_.toFixed(4), chiMang: con_ >= CHI_MANG, hat: b.luot.hat % 997, luc: t + 220 }; // luc: moi may no va vo man hinh dung cung thoi diem
-      b.song = b.trong = false; b.hen = t + 9000 + rnd01() * 12000; khiChet(b.cid, b.f.id); phat('ha', g); return g;
+      b.song = b.trong = false; b.di = t; b.hen = t + 9000 + rnd01() * 12000; khiChet(b.cid, b.f.id); phat('ha', g); return g;
     }
     // Goi 4 lan moi giay
     function nhip(t = nay()) {
       const dt = Math.min(2, (t - truoc) / 1000); truoc = t;
       for (const b of con) if (dangSan(b)) {
-        if (t >= b.luot.t0 + b.luot.dai) { b.trong = false; b.hen = t + 5000 + rnd01() * 9000; phat('di', { cid: b.cid }); continue; } // roi san: giu L
+        if (t >= b.luot.t0 + b.luot.dai) { b.trong = false; b.di = t; b.hen = t + 5000 + rnd01() * 9000; phat('di', { cid: b.cid }); continue; } // roi san: giu L
         const r = gianh(mau(b)) / songTB(b.f.m) * dt; b.L += r;
         // Sat thuong cua may: dung phan nguy co vua don len boss, quy ra chip o muc dan mucMay (r = so vien * ti le tra / (1000 m))
         const ten = 'Máy ' + (1 + Math.floor(rnd01() * soMay())); ghiSt(ten, r * b.f.m / .955 * mucMay, 1);
         if (rnd01() < 1 - Math.exp(-r)) chet(b, { may: 1, ten }, t);
       }
       const tren = con.filter(dangSan), moi = Math.max(0, ...tren.map(b => b.luot.t0));
-      if (tren.length < san && (!tren.length || t - moi > 3500)) { // uu tien con dang mat mau quay lai de thay thanh mau duoc giu
+      const som = tren.filter(b => t - b.luot.t0 < b.luot.dai * .6).length; // con chua sap roi san
+      if (tren.length < san + 1 && som < san && (!tren.length || t - moi > (som < 2 ? 900 : 2000))) { // uu tien con dang mat mau quay lai de thay thanh mau duoc giu
         // Mot dot (60 toi 90 giay) chi co boss cung canh nen: xe tang khong ra giua day bien. Het dot thi doi san trong roi moi doi canh
         const cg = b => b.f.nen ?? '', san_ = con.filter(b => !b.trong && t >= b.hen); if (canh === null || (!tren.length && (t > hetCanh || !san_.some(b => cg(b) === canh)))) { const K = [...new Set(san_.map(cg))], L_ = K.filter(k => k !== canh); if (K.length) { canh = (L_.length ? L_ : K)[Math.floor(rnd01() * (L_.length || K.length))]; hetCanh = t + 60000 + rnd01() * 30000; } }
-        const ds = t > hetCanh ? [] : san_.filter(b => cg(b) === canh), W = b => (b.song ? 3 : 1) * 30 / Math.sqrt(b.f.m); let r = rnd01() * ds.reduce((s, b) => s + W(b), 0); const b = ds.find(x => (r -= W(x)) <= 0) ?? ds[0]; if (b) vao(b, t);
+        let ds = t > hetCanh - 7000 ? [] : san_.filter(b => cg(b) === canh);
+        // San thua (duoi 2 con con lau moi roi): canh it boss thi goi lai som, khong doi het gio nghi (roi san it nhat 3 giay). Chi doi lich ra san, khong dung toi xac suat
+        if (!ds.length && som < 2 && t <= hetCanh - 7000) ds = con.filter(b => !b.trong && cg(b) === canh && t - (b.di ?? -1e9) >= 3000);
+        const W = b => (b.song ? 3 : 1) * 30 / Math.sqrt(b.f.m); let r = rnd01() * ds.reduce((s, b) => s + W(b), 0); const b = ds.find(x => (r -= W(x)) <= 0) ?? ds[0]; if (b) vao(b, t);
       }
       if (t >= henMau) { henMau = t + 250; const ds = con.filter(dangSan).map(b => [b.cid, +mau(b).toFixed(4)]); if (ds.length) phat('mau', ds); }
     }

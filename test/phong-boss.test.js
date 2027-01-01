@@ -34,7 +34,7 @@ test('phòng: máu chỉ giảm, không về 0 khi còn sống; rời sân rồi
   assert.equal(ph.vien(cid, .955 / 200, 'binh', 100, true, 20000), null, 'khong co hai lan ha');
   assert.equal(goi.filter(([k]) => k === 'ha').length, 1);
   chay(60000);
-  const moi = goi.filter(([k]) => k === 'ra').at(-1)[1]; assert.notEqual(moi.cid, cid); assert.equal(moi.mau, 1); assert.equal(moi.lan, 1);
+  const moi = goi.find(([k, g]) => k === 'ra' && g.cid !== cid && g.cid !== a.cid)[1]; assert.notEqual(moi.cid, cid); assert.equal(moi.mau, 1); assert.equal(moi.lan, 1);
 });
 
 test('phòng: hết đường thì coi như rời sân dù chưa tới nhịp; bảng giữ chỗ cho người thật, máy ghi "Máy N"', () => {
