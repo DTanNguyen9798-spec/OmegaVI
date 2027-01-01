@@ -70,6 +70,8 @@ Xong: tỉ lệ chết từng con ở 6 trò bắn cá và hũ cho từng trò (
 - Xì Dách, Tiến Lên, Đếm Lá, Phỏm, Liêng, Mậu Binh không có tỉ lệ cố định: mức gốc dùng để chặn hũ là ước tính 96,3%, 95%, 98%, 95%, 95%, 97%.
 
 ## Làm sau
+
+- [ ] **Khi đưa Boss Lớn lên LIVE** (chốt 01/01/2027): ghi ngay trên sân hai câu "Máu thấp không dễ hạ hơn" và "gồm máy của nhà" (cạnh số súng). Bản DEV không ghi trên sân; bảng Luật đã có.
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông. (Tên "Khỉ Tí", "Mèo Mun" đã bỏ.)
 - Trò mới theo `tro-moi.md`. 15 trò làm trước đã đủ.
 - Thử trên điện thoại thật: độ mượt và âm thanh.
