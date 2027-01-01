@@ -1,0 +1,86 @@
+/* CHI BAN DEV: chu theo tung chu de (docs: giam doc my thuat). Nap SAU CUNG, sau moi css khac cua DEV. Phong OFL tu @fontsource, giay phep OFL-*.txt canh day.
+   Chu nghieng that (italic cua phong) + ca dong nghieng len vai do. Khong hoat canh, khong filter moi. */
+@font-face{font-family:'OvCua';font-style:italic;font-weight:100 900;font-display:swap;src:url(cua-vietnamese.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'OvCua';font-style:italic;font-weight:100 900;font-display:swap;src:url(cua-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'OvSanh';font-style:italic;font-weight:100 900;font-display:swap;src:url(sanh-vietnamese.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'OvSanh';font-style:italic;font-weight:100 900;font-display:swap;src:url(sanh-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'OvLogo';font-style:italic;font-weight:100 900;font-display:swap;src:url(logo-vietnamese.woff2) format('woff2');unicode-range:U+0,U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+323,U+1EA0-1EF9}
+@font-face{font-family:'OvLogo';font-style:italic;font-weight:100 900;font-display:swap;src:url(logo-latin.woff2) format('woff2');unicode-range:U+0,U+D,U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-309,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'OvDanGian';font-style:normal;font-weight:100 900;font-display:swap;src:url(dangian-vietnamese.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'OvDanGian';font-style:normal;font-weight:100 900;font-display:swap;src:url(dangian-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215,U+FEFF}
+@font-face{font-family:'OvBai';font-style:italic;font-weight:100 900;font-display:swap;src:url(bai-vietnamese.woff2) format('woff2');unicode-range:U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'OvBai';font-style:italic;font-weight:100 900;font-display:swap;src:url(bai-latin.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EA7,U+1EAA-1EAD,U+1EB8-1EB9,U+1EBE-1EC1,U+1EC4-1EC7,U+1ECC-1ECD,U+1ED0-1ED3,U+1ED6-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'OvQuay';font-style:normal;font-weight:100 900;font-display:swap;src:url(quay-vietnamese.woff2) format('woff2');unicode-range:U+0,U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9}
+@font-face{font-family:'OvQuay';font-style:normal;font-weight:100 900;font-display:swap;src:url(quay-latin.woff2) format('woff2');unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'OvVien';font-style:italic;font-weight:100 900;font-display:swap;src:url(vien-vietnamese.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'OvVien';font-style:italic;font-weight:100 900;font-display:swap;src:url(vien-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'OvThep';font-style:normal;font-weight:100 900;font-display:swap;src:url(thep-vietnamese.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9}
+@font-face{font-family:'OvThep';font-style:normal;font-weight:100 900;font-display:swap;src:url(thep-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+202F,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'OvBien';font-style:normal;font-weight:100 900;font-display:swap;src:url(bien-vietnamese.woff2) format('woff2');unicode-range:U+0,U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9}
+@font-face{font-family:'OvBien';font-style:normal;font-weight:100 900;font-display:swap;src:url(bien-latin.woff2) format('woff2');unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'OvRongHo';font-style:normal;font-weight:100 900;font-display:swap;src:url(rongho-vietnamese.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'OvRongHo';font-style:normal;font-weight:100 900;font-display:swap;src:url(rongho-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D6,U+1DB-1DC,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+
+/* ===== 1. Bien theo chu de. --ov-p: phong, --ov-m: mau chu, --ov-v: vien, --ov-n: do nghieng ca dong, --ov-g: gian chu, --ov-t: he so co chu ===== */
+:root{--ov-p:'OvSanh';--ov-m:linear-gradient(#fffbe0 14%,#ffd84a 48%,#e07a00 86%);--ov-v:#4a0800;--ov-n:-3deg;--ov-g:0}
+/* Dan gian: xuc xac, loto, dua thu, vong quay */
+:is(#dlg.g-taixiu,#dlg.g-hainhip,#dlg.g-sicbo,#dlg.g-xocdia,#dlg.g-baucua,#dlg.g-loto,#dlg.g-duathu,#dlg.g-vongquay),
+.tile .play:is([data-game=taixiu],[data-game=hainhip],[data-game=sicbo],[data-game=xocdia],[data-game=baucua],[data-game=loto],[data-game=duathu],[data-game=vongquay]){--ov-p:'OvDanGian';--ov-m:linear-gradient(#fffce6 14%,#ffd23a 46%,#f0570a 88%);--ov-v:#560310;--ov-n:-4deg}
+/* Bai la */
+:is(#dlg.g-tienlen,#dlg.g-samloc,#dlg.g-demla,#dlg.g-phom,#dlg.g-lieng,#dlg.g-maubinh,#dlg.g-baicao,#dlg.g-xidach,#dlg.g-caothap,#dlg.g-poker,#dlg.g-pokerdoi,#dlg.g-texas),
+.tile .play:is([data-game=tienlen],[data-game=samloc],[data-game=demla],[data-game=phom],[data-game=lieng],[data-game=maubinh],[data-game=baicao],[data-game=xidach],[data-game=caothap],[data-game=poker],[data-game=pokerdoi],[data-game=texas]){--ov-p:'OvBai';--ov-m:linear-gradient(#fff 22%,#ffeeb4 50%,#d99a2b 90%);--ov-v:#3d0416;--ov-n:-2deg}
+/* Ban casino quoc te */
+:is(#dlg.g-baccarat,#dlg.g-roulette,#dlg.g-keno),
+.tile .play:is([data-game=baccarat],[data-game=roulette],[data-game=keno]){--ov-p:'OvBai';--ov-m:linear-gradient(#fffdf2 20%,#f9e3a4 52%,#c98b2a 90%);--ov-v:#1a0620;--ov-n:-3deg;--ov-g:.01em}
+/* Rong Ho: but long */
+#dlg.g-longho,.tile .play[data-game=longho]{--ov-p:'OvRongHo';--ov-m:linear-gradient(#fff6c8 10%,#ffc42e 45%,#ff4a12 88%);--ov-v:#3a0030;--ov-n:-5deg}
+/* Quay hinh */
+:is(#dlg.g-denlong,#dlg.g-rongbien,#dlg.g-xuongkeo,#dlg.g-ruong,#dlg.g-trungthu,#dlg.g-vuontrai,#dlg.g-thantai,#dlg.g-khongoc),
+.tile .play:is([data-game=denlong],[data-game=rongbien],[data-game=xuongkeo],[data-game=ruong],[data-game=trungthu],[data-game=vuontrai],[data-game=thantai],[data-game=khongoc]){--ov-p:'OvQuay';--ov-m:linear-gradient(#fff 14%,#ffe27a 48%,#ff5f8a 90%);--ov-v:#3c0532;--ov-n:-5deg}
+/* Vien Tay */
+:is(#dlg.g-caoboi,#dlg.g-movang),.tile .play:is([data-game=caoboi],[data-game=movang]){--ov-p:'OvVien';--ov-m:linear-gradient(#fff0c4 14%,#f2b04a 50%,#9a4410 90%);--ov-v:#2c0d02;--ov-n:-3deg}
+/* Bien ca, song nuoc */
+:is(#dlg.g-luoi,#dlg.g-mientay,#dlg.g-vucsau,#dlg.g-sanquai,#dlg.g-longcung,#dlg.g-bangcuc,#dlg.g-khobau,#dlg.g-thuyen),
+.tile .play:is([data-game=luoi],[data-game=mientay],[data-game=vucsau],[data-game=sanquai],[data-game=longcung],[data-game=bangcuc],[data-game=khobau],[data-game=thuyen]){--ov-p:'OvBien';--ov-m:linear-gradient(#fff 16%,#a6f4ff 50%,#1690ff 90%);--ov-v:#03124e;--ov-n:-5deg}
+/* Chien tranh, boss: phong khong co ban nghieng nen skew */
+:is(#dlg.g-khongchien,#dlg.g-thietgiap,#dlg.g-bosslon,#dlg.g-xathan),
+.tile .play:is([data-game=khongchien],[data-game=thietgiap],[data-game=bosslon],[data-game=xathan]){--ov-p:'OvThep';--ov-m:linear-gradient(#fff 24%,#e4ebf2 48%,#ffc65a 62%,#ff8a1a 94%);--ov-v:#0a0d14;--ov-n:-3deg}
+/* Con lai (thabi, leothap, caothe, dieu): OvSanh, mau vang mac dinh */
+
+/* ===== 2. Ten tro tren o sanh. Co chu do ssTen_o() (g/sanhsong.js) tu do; KHONG dat font-size o day ===== */
+.tile .play>b:not(#_){font-family:var(--ov-p),'Baloo 2',sans-serif;font-weight:800;text-transform:none;letter-spacing:var(--ov-g);line-height:1.1;padding:.36em .16em .14em;background:var(--ov-m);-webkit-background-clip:text;background-clip:text;color:transparent;--v:var(--ov-v);rotate:var(--ov-n)}
+.tile:nth-child(even) .play>b:not(#_){rotate:calc(var(--ov-n)*-.55)}
+.tile:nth-child(5n) .play>b:not(#_){rotate:calc(var(--ov-n)*1.5)}
+.tile .play:is([data-game=khongchien],[data-game=thietgiap],[data-game=bosslon],[data-game=xathan])>b:not(#_){transform:skewX(-9deg)}
+
+/* ===== 3. Ten tro dau man choi ===== */
+#dlg[class*=g-] :is(#body>h2,#body>div>h2,.bn-tren>h2,.rh-tren>h2):not(#_){font-family:var(--ov-p),'Baloo 2',sans-serif;font-weight:800;font-style:normal;text-transform:none;letter-spacing:var(--ov-g);padding:.26em .2em .1em;background:var(--ov-m);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 var(--ov-v)) drop-shadow(0 2px 2px #000);transform:rotate(-2deg);line-height:1.15}
+
+#dlg.g-longho #body .rh-tren>h2:not(#_){font-size:30px;line-height:1.05;padding:.16em .2em .06em}
+/* man chon phong, muc cuoc (dev/phongcuoc-web.js) */
+.pc-khung h2:not(#_):not(#_){font-family:'OvBai','Baloo 2',serif;font-weight:900;font-style:italic;transform:rotate(-2deg)}
+.pc-khung .pc-chu strong:not(#_):not(#_){font-family:'OvDanGian','Baloo 2',serif;font-weight:800;font-size:1.25em;line-height:1.25}
+.pc-khung :is(.pc-gia b,.pc-muc b):not(#_):not(#_){font-family:'OvCua','Baloo 2',sans-serif;font-weight:900;font-style:italic}
+
+/* ===== 4. Khung sanh: logo, thanh tren, cot loai, thanh duoi ===== */
+html.sm .sm-dinh header h1:not(#_){font-family:'OvLogo','Baloo 2',serif;font-weight:900;font-style:italic;font-size:31px;letter-spacing:-.01em;padding:.1em .12em .06em 0;transform:rotate(-3deg)}
+html.sm :is(.sm-loai,.sm-loi,.k-nut,.sm-thang>b,.sm-tin em):not(#_),html.sm .k-dautu b:not(#_),html.sm .bottom button:not(#_),#dlg :is(.go,.cell):not(#_),#dlg button.go:not(#_){font-family:'OvSanh','Baloo 2',sans-serif;font-style:italic;font-weight:600}
+html.sm .sm-loai i:not(#_){font-family:system-ui,sans-serif;font-style:normal}
+html.sm .sm-loai span{display:block;transform:rotate(-4deg)}
+html.sm .sm-loai:nth-child(even) span{transform:rotate(3deg)}
+html.sm .sm-loi:not(#_){transform:rotate(-2deg)}
+html.sm .bottom nav .big:not(#_){font-size:1.06em}
+html.sm .banner strong:not(#_){font-family:'OvBai','Baloo 2',serif;font-weight:900;font-style:italic;text-transform:none;transform:rotate(-2deg);transform-origin:0 50%;padding:.16em .12em .06em 0}
+/* hop thoai khong phai tro: Su kien, Vong quay, Doi chip, Tinh nang */
+#dlg:not([class*=g-]) #body>h2:not(#_){font-family:'OvBai','Baloo 2',serif;font-weight:900;font-style:italic;text-transform:none;transform:rotate(-2deg);padding:.2em .2em .08em}
+/* so tien o dau sanh, hu: OvCua cho ngang hang voi so o cua */
+html.sm :is(.wallet b,.sm-tin strong):not(#_),#noHu strong:not(#_),#huLon .hl-hop :is(b,strong):not(#_){font-family:'OvCua','Baloo 2',sans-serif;font-style:italic;font-weight:900;font-variant-numeric:tabular-nums}
+
+/* ===== 5. Cua dat va chip: BAT BUOC 'OvCua' ===== */
+.cs-o:not(#_) :is(.cs-c,.cs-t,.cs-n,.cs-gio),
+#dlg:not(#_) :is(.txben,.txben *,.sbdoor,.sbdoor *,.rh-cua *,.rh-p,.rh-p *,.bn-ni text,.bn-chu *,.bn-outer,.bn-outer *,.bc button,.bc button *,.dt-cua button,.dt-cua button *,.cg-cua button,.cg-cua button *,.cd-phu button,.cd-phu button *),
+#dlg:not(#_) :is([data-bn],[data-sb],[data-xd],[data-bc],[data-dt],[data-bcc]),
+#dlg:not(#_) :is(.chips,.bc-chip) button,
+#dlg:not(#_) :is(.hu-tong b,.hu-tong small,.hu-noi,.hu-dem,.hu-doan-chu,.ch-so b,.ch-so small,.ch-gio,.ch-pha,.ch-thang,.ch-dat b){font-family:'OvCua','Baloo 2',sans-serif;font-style:italic;font-weight:900}
+#dlg:not(#_) :is(.hu-tong b,.ch-so b,.txben small,.sbdoor small,.cs-t){font-variant-numeric:tabular-nums}
+#dlg.g-baccarat .bn-tay:not(#_):not(#_)::before{font-family:'OvCua','Baloo 2',sans-serif;font-weight:900;font-style:italic}

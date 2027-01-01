@@ -78,11 +78,12 @@ function dongGoi(ra) {
   chep('dev/khungdoc.js'); trang = sua(trang, '<head>', '<head><script src="dev/khungdoc.js"></script>'); chep('dev/khungman.css'); // khung man: phu kin man may tinh, khong de; nap sau cung
   for (const f of fs.readdirSync(path.join(ROOT, 'assets/generated/chuga/ban'))) ghi(`dev/chuga/ban/${f}`, fs.readFileSync(path.join(ROOT, 'assets/generated/chuga/ban', f))); // hinh dai dien ban (dev/phongcuoc-web.js)
   chep('dev/sanhmoi.js'); chep('dev/sanhmoi.css'); // sanh chinh kieu moi, nap sau chuga.js
+  for (const f of fs.readdirSync(path.join(ROOT, 'dev/chu'))) ghi('dev/chu/' + f, fs.readFileSync(path.join(ROOT, 'dev/chu', f))); // phong chu, chu.css/js, giay phep OFL: nap sau cung
   ghi('dev/luat-goi.js', luatGoi());
 
   trang = sua(trang, '<script src="g/en.js">', anh + '<script src="g/en.js">');
   trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
-  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/hieuung-ban.js', 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '<link rel="stylesheet" href="dev/slotkhung.css">' + the('dev/slotkhung.js') + '<link rel="stylesheet" href="dev/xeban.css"><link rel="stylesheet" href="dev/khungman.css"><link rel="stylesheet" href="dev/chuga.css">' + the('dev/chuga.js') + '<link rel="stylesheet" href="dev/sanhmoi.css">' + the('dev/sanhmoi.js') + '</body>');
+  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/hieuung-ban.js', 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '<link rel="stylesheet" href="dev/slotkhung.css">' + the('dev/slotkhung.js') + '<link rel="stylesheet" href="dev/xeban.css"><link rel="stylesheet" href="dev/khungman.css"><link rel="stylesheet" href="dev/chuga.css">' + the('dev/chuga.js') + '<link rel="stylesheet" href="dev/sanhmoi.css">' + the('dev/sanhmoi.js') + '<link rel="stylesheet" href="dev/chu/chu.css">' + the('dev/chu/chu.js') + '</body>');
   ghi('index.html', trang);
   qt = sua(qt, '<html lang="vi">', '<html lang="vi" data-api data-moi="DEV">');
   qt = sua(qt, '<script src="admin.js">', anh + ['may', 'bc-gialap', 'quantri-tinh', 'kichban', 'thu'].map(f => the(`dev/${f}.js`)).join('') + '<script src="admin.js">');

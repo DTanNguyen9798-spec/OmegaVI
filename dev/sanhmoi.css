@@ -212,3 +212,13 @@ html.sm .sm-o>.tile .play b:not(#_){padding-inline:2px}
   html.sm .sm-chao{display:none}
   html.sm .sm-loai{min-height:20px}
 }
+
+/* Man ngang rat nho: phong OvSanh rong hon, giu nut tren va cot the loai khong cao them */
+@media (orientation:landscape) and (max-height:340px){
+  html.sm .sm-dinh .khung .k-nut:not(#_){font-size:9.5px;line-height:1.05;padding:0 2px}
+  html.sm .sm-dinh .khung .k-nut:not(#_) *{line-height:1.05}
+  html.sm .sm-cot .sm-loai:not(#_){line-height:1;padding-top:0;padding-bottom:0}
+  html.sm .sm-cot .sm-loai:not(#_) :is(i,span){line-height:1}
+  html.sm .sm-dinh:not(#_),html.sm .sm-dinh header:not(#_),html.sm .sm-dinh .khung:not(#_){flex-wrap:nowrap}
+  html.sm .sm-dinh .khung .k-nut:not(#_),html.sm .sm-dinh .khung .k-dautu:not(#_){flex:0 1 auto;min-width:0;overflow:hidden}
+}
