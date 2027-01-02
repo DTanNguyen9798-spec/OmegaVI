@@ -340,7 +340,8 @@
   // Moi van may doan dung MOT cua: chon qua cuocAo.chonDoan, nho vao sessionStorage de bam lai, dong mo hay tai trang van do van ra dung cua do
   const DOAN_NHO = () => `omegavi_mayDoan|${id}`; // nho rieng tung ban
   function doan(ten, van) {
-    const tat = Object.keys(window.cuocAo?.cua(id) ?? {});
+    const moiCua = Object.entries(window.cuocAo?.cua(id) ?? {}), chinh = moiCua.filter(([, he]) => he >= .4); // chi doan cua chinh, khong doan cua phu hiem trung
+    const tat = (chinh.length ? chinh : moiCua).map(([k]) => k);
     if (!lop || !tat.length) return;
     let nho = null; try { nho = JSON.parse(sessionStorage.getItem(DOAN_NHO()) || 'null'); } catch { }
     const { k, nho: moi } = window.cuocAo.chonDoan(`${id}|${van}`, tat, nho);

@@ -15,7 +15,7 @@ const TEP = new Set(['', 'index.html', 'bieutuong.svg', 'phong.js', 'style.css',
   'dieukhoan.html', 'riengtu.html', 'dieukhoan.css', 'vanban.js', 'assets/phong/phong.css', ...G.map(f => 'g/' + f), 'g/ngukm.js', 'g/ngulo.js',
   ...['choi.js', 'rongho.css', 'rongho-luat.js', 'rongho.js', 'banchung.css', 'banchung-hieuung.js', 'banchung-tro.js', 'banchung.js', 'cuocao.js', 'longhoni.css', 'longhoni.js', 'phong.css', 'biet-danh.js', 'phong-web.js', 'phong-tienlen-web.js', 'phong-phom-web.js', 'phong-lieng-web.js', 'phong-texas-web.js',
     'tenban.js', 'thangvan.css', 'thangvan.js', 'cuochay.css', 'cuochay.js', 'slotkhung.css', 'slotkhung.js', 'xeban.css', 'khungman.css', 'chuga.css', 'chuga.js', 'chatbn-web.js', 'cho.css', 'cho.js', 'may.js', 'may-cau.js', 'may-chat-cau.js', 'may-chat.js', 'phongcuoc-luat.js', 'phongcuoc-web.js', 'sanhmoi.css', 'sanhmoi.js', 'banbau.css', 'banbau.js', 'bansang.css', 'bansang.js'].map(f => 'dev/' + f)].map(f => '/' + f));
-const HINH = /^\/(assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp|assets\/phong\/[a-z0-9.-]+\.woff2|dev\/(rongho|chuga)\/(ban\/)?[a-z0-9_-]+\.webp|dev\/bansang\/[a-z-]+\.(webp|svg))$/;
+const HINH = /^\/(assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp|assets\/phong\/[a-z0-9.-]+\.woff2|dev\/(rongho|chuga)\/(ban\/)?[a-z0-9_-]+\.webp|dev\/bansang\/[a-z-]+\.(webp|svg)|dev\/sungphong\/[a-z0-9_-]+\.webp)$/;
 const duocMo = (method, p) => p.startsWith('/api/') ? API.has(`${method} ${p}`) : (method === 'GET' || method === 'HEAD') && (TEP.has(p) || HINH.test(p));
 
 // ---- Dia chi trong nha ----
