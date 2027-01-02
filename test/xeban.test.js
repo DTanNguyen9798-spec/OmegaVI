@@ -46,14 +46,14 @@ test('số liệu trong g/luoi.js khớp nguon/xe.json; đủ ảnh, đủ khung
 test('loài mới (biến thể hình): mỗi trò ít nhất năm, đủ ảnh, giữ nguyên id, hệ số, tỉ lệ và số con của loài gốc', () => {
   const g = fresh(), J = { ...JSON.parse(fs.readFileSync(path.join(A, 'nguon/bienthe.json'), 'utf8')), ...X30 }, bt = plain(g.run('LU_BIENTHE')), ten = [];
   const CA = ['luoi', 'vucsau', 'sanquai', 'bangcuc'];
-  assert.deepEqual(Object.keys(bt).sort(), [...CA, ...XE].sort());
+  assert.deepEqual(Object.keys(bt).sort(), [...CA, 'longcung', ...XE].sort()); // longcung: chi co rong Kim Long bay
   for (const [vung, m] of Object.entries(bt)) {
     const goc = plain(g.run(`luLoai('${vung}').map(f => f.id)`)), ds = Object.values(m).flat();
-    assert.ok(ds.length >= 5, vung);
+    assert.ok(ds.length >= (vung === 'longcung' ? 1 : 5), vung);
     for (const k of Object.keys(m)) assert.ok(goc.includes(k), `${vung} ${k}`);
     for (const [h, name, len] of ds) {
-      ten.push(h, name); assert.ok(len > 0 && !goc.includes(h), h);
-      const ca = CA.includes(vung), tr = ca ? false : g.run(`!!LU_XE.${h}.tr`), xi = ca ? false : g.run(`!!LU_XE.${h}.xi`), thu = ca ? 'cadev' : vung, a = plain(g.run(`LU_ANH.${h}`));
+      if (!(vung === 'longcung' && h === 'ckimlongbay')) ten.push(h, name); assert.ok(len > 0 && !goc.includes(h), h); // Kim Long co o hai tro cung chu de
+      const ca = CA.includes(vung) || vung === 'longcung', tr = ca ? false : g.run(`!!LU_XE.${h}.tr`), xi = ca ? false : g.run(`!!LU_XE.${h}.xi`), thu = ca ? 'cadev' : vung, a = plain(g.run(`LU_ANH.${h}`));
       assert.deepEqual(a, J[h].anh, h); if (ca) assert.ok(a[0] >= 30, h);
       if (ca) for (const u of ['n', 'h']) if (J[h + u]) { assert.deepEqual(plain(g.run(`LU_ANH.${h + u}`)), J[h + u].anh, h + u); assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u); const [, , x, y, w, c] = J[h + u].anh; assert.ok(x < 0 && y < 0 && x + w > 0 && y + c > 0, h + u + ' goc toa do nam trong hop'); }
       for (const u of ['', 'b', ...(tr ? ['t'] : []), ...(xi ? ['x'] : [])]) assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u);
