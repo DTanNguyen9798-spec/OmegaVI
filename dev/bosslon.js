@@ -15,16 +15,16 @@
   // hinh, luoi: tep chinh va luoi [cot, hang]; o: [rong, cao] mot o; nen: 'trang' thi khu nen trang khi ve; hu, luoiHu: tep khi hong va luoi cua no (null: khong co)
   // Dung thu tu va so lieu cua dev/boss-lon.js: lech mot so la may chu tu choi (ti khong khop)
   const BOSS_BANG = [
-    { id: 'bossbachtuoc', ten: 'Bạch tuộc khổng lồ', m: 200, wt: 30, max: 3, len: 200, hinh: 'bach-tuoc-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null },
-    { id: 'bossphuong', ten: 'Phượng hoàng lửa', m: 300, wt: 24, max: 2, len: 220, hinh: 'phuong-hoang-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null },
+    { id: 'bossbachtuoc', ten: 'Bạch tuộc khổng lồ', m: 200, wt: 30, max: 3, len: 200, hinh: 'bach-tuoc-moi.webp', luoi: [1, 1], o: [544, 386], nen: null, hu: null, luoiHu: null },
+    { id: 'bossphuong', ten: 'Phượng hoàng lửa', m: 300, wt: 24, max: 2, len: 220, hinh: 'phuong-hoang-moi.webp', luoi: [1, 1], o: [500, 364], nen: null, hu: null, luoiHu: null },
     { id: 'bosstauxanh', ten: 'Tàu xanh chiến hạm', m: 400, wt: 17, max: 2, len: 290, hinh: 'tau-xanh-01.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: 'tau-xanh-hu-hong-02.webp', luoiHu: [2, 4] },
     { id: 'bosstre', ten: 'Cá Trê Pha Lê', m: 450, wt: 14, max: 1, len: 240, hinh: 'tinh-trephale.webp', luoi: [1, 1], o: [420, 167], nen: null, hu: null, luoiHu: null },
     { id: 'bosslongden', ten: 'Quỷ Lồng Đèn', m: 500, wt: 13, max: 1, len: 240, hinh: 'long-den-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
     { id: 'bosstiemkich', ten: 'Tiêm Kích Bão Lửa', m: 550, wt: 12, max: 1, len: 240, hinh: 'mb-tiem-kich.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
-    { id: 'bossxetang', ten: 'Xe tăng hạng nặng', m: 600, wt: 9, max: 1, len: 260, hinh: 'xe-tang-sheet.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: 'xe-tang-hu-hong-sheet.webp', luoiHu: [4, 2] },
+    { id: 'bossxetang', ten: 'Xe tăng hạng nặng', m: 600, wt: 9, max: 1, len: 260, hinh: 'xe-tang-moi.webp', luoi: [1, 1], o: [456, 302], nen: null, hu: null, luoiHu: null },
     { id: 'bossbangphuong', ten: 'Băng Phượng', m: 650, wt: 10, max: 1, len: 240, hinh: 'chim-02.webp', luoi: [1, 1], o: [1344, 756], nen: null, hu: null, luoiHu: null },
     { id: 'bosstauxanh2', ten: 'Chiến hạm đuôi đỏ', m: 700, wt: 12, max: 2, len: 110, hinh: 'tau-xanh-02.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: 'tau-xanh-hu-hong-01.webp', luoiHu: [2, 4] },
-    { id: 'bossrongbien', ten: 'Rồng biển', m: 800, wt: 8, max: 1, len: 240, hinh: 'rong-bien.webp', luoi: [1, 1], o: [224, 672], nen: null, hu: null, luoiHu: null },
+    { id: 'bossrongbien', ten: 'Hắc Long', m: 800, wt: 8, max: 1, len: 240, hinh: 'hac-long.webp', luoi: [1, 1], o: [490, 326], nen: null, hu: null, luoiHu: null },
     { id: 'bossphaodai', ten: 'Pháo Đài Bay', m: 850, wt: 8, max: 1, len: 240, hinh: 'phao-dai-bay.webp', luoi: [1, 1], o: [661, 698], nen: null, hu: null, luoiHu: null },
     { id: 'bossmapmay', ten: 'Cá Mập Máy', m: 900, wt: 8, max: 1, len: 240, hinh: 'map-may-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
     { id: 'bosshuyenquy', ten: 'Huyền Quy', m: 1000, wt: 7, max: 1, len: 240, hinh: 'huyen-quy.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null },
@@ -52,18 +52,27 @@
   // ===== Hinh dong =====
   // Moi dai: [cot, so khung, rong o, cao o]; dai trung don va bi ha them [rong so voi o di, lech x, lech y] (theo be rong o di)
   const DAI = {
-    bachtuoc: { di: [8, 48, 312, 259], dau: [5, 20, 250, 207, 1.0, 0.0, 0.0], ha: [6, 30, 356, 308, 1.4244, 0.0922, 0.0689] },
-    phuong: { di: [8, 48, 336, 344], dau: [5, 20, 272, 275, 1.0115, 0.0057, 0.0], ha: [6, 30, 303, 298, 1.1264, 0.0747, -0.0402] },
     tauxanh: { di: [6, 48, 470, 188], dau: [5, 20, 376, 153, 1.0, 0.0, 0.004], ha: [6, 30, 551, 193, 1.4663, -0.028, 0.0288] },
-    xetang: { di: [8, 48, 336, 235], dau: [5, 20, 269, 189, 1.0, 0.0, 0.0], ha: [6, 30, 377, 272, 1.4017, -0.0188, 0.0533] },
     tauxanh2: { di: [6, 48, 470, 187], dau: [5, 20, 376, 155, 1.0, 0.0, 0.0079], ha: [6, 30, 519, 192, 1.3796, -0.058, 0.051] },
-    rongbien: { di: [8, 48, 394, 148], dau: [5, 20, 322, 125, 1.0205, 0.0103, -0.0103], ha: [6, 30, 187, 366, 0.5931, -0.0205, 0.0244] },
     huyenquy: { di: [8, 48, 302, 232], dau: [5, 20, 242, 186, 1.0, 0.0, 0.0], ha: [6, 30, 359, 251, 1.486, 0.0119, 0.0616] },
     nganho: { di: [8, 48, 313, 284], dau: [5, 20, 254, 232, 1.0143, -0.0072, -0.0102], ha: [6, 30, 308, 333, 1.2275, 0.0318, 0.0482] },
     cocvang: { di: [8, 48, 303, 212], dau: [5, 20, 251, 171, 1.0373, 0.0186, 0.0032], ha: [6, 30, 352, 225, 1.4538, 0.0357, 0.0592], xu: { w: 0.1394, di: [[-0.2557,0.0676],[-0.2575,0.0744],[-0.2595,0.0815],[-0.2609,0.0869],[-0.261,0.0892],[-0.2597,0.0882],[-0.2574,0.0842],[-0.2545,0.0785],[-0.2498,0.0669],[-0.2412,0.0449],[-0.2332,0.0242],[-0.226,0.0053],[-0.22,-0.0119],[-0.215,-0.0272],[-0.2113,-0.0407],[-0.209,-0.0521],[-0.2082,-0.0613],[-0.209,-0.0681],[-0.2113,-0.0724],[-0.215,-0.0742],[-0.2198,-0.0734],[-0.2255,-0.0703],[-0.2317,-0.065],[-0.238,-0.0579],[-0.2442,-0.0493],[-0.25,-0.0396],[-0.2551,-0.0293],[-0.2595,-0.0188],[-0.2632,-0.0087],[-0.2662,0.0009],[-0.2683,0.0095],[-0.2698,0.017],[-0.2704,0.0233],[-0.2703,0.0284],[-0.2693,0.0324],[-0.2674,0.0355],[-0.2647,0.0381],[-0.2613,0.0409],[-0.2576,0.0448],[-0.2544,0.0506],[-0.2553,0.0561],[-0.2586,0.0613],[-0.261,0.0656],[-0.2615,0.0671],[-0.2602,0.0656],[-0.2578,0.0628],[-0.2557,0.0612],[-0.2549,0.0628]], dau: [[-0.2421,0.0661],[-0.2302,0.0713],[-0.2207,0.0767],[-0.2154,0.081],[-0.2119,0.0829],[-0.209,0.082],[-0.2067,0.0788],[-0.2052,0.074],[-0.2028,0.0637],[-0.1973,0.0432],[-0.1931,0.0237],[-0.1903,0.0056],[-0.1888,-0.0112],[-0.1885,-0.0263],[-0.1895,-0.0398],[-0.1917,-0.0513],[-0.1952,-0.0607],[-0.1999,-0.0677],[-0.2058,-0.0722],[-0.2127,-0.0741]] } },
     hoanglong: { di: [8, 48, 287, 181], dau: [5, 20, 230, 145, 1.0, 0.0, 0.0], ha: [6, 30, 334, 205, 1.4526, 0.0183, 0.0291] },
     canhatang: { di: [6, 48, 437, 239], dau: [5, 20, 352, 197, 1.0083, -0.0042, -0.0021], ha: [6, 30, 428, 236, 1.2264, -0.0271, 0.0257] },
   };
+  // Boss ve lai tu anh net chu du an (nguon/boss_net.py): dai 2D thay luoi WebGL cu. ti: cao/rong cua khung ve (giu dung ti le luoi cu nen co tren man va vung trung nhu cu);
+  // net: bo dai-> dain-*.webp cho man to, chi tai khi boss dang tren san
+  const VE_MOI = {
+    rongbien: { di: [8, 48, 278, 186, 0.816, 0.0009, -0.0009], dau: [5, 20, 292, 214, 0.8595, -0.0052, -0.0192], ha: [6, 30, 386, 254, 1.1347, -0.0139, -0.0165], ti: 0.5812,
+      net: { di: [8, 48, 490, 326, 0.816, 0.0009, -0.0009], dau: [5, 20, 372, 274, 0.8595, -0.0052, -0.0192], ha: [6, 30, 490, 322, 1.1347, -0.0139, -0.0165] } },
+    bachtuoc: { di: [8, 48, 282, 200, 0.9068, -0.0111, -0.0042], dau: [5, 20, 296, 212, 0.9477, -0.0056, -0.02], ha: [6, 30, 342, 274, 1.0971, -0.007, -0.0102], ti: 0.8362,
+      net: { di: [8, 48, 544, 386, 0.9068, -0.0111, -0.0042], dau: [5, 20, 410, 294, 0.9477, -0.0056, -0.02], ha: [6, 30, 474, 378, 1.0971, -0.007, -0.0102] } },
+    phuong: { di: [8, 48, 288, 210, 0.9617, -0.0447, -0.002], dau: [5, 20, 292, 220, 0.9754, -0.0524, -0.0097], ha: [6, 30, 310, 296, 1.0343, -0.0085, 0.0371], ti: 1.1171,
+      net: { di: [8, 48, 500, 364, 0.9617, -0.0447, -0.002], dau: [5, 20, 366, 276, 0.9754, -0.0524, -0.0097], ha: [6, 30, 388, 370, 1.0343, -0.0085, 0.0371] } },
+    xetang: { di: [8, 48, 280, 184, 0.8769, -0.0148, -0.0063], dau: [5, 20, 302, 196, 0.9425, -0.0018, -0.0054], ha: [6, 30, 380, 280, 1.1845, 0.0004, 0.0126], ti: 0.8031,
+      net: { di: [8, 48, 456, 302, 0.8769, -0.0148, -0.0063], dau: [5, 20, 352, 230, 0.9425, -0.0018, -0.0054], ha: [6, 30, 444, 328, 1.1845, 0.0004, 0.0126] } },
+  };
+  for (const [k, v] of Object.entries(VE_MOI)) DAI[k] = v;
   // co: be ngang boss so voi be ngang san dien thoai; chu de nen; lat: quay mat theo huong boi (hinh goc quay sang trai); dat: xe, coc di thap va it nhap nho
   const KIEU = {
     bachtuoc: { co: 1.05, nen: 'bien', lat: 1, to: 1 }, phuong: { co: .48, nen: 'lua', lat: 1, am: 1 }, tauxanh: { co: .66, nen: 'tran', lat: 1 }, xetang: { co: .58, nen: 'tran', lat: 1, dat: 1 },
@@ -215,14 +224,18 @@
     function hinh(url) { let h = tex[url]; if (!h) { h = tex[url] = { n: 0, t: null, p: M.taiHinh(url) }; h.p.then(t_ => { h.t = t_; }).catch(() => { delete tex[url]; }); } return h; }
     async function napBoss(b) {
       const may = M;
-      if (gl2 && window.BOSS_GL.CU[tenVe(b.ten)]) {
+      if (gl2 && !DAI[b.ten]?.ti && window.BOSS_GL.CU[tenVe(b.ten)]) {
         try {
           const L = await M.taiBoss(tenVe(b.ten), A('')); if (dong || may !== M || b.bo) return;
           const g = b.gl = new M.Boss(L, bam(b.duong) + .1); // Diem trung dan chi lay tren lop than (lop nhieu dinh nhat): lua, khoi, chop nong cung la dinh luoi nhung khong ban vao duoc
           const than = L.lop.reduce((a, l) => l.d.length > a.d.length ? l : a); for (let i = 0; i < 40; i++) b.dinh.push(than.o + Math.floor(bam(i * 3.3 + b.duong) * than.d.length / 2)); g.mauCon = b.mauCon; b.san = 1; return;
         } catch (e) { console.warn('boss-gl: thieu luoi', b.ten, e.message); }
       }
-      const cu = DAI[b.ten], urls = cu ? ['di', 'ha'].map(k => A(`dai-${b.ten}-${k}.webp`)).concat(cu.xu ? A(`xu-${b.ten}.webp`) : []) : [A(`tinh-${tenVe(b.ten)}.webp`)];
+      let cu = DAI[b.ten], duoi = '';
+      // ban net: man du lon (diem that), khong bat tiet kiem du lieu, may tren 2 GB, do hoa khong o muc thap
+      if (cu?.net && Math.min(W, H * 1.35) * dpr >= 600 && !dh().tiet && !navigator.connection?.saveData && !(navigator.deviceMemory <= 2)) { cu = cu.net; duoi = 'n'; }
+      b.d = cu;
+      const urls = cu ? (DAI[b.ten].ti ? ['di', 'ha', 'dau'] : ['di', 'ha']).map(k => A(`dai${duoi}-${b.ten}-${k}.webp`)).concat(cu.xu ? A(`xu-${b.ten}.webp`) : []) : [A(`tinh-${tenVe(b.ten)}.webp`)];
       b.urls = urls; for (const u of urls) hinh(u).n++; b.san = 1;
       if (!cu) hinh(urls[0]).p.catch(() => { if (b.bo || may !== M) return; b.urls = [A(b.f.hinh)]; hinh(b.urls[0]).n++; }); // khong co anh tinh: dung hinh goc trong bang
     }
@@ -246,9 +259,9 @@
     function diChuyen(b, dt) {
       const B = window.PHONG_BOSS, tre = ky.bang.con > 0 && !b.chet;
       b.lech = tre ? b.lech + dt * 940 : Math.max(0, b.lech - dt * 700); // dong bang chi lam cham hinh tren may nay, het thi duoi kip
-      const dai = DAI[b.ten], g = b.gl, ti = g ? g.M.h / g.M.w : dai ? dai.di[3] / dai.di[2] : .75;
+      const dai = DAI[b.ten], g = b.gl, ti = g ? g.M.h / g.M.w : dai ? dai.ti ?? dai.di[3] / dai.di[2] : .75;
       const rong0 = b.f.sieu ? (b.ten === 'hoanglong' ? Math.min(W * 1.12, H * .82 / ti, R * 1.35) : Math.min(W * .94, H * .68 / ti, R * 1.05)) : b.K.to ? Math.min(R * b.K.co * (W > H ? .8 : 1), H * .9 / ti) // bach tuoc: to gap 2,5 lan, cho tran ra mep
-        : Math.min(g || !dai ? R * b.K.co * (W > H ? (b.K.dat ? .66 : .78) : 1) : R * b.K.co * (W > H ? .82 : 1), (H - coSung()) * .8 / ti), cao0 = rong0 * ti;
+        : Math.min(g || !dai || dai.ti ? R * b.K.co * (W > H ? (b.K.dat ? .66 : .78) : 1) : R * b.K.co * (W > H ? .82 : 1), (H - coSung()) * .8 / ti), cao0 = rong0 * ti;
       const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, rong0 * 1.25 / 2 / W, b.dai, b.tang, kieuDuong(b), cao0 * 1.25 / 2 / H); // duong tinh theo co boss tren man nay (chua thu nho khi dong)
       b.thu += kep((dongSan ? .9 : 1) - b.thu, -dt * .25, dt * .25); b.rong = rong0 * D.z * b.thu; b.cao = b.rong * ti; b.a = D.a; b.nhanh = kep(D.toc, .55, 2.1); // vao trong / ra ngoai; chay nhanh thi cu dong nhanh theo
       const tren = H * .09 + b.cao * .5, duoi = H - R * .2 - b.cao * .42;
@@ -302,7 +315,7 @@
     // Phan ung trung don: lom, lac, loe; khong dung boi, khong doi dai
     function trungHinh(b, x, y, a, luc) {
       if (b.gl) { let v = b.dinh[0], gan = Infinity; for (const i of b.dinh) { const [px, py] = b.gl.diem(i), q = (px - x) ** 2 + (py - y) ** 2; if (q < gan) { gan = q; v = i; } } b.gl.trung(v, luc, Math.cos(a), Math.sin(a)); }
-      else { b.lvx += Math.cos(a) * 130 * luc; b.lvy += Math.sin(a) * 130 * luc; b.loe = Math.max(b.loe, .5 * luc); }
+      else { b.lvx += Math.cos(a) * 130 * luc; b.lvy += Math.sin(a) * 130 * luc; b.loe = Math.max(b.loe, .5 * luc); if (!(b.t - b.tr < 1.6)) b.tr = b.t; }
     }
     function tia(x, y, mau, n) { n = Math.round(n * dh().hat * (giamDong() ? .3 : 1)); for (let i = 0; i < n && hat.length < 150; i++) { const a = Math.random() * 6.3, v = R * ngau(.2, .9); hat.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, mau, t: 0, s: ngau(.2, .5), r: R * .007 }); } }
     function noXu(x, y, thang, m) {
@@ -494,11 +507,14 @@
       if (toi) M.anh(M.cham, [0, 0, 64, 64], x, y, b.rong * 1.35, b.cao * 1.4, 0, toi, false, 0);
       if (b.f.sieu && !b.chet) for (let i = 0; i < 2; i++) M.anh(M.cham, [0, 0, 64, 64], x, y, b.rong * (1.5 - i * .6), b.rong * (1.1 - i * .4) * (1 + .08 * Math.sin(t * 5)), Math.sin(t * .6) * .3, .34 * b.a, true, b.ten === 'nganho' ? 0xffd0a0 : 0x30c0ff); // hao quang boss sieu cap
       if (b.gl) { Object.assign(b.gl, { x, y, rong: b.rong, vien: am ? 1 : 0 }); b.gl.ve(); return; }
-      const dai = DAI[b.ten], lat = -(Math.abs(b.mat) < .12 ? (b.mat < 0 ? -.12 : .12) : b.mat), nghieng = kep(b.vy, -1, 1) * .12 * -lat * (b.K.dat ? .2 : 1) + (b.quay || 0);
+      const dai = b.d ?? DAI[b.ten], lat = -(Math.abs(b.mat) < .12 ? (b.mat < 0 ? -.12 : .12) : b.mat), nghieng = kep(b.vy, -1, 1) * .12 * -lat * (b.K.dat ? .2 : 1) + (b.quay || 0);
       const bx = x + b.lx, by = y + b.ly, a = b.chet ? kep(1.3 - b.het, 0, 1) : b.a ?? 1;
       if (!dai) { const h = tex[b.urls?.[0]]?.t; if (h) { const tho = 1 + Math.sin(b.t * 2.2) * .02; M.anh(h, [0, 0, h.w, h.h], bx, by + Math.sin(b.t * 1.7) * b.cao * .025, b.rong * lat, b.rong * h.h / h.w * tho, nghieng, a); if (b.loe > 0) M.anh(h, [0, 0, h.w, h.h], bx, by, b.rong * lat, b.rong * h.h / h.w, nghieng, b.loe * .6, true); } return; }
-      const hu = b.chet && b.het >= 0 && tex[b.urls?.[1]]?.t, ten = hu ? 'ha' : 'di', h = hu || tex[b.urls?.[0]]?.t; if (!h) return;
-      const [cot, n, cw, ch, rs = 1, lx = 0, ly = 0] = dai[ten], k = ten === 'ha' ? Math.min(n - 1, Math.floor(b.het / 1.35 * n)) : giamDong() ? 0 : Math.floor(b.t * (b.f.m >= 1500 ? 20 : 25)) % n;
+      const hu = b.chet && b.het >= 0 && tex[b.urls?.[1]]?.t;
+      // boss ve lai co dai trung don 20 khung: chay mot luot 0,8 giay, ban lien tuc thi cach nhau it nhat 1,6 giay
+      const qua = b.t - (b.tr ?? -9), dau = !b.chet && DAI[b.ten].ti && qua < .8 && tex[b.urls?.[2]]?.t;
+      const ten = hu ? 'ha' : dau ? 'dau' : 'di', h = hu || dau || tex[b.urls?.[0]]?.t; if (!h) return;
+      const [cot, n, cw, ch, rs = 1, lx = 0, ly = 0] = dai[ten], k = ten === 'ha' ? Math.min(n - 1, Math.floor(b.het / 1.35 * n)) : ten === 'dau' ? Math.min(n - 1, Math.floor(qua / .8 * n)) : giamDong() ? 0 : Math.floor(b.t * (b.f.m >= 1500 ? 20 : 25)) % n;
       const rong = b.rong * rs, cao = rong * ch / cw, o_ = [(k % cot) * cw, Math.floor(k / cot) * ch, cw, ch], cx = bx + b.rong * lx * lat, cy = by + b.rong * ly;
       M.anh(h, o_, cx, cy, rong * lat, cao, nghieng, hu ? 1 : a);
       if (b.loe > 0 && !b.chet) M.anh(h, o_, cx, cy, rong * lat, cao, nghieng, b.loe * .55, true); // loe trung dan

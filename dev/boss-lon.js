@@ -4,16 +4,16 @@
 // wt: trong so xuat hien tren san; max: so con toi da cung luc; len: chieu cao ve tren san (phan nghin cua U, can canh man).
 const BOSS_LU_RTP = 955; // cung gia tri LU_RTP cua g/luoi.js
 const BOSS_LOAI = [
-  { id: 'bossbachtuoc', ten: 'Bạch tuộc khổng lồ', m: 200, wt: 30, max: 3, len: 200, hinh: 'bach-tuoc-khung-hinh.webp', nguon: 'boss/bach-tuoc-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null, canh: 'bien' },
-  { id: 'bossphuong', ten: 'Phượng hoàng lửa', m: 300, wt: 24, max: 2, len: 220, hinh: 'phuong-hoang-khung-hinh.webp', nguon: 'boss/phuong-hoang-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null, canh: 'lua' },
+  { id: 'bossbachtuoc', ten: 'Bạch tuộc khổng lồ', m: 200, wt: 30, max: 3, len: 200, hinh: 'bach-tuoc-moi.webp', nguon: 'boss/bach-tuoc-moi.webp', luoi: [1, 1], o: [544, 386], nen: null, hu: null, luoiHu: null, canh: 'bien' },
+  { id: 'bossphuong', ten: 'Phượng hoàng lửa', m: 300, wt: 24, max: 2, len: 220, hinh: 'phuong-hoang-moi.webp', nguon: 'boss/phuong-hoang-moi.webp', luoi: [1, 1], o: [500, 364], nen: null, hu: null, luoiHu: null, canh: 'lua' },
   { id: 'bosstauxanh', ten: 'Tàu xanh chiến hạm', m: 400, wt: 17, max: 2, len: 290, hinh: 'tau-xanh-01.webp', nguon: 'boss/tau-xanh-01.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: 'tau-xanh-hu-hong-02.webp', luoiHu: [2, 4], canh: 'tran' },
   { id: 'bosstre', ten: 'Cá Trê Pha Lê', m: 450, wt: 14, max: 1, len: 240, hinh: 'tinh-trephale.webp', nguon: 'boss/tinh-trephale.webp', luoi: [1, 1], o: [420, 167], nen: null, hu: null, luoiHu: null, canh: 'tuyet', moi: 1 },
   { id: 'bosslongden', ten: 'Quỷ Lồng Đèn', m: 500, wt: 13, max: 1, len: 240, hinh: 'long-den-to.webp', nguon: 'chuga/ca/long-den-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null, canh: 'bien', moi: 1 },
   { id: 'bosstiemkich', ten: 'Tiêm Kích Bão Lửa', m: 550, wt: 12, max: 1, len: 240, hinh: 'mb-tiem-kich.webp', nguon: 'chuga/xe/mb-tiem-kich.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null, canh: 'tran', moi: 1 },
-  { id: 'bossxetang', ten: 'Xe tăng hạng nặng', m: 600, wt: 9, max: 1, len: 260, hinh: 'xe-tang-sheet.webp', nguon: 'boss/xe-tang-sheet.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: 'xe-tang-hu-hong-sheet.webp', luoiHu: [4, 2], canh: 'tran', dat: 1 },
+  { id: 'bossxetang', ten: 'Xe tăng hạng nặng', m: 600, wt: 9, max: 1, len: 260, hinh: 'xe-tang-moi.webp', nguon: 'boss/xe-tang-moi.webp', luoi: [1, 1], o: [456, 302], nen: null, hu: null, luoiHu: null, canh: 'tran', dat: 1 },
   { id: 'bossbangphuong', ten: 'Băng Phượng', m: 650, wt: 10, max: 1, len: 240, hinh: 'chim-02.webp', nguon: 'chuga/dot2/chim/chim-02.webp', luoi: [1, 1], o: [1344, 756], nen: null, hu: null, luoiHu: null, canh: 'tuyet', moi: 1 },
   { id: 'bosstauxanh2', ten: 'Chiến hạm đuôi đỏ', m: 700, wt: 12, max: 2, len: 110, hinh: 'tau-xanh-02.webp', nguon: 'boss/tau-xanh-02.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: 'tau-xanh-hu-hong-01.webp', luoiHu: [2, 4], canh: 'tran' },
-  { id: 'bossrongbien', ten: 'Rồng biển', m: 800, wt: 8, max: 1, len: 240, hinh: 'rong-bien.webp', nguon: 'rongbien/lop/rongdoc.webp', luoi: [1, 1], o: [224, 672], nen: null, hu: null, luoiHu: null, canh: 'bien' },
+  { id: 'bossrongbien', ten: 'Hắc Long', m: 800, wt: 8, max: 1, len: 240, hinh: 'hac-long.webp', nguon: 'boss/hac-long.webp', luoi: [1, 1], o: [490, 326], nen: null, hu: null, luoiHu: null, canh: 'bien' },
   { id: 'bossphaodai', ten: 'Pháo Đài Bay', m: 850, wt: 8, max: 1, len: 240, hinh: 'phao-dai-bay.webp', nguon: 'chuga/phao-dai-bay.webp', luoi: [1, 1], o: [661, 698], nen: null, hu: null, luoiHu: null, canh: 'tran', moi: 1 },
   { id: 'bossmapmay', ten: 'Cá Mập Máy', m: 900, wt: 8, max: 1, len: 240, hinh: 'map-may-to.webp', nguon: 'chuga/ca/map-may-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null, canh: 'bien', moi: 1 },
   { id: 'bosshuyenquy', ten: 'Huyền Quy', m: 1000, wt: 7, max: 1, len: 240, hinh: 'huyen-quy.webp', nguon: 'xathan/rua.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'bien' },
