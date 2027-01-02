@@ -101,7 +101,7 @@
   }
   // Dong ho con 5 giay (dev/thuc.js): mot may keu sap het gio
   addEventListener('ov-sap-het-gio', () => {
-    const ds = khung.isConnected && cau ? dangBat() : [], l = window.DEV_CAU_THEM?.KHO.nen.giay.filter(c => !c.includes('{'));
+    const ds = khung.isConnected && cau ? dangBat() : [], l = window.DEV_CAU_THEM?.KHO.nen.giay.filter(c => c.includes('sắp') && !c.includes('{'));
     if (ds.length && l?.length) them({ id: ds[Math.floor(Math.random() * ds.length)].id, chu: l[Math.floor(Math.random() * l.length)] });
   });
   nut.onclick = () => khung.isConnected ? dong() : mo();
