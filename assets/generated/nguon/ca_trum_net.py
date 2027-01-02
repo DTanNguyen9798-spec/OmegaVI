@@ -40,7 +40,7 @@ def dong(a, b):  # dong chay tinh o co cua ca_trum.py roi phong len: chuyen dong
 def ca(ten):
     tep, mau, manh = T.CA[ten]; n, cot, (bx, by, bw, bh) = T.lu_anh(ten)
     if ten == 'rong': tep, n = 'canhd/lop/rong.webp', 20  # dai to cua rong chi giu 20 khung
-    elif ten != 'rong': tep = 'canhd40/lop/%s.webp' % ten; n = (n + 1) // 2
+    else: tep = 'canhd40/lop/%s.webp' % ten  # du n khung; dung mot nua n la moi o cat trung hai con (loi "hai con rua rong" 02/01/2027)
     ds = T.dai(tep, n, cot); h, w = ds[0].shape[:2]; k = min(1, 420 * F / w)
     ds = [cv2.resize(a, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA) for a in ds]; h, w = ds[0].shape[:2]; upp = bw / w
     p = round(w * .3); ds = T.dem(ds, p); goc = (bx - p * upp, by - p * upp); gx, gy = T.luoi_toa(ds[0])
