@@ -1,5 +1,10 @@
 # Luật phiên cloud (OmegaVI)
 
+## Ưu tiên tiết kiệm token (chủ dự án chốt 02/01/2027, thay cho mọi mục khác về số agent)
+- Tiết kiệm token càng nhiều càng tốt; không cần làm nhanh, chậm mà tiết kiệm.
+- Ưu tiên agent Haiku rồi Sonnet. Opus chỉ dùng một lượt soát cuối cho phần đụng chip.
+- Ít agent, mỗi agent một mảng rõ ràng; không chạy nhiều agent chỉ để nhanh. Việc nhỏ thì làm thẳng.
+
 ## Tạm dừng từ app theo dõi (chủ dự án chốt 23/12/2026)
 - Trước mỗi việc mới, và trước mỗi lần merge hoặc push lên `main`, chạy:
   `git fetch -q origin && git ls-tree --name-only origin/main docs/cloud/tam-dung`
