@@ -44,8 +44,23 @@
     return { x: c > 0 ? x : 1 - x, y, vx: c * vx, vy: vy * (N - 3), z: xaGan(hat, v), toc: q ? 1.8 : toc, a: 1 };
   }
 
+  // ---- May trong phong: GHE cho ngoi, ham thuan tuy theo (cho, gio may chu, sanh) nen may chu va moi trinh duyet thay giong nhau, khong boc so.
+  // Vao ra tung dot 4 giay; doi sung sau 8-20 giay, luon khac sung cu; ban tung trang. Cho i % 8 == 1 la "dai gia": khong roi phong, sung to, ban day.
+  // Sat thuong cua may = so phat x muc dan (de xep hang); KHONG dung toi thanh mau hay co may ha (do van theo gianh()).
+  const GHE = 32, DOT = 4000;
+  function gheMay(i, t, sanh = 0) {
+    const vip = i % 8 === 1, D = 8000 + Math.floor(bam(i * 5.7 + 2) * 12000), lech = Math.floor(bam(i * 2.1 + 1) * D), k = Math.floor((t + lech) / D);
+    const muc = vip ? 2 + (k + i) % 3 : (Math.floor(bam(i * 7.7 + 3) * 5) + k * (1 + Math.floor(bam(i * 3.3 + 4) * 4))) % 5;
+    const L = 3 + Math.floor(bam(i * 4.3 + 5) * 6), ca = Math.floor((Math.floor(t / DOT) + i * 5) / L), co = vip || bam(ca * 7.13 + i * 3.7) > .22;
+    const ten = 'Máy ' + (i % 3 === 0 ? 100 + Math.floor(bam(ca * 1.7 + i * 9.1) * 900) : (i * 37 + 11) % 99 + 1); // cho thu 0, 3, 6...: khach vang lai, ve la nguoi moi
+    const C = 3000 + bam(i * 13.1 + 6) * 2500, ban = (t + bam(i * 1.3 + 7) * C) % C < C * (vip ? .92 : .8);
+    const nhip = vip ? 10 + bam(i) * 2 : 3.5 + bam(i * 11.3 + 8) * 5; // phat moi giay khi dang ban
+    return { co, ten, sung: sanh * 5 + muc, muc: SANH[sanh].muc[muc], tuSung: (t + lech) - k * D, nhip, ban };
+  }
+  const dsMay = (t, sanh) => Array.from({ length: GHE }, (_, i) => gheMay(i, t, sanh)).filter(x => x.co);
+
   // loai: [{ id, m, dat }] ; rnd01: nguon ngau nhien cua may chu ; phat(ten, goi): gui cho moi nguoi trong phong
-  function taoPhong({ loai, rnd01, phat = () => {}, san = 3, nay = Date.now, soMay = () => 300, cidMoi = null, mucMay = 100, khiChet = () => {} }) { // cidMoi: ma boss dung chung nhieu phong; mucMay: muc dan quy doi cho may
+  function taoPhong({ loai, rnd01, phat = () => {}, san = 3, nay = Date.now, sanh = 0, cidMoi = null, khiChet = () => {} }) { // cidMoi: ma boss dung chung nhieu phong; sanh: 0 Thuong, 1 Lon (muc dan cua may)
     const con = loai.map((f, i) => ({ f, cid: 0, L: 0, song: false, trong: false, hen: 0, luot: null, lan: 0, i })); let so = 0, truoc = nay(), henMau = 0, canh = null, hetCanh = 0;
     const st = new Map(); // ten -> [sat thuong (chip da ban), 1 neu la may] tu luc phong mo (bang xep)
     const ghi = (m, ten, n, may) => { const x = m.get(ten); if (x) x[0] += n; else m.set(ten, [n, may]); };
@@ -59,20 +74,21 @@
       const hat = 1 + Math.floor(rnd01() * 1e6), tang = b.f.dat ? 2 : [0, 1, 2].map(i => (i + hat) % 3).reduce((a, i) => o[i] < o[a] ? i : a);
       b.luot = { tang, hat, t0: t, dai: b.f.sieu ? SIEU_MS : Math.max(7000, Math.min(Math.round((15 + 8 * rnd01()) * 1000), hetCanh - t)) }; phat('ra', goi(b)); // cuoi dot thi ca dan roi san gan nhau, dot sau vao ngay
     }
-    function chet(b, ai, t, thang = 0) {
+    function chet(b, ai, t, thang = 0, mucHa = 0) { // mucHa: muc dan cua may ha (chi de ghi bang thuong)
       const con_ = mau(b), g = { cid: b.cid, id: b.f.id, ai, thang, mau: +con_.toFixed(4), chiMang: con_ >= CHI_MANG, hat: b.luot.hat % 997, luc: t + 220 }; // luc: moi may no va vo man hinh dung cung thoi diem
-      const tien = ai.may ? b.f.m * mucMay : thang; if (tien) ghi(th, ai.ten, tien, ai.may ? 1 : 0);
+      const tien = ai.may ? b.f.m * mucHa : thang; if (tien) ghi(th, ai.ten, tien, ai.may ? 1 : 0);
       b.song = b.trong = false; b.di = t; b.hen = t + 9000 + rnd01() * 12000; khiChet(b.cid, b.f.id); phat('ha', g); return g;
     }
     // Goi 4 lan moi giay
     function nhip(t = nay()) {
       const dt = Math.min(2, (t - truoc) / 1000); truoc = t;
+      const may = dsMay(t, sanh);
+      if (dt > 0 && con.some(dangSan)) for (const x of may) if (x.ban) ghiSt(x.ten, x.nhip * dt * x.muc * hsSung(x.muc), 1); // sat thuong may: dung so phat no dang ban
       for (const b of con) if (dangSan(b)) {
         if (t >= b.luot.t0 + b.luot.dai) { b.trong = false; b.di = t; b.hen = t + 5000 + rnd01() * 9000; phat('di', { cid: b.cid }); continue; } // roi san: giu L
         const r = gianh(mau(b)) / songTB(b.f.m) * dt; b.L += r;
-        // Sat thuong cua may: dung phan nguy co vua don len boss, quy ra chip o muc dan mucMay (r = so vien * ti le tra / (1000 m))
-        const ten = 'Máy ' + (1 + Math.floor(rnd01() * soMay())); ghiSt(ten, r * b.f.m / .955 * mucMay, 1);
-        if (rnd01() < 1 - Math.exp(-r)) chet(b, { may: 1, ten }, t);
+        const x = may[Math.floor(rnd01() * may.length)]; // may nao ha (neu ha): mot may dang trong phong; tan suat van chi theo r
+        if (rnd01() < 1 - Math.exp(-r)) chet(b, { may: 1, ten: x.ten }, t, 0, x.muc);
       }
       // San luon du nguoi nhin: "ben" = con con o san hon CHUYEN ms. Con moi boi vao truoc khi con cu boi ra; toi da 4 con tren san; con moi cach con truoc 0,3 giay (duoi 2 con ben thi khong cho)
       const sieu = con.filter(b => b.f.sieu);
@@ -102,7 +118,7 @@
     // Bang xep day du hai muc (sat thuong, thuong san boss): [ten, chip, 1 neu la may] giam dan
     const xepHang = () => { const f = m => [...m].map(([ten, [n, may]]) => [ten, Math.round(n), may]).sort((a, b) => b[1] - a[1]); return { st: f(st), th: f(th) }; };
     const conSong = cid => con.find(b => b.cid === cid && b.song) ?? null; // tren san hay da roi san
-    return { nhip, conBan, conSong, vien, con, mau, bang, xepHang, stCua: ten => Math.round(st.get(ten)?.[0] ?? 0), xoaBang: () => { st.clear(); th.clear(); }, chup: () => ({ nay: nay(), may: soMay(), con: con.filter(dangSan).map(goi) }) };
+    return { nhip, conBan, conSong, vien, con, mau, bang, xepHang, stCua: ten => Math.round(st.get(ten)?.[0] ?? 0), xoaBang: () => { st.clear(); th.clear(); }, soMay: () => dsMay(nay(), sanh).length, chup: () => ({ nay: nay(), may: dsMay(nay(), sanh).length, con: con.filter(dangSan).map(goi) }) };
   }
-  return { SANH, sungCua, hsSung, SIEU_MS, taoPhong, duong, mauTu, songTB, gianh, CHI_MANG };
+  return { SANH, GHE, gheMay, dsMay, sungCua, hsSung, SIEU_MS, taoPhong, duong, mauTu, songTB, gianh, CHI_MANG };
 });

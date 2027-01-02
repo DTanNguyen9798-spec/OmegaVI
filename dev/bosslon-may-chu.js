@@ -38,7 +38,7 @@ function dangKy() {
 // ----- Phong san boss: moi sanh cuoc mot phong (dev/phong-boss.js), phat qua SSE nhu live.js. Khong dung chip: chip chi doi trong choi.js banCa -----
 const GIU_NHIP = 60000; // phong trong qua 60 giay thi ngung nhip (mau boss van giu)
 const NHO_CHET = 20000; // so ma boss da chet con nho (moi ban ghi vai chuc byte; boss chet thua hon 1 con moi vai giay nen du nhieu gio)
-function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), nay = Date.now, rnd01 = () => crypto.randomInt(2 ** 30) / 2 ** 30, soMay = () => 300, nhipMs = 250 }) {
+function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), nay = Date.now, rnd01 = () => crypto.randomInt(2 ** 30) / 2 ** 30, nhipMs = 250 }) {
   let so = nay(), noi = 0, dung = false; // ma boss: duy nhat qua moi phong va ca lan chay lai may chu
   const phongs = new Map(), sanhs = PHONG_BOSS.SANH.map(s => ({ id: s.id, muc: s.muc[0], ds: [...s.muc] }));
   const daChet = new Map(); // cid -> { ca, ds: muc dan cua phong }
@@ -52,7 +52,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
     const s = sanhs.find(x => x.id === id);
     if (!s) return null;
     P = { id, mucDs: s.ds, ds: new Set(), nhip: null, vang: 0, bangLuc: 0 };
-    P.phong = PHONG_BOSS.taoPhong({ loai, rnd01, nay, soMay, mucMay: s.muc, cidMoi: () => ++so, khiChet: (cid, ca) => ghiChet(cid, ca, s.ds), phat: (ten, d) => { const chu = goi(ten, d); for (const k of P.ds) ghi(k, chu); } });
+    P.phong = PHONG_BOSS.taoPhong({ loai, rnd01, nay, sanh: sanhs.indexOf(s), cidMoi: () => ++so, khiChet: (cid, ca) => ghiChet(cid, ca, s.ds), phat: (ten, d) => { const chu = goi(ten, d); for (const k of P.ds) ghi(k, chu); } });
     phongs.set(id, P);
     return P;
   }
@@ -66,7 +66,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
         if (!P.ds.size && t - P.vang >= GIU_NHIP) { clearInterval(P.nhip); P.nhip = null; P.phong.xoaBang(); return; }
         P.phong.nhip(t);
         if (t - P.bangLuc < 1000 || !P.ds.size) return;
-        P.bangLuc = t; const chung = { nay: t, may: soMay(), nguoi: soNguoi(P), ds: P.phong.bang() };
+        P.bangLuc = t; const chung = { nay: t, may: P.phong.soMay(), nguoi: soNguoi(P), ds: P.phong.bang() };
         const x = P.phong.xepHang(), cua = (ds, ten) => { const i = ds.findIndex(d => d[0] === ten); return i < 0 ? [0, 0] : [i + 1, ds[i][1]]; }; // [hang, chip]
         chung.xh = { st: x.st.slice(0, 30), th: x.th.slice(0, 30) };
         for (const k of P.ds) ghi(k, goi('bang', { ...chung, toi: P.phong.stCua(k.ten), toiXh: { st: cua(x.st, k.ten), th: cua(x.th, k.ten) } }));

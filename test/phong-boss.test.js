@@ -260,3 +260,18 @@ test('boss siêu cấp: lịch riêng, mỗi lúc một con, ở sân 15 giây, 
   for (const k of ['len', 'xp', 'xt']) { const a = PB.duong(5, 0, false, .2, 20000, 0, k), b = PB.duong(5, 1, false, .2, 20000, 0, k); assert.ok(a.x < 0 || a.x > 1); assert.ok((b.x - a.x) * (k === 'xt' ? -1 : 1) > 0 && (b.y - a.y) * (k === 'len' ? -1 : 1) > 0, k); }
   for (const hat of [1, 2, 3, 4, 5, 6]) { const a = PB.duong(hat, 0, false, .2, 20000, 0, 'doc', .2), b = PB.duong(hat, 1, false, .2, 20000, 0, 'doc', .2); assert.ok((a.y < 0 && b.y > 1) || (a.y > 1 && b.y < 0)); }
 });
+
+test('máy trong phòng: ra vào từng đợt, đổi súng 8-20 giây luôn khác súng cũ, sát thương theo phát bắn mà thanh máu và cơ may hạ của máy giữ nguyên', () => {
+  const so_ = new Set(), doi = Array.from({ length: PB.GHE }, () => []), cu = [];
+  for (let t = 0; t <= 300000; t += 250) {
+    so_.add(PB.dsMay(1e9 + t, 1).length);
+    for (let i = 0; i < PB.GHE; i++) { const m = PB.gheMay(i, 1e9 + t, 1); assert.ok(PB.SANH[1].muc.includes(m.muc) && m.sung >= 5 && m.sung <= 9); if (cu[i] !== undefined && cu[i] !== m.sung) doi[i].push(t); cu[i] = m.sung; }
+  }
+  assert.ok(so_.size >= 6 && Math.min(...so_) >= 16 && Math.max(...so_) <= PB.GHE, [...so_].join());
+  for (const ds of doi) { assert.ok(ds.length >= 14); for (let k = 1; k < ds.length; k++) assert.ok(ds[k] - ds[k - 1] >= 7750 && ds[k] - ds[k - 1] <= 20250, `${ds[k] - ds[k - 1]}`); }
+  const { ph, chay } = phongThu([{ id: 'b0', m: 3000 }]);
+  chay(250); const b = ph.con[0]; let L = b.L;
+  for (let i = 0; i < 20; i++) { L += PB.gianh(ph.mau(b)) / PB.songTB(3000) * .25; chay(250); }
+  assert.ok(Math.abs(b.L - L) < 1e-12, 'thanh mau chi theo gianh(), khong theo so dan may');
+  const x = ph.xepHang().st; assert.ok(x.length >= 16 && x[0][1] > 5000 && x.at(-1)[1] < x[0][1] / 4, JSON.stringify([x[0], x.at(-1)]));
+});

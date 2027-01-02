@@ -119,11 +119,11 @@
     let M = null, gl2 = false, W = 0, H = 0, R = 0, dpr = 1, t = 0, truoc = 0, raf = 0, dong = false, doiHz = 0;
     const bos = new Map(), ra_ = [], tex = {}, T = {};
     let dan = [], fx = [], hat = [], xu = [], chu = [], sungs = [], nen = null, nenTen = '', nenCu = null, nenMo = 1, khe = null, dongKinh = 0, nut = null;
-    let giu = false, tu = false, khoa = null, coKhoa = false, diem = null, nhip = 0, giat = 0, rung = 0, sieuBao = null, goc = -Math.PI / 2, dem = { tong: 0, hien: 0, tat: 0 }, baoVao = null, bat_ = performance.now();
+    let demTrung = 0, giu = false, tu = false, khoa = null, coKhoa = false, diem = null, nhip = 0, giat = 0, rung = 0, sieuBao = null, goc = -Math.PI / 2, dem = { tong: 0, hien: 0, tat: 0 }, baoVao = null, bat_ = performance.now();
     const ky = { bang: { con: 0, hoi: 0 }, duoi: { con: 0, hoi: 0 }, ngam: { con: 0, hoi: 0 } };
 
     // ---- Phong san o may chu (SSE): mat ket noi thi thoi ban cho toi khi noi lai ----
-    let es = null, henLai = 0, lech = Infinity, cheDo = '', phongId = '', soMay = 0, soNguoi = 0, bang = [], cuaToi = 0, tenToi = '', xh = { st: [], th: [] }, toiXh = { st: [0, 0], th: [0, 0] }, tabXh = 'st';
+    let es = null, henLai = 0, lech = Infinity, cheDo = '', phongId = '', soNguoi = 0, matCu = -1, bang = [], cuaToi = 0, tenToi = '', xh = { st: [], th: [] }, toiXh = { st: [0, 0], th: [0, 0] }, tabXh = 'st';
     const gio = () => Date.now() - (lech === Infinity ? 0 : lech);
     const doGio = t_ => { if (Number.isFinite(t_)) lech = Math.min(lech, Date.now() - t_); }; // lan den tre it nhat la gan dung nhat
     function xoaHet() { for (const b of bos.values()) boSan(b); bos.clear(); khoa = null; bang = []; cuaToi = 0; xh = { st: [], th: [] }; toiXh = { st: [0, 0], th: [0, 0] }; lech = Infinity; }
@@ -143,16 +143,16 @@
     }
     function goi(k, g) {
       if (g?.nay != null) doGio(g.nay);
-      if (k === 'chup') { cheDo = 'may'; soMay = g.may ?? 0; soNguoi = g.nguoi ?? 0; tenToi = g.ten ?? ''; const giu_ = new Set(g.con.map(x => x.cid)); for (const b of [...bos.values()]) if (!giu_.has(b.cid) && !b.chet) { boSan(b); bos.delete(b.cid); } for (const x of g.con) raBoss(x); veBang(); }
+      if (k === 'chup') { cheDo = 'may'; soNguoi = g.nguoi ?? 0; tenToi = g.ten ?? ''; const giu_ = new Set(g.con.map(x => x.cid)); for (const b of [...bos.values()]) if (!giu_.has(b.cid) && !b.chet) { boSan(b); bos.delete(b.cid); } for (const x of g.con) raBoss(x); veBang(); }
       else if (k === 'ra') { doGio(g.t0); raBoss(g); }
       else if (k === 'mau') { for (const [cid, v] of g) { const b = bos.get(cid); if (b && !b.chet) b.mauCon = v; } }
       else if (k === 'di') { const b = bos.get(g.cid); if (b && !b.chet) { boSan(b); bos.delete(g.cid); } }
       else if (k === 'ha') { doGio(g.luc - 220); khaiTu(g); }
-      else if (k === 'bang') { bang = g.ds; soMay = g.may; soNguoi = g.nguoi; cuaToi = g.toi ?? 0; if (g.xh) { xh = g.xh; toiXh = g.toiXh; } veBang(); }
+      else if (k === 'bang') { bang = g.ds; soNguoi = g.nguoi; cuaToi = g.toi ?? 0; if (g.xh) { xh = g.xh; toiXh = g.toiXh; } veBang(); }
     }
     // Goc phong: so sung dang tham chien. Bang xep: sat thuong boss / thuong san boss, cuon len xuong, dong cua minh luon hien
     function veBang() {
-      const mat = bangEl.parentNode?.querySelector?.('#bsl-mat b'); if (mat) mat.textContent = so(soMay + soNguoi);
+      matCu = -1; // o mat cap nhat o mayBan (theo cho may dang ngoi)
       const ds = bangEl.querySelector?.('.bsl-ds'); if (!ds) return;
       const h = xh[tabXh].map(([ten, v, may], i) => `<div${!may && ten === tenToi ? ' class="ta"' : ''}><i>${i + 1}</i><span>${!may && ten === tenToi ? 'Bạn' : String(ten).replace(/[<&>]/g, '')}</span><b>${so(v)}</b></div>`).join('') || '<div><span>Chưa có ai</span></div>';
       if (ds.innerHTML !== h) { const y = ds.scrollTop; ds.innerHTML = h; ds.scrollTop = y; }
@@ -286,31 +286,41 @@
       window.sfx?.('hit', 6); if (m >= 600) window.sfx?.('bigwin');
       o.ha(); o.hud();
     }
-    // ---- Sung may quanh bon canh, dai dien cho ca phong: tren, duoi (chua giua cho sung minh), trai, phai ----
+    // ---- Sung may: 32 cho chia deu bon canh (dien thoai ve 22 cho dau), canh duoi chua rong quanh sung minh. Ai ngoi, sung gi, luc nao ban: PHONG_BOSS.gheMay ----
+    const sanhSo = () => phongId === 'lon' ? 1 : 0;
+    const demMay = () => window.PHONG_BOSS.dsMay(gio(), sanhSo()).length;
     function xepSung() {
-      const ngang = W > H, n = ngang ? { d: 18, t: 14, c: 7 } : { d: 8, t: 7, c: 6 }, s = Math.min(R * (ngang ? .085 : .105), 52);
-      sungs = [];
-      const them = (x, y, g) => { const i = sungs.length; sungs.push({ i, x, y, s, g0: g, goc: g, giat: 0, nhip: bam(i * 3.7), dich: null, loai: -1, doi: 0 }); };
-      const chua = Math.max(coSung() * .8, s), nua = Math.ceil(n.d / 2), trai = W / 2 - chua;
-      for (let i = 0; i < n.d; i++) { const q = (i % nua + .5) / nua * (trai - s * .3) + s * .15; them(i < nua ? q : W - q, H - s * (i % 2 ? .62 : .38), -Math.PI / 2); }
-      for (let i = 0; i < n.t; i++) them(W * (.04 + .92 * i / (n.t - 1)), s * (i % 2 ? .6 : .38), Math.PI / 2);
-      for (let i = 0; i < n.c; i++) { const y = H * (.12 + .7 * i / (n.c - 1)); them(s * .38, y, 0); them(W - s * .38, y + s * .3, Math.PI); }
+      const ngang = W > H, n = ngang ? { d: 4, t: 12, c: 6 } : { d: 2, t: 4, c: 7 }; // d: moi ben canh duoi; t: canh tren; c: moi canh ben
+      const s = Math.min(R * (ngang ? .08 : .1), 50), cho = [];
+      const chua = Math.max(coSung() * 1.25, W * .2), rongD = W / 2 - chua; // canh duoi: tu mep toi vung chua
+      for (let i = 0; i < n.d; i++) { const x = (i + .5) * rongD / n.d; cho.push([x, H - s * .55, -Math.PI / 2], [W - x, H - s * .55, -Math.PI / 2]); }
+      const trai = ngang ? 130 : 100, phai = W - (ngang ? 220 : 150); // canh tren: giua o mat (trai) va bang xep (phai)
+      for (let i = 0; i < n.t; i++) cho.push([trai + (phai - trai) * i / (n.t - 1), s * .58, Math.PI / 2]);
+      const y0 = H * (ngang ? .27 : .22), y1 = H * (ngang ? .78 : .84);
+      for (let i = 0; i < n.c; i++) { const y = y0 + (y1 - y0) * i / (n.c - 1); cho.push([s * .5, y, 0], [W - s * .5, y, Math.PI]); }
+      // so cho ngoi trai deu cac canh: buoc 7 qua danh sach
+      sungs = cho.map((_, i) => { const [x, y, g] = cho[i * 7 % cho.length]; return { i, x, y, s, g0: g, goc: g, giat: 0, nhip: bam(i * 3.7) * .2, dich: null, loai: -1, doi: 0, vao: 0, ra: 0, ten: '', co: null, muc: 0 }; });
     }
-    // Sung cua may thu i luc nay: doi moi 9-17 giay, tinh tu gio may chu nen ai cung thay giong nhau
-    const sungMay = i => (phongId === 'lon' ? 5 : 0) + Math.floor(bam(i * 7.3 + Math.floor((gio() + bam(i * 2.1) * 15000) / (9000 + bam(i * 5.7) * 8000)) * 13.1) * 5);
     function mayBan(dt, ds) {
-      const toiDa = dh().tiet ? 70 : 150, dong_ = sungs.length > 30;
+      const toiDa = dh().tiet ? 80 : 170, luc = gio();
       for (const s of sungs) {
-        s.nhip -= dt; s.giat = Math.max(0, s.giat - dt * 7); s.doi = Math.max(0, s.doi - dt);
-        const loai = sungMay(s.i); if (loai !== s.loai) { if (s.loai >= 0) s.doi = 1.2; s.loai = loai; }
-        if (!ds.length) continue;
+        const m = window.PHONG_BOSS.gheMay(s.i, luc, sanhSo());
+        s.giat = Math.max(0, s.giat - dt * 9); s.doi = Math.max(0, s.doi - dt); s.vao = Math.max(0, s.vao - dt); s.ra = Math.max(0, s.ra - dt);
+        if (s.co !== null) { // doi cho ngoi hay doi sung thi loe sang
+          if (m.co && (!s.co || m.ten !== s.ten)) s.vao = .9; else if (!m.co && s.co) s.ra = .6; else if (m.co && m.sung !== s.loai) s.doi = 1.5;
+        }
+        s.co = m.co; s.ten = m.ten; s.loai = m.sung; s.muc = m.muc;
+        if (!m.co || !ds.length) continue;
         if (!s.dich || !ds.includes(s.dich) || Math.random() < dt * .25) s.dich = ds.reduce((a, b) => { const q = (b.f.sieu ? 2 : 1.2 - b.mauCon) * (.4 + Math.random()); return q > a[1] ? [b, q] : a; }, [null, -1])[0];
         const b = s.dich; if (!b) continue;
         let d = Math.atan2(b.y - s.y, b.x - s.x) - s.goc; d = Math.atan2(Math.sin(d), Math.cos(d)); s.goc += d * Math.min(1, dt * 9);
-        if (s.nhip > 0) continue;
-        s.nhip = (.38 + Math.random() * .34) / window.PHONG_BOSS.gianh(b.mauCon) * (dong_ ? 1.35 : 1); s.giat = 1;
-        if (dan.length < toiDa) { const x = s.x + Math.cos(s.goc) * s.s * .8, y = s.y + Math.sin(s.goc) * s.s * .8; dan.push({ may: 1, x, y, x0: x, y0: y, b, dx: ngau(-.28, .28), dy: ngau(-.28, .28), t: 0, dai: .34 + Math.random() * .24, s: loai, k: loai % 3 === 1 ? 1 : 0, vx: 1, vy: 0 }); }
+        s.nhip -= dt;
+        if (!m.ban || s.nhip > 0) { s.nhip = Math.max(0, s.nhip); continue; }
+        s.nhip += 1 / m.nhip; s.giat = 1;
+        if (dan.length < toiDa) { const x = s.x + Math.cos(s.goc) * s.s * .8, y = s.y + Math.sin(s.goc) * s.s * .8; dan.push({ may: 1, x, y, x0: x, y0: y, b, dx: ngau(-.28, .28), dy: ngau(-.28, .28), t: 0, dai: .26 + Math.random() * .16, s: s.loai, k: s.loai % 3 === 1 ? 1 : 0, vx: 1, vy: 0 }); }
       }
+      const n = demMay() + soNguoi;
+      if (n !== matCu) { matCu = n; const mat = bangEl.parentNode?.querySelector?.('#bsl-mat b'); if (mat) mat.textContent = so(n); }
     }
 
     // ---- Hieu ung sung: sanh Thuong sam set, sanh Lon boc chay, xi khoi. Tinh thang tu thoi gian, khong can luu hat ----
@@ -381,7 +391,7 @@
         if (a.may) { // dan trang tri cua dam dong: bay toi mot cho tren than boss
           const b = a.b, k = a.t / a.dai; if (b.bo) { a.het = true; continue; }
           const bx = b.x + a.dx * b.rong, by = b.y + a.dy * b.cao; a.x = a.x0 + (bx - a.x0) * k; a.y = a.y0 + (by - a.y0) * k; a.vx = bx - a.x0; a.vy = by - a.y0;
-          if (k >= 1) { a.het = true; if (!b.chet) trungHinh(b, bx, by, Math.atan2(a.vy, a.vx), .42); if (fx.length < 70) fx.push({ loai: 'no', hang: a.k === 1 ? 1 : 0, x: bx, y: by, c: R * .078, t: 0, thoi: .24, quay: ngau(0, 6.3) }); }
+          if (k >= 1) { a.het = true; const manh = ++demTrung % 3 === 0; if (manh && !b.chet) trungHinh(b, bx, by, Math.atan2(a.vy, a.vx), .3); if (manh && fx.length < 50) fx.push({ loai: 'no', hang: a.k === 1 ? 1 : 0, x: bx, y: by, c: R * .078, t: 0, thoi: .24, quay: ngau(0, 6.3) }); }
           continue;
         }
         const q = a.dich && !a.dich.chet && !a.dich.bo ? a.dich : ky.duoi.con > 0 && !a.nham?.chet ? ds.slice().sort((p, r) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(r.x - a.x, r.y - a.y))[0] : null;
@@ -464,18 +474,20 @@
       veNen(rx, ry);
       for (const b of [...bos.values()].sort((a, b) => (a.f.sieu ?? 0) - (b.f.sieu ?? 0) || b.K.co - a.K.co)) if (b.san) veBoss(b, rx, ry); // con to ve truoc; boss sieu cap ve tren cung
       const veS = (x, y, s, g, gi, k, a) => T.sung10 && M.anh(T.sung10, [(k % 5) * 220, Math.floor(k / 5) * 300, 220, 300], x - Math.cos(g) * gi * s * .12, y - Math.sin(g) * gi * s * .12, s * 1.3, s * 1.773, g + Math.PI / 2, a);
-      for (const s of sungs) {
-        if (s.doi > 0) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (2.6 - s.doi), s.s * (2.6 - s.doi), 0, s.doi * .75, true, MAU_SUNG[s.loai]); // vua doi sung
-        veS(s.x, s.y, s.s * (1 + .05 * (s.loai % 5)), s.goc, s.giat, Math.max(0, s.loai), .95); luaKhoi(s.x, s.y, s.s, s.goc, s.loai, s.i, 1);
+      for (const s of sungs) { // lop sang truoc (cung mot tam cham): cho trong, vua vao, vua ra, vua doi sung, loe nong
+        if (!s.co) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * .9, s.s * .9, 0, .22, true, 0x808080);
+        if (s.doi > 0) { const k = 1 - s.doi / 1.5; M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (1.4 + k * 2.4), s.s * (1.4 + k * 2.4), 0, 1 - k, true, 0x40d8ff); M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * 1.3, s.s * 1.3, 0, 1 - k, true, MAU_SUNG[s.loai]); }
+        if (s.vao > 0) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (1 + s.vao * 2.5), s.s * (1 + s.vao * 2.5), 0, s.vao, true, 0xa0ffb0);
+        if (s.ra > 0) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (2.2 - s.ra * 2), s.s * (2.2 - s.ra * 2), 0, s.ra, true, 0x4060ff);
+        if (s.giat > .2) M.anh(M.cham, [0, 0, 64, 64], s.x + Math.cos(s.goc) * s.s * .75, s.y + Math.sin(s.goc) * s.s * .75, s.s * .7, s.s * .7, 0, s.giat * .8, true, MAU_SUNG[s.loai]);
       }
+      for (const s of sungs) if (s.co) veS(s.x, s.y, s.s * (1 + .08 * (s.loai % 5)) * (1 + .45 * Math.sin(Math.PI * Math.min(1, s.doi / 1.5)) * (s.doi > 0) - .6 * s.vao), s.goc, s.giat, Math.max(0, s.loai), .97);
+      for (const s of sungs) if (s.co) luaKhoi(s.x, s.y, s.s, s.goc, s.loai, s.i, 1);
       const g = cung(), S = coSung(), cap = o.cap(), sg = o.sung();
       M.anh(M.cham, [0, 0, 64, 64], g.x, g.y, S * 2.4, S * 1.5, 0, .5, true, [0xff66b0, 0x8af03c, 0x3ac2ff][cap]);
       veS(g.x, g.y, S * (1 + .06 * (sg % 5)), goc, giat, sg, 1); luaKhoi(g.x, g.y, S, goc, sg, 99, 1.5);
-      for (const a of dan) {
-        const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, k = a.may ? a.k : a.cap, co = R * (a.may ? .06 : .13);
-        M.anh(M.cham, [0, 0, 64, 64], a.x, a.y, co * (a.may ? .9 : .8), co * (a.may ? 2.2 : 1.7), gc, a.may ? .6 : .85, true, MAU_SUNG[a.s]);
-        oFx(0, k === 1 ? 1 : 0, a.x, a.y, co, gc, 1, co * (a.may ? 3 : 2.2), !a.may && k === 1 ? 0x70ffa0 : undefined);
-      }
+      for (const a of dan) { const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, co = R * (a.may ? .06 : .13); M.anh(M.cham, [0, 0, 64, 64], a.x, a.y, co * (a.may ? .9 : .8), co * (a.may ? 2.2 : 1.7), gc, a.may ? .6 : .85, true, MAU_SUNG[a.s]); }
+      for (const a of dan) { const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, k = a.may ? a.k : a.cap, co = R * (a.may ? .06 : .13); oFx(0, k === 1 ? 1 : 0, a.x, a.y, co, gc, 1, co * (a.may ? 3 : 2.2), !a.may && k === 1 ? 0x70ffa0 : undefined); }
       for (const q of fx) { const k = q.t / q.thoi;
         if (q.loai === 'no') oFx(1 + Math.min(3, Math.floor(k * 4)), q.hang, q.x, q.y, q.c * (.7 + k * .5), q.quay, 1 - k * k);
         else if (q.loai === 'nong') oFx(Math.min(5, Math.floor(k * 6)), 3, q.x + Math.cos(q.goc) * q.c * .1, q.y + Math.sin(q.goc) * q.c * .1, q.c * .8, q.goc + Math.PI);
@@ -521,7 +533,13 @@
         c.font = '800 10px system-ui'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 2.5; c.strokeText(s, x + w / 2, y + 9); c.fillText(s, x + w / 2, y + 9);
       }
       c.textAlign = 'center';
-      for (const s of sungs) set_(s.x, s.y, s.s, s.goc, s.loai, s.i, s.doi > 0 ? 1.4 : 1);
+      for (const s of sungs) if (s.co && (s.doi > 0 || (s.giat > .5 && s.i % 2 === 0))) set_(s.x, s.y, s.s, s.goc, s.loai, s.i, s.doi > 0 ? 1.4 : 1);
+      // Muc dan cua tung may: nhin la biet no vua doi sung
+      for (const s of sungs) {
+        if (!s.co) continue;
+        const moi = s.doi > 0, co = moi ? 11 + 7 * Math.min(1, s.doi) : 9, y = s.y + (s.g0 === Math.PI / 2 ? s.s * .75 : -s.s * .6), x = kep(s.x, moi ? 24 : 14, W - (moi ? 24 : 14));
+        c.font = `900 ${co}px system-ui,sans-serif`; c.lineWidth = moi ? 3.5 : 2.5; c.strokeStyle = '#000d'; c.fillStyle = moi ? '#ffe23a' : '#d8cfb8'; const chu_ = (moi ? '⟳ ' : '') + gon(s.muc); c.strokeText(chu_, x, y); c.fillText(chu_, x, y);
+      }
       set_(cung().x, cung().y, coSung(), goc, o.sung(), 99, 1.4);
       veNgam();
       // Muc dan duoi sung
@@ -582,7 +600,7 @@
       khoa(v) { coKhoa = v; khoa = v ? song().sort((a, b) => b.f.m - a.f.m)[0] ?? null : null; },
       ky(k) { const q = ky[k]; if (q.con > 0 || q.hoi > 0) return; q.con = KY[k][1]; q.hoi = KY[k][2]; window.sfx?.('wave'); },
       dong() { dong = true; if (window.DH?.vong) window.DH.thoi(raf); else cancelAnimationFrame(raf); ngatPhong(); for (const a of dan) if (!a.may) bay -= a.muc; dan = []; for (const b of bos.values()) boSan(b); bos.clear(); M?.dong(); },
-      xem: () => ({ cheDo, gl2, may: soMay, nguoi: soNguoi, bang, bos: [...bos.values()].map(b => ({ cid: b.cid, id: b.f.id, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.rong), h: Math.round(b.cao), mau: b.mauCon, chet: !!b.chet, san: !!b.san, luoi: !!b.gl })), dan: dan.filter(a => !a.may).length, xu: xu.length, dem: { ...dem }, goc, fx: fx.length, mb: M?.mb?.(), ve: M?.so.ve, W, H }),
+      xem: () => ({ cheDo, gl2, may: demMay(), nguoi: soNguoi, ghe: sungs.map(s => ({ co: !!s.co, sung: s.loai, muc: s.muc })), bang, bos: [...bos.values()].map(b => ({ cid: b.cid, id: b.f.id, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.rong), h: Math.round(b.cao), mau: b.mauCon, chet: !!b.chet, san: !!b.san, luoi: !!b.gl })), dan: dan.filter(a => !a.may).length, xu: xu.length, dem: { ...dem }, goc, fx: fx.length, mb: M?.mb?.(), ve: M?.so.ve, W, H }),
     };
   }
 
