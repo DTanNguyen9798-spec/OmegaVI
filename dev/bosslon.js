@@ -594,7 +594,7 @@
   const meDo = () => { const L = w.live[ID]; return L?.may && !L.done ? L : null; };
   const noi = f => (chuoi = chuoi.then(f).catch(e => console.error(e)));
   async function xa() { while (hang.length) await guiLoat(hang.splice(0, 40)); }
-  const henGui = () => { hen ||= setTimeout(() => { hen = 0; noi(xa); }, 100); };
+  const henGui = () => { hen ||= setTimeout(() => { hen = 0; noi(xa); }, 250); }; // gom loat: ban nhanh van duoi muc 600 lenh moi phut cua may chu
   async function guiLoat(ds) {
     const tong = ds.reduce((s, x) => s + x.muc, 0); let r;
     try { r = await window.choiMayChu.dat(ID, { viec: 'ban', ti: tiGui(), hu: null, dan: ds.map(x => [x.muc, x.ca, 0]), con: ds.map(x => x.cid) }, ds[0].uid); }
