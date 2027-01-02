@@ -148,7 +148,9 @@ MUC_BAN.longho = [10, 1e7]; MUC_BAN.longhoni = [10, 1e7]; MUC_BAN.baccarat = [10
   const guiMay = b => { if (thu && !dung) phat(b, goiMay(b)); };
   function xepMay(b) {
     b.henMay?.forEach(clearTimeout); b.henMay = []; b.may = new Map(); if (!thu) return;
-    const chon = l => l[Math.floor(Math.random() * l.length)], [it, nhieu] = b.muc ?? [IT_NHAT, TOI_DA], so = thu.may(b.goc), van = b.van;
+    const chon = l => l[Math.floor(Math.random() * l.length)], [it, nhieu] = b.muc ?? [IT_NHAT, TOI_DA], tran = thu.may(b.goc), van = b.van;
+    // So may moi ban mot khac, van nay sang van sau them bot mot ghe; khong qua so quan tri dat
+    const san = Math.max(Math.min(tran, 1), tran - 3), so = b.soMay = tran && Math.min(tran, Math.max(san, b.soMay === undefined ? san + Math.floor(Math.random() * (tran - san + 1)) : b.soMay + chon([-1, 0, 0, 1])));
     // Ghe giu biet danh qua cac van, thinh thoang mot nguoi doi ghe. Khong trung ten nguoi dang ngoi
     const thatTen = new Set([...b.ngoi.values()].map(g => g.ten)), l = (b.tenMay ?? []).filter(t => !thatTen.has(t) && Math.random() > .1).slice(0, so);
     while (l.length < so) l.push(BD.lay([...l, ...thatTen]));
