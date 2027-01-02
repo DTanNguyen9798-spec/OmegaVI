@@ -5,7 +5,7 @@ import cv2, numpy as np
 from PIL import Image
 
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G = os.path.join(A, 'chuga'); RA = os.path.join(G, 'ban')
-YEN, DIEN, COT, O = 22, 14, 6, 240
+YEN, DIEN, COT, O = 22, 14, 6, 360  # o 360px (truoc 240, ban 1200/1440px: mo khi ve to 260-300px)
 TAU = 2 * np.pi
 
 def doc(p, W=None, khung=None):
@@ -146,7 +146,7 @@ def xuat(ten, khung, q=72):
     for i, f in enumerate(khung):
         f = np.clip(mep(f), 0, 1); al = f[..., 3:]; al = np.where(al < .012, 0, al); rgb = np.clip(f[..., :3] / np.maximum(al, 1e-3), 0, 1) * (al > 0)
         S.paste(Image.fromarray((np.dstack([rgb, al]) * 255).round().astype(np.uint8)), (i % COT * o, i // COT * o))
-    os.makedirs(RA, exist_ok=True); p = os.path.join(RA, ten + '.webp'); S.save(p, quality=q, alpha_quality=80, method=5)
+    os.makedirs(RA, exist_ok=True); p = os.path.join(RA, ten + '.webp'); S.save(p, quality=min(q, 50), alpha_quality=60, method=5)
     # do lech trung binh giua hai khung ke nhau: phat hien khung lap hay giat
     d = [float(np.abs(khung[i] - khung[(i + 1) % YEN if i < YEN else min(i + 1, len(khung) - 1)]).mean() * 255) for i in range(len(khung) - 1)]
     print(f'{ten}: {len(khung)} khung, {os.path.getsize(p) // 1024} KB, lech yen {min(d[:YEN]):.2f}..{max(d[:YEN]):.2f} (khep vong {d[YEN - 1]:.2f}), dien {min(d[YEN:]):.2f}..{max(d[YEN:]):.2f}')

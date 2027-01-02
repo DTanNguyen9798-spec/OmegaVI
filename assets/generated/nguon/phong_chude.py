@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageChops
 
 G = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-S, RA = 400, 200            # dung tren khung lon roi thu nho
+S, RA = 400, 360            # dung tren khung lon roi thu nho
 YEN, DIEN = 22, 14
 TAU = math.tau
 MAU = [(224, 151, 92), (53, 217, 160), (255, 197, 61), (255, 79, 139)]  # mau bon hang, nhu --m trong phongcuoc-web.js
