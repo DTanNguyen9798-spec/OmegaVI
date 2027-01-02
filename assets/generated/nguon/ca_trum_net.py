@@ -59,10 +59,10 @@ def phong(ten, he, ra=None):
         o = o.filter(ImageFilter.UnsharpMask(radius=1.4, percent=90, threshold=1)).convert('RGBA'); ds.append(np.array(o))
     ghi(ten, ds, cot, 'v' if ten.endswith('v') or n >= 48 else 'h' if n == 24 else 'z')
 
-PHONG = {'casau': (48, 8), 'casauh': (24, 6), 'casauz': (30, 6), 'crongthanv': (48, 8), 'crongthanh': (24, 6), 'crongthanz': (30, 6)}
+PHONG = {}  # casau, crongthan (ca ban cadevn) do quai2.py dung tu hinh goc lon
 if __name__ == '__main__':
-    for t in sys.argv[1:] or ['thuyquai', 'badau', 'lunggu', 'quy', 'rong', 'casau', 'crongthan']:
-        if t in T.CA and t != 'crongthan': ca(t)
+    for t in sys.argv[1:] or ['thuyquai', 'badau', 'lunggu', 'quy', 'rong']:
+        if t in T.CA: ca(t)
         else:
             for ten, x in PHONG.items():
                 if ten.startswith(t): phong(ten, 1.7, x)

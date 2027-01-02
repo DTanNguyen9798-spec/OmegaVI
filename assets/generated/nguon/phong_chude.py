@@ -400,11 +400,15 @@ def duong_dua(vat, mau):
 def mien_tay():
     import mientay_khung as M
     def canh(id_, rong):
-        ds, boi, _ = M.khung_boi(id_); h = M.hop(ds[0]); bb = M.hop_chung(boi)
-        don = lambda v: M.uon(M.tu_the(id_, ds, v), *M.dong_tac(id_, h, v, math.sin(math.pi * v)))   # bam: dop / lao toi
+        if id_ == 'casau':                                                        # hinh moi cua chu du an (quai2.py)
+            import quai2
+            boi, don = quai2.khung_ban(); cat = lambda f: f
+        else:
+            ds, boi, _ = M.khung_boi(id_); h = M.hop(ds[0]); bb = M.hop_chung(boi); cat = lambda f: M.thuong(f).crop(bb)
+            don = lambda v: M.uon(M.tu_the(id_, ds, v), *M.dong_tac(id_, h, v, math.sin(math.pi * v)))   # bam: dop / lao toi
         def c(T, t, v, p):
             f = boi[int(round(t * len(boi))) % len(boi)] if v is None else don(v)
-            sp = M.thuong(f).crop(bb)
+            sp = cat(f)
             T.dat(sp, .5, .545 - .016 * S1(t, .25) - .075 * p, rong * min(1, .9 * sp.width / sp.height) * (1 + .13 * p), goc=1.6 * S1(t, .1) - 5 * p)
             for k in range(3):                                                   # gon nuoc duoi chan
                 u = (t + k / 3) % 1; T.vong_nuoc(.5, .84, .16 + .24 * u, (170, 225, 255), math.sin(math.pi * u) * .7)

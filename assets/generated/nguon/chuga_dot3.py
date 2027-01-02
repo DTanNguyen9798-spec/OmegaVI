@@ -117,4 +117,4 @@ def rong():
     C.ghi_bt('crongthan', {'anh': meta(30, 5)}); C.ghi_bt('crongthanh', {'anh': meta(16, 4)})
 
 if __name__ == '__main__':
-    xu(); xuno(); set_(); khung(); rong()
+    xu(); xuno(); set_(); khung()   # rong() (trum 'crongthan' cu) da thay bang quai2.py, khong chay lai keo de mat hinh moi

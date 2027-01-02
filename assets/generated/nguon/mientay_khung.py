@@ -243,4 +243,5 @@ def xuat(id_):
     print('   thu tu', thu_tu, 'KB', kb, flush=True)
 
 if __name__ == '__main__':
-    for id_ in TEN: xuat(id_)
+    for id_ in TEN:
+        if id_ != 'casau': xuat(id_)        # ca sau chua: quai2.py (hinh moi cua chu du an)
