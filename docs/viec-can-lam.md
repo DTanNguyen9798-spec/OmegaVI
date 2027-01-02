@@ -83,3 +83,5 @@ LIVE: https://claude.ai/artifact/TvcRmg8DvufUmx6BWTaSUY
 DEV: https://claude.ai/artifact/NHCVdFJWrZ6zjuLNbQDY8h
 Đóng gói DEV: `node tools/dong-goi-tinh.js [thư-mục]` (mặc định `dist/tinh-dev`, chỉ đóng, không đăng). Chip trong gói do đúng `choi.js` tính, qua máy chủ giả `dev/may-gia.js`: vẫn nằm ở trình duyệt, sửa được, chỉ để thử.
 Gói LIVE tĩnh chưa có công cụ: `dang-do/donggoi.sh` cần `goisach.py` không có trong kho.
+
+- **Trước khi lên LIVE (ghi 02/01/2027):** khung jackpot sảnh bản DEV đã bỏ chữ "mô phỏng" theo yêu cầu chủ dự án. Số đó là số giả (dev/mophong-web.js, chỉ DEV). Nếu đưa lên LIVE thì phải ghi lại chữ "mô phỏng", không được hiện số giả như hũ thật.

@@ -16,7 +16,9 @@
 #chbn form{display:flex;gap:6px;padding:6px}
 #chbn input{flex:1;min-width:0;min-height:36px;border-radius:10px;border:1px solid #c98a36;background:#1c0409;color:#fff;padding:0 8px;font:inherit;font-size:16px}
 #chbn form button{min-height:36px;border-radius:10px;border:1px solid #e9b04a;background:#8a5a12;color:#fff;font-weight:800;padding:0 12px;cursor:pointer}
-#dlg.chbn-lech[open]{margin-left:8px;margin-right:auto}`;
+#dlg.chbn-lech[open]{margin-left:8px;margin-right:auto}
+#chbnTin p.may{margin:0 0 4px;padding:2px 6px;border-radius:8px;background:#ffffff0d}
+#chbnTin em.maynhan{display:inline-block;margin:0 3px 0 4px;padding:0 5px;border-radius:7px;background:#1757ac;color:#fff;font:700 10px/1.6 'Baloo 2',system-ui,sans-serif;font-style:normal;vertical-align:1px}`;
   const nut = Object.assign(document.createElement('button'), { id: 'chbnNut', type: 'button', textContent: '💬', hidden: true });
   nut.setAttribute('aria-label', 'Chat trong trò này'); nut.setAttribute('aria-expanded', 'false');
   const khung = document.createElement('section'); khung.id = 'chbn'; khung.setAttribute('aria-label', 'Chat trong trò này');
@@ -24,8 +26,10 @@
   dlg.append(nut);
   const tin = khung.querySelector('#chbnTin'), bao = khung.querySelector('#chbnBao'), form = khung.querySelector('form'), o = form.querySelector('input');
   let tro = '', hen = null, cu = '', luot = 0, loiTai = '', dangGui = false;
+  // Tin may (chi o day, khong len may chu) va tin that: xep theo thu tu xuat hien. cau: bo sinh cau cua tro nay, null khi chua nap may
+  let tinSv = [], tinMay = [], sv = new Map(), thu = 0, cau = null, henMay = null;
   const phong = () => { const m = dlg.open && /^g-([\w-]+)/.exec(dlg.className); return m && GAMES.some(g => g.id === m[1]) ? m[1] : ''; };
-  const dong = () => { clearTimeout(hen); khung.remove(); khung.className = ''; dlg.classList.remove('chbn-lech'); nut.setAttribute('aria-expanded', 'false'); };
+  const dong = () => { clearTimeout(hen); clearTimeout(henMay); cau = null; tinMay = []; khung.remove(); khung.className = ''; dlg.classList.remove('chbn-lech'); nut.setAttribute('aria-expanded', 'false'); };
   // Cho ben phai du rong thi dat canh hop thoai, neu can thi dich hop thoai sang trai
   function dat() {
     if (!khung.isConnected) return;
@@ -49,8 +53,7 @@
       const moi = JSON.stringify(d.tin);
       if (moi !== cu) {
         cu = moi;
-        tin.replaceChildren(...d.tin.map(x => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = x.ten; p.append(b, document.createTextNode(x.nd)); return p; }));
-        tin.scrollTop = tin.scrollHeight;
+        tinSv = d.tin; ve();
       }
       o.disabled = form.lastElementChild.disabled = !!d.cam;
       if (bao.textContent === loiTai) bao.textContent = ''; // het loi tai, het bi cam thi bo dong bao cu; loi luc gui thi giu
@@ -58,9 +61,43 @@
     } catch (e) { if (l !== luot) return; bao.textContent = loiTai = e.message; }
     hen = setTimeout(tai, NHIP);
   }
+  // Cau may cua tro nay: may nap (dev/may.js) va bo sinh cau (dev/may-cau.js) thi co, thieu thi khung chi co tin that
+  const phongTen = () => GAMES.find(g => g.id === tro)?.name ?? tro;
+  function taoCau() {
+    const goc = window.DEV_MAY && window.DEV_CAU?.taoCau({ tenTro: phongTen, troDs: [tro] });
+    return goc ? (window.DEV_CAU_THEM ? DEV_CAU_THEM.taoThem(goc, { tenTro: phongTen }) : goc) : null;
+  }
+  const thuTu = k => { if (!sv.has(k)) sv.set(k, ++thu); return sv.get(k); };
+  const nhan = id => [Object.assign(document.createElement('b'), { textContent: DEV_MAY.ten(id) }), Object.assign(document.createElement('em'), { className: 'maynhan', textContent: 'Máy' })];
+  // Cau may: {@id} la ten may (co nhan Máy), {@0} la nguoi choi
+  const cauMay = chu => chu.split(/\{@(\d+)\}/).flatMap((doan, i) => i % 2 ? (+doan ? nhan(+doan) : [document.createTextNode('bạn')]) : doan ? [document.createTextNode(doan)] : []);
+  function ve() {
+    const xep = [...tinSv.map(x => ({ s: thuTu('s' + x.id), ten: x.ten, nd: x.nd })), ...tinMay].sort((p, q) => p.s - q.s).slice(-60);
+    const duoi = !tin.childElementCount || tin.scrollHeight - tin.scrollTop - tin.clientHeight < 60;
+    tin.replaceChildren(...xep.map(x => {
+      const p = document.createElement('p');
+      if (x.may) { p.className = 'may'; p.append(...nhan(x.id), document.createTextNode(' '), ...cauMay(x.chu)); }
+      else { const b = document.createElement('b'); b.textContent = x.ten; p.append(b, document.createTextNode(x.nd)); }
+      return p;
+    }));
+    if (duoi) tin.scrollTop = tin.scrollHeight;
+  }
+  const dangBat = () => { const M = window.DEV_MAY; return M && cau && M.cai().chat ? M.ds().filter(x => x.bat) : []; };
+  function them(t) { tinMay.push({ s: ++thu, may: true, id: t.id, chu: t.chu }); if (tinMay.length > 40) tinMay.shift(); ve(); }
+  function may(ms) { clearTimeout(henMay); if (khung.isConnected && cau) henMay = setTimeout(noiMay, ms ?? 2800 + Math.random() * 3200); }
+  // May tu noi: mot cau, co khi may khac dap lai; thang lon thi noi don dap hon
+  function noiMay() {
+    if (!khung.isConnected || !cau) return;
+    if (document.hidden) return may(4000);
+    const ds = dangBat(); if (!ds.length) return may(6000);
+    const [a, b] = cau.nen(ds);
+    if (a) them(a);
+    if (b) setTimeout(() => { if (khung.isConnected && window.DEV_MAY?.lay(b.id)?.bat) them(b); }, 1200 + Math.random() * 1800);
+    may(a?.y === 'an' ? 700 + Math.random() * 900 : undefined);
+  }
   function mo() {
-    cu = ''; tin.replaceChildren(); bao.textContent = ''; o.disabled = false;
-    dlg.insertBefore(khung, document.getElementById('body')); nut.setAttribute('aria-expanded', 'true'); dat(); tai();
+    cu = ''; tinSv = []; tinMay = []; sv.clear(); tin.replaceChildren(); bao.textContent = ''; o.disabled = false; cau = taoCau();
+    dlg.insertBefore(khung, document.getElementById('body')); nut.setAttribute('aria-expanded', 'true'); dat(); tai(); may(1500);
   }
   nut.onclick = () => khung.isConnected ? dong() : mo();
   khung.querySelector('header button').onclick = () => { dong(); nut.focus(); };
@@ -69,7 +106,10 @@
   form.onsubmit = async e => {
     e.preventDefault(); const nd = o.value.trim(); if (!nd || dangGui) return; // bam Enter lien tiep luc mang cham khong gui trung
     dangGui = true;
-    try { await goi('/api/chat/gui', { tro, nd }); if (o.value.trim() === nd) o.value = ''; bao.textContent = ''; tai(); } catch (x) { bao.textContent = x.message; } finally { dangGui = false; }
+    try { await goi('/api/chat/gui', { tro, nd }); if (o.value.trim() === nd) o.value = ''; bao.textContent = ''; tai();
+      // May trong tro dap lai cau vua go (chi hien o day, khong len may chu)
+      const ds = dangBat(); if (cau && ds.length) { const t = cau.dap(nd, ds[Math.floor(Math.random() * ds.length)]); setTimeout(() => { if (khung.isConnected) them(t); }, 1100 + Math.random() * 1500 + Math.min(1400, t.chu.length * 18)); }
+    } catch (x) { bao.textContent = x.message; } finally { dangGui = false; }
   };
   // Nut o hang tren cung: lay cho dau tien khong de len nut hay chu nao cua tro (goc trai, sau "Xem thử", truoc nut dong...)
   function choNut() {

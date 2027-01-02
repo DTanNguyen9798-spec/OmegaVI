@@ -1,6 +1,7 @@
 // Chi ban DEV: chat gon trong tung tro. Moi tro mot phong, chi nguoi dang nhap (tai khoan khoa bi player() chan), may khong co duong gui.
+// May tu noi (dev/may*.js) nap cung trang DEV de khung chat co cau may; tin may khong luu len may chu.
 // Chi giu GIU tin moi phong. Quan tri xoa tin, cam chat theo quyen 'chatbn' (dev/phanquyen-dev.js), moi lan ghi nhat ky.
-const GIU = 50, GUI = 30, DAI = 200, TEP = { '/dev/chatbn-web.js': 'dev/chatbn-web.js', '/dev/chatbn-quantri.js': 'dev/chatbn-quantri.js' };
+const GIU = 50, GUI = 30, DAI = 200, TEP = { '/dev/chatbn-web.js': 'dev/chatbn-web.js', '/dev/chatbn-quantri.js': 'dev/chatbn-quantri.js', '/dev/may.js': 'dev/may.js', '/dev/may-cau.js': 'dev/may-cau.js', '/dev/may-chat-cau.js': 'dev/may-chat-cau.js', '/dev/may-chat.js': 'dev/may-chat.js' };
 // bo ky tu dieu khien va dau doi chieu chu, gop khoang trang
 const gon = s => s.replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -54,7 +55,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, lim, cfg, baoTri, G
     dong() {},
     routes: { 'GET /api/chat': player(0, xem), 'POST /api/chat/gui': player(2048, gui), 'GET /api/admin/chatbn': admin(ds), 'POST /api/admin/chatbn/xoa': admin(xoa), 'POST /api/admin/chatbn/cam': admin(cam) },
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
-    html: (f, s) => f === 'index.html' ? s.replace('</body>', '<script src="/dev/chatbn-web.js"></script></body>') : f === 'admin.html' ? s.replace('</body>', '<script src="/dev/chatbn-quantri.js"></script></body>') : s,
+    html: (f, s) => f === 'index.html' ? s.replace('</body>', '<script src="/dev/may.js"></script><script src="/dev/may-cau.js"></script><script src="/dev/may-chat-cau.js"></script><script src="/dev/may-chat.js"></script><script src="/dev/chatbn-web.js"></script></body>') : f === 'admin.html' ? s.replace('</body>', '<script src="/dev/chatbn-quantri.js"></script></body>') : s,
   };
 }
 module.exports = { gan };
