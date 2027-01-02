@@ -101,13 +101,13 @@
 @media(max-width:819px),(max-height:500px){#devThe{position:static;display:block;writing-mode:horizontal-tb;margin:0 0 8px;padding:3px 7px;line-height:34px;border-radius:12px;text-align:center}}`;
   css.textContent += `
 #devBang{position:sticky;top:0;z-index:30;margin:0 44px 8px;text-align:center;font-weight:800;font-size:14px}#devBang:empty{display:none}
-#devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(#devBang:not(:empty)){--db:58px}
-:is(.g-baccarat,.g-longho)[open]:has(#devBang:not(:empty)) #body{height:calc(100dvh - 58px)}
+#devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(>#devBang:not(:empty)){--db:58px}
+:is(.g-baccarat,.g-longho)[open]:has(>#devBang:not(:empty)) #body{height:calc(100dvh - 58px)}
 #devBang button{min-height:44px;margin:3px;padding:6px 12px;border-radius:12px;border:2px solid #ffd23e;background:#1a0745;color:#ffe27a;font:inherit;cursor:pointer}
 #devBang button.chon{background:#ffd23e;color:#2a0a4a}#devBang div{max-height:46vh;overflow:auto;margin-top:4px;padding:8px;border-radius:14px;background:#0d0326f2;border:2px dashed #ffd23e;text-align:left}
 #devBang div button{display:block;width:100%;margin:0 0 6px;text-align:left}#devBang small{display:block;font-weight:500;color:#e9dcff}
 /* 360px: nút thu gọn (g/ngang.css) hẹp và cao hơn một chút, không đè chữ đầu tên trò hay dòng Chip */
-@media(max-width:560px){#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang>button{width:62px!important;margin-top:-6px!important;font-size:12px!important}}`;
+@media(max-width:560px){#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang>button.dv-nut{width:62px!important;margin-top:-6px!important;font-size:12px!important}}`;
   document.head.append(css);
   const nhan = document.createElement('div'); nhan.id = 'devNhan'; nhan.setAttribute('role', 'status');
   $('dlg').prepend(nhan);
@@ -116,7 +116,7 @@
   function veBang() {
     const id = tro();
     if (!id || !KB[id]) return void (bang.innerHTML = '');
-    bang.innerHTML = `<button data-dev="mo" aria-expanded="${mo}">Thử kết quả ${mo ? '▴' : '▾'}</button>` + (mo ? `<div><button data-dev="lap" aria-pressed="${!!lap[id]}" class="${lap[id] ? 'chon' : ''}">Lặp lại mỗi ván: ${lap[id] ? 'BẬT' : 'TẮT'}</button><button data-dev="chip">Cộng 1.000.000 chip thử</button>` +
+    bang.innerHTML = `<button class="dv-nut" data-dev="mo" aria-expanded="${mo}">Thử kết quả ${mo ? '▴' : '▾'}</button>` + (mo ? `<div><button data-dev="lap" aria-pressed="${!!lap[id]}" class="${lap[id] ? 'chon' : ''}">Lặp lại mỗi ván: ${lap[id] ? 'BẬT' : 'TẮT'}</button><button data-dev="chip">Cộng 1.000.000 chip thử</button>` +
       Object.entries(KB[id]).map(([k, x]) => `<button data-kb="${k}" class="${cho[id] === k ? 'chon' : ''}">${x.ten}<small>${x.mota}</small></button>`).join('') + '<button data-dev="huy">Ngẫu nhiên như thật</button></div>' : '');
   }
   bang.onclick = e => {
@@ -135,7 +135,7 @@
   function ve() {
     const id = tro(), ten = k => KB[id]?.[k]?.ten ?? k, g = id && w.live[id];
     const nay = !id ? null : hien?.tro === id ? hien.kb : g?.dev?.kb;
-    const s = id ? (nay ? `<b>VÁN SẮP SẴN: ${ten(nay)}</b>` : '') + (cho[id] ? `<i>${laCa(id) ? 'Đang chờ' : 'Ván kế'}${lap[id] ? ' (lặp lại)' : ''}: ${ten(cho[id])}</i>` : '') : '';
+    const s = id ? (nay ? `<b class="dv-n">VÁN SẮP SẴN: ${ten(nay)}</b>` : '') + (cho[id] ? `<i class="dv-n">${laCa(id) ? 'Đang chờ' : 'Ván kế'}${lap[id] ? ' (lặp lại)' : ''}: ${ten(cho[id])}</i>` : '') : '';
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
   // Ban DEV tu nap chip thu (chu du an yeu cau): con duoi 1 trieu thi bu len 5 trieu, khi mo trang va khi mo tro

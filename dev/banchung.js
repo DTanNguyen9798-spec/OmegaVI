@@ -66,20 +66,26 @@
         if (r.doiMuc) { await window.taiKhoan.dongBo?.(); if (THEM[s.id] && S === s) window.bcMucChung(s.id); }
       }
       for (const k in them) if (s.cho[k]) { s.cho[k] -= them[k]; if (s.cho[k] <= 0) delete s.cho[k]; }
-      if (r.ok) { if (r.van === s.van) s.toi = { ...s.toi, chip: r.chip, cua: r.cua, dat: r.dat }; s.tin = `Đã đặt ${fmt(r.dat)} chip. Đợi mở.`; }
-      else { s.tin = r.error; await ve(); }
+      if (r.ok) { if (r.van === s.van) { s.toi = { ...s.toi, chip: r.chip, cua: r.cua, dat: r.dat }; s.tin = `Đã đặt ${fmt(r.dat)} chip. Đợi mở.`; } }
+      else { s.tin = r.error; nhanToi(s, s.sse); await ve(); } // mat tra loi: goi SSE da bo qua co the da co cuoc nay
       if (S === s && !s.dien) veTro();
     });
   }
   function xoa() {
     const s = S; if (!nhan()) return bao('Đã khóa cược, đợi ván sau');
     const van = s.van; s.cuoi = dangDat();
-    xep(async () => {
-      s.cho = {};
+    xep(async () => { // khong xoa s.cho o day: cuoc gui truoc da tu tru het, phan con lai la cua lan bam sau nut Xoa
       const r = await goiLive('/xoa', { uid: nguoi()?.id, ban: s.id, van });
       if (r.ok) { s.toi = { ...s.toi, chip: r.chip, cua: r.cua, dat: r.dat }; s.tin = 'Đã xóa cược'; await ve(); } else s.tin = r.error;
       if (S === s && !s.dien) veTro();
     });
+  }
+
+  // Goi 'toi' cua SSE: khi lenh dat con dang gui (s.cho), goi do co the da gom lenh ay (cong hai lan) hoac la goi cu, nen khong lay cua/dat;
+  // tra loi cua chinh lenh se cap nhat. Trong mot van cuoc chi tang (xoa thi ve 0), goi co tong nho hon la goi den cham: bo
+  function nhanToi(s, t) {
+    if (!t || t.van !== s.van || tong(s.cho) || (t.dat && t.dat < s.toi.dat)) return;
+    s.toi = { ...s.toi, cua: t.cua, dat: t.dat };
   }
 
   // ----- Ve -----
@@ -246,7 +252,7 @@
       s.tin = g.pha === 'dat' ? 'Mời đặt cược' : g.pha === 'mo' ? noiKq(s.id, g.kq) : g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới';
       if (!s.dien) veTro();
     });
-    nghe('toi', t => { s.toi = { ...s.toi, chip: t.chip, ...(t.van === s.van && { cua: t.cua, dat: t.dat }) }; if (!s.dien && s.pha === 'dat') { if (t.chip && !tong(s.cho)) xep(ve); veTro(); } });
+    nghe('toi', t => { s.sse = t; s.toi = { ...s.toi, chip: t.chip }; nhanToi(s, t); if (!s.dien && s.pha === 'dat') { if (t.chip && !tong(s.cho)) xep(ve); veTro(); } });
     nghe('doi', g => { s.n = g.n; for (const [t, d, c] of g.ds) s.ds.set(t, { ...s.ds.get(t), dat: d, cua: c }); g.roi.forEach(t => s.ds.delete(t)); veBan(); });
     nghe('may', g => { s.may = g.ds; veBan(); });
     nghe('van', g => { g.roi?.forEach(t => s.ds.delete(t)); s.n = g.n; s.muc = g.muc ?? [10, 1e9]; s.hu = g.hu; pha({ ...g, pha: 'dat' }); vanMoi(); });

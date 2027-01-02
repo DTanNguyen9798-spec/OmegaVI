@@ -32,7 +32,7 @@ async function mo(t, tao = taoDev) {
 test('ghế máy: biệt danh, gói riêng, cược ảo không đụng ví, sổ cược, số ván hay đối soát; người thật vào thì máy nhường ghế', async t => {
   const { app, nguoi } = await mo(t), a = await nguoi('lan_1'), ta = await a.ngoi('longho');
   const v = await ta.cho('van'), m = await ta.cho('may', g => g.ds.some(x => x[1] > 0));
-  assert.equal(m.ds.length, 4, 'mac dinh 5 may, tru 1 nguoi that'); assert.doesNotMatch(JSON.stringify(m.ds), /Máy/);
+  assert.ok(m.ds.length >= 2 && m.ds.length <= 4, 'so may ngau nhien, khong qua 5 may tru 1 nguoi that: ' + m.ds.length); assert.doesNotMatch(JSON.stringify(m.ds), /Máy/);
   assert.equal((await a.dat('longho', v.van, { d: 100 })).st, 200);
   const kq = await ta.cho('mo', g => g.van === v.van);
   assert.deepEqual(kq.ra.map(x => x[0]), ['lan_1'], 'may khong nam trong ket qua tien');

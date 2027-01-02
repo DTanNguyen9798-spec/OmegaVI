@@ -79,7 +79,7 @@ test('bố cục 26/12: chấm bảng ảnh, Lô Tô, Thuyền Vượt Sóng, Ph
   assert.match(doc('g/sicbo.css'), /#dlg\.g-sicbo>#devBang:not\(:empty\)\{margin-bottom:-6px\}/, 'Sicbo 740x360 bản DEV: Ba bất kỳ không chui dưới hàng chip');
 });
 test('bản DEV 360px: nút Thử kết quả thu hẹp, khách không gọi đường trả 401, hàng lọc Live chừa bong bóng chat', () => {
-  assert.match(doc('dev/sanh.js'), /@media\(max-width:560px\)\{#dlg:is\(\.g-tienlen[^{]*>#devBang>button\{width:62px!important/);
+  assert.match(doc('dev/sanh.js'), /@media\(max-width:560px\)\{#dlg:is\(\.g-tienlen[^{]*>#devBang>button\.dv-nut\{width:62px!important/);
   assert.match(doc('dev/khung.js'), /fetch\('\/api\/state\?ver='\)/);
   assert.doesNotMatch(doc('dev/khung.js'), /fetch\('\/api\/ht\/toi'\)/);
   assert.match(doc('dev/khung.js'), /nguoi\(\) && !\(await goi\('state\?ver='\)\)\.user\) throw[^\n]*401[^\n]*\n\s*const ds = \(await goi\('ht\/toi'\)\)/, 'mở chat: khách được nhận ra trước khi gọi ht/toi');
@@ -87,11 +87,11 @@ test('bản DEV 360px: nút Thử kết quả thu hẹp, khách không gọi đ�
 });
 test('bản DEV: bảng nổ hũ không đè nút Thử kết quả', () => {
   const css = doc('dev/khung.css');
-  assert.match(css, /html body #dlg:has\(#devBang:not\(:empty\)\)>#noHu\{position:absolute;top:8px;left:calc\(50% \+ 66px\)/, 'nằm cùng hàng với nút, bên phải');
-  assert.match(css, />#devBang>button\{margin-left:14px!important\}/, 'màn hẹp: nút dồn trái chừa chỗ cho bảng');
+  assert.match(css, /html body #dlg:has\(>#devBang:not\(:empty\)\)>#noHu\{position:absolute;top:8px;left:calc\(50% \+ 66px\)/, 'nằm cùng hàng với nút, bên phải');
+  assert.match(css, />#devBang>button\.dv-nut\{margin-left:14px!important\}/, 'màn hẹp: nút dồn trái chừa chỗ cho bảng');
   assert.doesNotMatch(css, /\.g-keno[^{]*#noHu\{position:fixed;top:auto;bottom:6px/, 'Keno: bảng không nằm đáy màn đè nút Quay bóng');
-  assert.match(css, /#dlg\.g-taixiu:has\(#devBang:not\(:empty\)\)>#noHu\{top:130px;bottom:auto\}/, 'Tài Xỉu màn dọc: bảng không đè hàng chip, nút Đặt cược');
-  assert.match(css, /#dlg\.g-keno:has\(#devBang:not\(:empty\)\)>#noHu\{left:180px/, 'Keno nằm ngang: bảng không đè nút Đồ hoạ');
+  assert.match(css, /#dlg\.g-taixiu:has\(>#devBang:not\(:empty\)\)>#noHu\{top:130px;bottom:auto\}/, 'Tài Xỉu màn dọc: bảng không đè hàng chip, nút Đặt cược');
+  assert.match(css, /#dlg\.g-keno:has\(>#devBang:not\(:empty\)\)>#noHu\{left:180px/, 'Keno nằm ngang: bảng không đè nút Đồ hoạ');
   assert.doesNotMatch(doc('dev/sanh.js'), /#noHu/, 'chỉ một nơi đặt vị trí bảng');
 });
 test('bản DEV điện thoại: Tài Xỉu, sảnh bàn chung, Baccarat 360px không đẩy hay che nút', () => {
