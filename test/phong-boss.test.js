@@ -87,12 +87,12 @@ test('banCa: phòng cộng đúng cơ may sau khi ghi ván; gửi trùng và g�
   const { gui, body, ban, L_, he, so, chip, app, pid, phong } = await nguoi(t);
   await ep(false, async () => {
     const b = body(ban(10)), r = await gui(b);
-    assert.equal(r.st, 200, r.chu); assert.ok(Math.abs(L_() - 10 * .955 / he) < 1e-12); assert.equal(await chip(), so.chip - 1000);
+    assert.equal(r.st, 200, r.chu); assert.ok(Math.abs(L_() - 10 * .955 / he * PB.hsSung(100)) < 1e-12); assert.equal(await chip(), so.chip - 1000);
     assert.equal(phong.bang()[0][1], 1040); // muc 100 la sung thu hai cua sanh: sat thuong +4%, co may ha khong doi (L o tren)
-    const lap = await gui(b); assert.equal(lap.json.lap, true); assert.ok(Math.abs(L_() - 10 * .955 / he) < 1e-12); assert.equal(await chip(), so.chip - 1000);
+    const lap = await gui(b); assert.equal(lap.json.lap, true); assert.ok(Math.abs(L_() - 10 * .955 / he * PB.hsSung(100)) < 1e-12); assert.equal(await chip(), so.chip - 1000);
     const c = body(ban(10)), hai = await Promise.all([gui(c), gui(c), gui(c)]);
     assert.deepEqual(hai.map(x => x.st), [200, 200, 200]); assert.equal(hai.filter(x => !x.json.lap).length, 1);
-    assert.ok(Math.abs(L_() - 20 * .955 / he) < 1e-12); assert.equal(await chip(), so.chip - 2000);
+    assert.ok(Math.abs(L_() - 20 * .955 / he * PB.hsSung(100)) < 1e-12); assert.equal(await chip(), so.chip - 2000);
     assert.equal(app.q("SELECT COUNT(*) n FROM choi_van WHERE pid = ? AND tro = 'bosslon'").get(pid).n, 2);
   });
 });

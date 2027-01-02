@@ -85,3 +85,4 @@ DEV: https://claude.ai/artifact/NHCVdFJWrZ6zjuLNbQDY8h
 Gói LIVE tĩnh chưa có công cụ: `dang-do/donggoi.sh` cần `goisach.py` không có trong kho.
 
 - **Trước khi lên LIVE (ghi 02/01/2027):** khung jackpot sảnh bản DEV đã bỏ chữ "mô phỏng" theo yêu cầu chủ dự án. Số đó là số giả (dev/mophong-web.js, chỉ DEV). Nếu đưa lên LIVE thì phải ghi lại chữ "mô phỏng", không được hiện số giả như hũ thật.
+- **Trước khi lên LIVE, Boss Lớn:** bảng luật phải ghi lại rằng tỉ lệ trả thực tế thấp hơn 95,5% (đạn tới boss đã hạ thì mất); số ở icon con mắt đang cộng cả máy, phải ghi rõ hoặc chỉ đếm người.
