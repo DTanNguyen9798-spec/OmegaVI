@@ -161,6 +161,7 @@
     bangEl.onclick = e => {
       const q = e.target.closest('button'); if (!q) return;
       if (q.dataset.xh) { tabXh = q.dataset.xh; for (const n of bangEl.querySelectorAll('[data-xh]')) n.setAttribute('aria-pressed', n === q); const ds = bangEl.querySelector('.bsl-ds'); ds.scrollTop = 0; veBang(); }
+      else if ('mo' in q.dataset) { const m = bangEl.classList.toggle('mo'); q.setAttribute('aria-expanded', m); q.setAttribute('aria-label', m ? 'Thu bảng xếp' : 'Mở bảng xếp'); }
       else if (q.dataset.cuon) { const ds = bangEl.querySelector('.bsl-ds'); ds.scrollBy({ top: +q.dataset.cuon * (ds.clientHeight - 14), behavior: 'smooth' }); }
     };
 
@@ -514,7 +515,7 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.textAlign = 'center'; c.lineJoin = 'round';
       if (nut && (nut.t += dt) < .9) { c.save(); c.strokeStyle = '#cff4ff'; c.globalAlpha = .8 * (1 - nut.t / .9); c.lineWidth = 1.5; for (let i = 0; i < 14; i++) { let a = i / 14 * 6.283 + bam(nut.hat + i), x = nut.x, y = nut.y; c.beginPath(); c.moveTo(x, y); for (let j = 1; j < 5; j++) { a += (bam(nut.hat + i * 7 + j) - .5) * .6; x += Math.cos(a) * R * .22; y += Math.sin(a) * R * .22; c.lineTo(x, y); } c.stroke(); } c.restore(); } else nut = null;
       // O da chiem: bang sat thuong o goc tren; hai thanh gan nhau thi day xuong, khong de len nhau
-      const r0 = cv2.getBoundingClientRect(), cho_ = [...cv2.parentNode.querySelectorAll('.bsl-phong, .bsl-mat')].map(e => { const r = e.getBoundingClientRect(); return [r.left - r0.left, r.top - r0.top, r.width, r.height]; });
+      const r0 = cv2.getBoundingClientRect(), cho_ = [...cv2.parentNode.querySelectorAll('.bsl-phong, .bsl-mat'), ...(cv2.closest('dialog')?.querySelectorAll('#pcNut') ?? [])].map(e => { const r = e.getBoundingClientRect(); return [r.left - r0.left, r.top - r0.top, r.width, r.height]; });
       for (const b of bos.values()) {
         if (!b.san || b.chet?.no || b.x < -b.rong * .3 || b.x > W + b.rong * .3) continue;
         b.mauHien += (b.mauCon - b.mauHien) * Math.min(1, dt * 9); b.mauTre += (b.mauHien - b.mauTre) * Math.min(1, dt * (b.chet ? 6 : 1.6));
@@ -643,7 +644,7 @@
       <div class="bsl-san"><canvas id="bsl-cv" aria-hidden="true"></canvas><canvas id="bsl-cv2" tabindex="0" role="img" aria-label="Sân boss lớn. Chạm giữ vào boss để bắn."></canvas>
         <div class="bsl-mat" title="Số người đang tham chiến" id="bsl-mat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.500 7 10.500 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.400" fill="currentColor"/></svg><b>0</b></div>
         <div class="bsl-phong" id="bsl-phong"><div class="bsl-tab"><button type="button" data-xh="st" aria-pressed="true">Sát thương boss</button><button type="button" data-xh="th" aria-pressed="false">Thưởng săn boss</button></div><div class="bsl-ds"></div>
-          <div class="bsl-cuon"><button type="button" data-cuon="-1" aria-label="Cuộn lên">▲</button><span class="bsl-toi" title="Hạng của bạn"></span><button type="button" data-cuon="1" aria-label="Cuộn xuống">▼</button></div></div><div id="bsl-msg" role="status" aria-live="polite"></div>
+          <div class="bsl-cuon"><button type="button" data-cuon="-1" aria-label="Cuộn lên">▲</button><span class="bsl-toi" title="Hạng của bạn"></span><button type="button" data-cuon="1" aria-label="Cuộn xuống">▼</button><button type="button" class="bsl-mo" data-mo aria-expanded="false" aria-label="Mở bảng xếp">🏆</button></div></div><div id="bsl-msg" role="status" aria-live="polite"></div>
         <div id="bsl-bang" hidden><h3>Luật Boss Lớn</h3><p><b>Mỗi viên được bốc thăm có cơ may hạ như nhau, dù thanh máu còn nhiều hay ít.</b> Thanh máu cho biết cả phòng đã bắn boss nhiều tới đâu, không làm tăng cơ may. Boss có thể gục vì đòn chí mạng khi máu còn cao. Phần lớn súng trong phòng là máy của nhà.</p>
           <p><b>Đạn tới sau khi boss đã bị hạ thì mất: không hoàn chip và không được tính trúng thưởng.</b></p>
           <p>Mỗi phát trúng boss nào thì tốn mức đạn đã chọn, và nếu thắng thì nhận hệ số của boss đó. Đạn trượt chạm mép sân thì nảy lại, bay tới khi trúng boss mới trừ chip; đổi sảnh hoặc đóng sân thì đạn còn bay bị bỏ, không trừ. Súng mức cao gây sát thương (thanh máu, bảng xếp) nhỉnh hơn, không đổi cơ may hạ. Ngân Hổ và Hoàng Long là boss siêu cấp, chỉ hiện giữa sân 15 giây. Kỹ năng chỉ giúp ngắm.</p>

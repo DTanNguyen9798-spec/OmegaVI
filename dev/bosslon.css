@@ -50,13 +50,34 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
   .bsl-thanh button{min-height:34px;min-width:32px;padding:2px 7px;font-size:12px;border-radius:10px}
   .bsl-muc output{font-size:13px;min-width:40px;padding:4px 2px}
 }
+.bsl-phong .bsl-mo{display:none}
+/* Dien thoai doc: san chiem gan het man. Mot hang so, mot hang nut; ky nang xep doc o goc duoi phai san; bang xep thu thanh mot vien */
 @media(max-width:560px){
-  dialog.bsl-dlg{height:98dvh;max-height:98dvh;padding:6px}
+  #dlg.bsl-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:3px 3px calc(3px + env(safe-area-inset-bottom))}
+  #dlg.bsl-dlg>#close:not(#_){width:36px;height:36px;margin-top:0;margin-bottom:-36px;top:0}
+  #dlg.bsl-dlg:has(#bsl-bang:not([hidden]))>#pcNut{visibility:hidden}
+  #bsl-bang{z-index:4}
   .bsl h2{display:none}
-  .bsl-hud{font-size:11px;gap:3px;margin:0 44px 0 0;flex-wrap:nowrap}.bsl-hud span{padding:1px 6px}.bsl-hud b{font-size:13px}
-  .bsl-thanh{gap:4px}.bsl-ky{display:contents}
-  .bsl-thanh button{min-height:38px;font-size:13px;padding:3px 7px;min-width:36px}
-  .bsl-thanh .bsl-ky button{order:-2;flex:1}.bsl-thanh #bsl-xem{order:-2}.bsl-thanh::after{content:'';width:100%;order:-1}
-  .bsl-muc{gap:2px}.bsl-muc output{min-width:46px;font-size:15px}
-  .bsl-phong{width:132px;padding:3px 4px;font-size:10px;top:4px;right:4px}.bsl-ds{height:4.05em}.bsl-tab button{font-size:8.5px}.bsl-mat{top:4px;left:50px;font-size:11px;padding:2px 7px}
+  .bsl{gap:3px}
+  #dlg.bsl-dlg .bsl-hud:not(#_):not(#_){display:grid;grid-template-columns:repeat(4,auto);gap:3px;margin:0 40px 0 0;min-height:36px;align-items:center}
+  #dlg.bsl-dlg:has(>.xt-nut:not([hidden])) .bsl-hud:not(#_):not(#_){margin-left:48px}
+  #dlg.bsl-dlg .bsl-hud:not(#_):not(#_) span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:34px;padding:0 3px;border-width:1px;border-radius:10px;font-size:10px;line-height:1.2;overflow:hidden}
+  #dlg.bsl-dlg .bsl-hud b{font-size:13px;line-height:1.2}
+  .bsl-san{border-width:1px;border-radius:10px;box-shadow:none}
+  .bsl-thanh{position:relative;flex-wrap:nowrap;gap:4px}
+  .bsl-thanh button{min-height:40px;min-width:36px;padding:2px 6px;font-size:13px;border-radius:12px}
+  .bsl-thanh>button{flex:1 1 auto}
+  .bsl-muc{gap:2px}.bsl-muc output{min-width:44px;font-size:15px}
+  .bsl-ky{position:absolute;right:4px;bottom:calc(100% + 60px);z-index:3;flex-direction:column;gap:6px}
+  .bsl-thanh .bsl-ky button{width:46px;height:46px;min-height:46px;padding:2px;border-radius:50%;font-size:10px;line-height:1.15;white-space:normal;opacity:.88}
+  .bsl-ky i:not(:empty){display:block;margin:0;font-size:12px}
+  #dlg.bsl-dlg>#pcNut:not(#_):not([hidden]){left:7px;top:46px;flex-direction:row;width:auto;height:30px;padding:0 9px;gap:5px;border-left:1px solid #e8c26a;border-radius:15px;font-size:11px}
+  #dlg.bsl-dlg>#pcNut:not(#_) span{writing-mode:horizontal-tb;transform:none;rotate:none}
+  #dlg.bsl-dlg>#pcNut:not(#_) b{display:inline}
+  .bsl-mat{top:40px;left:4px;font-size:11px;padding:2px 7px}
+  .bsl-phong{width:auto;padding:2px 4px;font-size:10px;top:4px;right:4px}
+  .bsl-phong .bsl-mo{display:block}
+  .bsl-phong:not(.mo) :is(.bsl-tab,.bsl-ds,[data-cuon]){display:none}
+  .bsl-phong.mo{width:158px}.bsl-ds{height:6.75em}.bsl-tab button{font-size:9px}
+  .bsl-cuon .bsl-toi{min-width:74px}
 }
