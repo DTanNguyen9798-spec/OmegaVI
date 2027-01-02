@@ -4,8 +4,8 @@ const { BOSS_LU_RTP, BOSS_LOAI, bossXacSuat, bossRtp } = require('../dev/boss-lo
 const R = path.join(__dirname, '..');
 const LUOI_CAO_NHAT = 150; // rong trong g/luoi.js (m: 150)
 
-test('hai mươi loài boss, RTP đúng 95,5% như Mẻ Lưới Đầy', () => {
-  assert.equal(BOSS_LOAI.length, 20);
+test('hai mươi mốt loài boss (thêm Kim Long), RTP đúng 95,5% như Mẻ Lưới Đầy', () => {
+  assert.equal(BOSS_LOAI.length, 21);
   for (const f of BOSS_LOAI) assert.ok(Math.abs(bossRtp(f.m) - 0.955) < 1e-12, f.id);
   assert.equal(BOSS_LU_RTP, 955);
 });

@@ -88,7 +88,7 @@ test('banCa: phòng cộng đúng cơ may sau khi ghi ván; gửi trùng và g�
   await ep(false, async () => {
     const b = body(ban(10)), r = await gui(b);
     assert.equal(r.st, 200, r.chu); assert.ok(Math.abs(L_() - 10 * .955 / he) < 1e-12); assert.equal(await chip(), so.chip - 1000);
-    assert.equal(phong.bang()[0][1], 1000);
+    assert.equal(phong.bang()[0][1], 1040); // muc 100 la sung thu hai cua sanh: sat thuong +4%, co may ha khong doi (L o tren)
     const lap = await gui(b); assert.equal(lap.json.lap, true); assert.ok(Math.abs(L_() - 10 * .955 / he) < 1e-12); assert.equal(await chip(), so.chip - 1000);
     const c = body(ban(10)), hai = await Promise.all([gui(c), gui(c), gui(c)]);
     assert.deepEqual(hai.map(x => x.st), [200, 200, 200]); assert.equal(hai.filter(x => !x.json.lap).length, 1);
@@ -215,11 +215,48 @@ test('SSE: chup lúc vào, gói ha và mau tới người trong phòng; phải �
   const doc = r.body.getReader(), ds = []; let du = '';
   const cho = async ten => { for (;;) { const i = ds.findIndex(x => x[0] === ten); if (i >= 0) return ds[i][1]; const { value, done } = await doc.read(); assert.ok(!done); du += Buffer.from(value).toString(); const cat = du.split('\n\n'); du = cat.pop(); for (const k of cat) { const e = /^event: (.*)$/m.exec(k), d = /^data: (.*)$/m.exec(k); if (e) ds.push([e[1], JSON.parse(d[1])]); } } };
   const chup = await cho('chup');
-  assert.equal(chup.phong, 'thuong'); assert.equal(chup.con[0].cid, boss.cid); assert.ok(chup.nay > 0 && chup.may > 0 && chup.ten);
-  const mau = await cho('mau'); assert.equal(mau[0][0], boss.cid);
+  assert.equal(chup.phong, 'thuong'); assert.ok(chup.con.some(x => x.cid === boss.cid)); assert.ok(chup.nay > 0 && chup.may > 0 && chup.ten);
+  const mau = await cho('mau'); assert.ok(mau.some(x => x[0] === boss.cid));
   await ep(true, () => gui(body(ban(1))));
-  const ha = await cho('ha'); assert.equal(ha.cid, boss.cid); assert.equal(ha.ai.ten, chup.ten); assert.ok(ha.thang > 0 && ha.luc > chup.nay);
+  let ha = await cho('ha'); while (ha.cid !== boss.cid) { ds.splice(ds.findIndex(x => x[1] === ha), 1); ha = await cho('ha'); } // may co the vua ha con khac
+  assert.equal(ha.cid, boss.cid); assert.equal(ha.ai.ten, chup.ten); assert.ok(ha.thang > 0 && ha.luc > chup.nay);
   const bang = await cho('bang'); assert.ok(Array.isArray(bang.ds) && bang.nguoi === 1 && 'toi' in bang);
   assert.ok(app.boss);
   const live = await mo(t, create); assert.equal((await live.goi('api/dev/boss/nghe')).st, 404);
+});
+
+test('sân luôn đủ boss nhìn: tối đa 4 con, hiếm khi dưới 2 con thấy được; đường bơi vào và ra nằm ngoài màn, ở giữa luôn trong màn', () => {
+  const KIEU = { nua: .35 };
+  for (let hat = 1; hat <= 200; hat++) for (const dai of [7000, 17000, 26000]) {
+    const o = u => PB.duong(hat, u, false, KIEU.nua, dai).x;
+    for (const u of [0, 1]) assert.ok(o(u) < -KIEU.nua || o(u) > 1 + KIEU.nua, `hat ${hat}: dau/cuoi duong nam han ngoai man`);
+    for (let ms = 1000; ms <= dai - 1000; ms += 250) { const x = o(ms / dai); assert.ok(x > 0 && x < 1, `hat ${hat} ms ${ms}/${dai}: ${x}`); }
+  }
+  let s = 7; const rnd = () => (s = s * 48271 % 2147483647) / 2147483647;
+  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, nen: f.canh === 'vang' || f.canh === 'tuyet' ? 'lua' : f.canh })); // nhu bosslon-may-chu.js
+  let t = 1e6, it = 0, n = 0; const ph = PB.taoPhong({ loai, rnd01: rnd, nay: () => t });
+  for (let i = 0; i < 4 * 3600; i++) {
+    ph.nhip(t += 250);
+    const san = ph.chup().con; assert.ok(san.length <= 4, `${san.length} con tren san`);
+    if (i < 40) continue;
+    n++; if (san.filter(b => { const x = PB.duong(b.hat, (t - b.t0) / b.dai, false, .35, b.dai).x; return x > 0 && x < 1; }).length < 2) it++;
+  }
+  assert.ok(it / n < .04, `thay duoi 2 boss ${(100 * it / n).toFixed(1)}% thoi gian`);
+});
+
+test('boss siêu cấp: lịch riêng, mỗi lúc một con, ở sân 15 giây, không chiếm chỗ boss thường; bảng xếp hai mục; súng to sát thương hơn', () => {
+  assert.deepEqual(PB.SANH.map(s => s.muc), [[50, 100, 300, 400, 500], [1000, 2000, 3000, 4000, 5000]]);
+  assert.deepEqual([50, 100, 500, 1000, 5000, 7].map(PB.sungCua), [0, 1, 4, 5, 9, 0]);
+  assert.ok(PB.hsSung(500) > PB.hsSung(100) && PB.hsSung(50) === 1);
+  let s = 11; const rnd = () => (s = s * 48271 % 2147483647) / 2147483647;
+  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, sieu: f.sieu, nen: 'bien' }));
+  assert.deepEqual(loai.filter(f => f.sieu).map(f => f.id), ['bossnganho', 'bosshoanglong']);
+  let t = 1e6, co = 0; const ra = [], ph = PB.taoPhong({ loai, rnd01: rnd, nay: () => t, phat: (k, g) => { if (k === 'ra' && /nganho|hoanglong/.test(g.id)) ra.push(g); } });
+  for (let i = 0; i < 4 * 600; i++) { ph.nhip(t += 250); const san = ph.chup().con, sieu = san.filter(b => /nganho|hoanglong/.test(b.id)); assert.ok(sieu.length <= 1 && san.length - sieu.length <= 4); if (sieu.length) co++; }
+  assert.ok(ra.length >= 4 && ra.every(g => g.dai === 15000), `${ra.length} lần`);
+  assert.ok(co > 0 && co / 2400 < .35);
+  ph.vien(ph.chup().con[0].cid, 1e-9, 'an', 500, false, 0);
+  const x = ph.xepHang(); assert.ok(x.st.some(d => d[0] === 'an' && d[1] === 580)); assert.ok(x.th.length > 0 && x.th.every((d, i) => !i || x.th[i - 1][1] >= d[1]));
+  for (const k of ['len', 'xp', 'xt']) { const a = PB.duong(5, 0, false, .2, 20000, 0, k), b = PB.duong(5, 1, false, .2, 20000, 0, k); assert.ok(a.x < 0 || a.x > 1); assert.ok((b.x - a.x) * (k === 'xt' ? -1 : 1) > 0 && (b.y - a.y) * (k === 'len' ? -1 : 1) > 0, k); }
+  for (const hat of [1, 2, 3, 4, 5, 6]) { const a = PB.duong(hat, 0, false, .2, 20000, 0, 'doc', .2), b = PB.duong(hat, 1, false, .2, 20000, 0, 'doc', .2); assert.ok((a.y < 0 && b.y > 1) || (a.y > 1 && b.y < 0)); }
 });

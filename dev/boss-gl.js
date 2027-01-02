@@ -66,7 +66,7 @@
     v=uv; g=goc; bong=d.z+xoay.y*.12; gl_Position=vec4(p*man.xy+man.zw,0.,1.); }`;
   const FS = `#version 300 es
   precision highp float; in vec2 v; in vec2 g; in float bong; out vec4 ra; uniform sampler2D hinh, nh; uniform vec4 don[6]; uniform vec4 tt; uniform vec3 nut, mtan; uniform vec2 luc;
-  void main(){ vec4 c=texture(hinh,v); if(c.a<.004) discard; vec3 k=c.rgb/c.a; float mx=max(k.r,max(k.g,k.b)),mn=min(k.r,min(k.g,k.b)),phat=smoothstep(.35,.8,mx-mn)*smoothstep(.6,.95,mx);
+  void main(){ vec4 c=texture(hinh,v); if(c.a<.004) discard; if(luc.y>0.){ float al=c.a*luc.y*luc.x; ra=vec4(vec3(.6,.86,1.)*al,al); return; } vec3 k=c.rgb/c.a; float mx=max(k.r,max(k.g,k.b)),mn=min(k.r,min(k.g,k.b)),phat=smoothstep(.35,.8,mx-mn)*smoothstep(.6,.95,mx);
     k*=1.+bong; k+=k*phat*(.28+.34*sin(tt.x*3.+g.x*.01));
     vec4 n=texture(nh,g*.0021+vec2(.1,.3)), n2=texture(nh,g*.0052+tt.x*.01); float mat=1.-tt.y;
     float dam=smoothstep(.5,1.15,mat+(n.g-.5)*.9), ran=smoothstep(.012+.03*dam,.0,abs(n.r-.5)+abs(n2.r-.5)*.06); k*=1.-.4*dam*smoothstep(.3,.7,n2.g); k+=nut*ran*dam*(1.2+.5*sin(tt.x*5.+n.g*9.));
@@ -133,7 +133,7 @@
         if (L.don) { const u = (this.t + this.hat * 3.7) % L.don; this.g = u < .35 ? -.3 * mem(u / .35) : u < .53 ? -.3 + 1.3 * mem((u - .35) / .18) : u < 1.25 ? 1 - mem((u - .53) / .72) : 0; this.can = u > .5 && u < .72 ? Math.sin((u - .5) / .22 * Math.PI) : 0; }
         // Quay dau: xoay quanh truc dung co phoi canh (.7 giay), khong lat hinh tuc thi
         const dich = vx > 0 ? Math.PI : 0; this.yaw ??= dich; const du = dich - this.yaw; this.yaw += kep(du, -dt * 4.4, dt * 4.4); this.r += (kep(vy, -1, 1) - this.r) * Math.min(1, dt * 3);
-        this.nghieng = (kep(vy, -1, 1) * .16 * (L.may ? .2 : 1) + this.h * .05) * (Math.cos(this.yaw) > 0 ? -1 : 1);
+        this.nghieng = (kep(vy, -1, 1) * .16 * (L.may ? .2 : 1) + this.h * .05) * (Math.cos(this.yaw) > 0 ? -1 : 1) + (this.quayThem || 0); // quayThem: xoay ca than theo huong bay (Phao Dai bay doc)
         this.loe = Math.max(0, this.loe - dt * 6); for (let i = 0; i < 6; i++) this.don[i * 4 + 2] += dt;
       }
       // Trung don tai dinh so v: lom, song lan, loe tai cho; lac theo mo-men quanh tam
@@ -156,7 +156,10 @@
       ve() { const M = this.M, u = PB.u; xaLo(); this.khop(); gl.useProgram(PB.p); gl.bindVertexArray(this.va); gl.bindBuffer(gl.ARRAY_BUFFER, this.db); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.ra);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, TN); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, M.t); gl.uniform1i(u.hinh, 0); gl.uniform1i(u.nh, 1); gl.uniform4f(u.man, 2 / W, -2 / H, -1, 1);
         gl.uniform4f(u.cho, this.x + this.lx, this.y + this.ly, this.tl(), 0); const c = Math.cos(this.yaw ?? 0), s = Math.sin(this.yaw ?? 0); gl.uniform4f(u.xoay, Math.abs(c) < .06 ? .06 : c, s, Math.cos(this.nghieng), Math.sin(this.nghieng)); gl.uniform2f(u.tam, M.w / 2, M.h / 2);
-        gl.uniform4fv(u.don, this.don); gl.uniform4f(u.tt, this.t, this.mauCon, this.tan, this.loe); gl.uniform3fv(u.nut, this.L.nut); gl.uniform3fv(u.mtan, this.L.tan); gl.uniform2f(u.luc, this.mo, 0); gl.drawElements(gl.TRIANGLES, M.ni, gl.UNSIGNED_SHORT, 0); so.ve++; so.dinh += M.n; }
+        gl.uniform4fv(u.don, this.don); gl.uniform4f(u.tt, this.t, this.mauCon, this.tan, this.loe); gl.uniform3fv(u.nut, this.L.nut); gl.uniform3fv(u.mtan, this.L.tan);
+        // Vien sang lanh tach boss khoi nen cung tong: ve bong boss mot mau, lech quanh 6 huong (quang rong mo, vien hep dam), roi ve boss de len
+        if (this.vien > 0) for (const [r, a] of [[7, .08], [2.6, .42]]) for (let i = 0; i < 6; i++) { gl.uniform4f(u.cho, this.x + this.lx + Math.cos(i * 1.047) * r, this.y + this.ly + Math.sin(i * 1.047) * r, this.tl(), 0); gl.uniform2f(u.luc, this.mo, a * this.vien); gl.drawElements(gl.TRIANGLES, M.ni, gl.UNSIGNED_SHORT, 0); so.ve++; }
+        gl.uniform4f(u.cho, this.x + this.lx, this.y + this.ly, this.tl(), 0); gl.uniform2f(u.luc, this.mo, 0); gl.drawElements(gl.TRIANGLES, M.ni, gl.UNSIGNED_SHORT, 0); so.ve++; so.dinh += M.n; }
       bo() { gl.deleteVertexArray(this.va); gl.deleteBuffer(this.db); }
     }
 
