@@ -30,6 +30,8 @@ function dangKy() {
   // Ghi de luLoai chi cho vung boss: tra dung moi loai trong bang, cung he so va trong so khai bao; cac id khac di qua ham cu nhu truoc
   hopLuat(`(() => { const goc = luLoai; luLoai = function (id = luVg) { return id === '${TRO.id}' ? ${JSON.stringify(LOAI_CHO)}.map(f => ({ ...f })) : goc(id); }; })()`);
   hopLuat(`TILE.caThem('${TRO.id}')`); // dang ky muc tra cho TILE.ap (g/tile.js): khong co thi muc rieng cua nguoi choi bi bo qua, ban van 95,5
+  // Muc dan rieng cua Boss Lon (5 muc moi sanh, dev/phong-boss.js): chi doi danh sach muc may chu nhan cho vung nay
+  hopLuat(`(() => { const goc = luSanhDs; luSanhDs = function () { return luVg === '${TRO.id}' ? ${JSON.stringify(PHONG_BOSS.SANH)} : goc(); }; })()`);
   CA_THEM.add(TRO.id);
   LUAT[TRO.id] = [Math.max(...BOSS_LOAI.map(f => f.m))]; // soi.js: thang cao nhat mot van = he so cao nhat cua bang
 }
@@ -38,10 +40,10 @@ const GIU_NHIP = 60000; // phong trong qua 60 giay thi ngung nhip (mau boss van 
 const NHO_CHET = 20000; // so ma boss da chet con nho (moi ban ghi vai chuc byte; boss chet thua hon 1 con moi vai giay nen du nhieu gio)
 function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), nay = Date.now, rnd01 = () => crypto.randomInt(2 ** 30) / 2 ** 30, soMay = () => 300, nhipMs = 250 }) {
   let so = nay(), noi = 0, dung = false; // ma boss: duy nhat qua moi phong va ca lan chay lai may chu
-  const phongs = new Map(), sanhs = require('../choi.js').hopLuat('LU_SANH.map(s => ({ id: s.id, muc: s.muc[0], ds: [...s.muc] }))');
+  const phongs = new Map(), sanhs = PHONG_BOSS.SANH.map(s => ({ id: s.id, muc: s.muc[0], ds: [...s.muc] }));
   const daChet = new Map(); // cid -> { ca, ds: muc dan cua phong }
   const ghiChet = (cid, ca, ds) => { daChet.set(cid, { ca, ds }); if (daChet.size > NHO_CHET) daChet.delete(daChet.keys().next().value); };
-  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, nen: f.canh === 'vang' || f.canh === 'tuyet' ? 'lua' : f.canh })); // canh vang (2 boss) va tuyet (3 boss) it con: gop dot voi canh lua cho san khong thua
+  const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, dat: f.dat, sieu: f.sieu, nen: f.canh === 'vang' || f.canh === 'tuyet' ? 'lua' : f.canh })); // canh vang (2 boss) va tuyet (3 boss) it con: gop dot voi canh lua cho san khong thua
   const goi = (ten, d) => `event: ${ten}\ndata: ${JSON.stringify(d)}\n\n`;
   const ghi = (k, chu) => { if (k.res.writableEnded || k.res.destroyed) return; if (k.res.writableLength > 1e6) return void k.res.destroy(); k.res.write(chu); }; // may nghe qua cham: ngat, noi lai se nhan 'chup'
   function lay(id) {
@@ -65,7 +67,9 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
         P.phong.nhip(t);
         if (t - P.bangLuc < 1000 || !P.ds.size) return;
         P.bangLuc = t; const chung = { nay: t, may: soMay(), nguoi: soNguoi(P), ds: P.phong.bang() };
-        for (const k of P.ds) ghi(k, goi('bang', { ...chung, toi: P.phong.stCua(k.ten) }));
+        const x = P.phong.xepHang(), cua = (ds, ten) => { const i = ds.findIndex(d => d[0] === ten); return i < 0 ? [0, 0] : [i + 1, ds[i][1]]; }; // [hang, chip]
+        chung.xh = { st: x.st.slice(0, 30), th: x.th.slice(0, 30) };
+        for (const k of P.ds) ghi(k, goi('bang', { ...chung, toi: P.phong.stCua(k.ten), toiXh: { st: cua(x.st, k.ten), th: cua(x.th, k.ten) } }));
       } catch (e) { console.error('boss', e); }
     }, nhipMs);
     P.nhip.unref?.();

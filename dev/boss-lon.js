@@ -18,11 +18,11 @@ const BOSS_LOAI = [
   { id: 'bossmapmay', ten: 'Cá Mập Máy', m: 900, wt: 8, max: 1, len: 240, hinh: 'map-may-to.webp', nguon: 'chuga/ca/map-may-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null, canh: 'bien', moi: 1 },
   { id: 'bosshuyenquy', ten: 'Huyền Quy', m: 1000, wt: 7, max: 1, len: 240, hinh: 'huyen-quy.webp', nguon: 'xathan/rua.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'bien' },
   { id: 'bosskimphuong', ten: 'Kim Phượng', m: 1000, wt: 7, max: 1, len: 240, hinh: 'chim-01.webp', nguon: 'chuga/dot2/chim/chim-01.webp', luoi: [1, 1], o: [1344, 756], nen: null, hu: null, luoiHu: null, canh: 'lua', moi: 1 },
-  { id: 'bossnganho', ten: 'Ngân Hổ', m: 1200, wt: 6, max: 1, len: 240, hinh: 'ngan-ho.webp', nguon: 'xathan/ho.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'tuyet' },
+  { id: 'bossnganho', ten: 'Ngân Hổ', m: 1200, wt: 6, max: 1, len: 240, hinh: 'ngan-ho.webp', nguon: 'xathan/ho.webp', sieu: 1, luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'tuyet' },
   { id: 'bossxeden', ten: 'Hắc Long Chiến Xa', m: 1300, wt: 5, max: 1, len: 240, hinh: 'trum-xe-den.webp', nguon: 'chuga/xe/trum-xe-den.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null, canh: 'tran', dat: 1, moi: 1 },
   { id: 'bosscocvang', ten: 'Cóc Vàng', m: 1500, wt: 5, max: 1, len: 240, hinh: 'coc-vang.webp', nguon: 'xathan/coc.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'vang' },
   { id: 'bossxedo', ten: 'Trùm Xích Long', m: 1600, wt: 4, max: 1, len: 240, hinh: 'trum-xe-do.webp', nguon: 'chuga/xe/trum-xe-do.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null, canh: 'lua', dat: 1, moi: 1 },
-  { id: 'bosshoanglong', ten: 'Hoàng Long', m: 2000, wt: 4, max: 1, len: 260, hinh: 'hoang-long.webp', nguon: 'xathan/rong.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'vang' },
+  { id: 'bosshoanglong', ten: 'Hoàng Long', m: 2000, wt: 4, max: 1, len: 260, hinh: 'hoang-long.webp', nguon: 'xathan/rong.webp', sieu: 1, luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, canh: 'vang' },
   { id: 'bosscanhatang', ten: 'Cá Nhà Táng', m: 3000, wt: 2, max: 1, len: 200, hinh: 'ca-nha-tang.webp', nguon: 'chuga/ca-nha-tang.webp', luoi: [1, 1], o: [1200, 587], nen: null, hu: null, luoiHu: null, canh: 'bien' },
 ];
 // Xac suat bat (theo 1000 phan nghin nhu luRoll: r(1000 * m) < LU_RTP) va tra ve ly thuyet

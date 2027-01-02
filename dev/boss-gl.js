@@ -133,7 +133,7 @@
         if (L.don) { const u = (this.t + this.hat * 3.7) % L.don; this.g = u < .35 ? -.3 * mem(u / .35) : u < .53 ? -.3 + 1.3 * mem((u - .35) / .18) : u < 1.25 ? 1 - mem((u - .53) / .72) : 0; this.can = u > .5 && u < .72 ? Math.sin((u - .5) / .22 * Math.PI) : 0; }
         // Quay dau: xoay quanh truc dung co phoi canh (.7 giay), khong lat hinh tuc thi
         const dich = vx > 0 ? Math.PI : 0; this.yaw ??= dich; const du = dich - this.yaw; this.yaw += kep(du, -dt * 4.4, dt * 4.4); this.r += (kep(vy, -1, 1) - this.r) * Math.min(1, dt * 3);
-        this.nghieng = (kep(vy, -1, 1) * .16 * (L.may ? .2 : 1) + this.h * .05) * (Math.cos(this.yaw) > 0 ? -1 : 1);
+        this.nghieng = (kep(vy, -1, 1) * .16 * (L.may ? .2 : 1) + this.h * .05) * (Math.cos(this.yaw) > 0 ? -1 : 1) + (this.quayThem || 0); // quayThem: xoay ca than theo huong bay (Phao Dai bay doc)
         this.loe = Math.max(0, this.loe - dt * 6); for (let i = 0; i < 6; i++) this.don[i * 4 + 2] += dt;
       }
       // Trung don tai dinh so v: lom, song lan, loe tai cho; lac theo mo-men quanh tam

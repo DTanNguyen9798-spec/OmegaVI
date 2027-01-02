@@ -11,11 +11,15 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
 .bsl-san canvas#bsl-cv{pointer-events:none}
 .bsl-san canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 /* Bang sat thuong cua phong: nam tren lop ve, khong an cham */
-.bsl-phong{position:absolute;top:6px;pointer-events:none;border-radius:10px;background:#0a0704c4;border:1px solid #d9a63a88;line-height:1.35;color:#eadfc4}
-.bsl-phong{right:6px;min-width:150px;max-width:46%;padding:5px 8px;font-size:11px;font-variant-numeric:tabular-nums}
-.bsl-phong>b{display:block;color:#ffd24a;font-size:12px}
-.bsl-phong div{display:flex;justify-content:space-between;gap:10px}.bsl-phong div span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.bsl-phong .ta{color:#7dffb0;font-weight:700}
+.bsl-phong{position:absolute;top:6px;right:6px;width:188px;padding:4px 6px;border-radius:10px;background:#0a0704cc;border:1px solid #d9a63a88;line-height:1.35;color:#eadfc4;font-size:11px;font-variant-numeric:tabular-nums}
+.bsl-phong button{font:inherit;font-weight:800;color:#ffe9b0;background:#3a140c;border:1px solid #a8761c;border-radius:7px;cursor:pointer;touch-action:manipulation;padding:2px 0;min-height:24px}
+.bsl-tab{display:flex;gap:3px}.bsl-tab button{flex:1;font-size:10px}.bsl-tab button[aria-pressed=true]{background:linear-gradient(#ffe27a,#ff8a1a);color:#3a0c00}
+.bsl-ds{height:6.75em;overflow-y:auto;overscroll-behavior:contain;margin:3px 0}
+.bsl-ds div{display:flex;gap:5px}.bsl-ds i{font-style:normal;color:#ffd24a;min-width:1.6em}.bsl-ds span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.bsl-ds b{font-weight:700}
+.bsl-cuon{display:flex;align-items:center;gap:4px}.bsl-cuon button{width:30px}.bsl-toi{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bsl-phong .ta,.bsl-toi{color:#7dffb0;font-weight:700}
+.bsl-mat{position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:5px;pointer-events:none;padding:3px 10px;border-radius:16px;background:#0a0704cc;border:1px solid #ff5a4a;color:#ff8a7a;font-size:13px;font-variant-numeric:tabular-nums}
+.bsl-mat svg{width:18px;height:18px}.bsl-mat b{color:#fff}
 #bsl-msg{position:absolute;left:50%;top:32%;translate:-50% 0;width:max-content;max-width:calc(100% - 20px);pointer-events:none;font-weight:700;padding:5px 12px;border-radius:16px;background:#1a0404cc;border:2px solid #ffc62e}
 #bsl-msg:empty{display:none}
 .bsl-thanh{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
@@ -54,5 +58,5 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
   .bsl-thanh button{min-height:38px;font-size:13px;padding:3px 7px;min-width:36px}
   .bsl-thanh .bsl-ky button{order:-2;flex:1}.bsl-thanh #bsl-xem{order:-2}.bsl-thanh::after{content:'';width:100%;order:-1}
   .bsl-muc{gap:2px}.bsl-muc output{min-width:46px;font-size:15px}
-  .bsl-phong{min-width:118px;padding:3px 6px;font-size:10px;top:4px;right:4px}.bsl-phong>b{font-size:11px}
+  .bsl-phong{width:132px;padding:3px 4px;font-size:10px;top:4px;right:4px}.bsl-ds{height:4.05em}.bsl-tab button{font-size:8.5px}.bsl-mat{top:4px;left:4px;font-size:11px;padding:2px 7px}
 }

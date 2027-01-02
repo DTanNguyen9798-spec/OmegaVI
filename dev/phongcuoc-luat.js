@@ -85,6 +85,8 @@
   };
   // ban: [it, nhieu] cua ban chung; rieng: muc quan tri da dat cho tro (mucSanh), da phang; SANH: bang sanh cua config.js; chung: vao ban nhieu nguoi
   const phong = (tro, { ban, rieng, SANH, chung, sanhCa }) => {
+    // Boss Lon co bang muc rieng (dev/phong-boss.js): hai phong la hai sanh, moi phong du 5 muc
+    if (tro === 'bosslon') return (typeof module === 'object' ? require('./phong-boss.js') : window.PHONG_BOSS).SANH.map((s, i) => ({ id: ID[i + 1], av: nhom(tro).ban[i][0], ten: nhom(tro).ban[i][1], it: s.muc[0], toi: s.muc.at(-1), can: s.muc[0], muc: [...s.muc], thang: false }));
     if (CA.includes(tro)) return phongCa(tro, sanhCa ?? SANH.luoi);
     if (!BAI.includes(tro)) { const T = nhom(tro).ban; return ban ? thang(ban[0], ban[1], T) : rieng ? chia(rieng, T) : thang(10, 1e7, T); }
     const ds = tro === 'texas' ? TEXAS : DOI_KHANG.includes(tro) ? rieng ?? SANH[tro].flatMap(s => s.muc) : rieng ?? DON;

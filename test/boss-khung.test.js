@@ -32,7 +32,7 @@ test('11 boss đều có dải đi, trúng đòn, bị hạ đủ khung và đú
     const xu = DAI[ten].xu; // dong xu lon cua Coc Vang: lop rieng, co tam cho tung khung di va trung don
     if (xu) { assert.deepEqual([xu.di.length, xu.dau.length], [DAI[ten].di[1], DAI[ten].dau[1]], ten); tong += fs.statSync(path.join(B, `xu-${ten}.webp`)).size; }
     assert.ok(tong < 1.3 * 1048576, `${ten}: ${Math.round(tong / 1024)} KB`);
-    assert.ok(KIEU[ten].co >= 1 / 3 && KIEU[ten].co <= .9, ten); // to it nhat 1/3 be ngang dien thoai
+    assert.ok(KIEU[ten].co >= 1 / 3 && KIEU[ten].co <= (ten === 'bachtuoc' ? 1.1 : .9), ten); // to it nhat 1/3 be ngang dien thoai; bach tuoc chu du an muon to gap 2,5 lan
   }
 });
 
