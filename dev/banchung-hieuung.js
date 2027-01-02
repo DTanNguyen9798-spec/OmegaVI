@@ -193,10 +193,10 @@
     v.gonLai = gonLai; vietSo(v, gonLai ? gon(Math.round(v.hien)) : fmt(Math.round(v.hien)));
   }
   // Nhan tong cua mot o ni Baccarat: Con, Cai nam o goc ngoai, o khac sat day o; chu co vua be ngang o.
-  // O nho ma minh da dat chip o do thi giau nhan dam dong, nhuong cho so cua minh
+  // Moi cua deu co so cua ca ban (chu du an 02/01/2027), ke ca cua minh da dat: nhan cua minh (cuochay.js) tu ne cho
   function datBac(k, v, r) {
-    const to = k === 'p' || k === 'b', minh = !to && !!document.querySelector(`#body .bn-o[data-chip="${k}"]`);
-    v.e.classList.add('gon'); v.e.classList.toggle('thap', !to && r.height < 80); v.e.classList.toggle('nho', false); v.e.hidden = !v.dich || minh; v.r = r;
+    const to = k === 'p' || k === 'b';
+    v.e.classList.add('gon'); v.e.classList.toggle('thap', !to && r.height < 80); v.e.classList.toggle('nho', false); v.e.hidden = !v.dich; v.r = r;
     const px = Math.max(9, Math.min(to ? 17 : 12.5, (r.width - 14) / beRong(gon(v.dich)))); v.gonLai = !to || r.width < 250; // dien thoai: viet gon de lot vao goc ngoai cua o Con, Cai
     const s = Math.round(px) + 'px'; if (v.px !== s) v.so.style.fontSize = v.px = s;
     vietSo(v, v.gonLai ? gon(Math.round(v.hien)) : fmt(Math.round(v.hien)));
@@ -218,7 +218,16 @@
       const svg = !!oCua(k).ownerSVGElement, cao = r.height >= 150, y = svg ? (k === 'h' ? r.bottom + 20 : r.top + 32) : cao ? r.top + 6 : Math.min(r.bottom, bo?.bottom ?? r.bottom);
       v.e.classList.toggle('nho', r.width < 64); v.e.classList.toggle('thap', !cao && !svg); const thapMan = innerHeight <= 500, hep = manNho(), ben = !svg && r.height < 70 && r.width >= 170; // dien thoai: so nho, khong tran ra ngoai o; o det ma rong: so nam ben phai, chua ten cua
       v.e.classList.toggle('det', !svg && (r.height < 70 || hep && r.height < 200)); // o det: chong chip cao se de len ten cua
-      v.r = r; coChu(v, r);
+      v.r = r;
+      // O ti hon (so Banh Xe Vinh, cua nho Sicbo): chi 1 den 3 dong xu o goc tren phai theo muc dat it hay nhieu, khong chu, khong che ten cua
+      const ti = !svg && (r.height < 56 && r.width < 200 || r.height < 100 && r.width < 170 && id !== 'xocdia' && id !== 'duathu' && id !== 'baucua');
+      v.e.classList.toggle('ti', ti);
+      if (ti) {
+        const n = String(v.dich < 5e6 ? 1 : v.dich < 1e8 ? 2 : 3); if (v.e.dataset.n !== n) v.e.dataset.n = n;
+        const c = `translate(${Math.round(r.right - 2)}px,${Math.round(r.top + 2)}px) translate(-100%,0)`; if (v.cho !== c) v.e.style.transform = v.cho = c;
+        continue;
+      }
+      coChu(v, r);
       const cho = ben ? `translate(${Math.round(r.right - 3)}px,${Math.round(r.top + r.height / 2)}px) translate(-100%,-50%)` : `translate(${Math.round(r.left + r.width / 2)}px,${Math.round(y)}px) translate(-50%,${svg ? -100 : cao ? hep && r.height < 200 ? thapMan ? -8 : -35 : r.height < 260 && !thapMan ? -45 : 0 : r.height >= 70 ? -85 : hep ? -75 : -60}%)`; if (v.cho !== cho) v.e.style.transform = v.cho = cho; // chi ghi khi doi cho
     }
   }
