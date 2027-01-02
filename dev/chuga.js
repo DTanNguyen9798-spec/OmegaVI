@@ -1,6 +1,6 @@
 // Chi ban DEV: hinh chu du an gui (assets/generated/chuga/, xem NGUON trong docs/nhat-ky-quyet-dinh.md). Chi la hinh: khong doi luat, muc dan, he so, ti le.
 // 1) Man mo Me Luoi Day: logo phong vao, loe sang, hat; ba cua chon sanh voi ba con trum. 2) Nguoi chia bai Xoc Dia. 3) Nguoi chia bai Rong Ho ban ni.
-// 4) Co gai ghe do chia bai 24 khung o hai ban bai Live (Baccarat, Rong Ho). Khung JACKPOT, ban ni, Coc Vang lon chi can chuga.css.
+// 4) Co gai ghe do chia bai 34 khung o hai ban bai Live (Baccarat, Rong Ho). Khung JACKPOT, ban ni, Coc Vang lon chi can chuga.css.
 (() => {
   if (typeof PLAY !== 'object' || !PLAY.luoi) return;
   const A = n => `dev/chuga/${n}.webp`, TRUM = ['coc-vang', 'bach-tuoc-lon', 'ca-nha-tang'], TEN = ['Cóc Vàng', 'Bạch Tuộc', 'Cá Nhà Táng'];
@@ -25,7 +25,7 @@
   // Ban ve lai lien tuc: dung lai mot the hinh, nhip tho tiep theo dong ho nen khong giat
   const chia = document.createElement('div'); chia.className = 'cg-chia'; chia.setAttribute('aria-hidden', 'true'); chia.innerHTML = `<img src="" alt="">`;
   const nhip = e => { if (e.style) e.style.animationDelay = `-${Math.round(performance.now() % 4200)}ms`; };
-  // Nguoi chia 24 khung (chuga.css): chi CSS; khuat man hoac bang tro dang che sanh thi dung
+  // Nguoi chia 34 khung (chuga.css): chi CSS; khuat man hoac bang tro dang che sanh thi dung
   const thay = window.IntersectionObserver && new IntersectionObserver(ds => { for (const d of ds) { d.target.classList.toggle('cg-ngung', !d.isIntersecting); if (!d.target.isConnected) thay.unobserve(d.target); } });
   const che = () => document.documentElement.classList.toggle('cg-dlg', !!$('dlg').open);
   if ($('dlg')) new MutationObserver(che).observe($('dlg'), { attributes: true, attributeFilter: ['open'] });
@@ -42,7 +42,7 @@
   function ganBc() {
     const san = document.querySelector('#dlg.g-baccarat #body .bn-san');
     if (!san?.querySelector('.msg')) return;
-    if (bc.parentNode !== san) { bc.style.animationDelay = `-${Math.round(performance.now() % 3480)}ms`; san.append(bc); thay?.observe(bc); }
+    if (bc.parentNode !== san) { bc.style.animationDelay = `-${Math.round(performance.now() % 4680)}ms`; san.append(bc); thay?.observe(bc); }
     cho ||= requestAnimationFrame(() => { cho = 0; doBc(); }); // do sau khi trang xep xong
   }
   // Day co o ngay tren dong thong bao dang hien (luc mo bai la dong .bn-cho-mo)
