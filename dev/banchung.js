@@ -44,7 +44,9 @@
   // ----- Dat cuoc -----
   const dangDat = () => cong(S.toi.cua, S.cho);
   const nhan = () => S.pha === 'dat' && S.den - performance.now() > 400;
-  const bao = t => { const e = $b('.msg'); if (e) e.textContent = t; if (S) S.tin = t; };
+  // need (games.js) la cau co nut "Doi chip": hien thanh nut; moi cau khac (ke ca loi may chu) van la chu thuong
+  const ghiTin = (e, t) => { if (t === need) e.innerHTML = t; else e.textContent = t; };
+  const bao = t => { const e = $b('.msg'); if (e) ghiTin(e, t); if (S) S.tin = t; };
   function dat(them) { // them: { cua: so chip }
     const s = S;
     if (!nhan()) return bao(s.pha === 'noi' ? 'Đang nối lại…' : 'Đã khóa cược, đợi ván sau');
@@ -131,7 +133,7 @@
     const h2 = trong === body && body.querySelector('h2');
     if (h2) (T ? h2.nextElementSibling : h2).after(hop); // bon tro moi: giu dong Chip ngay sau ten tro, CSS cua tro can dung cho do
     else trong.prepend(hop);
-    if (s.tin) { const e = $b('.msg'); if (e) e.textContent = s.tin; }
+    if (s.tin) { const e = $b('.msg'); if (e) ghiTin(e, s.tin); }
     else if (T && s.goi && s.mo && !tong(s.mo)) { const e = $b('.msg'); if (e?.textContent.includes(outcome(0))) e.textContent = T.noi(s.goi.kq); } // nguoi chi xem: khong ghi thang thua
     veBan();
   }

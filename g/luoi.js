@@ -1157,6 +1157,32 @@ const LU_MAU = ['#ffb400', '#ff5ac8', '#5fe0ff'];
 const LU_BIDANH = ['Tí Cá Lóc', 'Bé Na', 'Anh Tư Miền Tây', 'Dũng Béo', 'Út Mập', 'Cò Trắng', 'Tám Đen', 'Mít Ướt', 'Hải Sóng', 'Vy Cute', 'Khải 79', 'Chị Bảy', 'Phúc Lộc', 'Gấu Con', 'Thắng Đại Gia', 'Na Na 9x'];
 let luBiDanhTu = Math.floor(Math.random() * LU_BIDANH.length);
 const luBiDanh = i => LU_BIDANH[(luBiDanhTu + i * 5) % LU_BIDANH.length];
+// So may va ten ngau nhien moi lan vao ban; trong luc choi thinh thoang mot may roi ban hoac may moi vao
+const LU_TEN_THEM = ['Thằng Bờm', 'Cu Tèo', 'Bà Tám', 'Chú Sáu', 'Nhóc Ty', 'Lan Anh', 'Hùng Xì', 'Tuấn Cận', 'Mèo Lười', 'Sơn Đen', 'Bích Liên', 'Quốc Bảo', 'Nam Cao', 'Thu Cúc', 'Đại Gia Quê', 'Anh Bảy Nổ', 'Kim Ngân', 'Lộc Đỉnh', 'Cá Mập Con', 'Trùm Lưới', 'Ông Kẹ', 'Bé Bự', 'Hoàng Hôn', 'Tiến Bịp', 'Phát Tài', 'Gái Xóm Chài', 'Trai Miệt Vườn', 'Dì Út'];
+const luMayTen = dang => { const ds = [...LU_BIDANH, ...LU_TEN_THEM].filter(t => !dang.includes(t)); return ds[Math.random() * ds.length | 0]; };
+// Cho ngoi [x theo be ngang, canh tren (1) hay day (0)]; chua giua day cho nguoi choi
+const luMayCho = doc => doc ? [[.9, 0], [.2, 1], [.8, 1], [.5, 1]] : [[.82, 0], [.3, 1], [.7, 1], [.5, 1], [.88, 1], [.17, 0]];
+const luMayMoi = (ds, o) => ({ o, ten: luMayTen(ds.map(m => m.ten)), q: Math.random() * 4 | 0, cho: .5 + Math.random() * 2.5, con: 0, muc: null, diem: 0, giat: 0 });
+function luMayNgau() {
+  if (!lu.coMay) { lu.may = []; return; }
+  const { W, H, s } = lu, cho = luMayCho(W < H * 1.1);
+  if (!lu.ngau) {
+    const o = [...cho.keys()].sort(() => Math.random() - .5);
+    lu.ngau = []; for (const i of o.slice(0, 2 + (Math.random() * (cho.length - 1) | 0))) lu.ngau.push(luMayMoi(lu.ngau, i));
+    lu.ngauT = 7 + Math.random() * 11;
+  }
+  // Man hep it cho hon: may ngoi cho khong con thi don sang cho trong, qua so cho thi tam an
+  const dung = new Set(lu.ngau.map(m => m.o).filter(i => i < cho.length)), ranh = [...cho.keys()].filter(i => !dung.has(i));
+  lu.may = lu.ngau.map(m => [m, m.o < cho.length ? m.o : ranh.shift()]).filter(([, i]) => i != null).map(([m, i]) => { const [x, tren] = cho[i], y = tren ? 36 * s : H - 40 * s; return Object.assign(m, { x: x * W, y, ang: m.ang ?? (y > H / 2 ? -1.57 : 1.57) }); });
+}
+function luMayDoi(dt) {
+  if (!lu.ngau || (lu.ngauT -= dt) > 0) return;
+  lu.ngauT = 7 + Math.random() * 11;
+  const cho = luMayCho(lu.W < lu.H * 1.1), trong = cho.map((_, i) => i).filter(i => !lu.ngau.some(m => m.o === i));
+  if (trong.length && (lu.ngau.length <= 2 || Math.random() < .5)) lu.ngau.push(luMayMoi(lu.ngau, trong[Math.random() * trong.length | 0]));
+  else if (lu.ngau.length > 2) lu.ngau.splice(Math.random() * lu.ngau.length | 0, 1);
+  luMayNgau();
+}
 /*LIVE:}*/
 function luBan() { // xep cho: nguoi choi giua day, ba may goc duoi phai va hai goc tren
   const { W, H, s } = lu, doc = W < H * 1.1, y = lu.H - 40 * s;
@@ -1164,9 +1190,11 @@ function luBan() { // xep cho: nguoi choi giua day, ba may goc duoi phai va hai 
   { const e = $('lu-sanh'); if (e?.style) { e.style.top = (doc && lu.coMay ? 84 * s + 10 : 8) + 'px'; e.style.left = doc ? '8px' : '26px'; e.style.maxWidth = (doc || !lu.coMay ? 220 : Math.min(220, W * .3 - 48 * s - 28)) + 'px'; } } // man dung: nam duoi sung may goc trai
   const cho = lu.coMay ? [[doc ? .9 : .82, y], [doc ? .2 : .3, 36 * s], [doc ? .8 : .7, 36 * s]] : [];
   lu.may = cho.map(([x, y], i) => ({ ten: /*{DEV*/luBiDanh(i)/*LIVE:`Máy ${i + 1}`}*/, y, q: 0, ang: y > H / 2 ? -1.57 : 1.57, cho: rand(.5, 3), con: 0, muc: null, diem: 0, giat: 0, ...lu.may?.[i], x: x * W, y }));
+  /*{DEV*/luMayNgau();/*LIVE:}*/
 }
 function luMayBuoc(dt) {
   const s = lu.s;
+  /*{DEV*/luMayDoi(dt);/*LIVE:}*/
   for (const m of lu.may) {
     m.giat = Math.max(0, m.giat - dt * 6);
     if (!luSong(m.muc) || m.muc === lu.muc) { const ds = lu.fish.filter(f => luSong(f) && f !== lu.muc); m.muc = ds[Math.random() * ds.length | 0] || null; }
@@ -1182,7 +1210,7 @@ function luMayBuoc(dt) {
       b.x += b.vx * dt / n; b.y += b.vy * dt / n;
       const f = lu.fish.find(f => !f.dead && luTouch(f, b.x, b.y)); if (!f) continue;
       f.hit = Math.max(f.hit, .2); const got = luRoll(f.sp.m, n => Math.random() * n, f.sp.id); lu.nets.push({ x: b.x, y: b.y, t: 0, r: 24 * s, got, mo: .5 });
-      if (got) { f.dead = .001; const win = b.bet * f.sp.m; b.m.diem += win; lu.texts.push({ x: f.x, y: f.y, t: 0, s: `${b.m.ten} +${fmt(win)}`, may: LU_MAU[lu.may.indexOf(b.m)] || '#fff' }); }
+      if (got) { f.dead = .001; const win = b.bet * f.sp.m; b.m.diem += win; lu.texts.push({ x: f.x, y: f.y, t: 0, s: `${b.m.ten} +${fmt(win)}`, may: LU_MAU[lu.may.indexOf(b.m) % 3] || '#fff' }); }
       return false;
     }
     return b.age < 3 && b.x > -20 && b.x < lu.W + 20 && b.y > -20 && b.y < lu.H + 20;
@@ -2678,7 +2706,7 @@ function luMayVe(c) {
     c.save(); c.translate(m.x, m.y);
     c.save(); if (tren) c.rotate(Math.PI); c.drawImage(de, -B / 2, -B / 2, B, B); c.restore(); c.save(); c.rotate(m.ang + Math.PI / 2); c.translate(0, /*{DEV*/LU_VUNG[luVg].xe ? luGiatXe(m.giat) * 10 * s : /*LIVE:}*/m.giat * 7 * s); c.drawImage(luSungAnh(m.q * 2, false), -D / 2, -D / 2, D, D); c.restore();
     const z = Math.max(11, 13 * s), y = tren ? -m.y + z * .85 : lu.H - m.y - z * .85, x = tren ? d * (B * .5 + z * 2.6) : 0, chu = tren ? `${m.ten} · ${fmt(m.diem)}` : m.ten; c.font = `800 ${z}px 'Baloo 2',sans-serif`; const w = c.measureText?.(chu)?.width + z || 60;
-    const xx = tren ? d * (B * .45 + w / 2) : 0; c.beginPath(); c.roundRect(xx - w / 2, y - z * .75, w, z * 1.5, z * .75); c.fillStyle = '#12032ed0'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = LU_MAU[i]; c.stroke(); luText(c, chu, xx, y + 1, z * .92, '#fff');
+    const xx = tren ? d * (B * .45 + w / 2) : 0; c.beginPath(); c.roundRect(xx - w / 2, y - z * .75, w, z * 1.5, z * .75); c.fillStyle = '#12032ed0'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = LU_MAU[i % 3]; c.stroke(); luText(c, chu, xx, y + 1, z * .92, '#fff');
     c.restore();
   });
 }

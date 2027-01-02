@@ -22,7 +22,7 @@ test('DEV nạp sảnh mới; máy chủ LIVE và gói LIVE không có; gói DEV
 
 test('khung dọc (dev/khungdoc.js): chỉ DEV nạp và cho tự nhúng cùng nguồn; LIVE vẫn cấm nhúng', async t => {
   const dev = await mo(t, taoDev), live = await mo(t, create), d = await fetch(dev), l = await fetch(live);
-  assert.match(await d.text(), /<head><script src="\/dev\/khungdoc\.js">/); assert.doesNotMatch(await l.text(), /khungdoc/);
+  assert.match(await d.text(), /<head>(<link[^>]*cho\.css"><script[^>]*cho\.js"><\/script>)?<script src="\/dev\/khungdoc\.js">/); assert.doesNotMatch(await l.text(), /khungdoc/);
   assert.match(d.headers.get('content-security-policy'), /frame-ancestors 'self'.*frame-src 'self'/); assert.equal(d.headers.get('x-frame-options'), 'SAMEORIGIN');
   assert.match(l.headers.get('content-security-policy'), /frame-ancestors 'none'/); assert.equal(l.headers.get('x-frame-options'), 'DENY');
   assert.equal((await fetch(dev + 'dev/khungdoc.js')).status, 200); assert.equal((await fetch(live + 'dev/khungdoc.js')).status, 404);

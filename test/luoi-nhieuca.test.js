@@ -93,6 +93,7 @@ test('ghe may ban ca: ban DEV mang biet danh khac nhau, goi LIVE van ghi Máy 1,
   assert.doesNotMatch(live, /luBiDanh|LU_BIDANH/);
   const ten = ma => { const g = load(); g.run(ma); return JSON.parse(g.run(`window.rand = (a, b) => (a + b) / 2; lu = { W: 800, H: 500, s: 1, coMay: true }; luBan(); const a = lu.may.map(m => m.ten); lu.W = 500; luBan(); JSON.stringify([a, lu.may.map(m => m.ten)])`)); };
   const [a, sau] = ten(src);
-  assert.equal(new Set(a).size, 3); assert.ok(a.every(t => !/Máy/.test(t)), a.join()); assert.deepEqual(sau, a, 'doi co man khong doi ten');
+  const cac = Array.from({ length: 20 }, () => ten(src)[0]); assert.ok(new Set(cac.map(x => x.length)).size > 1 && new Set(cac.map(String)).size > 10, 'so may va ten doi moi lan vao');
+  assert.ok(a.length >= 2 && a.length <= 6); assert.equal(new Set(a).size, a.length); assert.ok(a.every(t => !/Máy/.test(t)), a.join()); assert.equal(sau.length, Math.min(a.length, 4), 'man hep toi da 4 may'); assert.ok(sau.every(t => a.includes(t)), 'doi co man khong doi ten');
   assert.deepEqual(ten(live)[0], ['Máy 1', 'Máy 2', 'Máy 3']);
 });

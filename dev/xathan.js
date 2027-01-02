@@ -298,13 +298,32 @@
     }
 
     // ---- May choi cung: chi de vui mat (nhu luMayBuoc o g/luoi.js). Khong goi trungTen, khong vao hang gui, khong dung toi chip, treo, bay hay so lieu cua nguoi choi ----
+    // So may va ten ngau nhien; trong luc choi thinh thoang mot may roi ban hoac may moi vao
+    let choMay = null, doiMay = 0;
+    const viTriMay = doc => doc ? [[.88, 0], [.17, 1], [.68, 1], [.45, 1]] : [[.82, 0], [.24, 1], [.74, 1], [.5, 1], [.89, 1], [.13, 0]];
+    const tenMay = () => typeof luMayTen === 'function' ? luMayTen(may.map(m => m.ten)) : `Máy ${++dem}`;
     function xepMay() {
-      const doc = W < H * 1.1, ds = coMayChoi ? [[doc ? .88 : .82, H - 46], [doc ? .17 : .24, 34], [doc ? .68 : .74, 34]] : [];
-      may = ds.map(([x, y], i) => ({ ten: typeof luBiDanh === 'function' ? luBiDanh(i) : `Máy ${i + 1}`, cap: (capSung + i + 1) % SUNG.length, mau: ['#ffb400', '#ff5ac8', '#5fe0ff'][i], ang: y > H / 2 ? -1.57 : 1.57, cho: ngau(.4, 1.6), con: 0, muc: null, bet: o.mucs[dm() * o.mucs.length | 0], diem: 0, giat: 0, ...may[i], x: x * W, y }));
-      if (!may.length) danMay = [];
+      const doc = W < H * 1.1, cho = viTriMay(doc);
+      if (!coMayChoi) { may = []; danMay = []; return; }
+      if (!choMay) { const o = [...cho.keys()].sort(() => Math.random() - .5); choMay = o.slice(0, 2 + (Math.random() * (cho.length - 1) | 0)); doiMay = ngau(7, 18); }
+      const cu = may; may = [];
+      for (const i of choMay) {
+        if (i >= cho.length) continue;
+        const [x, tren] = cho[i], y = tren ? 34 : H - 46;
+        may.push(Object.assign(cu.find(m => m.o === i) || { o: i, ten: tenMay(), cap: (capSung + i + 1) % SUNG.length, mau: ['#ffb400', '#ff5ac8', '#5fe0ff'][i % 3], ang: y > H / 2 ? -1.57 : 1.57, cho: ngau(.4, 1.6), con: 0, muc: null, bet: o.mucs[dm() * o.mucs.length | 0], diem: 0, giat: 0 }, { x: x * W, y }));
+      }
+    }
+    function mayVaoRa(dt) {
+      if (!choMay || !coMayChoi || (doiMay -= dt) > 0) return;
+      doiMay = ngau(7, 18);
+      const cho = viTriMay(W < H * 1.1), trong = [...cho.keys()].filter(i => !choMay.includes(i));
+      if (trong.length && (choMay.length <= 2 || Math.random() < .5)) choMay.push(trong[Math.random() * trong.length | 0]);
+      else if (choMay.length > 2) choMay.splice(Math.random() * choMay.length | 0, 1);
+      xepMay(); danMay = danMay.filter(a => may.includes(a.m));
     }
     const coSong = f => f && !f.chet && f.x > 0 && f.x < W && f.y > 0 && f.y < H * .85 && con.includes(f);
     function buocMay(dt) {
+      mayVaoRa(dt);
       for (const m of may) {
         m.giat = Math.max(0, m.giat - dt * 6);
         if (!coSong(m.muc) || m.muc === khoa) { const ds = con.filter(f => coSong(f) && f !== khoa); m.muc = ds[dm() * ds.length | 0] || null; }
@@ -719,7 +738,7 @@
       <div class="xth-san"><canvas id="xth-cv" tabindex="0" role="img" aria-label="Sân bắn phượng hoàng. Chạm hoặc giữ để bắn, chạm vào một con để khóa mục tiêu."></canvas><div id="xth-msg" role="status" aria-live="polite"></div>
         <button type="button" id="xth-xem" aria-label="Bảng thưởng" aria-expanded="false">?</button>
         <div id="xth-bang" hidden><h3>Bảng thưởng</h3><p>Trúng là có cơ hội hạ; hạ được nhận hệ số × mức tên. Trượt không mất chip.</p>
-          <ul>${Object.entries(LOAI).flatMap(([id, l]) => l.ds.map(d => `<li>${hinhNho(d.hinh)}<span>${d.ten}</span><b>×${HE[id].m}</b></li>`)).join('')}</ul><p>Ba khẩu súng ở góc do máy điều khiển, không phải người thật. Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.</p><button type="button" id="xth-may" class="go alt" aria-pressed="${coMayChoi}">${coMayChoi ? 'Tắt máy' : 'Bật máy'}</button> <button type="button" id="xth-dong" class="go alt">Đóng</button></div></div>
+          <ul>${Object.entries(LOAI).flatMap(([id, l]) => l.ds.map(d => `<li>${hinhNho(d.hinh)}<span>${d.ten}</span><b>×${HE[id].m}</b></li>`)).join('')}</ul><p>Các khẩu súng ở góc do máy điều khiển, không phải người thật. Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.</p><button type="button" id="xth-may" class="go alt" aria-pressed="${coMayChoi}">${coMayChoi ? 'Tắt máy' : 'Bật máy'}</button> <button type="button" id="xth-dong" class="go alt">Đóng</button></div></div>
       <div class="xth-thanh"><div class="xth-muc" role="group" aria-label="Mức mỗi mũi tên"><button type="button" data-doi-muc="-1" aria-label="Giảm mức tên">−</button><output id="xth-muc" aria-live="polite"></output><button type="button" data-doi-muc="1" aria-label="Tăng mức tên">+</button></div>
         <div class="xth-kys">${KY.map(([id, ten_, hinh]) => `<button type="button" class="xth-ky" data-ky="${id}" aria-pressed="false">${H(hinh)}<span>${ten_}</span><em></em></button>`).join('')}</div>
         <button type="button" id="xth-thu" class="go" disabled>Thu thưởng</button></div></div>`;
