@@ -37,7 +37,7 @@
       e.classList.add('thuc-gap');
       if (cu.get(e) === n) continue;
       cu.set(e, n);
-      if (!window.calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) e.animate?.([{ scale: 1 }, { scale: n <= 3 ? 1.6 : 1.4, offset: .25 }, { scale: .92, offset: .65 }, { scale: 1 }], { duration: 850, easing: 'ease-out' });
+      if (!window.calm) e.animate?.([{ scale: 1 }, { scale: n <= 3 ? 1.6 : 1.4, offset: .25 }, { scale: .92, offset: .65 }, { scale: 1 }], { duration: 850, easing: 'ease-out' });
     }
     veTo(moi);
     const con = moi.size;

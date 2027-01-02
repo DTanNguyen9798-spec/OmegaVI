@@ -58,4 +58,5 @@ button,[role=button],[data-bn],[data-sb],[data-xd],[data-bcc]{touch-action:manip
 @keyframes thucSo{from{scale:.75}to{scale:1.18}}
 @keyframes thucTim{from{scale:.72}to{scale:.9}}
 @keyframes thucSong{from{scale:.75;opacity:1}to{scale:1.6;opacity:0}}
-@media(prefers-reduced-motion:reduce){.thuc-to *{animation:none!important}.thuc-to .song{display:none}}
+/* Chu du an yeu cau: so dem nguoc luon phong to thu nho, ke ca khi may tat "hieu ung chuyen dong". May tat thi chi bo tia xoay va vong song */
+@media(prefers-reduced-motion:reduce){.thuc-to .tia,.thuc-to .song{display:none}#dlg .thuc-to :is(b,em){animation:thucSo .5s ease-in-out infinite alternate!important}#dlg .thuc-to .vong{animation:thucTim .5s ease-in-out infinite alternate!important}#dlg .thuc-to.gap b{animation-duration:.25s!important}}
