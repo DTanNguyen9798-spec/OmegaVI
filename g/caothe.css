@@ -9,7 +9,7 @@ dialog.g-caothe{margin-inline:auto}
 .g-caothe .ct-the svg{width:90%;height:90%;filter:drop-shadow(0 3px 3px #0009)}
 .g-caothe .ct-the .trong{color:#b48ad8;font-weight:800;font-size:28px;text-shadow:0 -1px 0 #0a0214,0 1px 0 #e0b8ff66}
 .g-caothe .ct-the .trung{background:radial-gradient(#fff0b0,#ffbe2e 45%,#a85a00);box-shadow:inset 0 0 0 2px #fff0b0,0 0 14px #ffc62e}
-.g-caothe .ct-the:has(.trung) span:not(.trung) svg{filter:brightness(.76) drop-shadow(0 3px 3px #0009)}
+.g-caothe .ct-the.co-trung span:not(.trung) svg{filter:brightness(.76) drop-shadow(0 3px 3px #0009)}
 .g-caothe #ctCao{position:absolute;left:4.8%;top:4.8%;width:90.4%;height:90.4%;border-radius:8px;background:#b9bac6;filter:drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 2px #000b);touch-action:none;cursor:crosshair}
 .g-caothe .msg{margin:4px 0;font-size:16px;color:#ffdc93}
 .g-caothe .ct-nut{display:block;min-width:220px;min-height:46px;margin:0 auto}

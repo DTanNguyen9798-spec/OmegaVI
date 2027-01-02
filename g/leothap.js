@@ -82,7 +82,7 @@ PLAY.leothap = (msg = '') => {
     const x = ve?.h[t];
     if (x) {
       const bay = x.b.includes(i), chon = x.c === i;
-      return `<button disabled class="lt-mo ${bay ? 'bay' : ''} ${chon ? 'chon' : ''}" aria-label="Tầng ${t + 1}, ô ${i + 1}: ${bay ? 'bẫy' : 'an toàn'}">${bay ? LT_BAY : LT_DEN}${chon && (bay || t === ve.n - 1) ? LT_NGUOI : ''}</button>`;
+      return `<button disabled class="lt-mo ${bay ? 'bay' : ''} ${chon ? 'chon' : ''}${chon && (bay || t === ve.n - 1) ? ' co-nguoi' : ''}" aria-label="Tầng ${t + 1}, ô ${i + 1}: ${bay ? 'bẫy' : 'an toàn'}">${bay ? LT_BAY : LT_DEN}${chon && (bay || t === ve.n - 1) ? LT_NGUOI : ''}</button>`;
     }
     const mo = on && t === n;
     return `<button ${mo ? `id="ltO${i}" data-lto="${i}"` : 'disabled'} aria-label="Tầng ${t + 1}, ô ${i + 1}">${LT_CUA}</button>`;

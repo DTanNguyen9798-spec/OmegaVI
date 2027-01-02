@@ -40,9 +40,9 @@ dialog#dlg.k-dangnhap{width:100vw;max-width:100vw;height:100dvh;max-height:100dv
 /* Bảng nổ hũ thu gọn, nằm cùng hàng trên, giữa nút "Thử kết quả" và nút đóng: không đè nút, tên trò hay ô Chip. html body: thắng luật chèn sau của dev/sanh.js */
 html body #dlg:has(>#devBang:not(:empty))>#noHu{position:absolute;top:8px;left:calc(50% + 66px);right:auto;translate:none;width:max-content;max-width:calc(50% - 126px);height:44px;gap:6px;padding:0 10px 0 2px;transform:translateY(-70px)}
 html body #dlg:has(>#devBang:not(:empty))>#noHu.hien{transform:none}
-html body #dlg:has(>#devBang:not(:empty))>#noHu :is(p>span:last-child,p>span>b,u){display:none}
-html body #dlg:has(>#devBang:not(:empty))>#noHu p{font-size:11px;flex:0 1 auto;align-content:center}
-html body #dlg:has(>#devBang:not(:empty))>#noHu strong{font-size:14px}
+html body #dlg.co-bang:not(#_)>#noHu :is(p>span:last-child,p>span>b,u){display:none}
+html body #dlg.co-bang:not(#_)>#noHu p{font-size:11px;flex:0 1 auto;align-content:center}
+html body #dlg.co-bang:not(#_)>#noHu strong{font-size:14px}
 html body #dlg:has(>#devBang:not(:empty))>#noHu .nh-hinh{width:34px;height:34px}
 /* Màn hẹp: nút "Thử kết quả" dồn sang trái cạnh "Xem thử"; bảng xếp hai dòng NỔ HŨ và số chip */
 @media(max-width:560px){#dlg:not(.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang{text-align:left}#dlg:not(.g-keno,.g-taixiu,.g-khobau,.g-leothap,.g-phom)>#devBang>button.dv-nut{margin-left:14px!important}

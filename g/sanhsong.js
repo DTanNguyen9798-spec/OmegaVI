@@ -913,7 +913,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
       if (!SS_CANHS[id]) return;
       a.dataset.song = id;
       const cv = document.createElement('canvas'); cv.className = 'song'; cv.setAttribute('aria-hidden', 'true');
-      a.insertBefore(cv, a.querySelector('.loe'));
+      a.insertBefore(cv, a.querySelector('.loe')); nut.classList.add('co-song');
       san.set(cv, { cv, c: cv.getContext('2d'), id, rong: !!a.closest('.banner'), sl: nut.classList.contains('sl') ? nut : null, thay: false, lech: san.size * .73, W: 0 });
       nhin.observe(cv);
     });

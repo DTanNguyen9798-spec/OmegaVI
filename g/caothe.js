@@ -106,7 +106,7 @@ PLAY.caothe = (msg = '') => {
     : k < 0 ? `Không trúng. ${outcome(g.back - g.bet)}` : `Ba ${CT_TEN[k].toLowerCase()}, x${ctSo(g.he)}. ${outcome(g.back - g.bet)}`;
   // The con che thi so du chua cong tien thuong, de khong lo ket qua
   $('body').innerHTML = `<h2>Cào Thẻ</h2><p>Chip: <b>${fmt(cho ? Math.max(0, w.chip - g.back) : w.chip)}</b></p>
-    <div class="ct-khung"><div class="ct-the" ${cho ? 'aria-hidden="true"' : ''}>${o}</div>${cho ? '<canvas id="ctCao" role="img" aria-label="Lớp phủ để cào"></canvas>' : ''}</div>
+    <div class="ct-khung"><div class="ct-the${!cho && g && o.includes('class="trung"') ? ' co-trung' : ''}" ${cho ? 'aria-hidden="true"' : ''}>${o}</div>${cho ? '<canvas id="ctCao" role="img" aria-label="Lớp phủ để cào"></canvas>' : ''}</div>
     <p class="msg" role="status">${msg}</p>
     ${cho ? '<button class="go alt ct-nut" id="ctMoHet">Mở hết</button>' : `<button class="go ct-nut" id="ctMua">Mua thẻ</button>${chipsRow()}`}
     <table class="ct-bang"><tr><th>Ba hình giống nhau</th><th>Nhận lại</th><th>Xác suất</th></tr>

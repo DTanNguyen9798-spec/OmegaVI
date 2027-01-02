@@ -29,11 +29,11 @@
 .tile .play:is([data-game=mientay],[data-game=vuontrai],[data-game=baucua],[data-game=khongoc],[data-game=leothap])>b{--m:linear-gradient(#fdffd8 15%,#d2ff3c 50%,#2fb400 88%);--v:#052a08}
 .tile .play:is([data-game=tienlen],[data-game=samloc],[data-game=demla],[data-game=phom],[data-game=poker],[data-game=pokerdoi],[data-game=lieng],[data-game=maubinh],[data-game=baicao],[data-game=xidach],[data-game=baccarat],[data-game=caothap])>b{--m:linear-gradient(#fff 30%,#ffe596 55%,#e79a10 90%);--v:#52041c}
 /* o co dai so: ten len dinh giua ngoi sao va nhan */
-.tile .play:has(>.cs-o)>b{bottom:auto!important;top:2px;padding-inline:2px;margin-inline:20px}
-.tile:has(.cs-o)>.tag:not(.soon){display:none}
-.tile:has(.cs-o)>.star{z-index:4}
+.tile .play.co-cs>b{bottom:auto!important;top:2px;padding-inline:2px;margin-inline:20px}
+.tile.co-cs>.tag:not(.soon){display:none}
+.tile.co-cs>.star{z-index:4}
 /* o doi: ten to ben trai, vat ben phai, hai cua nam ngang o day */
-.mixa .tile:is(:nth-child(1),:nth-child(4)) .play:has(>.cs-o)>b{top:30%;left:2%;right:auto;width:40%;margin:0;line-height:1.02;rotate:-6deg}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .play.co-cs>b{top:30%;left:2%;right:auto;width:40%;margin:0;line-height:1.02;rotate:-6deg}
 .mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o{display:grid;grid-template-columns:1fr 1fr}
 .mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-dau,.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-luoi{grid-column:1/-1}
 .mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-luoi{grid-template-columns:repeat(3,1fr)}

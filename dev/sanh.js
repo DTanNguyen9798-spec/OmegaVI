@@ -113,6 +113,8 @@
   $('dlg').prepend(nhan);
   // Bang chon kich ban ngay trong tro
   const bang = document.createElement('div'); bang.id = 'devBang'; nhan.after(bang);
+  // Lop thay cho #dlg:has(>#devBang:not(:empty)) o vai luat co chu the la the (b, span): :has do bat tinh lai kieu ca trang (ca sanh phia sau) moi lan mot chu doi
+  if (window.MutationObserver) { const dh = () => $('dlg').classList.toggle('co-bang', !!bang.firstChild); new MutationObserver(dh).observe(bang, { childList: true }); new MutationObserver(dh).observe($('dlg'), { attributes: true, attributeFilter: ['class'] }); }
   function veBang() {
     const id = tro();
     if (!id || !KB[id]) return void (bang.innerHTML = '');

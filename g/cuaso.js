@@ -27,7 +27,7 @@
       ? `<span class="cs-dau">${giua}<i class="cs-n cs-ca"></i></span><span class="cs-luoi">${cua.map(([k, ten]) => `<span><img src="assets/generated/baucua/lop/con${k}.webp" alt="${ten}"><i class="cs-t" data-cst="${k}"></i></span>`).join('')}</span>`
       : `<span class="cs-dau">${nguoi(cua[0][0])}${giua}${nguoi(cua[1][0])}</span>${cua.map(c => `<span class="cs-h cs-k-${c[0]}">${o(c)}</span>`).join('')}`;
     for (const nut of document.querySelectorAll(`.tile>.play[data-game="${tro}"]`)) {
-      const e = tao(nut, 'cs-o', html);
+      const e = tao(nut, 'cs-o', html); nut.classList.add('co-cs'); nut.closest('.tile').classList.add('co-cs'); // lop thay cho :has(.cs-o): :has voi chu the b lam tinh lai kieu ca trang moi lan mot chu doi
       if (e.dataset.tro !== tro) e.dataset.tro = tro;
       so(e, d, cua);
       ghi(e.querySelector('.cs-gio'), d.con === null ? 'Đang mở' : d.con + 's');

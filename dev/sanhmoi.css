@@ -182,7 +182,7 @@ html.sm .banner .sl:not(.on){visibility:hidden}
 html.sm .play svg{will-change:auto}
 
 /* Logo Rong Ho co san ten: chu tren o chi de cho trinh doc man hinh. Long Ho Dai Chien (hinh ghi "Rong vs Ho") van hien ten */
-html.sm .sm-o>.tile>.play[data-game=longho]:has(canvas.song)>b:not(#_){opacity:0}
+html.sm .sm-o>.tile>.play[data-game=longho].co-song>b:not(#_){opacity:0}
 /* Cu no khi cham o tro (dev/sanhmoi.js) */
 .sm-no{position:fixed;z-index:60;translate:-50% -50%;pointer-events:none}
 .sm-no b{position:absolute;inset:0;border-radius:50%;border:4px solid #ffe27a;background:radial-gradient(closest-side,#fffbe8,#ffd23e88 40%,#0000 70%);animation:sm-no .32s ease-out forwards}

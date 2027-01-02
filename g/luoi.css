@@ -162,15 +162,15 @@ dialog.lu-tro{width:min(98vw,1400px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro .lu-stage:has(.lu-kn #lu-hoi) .lu-cam{inset:10px 70px auto auto;width:min(600px,calc(100% - 82px));max-height:calc(100% - 20px);padding:0 10px 12px;border:2px solid #e0a028;border-radius:16px;box-shadow:0 0 0 2px #4a2400,0 10px 30px #000c;background:linear-gradient(#0a0428e0,#0a0428ee);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e0a028 #0000;touch-action:pan-y;animation:luCamMo .16s ease-out}
 @keyframes luCamMo{from{opacity:0;transform:translateX(14px) scale(.97)}}
 @media(prefers-reduced-motion:reduce){.lu-tro .lu-stage .lu-cam{animation:none!important}}
-.lu-tro .lu-kn~.lu-cam .lu-cam-dau:has(.lu-cam-x){margin:0 -10px;padding:6px 8px 6px 14px;gap:8px}
-.lu-tro .lu-cam-dau:has(.lu-cam-x)>b{flex:1;font-size:17px}
+.lu-tro .lu-kn~.lu-cam .lu-cam-dau.co-x{margin:0 -10px;padding:6px 8px 6px 14px;gap:8px}
+.lu-tro .lu-cam-dau.co-x>b{flex:1;font-size:17px}
 .lu-tro .lu-cam .lu-cam-may{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid #e0a028;background:#1c1440;color:#ffe9b0;font:700 13px/1 'Baloo 2',sans-serif}
 .lu-tro .lu-cam .lu-cam-x{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #ffe08a;background:#c3103f;color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
-.lu-tro .lu-cam:has(.lu-cam-x) h3{margin:8px 0 5px;font-size:13px}
-.lu-tro .lu-cam:has(.lu-cam-x) .lu-ds{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
-.lu-tro .lu-cam:has(.lu-cam-x) .lu-ds b{display:block;font-size:11.5px}
-.lu-tro .lu-cam:has(.lu-cam-x) .lu-ds canvas{max-width:112px}
+.lu-tro .lu-cam.co-x h3{margin:8px 0 5px;font-size:13px}
+.lu-tro .lu-cam.co-x .lu-ds{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.lu-tro .lu-cam.co-x .lu-ds b{display:block;font-size:11.5px}
+.lu-tro .lu-cam.co-x .lu-ds canvas{max-width:112px}
 .lu-tro .lu-cam .lu-ds small{font-size:10.5px;color:#d8ccf8}
 .lu-tro .lu-cam .lu-cam-km{font-size:12px}
-@media(max-width:560px){.lu-tro .lu-stage:has(.lu-kn #lu-hoi) .lu-cam{inset:8px 62px auto 8px;width:auto;max-height:calc(100% - 16px)}.lu-tro .lu-cam:has(.lu-cam-x) .lu-ds{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}}
-@media(max-height:520px){.lu-tro .lu-stage:has(.lu-kn #lu-hoi) .lu-cam{inset:5px 108px auto auto;width:min(600px,calc(100% - 120px));max-height:calc(100% - 10px)}.lu-tro .lu-cam:has(.lu-cam-x) .lu-ds canvas{max-width:80px}}
+@media(max-width:560px){.lu-tro .lu-stage:has(.lu-kn #lu-hoi) .lu-cam{inset:8px 62px auto 8px;width:auto;max-height:calc(100% - 16px)}.lu-tro .lu-cam.co-x .lu-ds{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}}
+@media(max-height:520px){.lu-tro .lu-stage:has(.lu-kn #lu-hoi) .lu-cam{inset:5px 108px auto auto;width:min(600px,calc(100% - 120px));max-height:calc(100% - 10px)}.lu-tro .lu-cam.co-x .lu-ds canvas{max-width:80px}}
