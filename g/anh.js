@@ -50,7 +50,8 @@ const ANH = {
   thantai: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
   khongoc: [['nen', 'nen'], ['mat', 'lac', '50% 30%'], ['do', 'roi', '20% 65%'], ['lam', 'roi', '80% 65%'], ['hat', 'noi']],
 };
-const anhLop = id => ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${id}/lop/${f}.webp" alt="" loading="lazy"${k === 'nen' ? '' : ' fetchpriority="low"'} decoding="async" draggable="false">`).join('');
+/*{DEV*/// Quang cao Rong Ho: dau rong, dau ho chu du an gui (nguon/o_rongho_moi.py), khong dung dau cu
+/*LIVE:}*/const anhLop = id => ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${/*{DEV*/id === 'longho' && (f === 'o_rong' || f === 'o_ho') ? 'cadev' : /*LIVE:}*/id}/lop/${f}.webp" alt="" loading="lazy"${k === 'nen' ? '' : ' fetchpriority="low"'} decoding="async" draggable="false">`).join('');
 /*{DEV*/ANH.xathan = []; // o Xa Than: chi co o tinh va canh song (g/sanhsong.js: ssDaiDien)
 /*LIVE:}*/const anh3d = id => ANH[id] && `<span class="anh" data-anh="${id}" aria-hidden="true"><i class="loe"></i><i class="vien"></i></span>`;
 // Hinh gan vao sau, dung luc can, de sanh khong tai hinh chua ai thay:
