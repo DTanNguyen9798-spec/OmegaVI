@@ -115,6 +115,17 @@ test('bàn chung DEV nhận cửa phụ và trả đúng, ba cửa chính tính 
   assert.deepEqual(b.app.casino.kiem(), []);
 });
 
+test('bàn tối DEV: cam kết SHA-256 có trước khi đặt, sau ván biên lai mở hạt khớp cam kết; thanh cam kết nằm trong màn', async t => {
+  const b = await ban(t, taoDev), v = await b.cho('van'), crypto = require('node:crypto');
+  const ck = (await b.goi('GET', 'congbang/live?ban=longho')).j; assert.equal(ck.van, v.van); assert.match(ck.camKet, /^[0-9a-f]{64}$/);
+  const r = await b.dat(v.van, { d: 100 }, { camKet: ck.camKet, hatKhach: 'may_toi' }); assert.equal(r.st, 200, JSON.stringify(r.j));
+  await b.cho('mo', g => g.van === v.van);
+  const { congBang: c } = (await b.goi('GET', `bienlai/mot?van=live:longho:${v.van}`)).j;
+  assert.equal(c.camKet, ck.camKet); assert.equal(crypto.createHash('sha256').update(c.hat).digest('hex'), ck.camKet); assert.equal(c.thay, true);
+  // .rh cao het #body: khong chua cho thi thanh cam ket (noi sau ban) nam ngoai man hinh
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'dev', 'rongho.css'), 'utf8'), /\.g-longho #body:has\(>\.cs-cam\)>\.rh\{height:calc\(100% - 38px\)\}/);
+});
+
 test('LIVE không nhận cửa phụ', async t => {
   const b = await ban(t, create), v = await b.cho('van');
   assert.equal((await b.dat(v.van, { d_tai: 100 })).st, 400);
