@@ -5,6 +5,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const tao = (the, lop, chu) => { const e = document.createElement(the); if (lop) e.className = lop; if (chu) e.textContent = chu; return e; };
   const lienKet = (lop, href, chu) => { const a = tao('a', lop, chu); a.href = href; return a; };
 
+  // Banh Xe Vinh dien thoai dung (dev/khungman.css): quay xong giu banh xe phong to them mot nhip de xem so, cham thi thu ngay
+  if (body && dlg) {
+    let dangQuay = false, hen = 0;
+    const thu = () => { clearTimeout(hen); dlg.classList.remove('rl-xem'); };
+    new MutationObserver(() => {
+      const quay = body.classList.contains('busy') && dlg.classList.contains('g-roulette');
+      if (dangQuay && !quay && dlg.open && dlg.classList.contains('g-roulette')) { thu(); dlg.classList.add('rl-xem'); hen = setTimeout(thu, 1300); }
+      dangQuay = quay;
+    }).observe(body, { attributes: true, attributeFilter: ['class'] });
+    dlg.addEventListener('pointerdown', thu, true); dlg.addEventListener('close', thu);
+  }
+
   // Loi vao cac tep *-sanh.js chen truoc sanh: bo di, gom len dau trang. Rieng canh bao "co yeu cau dat lai mat khau" thi giu (an toan tai khoan)
   const don = () => {
     for (const p of [...lobby.parentElement.children]) if (p.tagName === 'P' && p.querySelector('a[href="toi"],a[href="dautu.html"],a[href="gioithieu.html"],a[href="naprut.html"]')) p.remove();

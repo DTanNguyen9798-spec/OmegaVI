@@ -70,6 +70,8 @@
   const dt = matchMedia('(max-width:599px), (max-height:500px)');
   const CAN = 'h2,h3,button,summary,select,label,input,p,.lu-hud,.qy-bal,.bc-ban,.mp-hu,.dt-dau,.lh-dau,strong,b';
   let thanh = null, hen = 0;
+  // Moi the co chu cua rieng no cung la vat can: HUD cua Boss Lon ghi "Chip <b>so</b>" trong span, chi tinh <b> thi bien de len o Chip
+  const coChu = e => [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim());
   const bo = () => { clearInterval(hen); hen = 0; };
   const hopCua = e => {
     const s = getComputedStyle(e); if (s.visibility === 'hidden' || +s.opacity < .05) return null;
@@ -80,14 +82,15 @@
   function dat() {
     if (!thanh.classList.contains('hien')) return bo(); // giu cho cu trong luc mo dan
     const goc = thanh.parentElement, ds = [];
-    for (const e of goc.querySelectorAll(CAN)) if (!thanh.contains(e)) { const r = hopCua(e); if (r && r.bottom > 0 && r.top < innerHeight) ds.push(r); }
+    for (const e of goc.querySelectorAll('*')) if (!thanh.contains(e) && (e.matches(CAN) || coChu(e))) { const r = hopCua(e); if (r && r.bottom > 0 && r.top < innerHeight) ds.push(r); }
     const W = thanh.offsetWidth, H = thanh.offsetHeight, le = 4;
     const ngang = [(innerWidth - W) / 2, 6, innerWidth - W - 6, (innerWidth - W) / 4, (innerWidth - W) * .75];
-    const trong = (x, y) => !ds.some(r => x < r.right + 2 && x + W > r.left - 2 && y < r.bottom + 6 && y + H > r.top - 6);
+    for (let x = 10; x < innerWidth - W - 6; x += 8) ngang.push(x); // man kin (Banh Xe Vinh mot man): do het chieu ngang truoc khi chiu de len nut
+    const trong = (x, y, m = 6) => !ds.some(r => x < r.right + 2 && x + W > r.left - 2 && y < r.bottom + m && y + H > r.top - m);
     // Cho dang dung con trong thi giu nguyen, khong nhay
-    if (thanh.style.top && trong(parseFloat(thanh.style.left), parseFloat(thanh.style.top))) return;
+    if (thanh.style.top && trong(parseFloat(thanh.style.left), parseFloat(thanh.style.top), 0)) return;
     let cho = null;
-    for (let y = le; !cho && y <= innerHeight - H - le; y += 4) for (const x of ngang) if (trong(x, y)) { cho = [x, y]; break; }
+    for (const m of [6, 0]) for (let y = le; !cho && y <= innerHeight - H - le; y += m ? 4 : 1) for (const x of ngang) if (trong(x, y, m)) { cho = [x, y]; break; }
     const [x, y] = cho ?? [(innerWidth - W) / 2, innerHeight - H - le];
     thanh.style.setProperty('left', `${Math.round(x)}px`, 'important'); thanh.style.setProperty('top', `${Math.round(y)}px`, 'important');
   }
@@ -99,6 +102,8 @@
   const theoDoi = () => {
     thanh = document.getElementById('noHu'); if (!thanh) return;
     new MutationObserver(() => { if (!thanh.classList.contains('hien') && !thanh.classList.contains('ra')) bo(); doi(); }).observe(thanh, { attributes: true, attributeFilter: ['class'] });
+    // lehoi-web.js (tranh hang chu o sanh) xoa style.top moi lan bien doi lop: bien nhay ve mac dinh tren cung, de len o Chip. Mat top thi dat lai ngay, truoc khi ve
+    new MutationObserver(() => { if (thanh.dataset.gon !== undefined && thanh.classList.contains('hien') && !thanh.style.top) dat(); }).observe(thanh, { attributes: true, attributeFilter: ['style'] });
     dt.addEventListener?.('change', doi); doi();
   };
   if (document.getElementById('noHu')) theoDoi(); else addEventListener('DOMContentLoaded', theoDoi);

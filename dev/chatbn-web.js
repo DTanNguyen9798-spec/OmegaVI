@@ -79,12 +79,12 @@
     const vuong = () => {
       const r = nut.getBoundingClientRect();
       return [...dlg.querySelectorAll('button,input,select,label,a,h2,h3,p,b,small,.bc-ban span,.lu-hud span,[role=button]')].some(x => {
-        if (x === nut || khung.contains(x)) return false;
+        if (x === nut || khung.contains(x) || x.closest('#noHu')) return false; // bien no hu chi ghe qua va tu ne nut: khong de no day nut chat xuong thanh mot hang rieng (ca trang cuon them ~90px)
         const v = x.getBoundingClientRect();
         if (!v.width || getComputedStyle(x).visibility === 'hidden') return false;
         let k = v;
         if (/^(H2|H3|P)$/.test(x.tagName)) { const g = document.createRange(); g.selectNodeContents(x); k = g.getBoundingClientRect(); } // khoi chu rong ca hang: chi tinh phan co chu
-        return r.left < k.right && k.left < r.right && r.top < k.bottom && k.top < r.bottom;
+        return r.left < k.right && k.left < r.right && r.top < k.bottom - 3 && k.top < r.bottom - 3; // cham mep vai px khong tinh: hang Chip o Tai Xiu, Sicbo sat duoi nut 2px
       });
     };
     if (nut.parentNode !== dlg || nut.nextElementSibling) dlg.append(nut);

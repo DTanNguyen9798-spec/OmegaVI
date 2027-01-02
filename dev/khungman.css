@@ -181,3 +181,116 @@ html body #dlg.bc-vong:not(#_)>#noHu:not(#_){position:fixed;left:auto;right:60px
 /* Khe quay màn ngang: nút Luật cùng chỗ và cùng kiểu với các trò khác (góc phải trên, dưới nút đóng) */
 @media(min-width:900px) and (min-height:501px){html #dlg.skf.skf.skf .skf-mo:not(#_){left:auto;bottom:auto;right:12px;top:56px;width:32px;height:32px;border:2px solid #e0b25c;background:radial-gradient(circle at 35% 30%,#6a2236,#1c0710);font:italic 900 19px/1 Georgia,serif;font-size:0;z-index:40}
 html #dlg.skf.skf.skf .skf-mo:not(#_)::after{content:'i';font:900 18px/1 Georgia,serif;color:#ffe3a0}}
+/* ===== Banh Xe Vinh tren dien thoai dung: vong quay, ban cuoc, chip va nut trong mot man (360x740 tro len khong cuon). Ban cuoc 14 hang, cua ngoai thanh hai cot ben phai;
+   dang quay thi banh xe phong to giua man (dev/khung.js giu them mot nhip de xem so). Du cua, du chip, khong doi luat */
+@media(orientation:portrait) and (max-width:599px){
+  html #dlg.g-roulette[open]:not(#_){display:flex;flex-direction:column;padding:6px 8px 0}
+  #dlg.g-roulette:not(#_)>*{flex:none}
+  #dlg.g-roulette:not(#_)>#devBang{margin-top:0;margin-bottom:2px}
+  #dlg.g-roulette:not(#_)>#body{flex:1 0 auto;display:flex;flex-direction:column;min-height:0;min-width:0;width:100%;max-width:100%}
+  #dlg.g-roulette:not(#_) #body>*{flex:none;min-width:0}
+  #dlg.g-roulette:not(#_) #body>h2{margin:0;padding:0 0 0 18px;height:30px;font-size:17px;line-height:30px;text-align:left;width:max-content;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dlg.g-roulette:not(#_) #body>h2+p.bc-khach{order:1;display:flow-root;margin:0;padding:0 0 0 18px;font-size:11px;line-height:13px;min-height:28px}
+  #dlg.g-roulette:not(#_) #body>p.bc-khach .dh-nut{float:right;height:26px;min-height:0;margin:0 0 0 6px}
+  #dlg.g-roulette:not(#_) #body>p.bc-khach .dh-nut small{display:none}
+  #dlg.g-roulette:not(#_) #body>p:not(.bc-khach,.msg,.rule){align-self:flex-end;display:flex;align-items:center;gap:6px;height:30px;margin:-30px 30px 0 0;font-size:13px;white-space:nowrap}
+  #dlg.g-roulette:not(#_) #body .dh-nut{margin:0}
+  #dlg.g-roulette:not(#_) #body .dh-nut small{display:none}
+  #dlg.g-roulette:not(#_) #body>.bn-top{order:2;display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;min-height:88px;margin:2px 0 0 16px}
+  #dlg.g-roulette:not(#_) .bn-top>div:last-child{grid-column:2}
+  #dlg.g-roulette:not(#_) .bn-wheelbox{grid-column:1;width:88px;height:88px;margin:0}
+  #dlg.g-roulette:not(#_) .bn-top .msg{margin:0 0 3px;font-size:12.5px;line-height:1.25}
+  #dlg.g-roulette:not(#_) .bn-hist{margin:0;padding:3px 5px;font-size:11px;line-height:1.3}
+  #dlg.g-roulette:not(#_) .bn-beads{gap:2px}
+  #dlg.g-roulette:not(#_) .bn-meter{height:4px;margin:3px 0 1px}
+  /* so 1-36 va 0, ba o Cot giu nguyen hang cot cu (--v); Ta va cua ngoai chuyen sang hai cot ben phai */
+  #dlg.g-roulette:not(#_) #body>.bn-board{order:3;flex:1 0 auto;grid-template-columns:repeat(3,minmax(0,1fr)) 50px 50px;grid-template-rows:repeat(14,minmax(30px,1fr));grid-auto-rows:auto;gap:2px;margin:3px 0;padding:4px;border-width:2px;border-radius:12px}
+  #dlg.g-roulette:not(#_) .bn-board button{font-size:15px;padding:0;min-height:0;line-height:1.05}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=n0]{grid-area:1/1/2/6}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn^=d]{font-size:12px}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=d1]{grid-area:2/4/6/5}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=d2]{grid-area:6/4/10/5}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=d3]{grid-area:10/4/14/5}
+  #dlg.g-roulette:not(#_) .bn-board :is([data-bn=low],[data-bn=even],[data-bn=red],[data-bn=black],[data-bn=odd],[data-bn=high]){grid-column:5;font-size:13px}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=low]{grid-row:2/4}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=even]{grid-row:4/6}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=red]{grid-row:6/8}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=black]{grid-row:8/10}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=odd]{grid-row:10/12}
+  #dlg.g-roulette:not(#_) .bn-board button[data-bn=high]{grid-row:12/14}
+  #dlg.g-roulette:not(#_) .bn-board .bn-chip{min-width:20px;height:20px;border-width:2px;font-size:9px}
+  #dlg.g-roulette:not(#_) #body>.bn-dock{order:4;position:sticky;bottom:0;margin:auto -8px 0;padding:3px 6px max(5px,env(safe-area-inset-bottom))}
+  #dlg.g-roulette:not(#_) .bn-dock .chips{margin:3px 0}
+  #dlg.g-roulette:not(#_) .bn-dock .chips button{width:40px;height:40px;font-size:12px}
+  #dlg.g-roulette:not(#_) .bn-dock .go{min-height:36px;padding:3px 10px;font-size:14px}
+  #dlg.g-roulette:not(#_) #body>.bc-ban{order:1;margin:0;padding:2px 8px}
+  /* ban chung (da dang nhap): bang ban hai dong, hang chip va May doan mot hang */
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) #body>.bc-ban{padding:2px 8px;margin:0}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bc-ban .bc-dau{flex-wrap:nowrap;gap:6px;white-space:nowrap;overflow:hidden;min-height:0;height:18px;font-size:11px;line-height:18px}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bc-ban :is(.bc-muc,.bc-hu,.bc-them){display:none}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bc-ban ul{display:flex;gap:10px;max-height:16px;margin:0;overflow:hidden;white-space:nowrap;font-size:11px;line-height:16px}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bc-ban li{flex:none}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bn-dock .bc-chip{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;margin:2px 0}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bn-dock .bc-chip>button{flex:none;width:38px;height:38px;min-height:0;font-size:12px}
+  html #dlg.g-roulette.bc-chung:not(#_):not(#_) .bn-dock .bc-chip>button.bc-doan{width:auto;padding:0 8px;font-size:11px;white-space:nowrap}
+  /* phong to khi quay */
+  #dlg.g-roulette:not(#_) :is(#body.busy,#body) .bn-wheelbox{z-index:8}
+  #dlg.g-roulette:not(#_) #body.busy .bn-wheelbox,#dlg.g-roulette.rl-xem:not(#_) .bn-wheelbox{position:fixed;left:50%;top:46%;width:min(88vw,340px);height:min(88vw,340px);translate:-50% -50%;pointer-events:none;border-radius:50%;box-shadow:0 0 0 100vmax #0a0316c4}
+  #dlg.g-roulette:not(#_) #body.busy .bn-wheelbox{animation:rlPhong .35s cubic-bezier(.2,.8,.3,1) both}
+  #dlg.g-roulette:not(#_):is(.rl-xem,:has(#body.busy)) .bn-top{position:relative;z-index:8}
+}
+@media(orientation:portrait) and (max-width:599px) and (max-height:780px){
+  html #dlg.g-roulette[open]:not(#_){padding-top:2px}
+  #dlg.g-roulette:not(#_)>#devBang{margin-bottom:0}
+  #dlg.g-roulette:not(#_) #body>.bn-top{grid-template-columns:72px minmax(0,1fr);min-height:72px;margin-top:0}
+  #dlg.g-roulette:not(#_) .bn-wheelbox{width:72px;height:72px}
+  #dlg.g-roulette:not(#_) .bn-top .msg{font-size:11.5px;margin:0 0 2px}
+  #dlg.g-roulette:not(#_) #body>.bn-board{margin:1px 0}
+  #dlg.g-roulette:not(#_) #body>.bn-dock{padding-top:1px}
+  #dlg.g-roulette:not(#_) .bn-dock .chips{margin:2px 0}
+  #dlg.g-roulette:not(#_) .bn-dock .chips button{width:36px;height:36px}
+  #dlg.g-roulette:not(#_) .bn-dock .go{min-height:34px}
+}
+@keyframes rlPhong{from{scale:.3;opacity:.4}}
+/* ===== Con du vai chuc px o 390x844: Tai Xiu, Bau Cua, Xoc Dia, Mo Vang, Kho Ngoc */
+@media(orientation:portrait) and (max-width:600px){
+  /* Tai Xiu: Nan bat chung mot hang voi day ket qua */
+  #dlg.g-taixiu:not(#_) #body>.txnan{order:3;grid-area:auto!important;align-self:flex-start;justify-self:start!important;min-height:28px;margin:0 0 -28px;width:auto;gap:4px;font-size:12px;position:relative;z-index:1}
+  #dlg.g-taixiu:not(#_) #body>.txls{order:3;width:calc(100% - 96px);align-self:flex-end;justify-self:end!important;min-height:28px;align-items:center}
+  #dlg.g-taixiu:not(#_) #body>h2{margin-bottom:0}
+  #dlg.g-taixiu:not(#_) #body>.acts{margin-bottom:0}
+  #dlg.g-taixiu:not(#_) #body>.cs-cam{margin-top:2px}
+  #dlg.g-baucua.bc-chung:not(#_) #body>h2{margin-bottom:0}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.table{margin-top:0}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.msg{margin:0}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.bc>button{height:118px;min-height:0}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.acts{margin-top:2px}
+  #dlg.g-baucua.bc-chung:not(#_) #body>.cs-cam{margin-top:2px}
+  #dlg.g-xocdia.bc-chung:not(#_) #body>.bc-ban{margin-bottom:0}
+  #dlg.g-xocdia.bc-chung:not(#_) #body .bc>button:nth-child(n+3){min-height:0;height:60px}
+  #dlg.g-movang:not(#_) .qy .qy-board{max-width:min(100%,clamp(250px,100dvh - var(--db,0px) - 522px,400px))}
+  #dlg.g-khongoc:not(#_) #body>.chips{margin-top:6px}
+}
+/* May tinh thap (1366x768): Cao Thap du 5px, Ruong 8px, Sicbo 7px */
+@media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:501px) and (max-height:820px){
+  #dlg.g-baucua.bc-chung:not(#_) #body>.vls{max-height:74px;overflow:hidden}
+  #dlg.g-caothap:not(#_) #body>.chips{margin-top:8px}
+  #dlg.g-ruong:not(#_) #body>.pays{margin-top:6px}
+  #dlg.g-sicbo.sbrong:not(#_) #body>.msg{margin:3px 0 0}
+  #dlg.g-sicbo.sbrong:not(#_) #body>.sbfoot{margin-top:0}
+}
+/* Khach (chua dang nhap): dong moi vao ban chung gon thanh hai dong nho, nut Do hoa nam ben phai */
+@media(orientation:portrait) and (max-width:600px){
+  #dlg:is(.g-xocdia,.g-baucua,.g-sicbo):not(#_) #body>p.bc-khach{display:flow-root;margin:0 0 2px;font-size:11px;line-height:14px;min-height:28px}
+  #dlg:is(.g-xocdia,.g-baucua,.g-sicbo):not(#_) #body>p.bc-khach .dh-nut{float:right;height:26px;min-height:0;margin:0 0 0 6px}
+  #dlg:is(.g-xocdia,.g-baucua,.g-sicbo):not(#_) #body>p.bc-khach .dh-nut small{display:none}
+  #dlg.g-xocdia:not(#_):not(.bc-chung) #body{--d:94px}
+  #dlg.g-xocdia:not(#_):not(.bc-chung) #body>.table{--d:94px}
+  #dlg.g-xocdia:not(#_):not(.bc-chung) #body>.chips{margin-top:2px}
+  #dlg.g-xocdia:not(#_):not(.bc-chung) #body>.vls{margin-top:0}
+  #dlg.g-xocdia:not(#_):not(.bc-chung) #body>.chips+.acts{margin-top:2px}
+  #dlg.g-caothe:not(#_) #body>.ct-khung{margin-block:0}
+  #dlg.g-baucua:not(#_):not(.bc-chung) #body>.msg{margin-block:0}
+  #dlg.g-baucua:not(#_):not(.bc-chung) #body>.acts{margin-top:2px}
+  #dlg.g-sicbo:not(#_):not(.bc-chung) #body>:is(.sbpanel,.sbfoot){margin-top:0}
+}
