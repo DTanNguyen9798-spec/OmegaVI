@@ -61,9 +61,9 @@
     v.el = el; v.r = r;
     const nhoO = innerHeight <= 500 || innerWidth <= 560 || r.width < 90 || r.height < 64;
     v.e.classList.toggle('nho', nhoO);
-    const to = Math.min(nhoO ? 14 : 19, 14 + 1.5 * Math.max(0, Math.log10(so) - 1)), rong = Math.max(46, r.width) - (nhoO ? 14 : 30);
+    const to = Math.min(r.width < 70 ? 12 : nhoO ? 14 : 19, 14 + 1.5 * Math.max(0, Math.log10(so) - 1)), rong = Math.max(46, r.width) - (nhoO ? 14 : 30);
     const chu = fmt(so).length * to * .6 <= rong ? fmt : gon;
-    v.e.lastChild.lastChild.style.fontSize = Math.max(11, Math.min(to, rong / (chu(so).length * .6))) + 'px';
+    v.e.lastChild.lastChild.style.fontSize = Math.max(10, Math.min(to, rong / (chu(so).length * .6))) + 'px';
     if (so !== v.so) {
       const tang = so > v.so, tu = v.so; v.so = so;
       v.e.firstChild.innerHTML = `<img src="${chipAnh(so)}" alt="">`;

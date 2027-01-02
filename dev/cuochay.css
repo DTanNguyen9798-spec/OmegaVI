@@ -39,7 +39,7 @@
 .ch-chip{position:fixed;left:0;top:0;width:36px;height:auto;margin:-14px 0 0 -18px;filter:drop-shadow(0 3px 4px #000a);will-change:transform}
 .ch-dat{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:0 9px 0 3px;vertical-align:middle}
 .ch-dat img{width:18px}
-#body .ch-dat b{font:400 17px/1.4 'Paytone One','Baloo 2',sans-serif;color:var(--cnc)}
+#body .ch-dat b{font:400 17px/1.4 'Paytone One','Baloo 2',sans-serif;color:var(--cnc)!important;-webkit-text-fill-color:var(--cnc);text-shadow:none!important;background:none;border:0;padding:0;margin:0;animation:none;visibility:visible!important}
 /* Rong Ho, Long Ho Dai Chien ghi chip cua minh ngay trong cua: cung mot kieu nhan noi, dong xu nho + so */
 #dlg:is(.g-longho,.g-longhoni) #body button .rh-cuoc.rh-cuoc>span{display:inline-flex;align-items:center;gap:3px;padding:0 8px 0 2px;line-height:1}
 #dlg:is(.g-longho,.g-longhoni) #body button .rh-cuoc.rh-cuoc i.bn-xu{width:15px;height:15px;margin:0;flex:none}
