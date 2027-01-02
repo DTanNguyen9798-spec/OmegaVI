@@ -99,6 +99,11 @@
     cu = ''; tinSv = []; tinMay = []; sv.clear(); tin.replaceChildren(); bao.textContent = ''; o.disabled = false; cau = taoCau();
     dlg.insertBefore(khung, document.getElementById('body')); nut.setAttribute('aria-expanded', 'true'); dat(); tai(); may(1500);
   }
+  // Dong ho con 5 giay (dev/thuc.js): mot may keu sap het gio
+  addEventListener('ov-sap-het-gio', () => {
+    const ds = khung.isConnected && cau ? dangBat() : [], l = window.DEV_CAU_THEM?.KHO.nen.giay.filter(c => c.includes('sắp') && !c.includes('{'));
+    if (ds.length && l?.length) them({ id: ds[Math.floor(Math.random() * ds.length)].id, chu: l[Math.floor(Math.random() * l.length)] });
+  });
   nut.onclick = () => khung.isConnected ? dong() : mo();
   khung.querySelector('header button').onclick = () => { dong(); nut.focus(); };
   // phim cua tro (cach, mui ten...) khong duoc an theo khi dang go

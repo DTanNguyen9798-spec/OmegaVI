@@ -4,7 +4,7 @@
 // May yeu: dong chip nam yen ve MOT lan vao canvas rieng cua tung o, chi chip dang bay ve lai moi khung tren mot canvas chung (chi xoa vung vua ve).
 // Vong lap khong them bot phan tu DOM (moi lan them bot la trinh duyet tinh lai kieu ca trang).
 (() => {
-  const MAU = { longho: ['#ff2a3c', '#ffd23e'], longhoni: ['#ff2a3c', '#ffd23e'], baccarat: ['#00d68f', '#8dffcf'], roulette: ['#ff1f6b', '#ff9ec4'], sicbo: ['#ff8a00', '#ffd23e'], xocdia: ['#c13bff', '#e9b0ff'], taixiu: ['#ff2a3c', '#ffe27a'], baucua: ['#1e90ff', '#8fe0ff'], duathu: ['#7ed321', '#d9ff6a'], loto: ['#ff5a1f', '#ffb37a'] };
+  const MAU = { longho: ['#ff2a3c', '#ffd23e'], longhoni: ['#ff2a3c', '#ffd23e'], baccarat: ['#ff7a00', '#fff03a'], roulette: ['#ff1f6b', '#ff9ec4'], sicbo: ['#ff8a00', '#ffd23e'], xocdia: ['#c13bff', '#e9b0ff'], taixiu: ['#ff2a3c', '#ffe27a'], baucua: ['#1e90ff', '#8fe0ff'], duathu: ['#7ed321', '#d9ff6a'], loto: ['#ff5a1f', '#ffb37a'] };
   let lop = null, id = '', o = new Map(), dang = 0, raf = 0, demCu = '';
   let cvBay = null, dang2 = [], vet = [], truoc = 0, tiengLuc = 0;
   const nhe = () => document.documentElement.dataset.dohoa === 'nhe';
@@ -192,6 +192,17 @@
     if (v.px !== px) v.so.style.fontSize = v.px = px;
     v.gonLai = gonLai; vietSo(v, gonLai ? gon(Math.round(v.hien)) : fmt(Math.round(v.hien)));
   }
+  // Nhan tong cua mot o ni Baccarat: Con, Cai nam o goc ngoai, o khac sat day o; chu co vua be ngang o.
+  // O nho ma minh da dat chip o do thi giau nhan dam dong, nhuong cho so cua minh
+  function datBac(k, v, r) {
+    const to = k === 'p' || k === 'b', minh = !to && !!document.querySelector(`#body .bn-o[data-chip="${k}"]`);
+    v.e.classList.add('gon'); v.e.classList.toggle('thap', !to && r.height < 80); v.e.classList.toggle('nho', false); v.e.hidden = !v.dich || minh; v.r = r;
+    const px = Math.max(9, Math.min(to ? 17 : 12.5, (r.width - 14) / beRong(gon(v.dich)))); v.gonLai = !to || r.width < 250; // dien thoai: viet gon de lot vao goc ngoai cua o Con, Cai
+    const s = Math.round(px) + 'px'; if (v.px !== s) v.so.style.fontSize = v.px = s;
+    vietSo(v, v.gonLai ? gon(Math.round(v.hien)) : fmt(Math.round(v.hien)));
+    const x = r.left + r.width * (to ? k === 'p' ? .2 : .8 : .5), y = to ? r.top + r.height * .42 : r.bottom - 1; // Con, Cai: goc ngoai phia tren, khong de len o Tai, Xiu
+    const cho = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`; if (v.cho !== cho) v.e.style.transform = v.cho = cho;
+  }
   // Dat lai vi tri cac o tong theo o cuoc dang thay
   function datCho() {
     if (!lop) return;
@@ -202,6 +213,8 @@
       if (v.dong) { const c = `${r.left}|${r.top}|${r.width}|${r.height}`; if (v.dongCho !== c) { v.dongCho = c; Object.assign(v.dong.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); veChip(v, r); } }
       // O thuong: chong chip nam vat qua mep duoi, khong che chu trong o. Ni Rong Ho (SVG): nam o cho trong quanh chu
       // O cao: tong ca ban nam trong dau o (day o danh cho "Ban dat"); o thap: vat qua mep tren
+      // Baccarat: o ni hep, cong: chi mot nhan gon nam trong chinh o (D4)
+      if (id === 'baccarat' && oCua(k).ownerSVGElement) { datBac(k, v, r); continue; }
       const svg = !!oCua(k).ownerSVGElement, cao = r.height >= 150, y = svg ? (k === 'h' ? r.bottom + 20 : r.top + 32) : cao ? r.top + 6 : Math.min(r.bottom, bo?.bottom ?? r.bottom);
       v.e.classList.toggle('nho', r.width < 64); v.e.classList.toggle('thap', !cao && !svg); const thapMan = innerHeight <= 500, hep = manNho(), ben = !svg && r.height < 70 && r.width >= 170; // dien thoai: so nho, khong tran ra ngoai o; o det ma rong: so nam ben phai, chua ten cua
       v.e.classList.toggle('det', !svg && (r.height < 70 || hep && r.height < 200)); // o det: chong chip cao se de len ten cua

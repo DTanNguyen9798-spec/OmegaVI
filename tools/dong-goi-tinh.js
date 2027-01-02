@@ -84,6 +84,7 @@ function dongGoi(ra) {
   trang = sua(trang, '<script src="g/en.js">', anh + '<script src="g/en.js">');
   trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
   trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/hieuung-ban.js', 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '<link rel="stylesheet" href="dev/thangvan.css">' + the('dev/thangvan.js') + '<link rel="stylesheet" href="dev/slotkhung.css">' + the('dev/slotkhung.js') + '<link rel="stylesheet" href="dev/xeban.css"><link rel="stylesheet" href="dev/khungman.css"><link rel="stylesheet" href="dev/chuga.css">' + the('dev/chuga.js') + '<link rel="stylesheet" href="dev/sanhmoi.css">' + the('dev/sanhmoi.js') + '<link rel="stylesheet" href="dev/chu/chu.css">' + the('dev/chu/chu.js') + '</body>');
+  chep('dev/thuc.js'); chep('dev/thuc.css'); trang = sua(trang, '</body>', '<link rel="stylesheet" href="dev/thuc.css">' + the('dev/thuc.js') + '</body>'); // lop chung ban cuoc: dem nguoc, nut bat dau, chong boi xanh
   ghi('index.html', trang);
   qt = sua(qt, '<html lang="vi">', '<html lang="vi" data-api data-moi="DEV">');
   qt = sua(qt, '<script src="admin.js">', anh + ['may', 'bc-gialap', 'quantri-tinh', 'kichban', 'thu'].map(f => the(`dev/${f}.js`)).join('') + '<script src="admin.js">');
