@@ -734,7 +734,8 @@ function luTrumTai(n, goc) {
   if (luTrumNet(n)) { i.net = luVg; i.onerror = () => { i.onerror = null; i.net = ''; i.src = goc; }; i.src = goc.replace('/cadev/', '/cadevn/'); } else i.src = goc;
   return i;
 }
-/*LIVE:}*/function luTai() {
+/*LIVE:}*/
+function luTai() {
   if (typeof Image === 'undefined') return;
   const v = LU_VUNG[luVg];
   /*{DEV*/for (const n in LU_CA) if (LU_CA[n]?.net && LU_CA[n].net !== luVg) delete LU_CA[n]; // tha tam to cua trum vung cu

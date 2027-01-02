@@ -113,5 +113,5 @@ test('khoa: dan di xuyen con khac, chi tinh voi con da khoa; uu tien loai da cho
 });
 test('may choi cung khong dung toi chip, me va lich su cua nguoi choi', () => {
   const r = man(`lu.coMay = true; luBan(); const truoc = JSON.stringify(w); let diem = 0; for (let i = 0; i < 6000; i++) { if (lu.fish.length < 4) { ca(i % 3, 200 + i % 400, 150 + i % 150); lu.fish = lu.fish.filter(f => f.dead < .8); } luStep(1 / 60); } diem = lu.may.reduce((a, m) => a + m.diem, 0); return { giong: truoc === JSON.stringify(w), n: lu.may.length, ten: lu.may.map(m => m.ten), diem: diem > 0 };`);
-  assert.deepEqual({ ...r, ten: new Set(r.ten).size }, { giong: true, n: 3, ten: 3, diem: true }); // ten: biet danh o ban DEV; LIVE ghi Máy (test/luoi-nhieuca.test.js)
+  assert.ok(r.n >= 2 && r.n <= 6, 'so may DEV ngau nhien'); assert.deepEqual({ ...r, n: 0, ten: new Set(r.ten).size }, { giong: true, n: 0, ten: r.n, diem: true }); // ten: biet danh o ban DEV; LIVE ghi Máy (test/luoi-nhieuca.test.js)
 });
