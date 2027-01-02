@@ -24,7 +24,7 @@ function man(w, h, tiet = 0) {
 }
 test('chọn: điện thoại dọc, ngang và đồ họa thấp dùng bản nhẹ; máy tính dùng hình gốc; rồng luôn hình gốc', () => {
   for (const [w, h, t, nho] of [[375, 667, 0, 1], [740, 360, 0, 1], [1280, 720, 1, 1], [1280, 720, 0, 0], [768, 1024, 0, 0]]) assert.equal(man(w, h, t).co(), `assets/generated/${nho ? 'canho' : 'ca'}/lop/duoi.webp`, `${w}x${h} ${t}`);
-  const m = man(375, 667); m.co(); assert.equal(m.g.run('LU_CA.rong.src'), 'assets/generated/ca/lop/rong.webp');
+  const m = man(375, 667); m.co(); assert.equal(m.g.run('LU_CA.rong.src'), 'assets/generated/cadev/lop/rongv.webp'); // DEV: Hac Long
 });
 test('bản nhẹ hỏng thì lấy hình gốc; màn rộng ra thì đổi sang hình gốc khi đã tải xong, không tải lặp', () => {
   const m = man(375, 667); m.co(); const i = m.g.run('LU_CA.duoi'); i.onerror(); assert.equal(i.src, 'assets/generated/ca/lop/duoi.webp'); assert.equal(i.nua, 0);

@@ -47,6 +47,9 @@ test('loài mới (biến thể hình): mỗi trò ít nhất năm, đủ ảnh,
   const g = fresh(), J = { ...JSON.parse(fs.readFileSync(path.join(A, 'nguon/bienthe.json'), 'utf8')), ...X30 }, bt = plain(g.run('LU_BIENTHE')), ten = [];
   const CA = ['luoi', 'vucsau', 'sanquai', 'bangcuc'];
   assert.deepEqual(Object.keys(bt).sort(), [...CA, 'longcung', ...XE].sort()); // longcung: chi co rong Kim Long bay
+  // Than long lam ve lai tu anh net chu du an (nguon/boss_net.py): dai boi 48 khung <id>v, dai trung don moi
+  J.crongthan = { anh: [48, 8, -143.23, -102.43, 282.56, 167.57] }; J.crongthanh = { anh: [24, 6, -156.97, -117.36, 310.94, 185.79] };
+  const tep = (h, u) => h === 'crongthan' && !u ? h + 'v' : h + u;
   for (const [vung, m] of Object.entries(bt)) {
     const goc = plain(g.run(`luLoai('${vung}').map(f => f.id)`)), ds = Object.values(m).flat();
     assert.ok(ds.length >= (vung === 'longcung' ? 1 : 5), vung);
@@ -56,8 +59,8 @@ test('loài mới (biến thể hình): mỗi trò ít nhất năm, đủ ảnh,
       const ca = CA.includes(vung) || vung === 'longcung', tr = ca ? false : g.run(`!!LU_XE.${h}.tr`), xi = ca ? false : g.run(`!!LU_XE.${h}.xi`), thu = ca ? 'cadev' : vung, a = plain(g.run(`LU_ANH.${h}`));
       assert.deepEqual(a, J[h].anh, h); if (ca) assert.ok(a[0] >= 30, h);
       if (ca) for (const u of ['n', 'h']) if (J[h + u]) { assert.deepEqual(plain(g.run(`LU_ANH.${h + u}`)), J[h + u].anh, h + u); assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u); const [, , x, y, w, c] = J[h + u].anh; assert.ok(x < 0 && y < 0 && x + w > 0 && y + c > 0, h + u + ' goc toa do nam trong hop'); }
-      for (const u of ['', 'b', ...(tr ? ['t'] : []), ...(xi ? ['x'] : [])]) assert.ok(fs.existsSync(path.join(A, thu, 'lop', h + u + '.webp')), h + u);
-      const [w, cao] = co(`${thu}/lop/${h}.webp`); assert.equal(w % a[1] + cao % Math.ceil(a[0] / a[1]), 0, h);
+      for (const u of ['', 'b', ...(tr ? ['t'] : []), ...(xi ? ['x'] : [])]) assert.ok(fs.existsSync(path.join(A, thu, 'lop', tep(h, u) + '.webp')), h + u);
+      const [w, cao] = co(`${thu}/lop/${tep(h, '')}.webp`); assert.equal(w % a[1] + cao % Math.ceil(a[0] / a[1]), 0, h);
     }
   }
   assert.equal(new Set(ten).size, ten.length);

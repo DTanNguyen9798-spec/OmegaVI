@@ -5,7 +5,7 @@ const co = f => { const b = fs.readFileSync(path.join(A, f)), k = b.toString('la
 
 test('ảnh nét của trùm: cùng lưới khung và tỉ lệ với bản cadev, to hơn ít nhất 1,5 lần', () => {
   const g = load('g/luoi.js'), ds = fs.readdirSync(path.join(A, 'cadevn/lop')).map(f => f.slice(0, -5));
-  assert.equal(ds.length, 21);
+  assert.equal(ds.length, 28); // them rong (Hac Long), ldbachtuoc, ldxetang (nguon/boss_net.py)
   for (const n of ds) {
     const [so, cot] = g.run(`LU_ANH.${n}`), hang = Math.ceil(so / cot), [w, h] = co(`cadevn/lop/${n}.webp`), [cw, ch] = co(`cadev/lop/${n}.webp`);
     assert.equal(w % cot + h % hang, 0, n); assert.ok(w / cw > 1.5, `${n} ${w / cw}`); assert.ok(Math.abs(h / ch / (w / cw) - 1) < .02, n + ' lệch tỉ lệ');
