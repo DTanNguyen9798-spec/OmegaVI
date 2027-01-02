@@ -72,6 +72,7 @@ MUC_BAN.longho = [10, 1e7]; MUC_BAN.longhoni = [10, 1e7]; MUC_BAN.baccarat = [10
   // Van bi ep ket qua (dev_cho): danh dau tung cuoc. Bien lai goi dung ten; thong ke ti le tra, doanh so, dieu kien cuoc bo qua, nhu choi_van.kb o tro choi don
   if (thu && !q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = 'ep'").get()) db.exec('ALTER TABLE lv_cuoc ADD COLUMN ep INTEGER NOT NULL DEFAULT 0');
   if (phu) for (const k of ['phu_dat', 'phu_tra']) if (!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = ?").get(k)) db.exec(`ALTER TABLE lv_cuoc ADD COLUMN ${k} INTEGER NOT NULL DEFAULT 0`);
+  db.exec('CREATE TABLE IF NOT EXISTS lv_cau(ban TEXT PRIMARY KEY, cau TEXT NOT NULL) WITHOUT ROWID'); // bang cau: ket qua that da mo cua tung ban, giu qua khoi dong lai
 /*LIVE:}*/  // ---- Vi Live ----
   const vi = pid => q('SELECT chip FROM lv_vi WHERE pid = ?').get(pid)?.chip ?? 0;
   const cong = (pid, so) => { const r = q('UPDATE lv_vi SET chip = chip + ?, tra = tra + ? WHERE pid = ?').run(so, so, pid); if (!r.changes) throw new Error(`Không có ví Live của #${pid}`); };
@@ -98,7 +99,13 @@ MUC_BAN.longho = [10, 1e7]; MUC_BAN.longhoni = [10, 1e7]; MUC_BAN.baccarat = [10
   // ngoi: pid -> { ten, noi: Set ket noi }; cuoc: pid -> { ten, cua, dat }, chi de hien, so that o lv_cuoc
 /*{DEV*/  const luatPhu = Object.fromEntries(Object.keys(phu ?? {}).filter(k => LUAT[k]).map(k => [k, Object.assign(Object.create(LUAT[k]), { cua: new Set([...LUAT[k].cua, ...phu[k].CUA]) })])); // ke thua LUAT (rut, dien, tra van la cua LUAT), chi them cua; ban VIP dung chung mot luat voi ban goc
 /*LIVE:}*/  const ban = Object.fromEntries([...Object.keys(LUAT)/*{DEV*/.filter(id => id !== 'longhoni' || phu?.longhoni)/*LIVE:}*/.map(id => [id, id]), /*{DEV*/...Object.keys(vong ?? {}).map(id => [id, id]), /*LIVE:}*/...Object.entries(banThem)].map(([id, goc]) => [id, { id, goc, luat: /*{DEV*/vong?.[goc] ?? luatPhu[goc] ?? /*LIVE:}*/LUAT[goc], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
-  const layBan = id => typeof id === 'string' && Object.hasOwn(ban, id) ? ban[id] : loi(404, 'Không có bàn này');
+/*{DEV*/  // Nap lai bang cau. Ban chua co dong nao (nang cap) thi lay tu lv_van: chi cac van co nguoi dat con luu
+  for (const b of Object.values(ban)) {
+    const r = q('SELECT cau FROM lv_cau WHERE ban = ?').get(b.id);
+    try { b.cau = r ? JSON.parse(r.cau) : q('SELECT kq FROM lv_van WHERE ban = ? ORDER BY van DESC LIMIT 72').all(b.id).reverse().map(x => b.luat.ma(JSON.parse(x.kq))); }
+    catch (e) { console.error('Casino Live: không đọc được bảng cầu', b.id, e); b.cau = []; }
+  }
+/*LIVE:}*/  const layBan = id => typeof id === 'string' && Object.hasOwn(ban, id) ? ban[id] : loi(404, 'Không có bàn này');
   const banVao = (id, pid) => { const b = layBan(id); return b.id === b.goc || vaoBan(b.id, pid) ? b : loi(403, 'Bàn này dành riêng.'); };
   const con = b => Math.max(0, b.den - Date.now());
   const goi = (ten, o) => `event:${ten}\ndata:${JSON.stringify(o)}\n\n`;
@@ -210,7 +217,8 @@ MUC_BAN.longho = [10, 1e7]; MUC_BAN.longhoni = [10, 1e7]; MUC_BAN.baccarat = [10
         q('INSERT INTO plays VALUES(?, ?) ON CONFLICT(game) DO UPDATE SET n = n + excluded.n').run(b.goc, l.length);
       }
       st?.luu(l.length);
-      return l;
+/*{DEV*/      q('INSERT INTO lv_cau VALUES(?, ?) ON CONFLICT(ban) DO UPDATE SET cau = excluded.cau').run(b.id, JSON.stringify([...b.cau, b.luat.ma(kq)].slice(-72)));
+/*LIVE:}*/      return l;
     });
     b.kq = kq; b.cau = [...b.cau, b.luat.ma(kq)].slice(-72); b.dien = Math.round(b.luat.dien(kq) * N.dien);
     b.ra = ds.map(c => [b.cuoc.get(c.pid)?.ten ?? '', c.dat, c.tra, ...(c.hu ? [c.hu] : [])]);
