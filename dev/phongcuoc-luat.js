@@ -75,13 +75,9 @@
   // Moi muc cua tro bai la mot ban
   const ban1 = (tro, m, chung, i, n) => ({ id: `m${m}`, av: BAI_BAN[Math.floor(i * 4 / n)][0], ten: `Bàn ${m.toLocaleString('vi-VN')}`, it: m, toi: m, can: m * ((chung ? HE_CHUNG : HE_DON)[tro] ?? 1), muc: [m], thang: false });
   // Phong cua tro ban. sanhCa: [{ muc }] cac sanh cua tro (quan tri dat, khong thi SANH.luoi)
-  const phongCa = (tro, sanhCa) => {
-    const T = nhom(tro).ban, ds = [...sanhCa].sort((a, b) => a.muc[0] - b.muc[0]);
-    if (tro !== 'luoi') return chia(ds.flatMap(s => s.muc), T).map(p => ({ ...p, can: p.it }));
-    // Me Luoi Day: dung ba cua cua dev/chuga.js (tach doi muc dan cua sanh cuoi)
-    const cua = ds.map(s => s.muc);
-    while (cua.length < 3 && cua.at(-1).length > 1) { const c = cua.pop(), g = Math.ceil(c.length / 2); cua.push(c.slice(0, g), c.slice(g)); }
-    return cua.map((m, i) => ({ id: `c${i}`, ten: T[i % T.length][1], av: T[i % T.length][0], it: m[0], toi: m.at(-1), can: 0, muc: [...m], thang: false }));
+  const phongCa = (tro, sanhCa) => { // moi sanh mot phong, du 5 muc dan cua sanh do; cac phong khong chung muc (khong chung sung)
+    const T = nhom(tro).ban;
+    return [...sanhCa].sort((a, b) => a.muc[0] - b.muc[0]).slice(0, T.length).map((s, i) => { const muc = [...s.muc]; return { id: tro === 'luoi' ? `c${i}` : ID[i + 1], ten: T[i][1], av: T[i][0], it: muc[0], toi: muc.at(-1), can: tro !== 'luoi' && i ? muc[0] * 5 : tro !== 'luoi' ? muc[0] : 0, muc, thang: false }; });
   };
   // ban: [it, nhieu] cua ban chung; rieng: muc quan tri da dat cho tro (mucSanh), da phang; SANH: bang sanh cua config.js; chung: vao ban nhieu nguoi
   const phong = (tro, { ban, rieng, SANH, chung, sanhCa }) => {

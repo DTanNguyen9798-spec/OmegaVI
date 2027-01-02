@@ -8,7 +8,7 @@
 @keyframes cg-tha{50%{transform:translateY(-1.6%) scale(1.012)}}
 @keyframes cg-loe{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:scale(1.5);opacity:0}}
 @keyframes cg-hat{0%{transform:rotate(var(--g)) translateX(4vmin) scale(1.6);opacity:0}15%{opacity:1}100%{transform:rotate(var(--g)) translateX(var(--x)) scale(.2);opacity:0}}
-.cg-cua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,28px);width:min(1040px,100%);flex:0 1 44dvh;min-height:0}
+.cg-cua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,28px);width:min(1040px,100%);flex:0 1 44dvh;min-height:0}
 .cg-cua button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;min-height:120px;max-height:44dvh;padding:8px 6px 12px;border:2px solid #ffd66b;border-radius:18px;background:linear-gradient(#0b5c8066,#03182ee6);color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 24px #000a,inset 0 0 26px #2fd8ff33;animation:cg-len .5s calc(.55s + var(--i)*.1s) ease-out both}
 .cg-cua button:is(:hover,:focus-visible){border-color:#fff3b0;box-shadow:0 0 26px #ffd23e99,inset 0 0 26px #2fd8ff66;outline:none}
 .cg-cua b{font-size:clamp(13px,2.3vmin,22px);color:#ffe27a;line-height:1.2;text-align:center}.cg-cua small{font-size:clamp(11px,1.7vmin,15px);line-height:1.25;text-align:center}

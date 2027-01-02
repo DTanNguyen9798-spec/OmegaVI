@@ -92,12 +92,12 @@ const DIEM_NGAY = 1000, DIEM_NGAY_CHU = '1.000';
 const activePromos = () => CFG.promos.filter(promoLive);
 
 // ===== Muc cua tung sanh (dan moi vien, chip moi van) do quan tri dat: CFG.sanh = { tro: { sanh: [muc] } }. Khong dat thi tro giu muc cua minh =====
-const SANH_BAN = [{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 200, 300, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 5000] }], SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
+const SANH_BAN = /*{DEV*/[{ id: 'thuong', ten: 'Sảnh Thường', muc: [50, 100, 300, 400, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 4000, 5000] }]/*LIVE:[{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 200, 300, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 5000] }]}*/, SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
 const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'/*{DEV*/, 'khongchien', 'thietgiap'/*LIVE:}*/].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'samloc', 'demla', 'phom', 'xidach', 'caothap', 'lieng', 'maubinh', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
 // Tro da doc muc tu day. Chua noi thi quan tri va may chu khong nhan muc rieng (neu nhan, nguoi choi dat muc cu se bi ghi nghi van oan)
 const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'/*{DEV*/, 'khongchien', 'thietgiap'/*LIVE:}*/, 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'samloc', 'demla', 'xidach', 'caothap', 'baccarat', 'lieng', 'maubinh'];
 // Dem La giu truoc 26 lan muc nen tran thap hon (26 x muc <= 10 trieu)
-const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 4 } : { min: 10, max: id === 'demla' ? 384615 : id === 'lieng' ? 2500000 : 1e7, tu: 1, den: 5 };
+const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: /*{DEV*/5/*LIVE:4}*/ } : { min: 10, max: id === 'demla' ? 384615 : id === 'lieng' ? 2500000 : 1e7, tu: 1, den: 5 };
 // '' la hop le, nguoc lai la cau bao loi. Muc tang dan qua ca cac sanh cua tro
 function kiemSanh(id, c) {
   if (!SANH_NOI.includes(id)) return 'Trò này chưa chỉnh được mức.';

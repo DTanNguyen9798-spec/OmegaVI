@@ -5,10 +5,9 @@
   if (typeof PLAY !== 'object' || !PLAY.luoi) return;
   const A = n => `dev/chuga/${n}.webp`, TRUM = ['coc-vang', 'bach-tuoc-lon', 'ca-nha-tang'], TEN = ['Cóc Vàng', 'Bạch Tuộc', 'Cá Nhà Táng'];
   const yen = () => (typeof still === 'function' && still()) || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  // Ba cua tu cac sanh dang co. It hon ba sanh thi tach doi muc dan cua sanh cuoi (van la sanh do, chi chon san muc dan)
+  // Moi sanh mot cua
   function cua(ds) {
     const ra = ds.map(s => ({ id: s.id, ten: s.ten, muc: s.muc }));
-    while (ra.length < 3 && ra.at(-1).muc.length > 1) { const c = ra.pop(), g = Math.ceil(c.muc.length / 2); ra.push({ ...c, muc: c.muc.slice(0, g) }, { ...c, ten: `${c.ten} · đạn to`, muc: c.muc.slice(g) }); }
     return ra;
   }
   function moSanh() {
