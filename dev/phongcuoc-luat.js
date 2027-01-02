@@ -77,7 +77,7 @@
   // Phong cua tro ban. sanhCa: [{ muc }] cac sanh cua tro (quan tri dat, khong thi SANH.luoi)
   const phongCa = (tro, sanhCa) => { // moi sanh mot phong, du 5 muc dan cua sanh do; cac phong khong chung muc (khong chung sung)
     const T = nhom(tro).ban;
-    return [...sanhCa].sort((a, b) => a.muc[0] - b.muc[0]).slice(0, T.length).map((s, i) => { const muc = [...s.muc]; return { id: tro === 'luoi' ? `c${i}` : ID[i + 1], ten: T[i][1], av: T[i][0], it: muc[0], toi: muc.at(-1), can: tro !== 'luoi' && i ? muc[0] * 5 : tro !== 'luoi' ? muc[0] : 0, muc, thang: false }; });
+    return [...sanhCa].sort((a, b) => a.muc[0] - b.muc[0]).slice(0, T.length).map((s, i) => { const muc = [...s.muc]; return { id: tro === 'luoi' ? `c${i}` : ID[i + 1], ten: T[i][1], av: T[i][0], it: muc[0], toi: muc.at(-1), can: tro !== 'luoi' ? muc[0] : 0, muc, thang: false }; });
   };
   // ban: [it, nhieu] cua ban chung; rieng: muc quan tri da dat cho tro (mucSanh), da phang; SANH: bang sanh cua config.js; chung: vao ban nhieu nguoi
   const phong = (tro, { ban, rieng, SANH, chung, sanhCa }) => {
