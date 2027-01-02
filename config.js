@@ -92,7 +92,7 @@ const DIEM_NGAY = 1000, DIEM_NGAY_CHU = '1.000';
 const activePromos = () => CFG.promos.filter(promoLive);
 
 // ===== Muc cua tung sanh (dan moi vien, chip moi van) do quan tri dat: CFG.sanh = { tro: { sanh: [muc] } }. Khong dat thi tro giu muc cua minh =====
-const SANH_BAN = /*{DEV*/[{ id: 'thuong', ten: 'Sảnh Thường', muc: [50, 100, 300, 400, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 4000, 5000] }]/*LIVE:[{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 200, 300, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 5000] }]}*/, SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
+const SANH_BAN = /*{DEV*/[{ id: 'thuong', ten: 'Sảnh Thường', muc: [50, 100, 200, 300, 400] }, { id: 'giua', ten: 'Sảnh Giữa', muc: [500, 600, 700, 800, 900] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 4000, 5000] }]/*LIVE:[{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 200, 300, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 2000, 3000, 5000] }]}*/, SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
 const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'/*{DEV*/, 'khongchien', 'thietgiap'/*LIVE:}*/].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'samloc', 'demla', 'phom', 'xidach', 'caothap', 'lieng', 'maubinh', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
 // Tro da doc muc tu day. Chua noi thi quan tri va may chu khong nhan muc rieng (neu nhan, nguoi choi dat muc cu se bi ghi nghi van oan)
 const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'/*{DEV*/, 'khongchien', 'thietgiap'/*LIVE:}*/, 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'samloc', 'demla', 'xidach', 'caothap', 'baccarat', 'lieng', 'maubinh'];
@@ -102,8 +102,9 @@ const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 
 function kiemSanh(id, c) {
   if (!SANH_NOI.includes(id)) return 'Trò này chưa chỉnh được mức.';
   const g = sanhGioi(id), so = n => n.toLocaleString('vi-VN'); let truoc = 0;
-  if (c === null || typeof c !== 'object' || Object.keys(c).length !== SANH[id].length) return 'Cần đủ mức cho mọi sảnh của trò.';
-  for (const s of SANH[id]) {
+  const co = s => s.id !== 'giua' || Object.hasOwn(c, 'giua'); // muc dat tu thoi hai sanh (khong co 'giua') van dung: giu nguyen hai sanh, khong tu mo them muc
+  if (c === null || typeof c !== 'object' || Object.keys(c).length !== SANH[id].filter(co).length) return 'Cần đủ mức cho mọi sảnh của trò.';
+  for (const s of SANH[id].filter(co)) {
     const m = Object.hasOwn(c, s.id) ? c[s.id] : null;
     if (!Array.isArray(m) || m.length < g.tu || m.length > g.den) return `${s.ten}: cần từ ${g.tu} đến ${g.den} mức.`;
     for (const n of m) {
@@ -115,7 +116,7 @@ function kiemSanh(id, c) {
   return '';
 }
 // Muc quan tri da dat: [{ id, ten, muc }], hoac undefined de tro dung mac dinh cua minh
-const mucSanh = id => { const c = CFG.sanh?.[id]; return c && !kiemSanh(id, c) ? SANH[id].map(s => ({ id: s.id, ten: s.ten, muc: [...c[s.id]] })) : undefined; };
+const mucSanh = id => { const c = CFG.sanh?.[id]; return c && !kiemSanh(id, c) ? SANH[id].filter(s => c[s.id]).map(s => ({ id: s.id, ten: s.ten, muc: [...c[s.id]] })) : undefined; };
 // Tro nhieu cua: so chip mot cua la tong cac chip da cham, nen phai ghep duoc tu cac muc cua sanh. Dung chung cho g/ban.js va soi.js.
 // Muc la ky lam phai thu qua 5000 buoc thi coi la hop le: tha bo sot, khong bao oan
 function ghepMuc(n, ds) {

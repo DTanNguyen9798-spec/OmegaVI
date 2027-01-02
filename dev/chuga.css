@@ -8,7 +8,7 @@
 @keyframes cg-tha{50%{transform:translateY(-1.6%) scale(1.012)}}
 @keyframes cg-loe{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:scale(1.5);opacity:0}}
 @keyframes cg-hat{0%{transform:rotate(var(--g)) translateX(4vmin) scale(1.6);opacity:0}15%{opacity:1}100%{transform:rotate(var(--g)) translateX(var(--x)) scale(.2);opacity:0}}
-.cg-cua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,28px);width:min(1040px,100%);flex:0 1 44dvh;min-height:0}
+.cg-cua{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,2vw,28px);width:min(1040px,100%);flex:0 1 44dvh;min-height:0}
 .cg-cua button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;min-height:120px;max-height:44dvh;padding:8px 6px 12px;border:2px solid #ffd66b;border-radius:18px;background:linear-gradient(#0b5c8066,#03182ee6);color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 24px #000a,inset 0 0 26px #2fd8ff33;animation:cg-len .5s calc(.55s + var(--i)*.1s) ease-out both}
 .cg-cua button:is(:hover,:focus-visible){border-color:#fff3b0;box-shadow:0 0 26px #ffd23e99,inset 0 0 26px #2fd8ff66;outline:none}
 .cg-cua b{font-size:clamp(13px,2.3vmin,22px);color:#ffe27a;line-height:1.2;text-align:center}.cg-cua small{font-size:clamp(11px,1.7vmin,15px);line-height:1.25;text-align:center}
@@ -24,7 +24,7 @@
 @keyframes cg-coc{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.965)}}
 @keyframes cg-tuoc{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(-4%) rotate(2.5deg)}}
 @keyframes cg-boi{0%,100%{transform:translate(3%,2%) rotate(2.5deg)}25%{transform:translate(0,-3%) rotate(0)}50%{transform:translate(-3%,1%) rotate(-3deg)}75%{transform:translate(0,3%) rotate(1deg)}}
-@media(orientation:portrait) and (max-width:699px){.cg-cua{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);flex:1 1 0;gap:8px}.cg-cua button{display:grid;grid-template:'h t' 1fr 'h s' 1fr/46% 1fr;min-height:0;max-height:none;padding:6px 10px}.cg-cua button b{align-self:end;font-size:19px}.cg-cua button small{align-self:start;font-size:13px}.cg-trum{grid-area:h;height:100%}.cg-logo{height:min(34dvh,80vw)}}
+@media(orientation:portrait) and (max-width:699px){.cg-cua{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);flex:1 1 0;gap:8px}.cg-cua button{display:grid;grid-template:'h t' 1fr 'h s' 1fr/46% 1fr;min-height:0;max-height:none;padding:6px 10px}.cg-cua button b{align-self:end;font-size:19px}.cg-cua button small{align-self:start;font-size:13px}.cg-trum{grid-area:h;height:100%}.cg-logo{height:min(34dvh,80vw)}}
 @media(orientation:landscape) and (max-height:500px){.cg-sanh{flex-direction:row;padding:44px 10px 8px;gap:14px}.cg-logo{height:min(66dvh,30vw)}.cg-cua{flex:1 1 0;height:100%;gap:8px}.cg-cua button{max-height:none}.cg-cua b{font-size:14px}}
 .cg-yen *,.cg-yen .cg-trum:before{animation:none!important}.cg-yen :is(.cg-loe,u){display:none}
 /* An o chon sanh va thanh dan khi man chon sanh dang mo: khong lot phim Tab xuong duoi */

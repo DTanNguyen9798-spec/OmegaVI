@@ -517,10 +517,10 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
       for (const [id, v] of Object.entries(d)) { const loi = !SANH_NOI.includes(id) ? 'Trò này chưa chỉnh được mức.' : v !== null && kiemSanh(id, v); if (loi) bad(`${ten[id] ?? 'Trò lạ'}: ${loi}`); }
       return motLan(c, 'sanh', d, (key, ai) => {
-        const k = cfg(), t = k.sanh || {}, doi = Object.entries(d).map(([id, v]) => [id, v && Object.fromEntries(SANH[id].map(s => [s.id, v[s.id]]))]).filter(([id, v]) => JSON.stringify(t[id] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
+        const k = cfg(), t = k.sanh || {}, doi = Object.entries(d).map(([id, v]) => [id, v && Object.fromEntries(SANH[id].filter(s => v[s.id]).map(s => [s.id, v[s.id]]))]).filter(([id, v]) => JSON.stringify(t[id] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         for (const [id, v] of doi) { q('INSERT INTO sanh_so(at, ai, tro, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), ai, id, JSON.stringify(t[id] ?? null), JSON.stringify(v), lydo); if (v === null) delete t[id]; else t[id] = v; }
         k.sanh = t; setCfg(k);
-        audit(ai, 'Đổi mức sảnh', `${doi.map(([id, v]) => `${ten[id]}: ${v === null ? 'mặc định' : SANH[id].map(s => v[s.id].join(', ')).join(' | ')}`).join('; ')}. Lý do: ${lydo}`);
+        audit(ai, 'Đổi mức sảnh', `${doi.map(([id, v]) => `${ten[id]}: ${v === null ? 'mặc định' : SANH[id].filter(s => v[s.id]).map(s => v[s.id].join(', ')).join(' | ')}`).join('; ')}. Lý do: ${lydo}`);
         return { muc: t };
       });
     }),

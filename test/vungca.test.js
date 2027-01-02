@@ -23,9 +23,11 @@ test('San Thuy Quai: it ca nho, nhieu con to, trum ra day hon; he so, ti le bat 
   // quay het moi so rut: dung 955/1000 cho tung con, moi muc dan
   assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => { let n = 0; for (let i = 0; i < 1000 * f.m; i++) n += luRoll(f.m, () => i, f.id); return n; }))")), l.map(() => 955));
 });
-test('San Thuy Quai: nang sung chi doi muc dat va hinh. Khong tru chip khi nang, di qua ca hai sanh, bon khau ve khac nhau, ti le bat khong doi', () => {
+test('San Thuy Quai: nang sung chi doi muc dat va hinh. Khong tru chip khi nang, di qua ca ba sanh, bon khau ve khac nhau, ti le bat khong doi', () => {
   const r = trong('sanquai', `const ds = [], chip0 = w.chip; for (const b of luMoiMuc()) { luChonMuc(b); ds.push([luBet, luTenDu(b), luSanh().id, luLoai().map(luChet).join()]); } return { ds, tru: chip0 - w.chip, me: w.live.sanquai === undefined };`);
-  assert.deepEqual(r.ds.map(x => x.slice(0, 3)), [[50, 'Lao Săn', 'thuong'], [100, 'Lao Săn Song Nòng', 'thuong'], [300, 'Đại Bác Tam Nòng', 'thuong'], [400, 'Đại Bác Băng Tinh', 'thuong'], [500, 'Đại Bác Ngọc Bích', 'thuong'], [1000, 'Pháo Xoay Lôi Điện', 'lon'], [2000, 'Pháo Xoay Hoàng Kim', 'lon'], [3000, 'Pháo Diệt Quái Hỏa Tiễn', 'lon'], [4000, 'Pháo Diệt Quái Long Thần', 'lon'], [5000, 'Pháo Diệt Quái Thiên Vương', 'lon']]);
+  const G = r.ds.map(x => x.slice(0, 3));
+  assert.deepEqual(G.map(x => [x[0], x[2]]), [...[50, 100, 200, 300, 400].map(b => [b, 'thuong']), ...[500, 600, 700, 800, 900].map(b => [b, 'giua']), ...[1000, 2000, 3000, 4000, 5000].map(b => [b, 'lon'])]);
+  assert.equal(new Set(G.map(x => x[1])).size, 15, 'moi muc mot khau, ten rieng');
   assert.equal(new Set(r.ds.map(x => x[3])).size, 1); assert.equal(r.tru, 0); assert.equal(r.me, true);
 });
 test('khong vung nao dung lai ca cua vung khac', () => {

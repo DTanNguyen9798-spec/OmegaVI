@@ -73,7 +73,7 @@ test('máy chủ: chọn bàn, phòng rồi thì cược ngoài mức bị từ 
   const them = await choi('hainhip', { viec: 'them', muc: 5000, cua: 'tai' }); assert.equal(them.st, 400); assert.match(them.j.error, /chỉ nhận cược/);
   // tro ban: da chon sanh thi moi vien dan phai dung muc cua sanh, tro chua chon khong gioi han
   for (const tro of CA) {
-    const id = tro === 'luoi' ? 'c1' : tro === 'bosslon' ? 'caothu' : 'thuong', muc = tro === 'luoi' || tro === 'bosslon' ? [1000, 2000, 3000, 4000, 5000] : [50, 100, 300, 400, 500]; // tro ban: phong = sanh, 5 muc
+    const id = tro === 'luoi' ? 'c2' : tro === 'bosslon' ? 'caothu' : 'thuong', muc = tro === 'luoi' || tro === 'bosslon' ? [1000, 2000, 3000, 4000, 5000] : [50, 100, 200, 300, 400]; // tro ban: phong = sanh, 5 muc
     const p = (await goi('POST', 'phongcuoc', { tro, phong: id })).j.phong; assert.deepEqual(p.muc, muc, tro);
     const truocChip = chip();
     const ra = await choi(tro, { viec: 'ban', dan: [[muc[0], 1, 0], [muc[0] === 50 ? 1000 : 100, 2, 0]] }); assert.equal(ra.st, 400, tro); assert.match(ra.j.error, /chỉ nhận/, tro); assert.equal(chip(), truocChip, tro);
@@ -153,7 +153,7 @@ test('hình đại diện bàn: 36 khung khác nhau thật; bấm bàn thì di�
   const bamDuoc = sel => p.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return t === e || e.contains(t); }, sel);
   for (const [w_, h_] of [[390, 844], [1366, 768]]) {
     await p.setViewportSize({ width: w_, height: h_ });
-    for (const [tro, nut, chon, muc] of [['luoi', '#body .cg-ve', '#body [data-cua="1"]', [1000, 2000, 3000, 4000, 5000]], ['khongchien', '#pcHop .pc-ve', '#pcHop [data-p=thuong]', [50, 100, 300, 400, 500]]]) {
+    for (const [tro, nut, chon, muc] of [['luoi', '#body .cg-ve', '#body [data-cua="2"]', [1000, 2000, 3000, 4000, 5000]], ['khongchien', '#pcHop .pc-ve', '#pcHop [data-p=thuong]', [50, 100, 200, 300, 400]]]) {
       await p.goto(g); await p.waitForFunction(() => window.phongCuoc);
       await p.click(`#lobby [data-game="${tro}"]`); await p.waitForSelector(nut);
       await p.waitForTimeout(700); assert.ok(await bamDuoc(nut), `${tro} ${w_} nut ve`);

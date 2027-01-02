@@ -238,7 +238,7 @@
     ghi(SS, [...doi.map(([id, v]) => ({ at: Date.now(), ai: AI, tro: id, truoc: t[id] ?? null, sau: v, lydo })), ...doc(SS, [])].slice(0, 200));
     for (const [id, v] of doi) if (v === null) delete t[id]; else t[id] = v;
     k.sanh = t; luuCfg(k);
-    nhatKy('Đổi mức sảnh', `${doi.map(([id, v]) => `${tro(id).name}: ${v === null ? 'mặc định' : SANH[id].map(s => v[s.id].join(', ')).join(' | ')}`).join('; ')}. Lý do: ${lydo}`);
+    nhatKy('Đổi mức sảnh', `${doi.map(([id, v]) => `${tro(id).name}: ${v === null ? 'mặc định' : SANH[id].filter(s => v[s.id]).map(s => v[s.id].join(', ')).join(' | ')}`).join('; ')}. Lý do: ${lydo}`);
     return { muc: t, trung: false };
   };
 

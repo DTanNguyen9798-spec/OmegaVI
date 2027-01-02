@@ -13,6 +13,11 @@ test('kiểm mức: số nguyên dương, có trần, tăng dần qua các sản
   assert.equal(k('luoi', { thuong: [200, 800], lon: [2000, 9000] }), '');
   assert.equal(k('luoi', { thuong: [200], lon: [2000, 9000] }), '');
   for (const c of [{ thuong: [200, 3000], lon: [2000, 9000] }, { thuong: [200, 800], lon: [2000, 100001] }]) assert.notEqual(k('luoi', c), '');
+  // Ba sanh; muc dat tu thoi hai sanh van hop le va giu dung hai sanh (khong tu mo them muc)
+  assert.equal(k('luoi', { thuong: [100], giua: [600], lon: [2000] }), '');
+  for (const c of [{ thuong: [700], giua: [600], lon: [2000] }, { thuong: [100], giua: [600] }, { thuong: [100], lon: [2000], la: [1] }, { thuong: [100], giua: [], lon: [2000] }]) assert.notEqual(k('luoi', c), '');
+  g.run("CFG.sanh = { luoi: { thuong: [100, 200, 300, 500], lon: [1000, 5000] } }");
+  assert.deepEqual(js(g.run("mucSanh('luoi')")).map(x => [x.id, x.muc]), [['thuong', [100, 200, 300, 500]], ['lon', [1000, 5000]]]);
 });
 
 test('trình duyệt: không đặt thì như cũ; đặt rồi thì chỉ còn mức của sảnh, rời trò trả lại mức cũ', () => {
@@ -45,7 +50,7 @@ test('máy chủ: chỉ quản trị, có lịch sử và nhật ký, tới ngư
   assert.deepEqual(js(app.qt.mucHop().sanh), {}, 'trong 3 ngày sau khi rời mặc định chưa giới hạn');
   await goi({ pokerdoi: { chinh: [300] } }); app.q("UPDATE config SET json = json_set(json, '$.sanh.poker', json('{\"chinh\":[700]}'))").run();
   assert.deepEqual(js(app.qt.mucHop().sanh), { poker: [700] });
-  await goi({ luoi: { thuong: [200], lon: [9000] } }); assert.deepEqual(js(app.qt.mucHop().sanh.luoi).sort((x, y) => x - y), [50, 100, 200, 300, 400, 500, 1000, 2000, 3000, 4000, 5000, 9000]);
+  await goi({ luoi: { thuong: [200], lon: [9000] } }); assert.deepEqual(js(app.qt.mucHop().sanh.luoi).sort((x, y) => x - y), [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000, 9000]);
   // Phao
   const ph = (doi, them = {}, ai = a) => ai('POST', 'admin/qt/phao', { doi, reason: 'thử pháo', key: crypto.randomUUID(), ...them }), P = { gia: 2, bat: 2, nhip: 3, phi: 5000 };
   assert.equal((await ph({ luoi: { ...P, gia: 3 } }, {}, p)).status, 401);
