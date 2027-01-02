@@ -50,13 +50,13 @@
   function nhipChia() {
     clearTimeout(hen);
     if (!hang.length) loai = '';
-    const [k, ms] = hang.length ? hang.shift() : [0, 2200 + Math.random() * 2800];
+    const [k, ms] = hang.length ? hang.shift() : [0, 1400 + Math.random() * 1800];
     khung = k; veChia();
     hen = setTimeout(() => {
       if (!document.querySelector?.('#body .lh-chia') || still()) return void (dang = false);
       if (!loai && !document.hidden) { loai = Math.random() < .75 ? 'chop' : 'cuoi'; hang = [...bo()[loai]]; }
       nhipChia();
-    }, ms);
+    }, ms * .65);
   }
   function cuChi(ten) {
     if (still() || !dang || UU[loai] > 0 && UU[loai] >= UU[ten]) return;

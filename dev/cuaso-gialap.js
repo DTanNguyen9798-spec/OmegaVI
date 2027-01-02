@@ -23,7 +23,7 @@
   window.cuaSo?.nguon(so);
 
   // Cam ket bam la THAT (congbang.js, may chu Dev): chi hien khi may chu dang giu chip va tra cam ket cho tro dang mo
-  const coCam = new Set(['taixiu', 'sicbo', 'baucua', 'xocdia']);
+  const coCam = new Set(['taixiu', 'sicbo', 'baucua', 'xocdia', 'longho', 'longhoni']); // longho (ban toi), longhoni: ban chung, cam ket cua van dang chay
   let cam = null, lanHoi = 0;
   async function veCam() {
     const dlg = document.getElementById('dlg'), tro = dlg?.open && /(?:^| )g-(\w+)/.exec(dlg.className)?.[1];
