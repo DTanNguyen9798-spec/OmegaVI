@@ -269,7 +269,7 @@
       if (khoa) return khoa;
       const g = cung(); return song().sort((a, b) => Math.hypot(a.x - g.x, a.y - g.y) - Math.hypot(b.x - g.x, b.y - g.y))[0];
     }
-    function huongToi(x, y) { const g = cung(); let a = Math.atan2(y - g.y, x - g.x); if (a > 0) a = x < g.x ? -Math.PI + .12 : -.12; return kep(a, -Math.PI + .12, -.12); }
+    function huongToi(x, y) { const g = cung(); let a = Math.atan2(y - g.y, x - g.x); if (a > 0) a = x < g.x ? -Math.PI : 0; return kep(a, -Math.PI, 0); }
     // Boss dau tien tren duong dan: neu no bi ha truoc khi dan toi, vien dan van tinh la da ban vao no
     function tren(x, y, a) { let b; for (let i = 0; i < 200 && !b && x > 0 && x < W && y > 0; i++) { x += Math.cos(a) * 10; y += Math.sin(a) * 10; b = taiDiem(x, y); } return { x, y, b }; }
     function banMot() {

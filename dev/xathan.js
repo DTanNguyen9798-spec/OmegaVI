@@ -247,7 +247,7 @@
     function banTen(x, y) {
       if (ten.length >= LU_AIR) return;
       const muc = duocBan(); if (!muc) { nhip = .25; return; }
-      const g = cung(), a = Math.atan2(Math.min(y - g.y, -H * .06), x - g.x);
+      const g = cung(), a = Math.atan2(Math.min(y - g.y, 0), x - g.x);
       phong(a, muc, khoa); nhip = Math.max(nhip, -.05) + LU_BAN.gap / 1000 / CHAM;
       if (t - kTap > .09) { kTap = t; khoi_(g.x + Math.cos(a) * caoSung() * .62, g.y + Math.sin(a) * caoSung() * .62, 1, U * .035, .03); window.sfx?.('tap'); }
       if (tu > 0 && !--tu) { hoi.tu = KY[1][3]; o.veTu(0); }

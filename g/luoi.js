@@ -1315,7 +1315,7 @@ function luAim(x, y) {
   const g = luGun();
   let a = Math.atan2(y - g.y, x - g.x);
   if (a > 0) a = x < g.x ? -Math.PI : 0;
-  lu.ang = luClamp(a, -Math.PI + .12, -.12);
+  lu.ang = luClamp(a, /*{DEV*/-Math.PI, 0/*LIVE:-Math.PI + .12, -.12}*/); // DEV quay du 180 do
 }
 // May chu giu vi (window.luChipMay): quan tri doi muc sanh ma man con muc dan cu thi khong ban vien do (may chu tu choi va ghi nghi van).
 // Chuyen sang muc gan nhat cua sanh moi (bang nhau thi lay muc nho), tat Tu ban va nha co: nguoi choi thay muc moi roi moi bam ban lai
@@ -3219,7 +3219,7 @@ function luMo(id) {
     if (lu.ngam && /^(Arrow|Enter$| $|Escape$)/.test(e.key)) { // bom bang ban phim: mui ten doi vong, phim cach tha, Esc thoi
       e.preventDefault(); e.stopPropagation(); const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (v) { lu.ngam.x = luClamp(lu.ngam.x + v[0] * 24, 0, lu.W); lu.ngam.y = luClamp(lu.ngam.y + v[1] * 24, 0, lu.H); } else if (e.key === 'Escape') { lu.ngam = null; luNut(); } else if (!e.repeat) luBom(lu.ngam.x, lu.ngam.y);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); lu.ang = luClamp(lu.ang + (e.key === 'ArrowLeft' ? -.09 : .09), -Math.PI + .12, -.12); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); lu.ang = luClamp(lu.ang + (e.key === 'ArrowLeft' ? -.09 : .09), /*{DEV*/-Math.PI, 0/*LIVE:-Math.PI + .12, -.12}*/); }
     else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) { lu.key = true; luFire(); } }
   };
   cv.onkeyup = e => { if (e.key === ' ' || e.key === 'Enter') lu.key = false; };
