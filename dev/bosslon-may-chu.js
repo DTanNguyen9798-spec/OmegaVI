@@ -51,13 +51,25 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
     if (P) return P;
     const s = sanhs.find(x => x.id === id);
     if (!s) return null;
-    P = { id, mucDs: s.ds, ds: new Set(), nhip: null, vang: 0, bangLuc: 0 };
+    P = { id, mucDs: s.ds, ds: new Set(), nhip: null, vang: 0, bangLuc: 0, muc: new Map(), ban: new Map() }; // muc: ten -> muc dan vien gan nhat; ban: loat vua ban, cho gui
     P.phong = PHONG_BOSS.taoPhong({ loai, rnd01, nay, sanh: sanhs.indexOf(s), cidMoi: () => ++so, khiChet: (cid, ca) => ghiChet(cid, ca, s.ds), phat: (ten, d) => { const chu = goi(ten, d); for (const k of P.ds) ghi(k, chu); } });
     phongs.set(id, P);
     return P;
   }
   const soNguoi = P => new Set([...P.ds].map(k => k.pid)).size;
   function roi(P, k) { if (P.ds.delete(k)) { noi--; clearInterval(k.nhip); if (!P.ds.size) P.vang = nay(); } }
+  // Nguoi that dang trong phong, de may khac ve sung cua ho: chi [ten hien thi, so sung 0-9] (toi da 12). Khong co ma tai khoan, khong co so du
+  const dsNguoi = P => [...new Set([...P.ds].map(k => k.ten))].slice(0, 12).map(ten => [ten, PHONG_BOSS.sungCua(P.muc.get(ten) ?? P.mucDs[0])]);
+  // Vien vua tinh cua mot nguoi: gom ca loat roi bao nguoi KHAC trong phong (chi de ve dan): [ten, so sung, ma boss, so vien]
+  function baoBan(P, ten, muc, cid) {
+    P.muc.set(ten, muc);
+    if (!P.ban.size) queueMicrotask(() => {
+      for (const [ai, sung, ma, n] of P.ban.values()) { const chu = goi('ban', [ai, sung, ma, n]); for (const k of P.ds) if (k.ten !== ai) ghi(k, chu); }
+      P.ban.clear();
+    });
+    const khoa = `${ten} ${cid} ${muc}`, x = P.ban.get(khoa);
+    if (x) x[3]++; else P.ban.set(khoa, [ten, PHONG_BOSS.sungCua(muc), cid, 1]);
+  }
   function chay(P) {
     if (P.nhip) return;
     P.nhip = setInterval(() => {
@@ -66,7 +78,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
         if (!P.ds.size && t - P.vang >= GIU_NHIP) { clearInterval(P.nhip); P.nhip = null; P.phong.xoaBang(); return; }
         P.phong.nhip(t);
         if (t - P.bangLuc < 1000 || !P.ds.size) return;
-        P.bangLuc = t; const chung = { nay: t, may: P.phong.soMay(), nguoi: soNguoi(P), ds: P.phong.bang() };
+        P.bangLuc = t; const chung = { nay: t, may: P.phong.soMay(), nguoi: soNguoi(P), ng: dsNguoi(P), ds: P.phong.bang() };
         const x = P.phong.xepHang(), cua = (ds, ten) => { const i = ds.findIndex(d => d[0] === ten); return i < 0 ? [0, 0] : [i + 1, ds[i][1]]; }; // [hang, chip]
         chung.xh = { st: x.st.slice(0, 30), th: x.th.slice(0, 30) };
         for (const k of P.ds) ghi(k, goi('bang', { ...chung, toi: P.phong.stCua(k.ten), toiXh: { st: cua(x.st, k.ten), th: cua(x.th, k.ten) } }));
@@ -93,7 +105,7 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
       ghi(k, goi('nhip', { nay: nay() }));
     }, 15000);
     k.nhip.unref?.();
-    ghi(k, `retry:${1000 + Math.floor(Math.random() * 2000)}\n${goi('chup', { ...P.phong.chup(), phong: P.id, ten: p.name, nguoi: soNguoi(P) })}`);
+    ghi(k, `retry:${1000 + Math.floor(Math.random() * 2000)}\n${goi('chup', { ...P.phong.chup(), phong: P.id, ten: p.name, nguoi: soNguoi(P), ng: dsNguoi(P) })}`);
     chay(P);
   }
   // choi.js banCa hoi truoc khi boc so: 'song' (con song, tren san hay da roi san), 'chet', hay null (ma la, da quen, sai loai, boss cua sanh khac: choi.js tu choi ca loat, khong tru chip)
@@ -109,7 +121,12 @@ function taoPhongBoss({ Err, player, playerOf, publicCfg = () => ({ off: [] }), 
     xet,
     cauMat: 'Boss này không còn trong phòng. Chờ sân cập nhật rồi bắn tiếp.',
     // Goi SAU khi giao dich da ghi. p: co may ha cua vien nay; muc: chip cua vien; trung: may chu da boc trung; thang: chip tra
-    vien: (cid, p, ten, muc, trung, thang) => tim(cid)?.[0].phong.vien(cid, p, ten, muc, trung, thang) ?? null,
+    vien: (cid, p, ten, muc, trung, thang) => {
+      const P = tim(cid)?.[0];
+      if (!P) return null;
+      if ([...P.ds].some(k => k.ten === ten)) baoBan(P, ten, muc, cid);
+      return P.phong.vien(cid, p, ten, muc, trung, thang) ?? null;
+    },
     phong: id => lay(id)?.phong,
     dong() { dung = true; for (const P of phongs.values()) { clearInterval(P.nhip); P.nhip = null; for (const k of P.ds) { clearInterval(k.nhip); k.res.end(); } P.ds.clear(); } noi = 0; },
   };
