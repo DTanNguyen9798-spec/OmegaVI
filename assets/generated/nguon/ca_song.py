@@ -107,17 +107,17 @@ def phan(gx, gy, vung, tam, goc):
 
 # ---------- danh bong ----------
 def danh_bong(f, p, o, gx, gy):
-    a = f[..., 3:] / 255; c = f[..., :3] / np.maximum(f[..., 3:], 1)
-    c = c + (c - cv2.GaussianBlur(c, (0, 0), 1.1)) * o.get('net', .55)  # net
-    lon = cv2.GaussianBlur(c * a, (0, 0), 14) / np.maximum(cv2.GaussianBlur(a[..., 0], (0, 0), 14)[..., None], .05); c = np.clip(c + (c - lon) * .16 * (a > .5), 0, 1)  # khoi ro hon
+    a = f[..., 3:] / 255; c = f[..., :3] / np.maximum(f[..., 3:], 1); he = o.get('he', 1); gx, gy = gx / he, gy / he  # he: do net gap may lan bo thuong (ca_trum_net.py)
+    c = c + (c - cv2.GaussianBlur(c, (0, 0), 1.1 * he)) * o.get('net', .55)  # net
+    lon = cv2.GaussianBlur(c * a, (0, 0), 14 * he) / np.maximum(cv2.GaussianBlur(a[..., 0], (0, 0), 14 * he)[..., None], .05); c = np.clip(c + (c - lon) * .16 * (a > .5), 0, 1)  # khoi ro hon
     c = c + (c * c * (3 - 2 * c) - c) * o.get('tuong', .5); xam = c.mean(2, keepdims=True); c = xam + (c - xam) * o.get('dam', 1.14)
-    al = a[..., 0]; d = cv2.GaussianBlur(al, (0, 0), 2.2); tren = np.clip(al - np.roll(d, 3, 0), 0, 1) * al; duoi_ = np.clip(al - np.roll(d, -4, 0), 0, 1) * al  # vien sang phia tren, toi phia duoi
+    al = a[..., 0]; d = cv2.GaussianBlur(al, (0, 0), 2.2 * he); tren = np.clip(al - np.roll(d, round(3 * he), 0), 0, 1) * al; duoi_ = np.clip(al - np.roll(d, -round(4 * he), 0), 0, 1) * al  # vien sang phia tren, toi phia duoi
     m = np.array(o.get('vien', (190, 235, 255))) / 255.
     van = np.sin(gx * .052 + 1.3 * np.sin(gy * .045 + p) + p) + np.sin(gx * .031 - gy * .06 - 1.1 * np.sin(gx * .03 - p) - p); van = np.clip(1 - np.abs(van) * 1.5, 0, 1) ** 2  # van nuoc nang chay tren lung
     ys = np.nonzero(al > .5)[0]; y0, y1 = (np.percentile(ys, 5), np.percentile(ys, 95)) if len(ys) else (0, 1); lung = np.clip(1.1 - 1.7 * (gy - y0) / max(1, y1 - y0), 0, 1)
     c = c * (1 - .38 * duoi_[..., None]) + m * (tren[..., None] * o.get('ria', .6) + (van * lung * o.get('van', .2))[..., None] * (.3 + c.mean(2, keepdims=True)))
     al2 = np.zeros_like(al); mau2 = np.zeros_like(c)
-    if 'quang' in o: al2 = cv2.GaussianBlur(al, (0, 0), 9) * (.4 + .12 * np.sin(p)); mau2 = al2[..., None] * np.array(o['quang']) / 255.  # quang mem om than
+    if 'quang' in o: al2 = cv2.GaussianBlur(al, (0, 0), 9 * he) * (.4 + .12 * np.sin(p)); mau2 = al2[..., None] * np.array(o['quang']) / 255.  # quang mem om than
     if 'phat' in o:  # phan phat sang: theo mau (do tong mau, do rong), dap nhip chay tu dau ra duoi
         h, rg, mm = o['phat']; x = cv2.cvtColor((np.clip(c, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32); dh = np.abs((x[..., 0] * 2 - h + 180) % 360 - 180); mm = np.array(mm) / 255.
         e = np.clip(1.3 * (1 - dh / rg), 0, 1) * np.clip((x[..., 1] - 60) / 90, 0, 1) * np.clip((x[..., 2] - 130) / 90, 0, 1) * al; e = e * (.62 + .5 * np.sin(p * 2 - gx * .03))
