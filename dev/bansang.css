@@ -1,0 +1,155 @@
+/* Chi ban DEV: ban moi cho cac tro bai. Lop .bs / .bs-bau / .bs-nhat / .bs-ban do dev/bansang.js gan. Nap sau cung; LIVE khong nap.
+   Phong, mat ban, khung avatar, bang ten, bien no hu, thanh Chip/Do hoa la hinh chu du an gui (assets/generated/bansang, dung bang nguon/bansang.py).
+   Doi nen: chi sua cac bien o khoi ngay duoi. */
+#dlg.bs{--nen-bau:url(/dev/bansang/nen-bau-duc.webp);--nen-bau-doc:url(/dev/bansang/nen-bau-duc-doc.webp);--nen-nhat:url(/dev/bansang/nen-maubinh.webp);--nen-phong:url(/dev/bansang/nen-phong-doc.webp);
+  --tam:url(/dev/bansang/tam-maubinh.webp);--khung:url(/dev/bansang/khung-avatar.webp);--bang-ten:url(/dev/bansang/khung-ten.webp);--lung:url(/assets/generated/longho/lop/lung.webp)}
+#dlg.bs.bs-bau:is(.g-tienlen,.g-demla,.g-samloc,.g-phom){--lung:url(/dev/bansang/lung-den.svg)}
+#dlg.bs.bs-bau.g-texas{--lung:url(/dev/bansang/lung-xanh.svg)}
+
+/* ===== Chung: tieu de, thanh Chip + Do hoa, bien No hu, nut ===== */
+html body #dlg.bs:not(#_):not(#_){width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#24090a}
+html body #dlg.bs:not(#_):not(#_)>#body>h2{font:700 clamp(19px,min(3.4vw,5.2dvh),40px)/1.15 'Playfair Display','Times New Roman',serif;letter-spacing:1px;text-transform:none;color:#f6d58a;background:none;-webkit-text-fill-color:#f6d58a;text-shadow:0 2px 0 #4a1a06,0 3px 10px #000}
+html body #dlg.bs:not(#_):not(#_)>#body>p:has(>.dh-nut){box-sizing:border-box;display:flex;align-items:center;flex:none;width:clamp(250px,26vw,360px);height:clamp(34px,6dvh,46px);gap:4px;padding:0 3% 0 5%;white-space:nowrap;font-size:13px;color:#f6e3b6;border:0;border-radius:0;box-shadow:none;background:url(/dev/bansang/thanh-chip-dohoa.webp) 50%/100% 100% no-repeat}
+html body #dlg.bs:not(#_):not(#_)>#body>p>b{font-size:14px;color:#fff1c4}
+html body #dlg.bs:not(#_):not(#_)>#body>p>.dh-nut{margin:0 0 0 auto;width:44%;min-width:0;justify-content:center;gap:4px;padding:0;background:none;border:0;box-shadow:none;color:#3a2204;text-shadow:none}
+html body #dlg.bs:not(#_):not(#_)>#body>p>.dh-nut :is(small,svg){color:#3a2204}
+html body #dlg.bs:not(#_):not(#_)>#noHu{background:url(/dev/bansang/bang-no-hu.webp) 50%/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;width:330px;max-width:330px;height:58px;min-height:0;padding:7px 60px 7px 58px;gap:5px;justify-content:center;flex-direction:row;overflow:hidden}
+html body #dlg.bs:not(#_):not(#_)>#noHu :is(u,.nh-hinh){display:none}
+html body #dlg.bs:not(#_):not(#_)>#noHu strong{font-size:16px}
+html body #dlg.bs:not(#_):not(#_)>#noHu p{min-width:0;max-width:90px;overflow:hidden;font-size:11px}
+html body #dlg.bs:not(#_):not(#_) #body :is(button.go:not(.alt),button#deal){border:2px solid #f4d58a;border-radius:999px;background:linear-gradient(#b3341f,#7c1210 55%,#c26a12);color:#fff2cc;box-shadow:0 0 0 2px #5a1a08,0 0 16px #ffb23e80,0 6px 10px #000a,inset 0 2px 2px #ffd9a088}
+html body #dlg.bs:not(#_):not(#_) #body button.go.alt,html body #dlg.bs:not(#_):not(#_) :is(#pb-roi,.pb-roi,.xt-nut,#pcNut){border:1.5px solid #e3bd6e;border-radius:12px;background:linear-gradient(#7c1c20,#3e0b0f);color:#ffe9b8;box-shadow:0 0 0 1.5px #3a1204,0 4px 8px #000a}
+
+/* ===== La up, khung avatar, bang ten ===== */
+html body #dlg.bs:not(#_):not(#_) :is(.tl-lung,.tl-fan i,.lg-lung,.mb-lung,.pk-lung,.pd-lung,.ct-lung,.bc-lung,.tx-la:not(.tx-trong):empty){background-image:var(--lung);background-size:100% 100%;background-color:transparent}
+html body #dlg.bs:not(#_):not(#_) :is(.tl-face,.pm-ava,.bb-ava,.ava.dd,.xd-cho>span){position:relative;overflow:visible;border:0;border-radius:50%;box-shadow:0 5px 10px #000a}
+html body #dlg.bs:not(#_):not(#_) .xd-cho>span{background:radial-gradient(circle at 35% 30%,#6b4a2a,#241308 75%)}
+html body #dlg.bs:not(#_):not(#_) :is(.tl-face,.pm-ava,.bb-ava,.ava.dd,.xd-cho>span)::after{content:'';position:absolute;left:-33%;top:-37.8%;width:167%;height:170%;z-index:2;pointer-events:none;border:0;border-radius:0;animation:none;-webkit-mask:none;mask:none;inset:auto;left:-33%;top:-37.8%;background:var(--khung) 50%/100% 100% no-repeat}
+html body #dlg.bs:not(#_):not(#_) .tl-face>i{z-index:4;right:-22%;bottom:-16%}
+html body #dlg.bs:not(#_):not(#_) .bb-vong:not(.bb-khung){inset:-36%;z-index:3;filter:drop-shadow(0 0 5px #5dff9b)}
+html body #dlg.bs:not(#_):not(#_) .tl-on .tl-face{box-shadow:0 0 22px 14px #5dff9b99}
+html body #dlg.bs:not(#_):not(#_) .tl-on .tl-face::before{display:none}
+html body #dlg.bs:not(#_):not(#_) :is(.tl-info>b,.pm-seat>b,.pm-me>.pb-them,.tx-ten,.lg-may>.diem,.lg-toi>.diem,.bc-ben>.diem,.xd-cho>.diem){display:block;box-sizing:border-box;width:max-content;min-width:78px;max-width:min(150px,100%);margin-inline:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;border-style:solid;border-width:5px 13px;border-image:var(--bang-ten) 20 52 fill stretch;border-radius:0;background:none;box-shadow:none;padding:0 1px;font-size:12px;line-height:15px;font-weight:800;color:#ffeab8;text-shadow:0 1px 2px #000}
+html body #dlg.bs:not(#_):not(#_) .tx-ten>span{display:block;overflow:hidden;text-overflow:ellipsis}
+html body #dlg.bs:not(#_):not(#_) .tl-on .tl-info>b{color:#fff;text-shadow:0 0 6px #5dff9b,0 1px 2px #000}
+
+/* bang ten nam tren mep duoi khung tron; anh cua minh ngoai mat ban thi nho lai; phan chen them vao dong Chip (so dang dat) xuong duoi thanh */
+html body #dlg.bs:not(#_):not(#_) :is(.tl-info,.pm-seat>b,.tx-ten,.lg-may>.diem,.bc-ben>.diem){position:relative;z-index:3}
+html body #dlg.bs:not(#_):not(#_) :is(.tl-face,.pm-ava,.bb-ava){margin-bottom:5px}
+html body #dlg.bs:not(#_):not(#_)>#body>:not(.bs-ban) .ava.dd{width:24px;height:24px;margin-inline:8px}
+html body #dlg.bs:not(#_):not(#_)>#body>p:has(>.dh-nut){position:relative}
+html body #dlg.bs:not(#_):not(#_)>#body>p:has(>.dh-nut)>:not(b,.dh-nut){position:absolute;left:50%;top:calc(100% + 2px);translate:-50% 0;white-space:nowrap}
+html body #dlg.bs:not(#_):not(#_)>#body>p:has(>.dh-nut):has(>:not(b,.dh-nut)){margin-bottom:26px}
+html body #dlg.bs:not(#_):not(#_) #body button.go{white-space:nowrap;min-width:max-content}
+
+/* ================= BAU DUC (Tien Len, Dem La, Sam, Phom, Lieng, Texas) ================= */
+html body #dlg.bs.bs-bau:not(#_):not(#_){background:linear-gradient(#200a0b,#2d0b0d)}
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;width:auto;max-width:none!important;height:auto;min-height:0;margin:0;padding:0 0 max(4px,env(safe-area-inset-bottom));overflow:hidden auto}
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>h2{position:absolute;z-index:6;left:0;right:0;top:2px;margin:0;text-align:center;pointer-events:none}
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>p:has(>.dh-nut){position:absolute;z-index:6;left:50%;top:calc(clamp(19px,min(3.4vw,5.2dvh),40px) * 1.15 + 3px);translate:-50% 0;margin:0}
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>*:not(h2,.bs-ban,p:has(>.dh-nut)){flex:none;margin-inline:auto;max-width:min(100%,760px)}
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>.msg{margin-block:2px}
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>:is(.tl-hand,.pm-hand,.hand){width:min(100%,860px);max-width:860px}
+/* ghe tren cua ban Tien Len canh giua; bang ten du rong */
+html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s2{left:50%;width:max-content;margin-left:0;translate:-50% 0}
+html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s2 .tl-info{width:auto;min-width:96px;max-width:140px}
+html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-info b{max-width:128px}
+/* mat ban la ca khung canh: phong + ban trong hinh */
+html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>.bs-ban{flex:1 1 0;width:100%;max-width:none;min-height:240px;height:auto;box-sizing:border-box;margin:0;border:0;border-image:none;border-radius:0;box-shadow:none;filter:none;background:var(--nen-bau) 50% 50%/100% 100% no-repeat}
+html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban::before,html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban::after{display:none}
+html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.tl-den,.tl-in){display:none}
+/* nut Roi ban: goc tren ben phai, canh cac nut tron */
+html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban #pb-roi{position:fixed;z-index:7;inset:12px 118px auto auto;width:auto;min-height:36px;margin:0;padding:2px 12px}
+/* dong chip o hai goc ban */
+html body #dlg.bs.bs-bau:not(#_):not(#_)::before,html body #dlg.bs.bs-bau:not(#_):not(#_)::after{content:'';position:fixed;z-index:2;bottom:0;left:0;width:clamp(70px,13vw,190px);aspect-ratio:3/2;background:url(/dev/bansang/chip-goc.webp) 0 100%/contain no-repeat;pointer-events:none}
+html body #dlg.bs.bs-bau:not(#_):not(#_)::after{left:auto;right:0;scale:-1 1}
+
+/* ----- Man ngang: cho ngoi khop mat ni trong hinh (ni: ngang 13-87%, doc 20-81%) ----- */
+@media(min-width:600px) and (orientation:landscape){
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .tl-felt.bs-ban{--bw:clamp(13px,1.7vw,22px);--buoc:clamp(4px,.55vw,7px)}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s2{top:19%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s1{right:10%;top:36%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s3{left:10%;top:36%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-mid{inset:calc(var(--sh,500px) * .36) 27% calc(var(--sh,500px) * .24)}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-pile{--cw:min(80px,calc(var(--sh,500px) * .17));top:0}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-pot{left:13%;top:24%;bottom:auto}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-me{bottom:19%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban>.ava.dd{position:absolute;left:32%;top:auto;bottom:17%;right:auto}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-ket{inset:18% 16% 17%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) :is(.tx-ban,.lg-ban,.pm-felt).bs-ban{padding:calc(var(--sh,500px) * .19) 12% calc(var(--sh,500px) * .17)}
+}
+/* ----- Man doc: ban dung ----- */
+@media(orientation:portrait),(max-width:599px){
+  html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>.bs-ban{background-image:var(--nen-bau-doc)}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban #pb-roi{inset:96px 6px auto auto;min-height:32px;padding:1px 8px;font-size:11px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s2{top:17%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s1{right:13%;top:40%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s3{left:13%;top:40%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-seat:not(.tl-s2){width:76px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-mid{inset:calc(var(--sh,600px) * .52) 16% calc(var(--sh,600px) * .18)}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-pot{left:14%;top:auto;bottom:9%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-me{bottom:8%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban>.ava.dd{position:absolute;left:auto;right:18%;top:auto;bottom:10%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) :is(.tx-ban,.lg-ban,.pm-felt).bs-ban{display:flex;flex-direction:column;justify-content:space-evenly;padding:calc(var(--sh,600px) * .18) 12% calc(var(--sh,600px) * .09)}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.tx-doi,.lg-hang-may,.pm-foes){display:flex;justify-content:space-between;align-items:flex-start;gap:2px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.tx-ghe:not(.tx-toi),.lg-may,.pm-seat){min-width:0;max-width:33%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .bb-ava{width:38px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .pm-ava{width:42px;height:42px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.tl-info>b,.tx-ten,.diem,.pm-seat>b){min-width:0;max-width:96px;font-size:11px;border-width:4px 10px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_)::before,html body #dlg.bs.bs-bau:not(#_):not(#_)::after{display:none}
+}
+/* ----- Dien thoai ngang ----- */
+@media(max-height:500px) and (orientation:landscape){
+  html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>h2{font-size:15px;left:150px;right:auto;top:3px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>p:has(>.dh-nut){left:150px;top:22px;translate:none;width:220px;height:28px;font-size:11px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>p>b{font-size:11px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_)>#body>.bs-ban{min-height:170px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.tl-face){width:36px;height:36px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.bb-ava){width:24px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .pm-ava{width:30px;height:30px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban :is(.tl-info>b,.tx-ten,.diem,.pm-seat>b){font-size:10px;line-height:12px;border-width:3px 9px}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s2{top:10%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s1{top:26%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_) .bs-ban .tl-s3{top:26%}
+  html body #dlg.bs.bs-bau:not(#_):not(#_)::before,html body #dlg.bs.bs-bau:not(#_):not(#_)::after{width:70px}
+}
+
+/* ================= CHU NHAT (Mau Binh, Bai Cao, Xi Dach, Poker, Poker Doi Bai, Cao Thap) ================= */
+/* man hep: phong doc + tam ni co khung */
+html body #dlg.bs.bs-nhat:not(#_):not(#_){background:var(--nen-phong) 50% 30%/cover no-repeat #24090a;overflow:hidden auto}
+html body #dlg.bs.bs-nhat:not(#_):not(#_) .bs-ban{border:0;border-radius:0;box-shadow:none;filter:none;background:var(--tam) 50%/100% 100% no-repeat}
+html body #dlg.bs.bs-nhat:not(#_):not(#_) .bs-ban::before,html body #dlg.bs.bs-nhat:not(#_):not(#_) .bs-ban::after{display:none}
+@media(max-width:899px),(max-height:500px){
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) .bs-ban{background:none;border-style:solid;border-width:20px;border-image:var(--tam) 58 fill stretch}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_)>#body>p:has(>.dh-nut){margin-inline:auto}
+}
+/* may tinh: ban ben trai dung cho khung trong hinh, bang dieu khien ben phai */
+@media(min-width:900px) and (min-height:501px){
+  html body #dlg.bs.bs-nhat:not(#_):not(#_){background:var(--nen-nhat) 50% 50%/100% 100% no-repeat;overflow:hidden}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_)>#body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:6px;width:auto;max-width:none!important;height:auto;min-height:0;margin:0;padding:12dvh 2vw 2dvh 62vw;overflow:hidden auto}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_)>#body>*:not(.bs-ban,.mb-trai){flex:none;max-width:100%;margin-block:3px;grid-column:auto;grid-row:auto}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_)>#body>h2{margin:0;font-size:clamp(28px,4vw,56px);text-align:center}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .bs-ban{position:fixed;z-index:1;left:11.4vw;top:24.4dvh;width:46.2vw;height:61.4dvh;max-width:none;min-height:0;max-height:none;box-sizing:border-box;margin:0;padding:1dvh .6vw;background:none;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;overflow:hidden}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body>.mb-trai{position:static;margin:0;width:0;height:0}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .mb-ban{--w:min(6.2vw,11.5dvh);display:flex}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .mb-ban .mb-hang{width:100%;justify-content:space-between}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .bc-ban{--w:min(6.4vw,11.2dvh)}
+  html body #dlg.bs.bs-nhat.g-baicao:not(#_):not(#_) #body .bc-toi .bb-ava{position:absolute;left:12%;bottom:12%}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .table.pk{flex-direction:row;justify-content:center;align-items:center}
+  html body #dlg.bs.bs-nhat.g-poker:not(#_):not(#_) #body>.pays{align-self:center;width:min(100%,330px);font-size:12px;order:9}
+  html body #dlg.bs.bs-nhat.g-caothap:not(#_):not(#_) #body .ct-khu.bs-ban{flex-direction:row;justify-content:space-evenly}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .table.pk .pk-la{flex:0 0 auto;width:min(7.6vw,15dvh);height:auto;aspect-ratio:63/88;align-self:center}
+  html body #dlg.bs.bs-nhat.g-caothap:not(#_):not(#_) #body>.ct-lich{width:100%}
+  html body #dlg.bs.bs-nhat:not(#_):not(#_)>#noHu{left:33vw;right:auto;top:8px;transform:translateX(-50%);translate:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  html body #dlg.bs.bs-nhat.g-xidach:not(#_):not(#_) #body .xdban.bs-ban{margin-top:44px;max-height:calc(100dvh - 62px);box-sizing:border-box}
+}
+@media(max-width:599px),(max-height:500px){
+  html body #dlg.bs:not(#_):not(#_)>#body>p>.dh-nut>small{display:none}
+  html body #dlg.bs:not(#_):not(#_)>#body>p>.dh-nut>svg{flex:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  html body #dlg.bs.bs-nhat:not(#_):not(#_) #body .bs-ban{border-width:11px}
+}
+@media(prefers-reduced-motion:reduce){html body #dlg.bs:not(#_):not(#_) .bb-vong{filter:none}}
