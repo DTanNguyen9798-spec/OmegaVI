@@ -413,3 +413,8 @@ html[data-dohoa=nhe] .rh .rh-p:before{display:none}
 .rh .rh-win{line-height:1.05;font-size:clamp(28px,6.4vmin,62px)}
 .rh .rh-k-h .rh-win{font-size:clamp(20px,4.6vmin,44px)}
 #body:not(.busy) .rh-cua.rh-thang .rh-an{display:none}
+
+/* Thanh cam ket (SHA-256) dung sau ban: ban cao het man thi phai chua cho cho no, khong thi no nam ngoai man hinh */
+#dlg.g-longho #body:has(>.cs-cam)>.rh{height:calc(100% - 38px)}
+#dlg.g-longho #body>.cs-cam{margin:2px auto 0;padding-block:1px}
+#dlg.g-longho #body>.cs-cam button{min-height:30px}
