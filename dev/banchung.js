@@ -67,7 +67,7 @@
       }
       for (const k in them) if (s.cho[k]) { s.cho[k] -= them[k]; if (s.cho[k] <= 0) delete s.cho[k]; }
       if (r.ok) { if (r.van === s.van) { s.toi = { ...s.toi, chip: r.chip, cua: r.cua, dat: r.dat }; s.tin = `Đã đặt ${fmt(r.dat)} chip. Đợi mở.`; } }
-      else { s.tin = r.error; nhanToi(s, s.sse); await ve(); } // mat tra loi: goi SSE da bo qua co the da co cuoc nay
+      else { s.tin = r.error; nhanToi(s, s.sse, true); await ve(); } // mat tra loi: goi SSE da bo qua co the da co cuoc nay
       if (S === s && !s.dien) veTro();
     });
   }
@@ -82,9 +82,10 @@
   }
 
   // Goi 'toi' cua SSE: khi lenh dat con dang gui (s.cho), goi do co the da gom lenh ay (cong hai lan) hoac la goi cu, nen khong lay cua/dat;
-  // tra loi cua chinh lenh se cap nhat. Trong mot van cuoc chi tang (xoa thi ve 0), goi co tong nho hon la goi den cham: bo
-  function nhanToi(s, t) {
-    if (!t || t.van !== s.van || tong(s.cho) || (t.dat && t.dat < s.toi.dat)) return;
+  // tra loi cua chinh lenh se cap nhat. Trong mot van cuoc chi tang (xoa thi ve 0), goi co tong nho hon la goi den cham: bo.
+  // cu: xet lai goi da nhan truoc do (lenh bi tu choi): goi con dat 0 tu truoc khi dat khong duoc xoa so dang hien
+  function nhanToi(s, t, cu) {
+    if (!t || t.van !== s.van || tong(s.cho) || ((t.dat || cu) && t.dat < s.toi.dat)) return;
     s.toi = { ...s.toi, cua: t.cua, dat: t.dat };
   }
 
@@ -247,6 +248,7 @@
     nghe('quansat', g => window.hdQuanSat?.(g.n));
     nghe('chup', g => {
       if (s.van && g.van !== undefined && g.van !== s.van) quen();
+      s.sse = null; s.toi = { ...s.toi, dat: 0 }; // anh chup moi (vua noi lai): goi 'toi' ke tiep la so dung cua may chu, du nho hon so dang hien
       s.tam = g.tam; s.n = g.n; s.cau = g.cau; s.muc = g.muc ?? [10, 1e9]; s.hu = g.hu; s.ds = new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])); pha(g);
       for (const [t, , tr] of g.ra ?? []) { const v = s.ds.get(t); if (v) v.tra = tr; }
       s.tin = g.pha === 'dat' ? 'Mời đặt cược' : g.pha === 'mo' ? noiKq(s.id, g.kq) : g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới';
