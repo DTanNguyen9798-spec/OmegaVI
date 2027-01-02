@@ -155,8 +155,8 @@
       matCu = -1; // o mat cap nhat o mayBan (theo cho may dang ngoi)
       const ds = bangEl.querySelector?.('.bsl-ds'); if (!ds) return;
       const h = xh[tabXh].map(([ten, v, may], i) => `<div${!may && ten === tenToi ? ' class="ta"' : ''}><i>${i + 1}</i><span>${!may && ten === tenToi ? 'Bạn' : String(ten).replace(/[<&>]/g, '')}</span><b>${so(v)}</b></div>`).join('') || '<div><span>Chưa có ai</span></div>';
-      if (ds.innerHTML !== h) { const y = ds.scrollTop; ds.innerHTML = h; ds.scrollTop = y; }
-      const [hang, v] = toiXh[tabXh]; bangEl.querySelector('.bsl-toi').textContent = hang ? `#${hang} · ${so(v)}` : 'chưa có'; // cua minh
+      if (ds._h !== h) { const y = ds.scrollTop; ds.innerHTML = h; ds._h = h; ds.scrollTop = y; } // so voi chuoi da ghi: doc lai innerHTML moi goi tin ton cong dung chuoi
+      const [hang, v] = toiXh[tabXh]; const e = bangEl.querySelector('.bsl-toi'), c = hang ? `#${hang} · ${so(v)}` : 'chưa có'; if (e.textContent !== c) e.textContent = c; // cua minh
     }
     bangEl.onclick = e => {
       const q = e.target.closest('button'); if (!q) return;
