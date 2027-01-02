@@ -43,7 +43,7 @@ test('nhieu ca hay it ca, sung nao, phao, don danh: tra ve ly thuyet moi chip ti
 
 test('bang chon sung: di qua moi muc dan cua cac sanh, doi sanh khi can, khong dung chip', () => {
   const r = chay(`w.chip = 1000; const ds = luMoiMuc(); luChonMuc(5000); const a = [luBet, luSanh().id]; luChonMuc(100); luChonMuc(77); return [ds, a, luBet, luSanh().id, w.chip];`);
-  assert.deepEqual(r, [[50, 100, 300, 400, 500, 1000, 2000, 3000, 4000, 5000], [5000, 'lon'], 100, 'thuong', 1000]);
+  assert.deepEqual(r, [[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000, 3000, 4000, 5000], [5000, 'lon'], 100, 'thuong', 1000]);
 });
 
 test('bang he so moi vung giu nguyen: lam dong ca chi doi so con moi dan', () => {
@@ -79,12 +79,12 @@ test('sung nguoi choi giua day (co may hay khong), mot dan noi duoi tren cung mo
   assert.ok(r.u.every((u, i) => !i || u < r.u[i - 1]), 'con sau di sau con truoc: ' + r.u);
 });
 
-test('muoi muc dan mac dinh, nam muc moi sanh: moi muc mot khau sung, mot vien dan, mot mau va co rieng, lon dan theo muc', () => {
+test('muoi lam muc dan mac dinh, nam muc moi sanh: moi muc mot khau sung, mot vien dan, mot mau va co rieng, lon dan theo muc', () => {
   const g = require('./load.js').load('g/luoi.js');
   const r = JSON.parse(g.run(`JSON.stringify({ bac: LU_BETS.map(luBac), cap: LU_BETS.map(luCap), la: [luBac(1), luBac(150), luBac(9e4)], ten: LU_BETS.map(luTenDu), mau: LU_MUC.map(String), d: LU_CO.map(x => x.d), dan: LU_CO.map(x => x.dan), net: LU_CO.map(x => x.net), kit: LU_KIT.length, dk: LU_DANKIT.length })`));
-  assert.deepEqual(r.bac, [0, 1, 2, 3, 8, 4, 5, 6, 7, 9]); assert.deepEqual(r.cap, [0, 0, 1, 1, 1, 2, 2, 3, 3, 3]); assert.deepEqual(r.la, [0, 1, 9]);
-  assert.equal(new Set(r.bac.slice(0, 5)).size, 5); assert.ok(!r.bac.slice(0, 5).some(x => r.bac.slice(5).includes(x)), 'hai sanh khong chung sung');
-  assert.equal(new Set(r.ten).size, 10); assert.equal(new Set(r.mau).size, 10); assert.equal(r.kit, 10); assert.equal(r.dk, 10);
+  assert.deepEqual(r.bac, [0, 1, 2, 3, 8, 10, 11, 12, 13, 14, 4, 5, 6, 7, 9]); assert.deepEqual(r.cap, [0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3]); assert.deepEqual(r.la, [0, 1, 9]);
+  assert.equal(new Set(r.bac).size, 15, 'ba sanh khong chung sung');
+  assert.equal(new Set(r.ten).size, 15); assert.equal(new Set(r.mau).size, 15); assert.equal(r.kit, 15);
   for (const k of ['d', 'dan', 'net']) assert.ok(r.bac.map(b => r[k][b]).every((v, i, a) => !i || v > a[i - 1]), k); // tang dan theo muc dan
 });
 

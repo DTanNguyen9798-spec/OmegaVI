@@ -48,6 +48,8 @@
   play = id => {
     const g = GAMES.find(x => x.id === id);
     if (!tro.has(id) || !g) return play0(id);
+    // Phong da nho ma bang muc da doi (them sanh Giua, quan tri doi muc): bo, chon lai
+    if (ca(id) && chon[id] && !dsTai(id).some(x => x.muc.join() === chon[id].muc?.join())) delete chon[id];
     const lai = dangMo(id), dang0 = !ca(id) && w.live[id] && !w.live[id].done; // tro ban: me do van giu, sanh nao ban tiep cung duoc nen cu vao la chon sanh
     if (dang0 && !chon[id]) { const v = w.live[id], m = v.gia ?? v.muc ?? v.bet; const p = m && dsTai(id).find(x => m >= x.it && m <= x.toi); if (p) chon[id] = p; } // van do ma khong con nho: ban hop voi muc cua van
     cho = id !== 'luoi' && chon[id] && (lai || dang0) && !boQua() ? { tro: id, p: chon[id] } : null; // Me Luoi Day: ve lai la hien ba cua, bam cua moi khoa // ve lai (doi muc tra, doi phong) hay van con do: giu phong

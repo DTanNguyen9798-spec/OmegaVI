@@ -124,12 +124,12 @@ const QT = (() => {
 
   // ===== Muc dan, muc cuoc cua tung sanh (SANH, kiemSanh o config.js) =====
   let ms = null;
-  const mucChu = (id, v) => v ? SANH[id].map(s => (SANH[id].length > 1 ? s.ten + ': ' : '') + v[s.id].map(num).join(', ')).join(' · ') : 'Mặc định';
+  const mucChu = (id, v) => v ? SANH[id].filter(s => v[s.id]).map(s => (SANH[id].length > 1 ? s.ten + ': ' : '') + v[s.id].map(num).join(', ')).join(' · ') : 'Mặc định';
   pages.sanh = async () => {
     ms = await api('qt/sanh');
     const chua = Object.keys(SANH).filter(id => !SANH_NOI.includes(id));
     return `<div class="head"><h2>Mức sảnh</h2></div><p class="luu-y">Mức đạn mỗi viên của trò bắn cá, mức cược mỗi ván của trò bài (Đếm Lá: giá một lá). Nhập các mức tăng dần, cách nhau bằng dấu phẩy. Để trống là mặc định. Trò bài đặt mức riêng thì người chơi chỉ chọn được các mức đó, không còn nút tự nhập. Hệ số và tỉ lệ trả không đổi. Ván đang dở giữ mức cũ.</p>
-      ${table(['Trò', 'Sảnh', 'Đang chạy', 'Mức mới', ''], SANH_NOI.flatMap(id => SANH[id].map(s => { const m = ms.muc[id]?.[s.id], g = sanhGioi(id); return `<tr><td><b>${esc(gameName(id))}</b></td><td>${esc(s.ten)}</td><td><span class="st ${m ? 'live' : ''}">${m ? m.map(num).join(', ') : `Mặc định (${s.muc.map(num).join(', ')}${coPhao(id) ? '' : ', tự nhập'})`}</span></td>
+      ${table(['Trò', 'Sảnh', 'Đang chạy', 'Mức mới', ''], SANH_NOI.flatMap(id => SANH[id].map(s => { const m = ms.muc[id]?.[s.id], g = sanhGioi(id); return `<tr><td><b>${esc(gameName(id))}</b></td><td>${esc(s.ten)}</td><td><span class="st ${m ? 'live' : ''}">${m ? m.map(num).join(', ') : ms.muc[id] ? 'Không mở' : `Mặc định (${s.muc.map(num).join(', ')}${coPhao(id) ? '' : ', tự nhập'})`}</span></td>
         <td><div class="muc"><input data-sanh="${id}:${s.id}" style="width:200px!important" maxlength="70" autocomplete="off" aria-label="Mức mới của ${esc(gameName(id))}, ${esc(s.ten)}" value="${m ? m.join(', ') : ''}" placeholder="${s.muc.join(', ')}"></div><small>${g.tu} đến ${g.den} mức, từ ${num(g.min)} đến ${num(g.max)}</small></td><td><button data-qt="sanhmd" data-id="${id}">Mặc định</button></td></tr>`; })), '')}
       <div class="acts" style="margin-top:12px"><button class="main" data-qt="sanhluu">Xem lại và lưu</button></div>
       ${chua.length ? `<p class="hint">Chưa chỉnh được ở đây: ${chua.map(id => esc(gameName(id))).join(', ')}.</p>` : ''}
@@ -140,7 +140,8 @@ const QT = (() => {
   async function luuSanh() {
     const d = {};
     for (const id of SANH_NOI) {
-      const ds = SANH[id].map(s => [s, docDs(document.querySelector(`[data-sanh="${id}:${s.id}"]`).value)]), v = ds.some(([, m]) => m.length) ? Object.fromEntries(ds.map(([s, m]) => [s.id, m.length ? m : s.muc])) : null, loi = v && kiemSanh(id, v);
+      const ds = SANH[id].map(s => [s, docDs(document.querySelector(`[data-sanh="${id}:${s.id}"]`).value)]).filter(([s, m]) => m.length || s.id !== 'giua' || !ms.muc[id] || ms.muc[id].giua), // muc hai sanh cu: de trong sanh Giua thi giu khong mo
+         v = ds.some(([, m]) => m.length) ? Object.fromEntries(ds.map(([s, m]) => [s.id, m.length ? m : s.muc])) : null, loi = v && kiemSanh(id, v);
       if (loi) throw new Error(`${gameName(id)}: ${loi}`);
       if (JSON.stringify(v) !== JSON.stringify(ms.muc[id] ?? null)) d[id] = v;
     }

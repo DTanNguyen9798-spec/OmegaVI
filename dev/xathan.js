@@ -29,8 +29,10 @@
     rong: V(.52, .065, [1, 1], ['#fff0a0', '#ffb01a', '#ff3a1a', '#ff4ab0'], [B('Phượng Hoàng Chúa', 'phuong', 6)], { trum: 1 }),
   };
   // Cap sung theo muc ten: [nong sung, hang dan trong dan.webp, huy hieu he]
-  // Muoi khau theo muc (LU_BETS): 0..4 Sanh Thuong, 5..9 Sanh Lon, moi muc mot khau, hai sanh khong chung khau. Cot 4: mau nhuom (ba khau dung lai hinh)
+  // 15 khau theo muc (LU_BETS): 0..4 Sanh Thuong, 5..9 Giua, 10..14 Lon, moi muc mot khau, ba sanh khong chung khau. Cot 4: mau nhuom (dung lai hinh)
+  // CHO THAY HINH SAU: khau 500..900 va 5.000 dang nhuom lai; co hinh rieng thi doi cot 1 sang ten tep moi va bo cot 4
   const SUNG = [['sung1', 0, 'huy-lua'], ['sung2', 0, 'huy-phuong'], ['sung3', 1, 'huy-tuyet'], ['sung1', 1, 'huy-tuyet', '#2a8cff'], ['sung6', 3, 'huy-gio'],
+    ['sung2', 2, 'huy-phuong', '#ff5ad8'], ['sung3', 3, 'huy-tuyet', '#2a62ff'], ['sung4', 4, 'huy-gio', '#78d800'], ['sung5', 2, 'huy-canh', '#c8d4ea'], ['sung7', 5, 'huy-ngam', '#b81cff'],
     ['sung4', 4, 'huy-dich'], ['sung5', 2, 'huy-canh'], ['sung7', 5, 'huy-ngam'], ['sung6', 2, 'huy-canh', '#ff3aa0'], ['sung4', 5, 'huy-ngam', '#e81818']];
   const capMuc = muc => Math.min(SUNG.length - 1, Math.max(0, LU_BETS.findLastIndex(x => x <= muc)));
   // May: [hinh, neo x, neo y (ti le san), rong (ti le san), lac, lop truoc hay sau]
