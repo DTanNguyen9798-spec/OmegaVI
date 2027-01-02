@@ -730,32 +730,39 @@ function luXeThe(c) {
 const luNho = () => Math.min(innerWidth, innerHeight) <= 450 || luTiet() > 0;
 const luSoKhung = (i, m) => m[0] / (i?.nua || 1);
 /*{DEV*/// Ban net cua trum ca (cadevn/lop, nguon/ca_trum_net.py): cung o LU_ANH voi ban cadev, o to gap 1,7-2,6 lan nen trum khong bi phong mo.
-// Chi may du bo nho (may yeu, do hoa thap, tiet kiem du lieu giu ban cadev); dien thoai chi lay vong boi. Byte tinh vao tran cua luHD, doi vung thi tha
-const luTrumNet = n => /^((thuyquai|badau|lunggu|quy|rong)[vhz]|crongthan[vhz]|casau[hz]?)$/.test(n) && luDayDiem() && !(window.navigator?.deviceMemory <= 4) && !(luNho() && (n.startsWith('crongthan') || /^(?!casau).+[hz]$/.test(n)));
-function luTrumTai(n, goc) {
-  const i = new Image();
-  if (luTrumNet(n)) { i.net = luVg; i.onerror = () => { i.onerror = null; i.net = ''; i.src = goc; }; i.src = goc.replace('/cadev/', '/cadevn/'); } else i.src = goc;
-  return i;
+// Chi tai cho trum DANG TREN MAN (luTuThe goi luTrumAnh), 8 giay khong ve thi tha. Do hoa Cao hoac Tu dong (ke ca khi tu ha muc), may tinh lan dien thoai;
+// tru khi tiet kiem du lieu, may tu 2 GB tro xuong; may 4 GB hoac muc Nhe chi lay vong boi. Byte tinh vao tran cua luHD
+const luCoNet = n => /^((thuyquai|badau|lunggu|quy|rong|crongthan)[vhz]|casau[hz]?)$/.test(n) && (!luTiet() || window.DH?.chonHien?.() === 'auto') && !window.navigator?.connection?.saveData && !(window.navigator?.deviceMemory <= 2) && !((window.navigator?.deviceMemory <= 4 || luTiet() > 1) && n !== 'casau' && /[hz]$/.test(n));
+const LU_TA = {}; // ten -> { i: anh, ok: da giai ma, t: lan ve cuoi }
+function luTrumAnh(n) { // anh de ve ten n: ban net neu da toi, khong thi ban thuong
+  if (!luCoNet(n) || typeof Image === 'undefined') return LU_CA[n];
+  let o = LU_TA[n];
+  if (!o) {
+    const i = new Image(), x = o = LU_TA[n] = { i };
+    i.onload = () => { i.decode ? i.decode().then(() => x.ok = true, () => x.ok = true) : x.ok = true; };
+    i.src = `assets/generated/cadevn/lop/${n}.webp`;
+  }
+  o.t = performance.now(); return o.ok ? o.i : LU_CA[n];
+}
+function luTrumTha(lau = 8000) { // tha ban net cua trum da roi man
+  for (const n in LU_TA) if (performance.now() - LU_TA[n].t > lau) { const b = LU_BM.get(LU_TA[n].i); if (b) luBmBo(LU_TA[n].i, b); delete LU_TA[n]; }
 }
 /*LIVE:}*/
 function luTai() {
   if (typeof Image === 'undefined') return;
   const v = LU_VUNG[luVg];
-  /*{DEV*/for (const n in LU_CA) if (LU_CA[n]?.net && LU_CA[n].net !== luVg) delete LU_CA[n]; // tha tam to cua trum vung cu
-  /*LIVE:}*/  // duoi b: bong do, duoi q: hao quang
+  // duoi b: bong do, duoi q: hao quang
   for (const n of luLoai().map(f => f.id).flatMap(i => [i, i + 'b', ...(LU_QUANG.includes(i) ? [i + 'q'] : []), ...(LU_XE[i]?.tr ? [i + 't'] : [])/*{DEV*/, ...(LU_XE[i]?.xi ? [i + 'x'] : []), ...(LU_XE[i]?.mon ? [i + 'm'] : [])/*LIVE:}*//*{DEV*/, ...(LU_HONG.includes(i) ? [i + 'h'] : [])/*LIVE:}*/])) {
     const cu = LU_CA[n], nho = luNho() && !v.xe && !n.startsWith('rong')/*{DEV*/ && !n.startsWith('ld') && !luMT(n)/*LIVE:}*/; // may bay, xe: mot bo anh net dung chung moi may
     if (cu && (nho || !cu.nua || cu.doi || cu.hd && luDayDiem())) continue; // trum ban net: khong tai lai dai goc de len
     const i = new Image(), goc = `assets/generated/${/*{DEV*/(n.startsWith('ld') || luMT(n) ? 'cadev' : v.thu)/*LIVE:v.thu}*/}/lop/${n}.webp`;
-    /*{DEV*/const to = luMT(n) && luTrumNet(n); if (to) i.net = luVg;
-    /*LIVE:}*/
     if (cu) { cu.doi = 1; i.onload = () => { if (LU_CA[n]?.hd && LU_HD[n]) LU_HD[n].cu = i; else { LU_CA[n] = i; /*{DEV*//*LIVE:delete LU_DO[n];}*/ } }; } else LU_CA[n] = i; // ban net toi truoc thi dai goc chi de du phong // man rong ra: ban nhe van ve cho toi khi hinh goc toi
     if (nho) { i.nua = 2; i.onload = luHD; i.onerror = () => { i.onerror = null; i.nua = 0; i.src = goc; }; } // ban nhe hong: dung hinh goc
     if (!nho && !cu) i.onload = luHD; // may tinh va trum rong: dai goc toi roi moi doi sang ban net // trum rong khong co ban nhe: dai goc 40 khung, man day diem doi sang ban net 20 khung
-    i.src = nho ? `assets/generated/canho/lop/${n}.webp` : /*{DEV*/to ? goc.replace('/cadev/', '/cadevn/') : /*LIVE:}*/goc;
+    i.src = nho ? `assets/generated/canho/lop/${n}.webp` : goc;
   }
-  /*{DEV*/for (const [h] of Object.values(LU_BIENTHE[luVg] || {}).flat()) for (const n of [h, h + 'b', ...(LU_XE[h]?.tr ? [h + 't'] : []), ...(LU_XE[h]?.xi ? [h + 'x'] : []), ...(LU_XE[h]?.mon ? [h + 'm'] : []), ...(luTiet() > 1 || window.navigator?.deviceMemory <= 4 ? [] : [h + 'v', h + 'n', h + 'h', h + 'z'].filter(x => LU_ANH[x]))]) if (!LU_CA[n]) LU_CA[n] = luTrumTai(n, `assets/generated/${v.xe ? v.thu : 'cadev'}/lop/${n}.webp`);
-  if (!v.xe) for (const t of luLoai().map(f => f.id).filter(i => LU_TRUMCA.has(i) || LU_MT.includes(i))) for (const n of (luTiet() > 1 || window.navigator?.deviceMemory <= 4 ? ['v'] : ['v', 'n', 'h', 'z']).map(x => t + x).filter(x => LU_ANH[x])) if (!LU_CA[n]) LU_CA[n] = luTrumTai(n, `assets/generated/cadev/lop/${n}.webp`);
+  /*{DEV*/for (const [h] of Object.values(LU_BIENTHE[luVg] || {}).flat()) for (const n of [h, h + 'b', ...(LU_XE[h]?.tr ? [h + 't'] : []), ...(LU_XE[h]?.xi ? [h + 'x'] : []), ...(LU_XE[h]?.mon ? [h + 'm'] : []), ...(luTiet() > 1 || window.navigator?.deviceMemory <= 4 ? [] : [h + 'v', h + 'n', h + 'h', h + 'z'].filter(x => LU_ANH[x]))]) if (!LU_CA[n]) (LU_CA[n] = new Image()).src = `assets/generated/${v.xe ? v.thu : 'cadev'}/lop/${n}.webp`;
+  if (!v.xe) for (const t of luLoai().map(f => f.id).filter(i => LU_TRUMCA.has(i) || LU_MT.includes(i))) for (const n of (luTiet() > 1 || window.navigator?.deviceMemory <= 4 ? ['v'] : ['v', 'n', 'h', 'z']).map(x => t + x).filter(x => LU_ANH[x])) if (!LU_CA[n]) (LU_CA[n] = new Image()).src = `assets/generated/cadev/lop/${n}.webp`;
   /*LIVE:}*/for (const k of LU_PHU.keys()) if (k !== 'phao' && !k.startsWith(luVg + '_')) LU_PHU.delete(k); // doi vung: tha sung dan vung cu
   /*{DEV*/if (v.xe) { luNen('manh', 'thietgiap'); for (const n of ['no', 'noto', 'the', 'chop', 'nodien', 'nocam', ...(v.thu === 'thietgiap' ? ['radar', 'chay'] : [])]) luNen(n, v.thu); }
   /*LIVE:}*/luNen('xu');
@@ -774,7 +781,7 @@ function luHD() {
   for (const n in LU_HD) if (!dung || !ids.includes(n) || LU_HD[n].du !== du) { if (LU_CA[n]?.hd) { LU_CA[n] = LU_HD[n].cu; /*{DEV*//*LIVE:delete LU_DO[n];}*/ } delete LU_HD[n]; } // doi vung, ha do hoa: tha anh net
   if (!dung || luHDDang || LU_VUNG[luVg].xe) return;
   // chua lai 16 MB cho sung dan cham noi (LU_PHU_TRAN) va xu net (2,7 MB), cung ban net cua trum chua toi luot, de ca tai truoc khong chiem het
-  let tong = Object.values(LU_HD).reduce((a, x) => a + x.b, 16e6)/*{DEV*/ + Object.values(LU_CA).reduce((a, x) => a + (x?.net ? x.naturalWidth * x.naturalHeight * 4 || 0 : 0), 0)/*LIVE:}*/ + (ids.includes('rong') && !('rong' in LU_HD) && !LU_CA.rong?.naturalWidth ? 43e6 : 0);
+  let tong = Object.values(LU_HD).reduce((a, x) => a + x.b, 16e6)/*{DEV*/ + Object.values(LU_TA).reduce((a, x) => a + (x.i.naturalWidth * x.i.naturalHeight * 4 || 0), 0)/*LIVE:}*/ + (ids.includes('rong') && !('rong' in LU_HD) && !LU_CA.rong?.naturalWidth ? 43e6 : 0);
   for (const n of [...ids].sort((a, b) => (b === 'rong') - (a === 'rong'))) { // trum truoc: to nhat man, de bi phong mo nhat
     const cu = LU_CA[n], trum = n === 'rong';
     if (n in LU_HD || !(du ? !trum : trum || cu?.nua === 2) || !cu?.naturalWidth || cu.hd) continue; // may tinh: trum rong giu dai goc du 40 khung
@@ -1402,7 +1409,8 @@ function luStep(dt0) {
   lu.fx = lu.fx.filter(e => (e.t += dt0) < e.song);
   if (lu.khoa && luMuc() && !lu.hold) luAim(lu.muc.x, lu.muc.y);
   luMayBuoc(dt);
-  for (const f of lu.fish) {
+  /*{DEV*/luTrumTha();
+  /*LIVE:}*/  for (const f of lu.fish) {
     f.t += dt; f.hit -= dt; // trung dan khong doi nhip boi: cá giữ nguyên tốc độ và nhịp đuôi
     // luc nhanh luc cham nhu ca that (ca dan cung nhip cho khoi don vao nhau), con nho thinh thoang lao vut; bi trung dan thi khung lai roi vot di
     if (f.cho != null) {
@@ -1626,14 +1634,15 @@ function luTuThe(f, ten, anh) {
   // trum bi ban lien tuc: chi dien dang trung don 0,8 giay, cach nhau it nhat 3 giay (kem tia set), khoi giat qua lai
   const trum = luDang(ten).trum || LU_TRUMCA.has(ten);
   if (trum && f.hit > 0 && !f.dead && !(lu.T - f.hcu < 3)) f.hcu = lu.T;
-  const z = f.dead && LU_CA[ten + 'z']; // chet: mot luot dai <ten>z (giat, nut sang, vo tan)
+  const hn = luTrumAnh(ten + 'h'), zn = luTrumAnh(ten + 'z'); // goi ca luc dang boi: ban net trung don, chet toi truoc phat trung dau
+  const z = f.dead && zn; // chet: mot luot dai <ten>z (giat, nut sang, vo tan)
   if (z?.naturalWidth) return [z, ten + 'z', luClamp(f.dead / .8, 0, .999)];
-  const h = (f.dead || (trum ? lu.T - f.hcu < .8 : f.hit > 0)) && LU_CA[ten + 'h'];
+  const h = (f.dead || (trum ? lu.T - f.hcu < .8 : f.hit > 0)) && hn;
   if (h?.naturalWidth) return [h, ten + 'h', luClamp(f.dead ? f.dead * 1.6 : trum ? (lu.T - f.hcu) / .8 : (.35 - f.hit) / .35, 0, .999)];
   const n = (f.lao > 0 || f.v > 1.2) && LU_CA[ten + 'n'];
   if (n?.naturalWidth) return [n, ten + 'n', f.pha];
-  const v = LU_CA[ten + 'v'];
-  return v?.naturalWidth ? [v, ten + 'v', f.pha] : [anh, ten, f.pha];
+  const v = luTrumAnh(ten + 'v');
+  return v?.naturalWidth ? [v, ten + 'v', f.pha] : [luTrumAnh(ten) || anh, ten, f.pha]; // ca sau: boi bang dai chinh
 }
 // ----- Hieu ung tu hinh dot 3 (assets/generated/hieuung/) -----
 // Cac ham ve nam o dev/hieuung-ban.js (HieuUng), dung chung voi tro khac
@@ -1669,7 +1678,7 @@ function luRongSet(c) { // than long lam bi ban thi phun tia set tu mieng (chi l
   const tron = /*{DEV*/sp.hinh ? !luTiet() : /*LIVE:}*/!g3.trum && sp.m >= 12 && f.hz * luSoKhung(img, m) < 60 && !luTiet(); // ca nho dong dan: khung ke nhau lech duoi 1px, khoi hoa hai khung (nguong 60: them khung hinh mượt)
   if (g3.dung) uon = 0; else uon *= g3.uon ?? 1;
   const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
-  if (bong?.naturalWidth && !luTiet()/*{DEV*/ && !(f.dead && LU_CA[ten + 'z']?.naturalWidth)/*LIVE:}*/) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
+  if (bong?.naturalWidth && !luTiet()/*{DEV*/ && !(LU_TRUMCA.has(ten) && LU_CA[ten + 'v']?.naturalWidth) /* bong cua hinh cu khac tu the: trong nhu con thu hai */ && !(f.dead && LU_CA[ten + 'z']?.naturalWidth)/*LIVE:}*/) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
     const M = c.getTransform(), a = c.globalAlpha, h = (10 + sp.len * .09) * lu.s * lu.d;
     c.globalAlpha = a * .42; c.setTransform(M.a, M.b, M.c, M.d, M.e + h * .55, M.f + h); luKhung(c, bong, m, f.pha, k, 0, .7, g3.trum ? vay : 0); c.setTransform(M); c.globalAlpha = a;
   }
@@ -3171,7 +3180,8 @@ const luNha = () => { if (lu) { lu.hold = lu.key = false; luTat(); } }; // roi c
 function luQuit() {
   if (!lu) return;
   luRun(false); /*{DEV*/luCamTat(false); /*LIVE:}*/
-  luBmTha();
+  /*{DEV*/luTrumTha(-1);
+  /*LIVE:}*/luBmTha();
   document.removeEventListener('visibilitychange', luVis);
   window.removeEventListener?.('blur', luNha);
   lu = null;

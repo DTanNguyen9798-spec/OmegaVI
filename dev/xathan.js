@@ -61,7 +61,9 @@
   // Dai khung (co trong DAI) giai ma ngoai luong ve thanh ImageBitmap: khong giai ma giua chung luc dang ve (nguyen nhan khung). anh[n] giu mot lan cho ca phien
   const anh = {};
   const banNhe = () => (window.innerWidth || 1280) < 600 || dh().tiet >= 1 || (navigator.deviceMemory || 8) <= 4; // dien thoai, chip onboard: o 65%
-  const duong = n => DAI[n] && banNhe() ? `dev/xathan/nhe/${n}.webp` : A(n);
+  // Trum phuong hoang o do hoa Cao / Tu dong: luon ban du net, ke ca dien thoai (ban nhe 65% bi phong mo)
+  const trumNet = n => /^(ld)?phuong[hx]?$/.test(n) && (!dh().tiet || window.DH?.chonHien?.() === 'auto') && !navigator.connection?.saveData && !(navigator.deviceMemory <= 2);
+  const duong = n => DAI[n] && banNhe() && !trumNet(n) ? `dev/xathan/nhe/${n}.webp` : A(n);
   function tai(n) {
     if (anh[n]) return anh[n];
     const o = anh[n] = { im: null };

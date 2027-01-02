@@ -1,5 +1,5 @@
 # Ban NET cua trum ca (cadevn/lop), CHI DEV: cung bo cuc khung va cung o LU_ANH voi cadev/lop (ca_trum.py), chi to hon,
-# de trum khong bi phong 3-6 lan khi ve (02/01/2027). g/luoi.js: luTrumSrc (may yeu van dung ban cadev).
+# de trum khong bi phong 3-6 lan khi ve (02/01/2027). g/luoi.js: luNet (may yeu van dung ban cadev).
 # 3D (rong, quy, lunggu, thuyquai, badau): dung lai tu dai to canhd40 / canhd. casau (khung chu du an 288px) va crongthan
 # (340px) khong co hinh goc lon hon: chi phong Lanczos va lam sac. Chay: python3 ca_trum_net.py [ten...]
 import os, sys, json
@@ -10,8 +10,8 @@ import ca_song as S
 import chuga_ca as K
 
 F = 1.4  # dung khung lam viec to gap F so voi ca_trum.py
-RONG = {'v': 800, 'h': 560, 'z': 560}  # be ngang toi da mot o
-RA = os.path.join(T.G, 'cadevn', 'lop'); TRAN = {'v': 2400, 'h': 900, 'z': 1100}  # KB
+RONG = {'v': 800, 'h': 800, 'z': 800}  # be ngang toi da mot o
+RA = os.path.join(T.G, 'cadevn', 'lop'); TRAN = {'v': 2400, 'h': 1600, 'z': 2000}  # KB
 BOX = json.load(open(T.JB))
 
 def ghi(ten, ds, cot, hau, q=72):
@@ -40,7 +40,7 @@ def dong(a, b):  # dong chay tinh o co cua ca_trum.py roi phong len: chuyen dong
 def ca(ten):
     tep, mau, manh = T.CA[ten]; n, cot, (bx, by, bw, bh) = T.lu_anh(ten)
     if ten == 'rong': tep, n = 'canhd/lop/rong.webp', 20  # dai to cua rong chi giu 20 khung
-    elif ten != 'rong': tep = 'canhd40/lop/%s.webp' % ten; n = (n + 1) // 2
+    else: tep = 'canhd40/lop/%s.webp' % ten  # du n khung; dung mot nua n la moi o cat trung hai con (loi "hai con rua rong" 02/01/2027)
     ds = T.dai(tep, n, cot); h, w = ds[0].shape[:2]; k = min(1, 420 * F / w)
     ds = [cv2.resize(a, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA) for a in ds]; h, w = ds[0].shape[:2]; upp = bw / w
     p = round(w * .3); ds = T.dem(ds, p); goc = (bx - p * upp, by - p * upp); gx, gy = T.luoi_toa(ds[0])
