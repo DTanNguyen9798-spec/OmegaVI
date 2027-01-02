@@ -3,7 +3,11 @@
 (() => {
   const loc = document.querySelector('.filters');
   if (!loc || !window.DEV_MAY || !window.DEV_CAU) return;
-  const M = DEV_MAY, C = DEV_CAU.taoCau({ tenTro: id => GAMES.find(g => g.id === id)?.name ?? id, troDs: GAMES.filter(g => g.ready).map(g => g.id) });
+  const M = DEV_MAY, troDs = GAMES.filter(g => g.ready).map(g => g.id);
+  const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
+  const goc = DEV_CAU.taoCau({ tenTro, troDs });
+  // Cau them (dev/may-chat-cau.js): thang lon, thua, cho, boss ra; thieu tep thi van chay bang kho cu
+  const C = window.DEV_CAU_THEM ? DEV_CAU_THEM.taoThem(goc, { tenTro: may => tenTro(may?.log?.[0]?.[0] ?? troDs[0]) }) : goc;
   const NHAN = '<em class="maynhan">Máy</em>';
   const ten = id => `<b>${esc(M.ten(id))}</b>${NHAN}`;
   const chu = s => esc(s).replace(/\{@(\d+)\}/g, (_, id) => +id ? ten(+id) : 'bạn');
@@ -73,7 +77,7 @@
     if (document.hidden || !M.cai().chat) return;
     const [a, b] = C.nen(bat());
     const gui = t => { them(0, t); if (!hop.open) { moi++; nut.querySelector('i').hidden = false; } };
-    if (a) gui(a);
+    if (a) { gui(a); if (a.y === 'an') { clearTimeout(hen); hen = setTimeout(tuNoi, 700 + Math.random() * 900); } } // thang lon thi may noi don dap hon
     if (b) setTimeout(() => { if (coChat(0) && M.lay(b.id)?.bat) gui(b); }, 1200 + Math.random() * 1800);
   }
 
