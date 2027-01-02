@@ -22,7 +22,7 @@
   document.head.append(css);
   const bien = () => {
     const e = document.createElement('div'); e.className = 'mp-hu'; e.hidden = true; e.setAttribute('aria-hidden', 'true');
-    e.innerHTML = '<small>HŨ LỚN · MÔ PHỎNG</small><b></b>'; return e;
+    e.innerHTML = '<small>HŨ LỚN</small><b></b>'; return e;
   };
   const sanh = bien(), trong = bien();
   $('lobby')?.before(sanh); $('body')?.before(trong);
