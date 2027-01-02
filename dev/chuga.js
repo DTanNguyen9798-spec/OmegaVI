@@ -17,9 +17,9 @@
       <div class="cg-cua" role="group" aria-label="Chọn sảnh">${ds.map((s, i) => `<button type="button" data-cua="${i}" style="--i:${i}"><span class="cg-trum t${i % 3}"><img src="${A(TRUM[i % 3])}" alt="${TEN[i % 3]}"></span><b>${s.ten}</b><small>${s.muc.length > 1 ? `${fmt(s.muc[0])} – ${fmt(s.muc.at(-1))}` : fmt(s.muc[0])} chip mỗi viên</small></button>`).join('')}</div>`;
     e.onclick = v => {
       const s = ds[v.target.closest('[data-cua]')?.dataset.cua]; if (!s) return;
-      luBet = s.muc.includes(luBet) ? luBet : s.muc[0]; luDoiSanh(s.id); e.remove(); $('lu-cv')?.focus({ preventScroll: true });
+      luBet = s.muc.includes(luBet) ? luBet : s.muc[0]; luDoiSanh(s.id); e.remove(); $('body').classList.remove('cg-mo'); $('lu-cv')?.focus({ preventScroll: true });
     };
-    $('body').append(e); e.querySelector('button').focus({ preventScroll: true });
+    $('body').append(e); $('body').classList.add('cg-mo'); e.querySelector('button').focus({ preventScroll: true });
   }
   const luoi0 = PLAY.luoi; PLAY.luoi = (...a) => { const r = luoi0(...a); if ($('lu-cv')) moSanh(); return r; };
 
@@ -27,6 +27,8 @@
   const chia = document.createElement('div'); chia.className = 'cg-chia'; chia.setAttribute('aria-hidden', 'true'); chia.innerHTML = `<img src="" alt="">`;
   const nhip = e => { if (e.style) e.style.animationDelay = `-${Math.round(performance.now() % 4200)}ms`; };
   function gan() {
+    // Lop thay cho #body:has(> .cg-sanh): cau :has do bat tinh lai kieu ca khung moi lan them mot the
+    if ($('body').classList.contains('cg-mo') && !$('body').querySelector(':scope > .cg-sanh')) $('body').classList.remove('cg-mo');
     for (const i of document.querySelectorAll('[data-live=baccarat] .lvc-ng, [data-live=longho] .lvc-ng, .lvr:is(.lv-baccarat, .lv-longho) .lv-nguoi'))
       if (!i.classList.contains('cg-ghe')) { i.classList.add('cg-ghe'); i.src = A('chia-ghe-do'); }
     const ban = document.querySelector('#dlg.g-xocdia #body .table');

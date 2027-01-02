@@ -79,6 +79,8 @@ function anhXep() {
 // O ngoai man hinh thi dung chuyen dong, do hao pin
 const nhinO = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ngu', !e.isIntersecting)), { rootMargin: '40px' });
 if (nhinO) new MutationObserver(() => document.querySelectorAll('.tile:has(.anh):not([data-nhin])').forEach(t => { t.dataset.nhin = 1; nhinO.observe(t); })).observe(document.body, { childList: true, subtree: true });
+// Hop thoai mo thi sanh phia sau dung hoat canh. Dung lop thay cho body:has(dialog[open]) ... * trong CSS: cau do bat trinh duyet tinh lai kieu ca trang moi lan them mot the
+if ('MutationObserver' in window) { const hop = () => document.body.classList.toggle('co-hop', !!document.querySelector('dialog[open]')); new MutationObserver(hop).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] }); hop(); }
 if ('MutationObserver' in window) {
   new MutationObserver(anhXep).observe(document.body, { childList: true, subtree: true });
   const b = document.getElementById('banner'), m = new MutationObserver(anhBang);

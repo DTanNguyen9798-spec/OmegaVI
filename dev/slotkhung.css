@@ -11,7 +11,7 @@ html #dlg.skf.skf.skf .qy>.qy-bay{display:none}
 
 /* Thanh Thu ket qua cua DEV noi len goc, khong chiem cho */
 html #dlg.skf.skf.skf>#devBang{position:absolute;top:2px;left:76px;margin:0;font-size:12px}
-html #dlg.skf.skf.skf>#devBang>button{min-height:32px;margin:0;padding:3px 10px}
+html #dlg.skf.skf.skf>#devBang>button.dv-nut{min-height:32px;margin:0;padding:3px 10px}
 
 /* Hang tren: ten tro, so chip, cho gan hu */
 html #dlg.skf.skf.skf .skf-tren{display:flex;align-items:center;justify-content:center;gap:4px 18px;flex:none;min-height:44px;padding:3px 70px}
@@ -117,4 +117,4 @@ html:has(#dlg.skf[open]){overflow:hidden}
 html #dlg.skf.skf.skf .qy-nv{display:none}
 }
 /* Bang tin no hu nam goc phai tren, khong che ten tro va so chip */
-@media (orientation:landscape) and (min-width:600px){html body #dlg.skf.skf.skf:has(#devBang)>#noHu,html body #dlg.skf.skf.skf>#noHu{position:absolute;top:3px;left:auto;right:56px;translate:none;width:max-content;max-width:150px;height:36px;gap:5px;padding:0 10px 0 2px;flex-direction:row;font-size:11px}html body #dlg.skf.skf.skf>#noHu :is(p>span:last-child,p>span>b,u,.nh-hinh){display:none}html body #dlg.skf.skf.skf>#noHu strong{font-size:14px}}
+@media (orientation:landscape) and (min-width:600px){html body #dlg.skf.skf.skf:has(>#devBang)>#noHu,html body #dlg.skf.skf.skf>#noHu{position:absolute;top:3px;left:auto;right:56px;translate:none;width:max-content;max-width:150px;height:36px;gap:5px;padding:0 10px 0 2px;flex-direction:row;font-size:11px}html body #dlg.skf.skf.skf>#noHu :is(p>span:last-child,p>span>b,u,.nh-hinh){display:none}html body #dlg.skf.skf.skf>#noHu strong{font-size:14px}}
