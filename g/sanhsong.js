@@ -836,7 +836,22 @@ const SS_CANHS = {
   checkin: ssVinh, spin: ssVongQuay,
   ...Object.fromEntries(Object.keys(SS_VAT).map(id => [id, s => ssVat(s, id)])),
 };
-
+/*{DEV*/// Bon o sanh DEV theo chu du an (02/01/2027): ca sau chua, chien ham hoang kim, thiet giap boc chay, phuong hoang lua.
+// Dai khung luoi 6 cot o dev/chuga/ban/ (phong_chude.py, ban_linh.py, o_daidien.py). [ten, so khung, khung/giay, mau giua, mau mep, phu kin o]
+const SS_DAI = { mientay: ['mientay-4', 22, 13, '#2e8a34', '#04200f'], khongchien: ['tile-hoangkim', 24, 16, '#2a6ab4', '#040c24'],
+  thietgiap: ['tile-bocchay', 24, 18, '#3a1a06', '#120602', 1], xathan: ['linh-phuong', 22, 14, '#c85008', '#22040e'] }, SS_DAI_ANH = {};
+function ssDaiDien(s) {
+  const [ten, so, nhip, giua, mep, kin] = SS_DAI[s.id], { c, W, H, rong, t } = s;
+  let i = SS_DAI_ANH[ten];
+  if (!i) { i = SS_DAI_ANH[ten] = new Image(); i.onload = () => { ssMoi++; }; i.src = `dev/chuga/ban/${ten}.webp`; }
+  const g = c.createRadialGradient(s.cx, H * .45, 0, s.cx, H * .45, Math.max(W, H) * .72); g.addColorStop(0, giua); g.addColorStop(1, mep);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (!i.naturalWidth) { ssThieu++; return; }
+  const o = i.naturalWidth / 6, k = Math.floor(t * nhip) % so, d = rong ? H * (kin ? 1.25 : 1.12) : Math.max(W, H) * (kin ? 1 : .96);
+  c.drawImage(i, k % 6 * o, Math.floor(k / 6) * o, o, o, s.cx - d / 2, rong ? (H - d) / 2 : kin ? 0 : H * .44 - d / 2, d, d);
+}
+for (const id in SS_DAI) SS_CANHS[id] = ssDaiDien;
+/*LIVE:}*/
 // O sanh: phong canh [he so, tam doc theo ti le o] cho vat chinh gan kin o
 const SS_PHONG = { poker: [1.14, .55], caothap: [1.16, .45], sicbo: [1.3, .66], hainhip: [1.18, .55], roulette: [1.2, .5], keno: [1.1, .5], thabi: [1.08, .5] };
 // Ten tro kieu logo: co chu vua be ngang o (ten dai thi hai dong), dat lai khi doi co o, doi chu hay co them dai so
