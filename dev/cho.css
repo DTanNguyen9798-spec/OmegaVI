@@ -1,0 +1,6 @@
+/* DEV: che giao dien goc trong luc cac tep giao dien moi chua nap xong. Hong JS thi sau 12 giay van hien */
+html:not(.dev-xong){background:#1a0b33}
+html:not(.dev-xong) body{visibility:hidden;animation:dev-hien 0s 12s forwards}
+html:not(.dev-xong)::after{content:"OmegaVI \2026";position:fixed;inset:0;display:grid;place-items:center;font:700 28px system-ui,sans-serif;color:#ffd76a;animation:dev-an 0s 12s forwards}
+@keyframes dev-hien{to{visibility:visible}}
+@keyframes dev-an{to{visibility:hidden}}
