@@ -126,14 +126,14 @@
     let es = null, henLai = 0, lech = Infinity, cheDo = '', phongId = '', soNguoi = 0, matCu = -1, bang = [], cuaToi = 0, tenToi = '', xh = { st: [], th: [] }, toiXh = { st: [0, 0], th: [0, 0] }, tabXh = 'st';
     const gio = () => Date.now() - (lech === Infinity ? 0 : lech);
     const doGio = t_ => { if (Number.isFinite(t_)) lech = Math.min(lech, Date.now() - t_); }; // lan den tre it nhat la gan dung nhat
-    function xoaHet() { for (const b of bos.values()) boSan(b); bos.clear(); khoa = null; bang = []; cuaToi = 0; xh = { st: [], th: [] }; toiXh = { st: [0, 0], th: [0, 0] }; lech = Infinity; }
+    function xoaHet() { for (const b of bos.values()) boSan(b); bos.clear(); khach.clear(); khoa = null; bang = []; cuaToi = 0; xh = { st: [], th: [] }; toiXh = { st: [0, 0], th: [0, 0] }; lech = Infinity; }
     function ngatPhong() { clearTimeout(henLai); es?.close(); es = null; cheDo = 'cho'; }
     function noiPhong(id) {
       ngatPhong(); xoaHet(); phongId = id;
       try {
         const s = es = new window.EventSource(`/api/dev/boss/nghe?phong=${encodeURIComponent(id)}`);
         const nghe = (ten, fn) => s.addEventListener(ten, e => { if (dong || es !== s) return; let g; try { g = JSON.parse(e.data); } catch { return; } fn(g); });
-        for (const k of ['chup', 'ra', 'mau', 'di', 'ha', 'bang', 'nhip']) nghe(k, g => goi(k, g));
+        for (const k of ['chup', 'ra', 'mau', 'di', 'ha', 'bang', 'nhip', 'ban']) nghe(k, g => goi(k, g));
         nghe('het', () => { ngatPhong(); xoaHet(); o.noi('Phòng Boss Lớn đã đóng.'); });
         s.onerror = () => {
           if (es !== s) return; cheDo = 'cho'; o.noi('Đang nối lại phòng Boss…');
@@ -143,13 +143,47 @@
     }
     function goi(k, g) {
       if (g?.nay != null) doGio(g.nay);
-      if (k === 'chup') { cheDo = 'may'; soNguoi = g.nguoi ?? 0; tenToi = g.ten ?? ''; const giu_ = new Set(g.con.map(x => x.cid)); for (const b of [...bos.values()]) if (!giu_.has(b.cid) && !b.chet) { boSan(b); bos.delete(b.cid); } for (const x of g.con) raBoss(x); veBang(); }
+      if (k === 'chup') { cheDo = 'may'; soNguoi = g.nguoi ?? 0; tenToi = g.ten ?? ''; const giu_ = new Set(g.con.map(x => x.cid)); for (const b of [...bos.values()]) if (!giu_.has(b.cid) && !b.chet) { boSan(b); bos.delete(b.cid); } for (const x of g.con) raBoss(x); datKhach(g.ng); veBang(); }
       else if (k === 'ra') { doGio(g.t0); raBoss(g); }
       else if (k === 'mau') { for (const [cid, v] of g) { const b = bos.get(cid); if (b && !b.chet) b.mauCon = v; } }
       else if (k === 'di') { const b = bos.get(g.cid); if (b && !b.chet) { boSan(b); bos.delete(g.cid); } }
       else if (k === 'ha') { doGio(g.luc - 220); khaiTu(g); }
-      else if (k === 'bang') { bang = g.ds; soNguoi = g.nguoi; cuaToi = g.toi ?? 0; if (g.xh) { xh = g.xh; toiXh = g.toiXh; } veBang(); }
+      else if (k === 'ban') { const [ten, sung, cid, n] = g; if (ten === tenToi) return; const q = themKhach(ten, sung); q.cid = cid; q.cho = Math.min(12, q.cho + n); }
+      else if (k === 'bang') { datKhach(g.ng); bang = g.ds; soNguoi = g.nguoi; cuaToi = g.toi ?? 0; if (g.xh) { xh = g.xh; toiXh = g.toiXh; } veBang(); }
     }
+    // ---- Nguoi that khac trong phong: may chu chi cho ten hien thi, so sung va loat vua ban. Chi de ve, khong dung toi dan hay chip cua minh ----
+    const khach = new Map();
+    function themKhach(ten, sung) { let q = khach.get(ten); if (!q) khach.set(ten, q = { ten, sung, ghe: null, goc: -Math.PI / 2, giat: 0, nhip: 0, cho: 0, cid: 0 }); q.sung = sung; return q; }
+    function datKhach(ds = []) {
+      const con_ = new Set();
+      for (const [ten, sung] of ds) if (ten !== tenToi) { themKhach(ten, sung); con_.add(ten); }
+      for (const ten of [...khach.keys()]) if (!con_.has(ten)) khach.delete(ten);
+    }
+    // Khach ngoi vao cho sung may o canh duoi, gan minh truoc; cho do tam khong ve may
+    function xepKhach() {
+      const day = sungs.filter(s => s.g0 === -Math.PI / 2).sort((a, b) => Math.abs(a.x - W / 2) - Math.abs(b.x - W / 2) || a.x - b.x);
+      const dung = new Set();
+      for (const q of khach.values()) { if (!day.includes(q.ghe) || dung.has(q.ghe)) q.ghe = null; else dung.add(q.ghe); }
+      for (const q of khach.values()) if (!q.ghe) { q.ghe = day.find(s => !dung.has(s)) ?? null; if (q.ghe) dung.add(q.ghe); }
+      for (const s of sungs) s.khach = dung.has(s);
+    }
+    function khachBan(dt, ds) {
+      xepKhach();
+      for (const q of khach.values()) {
+        const s = q.ghe; if (!s) continue;
+        q.x = s.x; q.y = s.y - s.s * .45; // sung nguoi that to hon sung may: nhac len cho khoi bi mep san cat
+        q.giat = Math.max(0, q.giat - dt * 9); q.nhip = Math.max(0, q.nhip - dt);
+        const t_ = bos.get(q.cid), b = t_ && !t_.chet && !t_.bo ? t_ : ds[0];
+        if (!b) continue;
+        let d = Math.atan2(b.y - q.y, b.x - q.x) - q.goc; d = Math.atan2(Math.sin(d), Math.cos(d)); q.goc += d * Math.min(1, dt * 12);
+        if (!q.cho || q.nhip > 0) continue;
+        q.cho--; q.nhip = NHIP_BAN; q.giat = 1;
+        const x = q.x + Math.cos(q.goc) * s.s * 1.1, y = q.y + Math.sin(q.goc) * s.s * 1.1;
+        dan.push({ may: 1, khach: 1, x, y, x0: x, y0: y, b, dx: ngau(-.22, .22), dy: ngau(-.22, .22), t: 0, dai: .34, s: q.sung, k: q.sung % 3 === 1 ? 1 : 0, vx: 1, vy: 0 });
+        if (fx.length < 70) fx.push({ loai: 'nong', x, y, goc: q.goc, c: s.s * 1.4, t: 0, thoi: .22 });
+      }
+    }
+
     // Goc phong: so sung dang tham chien. Bang xep: sat thuong boss / thuong san boss, cuon len xuong, dong cua minh luon hien
     function veBang() {
       matCu = -1; // o mat cap nhat o mayBan (theo cho may dang ngoi)
@@ -310,8 +344,8 @@
         if (s.co !== null) { // doi cho ngoi hay doi sung thi loe sang
           if (m.co && (!s.co || m.ten !== s.ten)) s.vao = .9; else if (!m.co && s.co) s.ra = .6; else if (m.co && m.sung !== s.loai) s.doi = 1.5;
         }
-        s.co = m.co; s.ten = m.ten; s.loai = m.sung; s.muc = m.muc;
-        if (!m.co || !ds.length) continue;
+        s.co = m.co && !s.khach; s.ten = m.ten; s.loai = m.sung; s.muc = m.muc;
+        if (!s.co || !ds.length) continue;
         if (!s.dich || !ds.includes(s.dich) || Math.random() < dt * .25) s.dich = ds.reduce((a, b) => { const q = (b.f.sieu ? 2 : 1.2 - b.mauCon) * (.4 + Math.random()); return q > a[1] ? [b, q] : a; }, [null, -1])[0];
         const b = s.dich; if (!b) continue;
         let d = Math.atan2(b.y - s.y, b.x - s.x) - s.goc; d = Math.atan2(Math.sin(d), Math.cos(d)); s.goc += d * Math.min(1, dt * 9);
@@ -387,7 +421,7 @@
       const m = khoa && !khoa.chet ? khoa : giu && diem ? diem : tu ? mucTieu() : diem;
       if (m) goc += (huongToi(m.x, m.y) - goc) * Math.min(1, dt * 18);
       if ((giu || tu) && nhip <= 0) banMot();
-      const ds = song(); mayBan(dt, ds);
+      const ds = song(); khachBan(dt, ds); mayBan(dt, ds);
       const U = Math.sqrt(W * H);
       for (const a of dan) {
         a.t += dt;
@@ -478,7 +512,7 @@
       for (const b of [...bos.values()].sort((a, b) => (a.f.sieu ?? 0) - (b.f.sieu ?? 0) || b.K.co - a.K.co)) if (b.san) veBoss(b, rx, ry); // con to ve truoc; boss sieu cap ve tren cung
       const veS = (x, y, s, g, gi, k, a) => T.sung10 && M.anh(T.sung10, [(k % 5) * 220, Math.floor(k / 5) * 300, 220, 300], x - Math.cos(g) * gi * s * .12, y - Math.sin(g) * gi * s * .12, s * 1.3, s * 1.773, g + Math.PI / 2, a);
       for (const s of sungs) { // lop sang truoc (cung mot tam cham): cho trong, vua vao, vua ra, vua doi sung, loe nong
-        if (!s.co) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * .9, s.s * .9, 0, .22, true, 0x808080);
+        if (!s.co && !s.khach) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * .9, s.s * .9, 0, .22, true, 0x808080);
         if (s.doi > 0) { const k = 1 - s.doi / 1.5; M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (1.4 + k * 2.4), s.s * (1.4 + k * 2.4), 0, 1 - k, true, 0x40d8ff); M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * 1.3, s.s * 1.3, 0, 1 - k, true, MAU_SUNG[s.loai]); }
         if (s.vao > 0) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (1 + s.vao * 2.5), s.s * (1 + s.vao * 2.5), 0, s.vao, true, 0xa0ffb0);
         if (s.ra > 0) M.anh(M.cham, [0, 0, 64, 64], s.x, s.y, s.s * (2.2 - s.ra * 2), s.s * (2.2 - s.ra * 2), 0, s.ra, true, 0x4060ff);
@@ -486,11 +520,12 @@
       }
       for (const s of sungs) if (s.co) veS(s.x, s.y, s.s * (1 + .08 * (s.loai % 5)) * (1 + .45 * Math.sin(Math.PI * Math.min(1, s.doi / 1.5)) * (s.doi > 0) - .6 * s.vao), s.goc, s.giat, Math.max(0, s.loai), .97);
       for (const s of sungs) if (s.co) luaKhoi(s.x, s.y, s.s, s.goc, s.loai, s.i, 1);
+      for (const q of khach.values()) if (q.ghe && q.y) { const s = q.ghe, co = s.s * 1.5; M.anh(M.cham, [0, 0, 64, 64], q.x, q.y, co * 2.1, co * 2.1, 0, .6, true, 0x30b0ff); veS(q.x, q.y, co, q.goc, q.giat, q.sung, 1); luaKhoi(q.x, q.y, co, q.goc, q.sung, s.i, 1); }
       const g = cung(), S = coSung(), cap = o.cap(), sg = o.sung();
       M.anh(M.cham, [0, 0, 64, 64], g.x, g.y, S * 2.4, S * 1.5, 0, .5, true, [0xff66b0, 0x8af03c, 0x3ac2ff][cap]);
       veS(g.x, g.y, S * (1 + .06 * (sg % 5)), goc, giat, sg, 1); luaKhoi(g.x, g.y, S, goc, sg, 99, 1.5);
-      for (const a of dan) { const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, co = R * (a.may ? .06 : .13); M.anh(M.cham, [0, 0, 64, 64], a.x, a.y, co * (a.may ? .9 : .8), co * (a.may ? 2.2 : 1.7), gc, a.may ? .6 : .85, true, MAU_SUNG[a.s]); }
-      for (const a of dan) { const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, k = a.may ? a.k : a.cap, co = R * (a.may ? .06 : .13); oFx(0, k === 1 ? 1 : 0, a.x, a.y, co, gc, 1, co * (a.may ? 3 : 2.2), !a.may && k === 1 ? 0x70ffa0 : undefined); }
+      for (const a of dan) { const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, co = R * (a.khach ? .095 : a.may ? .06 : .13); M.anh(M.cham, [0, 0, 64, 64], a.x, a.y, co * (a.may ? .9 : .8), co * (a.may ? 2.2 : 1.7), gc, a.may ? .6 : .85, true, MAU_SUNG[a.s]); }
+      for (const a of dan) { const gc = Math.atan2(a.vy, a.vx) + Math.PI / 2, k = a.may ? a.k : a.cap, co = R * (a.khach ? .095 : a.may ? .06 : .13); oFx(0, k === 1 ? 1 : 0, a.x, a.y, co, gc, 1, co * (a.may ? 3 : 2.2), !a.may && k === 1 ? 0x70ffa0 : undefined); }
       for (const q of fx) { const k = q.t / q.thoi;
         if (q.loai === 'no') oFx(1 + Math.min(3, Math.floor(k * 4)), q.hang, q.x, q.y, q.c * (.7 + k * .5), q.quay, 1 - k * k);
         else if (q.loai === 'nong') oFx(Math.min(5, Math.floor(k * 6)), 3, q.x + Math.cos(q.goc) * q.c * .1, q.y + Math.sin(q.goc) * q.c * .1, q.c * .8, q.goc + Math.PI);
@@ -542,6 +577,16 @@
         if (!s.co) continue;
         const moi = s.doi > 0, co = moi ? 11 + 7 * Math.min(1, s.doi) : 9, y = s.y + (s.g0 === Math.PI / 2 ? s.s * .75 : -s.s * .6), x = kep(s.x, moi ? 24 : 14, W - (moi ? 24 : 14));
         c.font = `900 ${co}px system-ui,sans-serif`; c.lineWidth = moi ? 3.5 : 2.5; c.strokeStyle = '#000d'; c.fillStyle = moi ? '#ffe23a' : '#d8cfb8'; const chu_ = (moi ? '⟳ ' : '') + gon(s.muc); c.strokeText(chu_, x, y); c.fillText(chu_, x, y);
+      }
+      // Ten va muc dan cua nguoi that khac (the vang); hai the canh nhau so le cao thap
+      for (const q of khach.values()) {
+        const s = q.ghe; if (!s || !q.y) continue;
+        c.beginPath(); c.arc(q.x, q.y, s.s * .72, 0, 6.2832); c.strokeStyle = '#ffd24a'; c.lineWidth = 2; c.stroke(); // vong vang: day la nguoi that
+        c.font = '800 10px system-ui,sans-serif';
+        const muc = gon(window.PHONG_BOSS.SANH[Math.floor(q.sung / 5)].muc[q.sung % 5]), chu_ = `${q.ten} · ${muc}`, ngoai = Math.abs(s.x - W / 2) > W * .36;
+        const w = Math.min(c.measureText(chu_).width, 100) + 12, x = kep(s.x, w / 2 + 3, W - w / 2 - 3), y = q.y - s.s * 1.45 - (ngoai ? 19 : 0);
+        c.fillStyle = '#170e03e6'; c.strokeStyle = '#ffd24a'; c.lineWidth = 1.5; c.beginPath(); c.rect(x - w / 2, y - 11, w, 16); c.fill(); c.stroke();
+        c.fillStyle = '#ffe9a0'; c.fillText(chu_, x, y + 1, 100);
       }
       set_(cung().x, cung().y, coSung(), goc, o.sung(), 99, 1.4);
       veNgam();
@@ -603,7 +648,7 @@
       khoa(v) { coKhoa = v; khoa = v ? song().sort((a, b) => b.f.m - a.f.m)[0] ?? null : null; },
       ky(k) { const q = ky[k]; if (q.con > 0 || q.hoi > 0) return; q.con = KY[k][1]; q.hoi = KY[k][2]; window.sfx?.('wave'); },
       dong() { dong = true; if (window.DH?.vong) window.DH.thoi(raf); else cancelAnimationFrame(raf); ngatPhong(); for (const a of dan) if (!a.may) bay -= a.muc; dan = []; for (const b of bos.values()) boSan(b); bos.clear(); M?.dong(); },
-      xem: () => ({ cheDo, gl2, may: demMay(), nguoi: soNguoi, ghe: sungs.map(s => ({ co: !!s.co, sung: s.loai, muc: s.muc })), bang, bos: [...bos.values()].map(b => ({ cid: b.cid, id: b.f.id, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.rong), h: Math.round(b.cao), mau: b.mauCon, chet: !!b.chet, san: !!b.san, luoi: !!b.gl })), dan: dan.filter(a => !a.may).length, xu: xu.length, dem: { ...dem }, goc, fx: fx.length, mb: M?.mb?.(), ve: M?.so.ve, W, H }),
+      xem: () => ({ khach: [...khach.values()].map(q => ({ ten: q.ten, sung: q.sung, cid: q.cid, x: q.ghe && Math.round(q.ghe.x), y: q.ghe && Math.round(q.ghe.y) })), danKhach: dan.filter(a => a.khach).length, cheDo, gl2, may: demMay(), nguoi: soNguoi, ghe: sungs.map(s => ({ co: !!s.co, sung: s.loai, muc: s.muc })), bang, bos: [...bos.values()].map(b => ({ cid: b.cid, id: b.f.id, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.rong), h: Math.round(b.cao), mau: b.mauCon, chet: !!b.chet, san: !!b.san, luoi: !!b.gl })), dan: dan.filter(a => !a.may).length, xu: xu.length, dem: { ...dem }, goc, fx: fx.length, mb: M?.mb?.(), ve: M?.so.ve, W, H }),
     };
   }
 

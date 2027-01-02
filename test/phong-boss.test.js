@@ -290,3 +290,29 @@ test('sân giãn cách: hiếm khi 4 boss thường cùng lúc; đủ 2 con thì
   }
   assert.ok(bon / n < .2, `4 boss ${(100 * bon / n).toFixed(1)}% thoi gian`);
 });
+
+test('SSE: người khác trong phòng thấy tên, súng và loạt đạn của mình; gói không có mã tài khoản hay số dư; không gửi lại cho chính mình', async t => {
+  const m = await mo(t), { app, goi, goc, cookie } = m;
+  await goi('api/dev/seed', { n: 2 });
+  const ids = (await goi('api/dev/trang')).json.ds.map(x => x.id);
+  for (const id of ids) app.q('INSERT OR REPLACE INTO nr_dk(pid, can, da) VALUES(?, 1000000000, 0)').run(id);
+  const dung = new AbortController(); t.after(() => dung.abort());
+  const vao = async pid => {
+    await goi('api/dev/login', { pid });
+    const st = (await goi('api/state')).json, ck = cookie();
+    const doc = (await fetch(`${goc}/api/dev/boss/nghe?phong=thuong`, { headers: { cookie: ck }, signal: dung.signal })).body.getReader(), ds = []; let du = '';
+    const cho = async (ten, dung_ = () => true) => { for (;;) { const i = ds.findIndex(x => x[0] === ten && dung_(x[1])); if (i >= 0) return ds.splice(i, 1)[0][1]; const { value, done } = await doc.read(); assert.ok(!done); du += Buffer.from(value).toString(); const cat = du.split('\n\n'); du = cat.pop(); for (const k of cat) { const e = /^event: (.*)$/m.exec(k), d = /^data: (.*)$/m.exec(k); if (e) ds.push([e[1], JSON.parse(d[1])]); } } };
+    return { st, cho, ds, ten: (await cho('chup')).ten };
+  };
+  const a = await vao(ids[0]), b = await vao(ids[1]); // b dang nhap sau: phien hien tai la cua b
+  const boss = app.boss.phong('thuong').chup().con[0];
+  const ti = JSON.parse(L('(() => { luVg = "bosslon"; try { return JSON.stringify(luLoai().map(luChet)); } finally { luVg = "luoi"; } })()'));
+  t.after(() => { boc = null; });
+  await ep(false, async () => assert.equal((await goi('api/choi', { uid: b.st.user.id, ver: b.st.ver, ma: crypto.randomUUID(), tro: 'bosslon', cuoc: { viec: 'ban', ti, hu: null, dan: Array(3).fill([300, boss.id, 0]), con: Array(3).fill(boss.cid) } })).st, 200));
+  assert.deepEqual(await a.cho('ban'), [b.ten, 2, boss.cid, 3]);
+  const bang = await a.cho('bang', x => x.ng.length === 2 && x.ng.some(d => d[0] === b.ten && d[1] === 2));
+  assert.deepEqual(bang.ng.map(d => d.length), [2, 2]);
+  assert.ok(bang.ng.some(d => d[0] === a.ten && d[1] === 0));
+  await b.cho('bang');
+  assert.ok(!b.ds.some(x => x[0] === 'ban'), 'khong gui loat cua minh cho chinh minh');
+});
