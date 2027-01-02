@@ -25,7 +25,7 @@ test('San Thuy Quai: it ca nho, nhieu con to, trum ra day hon; he so, ti le bat 
 });
 test('San Thuy Quai: nang sung chi doi muc dat va hinh. Khong tru chip khi nang, di qua ca hai sanh, bon khau ve khac nhau, ti le bat khong doi', () => {
   const r = trong('sanquai', `const ds = [], chip0 = w.chip; for (const b of luMoiMuc()) { luChonMuc(b); ds.push([luBet, luTenDu(b), luSanh().id, luLoai().map(luChet).join()]); } return { ds, tru: chip0 - w.chip, me: w.live.sanquai === undefined };`);
-  assert.deepEqual(r.ds.map(x => x.slice(0, 3)), [[100, 'Lao Săn', 'thuong'], [200, 'Lao Săn Song Nòng', 'thuong'], [300, 'Đại Bác Tam Nòng', 'thuong'], [500, 'Đại Bác Băng Tinh', 'thuong'], [1000, 'Pháo Xoay Lôi Điện', 'lon'], [2000, 'Pháo Xoay Hoàng Kim', 'lon'], [3000, 'Pháo Diệt Quái Hỏa Tiễn', 'lon'], [5000, 'Pháo Diệt Quái Long Thần', 'lon']]);
+  assert.deepEqual(r.ds.map(x => x.slice(0, 3)), [[50, 'Lao Săn', 'thuong'], [100, 'Lao Săn Song Nòng', 'thuong'], [300, 'Đại Bác Tam Nòng', 'thuong'], [400, 'Đại Bác Băng Tinh', 'thuong'], [500, 'Đại Bác Ngọc Bích', 'thuong'], [1000, 'Pháo Xoay Lôi Điện', 'lon'], [2000, 'Pháo Xoay Hoàng Kim', 'lon'], [3000, 'Pháo Diệt Quái Hỏa Tiễn', 'lon'], [4000, 'Pháo Diệt Quái Long Thần', 'lon'], [5000, 'Pháo Diệt Quái Thiên Vương', 'lon']]);
   assert.equal(new Set(r.ds.map(x => x[3])).size, 1); assert.equal(r.tru, 0); assert.equal(r.me, true);
 });
 test('khong vung nao dung lai ca cua vung khac', () => {
