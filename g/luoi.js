@@ -833,6 +833,25 @@ const luHinh = id => luDang(id).dau || id;
 const luV = sp => sp.hinh || sp.id; // ten hinh de ve
 const luTiet = () => window.DH?.cfg().tiet ?? 0; // muc do hoa thap thi bo bot lop ve (g/dohoa.js)
 const luCa = id => { const i = LU_CA[luHinh(id)]; return i?.naturalWidth ? i : null; };
+// Dai khung to ve tu <img> thi trinh duyet phai giai ma / dung anh thu nho lai ngay trong khung ve (5 ms mot lan voi dai 3840x2160): giu san ban ImageBitmap.
+// Co tran byte; chi tha ban lau khong ve (close() tra bo nho ngay), dai dang dung ma khong con cho thi ve thang tu <img> nhu cu
+const LU_BM = new Map(); // anh -> { bm, b: byte, t: lan ve cuoi }
+const luBmTran = () => (window.navigator?.deviceMemory <= 4 ? 96e6 : 192e6);
+let luBmTong = 0, luBmCho = false;
+function luBmBo(i, o) { o.bm?.close(); luBmTong -= o.b; LU_BM.delete(i); }
+function luBm(i) {
+  if (typeof createImageBitmap !== 'function' || !i.naturalWidth) return i;
+  const t = performance.now(); let o = LU_BM.get(i);
+  if (o) { o.t = t; return o.bm || i; }
+  const b = i.naturalWidth * i.naturalHeight * 4;
+  if (luBmCho || b < 2e6 || b > luBmTran() || !i.src) return i; // anh nho thi khoi; moi lan chi giai ma mot tam, ngoai luong ve (tu tep trong bo dem)
+  for (const [k, x] of LU_BM) if (luBmTong + b > luBmTran() && t - x.t > 3000) luBmBo(k, x);
+  if (luBmTong + b > luBmTran()) return i;
+  LU_BM.set(i, o = { bm: null, b, t }); luBmTong += b; luBmCho = true;
+  fetch(i.src).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(x => createImageBitmap(x)).then(bm => { if (LU_BM.get(i) === o) o.bm = bm; else bm.close(); }, () => {}).finally(() => { luBmCho = false; });
+  return i;
+}
+const luBmTha = () => { for (const [i, o] of LU_BM) luBmBo(i, o); }; // roi tro
 // Ve mot khung cua luoi anh. pha: 0..1 trong mot nhip quay; k: px moi don vi
 // uon: do cong than (moi don vi); than uon theo khuc cua bang cac lat doc xo nghieng noi lien nhau
 // vay: bien do song than (moi don vi) chay tu dau ra duoi, duoi quat manh nhat
@@ -845,15 +864,15 @@ function luKhung(c, i, m, pha, k, uon = 0, chom = .7, vay = 0, tron = false) {
     return;
   }
   const [, cot, x, y, w, h] = m, n = luSoKhung(i, m), q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
-  const sx = q % cot * sw, sy = Math.floor(q / cot) * sh;
+  const sx = q % cot * sw, sy = Math.floor(q / cot) * sh, ve = luBm(i);
   if (luTiet() > 1 || Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
-    c.drawImage(i, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
+    c.drawImage(ve, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
   const N = w * k > 260 ? 16 : w * k > 130 ? 11 : w * k > 80 ? 8 : 6, b = w / N;
   const lech = v => { const t = (x + w - v) / w; return uon * v * v / 2 + vay * t * t * Math.sin(pha * 12.566 - t * 5); };
   for (let j = 0; j < N; j++) {
     const a = x + j * b, d = lech(a), e = (lech(a + b) - d) / b, them = j < N - 1 ? chom / k : 0; // chom len lat sau de khong ho mach
     c.save(); c.transform(1, e, 0, 1, 0, (d - e * a) * k);
-    c.drawImage(i, sx + j * sw / N, sy, (b + them) / w * sw, sh, a * k, y * k, (b + them) * k, h * k);
+    c.drawImage(ve, sx + j * sw / N, sy, (b + them) / w * sw, sh, a * k, y * k, (b + them) * k, h * k);
     c.restore();
   }
 }
@@ -2994,7 +3013,7 @@ const luBangNhom = id => [...LU_NHOM.map(([n, k, x]) => [luW(n, x), f => !f.boss
 function luCamNang() {
   const e = $('lu-cam'), nut = $('lu-hoi'); if (!e.hidden) return luCamTat();
   const nhom = luBangNhom(), rieng = luCoRieng(), km = document.querySelector('#body>.km-chu')?.textContent; // km: ti le rieng cua tai khoan nay (g/tile.js)
-  e.innerHTML = `<div class="lu-cam-dau"><b>Luật và hệ số</b><button type="button" class="lu-cam-may" id="lu-may" aria-pressed="${lu.coMay}">${lu.coMay ? 'Tắt máy' : 'Bật máy'}</button><button type="button" class="lu-cam-x" id="lu-dong" aria-label="Đóng bảng">×</button></div>${km ? '<p class="lu-cam-km"></p>' : ''}
+  e.classList.add('co-x'); e.innerHTML = `<div class="lu-cam-dau co-x"><b>Luật và hệ số</b><button type="button" class="lu-cam-may" id="lu-may" aria-pressed="${lu.coMay}">${lu.coMay ? 'Tắt máy' : 'Bật máy'}</button><button type="button" class="lu-cam-x" id="lu-dong" aria-label="Đóng bảng">×</button></div>${km ? '<p class="lu-cam-km"></p>' : ''}
   ${nhom.map(([n, ds]) => `<h3>${n}</h3><div class="lu-ds">${ds.map(f => `<button type="button" class="h${LU_HANG(f.m)}" data-chon="${f.id}" data-loai="${luV(f)}" aria-pressed="${lu.chon.has(f.id)}" title="Bấm để ưu tiên khi Khóa"><canvas width="168" height="120" aria-hidden="true"></canvas><b>${f.name}</b><em>×${f.m}</em>${rieng ? `<small>bắt ${luPt(luChet(f) / 1e4)}%</small>` : ''}</button>`).join('')}</div>`).join('')}`;
   if (km) e.querySelector('.lu-cam-km').textContent = km;
   const o = nhom.flatMap(x => x[1]); lu.camO = [...e.querySelectorAll('.lu-ds>button')].map((b, i) => ({ b, cv: b.firstElementChild, sp: o[i], ph: i * .37 })); lu.camT = -1;
@@ -3121,6 +3140,7 @@ const luNha = () => { if (lu) { lu.hold = lu.key = false; luTat(); } }; // roi c
 function luQuit() {
   if (!lu) return;
   luRun(false); /*{DEV*/luCamTat(false); /*LIVE:}*/
+  luBmTha();
   document.removeEventListener('visibilitychange', luVis);
   window.removeEventListener?.('blur', luNha);
   lu = null;
