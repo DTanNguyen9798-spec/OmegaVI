@@ -281,10 +281,10 @@ test('sân giãn cách: hiếm khi 4 boss thường cùng lúc; đủ 2 con thì
   const loai = BOSS_LOAI.map(f => ({ id: f.id, m: f.m, sieu: f.sieu, nen: 'bien' }));
   let t = 1e6, bon = 0, n = 0; const ph = PB.taoPhong({ loai, rnd01: rnd, nay: () => t });
   for (let i = 0; i < 4 * 1800; i++) {
-    const truoc = ph.chup().con; ph.nhip(t += 250);
+    ph.nhip(t += 250);
     const san = ph.chup().con.filter(b => !/nganho|hoanglong/.test(b.id)); n++; if (san.length >= 4) bon++;
     for (const b of san.filter(b => b.t0 === t)) {
-      const ben = truoc.filter(x => !/nganho|hoanglong/.test(x.id) && x.t0 + x.dai - t > 3500);
+      const ben = san.filter(x => x.t0 < t && x.t0 + x.dai - t > 3500);
       if (ben.length >= 2) assert.ok(ben.every(x => t - x.t0 > 4000), 'con thu 3 vao qua sat');
     }
   }
