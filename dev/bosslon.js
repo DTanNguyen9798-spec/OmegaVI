@@ -70,11 +70,11 @@
     tauxanh2: { co: .7, nen: 'tran', lat: 1 }, rongbien: { co: .84, nen: 'bien', lat: 1 }, huyenquy: { co: .66, nen: 'bien', lat: 1 }, nganho: { co: .68, nen: 'tuyet', lat: 1 },
     cocvang: { co: .86, nen: 'vang', lat: 1, dat: 1, am: 1 }, hoanglong: { co: .84, nen: 'vang', lat: 1, am: 1 }, canhatang: { co: .9, nen: 'bien', lat: 1 },
     // 9 boss moi: chi ve bang luoi (dev/boss-gl.js), chua co luoi thi anh tinh
-    mapmay: { co: .74, nen: 'bien' }, longden: { co: .58, nen: 'bien' }, xedo: { co: .74, nen: 'tran', am: 1, kieu: 'xp' }, tre: { co: .72, nen: 'tuyet', toi: 'tuyet' }, tiemkich: { co: .6, nen: 'tran', kieu: 'len' },
-    bangphuong: { co: .62, nen: 'tuyet' }, phaodai: { co: .8, nen: 'tran', bong: 1 }, kimphuong: { co: .7, nen: 'lua', am: 1 }, kimlong: { co: .98, nen: 'vang', am: 1 }, xeden: { co: .72, nen: 'tran', kieu: 'xt' },
+    mapmay: { co: .74, nen: 'bien' }, longden: { co: .58, nen: 'bien' }, xedo: { co: .74, nen: 'tran', am: 1 }, tre: { co: .72, nen: 'tuyet', toi: 'tuyet' }, tiemkich: { co: .6, nen: 'tran' },
+    bangphuong: { co: .62, nen: 'tuyet' }, phaodai: { co: .8, nen: 'tran', bong: 1 }, kimphuong: { co: .7, nen: 'lua', am: 1 }, kimlong: { co: .98, nen: 'vang', am: 1 }, xeden: { co: .72, nen: 'tran' },
   };
-  // Duong bay rieng (phong-boss.js duongRieng); Phao Dai Bay: phan lon luot bay doc, con lai bay ngang nhu cu
-  const kieuDuong = b => b.f.sieu ? 'giua' : b.K.kieu ?? (b.ten === 'phaodai' && bam(b.duong * 4.4) < .65 ? 'doc' : undefined);
+  // Duong bay rieng: phong-boss.js kieuBay (phong cung dung de gian cach)
+  const kieuDuong = b => window.PHONG_BOSS.kieuBay(b.ten, b.duong, b.f.sieu);
   const loaiCua = id => BOSS_BANG.find(f => f.id === id);
   const tenCua = f => f.id.slice(4);
   const tenVe = ten => ten === 'tre' ? 'trephale' : ten; // ten tep luoi, anh tinh va khoa BOSS_GL (may chu goi Ca Tre la bosstre)
@@ -118,7 +118,7 @@
     let cv = goc_.cv; const cv2 = goc_.cv2, bangEl = goc_.bang, c = cv2.getContext('2d');
     let M = null, gl2 = false, W = 0, H = 0, R = 0, dpr = 1, t = 0, truoc = 0, raf = 0, dong = false, doiHz = 0;
     const bos = new Map(), ra_ = [], tex = {}, T = {};
-    let dan = [], fx = [], hat = [], xu = [], chu = [], sungs = [], nen = null, nenTen = '', nenCu = null, nenMo = 1, khe = null, dongKinh = 0, nut = null;
+    let dongSan = false, dan = [], fx = [], hat = [], xu = [], chu = [], sungs = [], nen = null, nenTen = '', nenCu = null, nenMo = 1, khe = null, dongKinh = 0, nut = null;
     let demTrung = 0, giu = false, tu = false, khoa = null, coKhoa = false, diem = null, nhip = 0, giat = 0, rung = 0, sieuBao = null, goc = -Math.PI / 2, dem = { tong: 0, hien: 0, tat: 0 }, baoVao = null, bat_ = performance.now();
     const ky = { bang: { con: 0, hoi: 0 }, duoi: { con: 0, hoi: 0 }, ngam: { con: 0, hoi: 0 } };
 
@@ -172,7 +172,7 @@
     function raBoss(g) {
       const f = loaiCua(g.id); if (!f || !KIEU[tenCua(f)]) return;
       const cu = bos.get(g.cid); if (cu?.chet) return; if (cu) { Object.assign(cu, { t0: g.t0, dai: g.dai, duong: g.hat, tang: g.tang, mauCon: g.mau }); return; }
-      const ten = tenCua(f), b = { cid: g.cid, f, ten, K: KIEU[ten], duong: g.hat, tang: g.tang, t0: g.t0, dai: g.dai, mauCon: g.mau, mauHien: g.mau, mauTre: g.mau, x: -1e4, y: -1e4, vx: 0, vy: 0, rong: 100, cao: 80, mat: 0, t: Math.random() * 9, lech: 0, loe: 0, lx: 0, ly: 0, lvx: 0, lvy: 0, chet: null, het: 0, san: 0, gl: null, dinh: [], bo: false };
+      const ten = tenCua(f), b = { cid: g.cid, f, ten, K: KIEU[ten], duong: g.hat, tang: g.tang, t0: g.t0, dai: g.dai, mauCon: g.mau, mauHien: g.mau, mauTre: g.mau, thu: 1, x: -1e4, y: -1e4, vx: 0, vy: 0, rong: 100, cao: 80, mat: 0, t: Math.random() * 9, lech: 0, loe: 0, lx: 0, ly: 0, lvx: 0, lvy: 0, chet: null, het: 0, san: 0, gl: null, dinh: [], bo: false };
       bos.set(g.cid, b); napBoss(b);
       if (f.sieu) { if (gio() - g.t0 < 4000) { sieuBao = { s: f.ten.toUpperCase(), phu: `BOSS SIÊU CẤP ×${f.m}`, t: 0 }; window.sfx?.('bigwin'); } }
       else if (f.m >= 1000 && !giamDong()) baoVao = { s: f.ten.toUpperCase(), phu: `×${f.m}`, t: 0 };
@@ -215,8 +215,8 @@
       const dai = DAI[b.ten], g = b.gl, ti = g ? g.M.h / g.M.w : dai ? dai.di[3] / dai.di[2] : .75;
       const rong0 = b.f.sieu ? (b.ten === 'hoanglong' ? Math.min(W * 1.12, H * .82 / ti, R * 1.35) : Math.min(W * .94, H * .68 / ti, R * 1.05)) : b.K.to ? Math.min(R * b.K.co * (W > H ? .8 : 1), H * .9 / ti) // bach tuoc: to gap 2,5 lan, cho tran ra mep
         : Math.min(g || !dai ? R * b.K.co * (W > H ? (b.K.dat ? .66 : .78) : 1) : R * b.K.co * (W > H ? .82 : 1), (H - coSung()) * .8 / ti), cao0 = rong0 * ti;
-      const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, rong0 * 1.25 / 2 / W, b.dai, b.tang, kieuDuong(b), cao0 * 1.25 / 2 / H); // duong tinh theo co boss tren man nay
-      b.rong = rong0 * D.z; b.cao = b.rong * ti; b.a = D.a; b.nhanh = kep(D.toc, .55, 2.1); // vao trong / ra ngoai; chay nhanh thi cu dong nhanh theo
+      const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, rong0 * 1.25 / 2 / W, b.dai, b.tang, kieuDuong(b), cao0 * 1.25 / 2 / H); // duong tinh theo co boss tren man nay (chua thu nho khi dong)
+      b.thu += kep((dongSan ? .9 : 1) - b.thu, -dt * .25, dt * .25); b.rong = rong0 * D.z * b.thu; b.cao = b.rong * ti; b.a = D.a; b.nhanh = kep(D.toc, .55, 2.1); // vao trong / ra ngoai; chay nhanh thi cu dong nhanh theo
       const tren = H * .09 + b.cao * .5, duoi = H - R * .2 - b.cao * .42;
       b.x = D.x * W; b.y = D.thang ? D.y * H : b.K.dat ? H - R * .2 - b.cao * .46 - (.78 - D.y) * H * .25 : tren + (D.y - .24) / .48 * Math.max(20, duoi - tren);
       b.vx = D.vx * 1000 / b.dai / .036; b.vy = D.thang ? 0 : D.vy * 1000 / b.dai / .09;
@@ -369,6 +369,8 @@
       t += dt; nhip -= dt; giat = Math.max(0, giat - dt * 7); rung = Math.max(0, rung - dt * 1.7);
       for (const k in ky) { const q = ky[k]; if (q.con > 0) q.con = Math.max(0, q.con - dt); else q.hoi = Math.max(0, q.hoi - dt); }
       const nay = gio();
+      // Dong (tu 3 con tren man, hay co boss sieu cap giua man cung con khac): thu nhe 10% cho doc ro tung con
+      const dang = [...bos.values()].filter(b => !b.chet && b.san && b.x > 0 && b.x < W); dongSan = dang.length >= 3 || (dang.length > 1 && dang.some(b => b.f.sieu));
       for (const b of [...bos.values()]) {
         diChuyen(b, dt);
         const g = b.gl;
