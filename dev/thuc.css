@@ -41,3 +41,21 @@ button,[role=button],[data-bn],[data-sb],[data-xd],[data-bcc]{touch-action:manip
 #dlg .lv-nguoi,#body .rh-nguoichia img,#body .cg-chia img{animation-duration:2.6s!important}
 
 @media(prefers-reduced-motion:reduce){.thuc-vien.bat{animation:none;opacity:.5}#dlg #body .go,#dlg #body .go::before,#pcHop :is(#pcVao,#pcNgay){animation:none!important}}
+
+/* Dong ho dem nguoc lon 5 giay cuoi */
+.thuc-to{position:fixed;z-index:40;pointer-events:none;display:grid;place-items:center}
+.thuc-to[hidden]{display:none}
+.thuc-to>*{grid-area:1/1}
+.thuc-to i{width:100%;height:100%;border-radius:50%}
+.thuc-to .tia{scale:1.45;background:repeating-conic-gradient(#ffd23ecc 0 7deg,#0000 7deg 24deg);-webkit-mask:radial-gradient(circle,#0000 34%,#000 38%,#0000 70%);mask:radial-gradient(circle,#0000 34%,#000 38%,#0000 70%);animation:thucXoay 3s linear infinite}
+.thuc-to .song{box-sizing:border-box;border:5px solid #ffb02e;box-shadow:0 0 18px #ff2a1a,inset 0 0 18px #ff2a1a;animation:thucSong 1s ease-out infinite}
+.thuc-to .song.s2{animation-delay:.5s}
+.thuc-to .vong{box-sizing:border-box;border:6px double #ffe58a;background:radial-gradient(circle,#ff3a1ee6 0,#b00a12e6 55%,#3a0204e6);box-shadow:0 0 0 3px #000,0 0 30px 10px #ff2a1acc;scale:.78;animation:thucTim .5s ease-in-out infinite alternate}
+.thuc-to b{position:relative;font-weight:900;font-style:italic;line-height:1;color:#fff;-webkit-text-stroke:3px #7a0006;paint-order:stroke fill;text-shadow:0 0 10px #ffe58a,0 0 26px #ff8a00,0 5px 0 #000a;animation:thucSo .5s ease-in-out infinite alternate}
+.thuc-to.gap b{color:#fff38a;animation-duration:.25s}
+.thuc-to.gap .vong,.thuc-to.gap .tia{animation-duration:.25s,1.5s}
+.thuc-to em{position:relative;align-self:end;translate:0 70%;white-space:nowrap;font-weight:900;font-size:18px;color:#3a0204;background:linear-gradient(#fff38a,#ffb02e);border:2px solid #7a0006;border-radius:99px;padding:2px 14px;box-shadow:0 0 14px #ff8a00;animation:thucSo .5s ease-in-out infinite alternate}
+@keyframes thucSo{from{scale:.75}to{scale:1.18}}
+@keyframes thucTim{from{scale:.72}to{scale:.9}}
+@keyframes thucSong{from{scale:.75;opacity:1}to{scale:1.6;opacity:0}}
+@media(prefers-reduced-motion:reduce){.thuc-to *{animation:none!important}.thuc-to .song{display:none}}

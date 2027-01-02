@@ -9,6 +9,23 @@
   ];
   const vien = document.createElement('div'); vien.className = 'thuc-vien'; vien.setAttribute('aria-hidden', 'true'); dlg.append(vien);
   const cu = new WeakMap(); let sap = false;
+  // Dong ho lon de len dong ho nho: so phong to thu nho lien tuc, tia xoay, vong song lan. Chi transform/opacity, khong chan tay bam
+  const to = document.createElement('div'); to.className = 'thuc-to'; to.setAttribute('aria-hidden', 'true'); to.hidden = true;
+  to.innerHTML = '<i class="tia"></i><i class="song"></i><i class="song s2"></i><i class="vong"></i><b></b><em>ĐẶT NHANH!</em>'; dlg.append(to);
+  const so = to.querySelector('b');
+  const veTo = moi => {
+    let neo = null, n = 0;
+    for (const [e, k] of moi) if (!neo || e.matches('.bc-go, #bnGo, .ch-gio i')) { neo = e; n = k; if (e.matches('.bc-go, #bnGo')) break; }
+    to.hidden = !neo; if (!neo) return;
+    const r = neo.getBoundingClientRect(), d = Math.round(Math.max(130, Math.min(230, Math.min(innerWidth, innerHeight) * .27)));
+    const tron = neo.matches('.bc-go, #bnGo'), x = tron ? r.left + r.width / 2 : innerWidth / 2, y = tron ? r.top + r.height / 2 : innerHeight * .34;
+    to.style.width = to.style.height = d + 'px';
+    to.style.left = Math.max(4, Math.min(innerWidth - d - 4, x - d / 2)) + 'px'; to.style.top = Math.max(4, Math.min(innerHeight - d - 30, y - d / 2)) + 'px';
+    so.style.fontSize = Math.round(d * .52) + 'px';
+    const t = to.getBoundingClientRect(), lx = t.left - parseFloat(to.style.left), ly = t.top - parseFloat(to.style.top); // hop thoai co the la goc toa do cua phan tu fixed
+    if (lx || ly) { to.style.left = parseFloat(to.style.left) - lx + 'px'; to.style.top = parseFloat(to.style.top) - ly + 'px'; }
+    if (so.textContent !== String(n)) { so.textContent = n; to.classList.toggle('gap', n <= 3); }
+  };
   const dong = () => {
     const moi = new Map(); // phan tu -> so giay. Mot phan tu co the khop nhieu dong trong O: chi can mot dong doc duoc so
     if (dlg.open && !document.hidden) for (const [chon, mau] of O) for (const e of document.querySelectorAll(chon)) {
@@ -22,6 +39,7 @@
       cu.set(e, n);
       if (!window.calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) e.animate?.([{ scale: 1 }, { scale: n <= 3 ? 1.6 : 1.4, offset: .25 }, { scale: .92, offset: .65 }, { scale: 1 }], { duration: 850, easing: 'ease-out' });
     }
+    veTo(moi);
     const con = moi.size;
     if (!!con !== sap) { sap = !!con; vien.classList.toggle('bat', sap); if (sap) dispatchEvent(new CustomEvent('ov-sap-het-gio')); }
   };
