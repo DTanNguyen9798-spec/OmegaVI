@@ -167,7 +167,7 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
   '/dev/banchung-tro.js': 'dev/banchung-tro.js', '/dev/banchung-hieuung.js': 'dev/banchung-hieuung.js', '/dev/nhac-gio.js': 'dev/nhac-gio.js', '/dev/kichban.js': 'dev/kichban.js',
   '/dev/choi.js': 'g/choi.js', '/dev/chuga.js': 'dev/chuga.js', '/dev/chuga.css': 'dev/chuga.css', '/dev/chuga/khung-hu.webp': 'dev/chuga/khung-hu.webp',
   '/dev/chuga/khung-jackpot.webp': 'dev/chuga/khung-jackpot.webp', '/dev/chuga/ban-ni.webp': 'dev/chuga/ban-ni.webp',
-  '/dev/chuga/chia-ghe-do.webp': 'assets/generated/chuga/linh/co-gai-ghe-do.webp', '/dev/chuga/bach-tuoc-lon.webp': 'assets/generated/chuga/linh/bach-tuoc-lon.webp',
+  '/dev/chuga/chia-bai.webp': 'assets/generated/chuga/chia-bai.webp', '/dev/chuga/bach-tuoc-lon.webp': 'assets/generated/chuga/linh/bach-tuoc-lon.webp',
   '/dev/chuga/coc-vang-lon.webp': 'assets/generated/chuga/linh/coc-vang-lon.webp', '/dev/chuga/bach-tuoc.webp': 'assets/generated/chuga/bach-tuoc.webp',
   '/dev/chuga/ca-nha-tang.webp': 'assets/generated/chuga/ca-nha-tang.webp', '/dev/chuga/chia-aodai.webp': 'assets/generated/chuga/chia-aodai.webp',
   '/dev/chuga/chia-do.webp': 'assets/generated/chuga/chia-do.webp', '/dev/chuga/chia-ao-do.webp': 'assets/generated/chuga/linh/co-gai-ao-do.webp',
