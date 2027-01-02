@@ -2132,7 +2132,8 @@ const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, soNgu = n => GIU_SO.test(NGU) ? n
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
-/*{DEV*/  [/^👁 Quản trị đang xem$/, () => '👁 An admin is watching'], // dev/quansat.js
+/*{DEV*/  [/^Hắc Long$/, () => 'Black Dragon'], [/^Hắc Long xuất hiện!$/, () => 'The black dragon is here!'], // thay Rong bien tren DEV
+  [/^👁 Quản trị đang xem$/, () => '👁 An admin is watching'], // dev/quansat.js
 /*LIVE:}*/  // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
   [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
   [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],

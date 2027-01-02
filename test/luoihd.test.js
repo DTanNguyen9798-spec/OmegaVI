@@ -49,11 +49,9 @@ test('có trần bộ nhớ, máy ít RAM trần thấp hơn', () => {
   const a = man({ to: 1000 }); chayHet(a); const b = man({ to: 1000, navigator: { deviceMemory: 4 } }); chayHet(b);
   assert.ok(nang(a) > 0 && nang(a) <= 200e6); assert.ok(nang(b) <= 110e6 && nang(b) < nang(a));
 });
-test('trùm rồng: dải gốc 40 khung tải trước, rồi đổi sang bản nét 20 khung và không bị tải đè lại; hết điều kiện thì về dải gốc', () => {
-  const m = man(); m.g.run('luTai()'); const goc = m.tao.find(i => i.src.endsWith('ca/lop/rong.webp')); m.tai(goc);
-  const net = m.net()[0]; assert.match(net.src, /canhd\/lop\/rong\.webp/); m.tai(net); assert.match(m.ca('rong'), /canhd/); assert.equal(m.g.run('LU_CA.rong.nua'), 2);
-  m.g.run('luTai()'); assert.match(m.ca('rong'), /canhd/); assert.equal(m.tao.filter(i => /rong\.webp$/.test(i.src)).length, 2);
-  m.g.ctx.tiet = 1; m.g.run('luTai()'); assert.equal(m.g.run('LU_CA.rong.src'), goc.src);
+test('Hắc Long (DEV): một bộ ảnh cadev cho mọi máy, không tải bản canhd', () => {
+  const m = man(); m.g.run('luTai()'); const goc = m.tao.find(i => i.src.endsWith('cadev/lop/rongv.webp')); assert.ok(goc); m.tai(goc); chayHet(m);
+  assert.equal(m.g.run('LU_CA.rong.src'), goc.src); assert.equal(m.net().filter(i => /rong\.webp$/.test(i.src)).length, 0);
 });
 test('đổi vùng hoặc hạ đồ họa thì thả ảnh nét, dùng lại bản nhẹ', () => {
   const m = man(); chayHet(m); const dau = m.ids()[0]; assert.match(m.ca(dau), /canhd/);

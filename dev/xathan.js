@@ -26,7 +26,7 @@
     kiem: V(.26, .11, [1, 1], ['#ff7a2a', '#ff2a3a', '#ffd23c'], [B('Lôi Phượng', 'c-loiphuong', 1), B('Hỏa Phượng', 'c-hoaphuong', 0)]),
     map: V(.31, .095, [1, 1], ['#ffe86a', '#ff9a00', '#ffffff'], [B('Phượng Ngũ Sắc', 'c-nguson', 6), B('Phượng Vàng', 'c-phuongvang', 2), B('Kim Phượng', 'c-kimphuong', 9)]),
     ldphuong: V(.42, .085, [1, 1], ['#ff7a1a', '#ffd23c', '#fff0b0'], [B('Phượng Hoàng Lửa', 'ldphuong', 4, { nhin: -1 })]), // hinh quay dau sang trai
-    rong: V(.52, .065, [1, 1], ['#fff0a0', '#ffb01a', '#ff3a1a', '#ff4ab0'], [B('Phượng Hoàng Chúa', 'phuong', 6)], { trum: 1 }),
+    rong: V(.52, .065, [1, 1], ['#fff0a0', '#ffb01a', '#ff3a1a', '#ff4ab0'], [B('Phượng Hoàng Chúa', 'phuong', 6, { ngang: -1 })], { trum: 1 }),
   };
   // Cap sung theo muc ten: [nong sung, hang dan trong dan.webp, huy hieu he]
   // 15 khau theo muc (LU_BETS): 0..4 Sanh Thuong, 5..9 Giua, 10..14 Lon, moi muc mot khau, ba sanh khong chung khau. Cot 4: mau nhuom (dung lai hinh)
@@ -498,12 +498,13 @@
     function veO(n, k, w, h, b = 0) {
       const im = co_(n); if (!im) return false;
       const [cot, so] = DAI[n], ow = im.width / cot, oh = im.height / Math.ceil(so / cot), sx = k % cot * ow, sy = Math.floor(k / cot) * oh;
+      const le = window.XATHAN_LE?.[n.replace(/[hx]$/, '')] ?? 1; w *= le; h *= le;   // o noi rong cho canh khong bi cat, co con chim giu nguyen
       if (Math.abs(b) < .06) c.drawImage(im, sx, sy, ow, oh, -w / 2, -h / 2, w, h);
       else { const t_ = w / 2 * (1 + b * .2), p = w / 2 * (1 - b * .2); c.drawImage(im, sx, sy, ow / 2, oh, -t_, -h / 2, t_ + .5, h); c.drawImage(im, sx + ow / 2, sy, ow / 2, oh, 0, -h / 2, p, h); }
       return true;
     }
     function xoayChim(f) { // chim nhin tu tren: dau theo huong bay. Chim ve nghieng: lat theo ben, chuc len xuong. Trum: chi nghieng theo huong lien
-      if (f.l.trum) c.rotate(kep(Math.cos(f.huong) * .3 + f.nghieng * .12, -.4, .4));
+      if (f.l.trum) { c.rotate(kep(Math.cos(f.huong) * .3 + f.nghieng * .12, -.4, .4)); if (f.l.ngang && Math.cos(f.huong) > 0) c.scale(-1, 1); }
       else if (f.l.nhin) { const phai = Math.cos(f.huong) > 0, chuc = kep(Math.asin(Math.sin(f.huong)), -.5, .5); c.rotate(phai ? chuc : -chuc); if (phai) c.scale(-1, 1); }
       else c.rotate(f.huong + Math.PI / 2);
     }
@@ -516,7 +517,7 @@
       // Hao quang sau lung: con he so cao sang to hon, tho cham (duoi 1 lan/giay)
       if (HE[f.id].m >= 12 && !dh().tiet) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .18 + .07 * Math.sin(t * 2 + f.ph); const r = f.h * .6; c.drawImage(dom(f.l.mau[1]), -r, -r, r * 2, r * 2); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
       xoayChim(f); c.scale(nay * (1 - Math.abs(f.nghieng) * .1), nay);
-      const b = f.l.nhin ? 0 : f.nghieng;
+      const b = f.l.nhin || f.l.ngang ? 0 : f.nghieng;
       if (veO(n, k, f.w, f.h, b)) {
         const loe = t - f.loe;
         if (loe < .13 && !giamDong() && !dh().tiet) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .75 * (1 - loe / .13); veO(n, k, f.w, f.h, b); } // muc thap: khung trung don da co chop sang san, khong ve cong them

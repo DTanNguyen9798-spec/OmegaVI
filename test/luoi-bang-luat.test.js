@@ -71,7 +71,7 @@ test('co hinh: moi o co anh tren san (LU_ANH) va tep webp tren dia', () => {
     for (const hinh of hang) {
       assert.ok(anh.includes(hinh), `${id}: ${hinh} khong co trong LU_ANH`);
       const dau = plain(g.run(`luHinh('${hinh}')`));
-      const tep = [path.join(ROOT, 'assets/generated', vung[id], 'lop', dau + '.webp'), path.join(ROOT, 'assets/generated/cadev/lop', dau + '.webp')];
+      const tep = [path.join(ROOT, 'assets/generated', vung[id], 'lop', dau + '.webp'), path.join(ROOT, 'assets/generated/cadev/lop', dau + '.webp'), path.join(ROOT, 'assets/generated/cadev/lop', dau + 'v.webp') /* boss ve lai: dai chinh la dai boi (LU_VL) */];
       assert.ok(tep.some(p => fs.existsSync(p)), `${id}: thieu tep hinh cho ${hinh} (${tep[0]})`);
     }
   }

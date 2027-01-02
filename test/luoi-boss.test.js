@@ -69,7 +69,7 @@ test('hinh boss: tep ton tai o cadev (DEV) voi ban bong, ban hong khi co; khung 
 test('tro Xa Than: phuong hoang la boss, he so 300, mot con, tach khoi cac loai chim thuong', () => {
   const ma = fs.readFileSync(path.join(__dirname, '../dev/xathan.js'), 'utf8');
   assert.match(ma, /ldphuong: V\(/); assert.match(ma, /ldphuong: \{ m: 300, max: 1, wt: 2 \}/);
-  assert.match(fs.readFileSync(path.join(__dirname, '../dev/xathan-anh.js'), 'utf8'), /"ldphuong":\[9,72,45,276,311,/); // 72 khung bay (nguon/xathan_ld.py)
+  assert.match(fs.readFileSync(path.join(__dirname, '../dev/xathan-anh.js'), 'utf8'), /"ldphuong":\[9,72,45,386,435,/); // 72 khung bay (nguon/xathan_ld.py)
 });
 
 // ----- Goi LIVE: khong co boss o bat ky dau, tru khi la tep chung -----

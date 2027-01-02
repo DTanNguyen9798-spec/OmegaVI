@@ -305,6 +305,11 @@ def vat_chinh(sp, w=.74, y=.54, sheen=True, xoayk=0, phu=()):
             if math.sin(g) >= 0: T.dat(s_, .5 + r * math.cos(g), y + r * .45 * math.sin(g), ww, goc=14 * S1(t, j * .3))
         T.lap([(.28, y - .20), (.72, y - .10), (.62, y + .18), (.36, y + .14)], t)
     return c
+def ca_moi(ten, diu=1.0):
+    """thuy quai, ran ba dau, rua rong: hinh moi chu du an gui (boss_net.py), dai boi 48 khung ban net"""
+    ds = luoi_khung(f'cadevn/lop/{ten}v.webp', 48, 8)
+    return [diu_mau(f, diu) for f in ds] if diu != 1 else ds
+
 def sinh_vat(ds, w=.88, y=.53, lat=False, bong=True, vong_=1, cao=.70):
     """con vat / xe co dai khung that: chay ca vong dung yen; bam thi lao toi, vay nhanh gap doi"""
     n = len(ds)
@@ -577,11 +582,11 @@ def canh_tro(tro):
     if tro == 'mientay':
         return mien_tay()
     if tro == 'vucsau':
-        return [None, sinh_vat(ca('cadev', 'chonma')), sinh_vat(ca('cadev', 'cdungnham')), sinh_vat(ca(tro, 'thuyquai', .75))]
+        return [None, sinh_vat(ca('cadev', 'chonma')), sinh_vat(ca('cadev', 'cdungnham')), sinh_vat(ca_moi('thuyquai', .75))]
     if tro == 'sanquai':
-        return [None, sinh_vat(ca('cadev', 'culinh')), sinh_vat(ca('cadev', 'cgiapngoc')), sinh_vat(ca(tro, 'badau', .75))]
+        return [None, sinh_vat(ca('cadev', 'culinh')), sinh_vat(ca('cadev', 'cgiapngoc')), sinh_vat(ca_moi('badau', .75))]
     if tro == 'longcung':
-        return [None, sinh_vat(ca(tro, 'quy', .70)), sinh_vat(ca(tro, 'carong', .75)), sinh_vat(ca(tro, 'nghe', .75))]
+        return [None, sinh_vat(ca_moi('quy', .70)), sinh_vat(ca(tro, 'carong', .75)), sinh_vat(ca(tro, 'nghe', .75))]
     if tro == 'bangcuc':
         return [None, sinh_vat(ca('cadev', 'cphale')), sinh_vat(ca('cadev', 'cmattroi')), sinh_vat(ca(tro, 'voitrang', .6))]
     if tro == 'khongchien':
