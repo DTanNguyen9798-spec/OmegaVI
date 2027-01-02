@@ -50,29 +50,68 @@
     dat1(v.e, r, v);
     return v;
   }
-  // The "Ban dat" nam o day o cua: chong chip to + so vang
-  function theBan(k, so, el, r) {
+  // Nhan tien cua minh: gon (mot dong xu + so), mau tuong phan theo ban (cuochay.css), dat vao cho trong cua o: khong de len ten cua, ti le hay so cua ca ban
+  function theBan(k, so, el, r, chu_) {
     let v = ban.get(k);
     if (!v) {
       const e = document.createElement('div'); e.className = 'ch-ban';
-      e.innerHTML = '<span class="ch-chong"></span><span class="ch-so"><small>Bạn đặt</small><b></b></span>';
-      lop.append(e); ban.set(k, v = { e, so: 0, hien: 0 });
+      e.innerHTML = '<span class="ch-chong"></span><span class="ch-so"><b></b></span>';
+      lop.append(e); ban.set(k, v = { e, so: 0, o: null });
     }
-    const svg = !!el.ownerSVGElement, hep = innerHeight <= 500 || innerWidth <= 560, nhoO = hep || r.width < 90 || r.height < 64;
+    v.el = el; v.r = r;
+    const nhoO = innerHeight <= 500 || innerWidth <= 560 || r.width < 90 || r.height < 64;
     v.e.classList.toggle('nho', nhoO);
-    const to = Math.min(nhoO ? 15 : 30, 15 + 3 * Math.max(0, Math.log10(so) - 1)), rong = Math.max(46, r.width) - (nhoO ? 8 : 40);
+    const to = Math.min(nhoO ? 14 : 19, 14 + 1.5 * Math.max(0, Math.log10(so) - 1)), rong = Math.max(46, r.width) - (nhoO ? 14 : 30);
     const chu = fmt(so).length * to * .6 <= rong ? fmt : gon;
     v.e.lastChild.lastChild.style.fontSize = Math.max(11, Math.min(to, rong / (chu(so).length * .6))) + 'px';
-    // O cao: "Ban dat" nam trong day o (tong ca ban o dau o). O thap: vat mep tren (tong ca ban vat mep duoi)
-    const cao = r.height >= 150, y = svg ? r.top + r.height * .72 : cao ? r.bottom + (hep ? 4 : -8) : r.top;
-    // Dien thoai, o thap ma rong: the nam vat goc trai tren, khong de len ten cua o giua
-    v.e.style.transform = hep && !svg && !cao && r.width >= 130 ? `translate(${Math.round(r.left + 1)}px,${Math.round(r.top)}px) translate(0,-60%)`
-      : `translate(${Math.round(Math.min(innerWidth - 30, Math.max(30, r.left + r.width / 2)))}px,${Math.round(y)}px) translate(-50%,${svg ? -50 : cao ? -100 : r.height < 70 ? -75 : -40}%)`;
     if (so !== v.so) {
       const tang = so > v.so, tu = v.so; v.so = so;
-      v.e.firstChild.innerHTML = `<img src="${chipAnh(so)}" alt="">`.repeat(Math.max(2, Math.min(6, Math.floor(Math.log10(so)) + 1)));
+      v.e.firstChild.innerHTML = `<img src="${chipAnh(so)}" alt="">`;
+      v.e.dataset.chu = chu(so);
       chay(v.e.lastChild.lastChild, tu, so, chu);
       if (tang) { bayChip(v.e); nay(v.e.lastChild); }
+    } else if (v.e.dataset.chu !== chu(so)) { v.e.dataset.chu = chu(so); v.e.lastChild.lastChild.textContent = chu(so); }
+  }
+  // Cac vung chu tren man (ten cua, ti le, so cua ca ban): nhan cua minh phai ne
+  function vungChu() {
+    const ra = [], r = document.createRange(), di = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = di.nextNode());) {
+      const p = n.parentElement;
+      if (!n.data.trim() || p.closest('.rh-chu, .sr, [hidden]') || getComputedStyle(p).visibility === 'hidden') continue;
+      const chu = p.ownerSVGElement && p.closest('text'); let l;
+      if (chu) l = [chu.getBoundingClientRect()]; else { r.selectNodeContents(n); l = r.getClientRects(); }
+      for (const q of l) if (q.width > 1 && q.height > 1) ra.push([q, 6]);
+    }
+    for (const e of dlg.querySelectorAll('.hu-tong:not([hidden]) .hu-cot, .ch-gio:not([hidden])')) { const q = e.getBoundingClientRect(); if (q.width) ra.push([q, 4]); }
+    return ra;
+  }
+  const chong = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  function datCho() {
+    if (!ban.size) return;
+    const vung = vungChu();
+    for (const v of ban.values()) {
+      const r = v.r, w_ = v.e.offsetWidth, h = v.e.offsetHeight;
+      if (!w_) continue;
+      const cham = (x, y) => {
+        const q = { left: x, top: y, right: x + w_, bottom: y + h };
+        let d = 0; for (const [c, nang] of vung) d += chong(q, c) * nang;
+        d += (w_ * h - chong(q, r)) * 2; // thoi ra ngoai o
+        const trung = document.elementFromPoint(x + w_ / 2, Math.max(r.top + 1, Math.min(r.bottom - 1, y + h / 2)));
+        if (trung && !v.el.contains(trung)) d += w_ * h * 5; // o cong (ni Baccarat): khong duoc sang o ben
+        return d;
+      };
+      let tot = null;
+      // Giu cho cu neu van sach, khoi nhay qua nhay lai
+      if (v.o) { const x = r.left + v.o[0] * (r.width - w_), y = r.top + v.o[1] * (r.height - h); if (cham(x, y) < w_ * h * .3) tot = [x, y]; }
+      if (!tot) {
+        let it = Infinity, i = 0;
+        for (const fy of [1, .82, .64, .46, .28, 0, 1.12, -.12]) for (const fx of [.5, .2, .8, 0, 1, .35, .65]) {
+          const x = r.left + fx * (r.width - w_), y = r.top + fy * (r.height - h), d = cham(x, y) + i++;
+          if (d < it) { it = d; tot = [x, y]; v.o = [fx, fy]; }
+        }
+      }
+      const c = `translate(${Math.round(Math.max(2, Math.min(innerWidth - w_ - 2, tot[0])))}px,${Math.round(Math.max(2, Math.min(innerHeight - h - 2, tot[1])))}px)`;
+      if (v.cho !== c) v.e.style.transform = v.cho = c;
     }
   }
   // So chay tu cu len moi; so cuoi luon la so that
@@ -105,7 +144,8 @@
     if (cu && cu.dataset.so === String(so)) return;
     cu?.remove();
     const e = document.createElement('span'); e.className = 'ch-dat'; e.dataset.so = so;
-    e.innerHTML = `<img src="${chipAnh(so)}" alt=""><small>Bạn đặt</small><b>${fmt(so)}</b>`;
+    e.innerHTML = `<img src="${chipAnh(so)}" alt=""><b>${fmt(so)}</b>`;
+    e.setAttribute('aria-label', `Bạn đặt ${fmt(so)}`);
     p.append(e); nay(e);
   }
 
@@ -172,7 +212,7 @@
       if (!so) el.classList.remove('ch-coban');
       if ((!nhieu || so || /ch-an|ch-tat/.test(o.get(el)?.e.className)) && !el.ownerSVGElement) { dung.add(el); khungO(el, r, 'ch-cua' + (so ? ' ch-minh' : '')); }
       if (so && !coBan.has(k)) { coBan.add(k); theBan(k, so, el, r); }
-      if (so) el.classList.add('ch-coban'); // an nhan cuoc nho san co cua tro, da co "Ban dat" to
+      if (so) el.classList.add('ch-coban'); // an nhan cuoc nho san co cua tro, da co nhan noi
     }
     for (const el of body.querySelectorAll(NUT)) {
       const r = !el.disabled && !el.closest('[inert]') && thay(el, khung);
@@ -180,6 +220,7 @@
     }
     for (const [el, v] of o) if (!dung.has(el)) { v.e.remove(); o.delete(el); }
     for (const [k, v] of ban) if (!coBan.has(k)) { v.e.remove(); ban.delete(k); }
+    datCho();
     if (don?.xong && !body.inert && performance.now() - don.xong > 2600) don = null;
     theDon(coBan.size || tong(mine) ? 0 : don?.so ?? 0);
   }

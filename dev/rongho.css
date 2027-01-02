@@ -369,7 +369,6 @@ html[data-dohoa=nhe] :is(.rh-xoan>i,#dlg #body .rh *:after){animation:none!impor
 #dlg #body .rh .rh-p .rh-cuoc>span{gap:3px}
 #dlg #body .rh .rh-p .rh-cuoc .bn-xu{width:16px}
 #dlg #body .rh .rh-p .rh-cuoc em{font-size:13px;line-height:18px;padding:0 6px;background:#000d;box-shadow:0 0 0 1px #ffd66b}
-.rh-p .rh-cuoc em:before{content:'Bạn ';font-size:11px;color:#fff}
 #dlg #body:not(.busy) .rh .rh-p.rh-thang{--nen1:#ffd66b;--nen2:#c2630a;background:linear-gradient(165deg,#ffcf45,#c2630a 55%,#7a2c00);box-shadow:inset 0 0 0 2px #fff3b0,inset 0 0 0 4px #2a1200,0 0 18px 5px #ffb000}
 #dlg #body:not(.busy) .rh .rh-p.rh-thang :is(b,small,.rh-ghi){color:#fff}
 #body:not(.busy) .rh-p.rh-thua{opacity:.35}
