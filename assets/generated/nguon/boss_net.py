@@ -174,17 +174,21 @@ def xathan(ten):
     # o goc (don vi cu): ldphuong 276x311 (hinh cu 217x254), phuong 310x340 (hinh cu 192x302): giu dien tich hinh tren man
     cw, ch, dt, phong_, cao_goc = (276, 311, 217 * 254, 1.4, 1) if ten == 'ldphuong' else (310, 340, 192 * 302, 1.5, 1)
     k = math.sqrt(dt / (bw * bh)); k = min(k, cw * .96 / bw)            # don vi o / diem lam viec
-    Dw, Dh = cw / k, ch / k; ow, oh = round(cw * phong_), round(ch * phong_)
+    # canh vo khong duoc cham mep o: noi rong o quanh tam (giu co tren man), may ve nhan lai he so nay (XATHAN_LE)
+    X = [np.nonzero((z[..., 3] > 128).any(0))[0] for z in bay + don]; x0, x1 = min(v[0] for v in X), max(v[-1] for v in X) + 1
+    m = round(max(1.0, 2.03 * max(cx - x0, x1 - cx) / (cw / k)), 3)
+    Dw, Dh = cw / k * m, ch / k * m; ow, oh = round(cw * phong_ * m), round(ch * phong_ * m)
     for duoi, ds, cot, le in (('', bay, 9, 0), ('h', don, 7, 0), ('x', roi, 6, D.LE_HA)):
         # moi dai cung mot o, cung tam (may ve dung o cua tung dai vao cung mot khung w x h)
         bb = (int(round(cx + le - Dw / 2)), int(round(cy + le - Dh / 2)), int(round(cx + le + Dw / 2)), int(round(cy + le + Dh / 2)))
         for thu, w, h, tran in (('', ow, oh, 1450), ('nhe', round(ow * .65), round(oh * .65), 700)):
             dai(os.path.join(A, 'xathan', thu, f'{ten}{duoi}.webp'), ds, cot, bb, w, h, tran)
-    bang = os.path.join(A, '..', '..', 'dev', 'xathan-anh.js'); s = open(bang).read(); d = json.loads(s[s.index('= {') + 2:s.rindex(';')])
+    bang = os.path.join(A, '..', '..', 'dev', 'xathan-anh.js'); s = open(bang).read(); s, _, le = s.partition('window.XATHAN_LE = '); d = json.loads(s[s.index('= {') + 2:s.rindex(';')])
+    le = json.loads(le.strip().rstrip(';')) if le else {}; le[ten] = m
     fx, fy = ((.9, .7) if ten == 'ldphuong' else (round(.53 * 285 / 310, 3), .62))
     d.update({ten: [9, 72, 45, ow, oh, fx, fy], ten + 'h': [7, 35, 45, ow, oh], ten + 'x': [6, 30, 30 if ten == 'ldphuong' else 45, ow, oh]})
-    open(bang, 'w').write(s[:s.index('= {') + 2] + json.dumps(d, separators=(',', ':')) + ';\n')
-    print('XATHAN', ten, d[ten], flush=True)
+    open(bang, 'w').write(s[:s.index('= {') + 2] + json.dumps(d, separators=(',', ':')) + ';\nwindow.XATHAN_LE = ' + json.dumps(le, separators=(',', ':')) + ';\n')
+    print('XATHAN', ten, d[ten], 'le', m, flush=True)
 
 if __name__ == '__main__':
     viec, ds = sys.argv[1], sys.argv[2:]

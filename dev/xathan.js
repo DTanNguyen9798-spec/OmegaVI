@@ -498,6 +498,7 @@
     function veO(n, k, w, h, b = 0) {
       const im = co_(n); if (!im) return false;
       const [cot, so] = DAI[n], ow = im.width / cot, oh = im.height / Math.ceil(so / cot), sx = k % cot * ow, sy = Math.floor(k / cot) * oh;
+      const le = window.XATHAN_LE?.[n.replace(/[hx]$/, '')] ?? 1; w *= le; h *= le;   // o noi rong cho canh khong bi cat, co con chim giu nguyen
       if (Math.abs(b) < .06) c.drawImage(im, sx, sy, ow, oh, -w / 2, -h / 2, w, h);
       else { const t_ = w / 2 * (1 + b * .2), p = w / 2 * (1 - b * .2); c.drawImage(im, sx, sy, ow / 2, oh, -t_, -h / 2, t_ + .5, h); c.drawImage(im, sx + ow / 2, sy, ow / 2, oh, 0, -h / 2, p, h); }
       return true;
