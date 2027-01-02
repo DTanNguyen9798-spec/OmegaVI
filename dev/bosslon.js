@@ -18,7 +18,7 @@
     { id: 'bossbachtuoc', ten: 'Bạch tuộc khổng lồ', m: 200, wt: 30, max: 3, len: 200, hinh: 'bach-tuoc-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null },
     { id: 'bossphuong', ten: 'Phượng hoàng lửa', m: 300, wt: 24, max: 2, len: 220, hinh: 'phuong-hoang-khung-hinh.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: null, luoiHu: null },
     { id: 'bosstauxanh', ten: 'Tàu xanh chiến hạm', m: 400, wt: 17, max: 2, len: 290, hinh: 'tau-xanh-01.webp', luoi: [2, 4], o: [576, 216], nen: 'trang', hu: 'tau-xanh-hu-hong-02.webp', luoiHu: [2, 4] },
-    { id: 'bosstre', ten: 'Cá Trê Pha Lê', m: 450, wt: 14, max: 1, len: 240, hinh: 'tre-pha-le-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
+    { id: 'bosstre', ten: 'Cá Trê Pha Lê', m: 450, wt: 14, max: 1, len: 240, hinh: 'tinh-trephale.webp', luoi: [1, 1], o: [420, 167], nen: null, hu: null, luoiHu: null },
     { id: 'bosslongden', ten: 'Quỷ Lồng Đèn', m: 500, wt: 13, max: 1, len: 240, hinh: 'long-den-to.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
     { id: 'bosstiemkich', ten: 'Tiêm Kích Bão Lửa', m: 550, wt: 12, max: 1, len: 240, hinh: 'mb-tiem-kich.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
     { id: 'bossxetang', ten: 'Xe tăng hạng nặng', m: 600, wt: 9, max: 1, len: 260, hinh: 'xe-tang-sheet.webp', luoi: [4, 2], o: [336, 378], nen: null, hu: 'xe-tang-hu-hong-sheet.webp', luoiHu: [4, 2] },
@@ -34,6 +34,7 @@
     { id: 'bosscocvang', ten: 'Cóc Vàng', m: 1500, wt: 5, max: 1, len: 240, hinh: 'coc-vang.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null },
     { id: 'bossxedo', ten: 'Trùm Xích Long', m: 1600, wt: 4, max: 1, len: 240, hinh: 'trum-xe-do.webp', luoi: [1, 1], o: [1024, 1024], nen: null, hu: null, luoiHu: null },
     { id: 'bosshoanglong', ten: 'Hoàng Long', m: 2000, wt: 4, max: 1, len: 260, hinh: 'hoang-long.webp', luoi: [4, 4], o: [424, 424], nen: null, hu: null, luoiHu: null, sieu: 1 },
+    { id: 'bosskimlong', ten: 'Kim Long', m: 2000, wt: 4, max: 1, len: 260, hinh: 'tinh-kimlong.webp', luoi: [1, 1], o: [420, 169], nen: null, hu: null, luoiHu: null },
     { id: 'bosscanhatang', ten: 'Cá Nhà Táng', m: 3000, wt: 2, max: 1, len: 200, hinh: 'ca-nha-tang.webp', luoi: [1, 1], o: [1200, 587], nen: null, hu: null, luoiHu: null },
   ];
   const tile = () => window.tile?.(ID) ?? BOSS_LU_RTP; // cung bieu thuc voi luChet o may chu
@@ -69,8 +70,8 @@
     tauxanh2: { co: .7, nen: 'tran', lat: 1 }, rongbien: { co: .84, nen: 'bien', lat: 1 }, huyenquy: { co: .66, nen: 'bien', lat: 1 }, nganho: { co: .68, nen: 'tuyet', lat: 1 },
     cocvang: { co: .86, nen: 'vang', lat: 1, dat: 1, am: 1 }, hoanglong: { co: .84, nen: 'vang', lat: 1, am: 1 }, canhatang: { co: .9, nen: 'bien', lat: 1 },
     // 9 boss moi: chi ve bang luoi (dev/boss-gl.js), chua co luoi thi anh tinh
-    mapmay: { co: .74, nen: 'bien' }, longden: { co: .58, nen: 'bien' }, xedo: { co: .74, nen: 'tran', am: 1, kieu: 'xp' }, tre: { co: .6, nen: 'tuyet', toi: 'tuyet' }, tiemkich: { co: .6, nen: 'tran', kieu: 'len' },
-    bangphuong: { co: .62, nen: 'tuyet' }, phaodai: { co: .8, nen: 'tran', bong: 1 }, kimphuong: { co: .7, nen: 'lua', am: 1 }, xeden: { co: .72, nen: 'tran', kieu: 'xt' },
+    mapmay: { co: .74, nen: 'bien' }, longden: { co: .58, nen: 'bien' }, xedo: { co: .74, nen: 'tran', am: 1, kieu: 'xp' }, tre: { co: .72, nen: 'tuyet', toi: 'tuyet' }, tiemkich: { co: .6, nen: 'tran', kieu: 'len' },
+    bangphuong: { co: .62, nen: 'tuyet' }, phaodai: { co: .8, nen: 'tran', bong: 1 }, kimphuong: { co: .7, nen: 'lua', am: 1 }, kimlong: { co: .98, nen: 'vang', am: 1 }, xeden: { co: .72, nen: 'tran', kieu: 'xt' },
   };
   // Duong bay rieng (phong-boss.js duongRieng); Phao Dai Bay: phan lon luot bay doc, con lai bay ngang nhu cu
   const kieuDuong = b => b.f.sieu ? 'giua' : b.K.kieu ?? (b.ten === 'phaodai' && bam(b.duong * 4.4) < .65 ? 'doc' : undefined);
@@ -155,7 +156,7 @@
       const ds = bangEl.querySelector?.('.bsl-ds'); if (!ds) return;
       const h = xh[tabXh].map(([ten, v, may], i) => `<div${!may && ten === tenToi ? ' class="ta"' : ''}><i>${i + 1}</i><span>${!may && ten === tenToi ? 'Bạn' : String(ten).replace(/[<&>]/g, '')}</span><b>${so(v)}</b></div>`).join('') || '<div><span>Chưa có ai</span></div>';
       if (ds.innerHTML !== h) { const y = ds.scrollTop; ds.innerHTML = h; ds.scrollTop = y; }
-      const [hang, v] = toiXh[tabXh]; bangEl.querySelector('.bsl-toi').textContent = hang ? `Bạn #${hang} · ${so(v)}` : 'Bạn: chưa có';
+      const [hang, v] = toiXh[tabXh]; bangEl.querySelector('.bsl-toi').textContent = hang ? `#${hang} · ${so(v)}` : 'chưa có'; // cua minh
     }
     bangEl.onclick = e => {
       const q = e.target.closest('button'); if (!q) return;
@@ -211,7 +212,7 @@
       const B = window.PHONG_BOSS, tre = ky.bang.con > 0 && !b.chet;
       b.lech = tre ? b.lech + dt * 940 : Math.max(0, b.lech - dt * 700); // dong bang chi lam cham hinh tren may nay, het thi duoi kip
       const dai = DAI[b.ten], g = b.gl, ti = g ? g.M.h / g.M.w : dai ? dai.di[3] / dai.di[2] : .75;
-      const rong0 = b.f.sieu ? Math.min(W * .94, H * .68 / ti, R * 1.05) : b.K.to ? Math.min(R * b.K.co * (W > H ? .8 : 1), H * .9 / ti) // bach tuoc: to gap 2,5 lan, cho tran ra mep
+      const rong0 = b.f.sieu ? (b.ten === 'hoanglong' ? Math.min(W * 1.12, H * .82 / ti, R * 1.35) : Math.min(W * .94, H * .68 / ti, R * 1.05)) : b.K.to ? Math.min(R * b.K.co * (W > H ? .8 : 1), H * .9 / ti) // bach tuoc: to gap 2,5 lan, cho tran ra mep
         : Math.min(g || !dai ? R * b.K.co * (W > H ? (b.K.dat ? .66 : .78) : 1) : R * b.K.co * (W > H ? .82 : 1), (H - coSung()) * .8 / ti), cao0 = rong0 * ti;
       const D = B.duong(b.duong, ((b.chet ? b.chet.luc : gio() - b.lech) - b.t0) / b.dai, b.K.dat, rong0 * 1.25 / 2 / W, b.dai, b.tang, kieuDuong(b), cao0 * 1.25 / 2 / H); // duong tinh theo co boss tren man nay
       b.rong = rong0 * D.z; b.cao = b.rong * ti; b.a = D.a; b.nhanh = kep(D.toc, .55, 2.1); // vao trong / ra ngoai; chay nhanh thi cu dong nhanh theo
@@ -287,7 +288,7 @@
     }
     // ---- Sung may quanh bon canh, dai dien cho ca phong: tren, duoi (chua giua cho sung minh), trai, phai ----
     function xepSung() {
-      const ngang = W > H, n = ngang ? { d: 18, t: 14, c: 7 } : { d: 8, t: 7, c: 6 }, s = Math.min(R * .085, 50);
+      const ngang = W > H, n = ngang ? { d: 18, t: 14, c: 7 } : { d: 8, t: 7, c: 6 }, s = Math.min(R * (ngang ? .085 : .105), 52);
       sungs = [];
       const them = (x, y, g) => { const i = sungs.length; sungs.push({ i, x, y, s, g0: g, goc: g, giat: 0, nhip: bam(i * 3.7), dich: null, loai: -1, doi: 0 }); };
       const chua = Math.max(coSung() * .8, s), nua = Math.ceil(n.d / 2), trai = W / 2 - chua;
@@ -530,9 +531,9 @@
       c.globalAlpha = 1;
       const sieu = [...bos.values()].find(b => b.f.sieu && !b.chet), con_ = sieu ? Math.ceil((sieu.t0 + sieu.dai - gio()) / 1000) : 0;
       if (sieuBao) { const k = sieuBao.t / 3.5, co = kep(R * .075, 24, 52) * (sieuBao.t < .25 ? 2 - sieuBao.t * 4 : 1 + .05 * Math.sin(t * 12)); c.globalAlpha = kep((1 - k) * 4, 0, 1); chuVien(`⚡ ${sieuBao.s} XUẤT HIỆN ⚡`, W / 2, H * .2, Math.min(co, W * .062), '#ffe23a'); chuVien(sieuBao.phu, W / 2, H * .2 + co * 1.15, co * .6, '#ff7a4a'); c.globalAlpha = 1; }
-      if (con_ > 0) chuVien(`${sieu.f.ten} tan biến sau ${con_}s`, W / 2, H - coSung() * 2.2, kep(R * .036, 13, 22) * (con_ <= 5 ? 1 + .25 * Math.abs(Math.sin(t * 6)) : 1), con_ <= 5 ? '#ff5a3a' : '#bfefff');
+      if (con_ > 0) chuVien(`${sieu.f.ten} tan biến sau ${con_}s`, W / 2, H - coSung() * 1.35, kep(R * .036, 13, 22) * (con_ <= 5 ? 1 + .25 * Math.abs(Math.sin(t * 6)) : 1), con_ <= 5 ? '#ff5a3a' : '#bfefff');
       if (dem.tong) chuVien(`+${so(dem.hien)}`, W / 2, H - coSung() * 1.7, kep(R * .055, 18, 40), '#ffd23a');
-      if (baoVao) { const k = baoVao.t / 2.2, y = H * .17, co = kep(R * .055, 18, 40); c.globalAlpha = kep(Math.min(k * 8, (1 - k) * 4), 0, 1); chuVien(baoVao.s, W / 2, y, co, '#ffd23a'); chuVien(baoVao.phu, W / 2, y + co * 1.05, co * .85, '#fff2c8'); c.globalAlpha = 1; }
+      if (baoVao && !sieuBao) { const k = baoVao.t / 2.2, y = H * .17, co = kep(R * .055, 18, 40); c.globalAlpha = kep(Math.min(k * 8, (1 - k) * 4), 0, 1); chuVien(baoVao.s, W / 2, y, co, '#ffd23a'); chuVien(baoVao.phu, W / 2, y + co * 1.05, co * .85, '#fff2c8'); c.globalAlpha = 1; }
     }
     function veNgam() {
       if (khoa && !khoa.chet && !khoa.bo) vongNgam(khoa.x, khoa.y, Math.min(khoa.rong, khoa.cao) * .34, '#ff4a3a');
@@ -624,7 +625,7 @@
       <div class="bsl-san"><canvas id="bsl-cv" aria-hidden="true"></canvas><canvas id="bsl-cv2" tabindex="0" role="img" aria-label="Sân boss lớn. Chạm giữ vào boss để bắn."></canvas>
         <div class="bsl-mat" title="Số người đang tham chiến" id="bsl-mat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.500 7 10.500 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.400" fill="currentColor"/></svg><b>0</b></div>
         <div class="bsl-phong" id="bsl-phong"><div class="bsl-tab"><button type="button" data-xh="st" aria-pressed="true">Sát thương boss</button><button type="button" data-xh="th" aria-pressed="false">Thưởng săn boss</button></div><div class="bsl-ds"></div>
-          <div class="bsl-cuon"><button type="button" data-cuon="-1" aria-label="Cuộn lên">▲</button><span class="bsl-toi"></span><button type="button" data-cuon="1" aria-label="Cuộn xuống">▼</button></div></div><div id="bsl-msg" role="status" aria-live="polite"></div>
+          <div class="bsl-cuon"><button type="button" data-cuon="-1" aria-label="Cuộn lên">▲</button><span class="bsl-toi" title="Hạng của bạn"></span><button type="button" data-cuon="1" aria-label="Cuộn xuống">▼</button></div></div><div id="bsl-msg" role="status" aria-live="polite"></div>
         <div id="bsl-bang" hidden><h3>Luật Boss Lớn</h3><p><b>Mỗi viên được bốc thăm có cơ may hạ như nhau, dù thanh máu còn nhiều hay ít.</b> Thanh máu cho biết cả phòng đã bắn boss nhiều tới đâu, không làm tăng cơ may. Boss có thể gục vì đòn chí mạng khi máu còn cao. Phần lớn súng trong phòng là máy của nhà.</p>
           <p><b>Đạn tới sau khi boss đã bị hạ thì mất: không hoàn chip và không được tính trúng thưởng.</b></p>
           <p>Mỗi phát trúng boss nào thì tốn mức đạn đã chọn, và nếu thắng thì nhận hệ số của boss đó. Đạn trượt chạm mép sân thì nảy lại, bay tới khi trúng boss mới trừ chip; đổi sảnh hoặc đóng sân thì đạn còn bay bị bỏ, không trừ. Súng mức cao gây sát thương (thanh máu, bảng xếp) nhỉnh hơn, không đổi cơ may hạ. Ngân Hổ và Hoàng Long là boss siêu cấp, chỉ hiện giữa sân 15 giây. Kỹ năng chỉ giúp ngắm.</p>

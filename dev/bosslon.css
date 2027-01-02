@@ -58,5 +58,5 @@ dialog.bsl-dlg[open]{display:flex;flex-direction:column}
   .bsl-thanh button{min-height:38px;font-size:13px;padding:3px 7px;min-width:36px}
   .bsl-thanh .bsl-ky button{order:-2;flex:1}.bsl-thanh #bsl-xem{order:-2}.bsl-thanh::after{content:'';width:100%;order:-1}
   .bsl-muc{gap:2px}.bsl-muc output{min-width:46px;font-size:15px}
-  .bsl-phong{width:132px;padding:3px 4px;font-size:10px;top:4px;right:4px}.bsl-ds{height:4.05em}.bsl-tab button{font-size:8.5px}.bsl-mat{top:4px;left:4px;font-size:11px;padding:2px 7px}
+  .bsl-phong{width:132px;padding:3px 4px;font-size:10px;top:4px;right:4px}.bsl-ds{height:4.05em}.bsl-tab button{font-size:8.5px}.bsl-mat{top:4px;left:50px;font-size:11px;padding:2px 7px}
 }

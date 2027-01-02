@@ -40,7 +40,7 @@ def tach_nen(ten):
     r, g, b = mau[..., 0].copy(), mau[..., 1].copy(), mau[..., 2].copy(); du = np.clip(np.minimum(r, b) - g - 6, 0, None) * mep
     if ten != 'longden': du = np.maximum(du, np.clip(np.minimum(r, b) - g - (6 if ten != 'cocvang' else 60), 0, None))  # ke ca khe hep sau trong than
     mau[..., 0] = r - du; mau[..., 2] = b - du
-    if ten in ('bangphuong', 'rongbien', 'huyenquy', 'cocvang', 'hoanglong'):  # hinh khong co mau tim that: mep khong duoc am hong chut nao
+    if ten in ('bangphuong', 'rongbien', 'huyenquy', 'cocvang', 'hoanglong', 'kimlong'):  # hinh khong co mau tim that: mep khong duoc am hong chut nao
         mau[..., 2] = np.where(mep > .5, np.minimum(mau[..., 2], np.maximum(mau[..., 1] * 1.04, mau[..., 2] - np.clip(mau[..., 0] - mau[..., 1], 0, None))), mau[..., 2])
     if ten == 'bangphuong':  # long bang la mau luc lam: do khong bao gio vuot luc, mep cang ha them de khong am tim
         mau[..., 0] = np.minimum(mau[..., 0], mau[..., 1] * (1 - .14 * mep))

@@ -25,7 +25,7 @@
   // Cac kieu nay tra x, y theo phan ca man (thang: 1); toc: nhip nhanh cham de hinh cu dong theo
   function duongRieng(kieu, hat, u, nua, nuaY) {
     const v = Math.max(0, Math.min(1, u));
-    if (kieu === 'giua') return { x: .5 + .05 * Math.sin(v * 6 * Math.PI), y: .46 + .035 * Math.sin(v * 4 * Math.PI), vx: 0, vy: 0, z: (.35 + .65 * Math.min(1, v / .09)) * (1 + .07 * Math.sin(v * 10 * Math.PI)) + Math.max(0, v - .88) * 1.6, toc: 1.1, a: Math.max(0, Math.min(1, v / .08, (1 - v) / .12)), thang: 1 };
+    if (kieu === 'giua') return { x: .5 + .05 * Math.sin(v * 6 * Math.PI), y: .46 + .035 * Math.sin(v * 4 * Math.PI) - .42 * Math.max(0, 1 - v / .13) ** 2, vx: 0, vy: 0, z: (.35 + .65 * Math.min(1, v / .09)) * (1 + .07 * Math.sin(v * 10 * Math.PI)) + Math.max(0, v - .88) * 1.6, toc: 1.1, a: Math.max(0, Math.min(1, v / .08, (1 - v) / .12)), thang: 1 };
     const w = 4 * Math.PI, s = v + .75 * Math.sin(w * v) / w, ds = 1 + .75 * Math.cos(w * v), ra = nua + .03;
     let x, y, vx, vy;
     if (kieu === 'doc') { const len = bam(hat * 3.1) < .5, rY = nuaY + .03; x = .22 + .56 * bam(hat * 1.7); y = -rY + (1 + 2 * rY) * s; vx = 0; vy = (1 + 2 * rY) * ds; if (len) { y = 1 - y; vy = -vy; } }

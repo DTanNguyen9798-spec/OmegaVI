@@ -29,12 +29,12 @@ def o3(im, sau):  # xoe ba huong
 
 tim, luc, vang = F
 ds = [
-    # Sanh Thuong: lanh (dien, bang)
-    o1(sac(tim, -45, 1.1, 1.1)),                          # lam dien
-    o1(sac(luc, 40, 1.1, 1.05)),                          # ngoc lam
-    o2(sac(luc, 70, 1.15, 1.05), sac(tim, -45)),          # doi bang
-    o2(sac(tim, -30, 1.25, 1.15), sac(luc, 55)),          # doi loi
-    o3(sac(vang, 128, 1.1, 1.05), sac(tim, -45, 1.1)),    # ba tia sam
+    # Sanh Thuong: lanh (dien, bang): moi khau mot mau rieng
+    o1(sac(tim, -45, 1.1, 1.15)),                         # lam dien
+    o1(luc),                                              # luc bao
+    o2(sac(tim, 14, 1.15, 1.2), sac(luc, 100)),           # doi tim set
+    o2(sac(luc, 55, 1.2, 1.1), sac(tim, -70, 1.2)),       # doi bang lam
+    o3(sac(vang, 128, 1.15, 1.1), sac(tim, -45, 1.1)),    # ba tia sam
     # Sanh Lon: nong (lua, khoi)
     o1(sac(tim, 62, 1.2, 1.1)),                           # hong hoa
     o1(sac(luc, -80, 1.3, 1.1)),                          # hoa cam

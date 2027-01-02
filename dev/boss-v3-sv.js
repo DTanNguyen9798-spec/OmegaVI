@@ -45,6 +45,26 @@
     X('dau', 5 * a * sin(p - .22) + 8 * g - 9 * h, 1 + .05 * duong(g), 1 + .05 * duong(g)); X('co', -3.5 * a * cn(p - .1) + 5 * h - 3 * g + 4 * b.r, 1, 1, -22 * duong(g) + 7 * sin(p - .4), 13 * cn(p - .18));
     X('than', 2 * sin(p - .1) + 5 * b.r + 3 * h, 1, 1, 0, 17 * cn(p - .42)); };
 
+  // Kim Long (rong vang bay, boss thuong): than uon song tu co toi chot duoi, bon chan buoc/boi trong khong lech pha, dau dan duong, ham ngoam, rau bay
+  CU.kimlong = (b, X, S, D) => { const p = b.p, g = b.g, h = b.h, a = 1 + .14 * b.n(1), q = p * 1.3;
+    chan(X, 'a', p, 17 * a, 17, 18); chan(X, 'b', p - .5, 20 * a, 20, 18); chan(X, 'c', p - .58, 15 * a, 15, 14); chan(X, 'd', p - .08, 15 * a, 13, 12);
+    S('song', 30 * a + 8 * g, 100, .0015, 0, p); S('bom', 8, 25, .009, .005, q - .2); S('vong', 9 * a, 10, .002, .0022, p - .3);
+    D('duoi', s => doi(s, .5) * (13 * a * sin(p - .55 - .75 * s) + 3 * b.n(5) - 3 * g + 5 * h));
+    D('r1', s => doi(s, .6) * (10 * a * sin(q - .2 - .9 * s) + 7 * sin(p - .1 - .5 * s) + 8 * h)); D('r2', s => doi(s, .6) * (12 * sin(q - .55 - 1.1 * s) - 7 * g));
+    X('ham', -2.5 - 3 * nang(p * .5) - 16 * duong(g) + 4 * h); X('nguc', 0, 1 + .022 * sin(p - .2), 1 + .03 * sin(p - .2));
+    X('dau', 6 * a * sin(p - .22) + 8 * g - 9 * h, 1 + .05 * duong(g), 1 + .05 * duong(g)); X('co', -4 * a * cn(p - .1) + 5 * h - 3 * g + 4 * b.r, 1, 1, -20 * duong(g) + 8 * sin(p - .4), 16 * cn(p - .18));
+    X('than', 2.5 * sin(p - .1) + 5 * b.r + 3 * h, 1, 1, 0, 22 * cn(p - .42)); };
+
+  // Ca Tre Pha Le hinh duoi thang: song chay tu mang ra chot duoi (dau gan nhu dung yen), vay duoi quat tre pha, sau rau moi cai mot nhip, vay quat, ham dop
+  CU.trephale = (b, X, S, D) => { const p = b.p, g = b.g, h = b.h, a = 1 + .12 * b.n(1);
+    D('song', s => doi(s, .35) * s * (15 * a * sin(p - .8 * s) - 5 * g * s + 4 * h));
+    ['r', 's', 't', 'u', 'v'].forEach((t, i) => { const n = b.n(5 + i); D(t, s => doi(s) * ((i ? 20 : 14) * a * sin(p - .2 - i * .17 - .55 * s) + 6 * sin(p * .5 + i * .2) * s + 5 * n + 6 * h + 5 * g)); });
+    X('l1', 5 * a * sin(p - .5) + 6 * h); X('l2', 2.5 * sin(p - .65) + 3 * h); X('hau', -2.5 * sin(p - .7) - 3 * h);
+    X('nguc', 13 * a * sin(p + .1) - 8 * g + 7 * h, 1 + .04 * sin(p + .3), 1 - .16 * duong(sin(p + .1))); X('bung', 10 * sin(p - .3) + 5 * h);
+    X('ham', -1 - 4 * sin(p) - 15 * duong(g) + 5 * h); X('mang', 0, 1 + .03 + .03 * sin(p - .1), 1 + .02 * sin(p - .1));
+    X('dau', -3 * a * sin(p + .1) - 7 * h + 6 * g + 4 * b.r, 1, 1, -10 * duong(g), 4 * sin(p + .2));
+    X('than', 2 * sin(p - .12) + 4 * b.r + 3 * h, 1, 1, 0, 11 * sin(p + .1)); };
+
   // Huyen Quy: rua buoc bon chan bat cheo (nhac cao luc dua toi), dau rua gat gu va ngoam, ran uon lien tuc va mo, duoi ran quat, mai phap phong
   CU.huyenquy = (b, X, S, D) => { const p = b.p, g = b.g, h = b.h, a = 1 + .12 * b.n(1), q = p * 1.2;
     chan(X, 'a', p, 13 * a, 12, 30); chan(X, 'b', p - .5, 12 * a, 11, 24); chan(X, 'c', p - .55, 12 * a, 11, 28); chan(X, 'd', p - .05, 11 * a, 10, 18);
@@ -83,6 +103,6 @@
   Object.assign(LOAI, {
     bangphuong: { nhip: .57, don: 8, nut: [.65, .9, 1], tan: [.6, .9, 1] }, rongbien: { nhip: .52, don: 8, nut: [.35, 1, .7], tan: [.4, .9, 1] },
     huyenquy: { nhip: .44, don: 9, nut: [1, .75, .2], tan: [.35, 1, .6] }, cocvang: { nhip: .6, don: 7, nut: [1, .45, .1], tan: [1, .8, .25] },
-    hoanglong: { nhip: .5, don: 7, nut: [1, .25, .1], tan: [1, .75, .2] }, longden: { nhip: .54, don: 7, nut: [.2, 1, .6], tan: [.3, 1, .6] },
+    hoanglong: { nhip: .5, don: 7, nut: [1, .25, .1], tan: [1, .75, .2] }, kimlong: { nhip: .66, don: 7, nut: [1, .25, .1], tan: [1, .75, .2] }, trephale: { nhip: .66, don: 8, nut: [.5, .85, 1], tan: [.7, .95, 1] }, longden: { nhip: .54, don: 7, nut: [.2, 1, .6], tan: [.3, 1, .6] },
   });
 })();
