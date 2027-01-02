@@ -1,5 +1,5 @@
 # Ban NET cua trum ca (cadevn/lop), CHI DEV: cung bo cuc khung va cung o LU_ANH voi cadev/lop (ca_trum.py), chi to hon,
-# de trum khong bi phong 3-6 lan khi ve (02/01/2027). g/luoi.js: luTrumSrc (may yeu van dung ban cadev).
+# de trum khong bi phong 3-6 lan khi ve (02/01/2027). g/luoi.js: luNet (may yeu van dung ban cadev).
 # 3D (rong, quy, lunggu, thuyquai, badau): dung lai tu dai to canhd40 / canhd. casau (khung chu du an 288px) va crongthan
 # (340px) khong co hinh goc lon hon: chi phong Lanczos va lam sac. Chay: python3 ca_trum_net.py [ten...]
 import os, sys, json
@@ -10,8 +10,8 @@ import ca_song as S
 import chuga_ca as K
 
 F = 1.4  # dung khung lam viec to gap F so voi ca_trum.py
-RONG = {'v': 800, 'h': 560, 'z': 560}  # be ngang toi da mot o
-RA = os.path.join(T.G, 'cadevn', 'lop'); TRAN = {'v': 2400, 'h': 900, 'z': 1100}  # KB
+RONG = {'v': 800, 'h': 800, 'z': 800}  # be ngang toi da mot o
+RA = os.path.join(T.G, 'cadevn', 'lop'); TRAN = {'v': 2400, 'h': 1600, 'z': 2000}  # KB
 BOX = json.load(open(T.JB))
 
 def ghi(ten, ds, cot, hau, q=72):
